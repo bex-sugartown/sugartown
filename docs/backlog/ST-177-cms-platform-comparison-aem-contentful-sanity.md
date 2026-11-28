@@ -6,7 +6,7 @@
 **Merge strategy:** (a) Merge-as-you-go — commits land on `main` locally, one CHANGELOG line at the end (changed from (b) at the 2026-11-28 start review, Bex's call: docs-only work, no branch)
 **Aligned:** 2026-11-28
 **Visual:** yes
-**Vspec:** `docs/drafts/ST-177-cms-platform-comparison-aem-contentful-sanity.vspec.html`
+**Vspec:** `docs/drafts/ST-177/ST-177-cms-platform-comparison-aem-contentful-sanity.vspec.html`
 ---
 
 # ST-177 — CMS platform comparison: AEM, Contentful, Sanity
@@ -110,7 +110,7 @@ Not applicable — no shared CSS, token, or multi-page component changes.
 - **Schema changes:** none.
 - **Upstream dependencies:** none blocking. Related, not blocking: SUG-168 (headless and composable CMS tradeoffs article) and SUG-233 (seven steps to a composable platform) cover the same ground in prose; read both at activation so claims do not contradict them. SUG-194 updated an earlier FigJam diagram and shows the working pattern.
 - **Technical diagram red-pen gate (CLAUDE.md):** applies in full. Source committed first, claim table before any upload or publish.
-- **Phase 0 visual spec gate:** applies. The vspec at `docs/drafts/ST-177-...vspec.html` holds the layout, token mapping and FigJam link. No FigJam build starts before sign-off.
+- **Phase 0 visual spec gate:** applies. The vspec at `docs/drafts/ST-177/ST-177-...vspec.html` holds the layout, token mapping and FigJam link. No FigJam build starts before sign-off.
 - **Activation audit, tooling:** test whether the Figma MCP (`generate_diagram`, `use_figma`) can set the Pink Moon fonts and colours inside a FigJam file. If it cannot, record the fallback (styled Figma design file or manual styling) in the vspec before building.
 - **Activation audit, tokens:** read `tokens/source/tokens.json` for the Pink Moon light values and `docs/briefs/design-system/PROJ-003-design-system-prd.md` for the visual direction.
 - **Activation audit, starting point:** the local SVG draft is gitignored and its generator lived in a session scratchpad that will not survive. Treat the SVG as the content reference and rebuild from it.
