@@ -1,0 +1,381 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3040" height="3430" viewBox="0 0 3040 3430">
+<title>Content management: one job, six implementations</title><desc>ST-177 CMS platform comparison. Source of record for the FigJam board; claims in docs/diagrams/redpen-cms-platform-comparison.md.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#525252" stroke-width="1.5"/></marker></defs>
+<rect x="0" y="0" width="3040" height="3430" rx="0" fill="#E5E5E5"/>
+<text font-family="Cormorant Garamond, 'Times New Roman', serif" font-weight="600" font-size="64" fill="#0A0F1A"><tspan x="0" y="62.0">Content management: one job, six implementations</tspan></text>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="400" font-size="16" fill="#6C6C6F"><tspan x="0" y="116.0">CMS comparison · checked against vendor documentation 2026-11-29 · draft, not published</tspan></text>
+<rect x="0" y="200" width="3040" height="1500" rx="12" fill="#F2F2F3" stroke="#C6C6C8" stroke-width="2"/>
+<text font-family="Cormorant Garamond, 'Times New Roman', serif" font-weight="600" font-size="40" fill="#B91C68"><tspan x="40" y="269.0">1 · One job, six implementations</tspan></text>
+<text font-family="Cormorant Garamond, 'Times New Roman', serif" font-weight="600" font-size="24" fill="#0A0F1A"><tspan x="100" y="346.0">AEM Cloud Service</tspan></text>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="400" font-size="16" fill="#6C6C6F"><tspan x="100" y="375.0">traditional, Adobe renders pages</tspan></text>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="500" font-size="16" fill="#B91C68"><tspan x="130" y="437.0">CONTENT AUTHORING</tspan></text>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="500" font-size="16" fill="#B91C68"><tspan x="130" y="827.0">EXPERIENCE DELIVERY</tspan></text>
+<rect x="130" y="454" width="380" height="130" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="16" fill="#0A0F1A"><tspan x="146" y="500.0">Templates + components</tspan></text>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="146" y="524.0">Editable templates, Core and custom</tspan><tspan x="146" y="548.0">components (HTL), page tree</tspan></text>
+<rect x="130" y="634" width="380" height="130" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="16" fill="#0A0F1A"><tspan x="146" y="680.0">Page Editor</tspan></text>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="146" y="704.0">Edit on the rendered page; template policies</tspan><tspan x="146" y="728.0">limit components</tspan></text>
+<line x1="320" y1="584" x2="320" y2="634" stroke="#525252" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="130" y="844" width="380" height="130" rx="0" fill="#FAFAFA" stroke="#FF247D" stroke-width="2"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="16" fill="#0A0F1A"><tspan x="146" y="902.0">AEM Publish + Dispatcher</tspan></text>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="146" y="926.0">renders HTML</tspan></text>
+<rect x="130" y="1024" width="380" height="130" rx="0" fill="#FAFAFA" stroke="#FF247D" stroke-width="2"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="16" fill="#0A0F1A"><tspan x="146" y="1094.0">Adobe-managed CDN</tspan></text>
+<line x1="320" y1="974" x2="320" y2="1024" stroke="#525252" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="130" y="1204" width="380" height="130" rx="0" fill="#FAFAFA" stroke="#FF247D" stroke-width="2"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="16" fill="#0A0F1A"><tspan x="146" y="1262.0">Web page to visitor</tspan></text>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="146" y="1286.0">no separate frontend host</tspan></text>
+<line x1="320" y1="1154" x2="320" y2="1204" stroke="#525252" stroke-width="2" marker-end="url(#arrow)"/>
+<text font-family="Cormorant Garamond, 'Times New Roman', serif" font-weight="600" font-size="24" fill="#0A0F1A"><tspan x="580" y="346.0">AEM Cloud Service</tspan></text>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="400" font-size="16" fill="#6C6C6F"><tspan x="580" y="375.0">headless, API-first</tspan></text>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="500" font-size="16" fill="#B91C68"><tspan x="610" y="437.0">CONTENT AUTHORING</tspan></text>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="500" font-size="16" fill="#B91C68"><tspan x="610" y="827.0">EXPERIENCE DELIVERY</tspan></text>
+<rect x="610" y="454" width="380" height="130" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="16" fill="#0A0F1A"><tspan x="626" y="500.0">Content Fragment Models</tspan></text>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="626" y="524.0">Data types, variations, fragment references,</tspan><tspan x="626" y="548.0">GraphQL schema</tspan></text>
+<rect x="610" y="634" width="380" height="130" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="16" fill="#0A0F1A"><tspan x="626" y="692.0">Universal Editor or CF Editor</tspan></text>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="626" y="716.0">Visual, or form-based</tspan></text>
+<line x1="800" y1="584" x2="800" y2="634" stroke="#525252" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="610" y="844" width="380" height="130" rx="0" fill="#FAFAFA" stroke="#FF247D" stroke-width="2"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="16" fill="#0A0F1A"><tspan x="626" y="902.0">AEM Publish + Dispatcher</tspan></text>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="626" y="926.0">scales with traffic</tspan></text>
+<rect x="610" y="1024" width="380" height="130" rx="0" fill="#FAFAFA" stroke="#FF247D" stroke-width="2"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="16" fill="#0A0F1A"><tspan x="626" y="1082.0">Adobe-managed CDN</tspan></text>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="626" y="1106.0">caches persisted queries</tspan></text>
+<line x1="800" y1="974" x2="800" y2="1024" stroke="#525252" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="610" y="1204" width="380" height="130" rx="0" fill="#FAFAFA" stroke="#0A0F1A" stroke-width="2"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="16" fill="#0A0F1A"><tspan x="626" y="1262.0">Your frontend (SPA / SSR)</tspan></text>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="626" y="1286.0">calls GraphQL persisted queries</tspan></text>
+<line x1="800" y1="1154" x2="800" y2="1204" stroke="#525252" stroke-width="2" marker-end="url(#arrow)"/>
+<text font-family="Cormorant Garamond, 'Times New Roman', serif" font-weight="600" font-size="24" fill="#0A0F1A"><tspan x="1060" y="346.0">AEM Cloud Service</tspan></text>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="400" font-size="16" fill="#6C6C6F"><tspan x="1060" y="375.0">Edge Delivery Services</tspan></text>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="500" font-size="16" fill="#B91C68"><tspan x="1090" y="437.0">CONTENT AUTHORING</tspan></text>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="500" font-size="16" fill="#B91C68"><tspan x="1090" y="827.0">EXPERIENCE DELIVERY</tspan></text>
+<rect x="1090" y="454" width="380" height="130" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="16" fill="#0A0F1A"><tspan x="1106" y="500.0">Blocks + documents</tspan></text>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="1106" y="524.0">Content in Word, Google Docs, DA or AEM</tspan><tspan x="1106" y="548.0">author; code in Git</tspan></text>
+<rect x="1090" y="634" width="380" height="130" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="16" fill="#0A0F1A"><tspan x="1106" y="692.0">Sidekick or Universal Editor</tspan></text>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="1106" y="716.0">Preview and publish from either</tspan></text>
+<line x1="1280" y1="584" x2="1280" y2="634" stroke="#525252" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="1090" y="844" width="380" height="130" rx="0" fill="#FAFAFA" stroke="#FF247D" stroke-width="2"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="16" fill="#0A0F1A"><tspan x="1106" y="902.0">Adobe delivery origin</tspan></text>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="1106" y="926.0">serves pages from content storage</tspan></text>
+<rect x="1090" y="1024" width="380" height="130" rx="0" fill="#FAFAFA" stroke="#FF247D" stroke-width="2"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="16" fill="#0A0F1A"><tspan x="1106" y="1082.0">CDN</tspan></text>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="1106" y="1106.0">Adobe-managed, or your own</tspan></text>
+<line x1="1280" y1="974" x2="1280" y2="1024" stroke="#525252" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="1090" y="1204" width="380" height="130" rx="0" fill="#FAFAFA" stroke="#FF247D" stroke-width="2"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="16" fill="#0A0F1A"><tspan x="1106" y="1262.0">Web page to visitor</tspan></text>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="1106" y="1286.0">block code from your repo</tspan></text>
+<line x1="1280" y1="1154" x2="1280" y2="1204" stroke="#525252" stroke-width="2" marker-end="url(#arrow)"/>
+<text font-family="Cormorant Garamond, 'Times New Roman', serif" font-weight="600" font-size="24" fill="#0A0F1A"><tspan x="1540" y="346.0">Contentful</tspan></text>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="400" font-size="16" fill="#6C6C6F"><tspan x="1540" y="375.0">example implementation</tspan></text>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="500" font-size="16" fill="#B91C68"><tspan x="1570" y="437.0">CONTENT AUTHORING</tspan></text>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="500" font-size="16" fill="#B91C68"><tspan x="1570" y="827.0">EXPERIENCE DELIVERY</tspan></text>
+<rect x="1570" y="454" width="380" height="130" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="16" fill="#0A0F1A"><tspan x="1586" y="500.0">Content types</tspan></text>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="1586" y="524.0">Fields, validations, reference fields,</tspan><tspan x="1586" y="548.0">locales</tspan></text>
+<rect x="1570" y="634" width="380" height="130" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="16" fill="#0A0F1A"><tspan x="1586" y="680.0">Web app editor + Live Preview</tspan></text>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="1586" y="704.0">Form-based entry editor, preview side by</tspan><tspan x="1586" y="728.0">side</tspan></text>
+<line x1="1760" y1="584" x2="1760" y2="634" stroke="#525252" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="1570" y="844" width="380" height="130" rx="0" fill="#FAFAFA" stroke="#FF247D" stroke-width="2"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="16" fill="#0A0F1A"><tspan x="1586" y="902.0">Content Delivery API</tspan></text>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="1586" y="926.0">REST + GraphQL</tspan></text>
+<rect x="1570" y="1024" width="380" height="130" rx="0" fill="#FAFAFA" stroke="#FF247D" stroke-width="2"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="16" fill="#0A0F1A"><tspan x="1586" y="1094.0">Contentful CDN</tspan></text>
+<line x1="1760" y1="974" x2="1760" y2="1024" stroke="#525252" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="1570" y="1204" width="380" height="130" rx="0" fill="#FAFAFA" stroke="#0A0F1A" stroke-width="2"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="16" fill="#0A0F1A"><tspan x="1586" y="1262.0">Your frontend</tspan></text>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="1586" y="1286.0">fetches by API; webhooks trigger rebuilds</tspan></text>
+<line x1="1760" y1="1154" x2="1760" y2="1204" stroke="#525252" stroke-width="2" marker-end="url(#arrow)"/>
+<text font-family="Cormorant Garamond, 'Times New Roman', serif" font-weight="600" font-size="24" fill="#0A0F1A"><tspan x="2020" y="346.0">Storyblok</tspan></text>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="400" font-size="16" fill="#6C6C6F"><tspan x="2020" y="375.0">example implementation</tspan></text>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="500" font-size="16" fill="#B91C68"><tspan x="2050" y="437.0">CONTENT AUTHORING</tspan></text>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="500" font-size="16" fill="#B91C68"><tspan x="2050" y="827.0">EXPERIENCE DELIVERY</tspan></text>
+<rect x="2050" y="454" width="380" height="130" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="16" fill="#0A0F1A"><tspan x="2066" y="500.0">Blocks</tspan></text>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="2066" y="524.0">Content type, nestable and universal blocks,</tspan><tspan x="2066" y="548.0">built from fields</tspan></text>
+<rect x="2050" y="634" width="380" height="130" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="16" fill="#0A0F1A"><tspan x="2066" y="680.0">Visual Editor</tspan></text>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="2066" y="704.0">Your site in an iframe; click a block to</tspan><tspan x="2066" y="728.0">edit</tspan></text>
+<line x1="2240" y1="584" x2="2240" y2="634" stroke="#525252" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="2050" y="844" width="380" height="130" rx="0" fill="#FAFAFA" stroke="#FF247D" stroke-width="2"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="16" fill="#0A0F1A"><tspan x="2066" y="902.0">Content Delivery API</tspan></text>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="2066" y="926.0">REST + GraphQL</tspan></text>
+<rect x="2050" y="1024" width="380" height="130" rx="0" fill="#FAFAFA" stroke="#FF247D" stroke-width="2"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="16" fill="#0A0F1A"><tspan x="2066" y="1082.0">Storyblok CDN</tspan></text>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="2066" y="1106.0">on Amazon CloudFront</tspan></text>
+<line x1="2240" y1="974" x2="2240" y2="1024" stroke="#525252" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="2050" y="1204" width="380" height="130" rx="0" fill="#FAFAFA" stroke="#0A0F1A" stroke-width="2"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="16" fill="#0A0F1A"><tspan x="2066" y="1262.0">Your frontend</tspan></text>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="2066" y="1286.0">fetches by API</tspan></text>
+<line x1="2240" y1="1154" x2="2240" y2="1204" stroke="#525252" stroke-width="2" marker-end="url(#arrow)"/>
+<text font-family="Cormorant Garamond, 'Times New Roman', serif" font-weight="600" font-size="24" fill="#0A0F1A"><tspan x="2500" y="346.0">Sanity</tspan></text>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="400" font-size="16" fill="#6C6C6F"><tspan x="2500" y="375.0">example implementation</tspan></text>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="500" font-size="16" fill="#B91C68"><tspan x="2530" y="437.0">CONTENT AUTHORING</tspan></text>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="500" font-size="16" fill="#B91C68"><tspan x="2530" y="827.0">EXPERIENCE DELIVERY</tspan></text>
+<rect x="2530" y="454" width="380" height="130" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="16" fill="#0A0F1A"><tspan x="2546" y="500.0">Schema as code</tspan></text>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="2546" y="524.0">Document and object types, references,</tspan><tspan x="2546" y="548.0">Portable Text</tspan></text>
+<rect x="2530" y="634" width="380" height="130" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="16" fill="#0A0F1A"><tspan x="2546" y="692.0">Sanity Studio + Presentation</tspan></text>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="2546" y="716.0">Configured in code; real-time collaboration</tspan></text>
+<line x1="2720" y1="584" x2="2720" y2="634" stroke="#525252" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="2530" y="844" width="380" height="130" rx="0" fill="#FAFAFA" stroke="#FF247D" stroke-width="2"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="16" fill="#0A0F1A"><tspan x="2546" y="902.0">Content Lake API</tspan></text>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="2546" y="926.0">GROQ + GraphQL</tspan></text>
+<rect x="2530" y="1024" width="380" height="130" rx="0" fill="#FAFAFA" stroke="#FF247D" stroke-width="2"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="16" fill="#0A0F1A"><tspan x="2546" y="1094.0">Sanity API CDN</tspan></text>
+<line x1="2720" y1="974" x2="2720" y2="1024" stroke="#525252" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="2530" y="1204" width="380" height="130" rx="0" fill="#FAFAFA" stroke="#0A0F1A" stroke-width="2"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="16" fill="#0A0F1A"><tspan x="2546" y="1262.0">Your frontend</tspan></text>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="2546" y="1286.0">queries live or on rebuild; webhooks</tspan></text>
+<line x1="2720" y1="1154" x2="2720" y2="1204" stroke="#525252" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="1360" y="1450" width="320" height="80" rx="16" fill="#FAFAFA" stroke="#525252" stroke-width="2"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="24" fill="#0A0F1A"><tspan x="1454" y="1498.0">Site visitors</tspan></text>
+<path d="M320,1334 V1390 H1520 V1450" fill="none" stroke="#525252" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M800,1334 V1390 H1520 V1450" fill="none" stroke="#525252" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M1280,1334 V1390 H1520 V1450" fill="none" stroke="#525252" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M1760,1334 V1390 H1520 V1450" fill="none" stroke="#525252" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M2240,1334 V1390 H1520 V1450" fill="none" stroke="#525252" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M2720,1334 V1390 H1520 V1450" fill="none" stroke="#525252" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="40" y="1620" width="24" height="24" rx="0" fill="#FAFAFA" stroke="#FF247D" stroke-width="2"/>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="400" font-size="16" fill="#6C6C6F"><tspan x="76" y="1639.0">Run by the platform vendor</tspan></text>
+<rect x="420" y="1620" width="24" height="24" rx="0" fill="#FAFAFA" stroke="#0A0F1A" stroke-width="2"/>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="400" font-size="16" fill="#6C6C6F"><tspan x="456" y="1639.0">Run by you or your agency</tspan></text>
+<rect x="800" y="1620" width="24" height="24" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="400" font-size="16" fill="#6C6C6F"><tspan x="836" y="1639.0">Authoring, both</tspan></text>
+<rect x="0" y="1820" width="3040" height="882" rx="12" fill="#F2F2F3" stroke="#C6C6C8" stroke-width="2"/>
+<text font-family="Cormorant Garamond, 'Times New Roman', serif" font-weight="600" font-size="40" fill="#B91C68"><tspan x="40" y="1889.0">2 · Same job, different name</tspan></text>
+<rect x="40" y="1970" width="320" height="88" rx="0" fill="#E00069" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="500" font-size="16" fill="#FFFFFF"><tspan x="60" y="2008.0">JOB</tspan></text>
+<rect x="360" y="1970" width="440" height="88" rx="0" fill="#E00069" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="500" font-size="16" fill="#FFFFFF"><tspan x="380" y="2008.0">AEM CLOUD SERVICE</tspan></text>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="400" font-size="16" fill="#FFFFFF"><tspan x="380" y="2032.0">traditional, Adobe renders pages</tspan></text>
+<rect x="800" y="1970" width="440" height="88" rx="0" fill="#E00069" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="500" font-size="16" fill="#FFFFFF"><tspan x="820" y="2008.0">AEM CLOUD SERVICE</tspan></text>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="400" font-size="16" fill="#FFFFFF"><tspan x="820" y="2032.0">headless, API-first</tspan></text>
+<rect x="1240" y="1970" width="440" height="88" rx="0" fill="#E00069" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="500" font-size="16" fill="#FFFFFF"><tspan x="1260" y="2008.0">AEM CLOUD SERVICE</tspan></text>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="400" font-size="16" fill="#FFFFFF"><tspan x="1260" y="2032.0">Edge Delivery Services</tspan></text>
+<rect x="1680" y="1970" width="440" height="88" rx="0" fill="#E00069" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="500" font-size="16" fill="#FFFFFF"><tspan x="1700" y="2008.0">CONTENTFUL</tspan></text>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="400" font-size="16" fill="#FFFFFF"><tspan x="1700" y="2032.0">example implementation</tspan></text>
+<rect x="2120" y="1970" width="440" height="88" rx="0" fill="#E00069" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="500" font-size="16" fill="#FFFFFF"><tspan x="2140" y="2008.0">STORYBLOK</tspan></text>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="400" font-size="16" fill="#FFFFFF"><tspan x="2140" y="2032.0">example implementation</tspan></text>
+<rect x="2560" y="1970" width="440" height="88" rx="0" fill="#E00069" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="500" font-size="16" fill="#FFFFFF"><tspan x="2580" y="2008.0">SANITY</tspan></text>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="400" font-size="16" fill="#FFFFFF"><tspan x="2580" y="2032.0">example implementation</tspan></text>
+<rect x="40" y="2058" width="320" height="64" rx="0" fill="#E4E4E5" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="16" fill="#0A0F1A"><tspan x="60" y="2095.5">Structured content model</tspan></text>
+<rect x="360" y="2058" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="380" y="2095.5">Page template + component dialogs</tspan></text>
+<rect x="800" y="2058" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="820" y="2095.5">Content Fragment Model</tspan></text>
+<rect x="1240" y="2058" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="1260" y="2095.5">Block (table in a document)</tspan></text>
+<rect x="1680" y="2058" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="1700" y="2095.5">Content type</tspan></text>
+<rect x="2120" y="2058" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="2140" y="2095.5">Content type block</tspan></text>
+<rect x="2560" y="2058" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="2580" y="2095.5">Document type (schema)</tspan></text>
+<rect x="40" y="2122" width="320" height="64" rx="0" fill="#E4E4E5" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="16" fill="#0A0F1A"><tspan x="60" y="2159.5">Reuse by reference</tspan></text>
+<rect x="360" y="2122" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="380" y="2159.5">Experience Fragment</tspan></text>
+<rect x="800" y="2122" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="820" y="2159.5">Fragment reference</tspan></text>
+<rect x="1240" y="2122" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="1260" y="2159.5">Fragment (included document)</tspan></text>
+<rect x="1680" y="2122" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="1700" y="2159.5">Reference field</tspan></text>
+<rect x="2120" y="2122" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="2140" y="2159.5">References field</tspan></text>
+<rect x="2560" y="2122" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="2580" y="2159.5">Reference</tspan></text>
+<rect x="40" y="2186" width="320" height="88" rx="0" fill="#E4E4E5" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="16" fill="#0A0F1A"><tspan x="60" y="2223.5">Governed UI baseline</tspan></text>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="500" font-size="16" fill="#B91C68"><tspan x="60" y="2247.5">ANALOGY</tspan></text>
+<rect x="360" y="2186" width="440" height="88" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="380" y="2223.5">Core Components</tspan></text>
+<rect x="800" y="2186" width="440" height="88" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="820" y="2223.5">Not needed (no pages)</tspan></text>
+<rect x="1240" y="2186" width="440" height="88" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="1260" y="2223.5">Blocks in your own repo</tspan></text>
+<rect x="1680" y="2186" width="440" height="88" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="1700" y="2223.5">Your own component library</tspan></text>
+<rect x="2120" y="2186" width="440" height="88" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="2140" y="2223.5">Your own components, mapped by SDK</tspan></text>
+<rect x="2560" y="2186" width="440" height="88" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="2580" y="2223.5">Your own component library</tspan></text>
+<rect x="40" y="2274" width="320" height="88" rx="0" fill="#E4E4E5" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="16" fill="#0A0F1A"><tspan x="60" y="2311.5">Page structure control</tspan></text>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="500" font-size="16" fill="#B91C68"><tspan x="60" y="2335.5">ANALOGY</tspan></text>
+<rect x="360" y="2274" width="440" height="88" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="380" y="2311.5">Editable templates and policies</tspan></text>
+<rect x="800" y="2274" width="440" height="88" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="820" y="2311.5">Allowed models on reference fields</tspan></text>
+<rect x="1240" y="2274" width="440" height="88" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="1260" y="2311.5">Block code; UE component filters</tspan></text>
+<rect x="1680" y="2274" width="440" height="88" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="1700" y="2311.5">Field validations, app config</tspan></text>
+<rect x="2120" y="2274" width="440" height="88" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="2140" y="2311.5">Allowed blocks and min/max per field</tspan></text>
+<rect x="2560" y="2274" width="440" height="88" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="2580" y="2311.5">Schema plus Studio structure</tspan></text>
+<rect x="40" y="2362" width="320" height="64" rx="0" fill="#E4E4E5" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="16" fill="#0A0F1A"><tspan x="60" y="2399.5">Rich text</tspan></text>
+<rect x="360" y="2362" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="380" y="2399.5">Rich text editor in a component</tspan></text>
+<rect x="800" y="2362" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="820" y="2399.5">Multi-line text, rich text mode</tspan></text>
+<rect x="1240" y="2362" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="1260" y="2399.5">Document text; UE rich text field</tspan></text>
+<rect x="1680" y="2362" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="1700" y="2399.5">Rich Text field (JSON tree)</tspan></text>
+<rect x="2120" y="2362" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="2140" y="2399.5">Rich text field (JSON, Tiptap)</tspan></text>
+<rect x="2560" y="2362" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="2580" y="2399.5">Portable Text (JSON blocks)</tspan></text>
+<rect x="40" y="2426" width="320" height="64" rx="0" fill="#E4E4E5" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="16" fill="#0A0F1A"><tspan x="60" y="2463.5">In-context preview and editing</tspan></text>
+<rect x="360" y="2426" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="380" y="2463.5">Page Editor, preview mode</tspan></text>
+<rect x="800" y="2426" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="820" y="2463.5">Universal Editor</tspan></text>
+<rect x="1240" y="2426" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="1260" y="2463.5">Sidekick preview, Universal Editor</tspan></text>
+<rect x="1680" y="2426" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="1700" y="2463.5">Live Preview, side by side</tspan></text>
+<rect x="2120" y="2426" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="2140" y="2463.5">Visual Editor + Bridge</tspan></text>
+<rect x="2560" y="2426" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="2580" y="2463.5">Presentation tool</tspan></text>
+<rect x="40" y="2490" width="320" height="64" rx="0" fill="#E4E4E5" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="16" fill="#0A0F1A"><tspan x="60" y="2527.5">Draft, review, publish</tspan></text>
+<rect x="360" y="2490" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="380" y="2527.5">Author to publish tier</tspan></text>
+<rect x="800" y="2490" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="820" y="2527.5">Author to publish tier</tspan></text>
+<rect x="1240" y="2490" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="1260" y="2527.5">Preview (.aem.page), then publish (.aem.live)</tspan></text>
+<rect x="1680" y="2490" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="1700" y="2527.5">Draft, Changed, Published, Archived</tspan></text>
+<rect x="2120" y="2490" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="2140" y="2527.5">Draft, Changed, Published; workflow stages</tspan></text>
+<rect x="2560" y="2490" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="2580" y="2527.5">Drafts, releases; Workflows (early access)</tspan></text>
+<rect x="40" y="2554" width="320" height="64" rx="0" fill="#E4E4E5" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="16" fill="#0A0F1A"><tspan x="60" y="2591.5">Query the content over an API</tspan></text>
+<rect x="360" y="2554" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="380" y="2591.5">HTL renders HTML server-side</tspan></text>
+<rect x="800" y="2554" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="820" y="2591.5">GraphQL persisted queries</tspan></text>
+<rect x="1240" y="2554" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="1260" y="2591.5">Plain HTML; spreadsheets as JSON</tspan></text>
+<rect x="1680" y="2554" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="1700" y="2591.5">Content Delivery API, GraphQL</tspan></text>
+<rect x="2120" y="2554" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="2140" y="2591.5">Content Delivery API, GraphQL</tspan></text>
+<rect x="2560" y="2554" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="2580" y="2591.5">GROQ, GraphQL</tspan></text>
+<rect x="40" y="2618" width="320" height="64" rx="0" fill="#E4E4E5" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="16" fill="#0A0F1A"><tspan x="60" y="2655.5">Cache at the edge</tspan></text>
+<rect x="360" y="2618" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="380" y="2655.5">Dispatcher + Adobe CDN</tspan></text>
+<rect x="800" y="2618" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="820" y="2655.5">Dispatcher + Adobe CDN</tspan></text>
+<rect x="1240" y="2618" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="1260" y="2655.5">Adobe CDN, or your own</tspan></text>
+<rect x="1680" y="2618" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="1700" y="2655.5">Contentful CDN</tspan></text>
+<rect x="2120" y="2618" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="2140" y="2655.5">Storyblok CDN (CloudFront)</tspan></text>
+<rect x="2560" y="2618" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="2580" y="2655.5">Sanity API CDN</tspan></text>
+<rect x="0" y="2822" width="3040" height="538" rx="12" fill="#F2F2F3" stroke="#C6C6C8" stroke-width="2"/>
+<text font-family="Cormorant Garamond, 'Times New Roman', serif" font-weight="600" font-size="40" fill="#B91C68"><tspan x="40" y="2891.0">3 · Where they genuinely differ</tspan></text>
+<rect x="40" y="2972" width="320" height="88" rx="0" fill="#E00069" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="500" font-size="16" fill="#FFFFFF"><tspan x="60" y="3010.0">JOB</tspan></text>
+<rect x="360" y="2972" width="440" height="88" rx="0" fill="#E00069" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="500" font-size="16" fill="#FFFFFF"><tspan x="380" y="3010.0">AEM CLOUD SERVICE</tspan></text>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="400" font-size="16" fill="#FFFFFF"><tspan x="380" y="3034.0">traditional, Adobe renders pages</tspan></text>
+<rect x="800" y="2972" width="440" height="88" rx="0" fill="#E00069" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="500" font-size="16" fill="#FFFFFF"><tspan x="820" y="3010.0">AEM CLOUD SERVICE</tspan></text>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="400" font-size="16" fill="#FFFFFF"><tspan x="820" y="3034.0">headless, API-first</tspan></text>
+<rect x="1240" y="2972" width="440" height="88" rx="0" fill="#E00069" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="500" font-size="16" fill="#FFFFFF"><tspan x="1260" y="3010.0">AEM CLOUD SERVICE</tspan></text>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="400" font-size="16" fill="#FFFFFF"><tspan x="1260" y="3034.0">Edge Delivery Services</tspan></text>
+<rect x="1680" y="2972" width="440" height="88" rx="0" fill="#E00069" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="500" font-size="16" fill="#FFFFFF"><tspan x="1700" y="3010.0">CONTENTFUL</tspan></text>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="400" font-size="16" fill="#FFFFFF"><tspan x="1700" y="3034.0">example implementation</tspan></text>
+<rect x="2120" y="2972" width="440" height="88" rx="0" fill="#E00069" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="500" font-size="16" fill="#FFFFFF"><tspan x="2140" y="3010.0">STORYBLOK</tspan></text>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="400" font-size="16" fill="#FFFFFF"><tspan x="2140" y="3034.0">example implementation</tspan></text>
+<rect x="2560" y="2972" width="440" height="88" rx="0" fill="#E00069" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="500" font-size="16" fill="#FFFFFF"><tspan x="2580" y="3010.0">SANITY</tspan></text>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="400" font-size="16" fill="#FFFFFF"><tspan x="2580" y="3034.0">example implementation</tspan></text>
+<rect x="40" y="3060" width="320" height="64" rx="0" fill="#E4E4E5" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="16" fill="#0A0F1A"><tspan x="60" y="3097.5">Where the model is defined</tspan></text>
+<rect x="360" y="3060" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="380" y="3097.5">Templates in the Template Editor; components in code</tspan></text>
+<rect x="800" y="3060" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="820" y="3097.5">Content Fragments console, or Git packages</tspan></text>
+<rect x="1240" y="3060" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="1260" y="3097.5">Block code and UE models in your repo</tspan></text>
+<rect x="1680" y="3060" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="1700" y="3097.5">Web app, or CLI migration scripts</tspan></text>
+<rect x="2120" y="3060" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="2140" y="3097.5">Block Library, or schema code via CLI</tspan></text>
+<rect x="2560" y="3060" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="2580" y="3097.5">TypeScript in your repo, or MCP-managed</tspan></text>
+<rect x="40" y="3124" width="320" height="88" rx="0" fill="#E4E4E5" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="16" fill="#0A0F1A"><tspan x="60" y="3161.5">Who can change the model and who</tspan><tspan x="60" y="3185.5">reviews it</tspan></text>
+<rect x="360" y="3124" width="440" height="88" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="380" y="3161.5">Template authors in the UI; developers through code</tspan></text>
+<rect x="800" y="3124" width="440" height="88" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="820" y="3161.5">Model editors in the UI; published models lock</tspan></text>
+<rect x="1240" y="3124" width="440" height="88" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="1260" y="3161.5">Developers in Git; merge to main goes live</tspan></text>
+<rect x="1680" y="3124" width="440" height="88" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="1700" y="3161.5">Model-edit roles, live at once; scripts reviewed by PR</tspan></text>
+<rect x="2120" y="3124" width="440" height="88" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="2140" y="3161.5">Block-library roles, live at once; code reviewed by PR</tspan></text>
+<rect x="2560" y="3124" width="440" height="88" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="2580" y="3161.5">Developers by PR; MCP schema edits skip review</tspan></text>
+<rect x="40" y="3212" width="320" height="64" rx="0" fill="#E4E4E5" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="16" fill="#0A0F1A"><tspan x="60" y="3249.5">How far the editor UI bends</tspan></text>
+<rect x="360" y="3212" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="380" y="3249.5">Authors edit the page, layout mode included</tspan></text>
+<rect x="800" y="3212" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="820" y="3249.5">Extended at App Builder extension points</tspan></text>
+<rect x="1240" y="3212" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="1260" y="3249.5">Authors use Word, Docs, DA or Universal Editor</tspan></text>
+<rect x="1680" y="3212" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="1700" y="3249.5">Fixed UI; apps in 7 places; Experiences builder</tspan></text>
+<rect x="2120" y="3212" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="2140" y="3249.5">Fixed UI; field, tool and space plugins</tspan></text>
+<rect x="2560" y="3212" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="2580" y="3249.5">Studio configured in code, customised freely</tspan></text>
+<rect x="40" y="3276" width="320" height="64" rx="0" fill="#E4E4E5" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="16" fill="#0A0F1A"><tspan x="60" y="3313.5">Who runs delivery</tspan></text>
+<rect x="360" y="3276" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="380" y="3313.5">Adobe runs it all; you write code and config</tspan></text>
+<rect x="800" y="3276" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="820" y="3313.5">Adobe runs API and CDN; you run the frontend</tspan></text>
+<rect x="1240" y="3276" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="1260" y="3313.5">Adobe runs the origin; CDN Adobe&#x27;s or yours</tspan></text>
+<rect x="1680" y="3276" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="1700" y="3313.5">Vendor runs API and CDN; you run the frontend</tspan></text>
+<rect x="2120" y="3276" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="2140" y="3313.5">Vendor runs API and CDN; you run the frontend</tspan></text>
+<rect x="2560" y="3276" width="440" height="64" rx="0" fill="#FAFAFA" stroke="#C6C6C8" stroke-width="1"/>
+<text font-family="'DM Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="16" fill="#0A0F1A"><tspan x="2580" y="3313.5">Vendor runs API and CDN; Studio hosted or yours</tspan></text>
+<text font-family="'IBM Plex Mono', 'Courier New', monospace" font-weight="400" font-size="16" fill="#6C6C6F"><tspan x="0" y="3417.0">Checked against vendor documentation on 2026-11-29; the source for every cell is in docs/diagrams/redpen-cms-platform-comparison.md. Illustrative, not exhaustive. ANALOGY rows are a mapping, not vendor-stated equivalents. Adobe recommends Edge Delivery Services for new AEM projects.</tspan></text>
+</svg>
