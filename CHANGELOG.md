@@ -12,6 +12,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- ST-177: a CMS comparison of AEM Cloud Service (traditional, headless, Edge Delivery Services), Contentful, Storyblok and Sanity, as a Pink Moon FigJam board with its SVG source, a sourced claim table, a recommendations brief and a reusable layout for PIM and DAM; not published. (132 claim rows, each sourced to vendor docs fetched 2026-11-29)
 - ST-275: every archive (/library, /nodes, /articles, /case-studies, /releases) has a Sort by control for Published, Updated or Alphabetical, shareable in the URL; list view gains a column header, cards show a PUB or UPD date, and case study cards now show a date. Studio `publishedAt` fields say to reset the date when a rewrite goes live. (smoke 84 passed, 8 sort unit tests, axe clean on /library in both themes, Chromatic pending)
 - SUG-177: footer, ledger and list dividers now follow three line tiers, so footer separators and rules that were invisible on the page canvas (Person profile, page eyebrow, content nav) show; glossary term pages gain an AI Attribution row. (smoke 77 passed, tokens and contrast validators pass)
 - #246: Storybook docs pages and 10 story files now pass the colour-contrast gate in both themes; 15 of 49 `todo` entries retired, the remaining 34 (production colour tokens) moved to #270. (a11y gate 780 of 780 pass)
