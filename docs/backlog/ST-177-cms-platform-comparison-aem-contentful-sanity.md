@@ -81,13 +81,13 @@ Not applicable, no content piece.
 - [x] FigJam diagram, six columns (AEM traditional, AEM headless, AEM Edge Delivery Services, Contentful, Storyblok, Sanity), tree plus both tables, in Pink Moon light colours and fonts (Cormorant Garamond headings, DM Sans body, IBM Plex Mono metadata: `--st-font-family-narrative`, `-ui`, `-mono`) — layer: design. Phase 1.
 - [x] Exported SVG committed to `docs/diagrams/cms-platform-comparison.svg` before any publish, as the diagram's source of record — layer: docs. Phase 1.
 - [x] Red-pen claim table at `docs/diagrams/redpen-cms-platform-comparison.md`: one row per box, arrow and label, each with evidence and a class (enforced-by-code, measured, convention, roadmap); EDS rows verified against Adobe docs first — layer: docs. Phase 1.
-- [ ] Recommendations brief at `docs/briefs/cms-platform-comparison-recommendations.md`: how to make the transferable-skills case, with the Dice sample recorded as an estimate with its method and limits — layer: docs. Phase 2.
-- [ ] Template note at `docs/briefs/platform-comparison-template.md` recording the layout and the row set, so PIM and DAM versions start from it — layer: docs. Phase 2.
+- [x] Recommendations brief at `docs/briefs/cms-platform-comparison-recommendations.md`: how to make the transferable-skills case, with the Dice sample recorded as an estimate with its method and limits — layer: docs. Phase 2.
+- [x] Template note at `docs/briefs/platform-comparison-template.md` recording the layout and the row set, so PIM and DAM versions start from it — layer: docs. Phase 2.
 
 ## Phases
 
 - **Phase 1: diagram.** Ships the FigJam diagram, the committed SVG and the red-pen table. **Done 2026-11-29.** Board: https://www.figma.com/board/bXispatfQL5t8fQa2LYRiR. Every cell re-checked against vendor docs fetched 2026-11-29 (12 draft claims corrected, Storyblok filled). The SVG is generated from the same cell list with the board's measured geometry, not exported: Figma's export outlines all text (4.1 MB, nothing greppable), and live-text section exports exceed the tool's 48 KB return limit. All 171 cell strings appear in the SVG; the board's text dump matches the cell list. Phase 0 vspec sign-off comes first. **Phase 0 approved 2026-11-29**, as drawn, including the four drawn answers in vspec section 9.
-- **Phase 2: write-up and template.** Ships the recommendations brief and the template note.
+- **Phase 2: write-up and template.** Ships the recommendations brief and the template note. **Done 2026-11-29.**
 
 ## Acceptance Criteria
 
