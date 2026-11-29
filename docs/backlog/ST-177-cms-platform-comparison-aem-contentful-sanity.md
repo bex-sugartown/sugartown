@@ -1,7 +1,7 @@
 ---
 **Epic:** ST-177 — CMS platform comparison: AEM, Contentful, Sanity
 **Issue:** [#177](https://github.com/bex-sugartown/sugartown/issues/177)
-**Status:** In Progress
+**Status:** Done
 **Priority:** High
 **Merge strategy:** (a) Merge-as-you-go — commits land on `main` locally, one CHANGELOG line at the end (changed from (b) at the 2026-11-28 start review, Bex's call: docs-only work, no branch)
 **Aligned:** 2026-11-28
@@ -140,3 +140,50 @@ Not applicable — no shared CSS, token, or multi-page component changes.
 - **Epic template:** `docs/epic-template.md` — complete Doc Type Coverage, Query Layer Checklist, Schema Enum Audit, and Files to Modify at activation time
 - **Prose siblings:** `docs/backlog/SUG-168-article-headless-composable-cms-tradeoffs.md`, `docs/backlog/SUG-233-article-seven-steps-composable-platform.md`
 - **Earlier FigJam work:** `docs/backlog/SUG-194-update-ds-architecture-figjam-diagram.md`
+
+## Close-out review
+
+| **Collaboration** | 2h 03m active across 3 days, 2026-10-21 to 2026-11-29 · 18 messages from Bex · measured 2026-11-29 by `pnpm collab:time 177` |
+
+Close-out steps: 1 committed (`64b48559`, `d0807745`). 1b `pnpm test:smoke` 84 passed, 2026-11-29. 2 N/A, no schema. 3 Visual QA approved by Bex 2026-11-29; design-reviewer table 29 Match, 1 Missing (TO VERIFY tags, removed on purpose once every Storyblok cell was sourced). 4 Chromatic N/A, no CSS, JSX or stories touched. 5 N/A, no data pipeline. 5b PIM and DAM deferred to #279 and #280, both filed with stub docs.
+
+### Acceptance criteria
+
+- [x] FigJam file with six columns and both tables; link in vspec section 10: https://www.figma.com/board/bXispatfQL5t8fQa2LYRiR
+- [x] Every colour and font maps to a Pink Moon light token; mapping in vspec section 10; design reviewer marked token compliance Match.
+- [x] `docs/diagrams/cms-platform-comparison.svg` committed; all 171 cell strings appear in it (script check, 2026-11-29). Generated from the board's cell list and measured geometry, not exported (Phase 1 note says why).
+- [x] `docs/diagrams/redpen-cms-platform-comparison.md`: 132 rows, 0 blank Evidence cells, 0 `roadmap` rows (`redpen_build.py` count; `grep -c '| roadmap |'` returns 0).
+- [x] Every Edge Delivery Services cell cites an aem.live page fetched 2026-11-29 (Experience League's EDS pages now redirect there).
+- [x] The brief states the Dice sample's date, query, count and limits; `grep -oE '[0-9]+ ?%'` on it returns nothing.
+- [x] The template note lists the layout, the 9 "same job" rows and the 4 "differ" rows.
+- [x] No em dashes in either brief; the banned-word grep returns nothing.
+
+### What didn't work
+
+- The vspec and its two companion files went into `docs/drafts/` loose instead of a numbered folder. Bex moved them, the relative stylesheet paths broke, and sign-off took a second round.
+- The epic named EB Garamond and Courier Prime; the site ships Cormorant Garamond, DM Sans and IBM Plex Mono. Caught by reading `tokens.css` before the vspec.
+- 12 cells in the draft were wrong or out of date against vendor docs, including the order of the EDS delivery chain and Sanity's MCP-managed schemas. Caught by the Phase 1 check, as planned.
+- Figma's SVG export outlines all text (4.1 MB) and live-text exports exceed the tool's 48 KB return limit, so the SVG is generated from the cell list instead.
+
+### Follow-ups
+
+| Follow-up | Kind | Where it went |
+|---|---|---|
+| CLAUDE.md header names fonts the site does not ship | workflow-docs | #277 |
+| PIM comparison | implementation | #279 |
+| DAM comparison | implementation | #280 |
+| vspec rules do not allow a vspec in a numbered drafts folder | workflow-docs | #281 |
+| Delete the throwaway probe FigJam file | implementation | declined as an issue: a one-off cleanup Bex does in Figma; steps given in the session |
+| Interview talking points from the brief | implementation | declined here: they belong in the job-search project under its resume rules, and this repo is public |
+
+All four filed issues are set Relates to #177.
+
+### Friction line
+
+Vspec files written loose in `docs/drafts/` instead of a numbered folder; moving them broke the stylesheet paths and cost a second sign-off round. (Second instance of the drafts-folder rule after 2026-11-09; #281 fixes the rule text.)
+
+---
+
+## Post-ship checks
+
+none — nothing in this epic is published or deployed.
