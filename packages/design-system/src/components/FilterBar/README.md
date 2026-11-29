@@ -43,4 +43,4 @@ Extracted from `COMPONENT_CONTRACTS.md` (SUG-21).
 
 ## Pink Moon Direction
 
-Solid surface. Zero radius. Active filter = solid chip. Inactive = outlined. Courier Prime for facet legends.
+Solid surface. Zero radius. Active filter = solid chip. Inactive = outlined. IBM Plex Mono for facet legends.

@@ -10,7 +10,10 @@
 | **Scope** | Design System (Portable, CMS-Agnostic) |
 | **Project ID** | PROJ-003 (Pink Moon Design System) |
 | **Supersedes** | PRD v2.0 (Sanity Claus) |
-| **Last Reviewed** | 2026-04-08 |
+| **Last Reviewed** | 2026-11-29 |
+
+> **v3.0 → v3.1 changes (2026-11-29, #282):**
+> - Typography table (§4) brought in line with the shipped fonts: Cormorant Garamond, DM Sans and IBM Plex Mono replace EB Garamond, Fira Sans and Courier Prime. The switch was made in the Pink Moon manifesto v2 (2026-05-14) and shipped in v0.22.0; this PRD had not followed.
 
 > **v2.0 → v3.0 changes:**
 > - Pink Moon is now the primary design system identity (not a theme variant)
@@ -46,7 +49,7 @@ The aesthetic borrows from:
 - **Academic publishing** — running headers, endnote marks, structured citation systems
 - **Museum exhibition design** — generous white space, deliberate object placement, surfaces that recede
 - **Letterpress printing** — the crispness of type against paper, the discipline of a limited ink palette
-- **Card catalogues** — Courier Prime on index cards, structured metadata in label/value grids
+- **Card catalogues** — monospace type on index cards, structured metadata in label/value grids
 
 ### Default: Light
 
@@ -106,11 +109,11 @@ Component-scoped tokens: `--st-card-border`, `--st-chip-bg`, `--st-button-radius
 
 | Role | Font | Use |
 |------|------|-----|
-| **Narrative / Display** | EB Garamond | h1, h2, hero titles, card titles. 1960s American Caslon revival — hand-lettered character, vintage-modern. |
-| **UI / Body** | Fira Sans | Body text, subtitles, UI prose, labels. 400/500/600/700 weights. |
-| **Catalogue / Metadata / Code** | Courier Prime | Chips, eyebrows, metadata labels, section headers, call numbers, hero meta, colophon, code blocks, inline code. Typewriter/catalogue feel throughout — one monospace voice, not two. |
+| **Narrative / Display** | Cormorant Garamond (`--st-font-family-narrative`) | h1, h2, hero titles, card titles. Editorial weight and a strong italic register. |
+| **UI / Body** | DM Sans (`--st-font-family-ui`) | Body text, subtitles, UI prose, labels. 400/500/600/700 weights. |
+| **Catalogue / Metadata / Code** | IBM Plex Mono (`--st-font-family-mono`) | Chips, eyebrows, metadata labels, section headers, call numbers, hero meta, colophon, code blocks, inline code. Typewriter/catalogue feel throughout — one monospace voice, not two. |
 
-> **Fira Code removed.** The site's code blocks are illustrative (short snippets, GROQ examples, CLI commands), not dense programming. Programming ligatures don't justify a second monospace font. Courier Prime provides typographic consistency across all monospaced surfaces.
+> **Fira Code removed.** The site's code blocks are illustrative (short snippets, GROQ examples, CLI commands), not dense programming. Programming ligatures don't justify a second monospace font. IBM Plex Mono provides typographic consistency across all monospaced surfaces.
 
 ### Type Scale (Restricted)
 
@@ -222,7 +225,7 @@ The spacing system for detail pages (articles, nodes, case studies) follows five
 | Page | Status | Contents |
 |------|--------|----------|
 | Colors | Shipped | Full palette swatches: pink, maroon, seafoam, lime, midnight, charcoal, softgrey, neutral. Tier 1 primitives + Tier 2 semantic mappings. |
-| Typefaces | Shipped | EB Garamond, Fira Sans, Courier Prime specimens. Weight/size scale. |
+| Typefaces | Shipped | Cormorant Garamond, DM Sans, IBM Plex Mono specimens. Weight/size scale. |
 | Spacing | **Tokens shipped (SUG-53)** | 8-point mechanical scale + 7 semantic spacing tokens. Section Spacing Framework (parent-owns-gap, flex child width contract, component margin zero). Storybook reference page still pending. |
 | Layout | **Framework shipped (SUG-53)** | Detail page flex-column layout with gap-based spacing. Catch-all child containment. Boundary element pattern. Storybook reference page still pending. |
 | Overlays | **Planned** | Image treatment presets (duotone standard/featured/subtle/extreme, greyscale, dark-scrim, color, none). Live previews with sample photography. |
@@ -233,12 +236,12 @@ The spacing system for detail pages (articles, nodes, case studies) follows five
 |-----------|--------|---------------------|
 | Accordion | Shipped | Zero radius, visible border, pink caret accent |
 | Blockquote | Shipped | Solid bg, pink left-border, zero radius |
-| Button | Shipped — **redesign pending** | "Due Date Slip" style: Courier Prime UC, hot solid fill (pink/lime), neutral grey tertiary. Dark 3px top-edge stripe on primary/secondary. Zero radius. Hover: lift + shadow. |
+| Button | Shipped — **redesign pending** | "Due Date Slip" style: IBM Plex Mono UC, hot solid fill (pink/lime), neutral grey tertiary. Dark 3px top-edge stripe on primary/secondary. Zero radius. Hover: lift + shadow. |
 | Callout | Shipped | Solid bg, variant-coloured left border, zero radius |
 | Card | Shipped | Solid surface, visible border, zero radius. Hover: lift + pink border |
-| Chip | Shipped | Production `color-mix()` system. Courier Prime. Zero radius. |
-| Citation | Shipped | Courier Prime superscript numerals, pink accent |
-| CodeBlock | Shipped | Solid dark surface, Courier Prime, branded syntax colours |
+| Chip | Shipped | Production `color-mix()` system. IBM Plex Mono. Zero radius. |
+| Citation | Shipped | IBM Plex Mono superscript numerals, pink accent |
+| CodeBlock | Shipped | Solid dark surface, IBM Plex Mono, branded syntax colours |
 | ContentNav | Shipped | Prev/next navigation pattern |
 | FilterBar | Shipped | Solid surface, active = solid chip |
 | Media | Shipped | Caption below, zero radius, duotone presets |
@@ -306,7 +309,7 @@ sugartown/
 
 The button is the most visible departure from the v2.0 design. It replaces the current solid-fill-with-glow pattern with a library-pastiche "due date slip" metaphor: a coloured card with a dark top-edge stripe, like an ink stamp on a checkout card.
 
-**Typography:** Courier Prime, uppercase, 0.72rem, 400 weight, 0.06em letter-spacing.
+**Typography:** IBM Plex Mono, uppercase, 0.72rem, 400 weight, 0.06em letter-spacing.
 
 | Variant | Fill | Text | Top Stripe (3px) | Dark Mode Adaptation |
 |---------|------|------|-------------------|---------------------|
@@ -526,7 +529,7 @@ Callout status colours (generic), table zebra striping (no brand character), acc
 ### Phase 2: Token Convergence
 - Reconcile Pink Moon Light ↔ Light Classic differences
 - Default mode flip to Pink Moon Light
-- EB Garamond + Courier Prime wired into token files
+- EB Garamond + Courier Prime wired into token files (later replaced by Cormorant Garamond, DM Sans and IBM Plex Mono, see v3.1)
 
 ### Phase 3: Component Adaptation
 - Card, Chip, MetadataCard, Colophon (High)

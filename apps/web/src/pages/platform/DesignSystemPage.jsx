@@ -25,7 +25,7 @@ const ARTIFACTS = [
   {
     eyebrow: 'PRD',
     title: 'Design System PRD',
-    body: 'Pink Moon v3.0 — sharp surfaces, hot colour signal, EB Garamond headings, zero radius.',
+    body: 'Pink Moon v3.0: sharp surfaces, hot colour signal, Cormorant Garamond headings, zero radius.',
     href: 'https://github.com/bex-sugartown/sugartown/blob/main/docs/briefs/design-system/PROJ-003-design-system-prd.md',
   },
   {

@@ -3,7 +3,7 @@
 ### *A Working Philosophy for Sugartown's Visual Identity*
 
 **Status:** Active — revised 2026-05-14 (v2)
-**Companion:** [Anti-Slop Manifesto](./ai-slop-manifesto.md) · [PRD v3.0](./design-system-prd.md)
+**Companion:** [Anti-Slop Manifesto](./ai-slop-manifesto.md) · [PRD v3.0](./PROJ-003-design-system-prd.md)
 **Reference:** `AB-001_ledger_tradition_v2.html` · `SUG-78-ledger-tradition-mock.html`
 
 ---
