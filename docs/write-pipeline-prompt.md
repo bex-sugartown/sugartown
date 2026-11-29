@@ -390,8 +390,9 @@ disclosure laws).
 `aiDisclosure`/the callout, which records authorship in prose.
 
 **Images:** any images included require:
-- Descriptive `alt` text that conveys meaning, not just decoration (WCAG 2.1 AA)
-- If AI-generated: the `alt` or `caption` must name the generation tool
+- Descriptive `alt` text that conveys meaning, not just decoration (WCAG 2.1 AA), 125 characters or fewer
+- A `caption`, 200 characters or fewer, on every image type that has the field. It says what the image is doing in the piece. It does not repeat the alt text.
+- If AI-generated: the alt text says so and the caption names the generation tool (`docs/ai/ai-generated-images.md` §Alt text and caption)
 
 **The disclosure is not a weakness.** Per the ethics doc: "Credit your tools like you'd
 credit a co-author." The Sugartown brand is transparent about AI collaboration by design.

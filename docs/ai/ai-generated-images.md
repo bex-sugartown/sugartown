@@ -19,6 +19,18 @@
 2. Ask a Claude session to stamp the image so the label also travels with the file. Steps: `docs/workflows/ai-image-provenance.md`. It can suggest the tool from the source file's own metadata (`stamp.py --detect`), and you confirm it.
 3. A flagged image shows an "AI-generated" label on the page and in the lightbox. Keep diagram legends out of the label's corner: `docs/diagrams/README.md` rule 4.
 
+## Alt text and caption
+
+**Every image has alt text and a caption, and the caption is not a copy of the alt text.** Limits come from the Studio schema (`apps/studio/schemas/objects/richImage.ts`, `galleryImage.ts`).
+
+| Field | Limit | What it says | For |
+|---|---|---|---|
+| Alt text | 125 characters (soft) | What is visible. On a flagged image, also that it is AI-generated. | Readers who cannot see the image |
+| Caption | 200 characters | What the image is doing in the piece. On a flagged image, also which tool made it. | Readers who can |
+| Credit, if used | 100 characters | Attribution | Everyone |
+
+The schema leaves the caption optional; this rule makes it required. Image types with no caption field (a hero background, a card thumbnail, a share image) need alt text only. No check enforces the caption yet (#284).
+
 ## Where this fits
 
 Public principle: Principle 13 in `docs/briefs/ai-ethics-and-operations.md` (also on the `/ai-ethics` page). Studio field: `apps/studio/schemas/objects/aiImageFields.ts`.
