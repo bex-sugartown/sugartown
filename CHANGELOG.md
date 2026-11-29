@@ -12,6 +12,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #282: the /platform design system card names Cormorant Garamond instead of EB Garamond (and loses its em dash); PRD v3.1, the FilterBar README and code fallbacks name the shipped fonts, and the manifesto's broken links are fixed. (checked live on local /platform/design-system)
 - #281: a vspec now lives in a numbered drafts folder with its Before images and contrast sidecar; the vspec rules give the relative paths for each depth, and new epics, the design reviewer and close-out step 6b use the folder. (ST-279 stub passes check-epic-doc; the ST-177 sidecar is found in its folder)
 - #277: the CLAUDE.md header names the fonts the site ships (Cormorant Garamond, DM Sans, IBM Plex Mono) with their tokens, instead of EB Garamond and Courier Prime. (3 of 3 tokens resolve in both tokens.css copies)
 - ST-177: a CMS comparison of AEM Cloud Service (traditional, headless, Edge Delivery Services), Contentful, Storyblok and Sanity, as a Pink Moon FigJam board with its SVG source, a sourced claim table, a recommendations brief and a reusable layout for PIM and DAM; not published. (132 claim rows, each sourced to vendor docs fetched 2026-11-29)
