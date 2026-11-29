@@ -136,6 +136,6 @@ A vspec line promised no new class for the list column header without checking t
 
 ## Post-ship checks
 
-- [ ] Chromatic: run at the ship step, approve the three new stories and the toolbar change (`<!-- Chromatic: pending -->` above): person approves in Chromatic
-- [ ] Live sort: on production `/library?contentType=node`, choose Updated and confirm the order changes and the URL carries `?sort=updated`: `curl -s https://sugartown.io/library` cannot show it, so person
-- [ ] Case study dates: production `/case-studies` cards show "PUB" dates (they showed none before): person
+- [x] 2026-11-29: Chromatic: run at the ship step (build 122, approved by Bex), approve the three new stories and the toolbar change (`<!-- Chromatic: pending -->` above): person approves in Chromatic
+- [x] 2026-11-29 (browser, not curl): Live sort: on production `/library?contentType=node`, choose Updated and confirm the order changes and the URL carries `?sort=updated`: `curl -s https://sugartown.io/library` cannot show it, so person
+- [x] 2026-11-29 (browser): Case study dates: production `/case-studies` cards show "PUB" dates (they showed none before): person
