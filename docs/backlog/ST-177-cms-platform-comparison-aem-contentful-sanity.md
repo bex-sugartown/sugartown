@@ -86,7 +86,7 @@ Not applicable, no content piece.
 
 ## Phases
 
-- **Phase 1: diagram.** Ships the FigJam diagram, the committed SVG and the red-pen table. Phase 0 vspec sign-off comes first.
+- **Phase 1: diagram.** Ships the FigJam diagram, the committed SVG and the red-pen table. Phase 0 vspec sign-off comes first. **Phase 0 approved 2026-11-29**, as drawn, including the four drawn answers in vspec section 9.
 - **Phase 2: write-up and template.** Ships the recommendations brief and the template note.
 
 ## Acceptance Criteria
