@@ -5,8 +5,9 @@
 >
 > **Pink Moon is the canonical design system identity.** PRD v3.0:
 > `docs/briefs/design-system/PROJ-003-design-system-prd.md`. Visual direction: sharp
-> neutral surfaces, hot colour signal, EB Garamond headings,
-> Courier Prime metadata, zero/minimal radius. Default mode: light.
+> neutral surfaces, hot colour signal, Cormorant Garamond headings, DM Sans body,
+> IBM Plex Mono metadata (`--st-font-family-narrative`, `-ui`, `-mono` in `tokens.css`),
+> zero/minimal radius. Default mode: light.
 >
 > **Tier 1 gates stop and ask.** Sections below carry the label inline; the closed list and
 > the full tier model live in `docs/conventions/human-gate-conventions.md`.
