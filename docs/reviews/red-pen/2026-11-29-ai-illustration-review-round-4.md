@@ -131,4 +131,23 @@ The findings table was rebuilt around these. Three notes were checked against th
 
 ## Gate 2 application log
 
-2026-11-29: Bex approved all 11 rows, then added row 12 through `AskUserQuestion` (row 10 modified per the Feedback log). **Not applied in this session.** The task that started this session forbade editing `build.mjs`, writing to Sanity, publishing and committing. The approved rows go back to the session that owns the #116 draft, to apply in `build.mjs` as the next working-draft round. Gate 2 entries (block keys, old → new, the `export:draft check` result) are appended here when that happens.
+2026-11-29: Bex approved all 11 rows, then added row 12 through `AskUserQuestion` (row 10 modified per the Feedback log). **Not applied in the review session.** The task that started it forbade editing `build.mjs`, writing to Sanity, publishing and committing. The approved rows went back to the session that owns the #116 draft.
+
+2026-11-29, applied to the working draft (`docs/drafts/ST-116-ai-illustration-review/build.mjs`, rebuilt; round 3 copy saved as a scratchpad backup):
+
+| Row | Applied |
+|---|---|
+| 1 | Title and hero heading: "AI Illustration Review: The Node That Audited Itself" |
+| 2 | The three questions lead each bullet in "How were they sourced?" |
+| 3 | "So, can they ship?" and its ✅ overclaim removed. New "What does a pass look like?" with a per-image At audit / Now table and a "Not there yet" list. |
+| 4 | Subtitle and TL;DR as approved, verbatim (TL;DR 4 sentences, 74 words with the label) |
+| 5 | Cast list and Chorus line cut. Claude narrates as "I"; "we" is explained once as the Agentic Caucus. ChatGPT and Bex keep labelled lines. |
+| 6 | Order: What are the guardrails? → How were they sourced? → What did the audit find? → What worked, and what did not? → What does a pass look like? → What is next? (row 6's audit section is two headings; flagged in the draft's open questions) |
+| 7 | One "What are the guardrails?" section: Required rules in a Markdown code block, an "Added after the audit" list, then the five-row gate with the fifth row marked |
+| 8 | Redaction told twice instead of three times (correction paragraph kept; verdict-table note and the paragraph after the table cut). Row 8 asked for a one-line pointer in the table; the table was replaced by row 9's, so the pointer went with it. |
+| 9 | Verdict table moved to "What does a pass look like?", At audit / Now |
+| 10 | "What is next?" carries takeaways 1, 2 and 7 (#285 re-audit on rule change, #284 image check in `validate:content`) |
+| 11 | Scold kept at "Nobody ran it.", "We counted.", "Mine is visible.", "We will check."; one narrator line owns that a model wrote the ✅ grades |
+| 12 | **Not applied.** Waits on the post-mortem output. |
+
+Also changed, not a round 4 row: the excerpt, to match the new title. Flagged in the draft's open questions. Prose is 1,126 words (from `bodyWords` in the render script). No em dashes or banned vocabulary in the body text. Sanity is untouched and the node stays unpublished, so `pnpm export:draft check` was not run: it compares the draft with live Sanity and would report the whole rewrite as a difference.
