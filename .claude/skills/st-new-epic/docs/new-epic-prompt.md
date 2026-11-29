@@ -162,7 +162,7 @@ decoupled from merge strategy — SUG-100 S9, `/mini-release` retired 2026-08-19
 **Priority:** {emoji} {label}
 **Merge strategy:** ({a or b}) {strategy label}
 **Visual:** {yes or no, from Step 0 Question 3}
-{If yes: **Vspec:** `docs/drafts/ST-{n}-{kebab-name}.vspec.html`}
+{If yes: **Vspec:** `docs/drafts/ST-{n}/ST-{n}-{kebab-name}.vspec.html`}
 ---
 
 # ST-{n} — {Epic name}

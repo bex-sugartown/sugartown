@@ -22,7 +22,8 @@ component" or "review ProjectDetailPage". Resolve it to its files:
   / `*.module.css` it consumes.
 - JSX: the component or page file under `apps/web/src/`.
 - The Phase 0 vspec, if one exists, at `docs/drafts/SUG-{N}-*.vspec.html` (epics created in Linear)
-  or `docs/drafts/ST-{n}-*.vspec.html` (epics created from a GitHub issue). Check both.
+  or `docs/drafts/ST-{n}-*.vspec.html` (epics created from a GitHub issue), or inside a folder
+  named for the epic, `docs/drafts/ST-{n}/` or `docs/drafts/SUG-{N}/`. Check all of them.
 - The token source of truth: `apps/web/src/design-system/styles/tokens.css`.
 
 If you cannot locate a file, say so plainly and review what you can. Do not

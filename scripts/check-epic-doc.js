@@ -179,7 +179,7 @@ export function checkEpicDoc(docText, templatePath = DEFAULT_TEMPLATE, stage = '
   const visual = docText.match(VISUAL_LINE)
   if (!visual) gaps.push('missing header line: **Visual:** yes | no')
   else if (visual[1].toLowerCase() === 'yes' && !VSPEC_PATH.test(docText)) {
-    gaps.push('**Visual:** yes, but no vspec path (docs/drafts/{ID}-{slug}.vspec.html) is named')
+    gaps.push('**Visual:** yes, but no vspec path (docs/drafts/{ID}/{ID}-{slug}.vspec.html) is named')
   }
   return gaps
 }

@@ -88,8 +88,17 @@ A text pair under 4.5:1 is fixed before sign-off, not noted. (ST-202: pass and f
 
 | Stage | Location |
 |---|---|
-| While the epic runs | `docs/drafts/ST-{N}-{slug}.vspec.html` (gitignored, local) |
-| Before images | beside it in `docs/drafts/` |
-| After close-out | copied to `docs/shipped/ST-{N}-{slug}.vspec.html`, committed with the step 6 doc move (`CLAUDE.md` §Epic close-out sequence, step 6b) |
+| While the epic runs | `docs/drafts/ST-{N}/ST-{N}-{slug}.vspec.html` (gitignored, local) |
+| Before images, contrast sidecar | beside it in `docs/drafts/ST-{N}/` |
+| After close-out | copied to `docs/shipped/ST-{N}-{slug}.vspec.html`, with its Before images, committed with the step 6 doc move (`CLAUDE.md` §Epic close-out sequence, step 6b) |
+
+**A vspec has companion files, so it lives in a folder named for the epic** (the multi-file drafts rule). A vspec with no companion file may sit loose at `docs/drafts/ST-{N}-{slug}.vspec.html`. The template's stylesheet and script paths depend on depth:
+
+| Where the vspec sits | Stylesheets and tokens | Base stylesheet and toggle script |
+|---|---|---|
+| `docs/drafts/ST-{N}/` (folder) | `../../../apps/web/src/design-system/styles/` | `../../conventions/` |
+| `docs/drafts/` (loose) or `docs/shipped/` | `../../apps/web/src/design-system/styles/` | `../conventions/` |
+
+Change the paths when the vspec moves, including the copy to `docs/shipped/`. (ST-177: the vspec stopped rendering when it moved into its folder.)
 
 The template itself lives in `docs/conventions/` because that folder is tracked.
