@@ -75,3 +75,12 @@ test('new: the committed template gets its FILL stamp cells filled', () => {
   assert.equal(stampValue(h, 'Sanity document'), 'not created')
   assert.doesNotMatch(h, /<link |<script src=/)
 })
+
+test('a code block renders its text, so a check can compare it', () => {
+  const d = { ...doc, sections: [{ _key: 's1', _type: 'textSection', content: [
+    { _key: 'c1', _type: 'code', language: 'markdown', filename: 'rules.md', code: '## Rules\n- one' },
+  ] }] }
+  const h = html(d)
+  assert.ok(h.includes('<pre>## Rules\n- one</pre>'))
+  assert.ok(!h.includes('not rendered'))
+})

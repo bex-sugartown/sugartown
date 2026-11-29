@@ -57,6 +57,8 @@ export function portableText(blocks = []) {
         })
         .join('')
       h += `<p class="draftMarker">tableBlock · ${esc(b._key)}</p><table>${rows}</table>`
+    } else if (b._type === 'code') {
+      h += `<p class="draftMarker">code · ${esc(b.language || 'text')}${b.filename ? ' · ' + esc(b.filename) : ''}</p><pre>${esc(b.code || '')}</pre>`
     } else {
       h += `<p class="draftMarker">[${esc(b._type)} ${esc(b._key)} not rendered]</p>`
     }
