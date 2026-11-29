@@ -113,9 +113,9 @@
   },
   "font": {
     "family": {
-      "narrative": "Playfair Display, serif",
-      "ui":        "Fira Sans, sans-serif",
-      "mono":      "Menlo, Monaco, Consolas, monospace"
+      "narrative": "Cormorant Garamond, serif",
+      "ui":        "DM Sans, sans-serif",
+      "mono":      "IBM Plex Mono, monospace"
     },
     "size": {
       "xs":      "0.75rem",

@@ -678,7 +678,7 @@ function MermaidDiagram({ code, direction, caption, sectionId, className, _key }
           'elk.edgeRouting': 'ORTHOGONAL',
         },
         themeVariables: {
-          fontFamily: token('--st-font-family-ui', 'Fira Sans, system-ui, sans-serif'),
+          fontFamily: token('--st-font-family-ui', 'DM Sans, system-ui, sans-serif'),
           primaryColor:       palette.nodeBg,
           primaryBorderColor: palette.nodeBorder,
           primaryTextColor:   palette.nodeText,
