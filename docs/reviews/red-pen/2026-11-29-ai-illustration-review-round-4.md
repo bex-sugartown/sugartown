@@ -148,6 +148,6 @@ The findings table was rebuilt around these. Three notes were checked against th
 | 9 | Verdict table moved to "What does a pass look like?", At audit / Now |
 | 10 | "What is next?" carries takeaways 1, 2 and 7 (#285 re-audit on rule change, #284 image check in `validate:content`) |
 | 11 | Scold kept at "Nobody ran it.", "We counted.", "Mine is visible.", "We will check."; one narrator line owns that a model wrote the ✅ grades |
-| 12 | **Not applied.** Waits on the post-mortem output. |
+| 12 | Applied second, after the post-mortem landed: new "How did we get here?" section before "What is next?", facts only from `docs/reviews/post-mortem/2026-11-29-ai-illustration-review-node.md`. Swearing kept to Bex's two quoted lines plus one "hell" in the narrator's voice; neither style guide rules on it, so it is flagged in the draft's open questions. Prose is now 1,427 words. |
 
-Also changed, not a round 4 row: the excerpt, to match the new title. Flagged in the draft's open questions. Prose is 1,126 words (from `bodyWords` in the render script). No em dashes or banned vocabulary in the body text. Sanity is untouched and the node stays unpublished, so `pnpm export:draft check` was not run: it compares the draft with live Sanity and would report the whole rewrite as a difference.
+Also changed, not a round 4 row: the excerpt, to match the new title. Flagged in the draft's open questions. Prose was 1,126 words before row 12 (from `bodyWords` in the render script). No em dashes or banned vocabulary in the body text. Sanity is untouched and the node stays unpublished, so `pnpm export:draft check` was not run: it compares the draft with live Sanity and would report the whole rewrite as a difference.
