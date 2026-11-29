@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en" data-theme="light-pink-moon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ST-177 vspec: CMS platform comparison</title>
+<link rel="stylesheet" href="../../apps/web/src/design-system/styles/tokens.css">
+<link rel="stylesheet" href="../../apps/web/src/design-system/styles/theme.pink-moon.css">
+<link rel="stylesheet" href="../conventions/doc-base.css">
+<style>
+:root{--doc-max-width:1240px;--doc-line-height:1.5;--doc-h1-gap:var(--st-space-1);--doc-p-gap:var(--st-space-2)}
+h2{font-size:var(--st-font-size-xl);margin:var(--st-space-8) 0 var(--st-space-2);padding-top:var(--st-space-5);border-top:1px solid var(--st-color-rule-accent)}
+.vspecNote{background:var(--st-color-bg-surface);border:1px solid var(--st-color-border-strong);padding:var(--st-space-3) var(--st-space-4);margin:var(--st-space-4) 0;font-size:var(--st-font-size-sm)}
+.vspecTag{display:inline-block;font-family:var(--st-font-family-mono);font-size:var(--st-font-size-2xs);font-weight:var(--st-font-weight-medium);padding:0 var(--st-space-1);border:1px solid var(--st-color-border-strong);color:var(--st-color-text-default);background:var(--st-color-bg-surface-strong);white-space:nowrap}
+.vspecTagAfter{border-color:var(--st-color-brand-primary);color:var(--st-color-text-brand)}
+.vspecTagAnalogy{border-color:var(--st-color-text-brand);color:var(--st-color-text-brand);background:transparent}
+.vspecTagUnverified{border-color:var(--st-color-rule-accent);color:var(--st-color-text-muted);background:transparent}
+.vspecPair{display:grid;grid-template-columns:1fr 1fr;gap:var(--st-space-4)}
+@media (max-width:768px){.vspecPair{grid-template-columns:1fr}}
+.vspecFrame{border:1px solid var(--st-color-border-default);background:var(--st-color-bg-surface);padding:var(--st-space-3);font-size:var(--st-font-size-sm)}
+.vspecFrameWide{overflow-x:auto}
+.vspecCaption{font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs);color:var(--st-color-text-muted);margin-top:var(--st-space-2)}
+.vspecChecklist{list-style:none;padding:0;margin:var(--st-space-2) 0}
+.vspecChecklist li{padding:var(--st-space-1) 0}
+/* Prototype of the FigJam board. Pinned to light: the board is Pink Moon light only. */
+.vspecBoard{min-width:1180px;background:var(--st-color-bg-canvas);color:var(--st-color-text-default);padding:var(--st-space-5);font-family:var(--st-font-family-ui);font-size:var(--st-font-size-xs)}
+.vspecBoardTitle{font-family:var(--st-font-family-narrative);font-weight:var(--st-font-weight-semibold);font-size:var(--st-font-size-2xl);line-height:1.1}
+.vspecBoardMeta,.vspecColSub,.vspecFootnote,.vspecThSub{font-family:var(--st-font-family-mono);color:var(--st-color-text-muted);font-size:var(--st-font-size-2xs)}
+.vspecSection{margin-top:var(--st-space-6);padding:var(--st-space-4);border:1px solid var(--st-color-rule-accent);background:var(--st-color-bg-canvas)}
+.vspecSectionTitle{font-family:var(--st-font-family-narrative);font-weight:var(--st-font-weight-semibold);font-size:var(--st-font-size-xl);color:var(--st-color-text-brand);margin-bottom:var(--st-space-3)}
+.vspecTree{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--st-space-3)}
+.vspecColHead{text-align:center;padding-bottom:var(--st-space-2);border-bottom:2px solid var(--st-color-border-strong)}
+.vspecColName{font-family:var(--st-font-family-narrative);font-weight:var(--st-font-weight-semibold);font-size:var(--st-font-size-md)}
+.vspecLane{font-family:var(--st-font-family-mono);font-weight:var(--st-font-weight-medium);font-size:var(--st-font-size-2xs);color:var(--st-color-text-brand);margin:var(--st-space-3) 0 var(--st-space-1)}
+.vspecBox{background:var(--st-color-bg-surface);border:1px solid var(--st-color-rule-accent);padding:var(--st-space-2);margin-bottom:var(--st-space-2)}
+.vspecBoxVendor{border:2px solid var(--st-color-pink)}
+.vspecBoxYou{border:2px solid var(--st-color-text-default)}
+.vspecBoxTitle{font-weight:var(--st-font-weight-semibold)}
+.vspecVisitors{text-align:center;margin-top:var(--st-space-3);padding:var(--st-space-2);border-top:2px solid var(--st-color-border-strong);font-weight:var(--st-font-weight-semibold)}
+.vspecLegend{font-family:var(--st-font-family-mono);font-size:var(--st-font-size-2xs);color:var(--st-color-text-muted);margin-top:var(--st-space-3)}
+.vspecLegendKey{display:inline-block;width:14px;height:14px;padding:0;margin:0 var(--st-space-1) 0 var(--st-space-3);vertical-align:middle}
+.vspecTable{width:100%;border-collapse:collapse;font-size:var(--st-font-size-xs)}
+.vspecTable th,.vspecTable td{border:1px solid var(--st-color-rule-accent);padding:var(--st-space-2);vertical-align:top;text-align:left}
+.vspecTable thead th{background:var(--st-table-header-bg-accent);color:var(--st-table-header-color-accent);font-family:var(--st-font-family-mono);font-weight:var(--st-font-weight-medium)}
+.vspecTable thead .vspecThSub{color:var(--st-table-header-color-accent)}
+.vspecTable td{background:var(--st-color-bg-surface)}
+.vspecRowLabel{background:var(--st-color-bg-tertiary);font-family:var(--st-font-family-ui);font-weight:var(--st-font-weight-semibold);width:150px}
+.vspecFootnote{margin-top:var(--st-space-4)}
+</style>
+</head>
+<body>
+<main>
+<button class="docThemeToggle" id="themeToggle" aria-pressed="false">Switch to dark view</button>
+<h1>ST-177 · CMS platform comparison: AEM, Contentful, Storyblok, Sanity</h1>
+<p>Issue #177. Phase 0 visual spec for a FigJam board, not a site page. Nothing ships to <code>apps/web</code>, so every class here is vspec-only. Values are tokens; FigJam takes the hex each token resolves to (section 10).</p>
+<div class="vspecNote"><strong>Status:</strong> Phase 0 approved by Bex 2026-11-29, as drawn. No FigJam build starts until the Phase 0 boxes are ticked. Cell text is the 2026-10-21 draft, unchecked: Phase 1 verifies every cell against vendor docs for the red-pen table, so wording may change after sign-off (decided 2026-11-28). Open decisions are in section 9.</div>
+
+<h2>1. Interactive prototype</h2>
+<p>The whole board as FigJam will lay it out, in three FigJam sections. The board is Pink Moon light only, so the prototype stays light when the page toggles to dark; the toggle only re-themes this document. No interaction trigger fires, so there is no script beyond the toggle.</p>
+
+<div class="vspecFrame vspecFrameWide">
+<div class="vspecBoard" data-theme="light-pink-moon" data-cell="board">
+  <div class="vspecBoardTitle">Content management: one job, six implementations</div>
+  <div class="vspecBoardMeta">CMS comparison · draft · claims not yet red-penned</div>
+  <section class="vspecSection" data-cell="tree">
+    <div class="vspecSectionTitle">1 · One job, six implementations</div>
+    <div class="vspecTree"><div class="vspecCol"><div class="vspecColHead"><div class="vspecColName">AEM Cloud Service</div><div class="vspecColSub">traditional, Adobe renders pages</div></div><div class="vspecLane">CONTENT AUTHORING</div><div class="vspecBox "><div class="vspecBoxTitle">Templates + components</div><div class="vspecBoxText">Editable templates, Core and custom components (HTL), page-based content tree</div></div><div class="vspecBox "><div class="vspecBoxTitle">Page Editor</div><div class="vspecBoxText">WYSIWYG authoring on the page; templates limit what is allowed</div></div><div class="vspecLane">EXPERIENCE DELIVERY</div><div class="vspecBox vspecBoxVendor"><div class="vspecBoxTitle">AEM Publish tier + Dispatcher</div><div class="vspecBoxText">renders HTML</div></div><div class="vspecBox vspecBoxVendor"><div class="vspecBoxTitle">Adobe CDN</div></div><div class="vspecBox vspecBoxVendor"><div class="vspecBoxTitle">Web page to visitor</div><div class="vspecBoxText">no separate frontend host</div></div></div><div class="vspecCol"><div class="vspecColHead"><div class="vspecColName">AEM Cloud Service</div><div class="vspecColSub">headless, API-first</div></div><div class="vspecLane">CONTENT AUTHORING</div><div class="vspecBox "><div class="vspecBoxTitle">Content Fragment Models</div><div class="vspecBoxText">Model and data types, variations, references, exposed as GraphQL</div></div><div class="vspecBox "><div class="vspecBoxTitle">Universal Editor / Page Editor</div><div class="vspecBoxText">Visual, in-context editing</div></div><div class="vspecLane">EXPERIENCE DELIVERY</div><div class="vspecBox vspecBoxVendor"><div class="vspecBoxTitle">AEM Publish tier + Dispatcher</div><div class="vspecBoxText">auto-scaled</div></div><div class="vspecBox vspecBoxVendor"><div class="vspecBoxTitle">Adobe CDN</div></div><div class="vspecBox vspecBoxYou"><div class="vspecBoxTitle">Your frontend (SPA / SSR)</div><div class="vspecBoxText">fetches persisted GraphQL queries</div></div></div><div class="vspecCol"><div class="vspecColHead"><div class="vspecColName">AEM Cloud Service</div><div class="vspecColSub">Edge Delivery Services</div></div><div class="vspecLane">CONTENT AUTHORING</div><div class="vspecBox "><div class="vspecBoxTitle">Blocks + documents</div><div class="vspecBoxText">Content in Word, Google Docs or DA.live; block code in GitHub</div></div><div class="vspecBox "><div class="vspecBoxTitle">Sidekick + Universal Editor</div><div class="vspecBoxText">Preview and publish from Sidekick</div></div><div class="vspecLane">EXPERIENCE DELIVERY</div><div class="vspecBox vspecBoxVendor"><div class="vspecBoxTitle">Edge compute</div><div class="vspecBoxText">serves pages at the edge</div></div><div class="vspecBox vspecBoxVendor"><div class="vspecBoxTitle">CDN</div></div><div class="vspecBox vspecBoxVendor"><div class="vspecBoxTitle">Web page to visitor</div><div class="vspecBoxText">block code from your GitHub repo</div></div></div><div class="vspecCol"><div class="vspecColHead"><div class="vspecColName">Contentful</div><div class="vspecColSub">example implementation</div></div><div class="vspecLane">CONTENT AUTHORING</div><div class="vspecBox "><div class="vspecBoxTitle">Content types</div><div class="vspecBoxText">Fields, validations, links between entries, locales</div></div><div class="vspecBox "><div class="vspecBoxTitle">Web app editor + Live Preview</div><div class="vspecBoxText">Form-based entry editor, roles, releases</div></div><div class="vspecLane">EXPERIENCE DELIVERY</div><div class="vspecBox vspecBoxVendor"><div class="vspecBoxTitle">Content Delivery API</div><div class="vspecBoxText">REST + GraphQL</div></div><div class="vspecBox vspecBoxVendor"><div class="vspecBoxTitle">Contentful CDN</div></div><div class="vspecBox vspecBoxYou"><div class="vspecBoxTitle">Your frontend</div><div class="vspecBoxText">fetches by API; webhooks trigger rebuilds</div></div></div><div class="vspecCol"><div class="vspecColHead"><div class="vspecColName">Storyblok</div><div class="vspecColSub">example implementation</div></div><div class="vspecLane">CONTENT AUTHORING</div><div class="vspecBox "><div class="vspecBoxTitle">Components + content types</div><div class="vspecBoxText"><span class="vspecTag vspecTagUnverified">TO VERIFY</span></div></div><div class="vspecBox "><div class="vspecBoxTitle">Visual Editor</div><div class="vspecBoxText"><span class="vspecTag vspecTagUnverified">TO VERIFY</span></div></div><div class="vspecLane">EXPERIENCE DELIVERY</div><div class="vspecBox vspecBoxVendor"><div class="vspecBoxTitle">Content Delivery API</div><div class="vspecBoxText"><span class="vspecTag vspecTagUnverified">TO VERIFY</span></div></div><div class="vspecBox vspecBoxVendor"><div class="vspecBoxTitle">CDN</div><div class="vspecBoxText"><span class="vspecTag vspecTagUnverified">TO VERIFY</span></div></div><div class="vspecBox vspecBoxYou"><div class="vspecBoxTitle">Your frontend</div><div class="vspecBoxText"><span class="vspecTag vspecTagUnverified">TO VERIFY</span></div></div></div><div class="vspecCol"><div class="vspecColHead"><div class="vspecColName">Sanity</div><div class="vspecColSub">example implementation</div></div><div class="vspecLane">CONTENT AUTHORING</div><div class="vspecBox "><div class="vspecBoxTitle">Schema as code</div><div class="vspecBoxText">Document and object types, references, Portable Text, TypeScript in your repo</div></div><div class="vspecBox "><div class="vspecBoxTitle">Sanity Studio + Presentation</div><div class="vspecBoxText">React app you configure, real-time collaboration</div></div><div class="vspecLane">EXPERIENCE DELIVERY</div><div class="vspecBox vspecBoxVendor"><div class="vspecBoxTitle">Content Lake API</div><div class="vspecBoxText">GROQ + GraphQL</div></div><div class="vspecBox vspecBoxVendor"><div class="vspecBoxTitle">Sanity API CDN</div></div><div class="vspecBox vspecBoxYou"><div class="vspecBoxTitle">Your frontend</div><div class="vspecBoxText">queries live or on rebuild; webhooks</div></div></div></div>
+    <div class="vspecVisitors">Site visitors</div>
+    <div class="vspecLegend"><span class="vspecBox vspecBoxVendor vspecLegendKey"></span> Run by the platform vendor <span class="vspecBox vspecBoxYou vspecLegendKey"></span> Run by you or your agency <span class="vspecBox vspecLegendKey"></span> Authoring (both)</div>
+  </section>
+  <section class="vspecSection">
+    <div class="vspecSectionTitle">2 · Same job, different name</div>
+    <div class="vspecTableWrap" data-cell="same"><table class="vspecTable"><thead><tr><th class="vspecTableCorner">Job</th><th>AEM Cloud Service<br><span class="vspecThSub">traditional, Adobe renders pages</span></th><th>AEM Cloud Service<br><span class="vspecThSub">headless, API-first</span></th><th>AEM Cloud Service<br><span class="vspecThSub">Edge Delivery Services</span></th><th>Contentful<br><span class="vspecThSub">example implementation</span></th><th>Storyblok<br><span class="vspecThSub">example implementation</span></th><th>Sanity<br><span class="vspecThSub">example implementation</span></th></tr></thead><tbody><tr><th scope="row" class="vspecRowLabel">Structured content model</th><td>Page template + component dialogs</td><td>Content Fragment Model</td><td>Block (table in a document)</td><td>Content type</td><td><span class="vspecTag vspecTagUnverified">TO VERIFY</span></td><td>Document type (schema)</td></tr><tr><th scope="row" class="vspecRowLabel">Reuse by reference</th><td>Experience / content fragment</td><td>Fragment reference</td><td>Fragment (included document)</td><td>Entry link</td><td><span class="vspecTag vspecTagUnverified">TO VERIFY</span></td><td>Reference</td></tr><tr><th scope="row" class="vspecRowLabel">Governed UI baseline <span class="vspecTag vspecTagAnalogy">ANALOGY</span></th><td>Core Components</td><td>Not used (no pages)</td><td>Blocks in your own repo</td><td>Your own component library</td><td><span class="vspecTag vspecTagUnverified">TO VERIFY</span></td><td>Your own component library</td></tr><tr><th scope="row" class="vspecRowLabel">Page structure control <span class="vspecTag vspecTagAnalogy">ANALOGY</span></th><td>Editable templates and policies</td><td>Fragment model rules</td><td>Block structure set in code</td><td>Content type validations, app config</td><td><span class="vspecTag vspecTagUnverified">TO VERIFY</span></td><td>Schema plus Studio structure</td></tr><tr><th scope="row" class="vspecRowLabel">Rich text</th><td>Rich text editor in a component</td><td>Multi-line text / RTE</td><td>Document text (Word, Docs)</td><td>Rich Text field (JSON tree)</td><td><span class="vspecTag vspecTagUnverified">TO VERIFY</span></td><td>Portable Text (JSON tree)</td></tr><tr><th scope="row" class="vspecRowLabel">In-context preview and editing</th><td>Page Editor, preview mode</td><td>Universal Editor</td><td>Sidekick preview, Universal Editor</td><td>Live Preview</td><td><span class="vspecTag vspecTagUnverified">TO VERIFY</span></td><td>Presentation tool</td></tr><tr><th scope="row" class="vspecRowLabel">Draft, review, publish</th><td>Author to Publish tier</td><td>Author to Publish tier</td><td>Preview, then publish (Sidekick)</td><td>Draft / Changed / Published</td><td><span class="vspecTag vspecTagUnverified">TO VERIFY</span></td><td>Drafts, published, releases</td></tr><tr><th scope="row" class="vspecRowLabel">Query the content over an API</th><td>Sling + HTL render HTML</td><td>GraphQL persisted queries</td><td>Plain HTML; spreadsheets as JSON</td><td>Content Delivery API, GraphQL</td><td><span class="vspecTag vspecTagUnverified">TO VERIFY</span></td><td>GROQ, GraphQL</td></tr><tr><th scope="row" class="vspecRowLabel">Cache at the edge</th><td>Dispatcher + Adobe CDN</td><td>Dispatcher + Adobe CDN</td><td>Adobe-run CDN at the edge</td><td>Contentful CDN</td><td><span class="vspecTag vspecTagUnverified">TO VERIFY</span></td><td>Sanity API CDN</td></tr></tbody></table></div>
+  </section>
+  <section class="vspecSection">
+    <div class="vspecSectionTitle">3 · Where they genuinely differ</div>
+    <div class="vspecTableWrap" data-cell="differ"><table class="vspecTable"><thead><tr><th class="vspecTableCorner">Job</th><th>AEM Cloud Service<br><span class="vspecThSub">traditional, Adobe renders pages</span></th><th>AEM Cloud Service<br><span class="vspecThSub">headless, API-first</span></th><th>AEM Cloud Service<br><span class="vspecThSub">Edge Delivery Services</span></th><th>Contentful<br><span class="vspecThSub">example implementation</span></th><th>Storyblok<br><span class="vspecThSub">example implementation</span></th><th>Sanity<br><span class="vspecThSub">example implementation</span></th></tr></thead><tbody><tr><th scope="row" class="vspecRowLabel">Where the model is defined</th><td>Templates and components are deployed code</td><td>Models in the Assets UI; components are deployed code</td><td>Blocks as code in GitHub; content in documents</td><td>Web app, or migration scripts through the management API</td><td>In the web app <span class="vspecTag vspecTagUnverified">TO VERIFY</span></td><td>TypeScript files in your own repo</td></tr><tr><th scope="row" class="vspecRowLabel">Who can change the model and who reviews it</th><td>Developers change templates through code review; template authors edit policies in a UI</td><td>Model editors change fragment models in a UI, with no code review</td><td>Developers change blocks through GitHub pull requests</td><td>Admins change types in the web app; developers through reviewed migration scripts</td><td><span class="vspecTag vspecTagUnverified">TO VERIFY</span></td><td>Developers change schema files through pull requests</td></tr><tr><th scope="row" class="vspecRowLabel">How far the editor UI bends</th><td>Authors edit the page itself, layout included</td><td>Configured and extended through Adobe&#x27;s extension points</td><td>Authors use Word, Docs or Universal Editor</td><td>Fixed UI, extended with the Apps framework</td><td><span class="vspecTag vspecTagUnverified">TO VERIFY</span></td><td>The Studio is your React code, customised freely</td></tr><tr><th scope="row" class="vspecRowLabel">Who runs delivery</th><td>Adobe runs the whole stack, pages included</td><td>Adobe runs API and CDN, you run the frontend</td><td>Adobe runs delivery; code lives in your repo</td><td>Vendor runs API and CDN, you run the frontend</td><td>Vendor runs API and CDN, you run the frontend <span class="vspecTag vspecTagUnverified">TO VERIFY</span></td><td>Vendor runs API and CDN, you run the frontend and Studio</td></tr></tbody></table></div>
+  </section>
+  <p class="vspecFootnote" data-cell="footnote">Illustrative reference implementations, not exhaustive. ANALOGY rows are a mapping, not vendor-stated equivalents. Every cell is checked against vendor documentation before the diagram leaves draft.</p>
+</div>
+</div>
+<div class="vspecCaption">Prototype scales the FigJam pixel sizes down to fit a page; section 10 holds the real FigJam sizes.</div>
+
+<h2>2. Before and after</h2>
+<div class="vspecPair">
+  <div class="vspecFrame"><span class="vspecTag">BEFORE</span>
+    <figure style="margin:var(--st-space-2) 0 0"><img src="ST-177-before-live-2026-11-28.webp" alt="First-draft SVG: a grey and green tree of five CMS columns over two tables, Same job different name and Where they genuinely differ" style="width:100%"><figcaption class="vspecCaption">Rendered 2026-11-28 from docs/drafts/cms-platform-comparison.svg (local draft of 2026-10-21; no live version exists). Five columns, no Storyblok, three differ rows, generic colours.</figcaption></figure></div>
+  <div class="vspecFrame"><span class="vspecTag vspecTagAfter">AFTER</span>
+    <p style="margin-top:var(--st-space-2)">Section 1: six columns with Storyblok, Pink Moon light fonts and colours, a fourth differ row (who can change the model and who reviews it), and ANALOGY and TO VERIFY tags.</p><div class="vspecCaption">Source: section 1</div></div>
+</div>
+
+<h2>3. Behaviour annotations</h2>
+<p>Not applicable: the board is a static FigJam diagram, not a sidebar, nav rail, tab bar or anchor-bearing surface.</p>
+
+<h2>4. Contrast, measured</h2>
+<p>Pairs are declared in <code>ST-177-cms-platform-comparison-aem-contentful-sanity.contrast.json</code>. The board is light only, so the light column is the one that counts; the dark column re-measures the same pinned-light board.</p>
+<table id="contrastTable"><tr><th>Pair</th><th>Light ratio</th><th>Dark ratio</th><th>Verdict</th></tr>
+<tr><td>Board title, ink on canvas</td><td>17.12</td><td>17.12</td><td>Pass (min 4.5)</td></tr><tr><td>Meta, muted on canvas</td><td>4.68</td><td>4.68</td><td>Pass (min 4.5)</td></tr><tr><td>Section title, maroon on canvas</td><td>5.47</td><td>5.47</td><td>Pass (min 4.5)</td></tr><tr><td>Lane label, maroon on canvas</td><td>5.47</td><td>5.47</td><td>Pass (min 4.5)</td></tr><tr><td>Platform subtitle, muted on canvas</td><td>4.68</td><td>4.68</td><td>Pass (min 4.5)</td></tr><tr><td>Box text, ink on surface</td><td>18.35</td><td>18.35</td><td>Pass (min 4.5)</td></tr><tr><td>TO VERIFY tag, muted on surface</td><td>5.01</td><td>5.01</td><td>Pass (min 4.5)</td></tr><tr><td>Header row, white on pink-600</td><td>4.8</td><td>4.8</td><td>Pass (min 4.5)</td></tr><tr><td>Row label, ink on tertiary</td><td>15.08</td><td>15.08</td><td>Pass (min 4.5)</td></tr><tr><td>ANALOGY tag, maroon on tertiary</td><td>4.82</td><td>4.82</td><td>Pass (min 4.5)</td></tr><tr><td>Cell text, ink on surface</td><td>18.35</td><td>18.35</td><td>Pass (min 4.5)</td></tr><tr><td>Footnote, muted on canvas</td><td>4.68</td><td>4.68</td><td>Pass (min 4.5)</td></tr><tr><td>Vendor box stroke, pink on canvas (non-text)</td><td>3.24</td><td>3.24</td><td>Pass (min 3)</td></tr><tr><td>You box stroke, ink on canvas (non-text)</td><td>17.12</td><td>17.12</td><td>Pass (min 3)</td></tr></table>
+<p><strong>Command:</strong> <code>pnpm --filter web validate:vspec-contrast</code> (measured 2026-11-28)</p>
+
+<h2>5. Class naming table</h2>
+<table><tr><th>Class</th><th>Closest existing pattern</th><th>Decision</th></tr>
+<tr><td><code>vspecBoard</code>, <code>vspecSection</code>, <code>vspecTree</code>, <code>vspecCol</code>, <code>vspecBox</code>, <code>vspecTable</code> and the rest in this file</td><td>None needed</td><td>Vspec-only, <code>vspec</code> prefix per <code>vspec-rules.md</code> §Class names. They draw a FigJam board and never ship to the site.</td></tr></table>
+
+<h2>6. Component choice audit</h2>
+<p>No site component. FigJam node types, all checked by the 2026-11-28 probe:</p>
+<table><tr><th>Board element</th><th>FigJam node</th><th>Probe evidence</th></tr>
+<tr><td>Three parts of the board</td><td>Section</td><td>Fill set to #F2F2F3, read back exact</td></tr>
+<tr><td>Tree boxes</td><td>Shape with text (square)</td><td>Fill, stroke and IBM Plex Mono text set; default grey stroke must be set explicitly</td></tr>
+<tr><td>Tree arrows</td><td>Connector</td><td>Stroke #B91C68 read back exact</td></tr>
+<tr><td>Both comparison tables</td><td>Table</td><td>Cell fonts (Cormorant, DM Sans, IBM Plex Mono), cell fills and grid stroke set</td></tr>
+<tr><td>Titles, lane labels, footnote</td><td>Text</td><td>All five font families applied, none missing</td></tr></table>
+
+<h2>7. Token list</h2>
+<table><tr><th>Role</th><th>Tokens</th></tr>
+<tr><td>Fonts</td><td><code>--st-font-family-narrative</code>, <code>--st-font-family-ui</code>, <code>--st-font-family-mono</code>, <code>--st-font-weight-semibold</code>, <code>--st-font-weight-medium</code></td></tr>
+<tr><td>Text</td><td><code>--st-color-text-default</code>, <code>--st-color-text-brand</code>, <code>--st-color-text-muted</code>, <code>--st-table-header-color-accent</code></td></tr>
+<tr><td>Fills</td><td><code>--st-color-bg-canvas</code>, <code>--st-color-bg-surface</code>, <code>--st-color-bg-tertiary</code>, <code>--st-table-header-bg-accent</code></td></tr>
+<tr><td>Strokes</td><td><code>--st-color-pink</code>, <code>--st-color-text-default</code>, <code>--st-color-rule-accent</code>, <code>--st-color-border-strong</code></td></tr>
+<tr><td>Sizes (FigJam px, literal)</td><td>64, 40, 24, 16: FigJam's preset sizes; prototype uses <code>--st-font-size-2xl</code>, <code>-xl</code>, <code>-md</code>, <code>-2xs</code>/<code>-xs</code> scaled down</td></tr></table>
+
+<h2>8. Governance checks</h2>
+<table><tr><th>Check</th><th>Applies</th><th>Evidence</th></tr>
+<tr><td>Phase 0 trigger (unreviewed visual format)</td><td>Yes</td><td>A new diagram format; this vspec</td></tr>
+<tr><td>Nav annotations (six)</td><td>No</td><td>Section 3: not a nav surface</td></tr>
+<tr><td>Interactive prototype</td><td>No</td><td>No trigger fires; static board</td></tr>
+<tr><td>CSS class reuse audit</td><td>No</td><td>Section 5: vspec-only classes</td></tr>
+<tr><td>Component choice audit</td><td>Yes, FigJam nodes</td><td>Section 6</td></tr>
+<tr><td>Content Write Gate</td><td>No</td><td>No Sanity writes (epic Technical notes)</td></tr>
+<tr><td>Rule-file write gate</td><td>No here</td><td>Stale font names in CLAUDE.md filed as #277, not edited in this epic</td></tr>
+<tr><td>Diagram red-pen gate</td><td>Yes, Phase 1</td><td>SVG committed to <code>docs/diagrams/</code> and claim table written before any upload; nothing publishes in this epic</td></tr></table>
+
+<h2>9. Decisions answered</h2>
+<ol>
+<li><strong>Figma tooling:</strong> FigJam, built with <code>use_figma</code>; the probe found no limit that needs a fallback (2026-11-28).</li>
+<li><strong>Font stack:</strong> the shipped stack, Cormorant Garamond, DM Sans, IBM Plex Mono, not the epic's EB Garamond and Courier Prime (2026-11-28).</li>
+<li><strong>Cell text at sign-off:</strong> draft text tagged TO VERIFY where empty; all cells checked in Phase 1 (2026-11-28).</li>
+<li><strong>Branch:</strong> work on <code>main</code>, merge strategy (a) (2026-11-28).</li>
+<li><strong>Answered as drawn (2026-11-29):</strong> board title reads "Content management: one job, six implementations". The draft said "Headless CMS", which AEM traditional is not.</li>
+<li><strong>Answered as drawn (2026-11-29):</strong> who runs a box is shown by stroke: pink for the vendor, ink for you. The draft used a dashed fill; dashed is kept free because the red-pen gate uses it for roadmap items.</li>
+<li><strong>Answered as drawn (2026-11-29):</strong> the fourth differ row's draft wording, "Who can change the model and who reviews it", is the epic's framing; its cells are new and unverified.</li>
+<li><strong>Answered as drawn (2026-11-29):</strong> the draft's people icon for site visitors becomes a plain text node, since FigJam has no matching icon in the build tools.</li>
+</ol>
+
+<h2>10. Change-specific sections</h2>
+<h3>Colour and font mapping (FigJam values)</h3>
+<p>Every colour and font on the board, the FigJam value set, and the token it comes from. Hex values read from <code>apps/web/src/design-system/styles/tokens.css</code> and <code>theme.pink-moon.css</code> on 2026-11-28.</p>
+<table><tr><th>Element</th><th>Font</th><th>Size px</th><th>Font token</th><th>Colour</th><th>Colour token</th></tr><tr><td>Board title</td><td>Cormorant Garamond SemiBold</td><td>64</td><td><code>--st-font-family-narrative, --st-font-weight-semibold</code></td><td>#0A0F1A</td><td><code>--st-color-text-default</code></td></tr><tr><td>Section title</td><td>Cormorant Garamond SemiBold</td><td>40</td><td><code>--st-font-family-narrative</code></td><td>#B91C68</td><td><code>--st-color-text-brand</code></td></tr><tr><td>Platform name (tree header, table header)</td><td>Cormorant Garamond SemiBold / IBM Plex Mono Medium</td><td>24 / 16</td><td><code>--st-font-family-narrative / --st-font-family-mono</code></td><td>#0A0F1A / #FFFFFF</td><td><code>--st-color-text-default / --st-table-header-color-accent</code></td></tr><tr><td>Platform subtitle, board meta, footnote</td><td>IBM Plex Mono Regular</td><td>16</td><td><code>--st-font-family-mono</code></td><td>#6C6C6F</td><td><code>--st-color-text-muted</code></td></tr><tr><td>Lane label (CONTENT AUTHORING, EXPERIENCE DELIVERY)</td><td>IBM Plex Mono Medium, caps</td><td>16</td><td><code>--st-font-family-mono, --st-font-weight-medium</code></td><td>#B91C68</td><td><code>--st-color-text-brand</code></td></tr><tr><td>Box title</td><td>DM Sans SemiBold</td><td>16</td><td><code>--st-font-family-ui, --st-font-weight-semibold</code></td><td>#0A0F1A</td><td><code>--st-color-text-default</code></td></tr><tr><td>Box text, table cell</td><td>DM Sans Regular</td><td>16</td><td><code>--st-font-family-ui</code></td><td>#0A0F1A</td><td><code>--st-color-text-default</code></td></tr><tr><td>Row label</td><td>DM Sans SemiBold</td><td>16</td><td><code>--st-font-family-ui</code></td><td>#0A0F1A</td><td><code>--st-color-text-default</code></td></tr><tr><td>ANALOGY tag</td><td>IBM Plex Mono Medium, caps</td><td>16</td><td><code>--st-font-family-mono</code></td><td>#B91C68 text, #B91C68 stroke</td><td><code>--st-color-text-brand</code></td></tr><tr><td>TO VERIFY tag</td><td>IBM Plex Mono Medium, caps</td><td>16</td><td><code>--st-font-family-mono</code></td><td>#6C6C6F text, #C6C6C8 stroke</td><td><code>--st-color-text-muted, --st-color-rule-accent</code></td></tr><tr><td>Section fill</td><td></td><td></td><td><code></code></td><td>#F2F2F3</td><td><code>--st-color-bg-canvas</code></td></tr><tr><td>Box fill, table cell fill</td><td></td><td></td><td><code></code></td><td>#FAFAFA</td><td><code>--st-color-bg-surface</code></td></tr><tr><td>Table header row fill</td><td></td><td></td><td><code></code></td><td>#E00069</td><td><code>--st-table-header-bg-accent (--st-color-pink-600)</code></td></tr><tr><td>Row label fill</td><td></td><td></td><td><code></code></td><td>#E4E4E5</td><td><code>--st-color-bg-tertiary</code></td></tr><tr><td>Vendor-run box stroke, 2px</td><td></td><td></td><td><code></code></td><td>#FF247D</td><td><code>--st-color-pink (--st-color-pink-500)</code></td></tr><tr><td>You-run box stroke, 2px</td><td></td><td></td><td><code></code></td><td>#0A0F1A</td><td><code>--st-color-text-default</code></td></tr><tr><td>Authoring box stroke, 1px; table grid</td><td></td><td></td><td><code></code></td><td>#C6C6C8</td><td><code>--st-color-rule-accent</code></td></tr><tr><td>Connectors</td><td></td><td></td><td><code></code></td><td>#525252</td><td><code>--st-color-border-strong</code></td></tr></table>
+<h3>FigJam layout</h3>
+<table><tr><th>Part</th><th>Spec</th></tr>
+<tr><td>Board</td><td>Three FigJam sections stacked top to bottom, 120px apart, each 3000px wide. Title and meta text above the first section.</td></tr>
+<tr><td>Section 1, tree</td><td>Six columns, 440px wide, 40px gutters. Each column: header, CONTENT AUTHORING lane (two boxes), EXPERIENCE DELIVERY lane (three boxes, connected top to bottom), all delivery chains joining at one "Site visitors" text node. Legend bottom left.</td></tr>
+<tr><td>Section 2, same job</td><td>FigJam table, 7 columns (job label 320px, six platforms 440px), 1 header row plus 9 rows.</td></tr>
+<tr><td>Section 3, differ</td><td>FigJam table, same columns, 1 header row plus 4 rows.</td></tr>
+<tr><td>Footnote</td><td>Text under section 3.</td></tr></table>
+<h3>Row set (the template for PIM and DAM)</h3>
+<p>Same job (9): structured content model; reuse by reference; governed UI baseline (analogy); page structure control (analogy); rich text; in-context preview and editing; draft, review, publish; query the content over an API; cache at the edge.<br>Differ (4): where the model is defined; who can change the model and who reviews it; how far the editor UI bends; who runs delivery.</p>
+<h3>FigJam link</h3>
+<p>Probe file (throwaway, delete after sign-off): <a href="https://www.figma.com/board/hGtH5a3Zt8MKC6tLi5UIuI">ST-177 probe</a>. Board: <a href="https://www.figma.com/board/bXispatfQL5t8fQa2LYRiR">ST-177 CMS platform comparison</a> (built 2026-11-29).</p>
+
+<h2>11. Phase 0 checklist</h2>
+<ul class="vspecChecklist">
+<li>[x] vspec reviewed</li>
+<li>[x] class table approved</li>
+<li>[x] component choice audit approved</li>
+<li>[x] open decisions answered (approving as drawn takes the drawn answers in section 9)</li>
+</ul>
+</main>
+<script src="../conventions/doc-theme-toggle.js"></script>
+</body>
+</html>
