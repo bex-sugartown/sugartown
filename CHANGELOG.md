@@ -12,6 +12,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #283: three unread legacy token JSON files are gone from apps/web/src/design-system/tokens/, so font and colour searches no longer find stale values; tokens still come from tokens/source/tokens.json. (build 5 of 5, smoke 84 passed)
 - #282: the /platform design system card names Cormorant Garamond instead of EB Garamond (and loses its em dash); PRD v3.1, the FilterBar README and code fallbacks name the shipped fonts, and the manifesto's broken links are fixed. (checked live on local /platform/design-system)
 - #281: a vspec now lives in a numbered drafts folder with its Before images and contrast sidecar; the vspec rules give the relative paths for each depth, and new epics, the design reviewer and close-out step 6b use the folder. (ST-279 stub passes check-epic-doc; the ST-177 sidecar is found in its folder)
 - #277: the CLAUDE.md header names the fonts the site ships (Cormorant Garamond, DM Sans, IBM Plex Mono) with their tokens, instead of EB Garamond and Courier Prime. (3 of 3 tokens resolve in both tokens.css copies)
