@@ -177,6 +177,23 @@ After delivering the briefing, propose actions in this order:
      how many epics that covers (CLAUDE.md §Epic close-out sequence step 4, SUG-100 S3). This is
      the one Chromatic check — there is no separate mid-epic path anymore; `/mini-release` retired.
 
+2b. **Content check** (always, before the push; #284)
+   - Run `pnpm validate:content` and read the output.
+   - Exit 0: proceed to push. Report the warning count in one line, including check M's image warnings.
+   - Exit 1: do not push. List each `❌` line: the page, and which image (its alt text, or its path in
+     the document). A missing alt on a published image is an error sitewide (check M); every other
+     image rule warns here and blocks only at publish (`docs/write-pipeline-prompt.md` §9 step 4).
+     Ask via `AskUserQuestion`:
+     ```
+     Question: "validate:content found N errors on live content. Fixed in Studio?"
+     Options:
+       - "Fixed in Studio — re-run the check"
+       - "Stop — I'll fix them later"
+     ```
+     Re-run after "Fixed". On "Stop", end the ship with nothing pushed and say so in Phase 4.
+   - Content is live in Sanity whether or not the code is pushed. The check runs here because the
+     ship is the one routine step that happens every few days (Bex, 2026-11-29).
+
 3. **Push to origin** (single push for all accumulated commits)
    - Show: "This will push N commits to origin/main, triggering 1 Netlify deploy"
    - List the commits that will be pushed. If any is a `docs: release vX.Y.0` commit from a prior
