@@ -1,0 +1,108 @@
+---
+**Epic:** ST-292 — TL;DR and intro content: industry audit and unified pattern
+**Issue:** [#292](https://github.com/bex-sugartown/sugartown/issues/292)
+**Status:** Todo
+**Priority:** 🟢 Next
+**Merge strategy:** (a) Merge-as-you-go — one commit per phase, one CHANGELOG line at end
+**Visual:** yes
+**Vspec:** `docs/drafts/ST-292/ST-292-tldr-and-intro-content-industry-audit-and-unified-pattern.vspec.html`
+---
+
+# ST-292 — TL;DR and intro content: industry audit and unified pattern
+
+TL;DR and intro summary content is stored and rendered inconsistently across Sanity documents and components. Audit where it lives and how it renders, benchmark it against industry intro-content patterns, then ship one schema-backed design-system pattern and move every existing use onto it.
+
+## Background
+
+- **Current state:** No schema field holds a TL;DR. Checked 2026-11-30 by grepping `apps/studio/schemas` for `tldr`, `summary`, `excerpt`, `keyTakeaways`, `dek`, `lede`. The closest fields are `excerpt` on `article`, `node`, `caseStudy` and `post`, and `summary` on `releaseNote`. The grep found no `tl;dr` string in `apps/web/src`, `apps/studio/schemas` or `packages/design-system/src`. TL;DR text is therefore hand-authored inside body Portable Text. Depending on the piece it may be a callout, a heading followed by paragraphs, a bold lead-in or a list, and each of those renders differently. Bex reports it is "all over the place".
+- **Why now:** Intro summaries are what readers, search snippets and answer engines (AEO/GEO) read first. Until one pattern exists, every new article, node and case study invents its own.
+- **Reference surfaces:** article, node, case study and release note detail pages. The `excerpt` and `summary` fields also feed cards and meta descriptions, so the audit must decide whether a TL;DR is the same thing as an excerpt.
+
+## Objective
+
+When this epic closes, every TL;DR on the site uses one documented pattern. That pattern is chosen from an industry audit of intro content (TL;DR boxes, key takeaways, standfirsts, deks, summary callouts), covering how each looks, where it sits, how it is labelled, and how it is marked up for accessibility and structured data. Layers touched:
+
+| Layer | What changes |
+|---|---|
+| Sanity schema | One TL;DR field or section type, or a documented reuse of an existing one. The audit decides which. |
+| GROQ | The detail queries project it. |
+| React and design system | One component, which reuses a DS primitive if one fits. |
+| Content | Existing TL;DRs in body PT move onto the new pattern, through the Content Write Gate. |
+
+Out of scope: page-builder `page` documents and taxonomy descriptions, unless the audit finds a TL;DR in one of them.
+
+## Metadata plan
+
+Not applicable, no content piece.
+
+## Scope
+
+- [ ] **Content inventory, layer: content (read-only).** List every published and draft document carrying TL;DR or intro-summary content. For each, record the doc type, `_id`, title, where the text lives (`excerpt`, `summary`, a body block style, a callout, a section type) and the exact label used ("TL;DR", "TLDR", "Key takeaways", "In short", none). Write it to `docs/drafts/ST-292/inventory.md`.
+- [ ] **Render inventory, layer: frontend (read-only).** For each storage shape in the inventory, name the component that renders it and add a screenshot to the inventory, one per distinct look.
+- [ ] **Industry audit, layer: research.** Benchmark 8 to 12 editorial and docs sites (for example NN/g, Smashing, Stripe docs, GOV.UK, The Verge, Wikipedia, MDN, Every) on placement, label, visual treatment, length, list vs prose, landmark or ARIA role, and structured-data use. Every row cites a URL fetched on the day, per `feedback_primary_source_claim_tables`. Write it to `docs/drafts/ST-292/industry-audit.md` with one recommended pattern.
+- [ ] **Vspec, layer: design.** Copy `docs/conventions/vspec-template.html` to the vspec path in the header. Show the recommended pattern on an article, a node and a case study, in both themes, with one long and one short TL;DR. Production class names only.
+- [ ] **Schema, layer: schema.** Add the field or section type the vspec settled, with its description and validation (length cap from the audit). Run `npx sanity schema deploy`.
+- [ ] **Query and render, layer: query and frontend.** Project the field in each detail query and render it with the one component.
+- [ ] **Content migration, layer: content.** Move each inventory row onto the new pattern. Each batch is shown as a before/after table under the Content Write Gate. Drafts only (Human-Publishes Rule).
+- [ ] **Authoring rule, layer: tooling and docs.** Update `/st-write-blog`, `/st-write-node` and `/st-write-casestudy` so new pieces use the field. These are rule-file edits, so the Instruction & Rule File Write Gate applies.
+
+## Phases
+
+| Phase | Scope items | Ships | Gate |
+|---|---|---|---|
+| 1. Audit | Content inventory, render inventory, industry audit | The three files in `docs/drafts/ST-292/`, plus a recommendation | Bex picks the pattern |
+| 2. Phase 0 vspec | Vspec | An approved vspec | Phase 0 visual spec gate |
+| 3. Build | Schema, query and render | The field deployed and rendering, smoke green | none |
+| 4. Migrate | Content migration, authoring rule | Every inventory row on the new pattern, as drafts; skills updated | Content Write Gate per batch; rule-file diff approval |
+
+## Acceptance Criteria
+
+- [ ] `inventory.md` lists every document whose body or summary fields contain a TL;DR-style intro. The GROQ query that produced it is recorded in the file, so a re-run returns the same set.
+- [ ] `industry-audit.md` has at least 8 sites, each row with a fetched URL and date, and ends with one recommendation that names its tradeoff.
+- [ ] Bex approves the vspec before any JSX, CSS or schema TypeScript is committed.
+- [ ] The schema is deployed, and an MCP write to the new field succeeds.
+- [ ] A GROQ count of inventory documents still holding a TL;DR in body PT returns 0 after migration, and every one holds it in the new field.
+- [ ] Every content patch had its before/after proposal approved first. Nothing was published by the agent.
+- [ ] Detail pages for article, node and case study render the TL;DR identically in both themes, checked in the browser.
+- [ ] `pnpm test:smoke` passes. `validate:content`, `validate:tokens` and `validate:contrast` pass.
+
+## Human QA Walkthrough — example local pages
+
+> Activation audit: read `apps/web/src/App.jsx`, list every page-type whose CSS this epic
+> can reach, and build the Human QA Walkthrough table (one example local URL per page-type,
+> incl. unchanged pages as regression guards) per `docs/epic-template.md` §Human QA
+> Walkthrough. Capture one real published slug per detail page-type and datestamp it.
+
+## Technical notes
+
+- **Content Write Gate fires** on every migration batch. The Human-Publishes Rule applies to the drafts it creates.
+- **Inventory query, an activation audit.** A naive `pt::text(...) match "TL*DR"` query on 2026-11-30 gave inconsistent results: a count of 0 alongside a loose match on 9 nodes and a release note. GROQ `match` tokenises on punctuation, so "TL;DR" splits. Before trusting any count, fetch the bodies of the 9 loose matches and confirm by eye. Then write a query that matches `"tl"` and `"dr"` as separate tokens, or export `pt::text` and grep it locally. Include drafts (`perspective: raw`).
+- **Excerpt vs TL;DR.** `excerpt` feeds cards and meta descriptions. The audit must settle whether a TL;DR replaces it, derives from it, or is separate. Before deciding, read `queries.js` for every `excerpt` projection and `apps/web/scripts/` prerender for meta description sources.
+- **Component reuse.** Before proposing a new component, run the Component choice gate in `.claude/rules/react.md`. A Callout variant may cover it. Before naming classes, run the CSS class pre-implementation reuse audit (`.claude/rules/css-layout.md`).
+- **Structured data.** If the audit recommends marking the TL;DR as `abstract` or `description` in JSON-LD, read the prerender JSON-LD builders first.
+- **PT shape.** Any PT written by migration carries `markDefs: []` and `marks: []`, and array fields use `[_key==...]` paths.
+- **Upstream dependencies:** none known. At activation, check `docs/backlog/` for in-flight epics touching detail page templates or the `excerpt` field.
+
+### Schema field proposal
+
+Settled in Phase 1. The candidate shape for review:
+
+| Field | What it is | Example value | Why it matters |
+|-------|-----------|---------------|----------------|
+| `tldr` (array of short PT blocks or strings, capped) | The reader-facing short summary shown at the top of a detail page | "Three rules stop an AI agent shipping unreviewed copy: …" | One place to author it means one look on the site, and a clean field for AEO/GEO |
+
+## Model & Mode [REQUIRED]
+
+`/model opus` with plan mode for the Pre-Execution Gate. The audit-to-pattern decision is high-ambiguity and crosses schema, query, component and content.
+
+## Non-Goals
+
+- Rewriting TL;DR copy. Migration moves text verbatim. Copy edits go through `/st-red-pen` separately.
+- Taxonomy, tool, project and series `description` fields. They are entity descriptions, not intros.
+- Meta descriptions and SEO fields, unless the audit decides the TL;DR feeds them. If it does, that becomes a stated Scope item first.
+- Publishing. The agent stops at drafts.
+
+## Related
+
+- **GitHub:** [#292](https://github.com/bex-sugartown/sugartown/issues/292)
+- **Epic template:** `docs/epic-template.md`. Complete Doc Type Coverage, Query Layer Checklist, Schema Enum Audit, and Files to Modify at activation time.
