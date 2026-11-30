@@ -185,3 +185,5 @@ Prose is now 1,677 words (`bodyWords`), inside the band. No em dashes. The new o
 | 15 | "More content ideas than hours", "newer ideas jumped the queue" | none; Bex's note 2026-11-30 | — | Unverifiable (author's own account; fine to keep as hers) |
 
 Fact check complete: 15 claims, 11 verified against primary sources, 2 wrong as phrased (9, 10), 2 unverifiable (11, 15), all four awaiting Bex. Citation [3]'s EUR-Lex link is unread by a session.
+
+**Bex's decisions, 2026-11-30:** claim 9 fixed to "From the start, the IP and brand review shared one gate with the AI label"; claim 10 changed to "Because the gate was only a table in a draft."; claim 11 kept, Bex confirms ChatGPT wrote the original ✅ grades (her word is the record). Claim 15 stays as her own account. Applied to the working draft.
