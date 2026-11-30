@@ -394,6 +394,9 @@ disclosure laws).
 - A `caption`, 200 characters or fewer, on every image type that has the field. It says what the image is doing in the piece. It does not repeat the alt text.
 - If AI-generated: the alt text says so and the caption names the generation tool (`docs/ai/ai-generated-images.md` §Alt text and caption)
 
+`pnpm validate:content --doc <slug>` checks these against the draft (check M, #284). Every finding is an
+error; it runs at §9 step 4.
+
 **The disclosure is not a weakness.** Per the ethics doc: "Credit your tools like you'd
 credit a co-author." The Sugartown brand is transparent about AI collaboration by design.
 
@@ -453,7 +456,7 @@ After creating any draft, report at minimum:
 - Taxonomy attached (categories, tags, tools) and any concepts with no existing match
   (flag for possible new docs)
 - Any related content linked
-- Any images included — confirm alt text is present
+- Any images included — the `pnpm validate:content --doc <slug>` check M result (§9 step 4)
 - Tracking issue link (created in §0) and its current state
 - Glossary terms: existing ones linked, new ones recommended (term, reason, tests passed).
   New terms are not created here; `/st-glossy` does that
@@ -494,11 +497,15 @@ the register-specific addition.
 | 2.5 | Blocking compliance gate before any Sanity write, then the register's own items; fix violations in the working draft; state the prompt's confirmation line | §4 |
 | 2.6 | Disclosure and attribution | §5 |
 | 3 | Only after Bex approves the working draft: build the JSON from it verbatim (a wording change goes back to the working draft first); `create_documents` with exact JSON, never an AI-rewriting or markdown tool; every array item has a unique `_key` | §0b stage 2, §6 |
-| 4 | Sync check (`pnpm export:draft check`), then hand over with the Studio location and the working draft's path in the popup. Then report the shared checklist plus the register's items | §0b stage 2 steps 4 to 6, §8 |
+| 4 | Sync check (`pnpm export:draft check`). Then image check: `pnpm validate:content --doc <slug>`; any check M error blocks the handover until fixed in the working draft and re-synced (#284). Then hand over with the Studio location and the working draft's path in the popup. Then report the shared checklist plus the register's items | §0b stage 2 steps 4 to 6, §5, §8 |
 
 ---
 
 ## Changelog
+
+### v2026.11.30 (#284 image check)
+- §9 step 4 runs `pnpm validate:content --doc <slug>` before the handover. Check M tests every
+  image on the draft against the image rules, and any finding blocks. §5 and §8 point at it.
 
 ### v2026.11.14d (#224 commands)
 - §0b: `pnpm export:draft new | export | check` replace the by-hand export and compare.
