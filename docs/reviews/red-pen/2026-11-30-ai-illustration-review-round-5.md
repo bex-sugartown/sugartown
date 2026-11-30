@@ -221,3 +221,12 @@ Flagged, not changed: row 9's approved text, "an audit held its own three illust
 
 No Unreviewed changes: only the approved rows were applied. Sanity is untouched and the stamp still reads the 12:08 sync, so the next sync follows `docs/write-pipeline-prompt.md` §0b (round approval, re-fetch `_rev`, write, `export:draft check`), with the working draft winning the stray-space difference.
 
+
+**Row 9 follow-up, 2026-11-30.** The approved text made "its" and "it" refer to the audit. Bex dictated: "Midway, an audit held this page's three illustrations to the rules it announces:". Applied to `build.mjs`.
+
+**Sync, 2026-11-30.** Before writing, the live draft (`_rev 6d308849…`, last edited 12:36 UTC from Bex's account) was diffed against the working draft block by block, including style, list and mark fields. Findings:
+- The stray space "Caucus ," is not in the data. It was the `export:draft` render of a new link span: "Agentic Caucus" had been given a glossary-term link (`glossaryTermRef` → `15a886f3-…`).
+- Three Studio edits were not in the working draft: a `divider` after the TL;DR, that glossary link, and the "What is next?" list switched from bullets to numbers (the closer re-keyed to `95bf56a15711`).
+- Code block: only the difference from approved row 2. Tables: the live copy omits `variant: "default"`, which is equivalent.
+
+Bex chose to keep the divider. The glossary link and numbered list were kept too, as edits of the same kind: keeping them overwrites nothing. All three were copied into `build.mjs` first (71 blocks, 1,694 prose words). Then a revision-guarded `sanity exec` patch set only `sections[_key=="8rtrbvpo4"].content`, with `provenanceFiles` carried over from the live images. Title, excerpt, `aiDisclosure` and the 4 citations were already identical. New rev `5FWAzrY2RxGNMa2J29puc4`. `pnpm export:draft check`: all 2 sections match, stamp set to synced. `validate:content --doc node-ai-illustration-review-ethics-accessibility-ip` check M: all 4 images pass. Not published.
