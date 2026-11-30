@@ -497,7 +497,7 @@ the register-specific addition.
 | 2.5 | Blocking compliance gate before any Sanity write, then the register's own items; fix violations in the working draft; state the prompt's confirmation line | §4 |
 | 2.6 | Disclosure and attribution | §5 |
 | 3 | Only after Bex approves the working draft: build the JSON from it verbatim (a wording change goes back to the working draft first); `create_documents` with exact JSON, never an AI-rewriting or markdown tool; every array item has a unique `_key` | §0b stage 2, §6 |
-| 4 | Sync check (`pnpm export:draft check`). Then image check: `pnpm validate:content --doc <slug>`; any check M error blocks the handover until fixed in the working draft and re-synced (#284). Then hand over with the Studio location and the working draft's path in the popup. Then report the shared checklist plus the register's items | §0b stage 2 steps 4 to 6, §5, §8 |
+| 4 | Sync check (`pnpm export:draft check`). Then image check: `pnpm validate:content --doc <slug>`; any check M error blocks the handover until fixed: alt text and caption in the working draft, then re-synced; the AI-Generated toggle, AI tool and stamped copies per `docs/workflows/ai-image-provenance.md` (#284). Then hand over with the Studio location and the working draft's path in the popup. Then report the shared checklist plus the register's items | §0b stage 2 steps 4 to 6, §5, §8 |
 
 ---
 
