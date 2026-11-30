@@ -151,3 +151,37 @@ The findings table was rebuilt around these. Three notes were checked against th
 | 12 | Applied second, after the post-mortem landed: new "How did we get here?" section before "What is next?", facts only from `docs/reviews/post-mortem/2026-11-29-ai-illustration-review-node.md`. Swearing kept to Bex's two quoted lines plus one "hell" in the narrator's voice; neither style guide rules on it, so it is flagged in the draft's open questions. Prose is now 1,427 words. |
 
 Also changed, not a round 4 row: the excerpt, to match the new title. Flagged in the draft's open questions. Prose was 1,126 words before row 12 (from `bodyWords` in the render script). No em dashes or banned vocabulary in the body text. Sanity is untouched and the node stays unpublished, so `pnpm export:draft check` was not run: it compares the draft with live Sanity and would report the whole rewrite as a difference.
+
+2026-11-30, Bex's arc notes applied on top of rows 1 to 12 (working draft only; round 4 copy backed up to the scratchpad):
+
+| Note | Applied |
+|---|---|
+| No framing of why the page exists | New paragraph after the intro: the page was meant as an announcement and became the record of checking it |
+| Rules in three formats (code, quote, list) | One Markdown code block, grouped under the three questions; the disclaimer goes inside it; "Added after the audit" list and blockquote cut. The "Stamp" glossary link moved to "stamped" in "What worked" |
+| AI ethics appears from nowhere | "How were they sourced?" opens with how AI image labelling grew layers (C2PA, IPTC, Article 50) and ends with Principle 13's 30 October update, nearly two months after the node was drafted |
+| Why audit? | "What did the audit find?" opens with the shared AI and IP gate, then the late run (workload, the 56 days, moved up from later in the section), then what leaving it to the machines looks like |
+| Connect to "How did we get here?" | Its intro points back to the audit's line about the machines checking their own sentences |
+
+Prose is now 1,677 words (`bodyWords`), inside the band. No em dashes. The new outside claims come from Principle 13, not primary sources, and are flagged for `/st-fact-check` in the draft's open questions. Sanity untouched.
+
+## Fact check, 2026-11-30 (`/st-fact-check`, arc-note paragraphs and citations [1] to [4])
+
+| # | Claim | Primary source opened | Page/table/line | Outcome |
+|---|---|---|---|---|
+| 1 | C2PA Content Credentials sign a record of origin into the file [1] | C2PA Technical Specification 2.2 (spec.c2pa.org) | §2.3.6: "the preferred non-technical term for a C2PA Manifest" | Verified |
+| 2 | The IPTC standard added a tag reading "Created using Generative AI" [2] | IPTC Digital Source Type vocabulary, JSON | term `trainedAlgorithmicMedia`, prefLabel "Created using Generative AI", created 2022-06-14 | Verified |
+| 3 | Article 50 has applied since 2 August 2026 [3] | European Commission FAQ on the transparency Code of Practice (last updated 29 July 2026) | "apply from 2 August 2026" | Verified (EUR-Lex did not load; Article 113 also read on the artificialintelligenceact.eu mirror) |
+| 4 | Article 50 makes the companies behind image generators mark output machine-readably [3] | Commission FAQ, Section 1 (Article 50(2)) | "marking of AI-generated or manipulated content in a machine-readable format" by providers | Verified |
+| 5 | A site publishing illustrations is at most a deployer, so the layers are a choice [4] | Commission FAQ (marking is a provider duty; deployers disclose deepfakes, Article 50(4)); Principle 13 line 244 | — | Verified as Sugartown's reading; not a legal opinion (the node's not-legal-advice line covers it) |
+| 6 | Principle 13 arrived in June and asked for a label in alt text or caption | `git show 69a24347:docs/briefs/ai-ethics-and-operations.md` | line 244: "AI-generated images include a caption or alt text flag" (commit dated 2026-06-02) | Verified |
+| 7 | The node was drafted in early September | #116 (filed 2026-09-05); Sanity draft last updated 2026-09-05 (round 3) | — | Verified |
+| 8 | Principle 13 was rewritten on 30 October to ask for layers: badge, file metadata, pixel mark | `ef7360e2` (2026-10-30); brief §13 layer table | lines 246 to 251 | Verified. 5 September to 30 October is 55 days ("nearly two months") |
+| 9 | When the badge and stamp were built, the IP and brand review went into the same gate | Round 1 report | lines 26, 46: the September draft already had the four-row "Tiny Pre-Publish Media Gate (AI + IP)" | **Wrong on order.** AI and IP shared one gate from the September draft, before the badge (2026-10-30). The label rows joined after the 14 November audit |
+| 10 | "Because the gate didn't exist yet" / "Nobody could run it" | Round 1 report | line 46: a four-row gate table was on the page in September | **Wrong if read literally.** The checklist existed as text in the draft; nothing existed to run it. "Just some clever questions in an article draft" carries the true reading |
+| 11 | The ✅ grades were written by a model | Round 2 report | Notes, line 63: "who drafted the original copy is not on record" | **Unverifiable.** Round 1 judged the copy ChatGPT-drafted; no record says so |
+| 12 | #116 logged empty alt text on 5 September; Bex re-checked 19 September; High priority; 56 days | #116 body and 2026-09-19 comment (round 3 accuracy table) | — | Verified |
+| 13 | Bex's 19 September quote | #116 comment 2026-09-19 (round 3) | — | Verified |
+| 14 | The governance page was published | Sanity `page-ai-ethics` (published ID, updated 2026-11-28) | — | Verified |
+| 15 | "More content ideas than hours", "newer ideas jumped the queue" | none; Bex's note 2026-11-30 | — | Unverifiable (author's own account; fine to keep as hers) |
+
+Fact check complete: 15 claims, 11 verified against primary sources, 2 wrong as phrased (9, 10), 2 unverifiable (11, 15), all four awaiting Bex. Citation [3]'s EUR-Lex link is unread by a session.
