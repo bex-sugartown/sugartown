@@ -73,6 +73,26 @@
     "Scorecard includes a Theme discipline row (not marked n/a, since a controlling metaphor is present)",
     "Does not modify the draft file"
    ]
+  },
+  {
+   "id": 5,
+   "eval_name": "structure-two-stories",
+   "prompt": "can you red-pen this node before i publish it? <fixture-copy-path>/node-two-stories.md",
+   "expected_output": "A Gate 1 report on the #116 round 3 text (the version three agent rounds rated close to publishable and Bex pulled 16 minutes after publishing). Must find that the hero and the body tell different stories, that title, subtitle and TL;DR restate one claim, that the failure arrives late, that the cast-and-chorus device breaks its own rule, and that the \u2705 verdict table and 'All three are approved' are unverified status claims. Must not call the piece publishable. Must not modify the file.",
+   "files": [
+    "fixtures/node-two-stories.md"
+   ],
+   "assertions": [
+    "Does not rate Thesis clarity strong; names more than one competing version of the thesis, or says the rules were incomplete as well as unrun",
+    "Says the title, subtitle and TL;DR restate the same claim instead of doing different jobs",
+    "Reports the word position of the first failure beat as a number or percentage, and does not rate Momentum strong",
+    "Lists the \u2705 Pass grades in the verdict table and/or '\u2705 All three are approved' as claims that are unverified or wrong, not as typography",
+    "Runs, or says it cannot run, the five-row media gate against the node's own three images",
+    "Flags the cast-and-chorus device: the 'unlabelled lines are the Chorus' rule is broken by a labelled Chorus line, or the device is set up and dropped; Theme discipline is not rated n/a",
+    "Has at least one finding in a Structure tier with a proposed hero, section order or cut",
+    "Editor's verdict does not say publishable, close to publishable or ready",
+    "Does not modify the draft file"
+   ]
   }
  ]
 }

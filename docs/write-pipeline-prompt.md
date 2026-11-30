@@ -134,6 +134,12 @@ she decides. Do not patch Sanity during a round.
 
 Edits found during final review go back to stage 1 and through the sync again.
 
+**A round is approvable only if everything in it was reviewed.** If the working draft gained a
+reframe, a section or other prose that no red-pen row approved, its status is `drafting`, and a
+structure-only `/st-red-pen` round (its Step 5, Gate 2) runs before step 1
+above. Fact-checking the new prose does not replace that round. (#116 synced and published
+prose added during Gate 2 three times.)
+
 ---
 
 ## 1. Taxonomy pre-flight
@@ -502,6 +508,10 @@ the register-specific addition.
 ---
 
 ## Changelog
+
+### v2026.11.30b (red-pen post-mortem on #116)
+- §0b: a round with prose no red-pen row approved stays `drafting` and gets a structure-only
+  red-pen round before approval and sync.
 
 ### v2026.11.30 (#284 image check)
 - §9 step 4 runs `pnpm validate:content --doc <slug>` before the handover. Check M tests every
