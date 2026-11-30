@@ -559,6 +559,51 @@ function contentProbes() {
   ]
 }
 
+// validate:content check M — apps/web/scripts/lib/image-rules.cjs (#284). Uses the real
+// loadImageConfig(), so a schema the parse can no longer read fails here too.
+function imageProbes() {
+  const rules = () => requireCjs(resolve(ROOT, 'apps/web/scripts/lib/image-rules.cjs'))
+  const stamps = [{ _key: 's1', width: 480, file: { asset: { _ref: 'file-x' } } }]
+  const flagged = {
+    _key: 'i1', _type: 'richImage', asset: { asset: { _ref: 'image-x' } },
+    alt: 'AI-generated illustration of a robot at a desk.', caption: 'The robot, made with ChatGPT.',
+    aiGenerated: true, aiTool: 'chatgpt', provenanceFiles: stamps,
+  }
+  const plain = { _key: 'i2', _type: 'galleryImage', asset: { asset: { _ref: 'image-y' } }, alt: 'A desk lamp.', caption: 'The lamp in question.', aiGenerated: false }
+  const hero = { _key: 'h1', _type: 'heroSection', backgroundImage: { asset: { _ref: 'image-z' }, alt: 'A pink sky.' } }
+  const doc = (images, extra = []) => ({ _id: 'c1', _type: 'article', title: 'A', slug: { current: 'a' }, sections: [hero, ...extra], body: images })
+  const clean = [doc([flagged, plain])]
+  const has = (rule, level) => (r) => r.findings.some((f) => f.rule === rule && (!level || f.level === level))
+  const probe = (gate, why, broken, fires, success, opts) => ({
+    gate,
+    why,
+    run: () => ruleProbe({
+      judge: (d) => rules().judgeImages(d, rules().loadImageConfig(), opts),
+      clean, broken, fires, success,
+    }),
+  })
+  return [
+    probe('validate:content M (missing alt)', 'an image with no alt text must be an error (exit 1), sitewide',
+      [doc([{ ...plain, alt: null }, flagged])],
+      (r) => r.errors > 0 && has('alt-missing', 'error')(r), 'reported the missing alt as an error'),
+    probe('validate:content M (hero missing alt)', 'a hero background with no alt text must be an error (exit 1)',
+      [doc([flagged, plain], [{ ...hero, _key: 'h2', backgroundImage: { asset: { _ref: 'image-z' }, alt: '' } }])],
+      (r) => r.errors > 0 && has('alt-missing', 'error')(r), 'reported the hero background'),
+    probe('validate:content M (AI tool, toggle off)', 'alt naming ChatGPT on an unflagged image must warn (warning-level, exits 0)',
+      [doc([flagged, { ...plain, alt: 'AI-generated (ChatGPT) illustration of a desk lamp.' }])],
+      (r) => r.errors === 0 && has('ai-named-unflagged', 'warning')(r), 'warned on the unflagged AI image'),
+    probe('validate:content M (caption missing tool)', 'a flagged image whose caption does not name its tool must be reported (warning-level, exits 0)',
+      [doc([{ ...flagged, caption: 'The robot at work.' }, plain])],
+      has('caption-no-tool'), 'reported the caption with no tool'),
+    probe('validate:content M (alt over limit)', 'alt text one character over the schema .max() must be reported (warning-level, exits 0)',
+      [doc([{ ...plain, alt: 'x'.repeat(rules().loadImageConfig().limits.galleryImage.alt + 1) }, flagged])],
+      has('alt-too-long'), 'reported the over-long alt'),
+    probe('validate:content M (--doc: caption copies alt)', 'under --doc, a caption that copies the alt text must be an error (exit 1)',
+      [doc([{ ...plain, caption: 'A desk lamp' }, flagged])],
+      (r) => r.errors > 0 && has('caption-copies-alt', 'error')(r), 'reported the copied caption as an error', { strict: true }),
+  ]
+}
+
 // validate:schema-parity — apps/studio/scripts/lib/schema-parity-rules.cjs
 function schemaParityProbes() {
   const rules = () => requireCjs(resolve(ROOT, 'apps/studio/scripts/lib/schema-parity-rules.cjs'))
@@ -896,6 +941,7 @@ const PROBES = [
   ...filtersProbes(),
   ...taxonomyProbes(),
   ...contentProbes(),
+  ...imageProbes(),
   ...schemaParityProbes(),
 
   // Architectural boundary rules — one probe per enforced scope, generated

@@ -19,10 +19,17 @@
  *   K) Spans carrying both a link and a glossary term mark — only one anchor renders (#143)
  *   L) Citations — a typed [N] in body text (should be a citationRef mark), or a citation
  *      number with no citations[] entry, which links nowhere (ST-221)
+ *   M) Image alt text and captions — the [script] lines of the #116 image gate
+ *      (lib/image-rules.cjs, docs/ai/ai-generated-images.md). Missing alt is an error;
+ *      the rest warn, unless --doc or --strict (#284)
  *
  * Flags:
- *   --strict   Treat quality warnings (H, I, J, K, L) as errors — exits non-zero
+ *   --strict   Treat quality warnings (H, I, J, K, L, M) as errors — exits non-zero
  *   --report   Output taxonomy utilization summary after all checks
+ *   --doc <id or slug>
+ *              Check M judges only this document, draft included (needs VITE_SANITY_TOKEN),
+ *              and every image finding is an error. Run before publishing a piece (#284).
+ *              Checks A to L still run sitewide.
  *
  * Complements:
  *   validate:urls    — URL authority and routing correctness
@@ -47,6 +54,7 @@ import { readFileSync } from 'fs'
 import { resolve, dirname } from 'path'
 import { fileURLToPath } from 'url'
 import { judgeContent, findDraftOnly, MINIMUMS } from './lib/content-rules.cjs'
+import { judgeImages, loadImageConfig, RULES as IMAGE_RULES } from './lib/image-rules.cjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
@@ -94,6 +102,17 @@ if (!token) {
 
 const STRICT = process.argv.includes('--strict')
 const REPORT = process.argv.includes('--report')
+const docArgIdx = process.argv.indexOf('--doc')
+const DOC = docArgIdx === -1 ? null : process.argv[docArgIdx + 1]
+
+if (docArgIdx !== -1 && (!DOC || DOC.startsWith('--'))) {
+  console.error('[validate-content] ERROR: --doc needs a document id or slug.')
+  process.exit(1)
+}
+if (DOC && !token) {
+  console.error('[validate-content] ERROR: --doc reads the draft, which needs VITE_SANITY_TOKEN.')
+  process.exit(1)
+}
 
 const client = createClient({ projectId, dataset, apiVersion, useCdn: false, token, perspective: 'published' })
 
@@ -231,9 +250,9 @@ async function run() {
   const {
     navIssues, missingTitle, missingSlug, contentMissingExcerpt, orphans,
     noArchivePages, archiveResults, duplicateSlugs, entityHits, doubleMarks, citationIssues,
-    taxonomyGaps, missingAuthors, seoGaps, contentDocs, errors,
+    taxonomyGaps, missingAuthors, seoGaps, contentDocs,
   } = verdict
-  let { warnings } = verdict
+  let { errors, warnings } = verdict
 
   // ── A) Nav item quality ───────────────────────────────────────────────────
 
@@ -428,6 +447,52 @@ async function run() {
   if (citationIssues.length === 0) {
     console.log('   ✅  Every citation is linked and has a note')
   }
+  console.log()
+
+  // ── M) Image alt text and captions ────────────────────────────────────────
+  //    #284. The [script] lines of the #116 image gate. Sitewide (ship): missing alt is an
+  //    error, the rest warn. --doc (publish) and --strict: every finding is an error.
+
+  console.log(`🖼️   Image Alt Text and Captions (M)${DOC ? ` — ${DOC}, draft included` : ''}`)
+  console.log('──────────────────────────────────────────────')
+
+  let imageDocs
+  try {
+    imageDocs = DOC
+      ? await createClient({ projectId, dataset, apiVersion, useCdn: false, token, perspective: 'drafts' })
+          .fetch('*[_id == $d || _id == "drafts." + $d || slug.current == $d]', { d: DOC })
+      : await client.fetch('*[!(_type match "sanity.*") && !(_type match "system.*")]')
+  } catch (err) {
+    console.error('[validate-content] Image query failed:', err.message)
+    process.exit(1)
+  }
+  if (DOC && imageDocs.length === 0) {
+    console.error(`[validate-content] ERROR: no document with id or slug "${DOC}".`)
+    process.exit(1)
+  }
+
+  const images = judgeImages(imageDocs, loadImageConfig(), { strict: STRICT || Boolean(DOC) })
+  const byDoc = new Map()
+  for (const f of images.findings) {
+    if (!byDoc.has(f.doc._id)) byDoc.set(f.doc._id, [])
+    byDoc.get(f.doc._id).push(f)
+  }
+  for (const list of byDoc.values()) {
+    const d = list[0].doc
+    console.log(`   [${d._type}] "${d.title ?? d.name ?? d._id}" (${d.slug?.current ? `/${d.slug.current}` : d._id})`)
+    for (const f of list) {
+      const icon = f.level === 'error' ? '❌' : '⚠️ '
+      const what = f.alt ? `alt "${f.alt.slice(0, 50)}${f.alt.length > 50 ? '…' : ''}"` : f.path
+      console.log(`     ${icon} ${f.kind}: ${IMAGE_RULES[f.rule]} — ${what}`)
+    }
+  }
+  if (images.findings.length === 0) {
+    console.log(`   ✅  All ${images.total} image(s) pass`)
+  } else {
+    console.log(`\n   ${images.total} image(s) checked: ${images.errors} error(s), ${images.warnings} warning(s). Fix in Studio; rules: docs/ai/ai-generated-images.md`)
+  }
+  errors += images.errors
+  warnings += images.warnings
   console.log()
 
   // ── G) Draft-only documents ──────────────────────────────────────────────
