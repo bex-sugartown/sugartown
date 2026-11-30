@@ -25,6 +25,10 @@ Accept any of: a Sanity document ID or draft ID, a slug (with or without documen
 
 If the input is ambiguous (a slug that matches both an article and a node, say), ask before fetching. Reviewing the wrong document wastes a full pass.
 
+**Read the rendered page, not its source.** If the working draft is generated (a `build.mjs`, a sync JSON), run the generator and read the HTML it writes. Open it in the browser pane and screenshot the hero (title, subtitle, TL;DR and whatever sits above the first heading) before Pass 0. Use the source only to locate `_key`s for findings. (#116: rounds 2 to 4 read `build.mjs` and the sync JSON; the repeated hero showed on the page and nowhere in the code.)
+
+**On a second or later round, read cold first.** Write Pass 0 and the Pass 4 narrative map and scorecard before opening any earlier round's report. Then open the earlier reports for the accuracy delta and for decisions already made. Do not carry a rating forward. (#116 round 3 was framed as a fact re-check of round 2 and rated structure strong; round 4 read cold and found two stories.)
+
 ## Step 2 — Detect the register
 
 Every finding depends on which voice the piece is supposed to be in. Identify the content type first, then load the matching guide before writing a single finding. Reviewing a node against Bex-voice rules generates false positives all day; the em dash exemption alone would flood the report.
@@ -41,7 +45,19 @@ Always read `docs/brand/master-voice-cheatsheet.md` (it is short) plus the prima
 
 ## Step 3 — Run the passes
 
-Work through the passes in order. Accuracy first because a beautifully sharpened false claim is worse than a clumsy true one.
+Work through the passes in order. The cold read comes first because the other passes need to know what the piece is. Accuracy comes next because a beautifully sharpened false claim is worse than a clumsy true one.
+
+### Pass 0: Cold read (blocking for structure)
+
+Read only the rendered hero and the first screen, as a reader who knows nothing. Record:
+
+1. **What the reader gets.** In two or three sentences: what they think the piece is, why it matters, and what to take from it. If any of the three is missing, that is a Structure finding.
+2. **One job per slot.** Title names the piece. Subtitle (for a node, the "Or, How" line) names the turn or irony. TL;DR gives the arc and what is open. Any two slots saying the same thing at different lengths is a Structure finding.
+3. **Undefined terms in the hero.** List every term in the title, subtitle and TL;DR that the reader can't decode yet ("the gate", "pink paint", "the machines"). Each one is a finding.
+4. **Notation before argument.** A cast list, key, legend or rule set the reader must learn before the first real sentence is a finding unless the piece can't be read without it.
+5. **Where the turn lands.** Measure the word position of the first failure or tension sentence as a percentage of prose words. Report the number. Past 33% is a Momentum finding, and Momentum cannot rate strong.
+
+Quote the hero in the report. This pass feeds the Cold open and Momentum rows of the scorecard (Pass 4 step 5).
 
 ### Pass 1: Accuracy (blocking)
 
@@ -53,6 +69,10 @@ Check every factual claim: names, dates, version numbers, metrics, tool names, l
 
 Do not guess. "I could not verify the 40% figure" is a legitimate finding. A confident correction based on a hunch is not.
 
+**Status marks are claims.** A ✅, ⚠️, "Pass", "approved", "compliant" or "done" in prose or a table cell asserts a check was run and passed. Put each one in the claim table. It is Verified only if you can name the check that produced it and its result. A mark that becomes true "at sync" or "once X ships" is Wrong today. Treating these marks as typography is a Voice ruling, and it does not excuse them from this pass. (#116: rounds 2 to 4 called the ✅ grades "status markers, not decoration" and never checked them.)
+
+**If the piece contains a checklist or gate, run it.** Apply it to the piece's own subjects (its images, examples, code) and report each row's result. A piece that publishes a gate it fails is an Accuracy finding. (#116 carried a five-row media gate; no round ran it against the node's three images.)
+
 **Use `/st-fact-check` for the method.** It holds the source hierarchy (a secondary source is a lead, not a citation), the claim-table format, the routes to try when a primary source will not open, and the human handoff list. The three outcomes above stay defined here, because they are part of this report's shape; everything about *how* to reach one lives in that skill. A claim verified only against reporting or a search snippet is Unverifiable, not Verified.
 
 ### Pass 2: Voice compliance (blocking-ish)
@@ -62,6 +82,8 @@ Run the anti-slop checklist from the brand voice guide mechanically, respecting 
 Cross-check against `docs/write-pipeline-prompt.md` §4 — the write-time compliance gate all four write-*-prompt.md skills enforce before drafting. Its banned-vocabulary list is a superset of `brand-voice-guide.md`'s Anti-AI-Generated Checklist (it treats `robust`/`scalable`/`seamless`/`cutting-edge`/`game-changing`/`innovative`/`unlock` as individually banned words, where the voice guide treats them only as an example of the adjective-triad pattern). Flag findings against the wider list — a draft that passed its write-time gate should also pass review.
 
 These findings are near-mechanical, so keep the commentary short. "Line 34: 'leverage' → 'use'" needs no essay.
+
+**Voice target.** Where the piece scolds, credits or blames, name who each line is aimed at and check it against Pass 1. Blame aimed at the wrong person is an Accuracy finding, not a taste call. Also note where the register changes (a scold that carries ten lines, then a spec voice for the rest): a tone that switches between sections is a Structure finding. (#116 scolded Bex for ✅ grades a model wrote.)
 
 ### Pass 3: Sharpness (advisory)
 
@@ -80,6 +102,8 @@ Both are advisory Sharpness findings, same current → proposed → why format a
 
 Identify whether the piece commits to a **controlling metaphor** — a single governing image system the title or opening establishes and the piece is then obligated to honour (a drug trial, a courtroom, a heist, a weather system). Not every piece has one; if none is evident, say so and skip the rest of this pass.
 
+**A framing device counts too.** A cast list, a chorus, speaker labels, a screenplay or a dialogue format is a device with rules. State its rules in one line each ("unlabelled lines are the Chorus"), then test every use against them. A rule broken on its first use, a device set up and then dropped, or more than one name for the same speaker is a Theme finding. A piece with a device and no metaphor is not "n/a". (#116 round 3 rated a cast-and-chorus device "n/a"; its rule was broken by the next line.)
+
 If one exists:
 
 1. **Name it in one line** ("the piece runs a drug-trial metaphor: dosing, arms, protocol, contamination").
@@ -96,10 +120,11 @@ Zoom out. This pass is both editorial and pedagogical: Bex is a self-taught writ
 Work in this order:
 
 1. **State the thesis in one sentence.** Not the topic; the claim. If you cannot extract a thesis, that is itself the pass's most important finding, and everything else waits behind it.
-2. **Reverse-engineer the narrative outline.** List the beats the piece actually contains: the hook, the tension (challenges, conflicts, roadblocks, pain points), the escalation (experiments, tests, failures), the resolution (proofs, solves), and the aftermath (follow-ups, lessons). Map them against the register's canonical arc: nodes run Failure → Investigation → Fix → Lesson; articles run the PM's setup → decision → outcome; case studies run challenge → process → receipts. A beat that's missing or out of order is a finding.
+   **Then test it against Pass 1.** Read each Accuracy finding and ask whether it changes the thesis. If one does, Thesis clarity cannot rate strong, and the finding goes in the Structure tier as well. Title, TL;DR and closer agreeing with each other is not evidence the thesis is true. If the draft carries more than one version of the claim, quote each one. (#116 round 2 rated the thesis "sound rules, never run" strong while its own finding 1 said the rules were incomplete.)
+2. **Reverse-engineer the narrative outline.** List the beats the piece actually contains: the hook, the tension (challenges, conflicts, roadblocks, pain points), the escalation (experiments, tests, failures), the resolution (proofs, solves), and the aftermath (follow-ups, lessons). Map them against the register's canonical arc: nodes run Failure → Investigation → Fix → Lesson; articles run the PM's setup → decision → outcome; case studies run challenge → process → receipts. A beat that's missing or out of order is a finding. So is a beat that is present but tells a different story from the one the hero promised: check each beat against the Pass 0 hero, not only against the canonical arc.
 3. **Extract the skim skeleton and judge it alone.** Pull out the title, the subheads, the first sentence of each section, and the closer. That artifact is what a 30-second reader gets (Nielsen Norman Group's finding, stable for 25 years: people read roughly a fifth of the words on a page and scan the rest in an F-pattern, so first words and first sentences carry nearly all of the load). Ask of the skeleton, not the piece: can this reader reconstruct the thesis and the arc? Quote the skeleton in the report so Bex sees what the skimmer sees.
 4. **Audit length economy.** Compare word count against the register's band (nodes: 600–1,800 per the node guide; articles: engagement data peaks around 1,600 words and declines after, so anything longer must justify itself). Length is a budget, not a ceiling: words past the payload are debt, and the bail-out point is usually the middle third. Flag the specific sections where density drops — where a paragraph spends words the thesis never gets back. When a piece runs over, detail sections pay first; the thesis and the closer are never the cut.
-5. **Score the structure, briefly.** Seven rows, one line each: thesis clarity, beat completeness, momentum (does each section make you want the next), payoff (does the ending spend what the opening earned), skim integrity (does the skeleton from step 3 tell the story), length economy (words spent vs payload delivered), theme discipline (is there a controlling metaphor, is it deployed at the beats, does anything break it — from Pass 3.5; if no controlling metaphor is present, rate "n/a" rather than weak). Rate each strong / adequate / weak with the reason. This scorecard is a teaching instrument and a longitudinal record, not a grade for its own sake.
+5. **Score the structure, briefly.** Eight rows, one line each: cold open (Pass 0: does the reader know what the piece is, and does each hero slot do its own job), thesis clarity (tested against Pass 1, step 1), beat completeness, momentum (does each section make you want the next; cite the Pass 0 turn position), payoff (does the ending spend what the opening earned, and is every status claim in it Verified), skim integrity (does the skeleton from step 3 tell the story), length economy (words spent vs payload delivered), theme discipline (controlling metaphor or framing device, from Pass 3.5; "n/a" only when the piece has neither). Rate each strong / adequate / weak with the reason. This scorecard is a teaching instrument and a longitudinal record, not a grade for its own sake.
 6. **The remaining anatomy checks** against the live guide: for nodes, the title, "Or, How…" subtitle, TL;DR threshold, and status block.
 
 Narrative findings are observations and options, not rewrites. "Sections 3 and 4 would land harder swapped, because the failure in 4 sets up the fix in 3" is a narrative finding. A restructured draft is not.
@@ -114,7 +139,13 @@ Present the report in this structure. Findings get sequential IDs so Bex can app
 ### Editor's verdict
 <One short paragraph, holistic. Where the piece is strong, where the weak
 link is, whether it is publishable as-is. Honest, specific, no grades-for-
-effort. This is the professor's note in the margin of page one.>
+effort. This is the professor's note in the margin of page one.
+"Publishable" is allowed only when every structure row is adequate or
+better and every status claim is Verified.>
+
+### Cold read
+<Pass 0: the hero quoted, what a cold reader gets in two or three sentences,
+one job per slot, undefined terms, and the turn position as "word N of M (P%)".>
 
 ### Narrative map
 **Thesis:** <the piece's claim in one sentence, or "unclear — see below">
@@ -127,7 +158,8 @@ if it runs over>
 
 | Structure | Rating | Why |
 |-----------|--------|-----|
-| Thesis clarity | strong/adequate/weak | ... |
+| Cold open | strong/adequate/weak | ... |
+| Thesis clarity | ... | ... |
 | Beat completeness | ... | ... |
 | Momentum | ... | ... |
 | Payoff | ... | ... |
@@ -145,8 +177,9 @@ Do This table, so be specific about WHY each line works.>
 | # | Tier | Location | Current | Proposed | Why |
 |---|------|----------|---------|----------|-----|
 | 1 | Accuracy | ... | ... | ... | ... |
-| 2 | Voice | ... | ... | ... | ... |
-| 3 | Sharpness | ... | ... | ... | ... |
+| 2 | Structure | ... | ... | ... | ... |
+| 3 | Voice | ... | ... | ... | ... |
+| 4 | Sharpness | ... | ... | ... | ... |
 
 ### Notes to the writer (no edit proposed)
 <Narrative observations, thesis-level questions, "needs a receipt" flags,
@@ -156,12 +189,13 @@ anything the charter says you may raise but not edit.>
 <List, or "none". Each needs Bex's confirmation before publish.>
 ```
 
-The report reads in that order deliberately: verdict, then what the piece is
-doing (narrative map), then what it does well (what worked), then what to
+The report reads in that order deliberately: verdict, then what a reader
+gets (cold read), then what the piece is doing (narrative map), then what it
+does well (what worked), then what to
 change. An editor who opens with the defect list has already told the writer
 the piece is a defect list.
 
-Order findings by tier (accuracy, then voice, then sharpness — theme findings sort inside sharpness). If a pass produced nothing, say so; an empty accuracy section is information. Then stop and wait. Gate 1 ends with the report. Do not apply anything, do not "fix the obvious ones while waiting", do not touch Sanity.
+Order findings by tier (accuracy, then structure, then voice, then sharpness — theme findings sort inside sharpness). **Structure** is a tier with rows to approve, not a note: a proposed title, hero rewrite, section order, cut or added section, each with current → proposed. When any scorecard row is weak, hold Sharpness and Theme findings for every section a Structure row would move or cut; list them under Notes to the writer as "held until the structure settles", not in the findings table. (#116 rounds 2 and 3 polished 18 sentences in sections round 4 then moved.) If a pass produced nothing, say so; an empty accuracy section is information. Then stop and wait. Gate 1 ends with the report. Do not apply anything, do not "fix the obvious ones while waiting", do not touch Sanity.
 
 Bex approves per row via `AskUserQuestion` (multi-select batch gate per `docs/conventions/human-gate-conventions.md`), not by typing row numbers. Group findings into multi-select questions, one option per finding labeled `#N — <short summary> (<tier>)`, up to 4 findings per question and up to 4 questions per call (16 findings per call). Always include an `"Approve all N"` option on the first question so a clean report can be cleared in one click. For a findings table over 16 rows, don't force per-row selection — ask a single question: `"Approve all N findings, or flag specific ones to discuss?"` with an `"Approve all"` option and a `"Let me flag exceptions"` option, then follow up on flagged rows only. A follow-up question about a finding is not approval of it — that finding stays pending until explicitly selected.
 
@@ -178,6 +212,10 @@ At Gate 2, after applying approved rows, append to the same file: which rows wer
 ## Step 5 — Gate 2: Apply approved edits
 
 Only after explicit row-level approval:
+
+**Gate 2 applies approved rows and nothing else.** Any other change made in the same step is new copy: a reframe, a new section, a new device, dictated or drafted prose beyond the approved text. Log it in the application log under **Unreviewed changes**, with the word count before and after, and set the working draft's status to `drafting`, not `approved`. The next step is a structure-only round (Pass 0, Pass 1 on the new claims, Pass 4), not a sync. (#116 grew this way three times: 530 → 937 words, 937 → 1,062, and 1,126 → 1,677. None of the new prose was red-penned before the next sync or publish.)
+
+**A reframe goes through an outline first.** When Bex chooses a new thesis or arc, propose the skeleton before any prose: title, subtitle, TL;DR, headings, the first sentence of each section, and the closer. Get it approved as one `AskUserQuestion` ("Outline approved, draft it", "Needs edits", "Stop"), and log it in the archive. The next round reviews the draft against that outline.
 
 - **Local files**: apply approved edits with Edit, verbatim as proposed. If a proposed edit was modified during discussion, apply the final agreed text. For an article, node or case study this is the working draft, always: approved edits go there, never straight to Sanity.
 - **Sanity documents**: for an article, node or case study, only through the sync in `docs/write-pipeline-prompt.md` §0b stage 2, after the round is approved. For other content types: this is a content write, so the repo's Content Write Gate rules apply on top of this skill's gate (they compose; the Gate 1 table satisfies the before/after proposal requirement). Use `patch_documents` with exact JSON values. Never route through markdown-based tools; the review's whole premise is that the approved text lands verbatim.

@@ -2,6 +2,11 @@
 
 Three versions — escalating depth. Pick the one that fits the moment.
 
+**All three versions:** when a gap traces to a skill, prompt or rule file, read that file end
+to end and list every gap in it that contributed, each as its own row. One fix row for a whole
+skill is a sign the file was not read. (#116: the first post-mortem filed one red-pen row,
+#288; a second found ten more.)
+
 ---
 
 ## 🔁 Minimal + Surgical

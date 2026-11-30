@@ -51,6 +51,13 @@ Write the full node content following the style guide arc. Sections:
 
 The subtitle format: *Or, How [the specific embarrassing thing that happened]*
 
+**Outline before prose, for a new node or a reframe.** Write the title, subtitle, TL;DR,
+section headings, the first sentence of each section and the closer, and get Bex's approval
+with `AskUserQuestion` ("Outline approved, draft it", "Needs edits", "Stop") before drafting.
+Title, subtitle and TL;DR each do a different job: name the piece, name the turn, give the arc
+and what is open. (`/st-red-pen` Step 5 asks for the same outline when a review leads to a
+reframe.)
+
 **Skim skeleton:** title, subtitle, section headings, first sentence of each section, and
 the closer. It should carry the arc (failure → investigation → fix → lesson) on its own.
 

@@ -12,6 +12,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #288: `/st-red-pen` now reads the rendered page cold, opens with a cold-read pass, treats ✅ and "approved" as claims to check, runs any checklist in the piece, has a Structure findings tier, and sends prose added outside approved rows back for review; outlines come before reframes. (eval 5 on the #116 round 3 text: old skill 3 of 9, new skill 9 of 9)
 - #284: `validate:content` now checks every image's alt text and caption against the AI image rules; a piece cannot be handed over for publish with any image finding, and a ship stops on a live image with no alt text. (6 liveness probes; production dry run 2026-11-30: 72 of 141 images have a finding, 6 with no alt)
 - #283: three unread legacy token JSON files are gone from apps/web/src/design-system/tokens/, so font and colour searches no longer find stale values; tokens still come from tokens/source/tokens.json. (build 5 of 5, smoke 84 passed)
 - #282: the /platform design system card names Cormorant Garamond instead of EB Garamond (and loses its em dash); PRD v3.1, the FilterBar README and code fallbacks name the shipped fonts, and the manifesto's broken links are fixed. (checked live on local /platform/design-system)
