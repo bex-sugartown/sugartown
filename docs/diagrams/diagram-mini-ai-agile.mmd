@@ -1,0 +1,15 @@
+flowchart LR
+  F["1. Frame<br/>PM: problem, done-when"] --> R["2. Rule<br/>PM: one checklist,<br/>an owner per line"]
+  R --> C["3. Check<br/>AI: script the [script] lines"]
+  C --> A["4. Audit live<br/>AI: run it on everything published"]
+  A --> B["5. Build<br/>AI drafts against the rule"]
+  B --> V["6. One review<br/>agent pass, then PM reads as a reader"]
+  V --> S["7. Ship<br/>post-ship checks"]
+  S --> L["8. Learn<br/>findings become issues"]
+  L -.->|"rule change re-audits everything (#285, planned)"| A
+  classDef pm fill:#fde4ee,stroke:#c2185b,color:#1d1b1a
+  classDef ai fill:#e3f4f1,stroke:#00897b,color:#1d1b1a
+  classDef planned stroke-dasharray:5 4
+  class F,R,S,L pm
+  class C,A,B ai
+  class V planned
