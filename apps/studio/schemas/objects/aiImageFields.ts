@@ -90,4 +90,28 @@ export const aiImageFields = [
       }),
     ],
   }),
+  // ST-204: the stamping Function's request and result. Hidden; the AI-Generated input shows the state.
+  // Pending = stampRequestedAt newer than stampedAt. stampedAt is set on every finished attempt;
+  // stampError is set on failure and cleared on success.
+  defineField({
+    name: 'stampRequestedAt',
+    title: 'Stamping requested at',
+    type: 'datetime',
+    hidden: true,
+    readOnly: true,
+  }),
+  defineField({
+    name: 'stampedAt',
+    title: 'Stamping finished at',
+    type: 'datetime',
+    hidden: true,
+    readOnly: true,
+  }),
+  defineField({
+    name: 'stampError',
+    title: 'Stamping error',
+    type: 'string',
+    hidden: true,
+    readOnly: true,
+  }),
 ]
