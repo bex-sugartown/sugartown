@@ -1,9 +1,10 @@
 flowchart TB
   F["1. Frame<br/>PM: problem, done-when"] --> R["2. Rule<br/>PM: one checklist,<br/>an owner per line"]
   R --> C["3. Check<br/>AI: script the [script] lines"]
-  C --> A["4. Audit live<br/>AI: run it on everything published"]
-  A --> B["5. Build<br/>AI drafts against the rule"]
-  B --> V["6. One review (planned)<br/>agent pass, then PM reads as a reader"]
-  V --> S["7. Ship<br/>PM approves, post-ship checks"]
-  S --> L["8. Learn<br/>both: findings become issues"]
-  L -.->|"rule change re-audits everything (#285, planned)"| A
+  C --> A["4. Audit and fix live<br/>AI finds, PM publishes fixes"]
+  A --> RL["5. Release<br/>check, policy page, release note"]
+  RL --> B["6. Build<br/>AI drafts with examples that pass"]
+  B --> V["7. One review (planned)<br/>agent pass, then PM reads as a reader"]
+  V --> AN["8. Announce<br/>PM publishes"]
+  AN --> L["9. Learn<br/>both: findings become issues"]
+  L -.->|"every ship re-checks live images (script lines)"| A
