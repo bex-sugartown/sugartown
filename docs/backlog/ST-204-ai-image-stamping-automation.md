@@ -1,11 +1,12 @@
 ---
 **Epic:** ST-204 — AI image stamping: automatic on AI-Generated, with confirm, test first, then backfill
 **Issue:** [#204](https://github.com/bex-sugartown/sugartown/issues/204)
-**Status:** Backlog
+**Status:** In Progress
 **Priority:** 🟣 Soon
 **Merge strategy:** (a) Merge-as-you-go — one commit per phase, one CHANGELOG line at end
+**Aligned:** 2026-12-01
 **Visual:** yes
-**Vspec:** `docs/drafts/ST-204-ai-image-stamping-automation.vspec.html`
+**Vspec:** `docs/drafts/ST-204/ST-204-ai-image-stamping-automation.vspec.html`
 ---
 
 # ST-204 — AI image stamping: automatic on AI-Generated, with confirm, test first, then backfill
@@ -14,7 +15,7 @@ Stamping starts by itself when AI-Generated is switched on, after Bex confirms, 
 
 ## Background
 
-Today stamping is manual. A Claude session runs `scripts/ai-provenance/stamp.py` and attaches sized JPEG copies as `provenanceFiles` on the image object (`docs/workflows/ai-image-provenance.md`, ST-178 and ST-181, both closed). Until then Studio shows "Flagged AI-generated but no stamped copies yet" on the field (`apps/studio/schemas/objects/aiImageFields.ts`). The process does not replace the original asset, so alt text, caption, crop, hotspot and link already survive; the copies sit beside the original and the site serves them for flagged images. At least 3 published hero images are flagged (count with `*[_type in ["page","article","node","caseStudy"] && count(sections[backgroundImage.aiGenerated==true])>0]`, 2026-11-06); inline `richImage`, card-builder, gallery and SEO share images are not yet counted. Stamping is pixel-level, so it does not regenerate anything.
+Today stamping is manual. A Claude session runs `scripts/ai-provenance/stamp.py` and attaches sized JPEG copies as `provenanceFiles` on the image object (`docs/workflows/ai-image-provenance.md`, ST-178 and ST-181, both closed). Until then Studio shows "Flagged AI-generated but no stamped copies yet" on the field (`apps/studio/schemas/objects/aiImageFields.ts`). The process does not replace the original asset, so alt text, caption, crop, hotspot and link already survive; the copies sit beside the original and the site serves them for flagged images. 42 images are flagged across 20 published documents, and 25 of them, in 14 documents, have no stamped copies (2026-12-01). The count covers every image type: hero, inline `richImage`, card-builder, gallery, `seo.openGraph.image` and `siteSettings.defaultOgImage`. Measured with `sanity documents query` over every non-system document, then `jq 'paths(objects and .aiGenerated==true)'`, reading `provenanceFiles | length` per hit. The 7 unpublished drafts hold no flagged image (scanned with `sanity exec` and a raw-perspective client). The 2026-11-06 figure of 3 counted hero images only. Stamping is pixel-level, so it does not regenerate anything.
 
 ## Objective
 
@@ -37,15 +38,15 @@ Not applicable, no content piece.
 
 ## Phases
 
-| Phase | Ships | Scope items |
-|---|---|---|
-| 0 | Approved vspec for the confirm step | 1 |
-| 1 | Runtime spike result, in this doc | 2 |
-| 2 | Stamping in the Function, equal to `stamp.py`, validator green | 3, 5 |
-| 3 | Studio confirm step | 4 |
-| 4 | Test run on one existing image, diff recorded; Bex approves before Phase 5 | 6 |
-| 5 | Backfill of all flagged images | 7 |
-| 6 | Docs | 8 |
+| Phase | Ships | Scope items | Gate |
+|---|---|---|---|
+| 0 | Approved vspec for the confirm step, and the `stampRequestedAt` field table | 1 | Bex signs off the vspec |
+| 1 | Runtime spike result, in this doc | 2 | Only if the spike fails: stop and bring the evidence to Bex (decided 2026-12-01) |
+| 2 | Stamping in the Function, equal to `stamp.py`, validator green | 3, 5 | |
+| 3 | Studio confirm step | 4 | |
+| 4 | Test run on one existing image, diff recorded | 6 | Bex approves the test before Phase 5 |
+| 5 | Backfill of all flagged images | 7 | Before/after table approved first |
+| 6 | Docs | 8 | Instruction & Rule File Write Gate |
 
 ## Acceptance Criteria
 
@@ -68,15 +69,30 @@ Not applicable, no content piece.
 
 ## Technical notes
 
-- **Content Write Gate:** a Function writes without a per-run proposal. It writes only a technical field (`provenanceFiles`, no human-readable copy) to the draft, and the Studio confirm step is the human checkpoint for each image. Activation decision for Bex: confirm that this counts as the gate's "pure structural or technical patch" exemption. The test run and the backfill each get a before/after table first.
+- **Content Write Gate:** a Function writes without a per-run proposal. It writes only a technical field (`provenanceFiles`, no human-readable copy) to the draft, and the Studio confirm step is the human checkpoint for each image. Bex confirmed 2026-12-01 that this counts as the gate's "pure structural or technical patch" exemption. The test run and the backfill each get a before/after table first.
 - **Human-Publishes Rule:** the Function never calls publish. A draft with new copies waits for Bex to publish in Studio.
 - **Replace versus attach:** replacing the image asset would keep other fields if only `asset._ref` is patched, but it would break stored crop and hotspot if the pixel size changes, lose the clean original, and remove the old Sanity asset reference that other documents may share. Attaching copies (current design) keeps the original and rollback is deleting the array. Chosen: attach.
-- **Schema changes:** none expected. Activation audit: read `apps/studio/schemas/objects/aiImageFields.ts` and confirm `provenanceFiles` is enough to record a run status; if a status or `stampedAt` field is needed, propose it as a field table before deploying.
+- **Schema changes:** one hidden field, `stampRequestedAt` (datetime), in `aiImageFields`. The confirm step sets it; the Function runs only when it is set and newer than the last run, so no run starts without the confirm (Bex, 2026-12-01). Its field table is signed off with the vspec, committed as `feat(studio):`, then `npx sanity schema deploy`. `aiImageFields.ts` read 2026-12-01: `provenanceFiles` holds `width` and `file` only, so it cannot record a request.
 - **Upstream dependencies:** #178 and #181 (closed) provide `stamp.py`, `label-spec.json` and the field. No in-flight epic touches these files; activation audit: read `docs/backlog/` for any epic touching `apps/studio/schemas/objects/aiImageFields.ts` and state why each is or is not blocking. Not blocked by #202 or #203.
 - **Activation audits:** run the count query above plus one for inline `richImage` in `content[]`, card-builder, gallery and `seo.openGraph.image`, so the backfill list is measured, not assumed. Read Sanity's Functions docs (`search_docs`, `read_docs`) for runtime limits, timeouts and allowed packages before choosing a port.
 - **Cost:** stamping uses no image generation. The costs are Function runs, file-asset storage for 3 copies per image, and a session to run the backfill.
 - **Rule-file edits:** the two docs in Scope item 8 go through the Instruction & Rule File Write Gate, diff first.
 - **Mechanism rule:** the readers of the output are the site (serves `provenanceFiles`) and `pnpm validate:ai-provenance`; both exist.
+
+## Start audit
+
+Run 2026-12-01. `check-epic-doc.js` exits 0; `--drift` listed 29 rule files changed since 2026-11-06. Most are the `st-` rename and were skipped. Findings:
+
+- #281 moved vspecs into a numbered folder. The epic named the flat path. Fixed: `docs/drafts/ST-204/`.
+- 2026-11-07, phases advance on their own unless the Phases table names a Gate. The epic's two human stops were prose. Fixed: Gate column.
+- 2026-11-08, Done never waits on the live site. No criterion needs the live site. Fixed: Post-ship checks says none.
+- The epic's flagged count covered hero images only. Fixed: measured count in Background.
+- Earlier decisions this Scope touches, all still holding: replace-the-asset rejected (this epic, Technical notes); C2PA signing and invisible watermarking a no-go (ST-178); no "AI-edited" state (ST-181).
+- Functions runtime (Sanity docs, read 2026-12-01): Node 24, default 10 s and up to 900 s per run, 1 to 10 GB memory, 200 MB package limit, prefer non-native packages. `stamp.py` is Python, so Phase 1 tests a pure-JS port, the IPTC write being the risk.
+
+## Post-ship checks
+
+None. Every acceptance criterion is checked in Sanity or locally.
 
 ## Model & Mode [REQUIRED]
 
