@@ -9,7 +9,7 @@ The diagram shows a proposed working order, not the full current process. Steps 
 | Diagram element | Evidence (file / mechanism) | Class |
 |---|---|---|
 | 1. Frame: PM states problem and done-when | `CLAUDE.md` §Restate the goal before ad hoc work; §Issue status, start review for a bare issue | convention |
-| 2. Rule: one checklist, an owner per line | `docs/ai/ai-generated-images.md` §Pre-publish media gate (`6331e1cb`): each line tagged `[script]`, `[review]` or `[Bex]` | convention |
+| 2. Rule: one checklist, an owner per line | `docs/ai/ai-generated-images.md` §Pre-publish image gate (`6331e1cb`): each line tagged `[script]`, `[review]` or `[Bex]` | convention |
 | 3. Check: AI scripts the `[script]` lines | `apps/web/scripts/lib/image-rules.cjs`, `pnpm validate:content` check M (#284) | enforced-by-code |
 | 4. Audit live: run the check on everything published | `docs/ship-prompt.md` step 2b runs `pnpm validate:content` on all live content; it stopped the 2026-12-01 ship on 6 images | convention (a prompt step running code) |
 | 5. Build: AI drafts against the rule | `docs/write-pipeline-prompt.md` §0b, working draft; §9 step 4 runs check M before handover | convention |
