@@ -58,7 +58,7 @@ class ToolList(unittest.TestCase):
         spec = stamp.load_spec()
         with open(WEB_LABEL) as f:
             tsx = f.read()
-        studio = open(os.path.join(stamp.ROOT, "apps", "studio", "schemas", "objects", "aiImageFields.ts")).read()
+        studio = open(os.path.join(stamp.ROOT, "apps", "studio", "schemas", "objects", "aiToolList.ts")).read()  # ST-204: shared with AiGeneratedInput
         for value, name in spec["tools"].items():
             key = f"'{value}'" if "-" in value else value
             self.assertIn(f"{key}: '{name}'", tsx, f"{value} missing from apps/web/src/lib/provenance.js")

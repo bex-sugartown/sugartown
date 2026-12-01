@@ -1,4 +1,6 @@
 import {defineArrayMember, defineField} from 'sanity'
+import {AiGeneratedInput} from '../../components/AiGeneratedInput'
+import {AI_TOOL_OPTIONS} from './aiToolList'
 
 /**
  * AI-generated image disclosure fields (SUG-55, SUG-178)
@@ -18,11 +20,13 @@ export const aiImageFields = [
     type: 'boolean',
     description: 'Flag it when an AI tool authored the content, including diagrams and screenshots of AI-authored content. A screenshot of human-authored content is not flagged. Full rule: docs/ai/ai-generated-images.md',
     initialValue: false,
+    // ST-204: switching on asks to confirm, then the stamp-ai-image Function makes the copies.
+    components: {input: AiGeneratedInput},
     validation: (Rule) =>
       Rule.custom((value, context) => {
         const parent = context.parent as {provenanceFiles?: unknown[]} | undefined
         if (value && !parent?.provenanceFiles?.length) {
-          return 'Flagged AI-generated but no stamped copies yet: the image has no baked mark or embedded metadata. Ask a Claude session to run the stamping tool and attach the copies.'
+          return 'Flagged AI-generated but no stamped copies yet: the image has no baked mark or embedded metadata. Use Stamp copies under the switch.'
         }
         return true
       }).warning(),
@@ -34,18 +38,7 @@ export const aiImageFields = [
     description: 'Which AI tool generated this image? A Claude session can suggest this from the source file when it stamps the image.',
     hidden: ({parent}) => !parent?.aiGenerated,
     options: {
-      list: [
-        {title: 'ChatGPT', value: 'chatgpt'},
-        {title: 'Claude', value: 'claude'},
-        {title: 'Claude Code', value: 'claude-code'},
-        {title: 'Gemini', value: 'gemini'},
-        {title: 'Adobe Firefly', value: 'adobe-firefly'},
-        {title: 'Photoshop Generative Fill', value: 'photoshop-generative-fill'},
-        {title: 'Canva AI', value: 'canva-ai'},
-        {title: 'Microsoft Copilot', value: 'microsoft-copilot'},
-        {title: 'Stable Diffusion', value: 'stable-diffusion'},
-        {title: 'Other', value: 'other'},
-      ],
+      list: AI_TOOL_OPTIONS,
       layout: 'dropdown',
     },
   }),
