@@ -29,9 +29,9 @@
 | Caption | 200 characters | What the image is doing in the piece. On a flagged image, also which tool made it. | Readers who can |
 | Credit, if used | 100 characters | Attribution | Everyone |
 
-The schema leaves the caption optional; this rule makes it required. Image types with no caption field (a hero background, a card thumbnail, a share image) need alt text only. `pnpm validate:content` check M enforces this table and the AI flag rules (#284): at publish, `--doc <slug>` blocks on any finding; at ship, only a missing alt blocks and the rest warn. Brand names are not script-checked: that stays a review step (§Pre-publish media gate).
+The schema leaves the caption optional; this rule makes it required. Image types with no caption field (a hero background, a card thumbnail, a share image) need alt text only. `pnpm validate:content` check M enforces this table and the AI flag rules (#284): at publish, `--doc <slug>` blocks on any finding; at ship, only a missing alt blocks and the rest warn. Brand names are not script-checked: that stays a review step (§Pre-publish image gate).
 
-## Pre-publish media gate
+## Pre-publish image gate
 
 **Run this list on every image before its page is published.** `[script]` lines are check M rules: `pnpm validate:content --doc <slug>` reports them (rule ids in `apps/web/scripts/lib/image-rules.cjs`). `[review]` lines need someone to look at the image. `[Bex]` lines are her call. First published in the #116 node; this section is the source.
 
