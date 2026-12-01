@@ -28,7 +28,7 @@ Not applicable, no content piece.
 ## Scope
 
 - [x] Phase 0: vspec for the Studio confirm step (what appears when AI-Generated is switched on, the confirm and cancel states, the in-progress state, the done and failed states), approved by Bex — layer: vspec
-- [ ] Function runtime audit: can a Sanity Function run the stamping (image processing, IPTC write, file-asset upload) within its limits, in Node, or must it call out — layer: Sanity Function (spike, result recorded in this doc)
+- [x] Function runtime audit: can a Sanity Function run the stamping (image processing, IPTC write, file-asset upload) within its limits, in Node, or must it call out — layer: Sanity Function (spike, result recorded in this doc)
 - [ ] Stamping port or wrapper so the Function produces copies equal to `stamp.py` output (same sizes, mark from `label-spec.json`, IPTC `digitalSourceType`), with `pnpm validate:ai-provenance` still passing — layer: Sanity Function and tooling
 - [ ] Studio confirm step wired to the Function, off by default for non-flagged images, never auto-fires on save without the confirm — layer: Studio
 - [ ] Function writes only `provenanceFiles` on the draft, never touches `asset`, `alt`, `caption`, `credit`, `hotspot`, `crop`, `link`, and never publishes — layer: Sanity Function
@@ -82,6 +82,29 @@ Not applicable, no content piece.
 ## Phase 0 sign-off
 
 Vspec signed off by Bex 2026-12-01. Decisions: record `stampedAt` and `stampError` as well as the request; Cancel from the switch returns it to off, document unchanged; stamping is allowed with no AI tool set, and the dialog says the copies will not name one.
+
+## Phase 1 result: runtime spike
+
+**Pass, 2026-12-01.** Stamping runs in Node with no Python and no native package. A spike script (session scratchpad, not committed) stamped the hero of article `c1415fdb` (1670 x 942 WebP, aiTool `chatgpt`):
+
+| Check | Result | How measured |
+|---|---|---|
+| Renditions | 480, 960, 1670 wide, the same widths `stamp.py` makes for this source | spike output |
+| Metadata | `stamp.py --verify` reports `digitalSourceType: true`, `xmpPresent: true` on all three | `python3 scripts/ai-provenance/stamp.py --verify <file>` |
+| Mark | Same box, place, colours and text as `stamp.py` at all three widths. Box a few px wider; the hyphen is shorter (DejaVu vs Menlo) | side-by-side crop of `stamp.py` and spike output, read by eye |
+| Time | 3.0 s for all three, network included | `performance.now()` in the spike |
+| Memory | 249 MB peak RSS | `process.resourceUsage().maxRSS` |
+| Package size | about 3 MB: `@resvg/resvg-wasm` 2.4 MB, `jpeg-js` 0.1 MB, DejaVu Sans Mono Bold 0.3 MB | `du -sh` |
+
+How it works: the Sanity image CDN does the resize (`?w=<width>&fm=png`, lossless), `@resvg/resvg-wasm` draws the image plus the mark as SVG with a bundled font, `jpeg-js` encodes at `jpegQuality` 85, and the XMP packet is inserted as an APP1 segment, ported byte for byte from `stamp.py`'s `insert_xmp`. All three libraries are WASM or plain JS, as Sanity's Functions docs advise.
+
+Findings that shape Phase 2:
+
+- **Font.** DejaVu Sans Mono Bold replaces Menlo Bold. It is an open licence and shares Menlo's lineage (both come from Bitstream Vera). `label-spec.json` `fonts` and `test_stamp.py` need to accept it; Phase 2 tunes width and the hyphen against `test_stamp.py`.
+- **Not byte-identical.** The CDN resamples instead of PIL's Lanczos, and `jpeg-js` writes baseline JPEG, not progressive. Neither is checked by `--verify` or `validate:ai-provenance`. "Equal to `stamp.py`" in Scope item 3 means the same widths, mark spec and metadata, not the same bytes.
+- **Share images.** `stamp.py --share` centre-crops to 1200 x 630. The CDN's `fit=crop` honours the hotspot, which is closer to how the share image is shown. Phase 2 picks one and records it.
+- **Trigger.** A document Function sees draft edits only with `includeDrafts: true`. The filter must name every image path that spreads `aiImageFields`: `sections[].backgroundImage`, `sections[].content[]`, `sections[].cards[].image`, `sections[].images[]`, `seo.openGraph.image`, `defaultOgImage` (the paths in the 2026-12-01 count). It matches only when a `stampRequestedAt` is newer than its `stampedAt`, so ordinary edits never invoke it and the Function's own write does not trigger it again.
+- **Limits.** Set `timeout` to 60 s (the default is 10 s, and the spike took 3 s for one image) and leave memory at 1 GB.
 
 ## Start audit
 
