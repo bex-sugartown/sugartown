@@ -12,6 +12,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #116: the AI Illustration Review node is live: an announcement about labelling AI images that audited its own three illustrations, the image gate as a copyable checklist, and a nine-step mini process for rolling out a rule. (7 red-pen rounds, 3 post-mortems; check M passes all 4 images; published by Bex 2026-12-01)
 - #293: Google Analytics counts visitors outside the EU, EEA, UK and Switzerland by default, with "Cookie settings" as the opt-out; the banner still asks first inside those regions, and a visitor who accepts after moving to another page keeps the campaign from the link they arrived on. (smoke 84 passed, 33 unit tests, netlify dev mock geo US and DE, Chromatic pending)
 - #288: `/st-red-pen` now reads the rendered page cold, opens with a cold-read pass, treats ✅ and "approved" as claims to check, runs any checklist in the piece, has a Structure findings tier, and sends prose added outside approved rows back for review; outlines come before reframes. (eval 5 on the #116 round 3 text: old skill 3 of 9, new skill 9 of 9)
 - #284: `validate:content` now checks every image's alt text and caption against the AI image rules; a piece cannot be handed over for publish with any image finding, and a ship stops on a live image with no alt text. (6 liveness probes; production dry run 2026-11-30: 72 of 141 images have a finding, 6 with no alt)
