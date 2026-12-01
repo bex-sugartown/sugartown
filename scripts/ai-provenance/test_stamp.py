@@ -154,6 +154,10 @@ class Rendering(unittest.TestCase):
             self.assertIsNone(r[0]["mark"])
             self.assertTrue(stamp.verify(r[0]["path"])["digitalSourceType"])
 
+    def test_mark_font_is_the_site_label_font(self):
+        """ST-204: the baked mark uses IBM Plex Mono Bold, the font the Function bundles and the site label uses."""
+        self.assertEqual(stamp.load_font(14, stamp.load_spec()).getname(), ("IBM Plex Mono", "Bold"))
+
     def test_mark_is_inside_the_image(self):
         with tempfile.TemporaryDirectory() as d:
             for w in (200, 480, 1920):

@@ -78,7 +78,10 @@ def type_px(width, spec):
 
 
 def load_font(px, spec):
+    # ST-204: the first entry is IBM Plex Mono Bold (the site's label font), relative to the repo root,
+    # the same file the stamping Function reads. Menlo and Courier New are fallbacks.
     for path in spec["fonts"]:
+        path = path if os.path.isabs(path) else os.path.join(ROOT, path)
         if os.path.exists(path):
             try:
                 return ImageFont.truetype(path, px, index=1) if path.endswith(".ttc") else ImageFont.truetype(path, px)
