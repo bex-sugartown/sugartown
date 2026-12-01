@@ -67,8 +67,8 @@ On 2026-12-01, six pieces of work the first post-mortem did not produce:
 | 3 | Every fix routed to an existing issue: open that issue and confirm the fix is in its scope, with matching counts (close-out step 5b, applied to post-mortems) | `docs/post-mortem-prompt.md` (update) | Must-have | done, this commit |
 | 4 | Fix table carries a Status column; any later round of the same work re-reads it and blocks on an unfinished must-have that covers the same gap | `docs/post-mortem-prompt.md` (update); `docs/write-pipeline-prompt.md` §0 (update) | Must-have | prompt half done, this commit; write-pipeline half open |
 | 5 | Ask, per rule touched: where is its one source, and which pages copy it? | `docs/post-mortem-prompt.md` (update) | Nice-to-have | done, this commit |
-| 6 | A claim that a check covers something is verified by reading what the rule detects, not by finding a rule id | `.claude/skills/st-fact-check/` and red-pen claim checks (update) | Must-have | diff drafted, awaiting approval |
-| 7 | Diagram gate: view the diagram rendered by the site, not only the source; the source omits what the renderer strips | `docs/diagrams/README.md` (update) | Must-have | diff drafted, awaiting approval |
+| 6 | A claim that a check covers something is verified by reading what the rule detects, not by finding a rule id | `.claude/skills/st-fact-check/` and red-pen claim checks (update) | Must-have | done, applied after this doc |
+| 7 | Diagram gate: view the diagram rendered by the site, not only the source; the source omits what the renderer strips | `docs/diagrams/README.md` (update) | Must-have | done, applied after this doc |
 | 8 | Do #287 before the next round of any piece with status claims | board: #287 priority | Must-have | done: #287 High, Todo |
 
 Fixes 1 to 5 are one diff to `docs/post-mortem-prompt.md`; 6 and 7 edit rule files and go through the Instruction & Rule File Write Gate.

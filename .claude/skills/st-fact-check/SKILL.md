@@ -51,6 +51,11 @@ Rules for the table:
   comparable, and saying so is often the finding.
 - **A living fact carries a measurement date.** Positions, tallies, counts and prices go stale
   silently. CLAUDE.md §Technical diagram red-pen gate has the standing rule.
+- **A claim that a check covers something is verified by what the check tests.** Open the
+  check and quote the condition it tests in the row. A check that exists but tests a narrower
+  condition makes the claim Wrong, not Verified. (#116 round 5, 2026-11-30: "the toggle line
+  runs" was verified against rule `ai-named-unflagged`, which fires only when the alt or caption
+  names a tool.)
 
 ## When the primary will not open
 
