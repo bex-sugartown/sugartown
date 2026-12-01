@@ -111,7 +111,7 @@ none
 
 ## Post-ship checks
 
-- [ ] Real geo: on sugartown.io, `document.querySelector('meta[name="st-consent-region"]').content` reads `optional` from a US connection: person: Bex, browser console, or a VPN set to a non-EU country
+- [x] Real geo (2026-12-01, `curl` of `/` and `/code` from this machine returned `content="optional"`; a consent-region connection still needs a person or VPN): on sugartown.io, `document.querySelector('meta[name="st-consent-region"]').content` reads `optional` from a US connection: person: Bex, browser console, or a VPN set to a non-EU country
 - [ ] Phase 1 in GA: open `https://sugartown.io/?utm_source=test&utm_campaign=st293` from a non-EU connection, click to another page; GA Realtime shows source `test`, campaign `st293`: person: Bex
 - [ ] Publish `drafts.page-privacy-and-terms` in Studio after the deploy is live: person: Bex
 - [ ] 7 days after ship: GA daily page views against #278's Netlify count; record the ratio here: person: Bex or a session with GA access
