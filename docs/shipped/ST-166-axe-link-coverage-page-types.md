@@ -180,6 +180,18 @@ The first run against real pages exposed a crawler bug outside the epic's file l
 
 ---
 
+### Kill-criterion check: 2026-12-01
+
+**Verdict (Bex, 2026-12-01): keep page discovery. The criterion did not fire.** No discovered-page scan went red from a content publish in the month to the check date.
+
+| Evidence | Command | Result |
+|---|---|---|
+| Failed CI runs on `main` since 2026-11-01 | `gh run list --branch main --created '>=2026-11-01' --limit 200 --json conclusion` | 2 of 120 |
+| `b857f3fa`, 2026-11-24 | `gh run view 45437236840 --log-failed` | Liveness probes: `validate:vspec-contrast` control run failed, no Playwright browsers. Code, not content. |
+| `2530e331`, 2026-11-22 | `gh run view 45011330556 --log-failed` | Storybook a11y: `@sugartown/design-system` did not resolve (#248). Code, not content. |
+
+No further check date.
+
 ## Post-ship checks [REQUIRED at close-out]
 
 - [ ] The new axe and link tests are green on the pushed commit: `gh run list --workflow ci.yml --limit 1` reads `success`.
