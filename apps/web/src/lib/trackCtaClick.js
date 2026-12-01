@@ -11,11 +11,11 @@
  * #145
  */
 
-import { getConsent } from './consent.js'
+import { getEffectiveConsent } from './consent.js'
 import { isExternalUrl, toInternalPath } from './linkUtils.js'
 
 export function trackCtaClick({ label, style, section, url }) {
-  if (getConsent() !== 'granted') return
+  if (getEffectiveConsent() !== 'granted') return
   if (typeof window === 'undefined' || typeof window.gtag !== 'function') return
 
   window.gtag('event', 'cta_click', {

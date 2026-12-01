@@ -19,13 +19,16 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link as RouterLink } from 'react-router-dom'
 import { Button, ButtonGroup, Callout } from '@sugartown/design-system'
-import { getConsent, setConsent, CONSENT_OPEN_EVENT } from '../lib/consent'
+import { getConsent, getEffectiveConsent, consentRequired, setConsent, CONSENT_OPEN_EVENT } from '../lib/consent'
 import { PRIVACY_PATH } from '../lib/routes'
 import styles from './ConsentBanner.module.css'
 
 export default function ConsentBanner() {
-  const [open, setOpen] = useState(() => getConsent() === null)
-  const [current, setCurrent] = useState(() => getConsent())
+  // ST-293: outside the EU, EEA, UK and Switzerland the bar does not open on first visit;
+  // analytics is on by default and the footer control is the opt-out.
+  const [optIn] = useState(() => consentRequired())
+  const [open, setOpen] = useState(() => optIn && getConsent() === null)
+  const [current, setCurrent] = useState(() => getEffectiveConsent())
   const [fromSettings, setFromSettings] = useState(false)
   const barRef = useRef(null)
   const returnFocusRef = useRef(null)
@@ -33,7 +36,7 @@ export default function ConsentBanner() {
   useEffect(() => {
     function onOpen() {
       returnFocusRef.current = document.activeElement
-      setCurrent(getConsent())
+      setCurrent(getEffectiveConsent())
       setFromSettings(true)
       setOpen(true)
     }
@@ -82,8 +85,9 @@ export default function ConsentBanner() {
         <Callout variant="banner" title="Cookies" role="region" ariaLabel="Cookie consent">
           <div className={styles.consentBody}>
             <p className={styles.consentText}>
-              Sugartown uses Google Analytics to see which pages get read. Nothing is tracked
-              unless you accept. <RouterLink to={PRIVACY_PATH}>Privacy &amp; Terms</RouterLink>
+              Sugartown uses Google Analytics to see which pages get read.{' '}
+              {optIn ? 'Nothing is tracked unless you accept.' : 'It is on unless you reject it.'}{' '}
+              <RouterLink to={PRIVACY_PATH}>Privacy &amp; Terms</RouterLink>
               {fromSettings && current && (
                 <span className={styles.consentMeta}>
                   Current choice: {current === 'granted' ? 'accepted' : 'rejected'}

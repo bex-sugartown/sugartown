@@ -3,7 +3,9 @@
  *
  * The one place GA is loaded. Consent Mode v2, basic implementation: every
  * consent type defaults to `denied`, and gtag.js is not requested at all until
- * the visitor accepts. The stored choice lives in localStorage['st-consent'] as
+ * the visitor accepts. Since ST-293 that applies only where consent is required
+ * (EU, EEA, UK, Switzerland: consentRequired()); elsewhere GA loads by default
+ * and a stored Reject turns it off. The stored choice lives in localStorage['st-consent'] as
  * { analytics: 'granted' | 'denied', v: CONSENT_VERSION }.
  *
  * Loaded from the app bundle rather than an inline script in index.html, so
@@ -84,6 +86,26 @@ export function getConsent() {
   return stored.analytics === 'granted' || stored.analytics === 'denied' ? stored.analytics : null
 }
 
+/**
+ * ST-293 Phase 2: true when the visitor must opt in before analytics (EU, EEA, UK, Switzerland).
+ * Read from the meta tag the edge function netlify/edge-functions/consent-region.js adds to every
+ * HTML response. No tag (local dev, an edge failure, a non-browser context) means true: fail closed.
+ */
+export function consentRequired() {
+  if (typeof document === 'undefined' || typeof document.querySelector !== 'function') return true
+  return document.querySelector('meta[name="st-consent-region"]')?.getAttribute('content') !== 'optional'
+}
+
+/**
+ * The choice in force: the stored one, else 'granted' where consent is not required, else null
+ * (ask). getConsent() stays the stored choice only, so the banner can tell "never asked" apart.
+ */
+export function getEffectiveConsent() {
+  const stored = getConsent()
+  if (stored) return stored
+  return consentRequired() ? null : 'granted'
+}
+
 function loadAnalytics() {
   if (gaLoaded || isLocalHost()) return
   gaLoaded = true
@@ -119,7 +141,7 @@ export function initAnalytics() {
     ad_user_data: 'denied',
     ad_personalization: 'denied',
   })
-  if (getConsent() === 'granted') loadAnalytics()
+  if (getEffectiveConsent() === 'granted') loadAnalytics()
 }
 
 export function setConsent(value) {
