@@ -6,6 +6,7 @@ import {codeInput} from '@sanity/code-input'
 import {schemaTypes} from './schemas'
 import {autoTimestampsPlugin} from './plugins/autoTimestamps'
 import {createSyncRelatedAction} from './components/SyncRelatedAction'
+import {StampAwareObjectInput} from './components/AiGeneratedInput'
 
 export default defineConfig({
   name: 'default',
@@ -115,6 +116,12 @@ export default defineConfig({
     codeInput(),
     autoTimestampsPlugin(),
   ],
+
+  // ST-204: image objects with the stamp fields pass their onChange to the AI-Generated switch,
+  // so its confirm can set stampRequestedAt beside it. Every other input renders as default.
+  form: {
+    components: {input: StampAwareObjectInput},
+  },
 
   document: {
     // Suppress Sanity's cloud-injected scheduling action — not available on free tier.

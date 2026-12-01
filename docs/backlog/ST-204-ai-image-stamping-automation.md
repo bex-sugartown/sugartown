@@ -30,7 +30,7 @@ Not applicable, no content piece.
 - [x] Phase 0: vspec for the Studio confirm step (what appears when AI-Generated is switched on, the confirm and cancel states, the in-progress state, the done and failed states), approved by Bex — layer: vspec
 - [x] Function runtime audit: can a Sanity Function run the stamping (image processing, IPTC write, file-asset upload) within its limits, in Node, or must it call out — layer: Sanity Function (spike, result recorded in this doc)
 - [x] Stamping port or wrapper so the Function produces copies equal to `stamp.py` output (same sizes, mark from `label-spec.json`, IPTC `digitalSourceType`), with `pnpm validate:ai-provenance` still passing — layer: Sanity Function and tooling
-- [ ] Studio confirm step wired to the Function, off by default for non-flagged images, never auto-fires on save without the confirm — layer: Studio
+- [x] Studio confirm step wired to the Function, off by default for non-flagged images, never auto-fires on save without the confirm — layer: Studio
 - [x] Function writes only `provenanceFiles` on the draft, never touches `asset`, `alt`, `caption`, `credit`, `hotspot`, `crop`, `link`, and never publishes — layer: Sanity Function
 - [ ] Test run on one existing AI-generated image: stamp, then diff every other field before and after, then `--verify` the downloaded copy — layer: content (draft only) and tooling
 - [ ] Backfill of every already-flagged image after the test is approved, with a per-image before/after table — layer: content (draft only)
@@ -78,6 +78,28 @@ Not applicable, no content piece.
 - **Cost:** stamping uses no image generation. The costs are Function runs, file-asset storage for 3 copies per image, and a session to run the backfill.
 - **Rule-file edits:** the two docs in Scope item 8 go through the Instruction & Rule File Write Gate, diff first.
 - **Mechanism rule:** the readers of the output are the site (serves `provenanceFiles`) and `pnpm validate:ai-provenance`; both exist.
+
+## Phase 3 result: Studio confirm step
+
+Built 2026-12-01: `apps/studio/components/AiGeneratedInput.tsx` on the `aiGenerated` field, and `StampAwareObjectInput` as `form.components.input` in `apps/studio/sanity.config.ts`. The aiTool list moved to `apps/studio/schemas/objects/aiToolList.ts` so the dialog and the dropdown share it; `test_stamp.py test_lists_agree` now reads that file.
+
+- **How the confirm writes `stampRequestedAt`.** A field input's own `onChange` only reaches its own field. `StampAwareObjectInput` wraps every image object that carries the stamp fields and passes the object's `onChange` down through React context, all public API. `useFormCallbacks` (marked @internal) was tried first; Studio rejected its patch because it is scoped to the nearest array.
+- **The switch reports through `elementProps.onChange`** (a DOM change event), not `props.onChange`; the input intercepts there.
+- **Validation warning** now reads "Use Stamp copies under the switch" instead of asking for a Claude session.
+
+Checked in local Studio on a scratch draft (`drafts.st204-studio-probe`, discarded afterwards), with the result read back by query after each step:
+
+| State | Action | Result |
+|---|---|---|
+| Flagged, no copies | open the image | caution card and "Stamp copies" |
+| Confirm | "Stamp copies" | dialog matches the vspec, "AI tool: ChatGPT" |
+| Cancel from the switch | switch on, Cancel | switch off, draft `_rev` unchanged |
+| Stamping | switch on, confirm | `aiGenerated: true` and `stampRequestedAt` written on that image only; the other image untouched; "Stamping copies…" |
+| AI tool not set | switch on with no tool | dialog reads "AI tool: not set, the copies will not name a tool" |
+| Failed | Function's failure write simulated by patch | critical card with the reason and "Try again" |
+| Done | Function's success write simulated by patch | "3 stamped copies added at 09:40 AM. They are on the draft. Publish the document to put them live." |
+
+The Function itself is not deployed yet, so Stamping to Done end to end is Phase 4.
 
 ## Phase 2 result: stamping Function, not deployed
 
