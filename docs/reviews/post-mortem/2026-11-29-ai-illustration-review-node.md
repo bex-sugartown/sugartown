@@ -53,6 +53,7 @@ So the node described a workflow that was half rule and half aspiration, and its
 - `grep -niE "alt|aiGenerated" apps/web/scripts/validate-content.js` returns nothing.
 - The write pipeline lists the image rules (`docs/write-pipeline-prompt.md` §5, line 394: "the `alt` or `caption` must name the generation tool") and asks the session to "confirm alt text is present" in its report-back (line 455). That is a reminder in a report, not a gate.
 - The Studio warning added by ST-178 fires only when `aiGenerated` is already **true** and stamped copies are missing (`apps/studio/schemas/objects/aiImageFields.ts`, `if (value && !parent?.provenanceFiles?.length)`). An unflagged AI image, which is what all three were, passes silently. The guard catches the second mistake, not the first.
+- **Correction, 2026-12-01 (#116 round 6):** not silently. `richImage.ts` and `galleryImage.ts` carry `Rule.required().max(125).warning('Alt text should be concise…')` (since `1ab5ee19`, 2026-03-28), so an empty alt raised a Studio warning, with a message about length rather than absence. The AI warning still fires only on flagged images.
 
 ### G3. The "Pass" grades were written into the copy and never gated. **Confirmed.**
 
