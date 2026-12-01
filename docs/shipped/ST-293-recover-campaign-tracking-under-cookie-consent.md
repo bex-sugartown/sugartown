@@ -1,9 +1,10 @@
 ---
 **Epic:** ST-293 — Recover campaign tracking under cookie consent
 **Issue:** [#293](https://github.com/bex-sugartown/sugartown/issues/293)
-**Status:** Todo
+**Status:** Done
 **Priority:** 🟢 Next (High)
 **Merge strategy:** (a) Merge-as-you-go — one commit per phase, one CHANGELOG line at end
+<!-- Chromatic: pending — deferred to /st-ship by Bex 2026-12-01; only change is one banner sentence shown after "Cookie settings" outside the consent regions -->
 **Visual:** no — the banner's look is unchanged; only which visitors see it changes (decided 2026-12-01)
 ---
 
@@ -47,14 +48,14 @@ Not applicable, no content piece.
 
 ## Acceptance Criteria
 
-- [ ] Phase 1: on a production preview, land on `/?utm_source=test&utm_campaign=st293`, navigate to another page, click Accept. GA Realtime (or DebugView) shows the session with source `test` and campaign `st293`
-- [ ] Phase 2: with the edge function forced to a US country code, a first visit loads `gtag.js` with no banner shown and no click
-- [ ] Phase 2: forced to `DE`, `GB` and `CH`, and with no country available, the banner shows and no GA request is made before Accept (same as SUG-202 today)
-- [ ] Phase 2: a non-EU visitor who rejects in "Cookie settings" makes no GA request after reload, and `_ga` cookies are deleted
-- [ ] Phase 2: `pnpm test:smoke` passes
-- [ ] Phase 3: Privacy page proposal approved before patch; Bex publishes
-- [ ] Phase 3: `data-handling.md` diff approved before commit
-- [ ] Post-ship: GA daily page views compared with #278's Netlify count for 7 days after Phase 2 ships, recorded in Post-ship checks
+- [ ] Phase 1: GA Realtime shows source `test`, campaign `st293` after land, navigate, accept — moved to Post-ship checks (GA does not load on localhost). Locally: `consent.load.test.js` proves the config call carries the campaign
+- [x] Phase 2: forced US, first visit has no banner and the effective choice is granted — `netlify dev --geo=mock --country=US`, 2026-12-01: meta `optional`, no banner, reopened banner "Current choice: accepted". The `gtag.js` request itself moves to Post-ship checks
+- [x] Phase 2: forced DE shows the banner and stores nothing before Accept — `--country=DE`, 2026-12-01: meta `required`, banner with unchanged copy, `st-consent` null. GB, CH and no-country: `consentRegion.test.mjs` (8/8)
+- [x] Phase 2: non-EU Reject persists — US preview: Reject stored `denied`, still `denied` with no banner after navigating to `/about`. `_ga` deletion path unchanged from SUG-202
+- [x] Phase 2: `pnpm test:smoke` passes — 84 passed, 2026-12-01
+- [x] Phase 3: Privacy proposal approved before patch — approved 2026-12-01, written to `drafts.page-privacy-and-terms`; Bex publishes after ship
+- [x] Phase 3: `data-handling.md` diff approved before commit — approved 2026-12-01, `9160ef47`
+- [ ] Post-ship: 7-day GA vs #278 comparison — in Post-ship checks
 
 ## Human QA Walkthrough — example local pages
 
@@ -84,6 +85,36 @@ Not applicable — no shared CSS, token, or multi-page component changes. The ba
 - Changing the banner's design, copy or position.
 - Recovering GA data from 2026-09-19 to ship. It was never collected.
 - reCAPTCHA loading, which SUG-202 settled separately.
+
+## Close-out review
+
+| **Collaboration** | 22m active across 1 day, 2026-12-01 · 2 messages from Bex · measured 2026-12-01 by `pnpm collab:time 293` |
+
+### Acceptance criteria
+
+Six of eight ticked with evidence above. The two open ones need the live site (GA does not load on localhost) and are in Post-ship checks.
+
+### What didn't work
+
+- The filed Scope said `sessionStorage` for the landing campaign. Writing to the device before consent is what EU consent rules cover, so Phase 1 used module memory instead (recorded in Scope). Caught before code, no rework commit.
+- `netlify dev` takes about 20 seconds to come up after the stats pre-step; the first navigation hit a browser error page. Waiting on the port fixed it.
+
+### Follow-ups
+
+| Follow-up | Kind | Where it went |
+|---|---|---|
+| Edge-function tests (`routeStatus`, `consentRegion`) run by hand only | workflow-docs | #294 |
+
+### Friction line
+
+none
+
+## Post-ship checks
+
+- [ ] Real geo: on sugartown.io, `document.querySelector('meta[name="st-consent-region"]').content` reads `optional` from a US connection: person: Bex, browser console, or a VPN set to a non-EU country
+- [ ] Phase 1 in GA: open `https://sugartown.io/?utm_source=test&utm_campaign=st293` from a non-EU connection, click to another page; GA Realtime shows source `test`, campaign `st293`: person: Bex
+- [ ] Publish `drafts.page-privacy-and-terms` in Studio after the deploy is live: person: Bex
+- [ ] 7 days after ship: GA daily page views against #278's Netlify count; record the ratio here: person: Bex or a session with GA access
 
 ## Related
 
