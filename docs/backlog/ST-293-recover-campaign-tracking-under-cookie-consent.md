@@ -34,8 +34,8 @@ Not applicable, no content piece.
 - [x] Region-aware default in `consent.js`: in a consent-required region, behaviour is unchanged (denied, banner, load on Accept). Elsewhere, GA loads with `analytics_storage: 'granted'` by default, no banner on first visit, and a stored Reject from the footer is honoured — layer: web
 - [x] Footer "Cookie settings" still opens the banner for every visitor, so anyone can reject — layer: web. **Added at Phase 2, 2026-12-01:** outside the consent regions the reopened banner says "It is on unless you reject it." instead of "Nothing is tracked unless you accept.", which would be false there. Reader-facing copy: approved by Bex before merge.
 - [x] Region delivery (activation audit answer): `netlify/edge-functions/consent-region.js` adds `<meta name="st-consent-region" content="required|optional">` to every HTML response; only the region word reaches the page, no country code. `cta_click` (#145) follows the effective choice via `getEffectiveConsent()`.
-- [ ] Privacy page (`page-privacy-and-terms`) wording updated to describe the regional behaviour — layer: content, Content Write Gate, Bex publishes
-- [ ] `docs/ai/agentic-caucus/data-handling.md` Analytics row and the "Analytics behaviour (verified, not assumed)" paragraph updated — layer: docs, Instruction & Rule File Write Gate
+- [x] Privacy page (`page-privacy-and-terms`) wording updated to describe the regional behaviour — layer: content, Content Write Gate, Bex publishes
+- [x] `docs/ai/agentic-caucus/data-handling.md` Analytics row and the "Analytics behaviour (verified, not assumed)" paragraph updated — layer: docs, Instruction & Rule File Write Gate
 
 ## Phases
 
