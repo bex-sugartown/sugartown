@@ -29,7 +29,7 @@ Not applicable, no content piece.
 
 ## Scope
 
-- [ ] Keep landing-page UTM parameters (`utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`) and `gclid` in `sessionStorage` on first load; when GA loads later in the same session, send them so the session is attributed to the campaign — layer: web (`consent.js`)
+- [x] Keep landing-page UTM parameters (`utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`, `utm_id`) in memory on first load; when GA loads later in the same visit, send them in `page_location` so the session is attributed to the campaign — layer: web (`consent.js`). **Changed at Phase 1, 2026-12-01:** memory instead of `sessionStorage`, because writing to the device before consent is itself what EU consent rules cover; the SPA keeps the module alive across navigation, and only a full reload loses it. `gclid` dropped: the site runs no Google Ads.
 - [ ] Country lookup: extend the existing edge-function setup in `apps/web/netlify/edge-functions/` (see `route-status.js`) so the page knows whether the visitor is in a consent-required region (EU/EEA, UK, CH), using Netlify's `context.geo.country.code`. Unknown country is treated as consent-required (fail closed) — layer: edge
 - [ ] Region-aware default in `consent.js`: in a consent-required region, behaviour is unchanged (denied, banner, load on Accept). Elsewhere, GA loads with `analytics_storage: 'granted'` by default, no banner on first visit, and a stored Reject from the footer is honoured — layer: web
 - [ ] Footer "Cookie settings" still opens the banner for every visitor, so anyone can reject — layer: web

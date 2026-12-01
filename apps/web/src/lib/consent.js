@@ -31,6 +31,34 @@ export const CONSENT_OPEN_EVENT = 'st-consent-open'
 
 let gaLoaded = false
 
+// ST-293 Phase 1: campaign parameters from the landing URL, held in memory only (no storage
+// before consent). The app is a SPA, so this survives in-app navigation; a full reload drops it.
+export const CAMPAIGN_PARAMS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'utm_id']
+let landingCampaign = ''
+
+/** The campaign parameters in a query string, as a query string ('' when there are none). */
+export function campaignQuery(search) {
+  const from = new URLSearchParams(search)
+  const out = new URLSearchParams()
+  CAMPAIGN_PARAMS.forEach((k) => {
+    const v = from.get(k)
+    if (v) out.set(k, v)
+  })
+  return out.toString()
+}
+
+/**
+ * The URL GA should record for its first hit: `href` unchanged if it already carries campaign
+ * parameters or none were remembered, otherwise `href` with the landing campaign added.
+ */
+export function pageLocationWithCampaign(href, campaign) {
+  if (!campaign) return href
+  const url = new URL(href)
+  if (CAMPAIGN_PARAMS.some((k) => url.searchParams.has(k))) return href
+  new URLSearchParams(campaign).forEach((v, k) => url.searchParams.set(k, v))
+  return url.toString()
+}
+
 function isLocalHost() {
   const h = window.location.hostname
   return h === 'localhost' || h === '127.0.0.1' || h.endsWith('.local')
@@ -65,7 +93,9 @@ function loadAnalytics() {
   s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`
   document.head.appendChild(s)
   gtag('js', new Date())
-  gtag('config', GA_ID)
+  const pageLocation = pageLocationWithCampaign(window.location.href, landingCampaign)
+  if (pageLocation === window.location.href) gtag('config', GA_ID)
+  else gtag('config', GA_ID, { page_location: pageLocation })
 }
 
 function deleteAnalyticsCookies() {
@@ -82,6 +112,7 @@ function deleteAnalyticsCookies() {
 
 export function initAnalytics() {
   window.gtag = gtag
+  landingCampaign = campaignQuery(window.location.search)
   gtag('consent', 'default', {
     analytics_storage: 'denied',
     ad_storage: 'denied',
