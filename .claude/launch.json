@@ -4,99 +4,248 @@
     {
       "name": "web",
       "runtimeExecutable": "/opt/homebrew/bin/pnpm",
-      "runtimeArgs": ["--filter", "web", "dev"],
+      "runtimeArgs": [
+        "--filter",
+        "web",
+        "dev"
+      ],
       "port": 5173,
       "autoPort": true,
-      "env": { "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin" }
+      "env": {
+        "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
+      }
     },
     {
       "name": "web-worktree",
       "runtimeExecutable": "/opt/homebrew/bin/pnpm",
-      "runtimeArgs": ["--filter", "web", "dev", "--port", "5174"],
+      "runtimeArgs": [
+        "--filter",
+        "web",
+        "dev",
+        "--port",
+        "5174"
+      ],
       "port": 5174,
       "cwd": "/Users/beckyalice/SUGARTOWN_DEV/sugartown/.claude/worktrees/condescending-chatterjee-611ed2",
-      "env": { "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin" }
+      "env": {
+        "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
+      }
     },
     {
       "name": "web-sug120",
       "runtimeExecutable": "/opt/homebrew/bin/pnpm",
-      "runtimeArgs": ["--filter", "web", "dev", "--port", "5175"],
+      "runtimeArgs": [
+        "--filter",
+        "web",
+        "dev",
+        "--port",
+        "5175"
+      ],
       "port": 5175,
       "cwd": "/Users/beckyalice/SUGARTOWN_DEV/sugartown/.claude/worktrees/eager-hamilton-e26e32",
-      "env": { "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin" }
+      "env": {
+        "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
+      }
     },
     {
       "name": "contentful-poc",
       "runtimeExecutable": "/opt/homebrew/bin/pnpm",
-      "runtimeArgs": ["--filter", "contentful-poc", "dev"],
+      "runtimeArgs": [
+        "--filter",
+        "contentful-poc",
+        "dev"
+      ],
       "port": 3000,
-      "env": { "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin" }
+      "env": {
+        "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
+      }
     },
     {
       "name": "studio",
       "runtimeExecutable": "/opt/homebrew/bin/pnpm",
-      "runtimeArgs": ["--filter", "studio", "dev"],
+      "runtimeArgs": [
+        "--filter",
+        "studio",
+        "dev"
+      ],
       "port": 3333,
-      "env": { "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin" }
+      "env": {
+        "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
+      }
     },
     {
       "name": "storybook",
       "runtimeExecutable": "/opt/homebrew/bin/pnpm",
-      "runtimeArgs": ["--filter", "storybook", "storybook"],
+      "runtimeArgs": [
+        "--filter",
+        "storybook",
+        "storybook"
+      ],
       "port": 6006,
-      "env": { "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin" }
+      "env": {
+        "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
+      }
     },
     {
       "name": "contentful-poc-alt",
       "runtimeExecutable": "/opt/homebrew/bin/pnpm",
-      "runtimeArgs": ["--filter", "contentful-poc", "exec", "next", "dev", "-p", "3001"],
+      "runtimeArgs": [
+        "--filter",
+        "contentful-poc",
+        "exec",
+        "next",
+        "dev",
+        "-p",
+        "3001"
+      ],
       "port": 3001,
-      "env": { "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin" }
+      "env": {
+        "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
+      }
     },
     {
       "name": "storybook-alt",
       "runtimeExecutable": "/opt/homebrew/bin/pnpm",
-      "runtimeArgs": ["--filter", "storybook", "exec", "storybook", "dev", "-p", "6007"],
+      "runtimeArgs": [
+        "--filter",
+        "storybook",
+        "exec",
+        "storybook",
+        "dev",
+        "-p",
+        "6007"
+      ],
       "port": 6007,
-      "env": { "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin" }
+      "env": {
+        "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
+      }
     },
     {
       "name": "web-sug247",
       "runtimeExecutable": "/opt/homebrew/bin/pnpm",
-      "runtimeArgs": ["--filter", "web", "dev", "--port", "5176"],
+      "runtimeArgs": [
+        "--filter",
+        "web",
+        "dev",
+        "--port",
+        "5176"
+      ],
       "port": 5176,
       "cwd": "/Users/beckyalice/SUGARTOWN_DEV/sugartown/.claude/worktrees/hungry-wilbur-b3495f",
-      "env": { "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin" }
+      "env": {
+        "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
+      }
     },
     {
       "name": "storybook-sug247",
       "runtimeExecutable": "/opt/homebrew/bin/pnpm",
-      "runtimeArgs": ["--filter", "storybook", "exec", "storybook", "dev", "-p", "6008"],
+      "runtimeArgs": [
+        "--filter",
+        "storybook",
+        "exec",
+        "storybook",
+        "dev",
+        "-p",
+        "6008"
+      ],
       "port": 6008,
       "cwd": "/Users/beckyalice/SUGARTOWN_DEV/sugartown/.claude/worktrees/hungry-wilbur-b3495f",
-      "env": { "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin" }
+      "env": {
+        "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
+      }
     },
     {
       "name": "web-st117",
       "runtimeExecutable": "/opt/homebrew/bin/pnpm",
-      "runtimeArgs": ["--filter", "web", "dev", "--port", "5177"],
+      "runtimeArgs": [
+        "--filter",
+        "web",
+        "dev",
+        "--port",
+        "5177"
+      ],
       "port": 5177,
-      "env": { "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin" }
+      "env": {
+        "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
+      }
     },
     {
       "name": "mock",
       "runtimeExecutable": "/usr/bin/python3",
-      "runtimeArgs": ["-m", "http.server", "8765"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8765"
+      ],
       "cwd": "/Users/beckyalice/SUGARTOWN_DEV/sugartown/docs/drafts",
       "port": 8765,
-      "env": { "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin" }
+      "env": {
+        "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
+      }
     },
     {
       "name": "web-preview",
       "runtimeExecutable": "/opt/homebrew/bin/pnpm",
-      "runtimeArgs": ["--filter", "web", "preview", "--", "--port", "4173"],
+      "runtimeArgs": [
+        "--filter",
+        "web",
+        "preview",
+        "--",
+        "--port",
+        "4173"
+      ],
       "port": 4173,
-      "env": { "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin" }
+      "env": {
+        "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
+      }
+    },
+    {
+      "name": "web-netlify-us",
+      "runtimeExecutable": "/opt/homebrew/bin/npx",
+      "runtimeArgs": [
+        "--no-install",
+        "netlify",
+        "dev",
+        "--offline",
+        "--geo=mock",
+        "--country=US",
+        "--port",
+        "8899",
+        "--target-port",
+        "5180",
+        "--command",
+        "pnpm exec vite --port 5180 --strictPort",
+        "--no-open"
+      ],
+      "port": 8899,
+      "cwd": "/Users/beckyalice/SUGARTOWN_DEV/sugartown/apps/web",
+      "env": {
+        "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
+      }
+    },
+    {
+      "name": "web-netlify-de",
+      "runtimeExecutable": "/opt/homebrew/bin/npx",
+      "runtimeArgs": [
+        "--no-install",
+        "netlify",
+        "dev",
+        "--offline",
+        "--geo=mock",
+        "--country=DE",
+        "--port",
+        "8898",
+        "--target-port",
+        "5181",
+        "--command",
+        "pnpm exec vite --port 5181 --strictPort",
+        "--no-open"
+      ],
+      "port": 8898,
+      "cwd": "/Users/beckyalice/SUGARTOWN_DEV/sugartown/apps/web",
+      "env": {
+        "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
+      }
     }
   ]
 }
