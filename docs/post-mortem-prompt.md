@@ -7,6 +7,25 @@ to end and list every gap in it that contributed, each as its own row. One fix r
 skill is a sign the file was not read. (#116: the first post-mortem filed one red-pen row,
 #288; a second found ten more.)
 
+**All three versions also end with these four, written into the post-mortem doc.** (2026-12-01:
+the #116 post-mortem filed five fixes; one shipped a check whose 109 findings had no owner, and
+the root-cause fix sat in Backlog while the next round repeated the failure.)
+
+1. **How should it have happened?** The target order of work, step by step, with the artifact
+   each step produces (issue, rule section, check, audit count, draft, review, ship, friction
+   line). Not a fix list: the shape the fixes add up to.
+2. **What will each new check find today?** For a fix that adds or extends a check, run it on
+   everything live, record the count and the command, and name the issue that owns clearing
+   those findings. A count with no owning issue is a gap in the post-mortem.
+3. **Is each hand-off in scope?** For a fix routed to an existing issue, open that issue and
+   confirm the fix is in its scope, with the same counts (close-out step 5b). Add it if missing.
+4. **Where does each rule live?** For every rule the work touched, name its one source file and
+   the pages that copy or quote it.
+
+**Fix tables carry a Status column** (`filed #N` / `done` / `declined: reason`). A later round of
+the same work re-reads the table first and stops on an unfinished must-have that covers the gap
+it is about to repeat.
+
 ---
 
 ## 🔁 Minimal + Surgical
@@ -31,6 +50,8 @@ Keep this concise and structured:
    - The fix itself
    - **Where it lives**: new process, update to existing process, prompt update, project structure change, or guardrail / validation step
    - Priority (must-have vs nice-to-have)
+   - Status (filled when filed or done)
+6. The four closing questions above
 
 Focus on improving the system, not assigning blame.
 Be specific and actionable.
