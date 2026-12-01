@@ -69,7 +69,7 @@ Check every factual claim: names, dates, version numbers, metrics, tool names, l
 
 Do not guess. "I could not verify the 40% figure" is a legitimate finding. A confident correction based on a hunch is not.
 
-**Status marks are claims.** A ✅, ⚠️, "Pass", "approved", "compliant" or "done" in prose or a table cell asserts a check was run and passed. Put each one in the claim table. It is Verified only if you can name the check that produced it and its result. A mark that becomes true "at sync" or "once X ships" is Wrong today. Treating these marks as typography is a Voice ruling, and it does not excuse them from this pass. (#116: rounds 2 to 4 called the ✅ grades "status markers, not decoration" and never checked them.)
+**Status marks are claims.** A ✅, ⚠️, "Pass", "approved", "compliant" or "done" in prose or a table cell asserts a check was run and passed. Put each one in the claim table. It is Verified only if you can name the check that produced it, quote the condition that check tests, and give its result. A check that tests a narrower condition than the mark claims makes the mark Wrong (`/st-fact-check`, claim table rules). A mark that becomes true "at sync" or "once X ships" is Wrong today. Treating these marks as typography is a Voice ruling, and it does not excuse them from this pass. (#116: rounds 2 to 4 called the ✅ grades "status markers, not decoration" and never checked them.)
 
 **If the piece contains a checklist or gate, run it.** Apply it to the piece's own subjects (its images, examples, code) and report each row's result. A piece that publishes a gate it fails is an Accuracy finding. (#116 carried a five-row media gate; no round ran it against the node's three images.)
 
