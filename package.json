@@ -44,7 +44,7 @@
     "tokens:build": "node sd.config.mjs",
     "tokens:migrate": "node tokens/scripts/migrate-css-to-json.mjs",
     "typecheck": "turbo run typecheck --continue",
-    "validate:ai-provenance": "python3 -W ignore scripts/ai-provenance/test_stamp.py",
+    "validate:ai-provenance": "python3 -W ignore scripts/ai-provenance/test_stamp.py && pnpm --filter @sugartown/stamp-ai-image test",
     "export:draft": "pnpm --filter studio exec sanity exec scripts/export-draft.mjs --with-user-token --",
     "test:export-draft": "node --test scripts/export-draft/render.test.mjs",
     "validate:diagram-assets": "node --test scripts/diagram-assets/canon.test.mjs && pnpm --filter studio exec sanity exec scripts/check-diagram-assets.mjs --with-user-token",

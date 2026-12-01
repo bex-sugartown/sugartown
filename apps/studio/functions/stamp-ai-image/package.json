@@ -1,0 +1,21 @@
+{
+  "name": "@sugartown/stamp-ai-image",
+  "private": true,
+  "type": "module",
+  "description": "ST-204: Sanity Function that stamps AI-generated images (baked mark + IPTC/XMP) on request",
+  "main": "index.mjs",
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@ibm/plex-mono": "2.5.0",
+    "@resvg/resvg-wasm": "2.6.2",
+    "@sanity/client": "^7.14.1",
+    "@sanity/functions": "1.11.1",
+    "@sanity/image-url": "^2.0.3",
+    "jpeg-js": "0.4.4"
+  },
+  "devDependencies": {
+    "groq-js": "1.30.1"
+  }
+}

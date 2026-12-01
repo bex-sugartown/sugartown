@@ -20,6 +20,7 @@
     "border": "--st-chip-border"
   },
   "fonts": [
+    "apps/studio/functions/stamp-ai-image/node_modules/@ibm/plex-mono/fonts/complete/woff/IBMPlexMono-Bold.woff",
     "/System/Library/Fonts/Menlo.ttc",
     "/System/Library/Fonts/Supplemental/Courier New Bold.ttf"
   ],

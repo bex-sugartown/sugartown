@@ -30,6 +30,7 @@
     "styled-components": "^6.1.18"
   },
   "devDependencies": {
+    "@sanity/blueprints": "0.34.1",
     "@sanity/eslint-config-studio": "^6.0.0",
     "@types/react": "^19.1",
     "eslint": "^9.28",
