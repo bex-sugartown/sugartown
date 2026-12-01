@@ -27,7 +27,7 @@ Not applicable, no content piece.
 
 ## Scope
 
-- [ ] Phase 0: vspec for the Studio confirm step (what appears when AI-Generated is switched on, the confirm and cancel states, the in-progress state, the done and failed states), approved by Bex — layer: vspec
+- [x] Phase 0: vspec for the Studio confirm step (what appears when AI-Generated is switched on, the confirm and cancel states, the in-progress state, the done and failed states), approved by Bex — layer: vspec
 - [ ] Function runtime audit: can a Sanity Function run the stamping (image processing, IPTC write, file-asset upload) within its limits, in Node, or must it call out — layer: Sanity Function (spike, result recorded in this doc)
 - [ ] Stamping port or wrapper so the Function produces copies equal to `stamp.py` output (same sizes, mark from `label-spec.json`, IPTC `digitalSourceType`), with `pnpm validate:ai-provenance` still passing — layer: Sanity Function and tooling
 - [ ] Studio confirm step wired to the Function, off by default for non-flagged images, never auto-fires on save without the confirm — layer: Studio
@@ -72,12 +72,16 @@ Not applicable, no content piece.
 - **Content Write Gate:** a Function writes without a per-run proposal. It writes only a technical field (`provenanceFiles`, no human-readable copy) to the draft, and the Studio confirm step is the human checkpoint for each image. Bex confirmed 2026-12-01 that this counts as the gate's "pure structural or technical patch" exemption. The test run and the backfill each get a before/after table first.
 - **Human-Publishes Rule:** the Function never calls publish. A draft with new copies waits for Bex to publish in Studio.
 - **Replace versus attach:** replacing the image asset would keep other fields if only `asset._ref` is patched, but it would break stored crop and hotspot if the pixel size changes, lose the clean original, and remove the old Sanity asset reference that other documents may share. Attaching copies (current design) keeps the original and rollback is deleting the array. Chosen: attach.
-- **Schema changes:** one hidden field, `stampRequestedAt` (datetime), in `aiImageFields`. The confirm step sets it; the Function runs only when it is set and newer than the last run, so no run starts without the confirm (Bex, 2026-12-01). Its field table is signed off with the vspec, committed as `feat(studio):`, then `npx sanity schema deploy`. `aiImageFields.ts` read 2026-12-01: `provenanceFiles` holds `width` and `file` only, so it cannot record a request.
+- **Schema changes:** three hidden fields in `aiImageFields`: `stampRequestedAt` (datetime, set by the confirm), `stampedAt` (datetime, set by the Function on success) and `stampError` (string, set on failure, cleared on success). The Function runs only when `stampRequestedAt` is newer than `stampedAt`, so no run starts without the confirm. Field table signed off with the vspec 2026-12-01, committed as `feat(studio):`, then `npx sanity schema deploy`. `aiImageFields.ts` read 2026-12-01: `provenanceFiles` holds `width` and `file` only, so it cannot record a request.
 - **Upstream dependencies:** #178 and #181 (closed) provide `stamp.py`, `label-spec.json` and the field. No in-flight epic touches these files; activation audit: read `docs/backlog/` for any epic touching `apps/studio/schemas/objects/aiImageFields.ts` and state why each is or is not blocking. Not blocked by #202 or #203.
 - **Activation audits:** run the count query above plus one for inline `richImage` in `content[]`, card-builder, gallery and `seo.openGraph.image`, so the backfill list is measured, not assumed. Read Sanity's Functions docs (`search_docs`, `read_docs`) for runtime limits, timeouts and allowed packages before choosing a port.
 - **Cost:** stamping uses no image generation. The costs are Function runs, file-asset storage for 3 copies per image, and a session to run the backfill.
 - **Rule-file edits:** the two docs in Scope item 8 go through the Instruction & Rule File Write Gate, diff first.
 - **Mechanism rule:** the readers of the output are the site (serves `provenanceFiles`) and `pnpm validate:ai-provenance`; both exist.
+
+## Phase 0 sign-off
+
+Vspec signed off by Bex 2026-12-01. Decisions: record `stampedAt` and `stampError` as well as the request; Cancel from the switch returns it to off, document unchanged; stamping is allowed with no AI tool set, and the dialog says the copies will not name one.
 
 ## Start audit
 
