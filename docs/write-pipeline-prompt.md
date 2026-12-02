@@ -281,7 +281,7 @@ allowed-type sets; `glossaryTerm.relatedTags`/`relatedTools` vs. everyone else's
 
 ## 3. Write-time self-checks (after drafting, before the compliance gate)
 
-Run these three checks after drafting and before the brand voice compliance gate. All three
+Run these checks after drafting and before the brand voice compliance gate. 3a to 3c
 share the same underlying principle: readers skim roughly a fifth of the words on a page and
 bail in the middle third, so the structure has to carry the piece on its own before the prose
 does.
@@ -323,6 +323,13 @@ figure sourced from reporting, a summary or a search result is not verified.
 
 Blocking for any draft carrying figures, dates, votes, statute references or quotes. A draft
 with none of those records that it had none.
+
+### 3e. Status claims
+
+Find every status claim in the draft (a ✅, Pass, approved, compliant, verified) and run the
+check that would produce it. Record the check in the §3d claim table (start one if §3d had
+none). If no check exists, or it was not run, cut the claim. The rule is CLAUDE.md
+§Technical diagram red-pen gate, "Any figure or status claim you report" (#287).
 
 ---
 
@@ -508,6 +515,10 @@ the register-specific addition.
 ---
 
 ## Changelog
+
+### v2026.12.02 (#287 status claims)
+- §3e: every status claim in a draft names the check that produced it, or is cut. The rule
+  lives in CLAUDE.md; §3e is where the write pipeline runs it.
 
 ### v2026.11.30b (red-pen post-mortem on #116)
 - §0b: a round with prose no red-pen row approved stays `drafting` and gets a structure-only
