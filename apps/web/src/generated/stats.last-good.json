@@ -82,25 +82,25 @@
   },
   "perf": {
     "stale": false,
-    "generatedAt": "2026-11-30T18:19:49.785Z",
+    "generatedAt": "2026-12-02T01:08:51.986Z",
     "runs": {
       "https://sugartown.io/": {
         "url": "https://sugartown.io/",
         "mobile": {
           "url": "https://sugartown.io/",
-          "lcp": 4046,
+          "lcp": 4319,
           "cls": 0,
           "inp": null,
-          "performance": 85,
+          "performance": 79,
           "accessibility": 100,
           "bestPractices": 96,
           "seo": 100,
           "rating": "poor"
         },
-        "lcp": 4046,
+        "lcp": 4319,
         "cls": 0,
         "inp": null,
-        "performance": 85,
+        "performance": 79,
         "accessibility": 100,
         "bestPractices": 96,
         "seo": 100,
@@ -110,19 +110,19 @@
         "url": "https://sugartown.io/articles",
         "mobile": {
           "url": "https://sugartown.io/articles",
-          "lcp": 4278,
+          "lcp": 6365,
           "cls": 0,
           "inp": null,
-          "performance": 86,
+          "performance": 72,
           "accessibility": 99,
           "bestPractices": 96,
           "seo": 100,
           "rating": "poor"
         },
-        "lcp": 4278,
+        "lcp": 6365,
         "cls": 0,
         "inp": null,
-        "performance": 86,
+        "performance": 72,
         "accessibility": 99,
         "bestPractices": 96,
         "seo": 100,
@@ -132,19 +132,19 @@
         "url": "https://sugartown.io/case-studies",
         "mobile": {
           "url": "https://sugartown.io/case-studies",
-          "lcp": 4103,
+          "lcp": 6302,
           "cls": 0,
           "inp": null,
-          "performance": 87,
+          "performance": 72,
           "accessibility": 99,
           "bestPractices": 96,
           "seo": 100,
           "rating": "poor"
         },
-        "lcp": 4103,
+        "lcp": 6302,
         "cls": 0,
         "inp": null,
-        "performance": 87,
+        "performance": 72,
         "accessibility": 99,
         "bestPractices": 96,
         "seo": 100,
@@ -154,19 +154,19 @@
         "url": "https://sugartown.io/knowledge-graph",
         "mobile": {
           "url": "https://sugartown.io/knowledge-graph",
-          "lcp": 4594,
+          "lcp": 6455,
           "cls": 0,
           "inp": null,
-          "performance": 83,
+          "performance": 66,
           "accessibility": 95,
           "bestPractices": 96,
           "seo": 100,
           "rating": "poor"
         },
-        "lcp": 4594,
+        "lcp": 6455,
         "cls": 0,
         "inp": null,
-        "performance": 83,
+        "performance": 66,
         "accessibility": 95,
         "bestPractices": 96,
         "seo": 100,
@@ -176,19 +176,19 @@
         "url": "https://sugartown.io/platform",
         "mobile": {
           "url": "https://sugartown.io/platform",
-          "lcp": 4358,
-          "cls": 0,
+          "lcp": 6536,
+          "cls": 0.629,
           "inp": null,
-          "performance": 84,
+          "performance": 50,
           "accessibility": 100,
           "bestPractices": 96,
           "seo": 100,
           "rating": "poor"
         },
-        "lcp": 4358,
-        "cls": 0,
+        "lcp": 6536,
+        "cls": 0.629,
         "inp": null,
-        "performance": 84,
+        "performance": 50,
         "accessibility": 100,
         "bestPractices": 96,
         "seo": 100,
@@ -198,19 +198,19 @@
         "url": "https://sugartown.io/about",
         "mobile": {
           "url": "https://sugartown.io/about",
-          "lcp": 4483,
-          "cls": 0,
+          "lcp": 6942,
+          "cls": 0.023,
           "inp": null,
-          "performance": 83,
+          "performance": 72,
           "accessibility": 100,
           "bestPractices": 96,
           "seo": 100,
           "rating": "poor"
         },
-        "lcp": 4483,
-        "cls": 0,
+        "lcp": 6942,
+        "cls": 0.023,
         "inp": null,
-        "performance": 83,
+        "performance": 72,
         "accessibility": 100,
         "bestPractices": 96,
         "seo": 100,
@@ -219,7 +219,7 @@
     }
   },
   "crux": {
-    "fetchedAt": "2026-11-30T18:19:49.945Z",
+    "fetchedAt": "2026-12-02T01:08:52.334Z",
     "origin": "https://sugartown.io",
     "available": false,
     "reason": "no-data"
@@ -236,20 +236,20 @@
     }
   },
   "github": {
-    "fetchedAt": "2026-11-30T18:21:57.185Z",
+    "fetchedAt": "2026-12-02T01:11:53.303Z",
     "repo": "bex-sugartown/sugartown",
     "stars": 1,
     "watchers": 1,
     "forks": 0,
-    "openIssues": 114,
+    "openIssues": 117,
     "contributors": 3,
-    "lastCommit": "2026-11-29T16:11:34Z"
+    "lastCommit": "2026-12-01T11:53:48Z"
   },
   "sanity": {
-    "fetchedAt": "2026-11-30T18:21:57.522Z",
+    "fetchedAt": "2026-12-02T01:11:54.070Z",
     "counts": {
       "article": 18,
-      "node": 52,
+      "node": 53,
       "caseStudy": 8,
       "page": 11,
       "tag": 64,
@@ -260,7 +260,7 @@
     }
   },
   "siteGraph": {
-    "generatedAt": "2026-11-30T18:21:58.022Z",
+    "generatedAt": "2026-12-02T01:11:54.319Z",
     "nodes": [
       {
         "id": "project:sugartown-cms",
@@ -305,17 +305,17 @@
         "size": "large"
       },
       {
-        "id": "category:engineering-dx",
-        "type": "category",
-        "label": "Engineering & DX",
-        "href": "/categories/engineering-dx",
-        "size": "medium"
-      },
-      {
         "id": "category:governance",
         "type": "category",
         "label": "Governance",
         "href": "/categories/governance",
+        "size": "medium"
+      },
+      {
+        "id": "category:engineering-dx",
+        "type": "category",
+        "label": "Engineering & DX",
+        "href": "/categories/engineering-dx",
         "size": "medium"
       },
       {
@@ -396,6 +396,34 @@
         "size": "medium"
       },
       {
+        "id": "tag:ai-ethics",
+        "type": "tag",
+        "label": "AI Ethics",
+        "href": "/tags/ai-ethics",
+        "size": "small"
+      },
+      {
+        "id": "tag:audit",
+        "type": "tag",
+        "label": "Audit",
+        "href": "/tags/audit",
+        "size": "small"
+      },
+      {
+        "id": "tag:reusable",
+        "type": "tag",
+        "label": "Reusable",
+        "href": "/tags/reusable",
+        "size": "small"
+      },
+      {
+        "id": "tag:metadata-strategy",
+        "type": "tag",
+        "label": "metadata strategy",
+        "href": "/tags/metadata-strategy",
+        "size": "small"
+      },
+      {
         "id": "tag:headless",
         "type": "tag",
         "label": "Headless",
@@ -459,24 +487,10 @@
         "size": "small"
       },
       {
-        "id": "tag:ai-ethics",
-        "type": "tag",
-        "label": "AI Ethics",
-        "href": "/tags/ai-ethics",
-        "size": "small"
-      },
-      {
         "id": "tag:ai-automation",
         "type": "tag",
         "label": "AI Automation",
         "href": "/tags/ai-automation",
-        "size": "small"
-      },
-      {
-        "id": "tag:metadata-strategy",
-        "type": "tag",
-        "label": "metadata strategy",
-        "href": "/tags/metadata-strategy",
         "size": "small"
       },
       {
@@ -561,13 +575,6 @@
         "type": "tag",
         "label": "Stakeholder Alignment",
         "href": "/tags/stakeholder-alignment",
-        "size": "small"
-      },
-      {
-        "id": "tag:audit",
-        "type": "tag",
-        "label": "Audit",
-        "href": "/tags/audit",
         "size": "small"
       },
       {
@@ -739,13 +746,6 @@
         "size": "small"
       },
       {
-        "id": "tag:reusable",
-        "type": "tag",
-        "label": "Reusable",
-        "href": "/tags/reusable",
-        "size": "small"
-      },
-      {
         "id": "tag:platform-strategy",
         "type": "tag",
         "label": "platform strategy",
@@ -814,6 +814,34 @@
         "label": "blob",
         "href": "/tags/blob",
         "size": "small"
+      },
+      {
+        "id": "item:node:ai-illustration-review-ethics-accessibility-ip-guardrails",
+        "_id": "node-ai-illustration-review-ethics-accessibility-ip",
+        "type": "item",
+        "docType": "node",
+        "slug": "ai-illustration-review-ethics-accessibility-ip-guardrails",
+        "label": "AI Illustration Review: The Node That Audited Itself",
+        "href": "/nodes/ai-illustration-review-ethics-accessibility-ip-guardrails",
+        "size": "small",
+        "tags": [
+          {
+            "slug": "ai-ethics",
+            "label": "AI Ethics"
+          },
+          {
+            "slug": "audit",
+            "label": "Audit"
+          },
+          {
+            "slug": "reusable",
+            "label": "Reusable"
+          },
+          {
+            "slug": "metadata-strategy",
+            "label": "metadata strategy"
+          }
+        ]
       },
       {
         "id": "item:node:architecture-decision-the-two-repo-solution-theme-vs-content",
@@ -2842,6 +2870,16 @@
     ],
     "edges": [
       {
+        "source": "item:node:ai-illustration-review-ethics-accessibility-ip-guardrails",
+        "target": "project:sugartown-cms",
+        "kind": "membership"
+      },
+      {
+        "source": "item:node:ai-illustration-review-ethics-accessibility-ip-guardrails",
+        "target": "category:governance",
+        "kind": "membership"
+      },
+      {
         "source": "item:node:architecture-decision-the-two-repo-solution-theme-vs-content",
         "target": "project:sugartown-cms",
         "kind": "membership"
@@ -3837,6 +3875,12 @@
         "kind": "membership"
       },
       {
+        "source": "item:node:ai-illustration-review-ethics-accessibility-ip-guardrails",
+        "target": "item:node:no-forking-around-the-three-table-problem",
+        "kind": "sharedTag",
+        "weight": 2
+      },
+      {
         "source": "item:node:architecture-decision-the-two-repo-solution-theme-vs-content",
         "target": "item:node:architecture-decision-the-overwrite-risk-in-sugartown-cms",
         "kind": "sharedTag",
@@ -4741,6 +4785,26 @@
         "target": "item:article:we-never-adopted-structured-content",
         "kind": "sharedTag",
         "weight": 2
+      },
+      {
+        "source": "item:node:ai-illustration-review-ethics-accessibility-ip-guardrails",
+        "target": "tag:ai-ethics",
+        "kind": "tag-membership"
+      },
+      {
+        "source": "item:node:ai-illustration-review-ethics-accessibility-ip-guardrails",
+        "target": "tag:audit",
+        "kind": "tag-membership"
+      },
+      {
+        "source": "item:node:ai-illustration-review-ethics-accessibility-ip-guardrails",
+        "target": "tag:reusable",
+        "kind": "tag-membership"
+      },
+      {
+        "source": "item:node:ai-illustration-review-ethics-accessibility-ip-guardrails",
+        "target": "tag:metadata-strategy",
+        "kind": "tag-membership"
       },
       {
         "source": "item:node:architecture-decision-the-two-repo-solution-theme-vs-content",
@@ -6829,39 +6893,21 @@
       }
     ]
   },
-  "updatedAt": "2026-11-30T18:22:00.724Z",
+  "updatedAt": "2026-12-02T01:11:56.993Z",
   "githubRoadmap": {
-    "fetchedAt": "2026-11-30T18:22:00.724Z",
+    "fetchedAt": "2026-12-02T01:11:56.993Z",
     "inProgress": [
-      {
-        "identifier": "#116",
-        "title": "Node: AI Illustration Review — red-pen pass and image metadata before publish",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/116",
-        "updatedAt": "2026-11-29T16:01:57Z",
-        "priority": "High",
-        "status": "In Progress",
-        "projects": []
-      }
-    ],
-    "backlog": [
-      {
-        "identifier": "#241",
-        "title": "Article: What is behind the portal (Career Engineering part 3)",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/241",
-        "updatedAt": "2026-11-19T13:43:23Z",
-        "priority": "High",
-        "status": "Todo",
-        "projects": []
-      },
       {
         "identifier": "#204",
         "title": "AI image stamping: automatic on AI-Generated, with confirm, test first, then backfill",
         "url": "https://github.com/bex-sugartown/sugartown/issues/204",
         "updatedAt": "2026-11-06T14:15:10Z",
         "priority": "High",
-        "status": "Todo",
+        "status": "In Progress",
         "projects": []
-      },
+      }
+    ],
+    "backlog": [
       {
         "identifier": "#188",
         "title": "Add an issues field to the Sanity releaseNote type so the site can show issue numbers",
@@ -7367,15 +7413,6 @@
         "projects": []
       },
       {
-        "identifier": "#139",
-        "title": "Mermaid diagrams keep white nodes in dark mode",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/139",
-        "updatedAt": "2026-09-24T11:56:22Z",
-        "priority": "No priority",
-        "status": "Backlog",
-        "projects": []
-      },
-      {
         "identifier": "#138",
         "title": "Schema deployed from a feature branch turns main's schema-parity CI red until the branch merges",
         "url": "https://github.com/bex-sugartown/sugartown/issues/138",
@@ -7442,7 +7479,7 @@
         "identifier": "#168",
         "title": "External links: broken outbound links on sugartown.io",
         "url": "https://github.com/bex-sugartown/sugartown/issues/168",
-        "updatedAt": "2026-11-23T18:59:17Z",
+        "updatedAt": "2026-11-30T19:56:14Z",
         "priority": "No priority",
         "status": "Backlog",
         "projects": []
@@ -7556,15 +7593,6 @@
         "projects": []
       },
       {
-        "identifier": "#217",
-        "title": "validate:content is provable now but still runs on no schedule (not in CI or pre-commit)",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/217",
-        "updatedAt": "2026-11-22T10:21:27Z",
-        "priority": "No priority",
-        "status": "Backlog",
-        "projects": []
-      },
-      {
         "identifier": "#218",
         "title": "Article: Blu-nami Congress Needs a Product Manager for Its Roadmap",
         "url": "https://github.com/bex-sugartown/sugartown/issues/218",
@@ -7637,24 +7665,6 @@
         "projects": []
       },
       {
-        "identifier": "#237",
-        "title": "Storybook renders web components under React 18 while the site runs React 19",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/237",
-        "updatedAt": "2026-11-22T10:21:29Z",
-        "priority": "No priority",
-        "status": "Backlog",
-        "projects": []
-      },
-      {
-        "identifier": "#238",
-        "title": "Card dates show one day early west of UTC; Chromatic and local Storybook disagree on Card folio row",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/238",
-        "updatedAt": "2026-11-22T10:21:33Z",
-        "priority": "No priority",
-        "status": "Backlog",
-        "projects": []
-      },
-      {
         "identifier": "#242",
         "title": "Article: Being found, the recruiter visibility plan (Career Engineering part 4)",
         "url": "https://github.com/bex-sugartown/sugartown/issues/242",
@@ -7682,15 +7692,6 @@
         "projects": []
       },
       {
-        "identifier": "#245",
-        "title": "validate:filters — fetch with the app's own archive and facet queries, not copies",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/245",
-        "updatedAt": "2026-11-22T10:21:37Z",
-        "priority": "Medium",
-        "status": "Backlog",
-        "projects": []
-      },
-      {
         "identifier": "#253",
         "title": "Glossary category chips show no selected state",
         "url": "https://github.com/bex-sugartown/sugartown/issues/253",
@@ -7714,33 +7715,6 @@
         "url": "https://github.com/bex-sugartown/sugartown/issues/269",
         "updatedAt": "2026-11-25T13:56:37Z",
         "priority": "Medium",
-        "status": "Backlog",
-        "projects": []
-      },
-      {
-        "identifier": "#271",
-        "title": "a11y: /platform/governance fails colour contrast in both themes",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/271",
-        "updatedAt": "2026-11-26T13:04:05Z",
-        "priority": "No priority",
-        "status": "Backlog",
-        "projects": []
-      },
-      {
-        "identifier": "#272",
-        "title": "a11y: governance roadmap scroll region has no keyboard access",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/272",
-        "updatedAt": "2026-11-26T13:04:07Z",
-        "priority": "No priority",
-        "status": "Backlog",
-        "projects": []
-      },
-      {
-        "identifier": "#274",
-        "title": "PageSections mermaid config requests elk layout, but no elk package is installed",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/274",
-        "updatedAt": "2026-11-27T15:59:57Z",
-        "priority": "No priority",
         "status": "Backlog",
         "projects": []
       },
@@ -7781,15 +7755,6 @@
         "projects": []
       },
       {
-        "identifier": "#285",
-        "title": "AI image re-audit script — re-check live images when an image rule changes",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/285",
-        "updatedAt": "2026-11-29T14:55:00Z",
-        "priority": "High",
-        "status": "Todo",
-        "projects": []
-      },
-      {
         "identifier": "#286",
         "title": "Write pipeline: ask whether the process a piece announces exists before drafting it",
         "url": "https://github.com/bex-sugartown/sugartown/issues/286",
@@ -7803,8 +7768,17 @@
         "title": "Content status claims (Pass, approved) must cite the check that produced them",
         "url": "https://github.com/bex-sugartown/sugartown/issues/287",
         "updatedAt": "2026-11-29T14:55:05Z",
-        "priority": "No priority",
-        "status": "Backlog",
+        "priority": "High",
+        "status": "Todo",
+        "projects": []
+      },
+      {
+        "identifier": "#241",
+        "title": "Article: What is behind the portal (Career Engineering part 3)",
+        "url": "https://github.com/bex-sugartown/sugartown/issues/241",
+        "updatedAt": "2026-11-19T13:43:23Z",
+        "priority": "High",
+        "status": "Todo",
         "projects": []
       },
       {
@@ -7842,15 +7816,141 @@
         "priority": "High",
         "status": "Todo",
         "projects": []
+      },
+      {
+        "identifier": "#238",
+        "title": "Card dates show one day early west of UTC; Chromatic and local Storybook disagree on Card folio row",
+        "url": "https://github.com/bex-sugartown/sugartown/issues/238",
+        "updatedAt": "2026-11-22T10:21:33Z",
+        "priority": "High",
+        "status": "Todo",
+        "projects": []
+      },
+      {
+        "identifier": "#272",
+        "title": "a11y: governance roadmap scroll region has no keyboard access",
+        "url": "https://github.com/bex-sugartown/sugartown/issues/272",
+        "updatedAt": "2026-11-26T13:04:07Z",
+        "priority": "High",
+        "status": "Todo",
+        "projects": []
+      },
+      {
+        "identifier": "#271",
+        "title": "a11y: /platform/governance fails colour contrast in both themes",
+        "url": "https://github.com/bex-sugartown/sugartown/issues/271",
+        "updatedAt": "2026-11-26T13:04:05Z",
+        "priority": "High",
+        "status": "Todo",
+        "projects": []
+      },
+      {
+        "identifier": "#245",
+        "title": "validate:filters — fetch with the app's own archive and facet queries, not copies",
+        "url": "https://github.com/bex-sugartown/sugartown/issues/245",
+        "updatedAt": "2026-11-22T10:21:37Z",
+        "priority": "High",
+        "status": "Todo",
+        "projects": []
+      },
+      {
+        "identifier": "#237",
+        "title": "Storybook renders web components under React 18 while the site runs React 19",
+        "url": "https://github.com/bex-sugartown/sugartown/issues/237",
+        "updatedAt": "2026-11-22T10:21:29Z",
+        "priority": "High",
+        "status": "Todo",
+        "projects": []
+      },
+      {
+        "identifier": "#217",
+        "title": "validate:content is provable now but still runs on no schedule (not in CI or pre-commit)",
+        "url": "https://github.com/bex-sugartown/sugartown/issues/217",
+        "updatedAt": "2026-11-22T10:21:27Z",
+        "priority": "High",
+        "status": "Todo",
+        "projects": []
+      },
+      {
+        "identifier": "#297",
+        "title": "Write pipeline: read the last post-mortem's Status column before a new round",
+        "url": "https://github.com/bex-sugartown/sugartown/issues/297",
+        "updatedAt": "2026-12-01T14:55:17Z",
+        "priority": "High",
+        "status": "Todo",
+        "projects": []
+      },
+      {
+        "identifier": "#298",
+        "title": "export:draft check compares the hero title, subtitle and eyebrow",
+        "url": "https://github.com/bex-sugartown/sugartown/issues/298",
+        "updatedAt": "2026-12-01T15:28:32Z",
+        "priority": "High",
+        "status": "Todo",
+        "projects": []
+      },
+      {
+        "identifier": "#139",
+        "title": "Mermaid diagrams keep white nodes in dark mode",
+        "url": "https://github.com/bex-sugartown/sugartown/issues/139",
+        "updatedAt": "2026-09-24T11:56:22Z",
+        "priority": "High",
+        "status": "Todo",
+        "projects": []
+      },
+      {
+        "identifier": "#274",
+        "title": "PageSections mermaid config requests elk layout, but no elk package is installed",
+        "url": "https://github.com/bex-sugartown/sugartown/issues/274",
+        "updatedAt": "2026-11-27T15:59:57Z",
+        "priority": "High",
+        "status": "Todo",
+        "projects": []
+      },
+      {
+        "identifier": "#294",
+        "title": "Run the edge-function tests in test:unit",
+        "url": "https://github.com/bex-sugartown/sugartown/issues/294",
+        "updatedAt": "2026-12-01T11:22:22Z",
+        "priority": "Low",
+        "status": "Backlog",
+        "projects": []
+      },
+      {
+        "identifier": "#295",
+        "title": "Image rules: clear 109 warnings and map where each requirement is checked",
+        "url": "https://github.com/bex-sugartown/sugartown/issues/295",
+        "updatedAt": "2026-12-01T14:08:27Z",
+        "priority": "Medium",
+        "status": "Backlog",
+        "projects": []
+      },
+      {
+        "identifier": "#296",
+        "title": "Mini brief: one issue body for a rule rollout (frame, rule, check, audit)",
+        "url": "https://github.com/bex-sugartown/sugartown/issues/296",
+        "updatedAt": "2026-12-01T14:15:08Z",
+        "priority": "No priority",
+        "status": "Backlog",
+        "projects": []
       }
     ],
     "completed": [
       {
-        "identifier": "#288",
-        "title": "/st-red-pen: add a Cold open row to the structure score",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/288",
-        "updatedAt": "2026-11-30T13:22:09Z",
-        "priority": "No priority",
+        "identifier": "#116",
+        "title": "Node: AI Illustration Review — red-pen pass and image metadata before publish",
+        "url": "https://github.com/bex-sugartown/sugartown/issues/116",
+        "updatedAt": "2026-12-01T16:18:00Z",
+        "priority": "High",
+        "status": "Done",
+        "projects": []
+      },
+      {
+        "identifier": "#285",
+        "title": "AI image re-audit script — re-check live images when an image rule changes",
+        "url": "https://github.com/bex-sugartown/sugartown/issues/285",
+        "updatedAt": "2026-12-01T15:56:24Z",
+        "priority": "High",
         "status": "Done",
         "projects": []
       },
@@ -7858,9 +7958,27 @@
         "identifier": "#284",
         "title": "validate:content image check — no published image without alt text or with an unflagged AI tool",
         "url": "https://github.com/bex-sugartown/sugartown/issues/284",
-        "updatedAt": "2026-11-30T12:03:13Z",
+        "updatedAt": "2026-12-01T12:04:29Z",
         "priority": "High",
-        "status": "Done",
+        "status": "Shipped",
+        "projects": []
+      },
+      {
+        "identifier": "#293",
+        "title": "Recover campaign tracking under cookie consent",
+        "url": "https://github.com/bex-sugartown/sugartown/issues/293",
+        "updatedAt": "2026-12-01T11:23:22Z",
+        "priority": "High",
+        "status": "Shipped",
+        "projects": []
+      },
+      {
+        "identifier": "#288",
+        "title": "/st-red-pen: add a Cold open row to the structure score",
+        "url": "https://github.com/bex-sugartown/sugartown/issues/288",
+        "updatedAt": "2026-11-30T13:22:09Z",
+        "priority": "No priority",
+        "status": "Shipped",
         "projects": []
       },
       {
@@ -7994,33 +8112,6 @@
         "title": "SUG-252 — Add type-specific JSON-LD for Project and Tool detail pages",
         "url": "https://github.com/bex-sugartown/sugartown/issues/83",
         "updatedAt": "2026-11-25T12:08:10Z",
-        "priority": "High",
-        "status": "Shipped",
-        "projects": []
-      },
-      {
-        "identifier": "#82",
-        "title": "SUG-251 — SEO meta & structured-data prerendering (fix CSR mainEntity race)",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/82",
-        "updatedAt": "2026-11-25T12:08:09Z",
-        "priority": "High",
-        "status": "Shipped",
-        "projects": []
-      },
-      {
-        "identifier": "#68",
-        "title": "SUG-206 — Property-cluster (hypertoken) drift audit",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/68",
-        "updatedAt": "2026-11-25T12:08:07Z",
-        "priority": "High",
-        "status": "Shipped",
-        "projects": []
-      },
-      {
-        "identifier": "#50",
-        "title": "SUG-161 — Storybook testing infrastructure — interaction tests, a11y CI gate, Vitest",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/50",
-        "updatedAt": "2026-11-25T12:08:05Z",
         "priority": "High",
         "status": "Shipped",
         "projects": []
