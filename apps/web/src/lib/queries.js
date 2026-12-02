@@ -115,6 +115,7 @@ export const INLINE_TERMS_PROJECTION = `
     coalesce(sections[].content[].markDefs[_type == "glossaryTermRef"].term->{${GLOSSARY_TERM_FRAGMENT}}, [])
     + coalesce(sections[].body[].markDefs[_type == "glossaryTermRef"].term->{${GLOSSARY_TERM_FRAGMENT}}, [])
     + coalesce(sections[].items[].content[].markDefs[_type == "glossaryTermRef"].term->{${GLOSSARY_TERM_FRAGMENT}}, [])
+    + coalesce(tldr[].markDefs[_type == "glossaryTermRef"].term->{${GLOSSARY_TERM_FRAGMENT}}, [])
 `
 
 /**
@@ -336,6 +337,8 @@ export const nodeBySlugQuery = `
     "content": content${PT_CONTENT_PROJECTION},
     "body": content${PT_CONTENT_PROJECTION},
     excerpt,
+    // ST-292: the TL;DR, rendered by the Callout summary variant
+    "tldr": tldr${PT_CONTENT_PROJECTION},
     sections[]{
       _type,
       _key,
@@ -693,6 +696,8 @@ export const articleBySlugQuery = `
     "content": content${PT_CONTENT_PROJECTION},
     "body": content${PT_CONTENT_PROJECTION},
     excerpt,
+    // ST-292: the TL;DR, rendered by the Callout summary variant
+    "tldr": tldr${PT_CONTENT_PROJECTION},
     ${SECTIONS_PROJECTION}
     author,
     aiDisclosure,
@@ -776,6 +781,8 @@ export const pageBySlugQuery = `
     title,
     slug,
     template,
+    // ST-292: the TL;DR, rendered by the Callout summary variant
+    "tldr": tldr${PT_CONTENT_PROJECTION},
     sections[]{
       _type,
       _key,
@@ -1014,6 +1021,8 @@ export const caseStudyBySlugQuery = `
     companySize,
     region,
     excerpt,
+    // ST-292: the TL;DR, rendered by the Callout summary variant
+    "tldr": tldr${PT_CONTENT_PROJECTION},
     dateRange,
     publishedAt,
     updatedAt,

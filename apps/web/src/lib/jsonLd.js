@@ -254,6 +254,8 @@ export function generateDefinedTermJsonLd(term, siteSettings) {
  * Pass doc=null for pages without a specific content document.
  * `imageUrl` (optional): the page's share image URL, added as `image` on Article and CreativeWork (#258).
  */
+const TLDR_TYPES = new Set(['article', 'node', 'caseStudy', 'page'])
+
 export function generateJsonLd(doc, siteSettings, { imageUrl = null } = {}) {
   const base = siteBase(siteSettings)
   const graph = [
@@ -291,6 +293,11 @@ export function generateJsonLd(doc, siteSettings, { imageUrl = null } = {}) {
           }
         }
         break
+    }
+    // ST-292: the on-page TL;DR is the abstract; `description` stays on excerpt.
+    if (pageSchema && TLDR_TYPES.has(doc._type) && Array.isArray(doc.tldr)) {
+      const abstract = blocksToText(doc.tldr)
+      if (abstract) pageSchema.abstract = abstract
     }
     if (pageSchema) graph.push(pageSchema)
 

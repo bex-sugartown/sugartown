@@ -23,6 +23,7 @@ import DraftBadge from '../components/DraftBadge'
 import PageSidebar, { hasSidebarContent } from '../components/PageSidebar'
 import NotFoundPage from './NotFoundPage'
 import styles from './pages.module.css'
+import { withTldr } from '../lib/tldr'
 
 export default function CaseStudyPage() {
   const { slug } = useParams()
@@ -60,7 +61,9 @@ export default function CaseStudyPage() {
 
   // Full-span rows before the two-column split: MetadataCard (always) + optional
   // challenge block + each lead stat card. Sidebar starts one row past them.
-  const sidebarRow = getSidebarRowStart(1 + (challengeSection ? 1 : 0) + leadStatCount)
+  // ST-292: the TL;DR shares the challenge row (one full-span row, TL;DR above Challenge).
+  const leadRows = withTldr(challengeSection ? [challengeSection] : [], caseStudy.tldr)
+  const sidebarRow = getSidebarRowStart(1 + (leadRows.length > 0 ? 1 : 0) + leadStatCount)
 
   return (
     <main>
@@ -91,9 +94,9 @@ export default function CaseStudyPage() {
           draftBadge={<DraftBadge docId={caseStudy._id} hasDraft={hasDraft} />}
         />
 
-        {challengeSection && (
+        {leadRows.length > 0 && (
           <div className={styles.challengeSummary}>
-            <PageSections sections={[challengeSection]} context="detail" />
+            <PageSections sections={leadRows} context="detail" />
           </div>
         )}
 

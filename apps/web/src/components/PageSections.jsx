@@ -824,6 +824,17 @@ function CalloutSection({ section }) {
   )
 }
 
+// TL;DR (ST-292) — the document's `tldr` field, inserted as a synthetic section by
+// lib/tldr.js withTldr(). Callout `summary` variant, exposed as a region named "TL;DR".
+// No anchor id: it is not a heading and stays out of On this page.
+function TldrSection({ section }) {
+  return (
+    <Callout variant="summary" title="TL;DR" role="region" ariaLabel="TL;DR">
+      <PortableText value={preprocessPortableText(section.body)} components={portableTextComponents} />
+    </Callout>
+  )
+}
+
 // CTA Section Component
 function CTASection({ section }) {
   const { heading, description, buttons } = section
@@ -969,6 +980,8 @@ export default function PageSections({ sections, context = 'full', docMeta }) {
         return <CardBuilderSection key={key} section={{ ...section, _sectionId: sectionId }} />
       case 'calloutSection':
         return <CalloutSection key={key} section={{ ...section, _sectionId: sectionId }} />
+      case 'tldr':
+        return <TldrSection key={key} section={section} />
       case 'mermaidSection': {
         const mermaidWidthClass = section.width === 'full' ? styles.mermaidSectionFull : section.width === 'wide' ? styles.mermaidSectionWide : undefined
         return <MermaidDiagram key={key} _key={key} code={section.code} caption={section.caption} sectionId={sectionId} className={mermaidWidthClass} />

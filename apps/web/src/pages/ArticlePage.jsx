@@ -32,6 +32,7 @@ import PageSidebar, { hasSidebarContent } from '../components/PageSidebar'
 import NotFoundPage from './NotFoundPage'
 import styles from './pages.module.css'
 import sectionStyles from '../components/PageSections.module.css'
+import { withTldr } from '../lib/tldr'
 
 function ArticleInlineImage({ value }) {
   const [lightboxOpen, setLightboxOpen] = useState(false)
@@ -99,7 +100,8 @@ export default function ArticlePage() {
   if (notFound || !post) return <NotFoundPage />
 
   // Extract leading hero — hero heading is the page title
-  const { leadHero, restSections, heroImageUrl } = extractLeadHero(post.sections)
+  const { leadHero, restSections: bodySections, heroImageUrl } = extractLeadHero(post.sections)
+  const restSections = withTldr(bodySections, post.tldr)
   const showMargin = hasSidebarContent({ ...post, sections: restSections })
 
   return (

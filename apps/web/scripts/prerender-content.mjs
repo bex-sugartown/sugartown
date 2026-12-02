@@ -37,6 +37,7 @@ import { JSONLD_PERSON_PROJECTION, JSONLD_PRIMARY_PERSON_SELECT, JSONLD_SITE_SET
 import { getCanonicalPath, ARCHIVE_PATHS, TAXONOMY_BASE_PATHS } from '../src/lib/routes.js'
 import { SHARE_IMAGE_FIELDS, HERO_SHARE_IMAGE_PROJECTION, resolveShareImage, shareImageTags } from '../src/lib/shareImage.js'
 import { MIN_INDEXABLE_ITEMS } from '../src/lib/indexability.js'
+import { withTldr } from '../src/lib/tldr.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const DIST = resolve(__dirname, '../dist')
@@ -205,6 +206,10 @@ function sectionToHtml(section) {
       return [name, items].filter(Boolean).join('\n')
     }
 
+    case 'tldr':
+      // ST-292: the TL;DR field, placed by withTldr(); same label and region as the live Callout
+      return `<section aria-label="TL;DR">\n<p><strong>TL;DR</strong></p>\n${ptBlocksToHtml(section.body || [])}\n</section>`
+
     case 'htmlSection':
       // Strip all tags — keep only text nodes for crawlers
       return `<p>${(section.html || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()}</p>`
@@ -316,6 +321,7 @@ const CONTENT_QUERY = (type) => `*[
   title,
   "slug": slug.current,
   excerpt,
+  tldr,
   publishedAt,
   updatedAt,
   "authors": authors[]->{ name, "slug": slug.current },
@@ -340,6 +346,7 @@ const PAGE_QUERY = `*[
   title,
   "slug": slug.current,
   "description": coalesce(seo.description, ""),
+  tldr,
   sections[],
   seo { openGraph { image { ${SHARE_IMAGE_FIELDS} } } },
   ${HERO_SHARE_IMAGE_PROJECTION},
@@ -442,7 +449,7 @@ async function run() {
     path: getCanonicalPath({ docType: doc._type, slug: doc.slug }),
     title: doc.title || '',
     description: doc.description || '',
-    bodyHtml: sectionsToHtml(doc.sections),
+    bodyHtml: sectionsToHtml(withTldr(doc.sections, doc.tldr)),
     jsonLd: generateJsonLd(doc, site, { imageUrl: imageUrlOf(doc) }),
     ogType: 'article',
   }))
@@ -452,7 +459,7 @@ async function run() {
     path: getCanonicalPath({ docType: 'page', slug: doc.slug }),
     title: doc.title || '',
     description: doc.description || '',
-    bodyHtml: sectionsToHtml(doc.sections),
+    bodyHtml: sectionsToHtml(withTldr(doc.sections, doc.tldr)),
     jsonLd: generateJsonLd(doc, site),
     ogType: 'website',
   }))

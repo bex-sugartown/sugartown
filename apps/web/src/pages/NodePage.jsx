@@ -22,6 +22,7 @@ import DraftBadge from '../components/DraftBadge'
 import PageSidebar, { hasSidebarContent } from '../components/PageSidebar'
 import NotFoundPage from './NotFoundPage'
 import styles from './pages.module.css'
+import { withTldr } from '../lib/tldr'
 
 export default function NodePage() {
   const { slug } = useParams()
@@ -41,7 +42,8 @@ export default function NodePage() {
   if (notFound || !node) return <NotFoundPage />
 
   // Extract leading hero — hero heading is the page title
-  const { leadHero, restSections, heroImageUrl } = extractLeadHero(node.sections)
+  const { leadHero, restSections: bodySections, heroImageUrl } = extractLeadHero(node.sections)
+  const restSections = withTldr(bodySections, node.tldr)
   const showMargin = hasSidebarContent({ ...node, sections: restSections })
 
   return (

@@ -20,6 +20,7 @@ import { CitationNote, CitationZone } from '../design-system'
 import Form from '../components/Form'
 import NotFoundPage from './NotFoundPage'
 import styles from './pages.module.css'
+import { withTldr } from '../lib/tldr'
 
 const contactFormFields = [
   { name: 'name',    label: 'Name',    type: 'text',     required: true,  autoComplete: 'name' },
@@ -46,7 +47,8 @@ export default function RootPage({ slugOverride, hideSidebar = false } = {}) {
   const { setHeroSlot } = useOutletContext() ?? {}
 
   // Detail layout — with optional page sidebar
-  const { leadHero, restSections, heroImageUrl } = extractLeadHero(page?.sections)
+  const { leadHero, restSections: bodySections, heroImageUrl } = extractLeadHero(page?.sections)
+  const restSections = withTldr(bodySections, page?.tldr)
   const showMargin = !hideSidebar && hasSidebarContent({ ...page, sections: restSections })
 
   useLayoutEffect(() => {
@@ -65,7 +67,7 @@ export default function RootPage({ slugOverride, hideSidebar = false } = {}) {
     return (
       <main>
         <SeoHead seo={seo} jsonLd={generateJsonLd(page, siteSettings)} />
-        {page.sections?.length > 0 && <PageSections sections={page.sections} />}
+        {page.sections?.length > 0 && <PageSections sections={withTldr(page.sections, page.tldr)} />}
         {slug === 'contact' && <Form fields={contactFormFields} action="contact" submitLabel="Send Message" />}
       </main>
     )
