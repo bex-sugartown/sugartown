@@ -1,7 +1,7 @@
 ---
 **Epic:** ST-292 — TL;DR and intro content: industry audit and unified pattern
 **Issue:** [#292](https://github.com/bex-sugartown/sugartown/issues/292)
-**Status:** In Progress
+**Status:** Done
 **Priority:** High
 **Aligned:** 2026-12-02
 <!-- Chromatic: pending -->
@@ -159,6 +159,10 @@ Settled in Phase 1. The candidate shape for review:
 | Every patch approved first; nothing published | 4 batch proposals and the italics change, each approved in an AskUserQuestion before writing (Migration log); 25 drafts, 0 published |
 | Article, node, case study identical in both themes | Local dev, 2026-12-02: computed styles identical across all three types in light and dark (3px rule rgb(255,36,125); 16px inset; label rgb(185,28,104) light / rgb(255,77,153) dark, 11px IBM Plex Mono; body 18px roman). Case study checked with a TL;DR injected into the dev response, as none has one |
 | Smoke and validators pass | `pnpm test:smoke` 84 passed (after the Inset change); `validate:content` exit 0 (after #303); `validate:tokens`, `validate:contrast` pass; `test:unit` 30 pass; `test:export-draft` 10 pass |
+
+### Visual QA
+
+Approved by Bex 2026-12-02. Comparison table: `docs/drafts/ST-292/vqa.md` (design-reviewer agent plus computed styles on local dev, both themes); every row Match after `d322d87f` replaced four raw rem values with tokens. Final `pnpm test:smoke` after that fix: 84 passed.
 
 ### What didn't work
 

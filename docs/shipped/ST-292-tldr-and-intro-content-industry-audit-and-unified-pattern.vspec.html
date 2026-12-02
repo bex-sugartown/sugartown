@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en" data-theme="light-pink-moon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ST-292 vspec: TL;DR summary block</title>
+<link rel="stylesheet" href="../../apps/web/src/design-system/styles/tokens.css">
+<link rel="stylesheet" href="../../apps/web/src/design-system/styles/theme.pink-moon.css">
+<link rel="stylesheet" href="../conventions/doc-base.css">
+<!-- Live component CSS, linked the way the site imports it. `composes:` lines are ignored by a plain link; .monoLabel is added in markup to stand in for them. -->
+<link rel="stylesheet" href="../../packages/design-system/src/styles/type.module.css">
+<link rel="stylesheet" href="../../packages/design-system/src/components/Callout/Callout.module.css">
+<style>
+/* Template-only styles. Every value is a Pink Moon token. */
+:root{--doc-max-width:1000px;--doc-line-height:1.5;--doc-h1-gap:var(--st-space-1);--doc-p-gap:var(--st-space-2)}
+h2{font-size:var(--st-font-size-xl);margin:var(--st-space-8) 0 var(--st-space-2);padding-top:var(--st-space-5);border-top:1px solid var(--st-color-rule-accent)}
+.vspecNote{background:var(--st-color-bg-surface);border:1px solid var(--st-color-border-strong);padding:var(--st-space-3) var(--st-space-4);margin:var(--st-space-4) 0;font-size:var(--st-font-size-sm)}
+.vspecTag{display:inline-block;font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs);font-weight:var(--st-font-weight-bold);padding:var(--st-space-half) var(--st-space-2);border:1px solid var(--st-color-border-strong);color:var(--st-color-text-default);background:var(--st-color-bg-surface-strong)}
+.vspecTagAfter{border-color:var(--st-color-brand-primary);color:var(--st-color-text-brand)}
+.vspecPair{display:grid;grid-template-columns:1fr 1fr;gap:var(--st-space-4)}
+@media (max-width:768px){.vspecPair{grid-template-columns:1fr}}
+.vspecFrame{border:1px solid var(--st-color-border-default);background:var(--st-color-bg-surface);padding:var(--st-space-3);font-size:var(--st-font-size-sm)}
+.vspecCaption{font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs);color:var(--st-color-text-muted);margin-top:var(--st-space-2)}
+.vspecChecklist{list-style:none;padding:0;margin:var(--st-space-2) 0}
+.vspecChecklist li{padding:var(--st-space-1) 0}
+.vspecFrame img{max-width:100%;height:auto;display:block}
+
+/* Page stand-ins: a detail column at --st-width-detail, a title stub, a MetadataCard stub. Template-only. */
+.vspecPage{max-width:var(--st-width-detail);margin:0 auto;background:var(--st-color-bg-canvas);padding:var(--st-space-4);font-size:var(--st-font-size-md)}
+.vspecHero{font-family:var(--st-font-family-narrative);font-size:var(--st-font-size-2xl);line-height:1.15;color:var(--st-color-text-default);margin:0 0 var(--st-space-4)}
+.vspecMeta{border:1px solid var(--st-color-border-default);padding:var(--st-space-3);font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs);color:var(--st-color-text-muted);margin-bottom:var(--st-space-section-break-detail)}
+.vspecStack{display:flex;flex-direction:column;gap:var(--st-space-section-break-detail)}
+.vspecStack > *{margin-block:0;width:100%}
+.vspecBody{color:var(--st-color-text-default);line-height:1.6}
+.vspecBody h3{font-family:var(--st-font-family-narrative);color:var(--st-color-brand-primary);font-size:var(--st-font-size-xl);margin:0 0 var(--st-space-2)}
+.vspecSubtitle{font-family:var(--st-font-family-narrative);font-style:italic;font-size:var(--st-font-size-xl);color:var(--st-color-text-default);margin:0}
+.vspecPlaceholder{color:var(--st-color-text-muted)}
+.vspecGrid{display:grid;grid-template-columns:1fr;gap:var(--st-space-6)}
+
+/* ── PROPOSED: Inset component (ST-292, revised 2026-12-02) ────────────────
+   Ships as packages/design-system/src/components/Inset/Inset.module.css.
+   One component for prose set into the page behind a left rule.
+   variant="summary": the TL;DR, a <section> named by its label.
+   variant="quote": today's Blockquote, a <blockquote>, look unchanged.
+   Vspec-only scoping (.inset.x) keeps these rules clear of the Callout CSS linked above. */
+.inset{margin:0;padding-left:var(--st-blockquote-padding-left);border-left:var(--st-blockquote-border-width) solid var(--st-blockquote-border-color)}
+.inset.quote{color:var(--st-blockquote-color);font-style:italic}
+.inset.quote p{margin:0 0 var(--st-space-3)}
+.inset.quote p:last-child{margin-bottom:0}
+.inset .footer{margin-top:var(--st-space-3)}
+.inset .cite{font-style:normal;font-size:var(--st-font-size-sm);color:var(--st-color-text-secondary)}
+.inset.summary{color:var(--st-color-text-default);font-size:var(--st-font-size-lg);line-height:1.6}
+.inset.summary .label{color:var(--st-color-text-brand);margin:0 0 var(--st-space-2)}
+.inset.summary .body{background:transparent;padding:0;display:block;font-size:inherit}
+.inset.summary .body p{margin:0}
+.inset.summary .body p + p{margin-top:var(--st-space-3)}
+</style>
+</head>
+<body>
+<main>
+<button class="docThemeToggle" id="themeToggle" aria-pressed="false">Switch to dark view</button>
+<h1>ST-292 · TL;DR summary block</h1>
+<p>Issue #292. Phase 0 visual spec. Class names are the production names. Values are tokens unless marked.</p>
+<div class="vspecNote"><strong>Status:</strong> approved as drawn by Bex, 2026-12-02; sections 5 to 7 revised for the Inset component and re-approved the same day. Nothing in <code>apps/web/src/</code>, <code>apps/studio/schemas/</code> or <code>packages/design-system/src/</code> changes until the Phase 0 boxes are ticked. Open decisions are in section 9. Phase 1 decisions (field, excerpt, case study, page type) are in the epic doc.</div>
+
+<h2>1. Interactive prototype</h2>
+<p>One component: the new DS <code>Inset</code>, <code>variant="summary"</code> (revised 2026-12-02 from a Callout variant; the look is unchanged). It reads the new <code>tldr</code> field and renders as the first block after the MetadataCard, before any section. Toggle the theme at the top right. The TL;DR texts are real (verbatim, citations stripped for the mock); the case study text is a placeholder, because no case study has a TL;DR yet.</p>
+
+<div class="vspecGrid">
+  <div class="vspecFrame" data-cell="node-long">
+    <span class="vspecTag vspecTagAfter">AFTER · NODE · LONG (127 words)</span>
+    <div class="vspecPage" style="margin-top:var(--st-space-2)">
+      <p class="vspecHero">Show Me the Computed Values</p>
+      <div class="vspecMeta">MetadataCard (unchanged)</div>
+      <div class="vspecStack">
+        <section class="inset summary" aria-label="TL;DR">
+          <p class="label monoLabel">TL;DR</p>
+          <div class="body"><p>The agent was given a simple task — make the MetadataCard's dark mode look like its sibling, the standard Ledger card. It failed to do this three times in a row. The core error was conceptually embarrassing: it trusted that a CSS variable called "card background" would produce a background that looked like a card. In the Pink Moon dark theme, that variable produces something closer to a whisper of white mist. Bex, who can see, opened DevTools each time and read the actual colour value back to the agent the way a teacher reads out the answer to a student who has confidently raised the wrong hand. Three times. The correct fix was available from the start. The agent now checks. The afternoon is behind us.</p></div>
+        </section>
+        <div class="vspecBody">
+          <p class="vspecSubtitle">Or, How I Confidently Shipped the Wrong Colour Three Times Because I Trusted a Name</p>
+        </div>
+        <div class="vspecBody"><h3>The Setup</h3><p class="vspecPlaceholder">First body section continues as today.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="vspecFrame" data-cell="node-short">
+    <span class="vspecTag vspecTagAfter">AFTER · NODE · SHORT (29 words)</span>
+    <div class="vspecPage" style="margin-top:var(--st-space-2)">
+      <p class="vspecHero">Claude vs. DevTools: A Cautionary Tale of Assumed Striping</p>
+      <div class="vspecMeta">MetadataCard (unchanged)</div>
+      <div class="vspecStack">
+        <section class="inset summary" aria-label="TL;DR">
+          <p class="label monoLabel">TL;DR</p>
+          <div class="body"><p>Claude had full access to style.css. Claude saw alternating colored rows in a screenshot. Claude immediately recommended using st-table--striped. Claude was wrong on two counts. This is that post-mortem.</p></div>
+        </section>
+        <div class="vspecBody"><h3>The Setup: A Simple Question</h3><p class="vspecPlaceholder">First body section continues as today.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="vspecFrame" data-cell="node-notice">
+    <span class="vspecTag vspecTagAfter">AFTER · NODE WITH A LEGACY NOTICE (notice first, then TL;DR)</span>
+    <div class="vspecPage" style="margin-top:var(--st-space-2)">
+      <p class="vspecHero">Claude vs. DevTools: A Cautionary Tale of Assumed Striping</p>
+      <div class="vspecMeta">MetadataCard (unchanged)</div>
+      <div class="vspecStack">
+        <aside class="callout danger" role="note">
+          <div class="labelCol"><span class="label monoLabel">Nomenclature</span></div>
+          <div class="body"><p>This node predates the current stack. "Gems" are now nodes. The WordPress pipeline became Sanity…</p></div>
+        </aside>
+        <section class="inset summary" aria-label="TL;DR">
+          <p class="label monoLabel">TL;DR</p>
+          <div class="body"><p>Claude had full access to style.css. Claude saw alternating colored rows in a screenshot. Claude immediately recommended using st-table--striped. Claude was wrong on two counts. This is that post-mortem.</p></div>
+        </section>
+        <div class="vspecBody"><h3>The Setup: A Simple Question</h3><p class="vspecPlaceholder">First body section continues as today.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="vspecFrame" data-cell="article">
+    <span class="vspecTag vspecTagAfter">AFTER · ARTICLE (32 words)</span>
+    <div class="vspecPage" style="margin-top:var(--st-space-2)">
+      <p class="vspecHero">Core Web Vitals Don’t Belong to Frontend (and Other Comfortable Lies)</p>
+      <div class="vspecMeta">MetadataCard (unchanged)</div>
+      <div class="vspecStack">
+        <section class="inset summary" aria-label="TL;DR">
+          <p class="label monoLabel">TL;DR</p>
+          <div class="body"><p>Core Web Vitals are not a frontend problem, a CMS problem, or a performance team problem. They're an ecosystem outcome. If your system is fractured, your CWV will be too.</p></div>
+        </section>
+        <div class="vspecBody"><h3>The three-second truth</h3><p>You know that feeling when a page looks loaded, but nothing clicks yet? <span class="vspecPlaceholder">(The rest of today's TL;DR section stays in the body: see section 10.)</span></p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="vspecFrame" data-cell="casestudy">
+    <span class="vspecTag vspecTagAfter">AFTER · CASE STUDY (TL;DR above Challenge)</span>
+    <div class="vspecPage" style="margin-top:var(--st-space-2)">
+      <p class="vspecHero">Beringer.com: Raising a Glass to a Digital Refresh</p>
+      <div class="vspecMeta">MetadataCard (unchanged)</div>
+      <div class="vspecStack">
+        <section class="inset summary" aria-label="TL;DR">
+          <p class="label monoLabel">TL;DR</p>
+          <div class="body"><p class="vspecPlaceholder">Placeholder. A case study TL;DR is written by Bex when wanted. This line shows the length and position only, at about forty words, which is the size the field's warning is set to allow comfortably without ever trimming.</p></div>
+        </section>
+        <aside class="callout info" role="note">
+          <div class="labelCol"><span class="label monoLabel">Challenge</span></div>
+          <div class="body"><p>Beringer.com hadn't been meaningfully updated in seven years. The legacy platform was inflexible…</p></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="vspecFrame" data-cell="quote" style="margin-top:var(--st-space-6)">
+  <span class="vspecTag vspecTagAfter">AFTER · INSET QUOTE (today's Blockquote, look unchanged)</span>
+  <div class="vspecPage" style="margin-top:var(--st-space-2)">
+    <blockquote class="inset quote">
+      <p>The best interfaces feel inevitable, as if they could not have been designed any other way.</p>
+      <footer class="footer"><cite class="cite">A designer, probably</cite></footer>
+    </blockquote>
+  </div>
+</div>
+
+<h2>2. Before and after</h2>
+<p>Before images are the live site, captured 2026-12-02 at 1280px, light theme, header and cookie banner hidden. The After is section 1.</p>
+<div class="vspecPair">
+  <div class="vspecFrame"><span class="vspecTag">BEFORE · NODE</span>
+    <figure style="margin:var(--st-space-2) 0 0"><img src="ST-292-before-live-2026-12-02-node.webp" alt="Live node page: pink TL;DR heading inside the body, an italic quote with a pink left rule, and TL;DR listed in On this page."><figcaption class="vspecCaption">Captured 2026-12-02 · sugartown.io/nodes/show-me-the-computed-values</figcaption></figure></div>
+  <div class="vspecFrame"><span class="vspecTag vspecTagAfter">AFTER · NODE</span>
+    <p style="margin-top:var(--st-space-2)">Section 1, cell "node-long". The TL;DR moves above the subtitle, the heading becomes a mono label, the text turns roman and drops out of On this page.</p><div class="vspecCaption">Source: section 1</div></div>
+  <div class="vspecFrame"><span class="vspecTag">BEFORE · ARTICLE</span>
+    <figure style="margin:var(--st-space-2) 0 0"><img src="ST-292-before-live-2026-12-02-article.webp" alt="Live article page: TL;DR section heading, an h3 subtitle, then a quote and body paragraphs inside the same section."><figcaption class="vspecCaption">Captured 2026-12-02 · sugartown.io/articles/core-web-vitals-dont-belong-to-frontend</figcaption></figure></div>
+  <div class="vspecFrame"><span class="vspecTag vspecTagAfter">AFTER · ARTICLE</span>
+    <p style="margin-top:var(--st-space-2)">Section 1, cell "article".</p><div class="vspecCaption">Source: section 1</div></div>
+  <div class="vspecFrame"><span class="vspecTag">BEFORE · CASE STUDY</span>
+    <figure style="margin:var(--st-space-2) 0 0"><img src="ST-292-before-live-2026-12-02-casestudy.webp" alt="Live case study page: MetadataCard, then the Challenge callout with a grey label column."><figcaption class="vspecCaption">Captured 2026-12-02 · sugartown.io/case-studies/beringer-com-raising-a-glass-to-a-digital-refresh</figcaption></figure></div>
+  <div class="vspecFrame"><span class="vspecTag vspecTagAfter">AFTER · CASE STUDY</span>
+    <p style="margin-top:var(--st-space-2)">Section 1, cell "casestudy". Shown only when the field is filled; today no case study has one, so live case studies look unchanged.</p><div class="vspecCaption">Source: section 1</div></div>
+</div>
+
+<h2>3. Behaviour annotations</h2>
+<p>The TL;DR is not a nav surface, but today's inline TL;DR heading is an anchor and an On this page entry, so the rows are annotated.</p>
+<table>
+<tr><th>Item</th><th>Spec</th></tr>
+<tr><td>Active state</td><td>None. Not interactive.</td></tr>
+<tr><td>Hash/anchor behaviour</td><td>No anchor id. Today's <code>h2</code> TL;DR gets one from <code>headingAnchor</code> (<code>PageSections.jsx:98</code>); the new block is not a heading, so it gets none.</td></tr>
+<tr><td>Scroll-spy</td><td>Not listed in On this page (open decision 2). It sits directly under the MetadataCard, so it is already in view on load.</td></tr>
+<tr><td>Sticky/fixed</td><td>No. Scrolls with content.</td></tr>
+<tr><td>Mobile collapse</td><td>None needed: it is already one column. At phone width the left rule and 16px inset stay; the text wraps.</td></tr>
+<tr><td>Click side-effects</td><td>Links, glossary terms and citation pills inside the text behave as in body text, rendered by the same PT serializer (<code>richTextComponents.jsx</code>).</td></tr>
+</table>
+
+<h2>4. Contrast, measured</h2>
+<table>
+<tr><th>Pair</th><th>Light ratio</th><th>Dark ratio</th><th>Verdict</th></tr>
+<tr><td>Label "TL;DR" on canvas (text, 4.5)</td><td>5.47</td><td>5.99</td><td>Pass</td></tr>
+<tr><td>Body text on canvas (text, 4.5)</td><td>17.12</td><td>17.50</td><td>Pass</td></tr>
+<tr><td>Left rule on canvas (non-text, 3)</td><td>3.24</td><td>5.13</td><td>Pass</td></tr>
+<tr><td>Label "TL;DR" on canvas, case study cell (text, 4.5)</td><td>5.47</td><td>5.99</td><td>Pass</td></tr>
+</table>
+<p><strong>Command:</strong> <code>node apps/web/scripts/validate-vspec-contrast.js $PWD/docs/drafts/ST-292/ST-292-tldr-and-intro-content-industry-audit-and-unified-pattern.contrast.json</code>, run 2026-12-02 from the repo root. (The <code>pnpm --filter web</code> form resolves a relative path from <code>apps/web</code> and fails to find the sidecar.)</p>
+
+<h2>5. Class naming table</h2>
+<p><strong>Revised 2026-12-02</strong> after Bex asked for a semantic parent with summary and quote as variants. Replaces the approved <code>Callout .summary</code> row.</p>
+<table>
+<tr><th>Class</th><th>Closest existing pattern</th><th>Decision</th></tr>
+<tr><td><code>.inset</code> (root, <code>Inset.module.css</code>)</td><td><code>Blockquote .blockquote</code> (left rule, inset)</td><td>New component root; takes over Blockquote's rule and padding tokens (<code>--st-blockquote-*</code>, names kept).</td></tr>
+<tr><td><code>.quote</code></td><td><code>Blockquote .blockquote</code></td><td>Variant: italic, secondary colour. Identical look to Blockquote today.</td></tr>
+<tr><td><code>.summary</code></td><td>the approved Callout <code>.summary</code></td><td>Variant: roman, default colour, <code>--st-font-size-lg</code>. Identical look to the approved drawing.</td></tr>
+<tr><td><code>.label</code></td><td><code>Callout .label</code> (monoLabel)</td><td>Summary label, <code>composes: monoLabel</code>, brand text colour.</td></tr>
+<tr><td><code>.body</code></td><td><code>Callout .body</code></td><td>Summary body wrapper.</td></tr>
+<tr><td><code>.footer</code>, <code>.cite</code></td><td><code>Blockquote .footer</code>, <code>.cite</code></td><td>Moved from Blockquote unchanged (quote attribution).</td></tr>
+<tr><td><s><code>.summary</code> on Callout</s></td><td>—</td><td>Removed from <code>Callout.module.css</code> (committed in <code>94987906</code>, reverted).</td></tr>
+<tr><td><code>.tldrSummary</code> wrapper</td><td><code>.challengeSummary</code></td><td>Not added; unchanged from the approved table.</td></tr>
+</table>
+<p>Template-only classes (<code>vspec*</code>) do not ship.</p>
+
+<h2>6. Component choice audit</h2>
+<p><strong>Revised 2026-12-02.</strong> New DS component <code>Inset</code>: prose set into the page behind a left rule. <code>Blockquote</code> retires into it.</p>
+<table>
+<tr><th>Candidate</th><th>Fit</th><th>Why</th></tr>
+<tr><td>Callout <code>summary</code> variant (approved first)</td><td>Replaced</td><td>Bex, 2026-12-02: the TL;DR and the quote share a look and a job (text set into the page), so they belong to one parent with a semantic name; Callout stays the boxed family (info, tip, warn, danger, banner).</td></tr>
+<tr><td>Extend <code>Blockquote</code> with a summary variant</td><td>Rejected</td><td>The name and root element both declare a quotation, which a TL;DR is not.</td></tr>
+<tr><td>New <code>Inset</code>, Blockquote retired</td><td>Chosen</td><td>One component, two variants. <code>variant="quote"</code> renders <code>&lt;blockquote&gt;</code> with optional <code>citation</code>, exactly as Blockquote does. <code>variant="summary"</code> renders <code>&lt;section aria-label&gt;</code>, a region named by its label (default "TL;DR").</td></tr>
+</table>
+<p><strong>API:</strong> <code>&lt;Inset variant="quote" | "summary" label? citation? className?&gt;</code>. Default variant <code>quote</code>.</p>
+<p><strong>Blockquote retirement, every surface</strong> (found with <code>grep -rnw Blockquote apps/web/src packages docs/conventions</code>, 2026-12-02):</p>
+<table>
+<tr><th>File</th><th>Change</th></tr>
+<tr><td><code>apps/web/src/components/PageSections.jsx:101</code></td><td>PT <code>blockquote</code> style renders <code>Inset variant="quote"</code></td></tr>
+<tr><td><code>apps/web/src/components/richTextComponents.jsx:18</code></td><td>same</td></tr>
+<tr><td><code>apps/web/src/pages/GlossaryTermPage.jsx:225</code></td><td>Lead definition renders <code>Inset variant="quote"</code>, look unchanged (see decision 10)</td></tr>
+<tr><td><code>apps/web/src/components/GlossaryTermDetailPage.stories.jsx</code></td><td>same</td></tr>
+<tr><td><code>apps/web/src/design-system/index.js</code>, <code>packages/design-system/src/index.ts</code></td><td>export <code>Inset</code>; drop <code>Blockquote</code></td></tr>
+<tr><td><code>packages/design-system/src/components/Blockquote/</code></td><td>deleted (component, CSS, stories)</td></tr>
+<tr><td><code>packages/design-system/src/components/Callout/</code></td><td><code>summary</code> variant and story removed</td></tr>
+<tr><td><code>docs/conventions/component-registry.md</code></td><td>Blockquote row replaced by an Inset row (rule-file diff, approval needed)</td></tr>
+<tr><td>Storybook</td><td><code>Components/Inset</code> story, one multi-case story per variant; Chromatic baselines for Blockquote retire (Chromatic deferred to ship)</td></tr>
+</table>
+<p>Not changed: the <code>htmlSection</code> raw-HTML blockquote CSS and <code>ContentBlock.module.css .blockquote</code> keep their own copies of the same tokens; they style HTML authors typed, not the component.</p>
+
+<h2>7. Token list</h2>
+<table>
+<tr><th>Role</th><th>Tokens</th></tr>
+<tr><td>Left rule, both variants</td><td><code>--st-blockquote-border-width</code> (3px), <code>--st-blockquote-border-color</code> (<code>--st-color-brand-primary</code>, pink), <code>--st-blockquote-padding-left</code> (1rem). Token names kept; renaming them is not in scope.</td></tr>
+<tr><td>Quote text</td><td><code>--st-blockquote-color</code></td></tr>
+<tr><td>Summary label</td><td><code>--st-label-*</code> via <code>monoLabel</code>, <code>--st-color-text-brand</code></td></tr>
+<tr><td>Summary body</td><td><code>--st-font-size-lg</code>, <code>--st-color-text-default</code></td></tr>
+<tr><td>Spacing</td><td><code>--st-space-2</code> (label to body), <code>--st-space-3</code> (paragraphs), <code>--st-space-section-break-detail</code> (from <code>.detailContext</code>)</td></tr>
+</table>
+
+<h2>8. Governance checks</h2>
+<table>
+<tr><th>Check</th><th>Applies</th><th>Evidence</th></tr>
+<tr><td>Phase 0 trigger (unreviewed visual format)</td><td>Yes</td><td>New block at the top of every detail page type</td></tr>
+<tr><td>Nav annotations (six)</td><td>Yes, annotated</td><td>Section 3</td></tr>
+<tr><td>Interactive prototype</td><td>No trigger fires</td><td>No JS beyond the theme toggle</td></tr>
+<tr><td>CSS class reuse audit</td><td>Yes</td><td>Section 5</td></tr>
+<tr><td>Component choice audit</td><td>Yes</td><td>Section 6</td></tr>
+<tr><td>Content Write Gate</td><td>Yes, Phase 4</td><td>Each migration batch as a before/after table; drafts only</td></tr>
+<tr><td>Rule-file write gate</td><td>Yes, Phase 4</td><td><code>/st-write-blog</code>, <code>/st-write-node</code>, <code>/st-write-casestudy</code> and <code>docs/write-node-prompt.md:45</code>; diffs shown before any edit</td></tr>
+<tr><td>Diagram red-pen gate</td><td>No</td><td>No diagram</td></tr>
+</table>
+
+<h2>9. Decisions answered</h2>
+<ol>
+<li><strong>Pattern:</strong> a <code>tldr</code> field rendered by one component after the title block (2026-12-02, Phase 1).</li>
+<li><strong>Excerpt:</strong> <code>excerpt</code> keeps meta and JSON-LD <code>description</code>; <code>tldr</code> feeds JSON-LD <code>abstract</code> (2026-12-02).</li>
+<li><strong>Case study:</strong> field available, rendered above Challenge (2026-12-02).</li>
+<li><strong>Page type:</strong> in scope; <code>page-ai-ethics</code> migrates (2026-12-02).</li>
+<li><strong>Open 1, label text:</strong> drawn as "TL;DR" (uppercase, no colon), fixed in the component, not authored per document. The 7 labels in use today collapse to it.</li>
+<li><strong>Open 2, On this page:</strong> drawn as not listed.</li>
+<li><strong>Open 3, field shape:</strong> drawn as Portable Text limited to the normal style, with marks for emphasis, links, glossary terms and citations, because the migrated texts carry citation pills and glossary links and move verbatim. Studio warns above 60 words, counted on the plain text.</li>
+<li><strong>Open 4, case study row:</strong> drawn as a full-span row above Challenge, sharing its grid placement; the sidebar start row count rises by one when the field is filled.</li>
+<li><strong>Open 5, italic:</strong> drawn roman at <code>--st-font-size-lg</code>, replacing today's italic.</li>
+<li><strong>Component, revised:</strong> a new DS component <code>Inset</code> with variants <code>summary</code> (the TL;DR) and <code>quote</code> (Blockquote, retired into it); Callout stays the boxed family (2026-12-02, Bex). Sections 5 to 7 redrawn; needs re-approval.</li>
+<li><strong>Open 10, glossary definition:</strong> drawn as <code>Inset variant="quote"</code> so it looks exactly as today, although a definition is not a quotation. Changing it is a separate visual decision, not in this epic.</li>
+<li><strong>Look:</strong> the Callout <code>summary</code> variant as drawn (left line, no box), not the boxed <code>info</code> look, so it stays distinct from the Challenge and warning boxes next to it (2026-12-02, Bex).</li>
+<li><strong>Order against a top-of-content notice:</strong> the TL;DR goes below the notice (2026-12-02, Bex). Rule as drawn: when the first section after the hero is a <code>calloutSection</code> with variant <code>danger</code> or <code>warn</code>, that section renders first and the TL;DR follows it; otherwise the TL;DR is first. Today this affects 2 documents (<code>node-claude-vs-devtools…</code>, <code>node-project-knowledge-graph-topology…</code>). An <code>info</code> callout, such as the case study Challenge, still follows the TL;DR. Cell "node-notice" in section 1.</li>
+</ol>
+
+<h2>10. Change-specific sections</h2>
+<h3>Migration notes, per storage shape (for Phase 4)</h3>
+<table>
+<tr><th>Shape (inventory)</th><th>Count</th><th>Move</th></tr>
+<tr><td>A: section headed TL;DR, blockquote body</td><td>10</td><td>The blockquote blocks become <code>tldr</code>; the section is removed if it held nothing else.</td></tr>
+<tr><td>A, with h3 subtitle or body paragraphs after the quote (e.g. Core Web Vitals)</td><td>2</td><td>Only the quote moves. The rest of the section stays in the body, heading removed or kept per the proposal table.</td></tr>
+<tr><td>B: inline h2 TL;DR</td><td>7</td><td>The block after the h2 moves; the h2 is removed.</td></tr>
+<tr><td>E: <code>calloutSection</code> titled TL;DR (draft article, <code>page-ai-ethics</code>)</td><td>1 + page</td><td>The callout body moves; the callout section is removed.</td></tr>
+<tr><td>C and D: label typed into the text</td><td>5</td><td>The block moves with the typed label ("tl;dr:", "Summary") stripped, since the component supplies it. Stripping a label is the only text change.</td></tr>
+</table>
+<h3>Contrast note</h3>
+<p>The light left rule passes at 3.24, close to the 3:1 floor. It is the same pink-on-canvas pair the Callout top rule and Blockquote rule use today.</p>
+
+<h2>11. Phase 0 checklist</h2>
+<ul class="vspecChecklist">
+<li>[x] vspec reviewed (Bex, 2026-12-02, approved as drawn)</li>
+<li>[x] class table approved (Bex, 2026-12-02, approved as drawn)</li>
+<li>[x] component choice audit approved (Bex, 2026-12-02, approved as drawn)</li>
+<li>[x] open decisions answered (Bex, 2026-12-02, approved as drawn)</li>
+<li>[x] revised class table and component audit (Inset) approved (Bex, 2026-12-02)</li>
+</ul>
+</main>
+<script src="../conventions/doc-theme-toggle.js"></script>
+</body>
+</html>
