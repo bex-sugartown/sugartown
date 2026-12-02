@@ -93,9 +93,9 @@ export type { CardProps } from './components/Card';
 export { Table, TableWrap } from './components/Table';
 export type { TableProps, TableWrapProps } from './components/Table';
 
-// ── Blockquote ───────────────────────────────────────────────────────────────
-export { Blockquote } from './components/Blockquote';
-export type { BlockquoteProps } from './components/Blockquote';
+// ── Inset (ST-292: replaces Blockquote; variants quote and summary) ─────────
+export { Inset } from './components/Inset';
+export type { InsetProps, InsetVariant } from './components/Inset';
 
 // ── Callout ──────────────────────────────────────────────────────────────────
 export { Callout } from './components/Callout';

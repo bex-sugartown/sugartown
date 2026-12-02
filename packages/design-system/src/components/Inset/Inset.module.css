@@ -1,0 +1,57 @@
+/**
+ * Inset — prose set into the page behind a left rule (ST-292).
+ * Variants: quote (was Blockquote, look unchanged) and summary (the TL;DR).
+ * Approved vspec: docs/drafts/ST-292/ (local), Phase 0 and Inset revision 2026-12-02.
+ */
+
+/* ── Base: the shared left rule ───────────────────────────────────────────── */
+.inset {
+  margin: 0;
+  padding-left: var(--st-blockquote-padding-left);
+  border-left: var(--st-blockquote-border-width) solid var(--st-blockquote-border-color);
+}
+
+/* ── Quote ────────────────────────────────────────────────────────────────── */
+.quote {
+  margin: var(--st-blockquote-margin-block) 0;
+  color: var(--st-blockquote-color);
+  font-style: italic;
+}
+
+.quote p { margin: 0 0 0.75rem; }
+.quote p:last-child { margin-bottom: 0; }
+
+.footer { margin-top: 0.75rem; }
+
+.cite {
+  font-style: normal;
+  font-size: 0.875rem;
+  color: var(--st-color-text-secondary);
+  opacity: 0.8;
+}
+
+.cite::before { content: "\2014\00A0"; } /* em dash + no-break space */
+
+/* ── Summary (the TL;DR) ──────────────────────────────────────────────────── */
+/* No outer margin: the page layout owns spacing (Section Layout Contract).
+   The inset sits on the children, not the root: .detailContext > * zeroes a
+   section's own padding in detail pages, which would put text against the rule. */
+.summary {
+  padding-left: 0;
+  color: var(--st-color-text-default);
+  font-size: var(--st-font-size-lg);  /* one step up from body text, as a standfirst */
+  line-height: 1.6;
+}
+
+/* Pink on canvas fails text contrast in light; brand text is maroon there and pink in dark (5.47 / 5.99). */
+.label {
+  composes: monoLabel from '../../styles/type.module.css';
+  margin: 0 0 var(--st-space-2);
+  color: var(--st-color-text-brand);
+}
+
+.summary > .label,
+.summary > .body { padding-left: var(--st-blockquote-padding-left); }
+
+.body p { margin: 0; }
+.body p + p { margin-top: 0.75rem; }
