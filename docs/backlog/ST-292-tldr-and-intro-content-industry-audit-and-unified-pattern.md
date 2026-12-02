@@ -66,6 +66,13 @@ Bex, 2026-12-02, from `docs/drafts/ST-292/inventory.md` and `industry-audit.md` 
 |---|---|---|---|---|---|
 | 1 | A, section headed TL;DR | 11 (2 draft-only) | Bex 2026-12-02 (CWV h3 kept; KG paragraph stays in body) | 2026-12-02, drafts only | read-back query: `tldr` set, style normal, `markDefs`/`marks` present, no section headed TL;DR left; local page render checked |
 | 1, follow-up | italics | 4 | Bex 2026-12-02: remove an italic mark covering a whole TL;DR, keep partial italics | 2026-12-02 | local render: 0 `em` in the TL;DR |
+| 2 | B, inline TL;DR heading | 7 | Bex 2026-12-02 | 2026-12-02, drafts | read-back: no TL;DR heading left; local render of claude-vs-devtools (below the Nomenclature notice, not in On this page) |
+| 3 | C and D, label typed into the text | 5 (1 draft-only) | Bex 2026-12-02 (release node: both paragraphs) | 2026-12-02, drafts; leading line breaks trimmed on which-chatbot | read-back: typed label gone from the start of every TL;DR |
+| 4 | E, callout titled TL;DR | 2 (1 draft-only) | Bex 2026-12-02 | 2026-12-02, drafts | local render of /ai-ethics |
+
+**Acceptance count, 2026-12-02:** `docs/drafts/ST-292/acceptance-check.mjs` (run from `apps/studio` with `sanity exec`) over the 25 candidates, reading each document's latest version: 25 hold `tldr`; 0 have a TL;DR label left in a section heading, callout title or body block.
+
+**Publishing order:** these drafts remove the old TL;DR from the body. Publish them only after the Phase 3 code is live, or the live site shows no TL;DR on those pages.
 
 ## Scope
 
@@ -76,7 +83,7 @@ Bex, 2026-12-02, from `docs/drafts/ST-292/inventory.md` and `industry-audit.md` 
 - [x] **Schema, layer: schema.** Done 2026-12-02, `20bebf6b`, deployed. Add the field or section type the vspec settled, with its description and validation (length cap from the audit). Run `npx sanity schema deploy`.
 - [x] **Query and render, layer: query and frontend.** Done 2026-12-02, `94987906`, `bbae2b82`. Project the field in the article, node, case study and page detail queries and render it with the one component. Add `tldr` as JSON-LD `abstract` in the prerender builders (`apps/web/scripts/prerender-content.mjs`); `description` stays on `excerpt`.
 - [x] **Inset component, layer: design system.** Done 2026-12-02, `db5a1acd`, `c3c5ac18`, registry `e90e07e8`. Added 2026-12-02 by Bex's decision (vspec sections 5 to 7, re-approved the same day). New DS component `Inset` with variants `summary` (the TL;DR) and `quote`; `Blockquote` retires into `Inset variant="quote"` across its 4 uses (PageSections PT, richTextComponents, GlossaryTermPage, its story); the Callout `summary` variant from `94987906` is removed. Look unchanged in both cases.
-- [ ] **Content migration, layer: content.** Move each inventory row onto the new pattern. Each batch is shown as a before/after table under the Content Write Gate. Drafts only (Human-Publishes Rule).
+- [x] **Content migration, layer: content.** Done 2026-12-02 as drafts, 4 batches (Migration log). Move each inventory row onto the new pattern. Each batch is shown as a before/after table under the Content Write Gate. Drafts only (Human-Publishes Rule).
 - [ ] **Authoring rule, layer: tooling and docs.** Update `/st-write-blog`, `/st-write-node` and `/st-write-casestudy` so new pieces use the field, plus `docs/write-node-prompt.md:45` and `docs/conventions/content-authoring-guide.md` (which still teaches SUG-135's blockquote TL;DR). These are rule-file edits, so the Instruction & Rule File Write Gate applies.
 
 ## Phases
