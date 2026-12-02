@@ -60,6 +60,13 @@ Bex, 2026-12-02, from `docs/drafts/ST-292/inventory.md` and `industry-audit.md` 
 | Page type | In scope: `page` gets the field and `page-ai-ethics` migrates. `page-cv-resume`'s "Summary" is a resume profile, not a TL;DR, and stays. | inventory rows for both |
 | Over-cap | 15 of 24 candidates run past 60 words (inventory Words column). They migrate verbatim and show the warning. | inventory |
 
+## Migration log
+
+| Batch | Shape | Docs | Approved | Written | Check |
+|---|---|---|---|---|---|
+| 1 | A, section headed TL;DR | 11 (2 draft-only) | Bex 2026-12-02 (CWV h3 kept; KG paragraph stays in body) | 2026-12-02, drafts only | read-back query: `tldr` set, style normal, `markDefs`/`marks` present, no section headed TL;DR left; local page render checked |
+| 1, follow-up | italics | 4 | Bex 2026-12-02: remove an italic mark covering a whole TL;DR, keep partial italics | 2026-12-02 | local render: 0 `em` in the TL;DR |
+
 ## Scope
 
 - [x] **Content inventory, layer: content (read-only).** List every published and draft document carrying TL;DR or intro-summary content. For each, record the doc type, `_id`, title, where the text lives (`excerpt`, `summary`, a body block style, a callout, a section type) and the exact label used ("TL;DR", "TLDR", "Key takeaways", "In short", none). Write it to `docs/drafts/ST-292/inventory.md`.
