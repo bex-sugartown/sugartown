@@ -30,10 +30,10 @@ function loadImageConfig(dir = STUDIO_OBJECTS) {
     for (const [field, n] of Object.entries(l)) if (!n) throw new Error(`image-rules: no .max() for ${field} in ${type}.ts`)
   }
   // 'other' names no tool, so it can be neither required in a caption nor detected.
-  const tools = [...read('aiImageFields.ts').matchAll(/\{title: '([^']+)', value: '([^']+)'\}/g)]
+  const tools = [...read('aiToolList.ts').matchAll(/\{title: '([^']+)', value: '([^']+)'\}/g)]
     .map((m) => ({ title: m[1], value: m[2] }))
     .filter((t) => t.value !== 'other')
-  if (tools.length === 0) throw new Error('image-rules: no AI tool options found in aiImageFields.ts')
+  if (tools.length === 0) throw new Error('image-rules: no AI tool options found in aiToolList.ts')
   return { limits, tools }
 }
 
