@@ -14,33 +14,33 @@ The `standardPortableText` config (used on `article`, `node`, `caseStudy`, and `
 | Heading 2 | `h2` | Top-level section headings |
 | Heading 3 | `h3` | Sub-sections within an h2 section |
 | Heading 4 | `h4` | Rare — deep nesting only |
-| Blockquote | `blockquote` | Pull quotes, TL;DR body text (see below) |
+| Blockquote | `blockquote` | Pull quotes. Not the TL;DR: it has its own field (see below) |
 
 ---
 
-## TL;DR sections — canonical format
+## TL;DR — the `tldr` field
 
-TL;DR sections use the `textSection` **Section Heading** field (the dedicated string input at the top of the section), not a PT heading block inside the content body.
+**Write the TL;DR in the document's TL;DR field, never in Page Sections.** Articles, nodes, case studies and pages have it, under the Content tab next to Excerpt. The site shows it as a labelled block after the metadata card (or after a red or orange notice callout), and adds it to the page's structured data as `abstract` (ST-292, 2026-12-02).
 
 **In Studio:**
-1. Add a **Text Section** block via Page Sections
-2. Set the **Section Heading** field to exactly: `TL;DR`
-3. In the **Content** PT field, write the TL;DR body paragraph using the **Blockquote** style
-
-The blockquote style renders with a left accent bar — this visually anchors the TL;DR as a distinct navigational block, separate from the main body.
+1. Open the **TL;DR** field.
+2. Write the summary as plain paragraphs. Do not type a label: the site adds "TL;DR".
+3. Keep it to 60 words or fewer. Studio warns above that; it never blocks.
 
 **Rules:**
-- Label: `TL;DR` — uppercase, no trailing colon
-- Use the Section Heading field, not an h2 block inside the PT body
-- Body text: Blockquote style, not Normal
+- No label in the text (`TL;DR`, `tl;dr:`, `Summary`).
+- No italic across the whole text; the site sets it upright. Italic on a word or phrase is fine.
+- Bold, italic, links, glossary terms and citations work as in body text.
+- The TL;DR is not the Excerpt. Excerpt feeds cards, search snippets and the meta description; the TL;DR is only on the page.
 
 **Wrong — do not do these:**
 
 | What | Why it's wrong |
 |---|---|
-| `tl;dr:` or `TL;DR:` as the heading | Trailing colon is wrong — the label is `TL;DR` |
-| Heading 2 block inside PT body for the TL;DR label | Use the Section Heading field instead |
-| Normal paragraph for the TL;DR body | Missing blockquote treatment |
+| A Text Section headed "TL;DR" | The old format (SUG-135). The field replaces it |
+| An h2 "TL;DR" in the body, or "tl;dr:" typed at the start of a paragraph | The site supplies the label; this one would show twice and sit in "On this page" |
+| A Callout titled "TL;DR" | Same: use the field |
+| The TL;DR body in Blockquote style | A TL;DR is not a quotation |
 
 ---
 

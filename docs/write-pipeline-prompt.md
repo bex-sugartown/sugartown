@@ -125,7 +125,8 @@ she decides. Do not patch Sanity during a round.
 2. Re-fetch the live `_rev`. If it differs from the stamp, someone edited in Studio: stop and
    ask, as above.
 3. Write to Sanity verbatim: `create_documents` the first time, `patch_documents` keyed by
-   `_key` after that, following §6.
+   `_key` after that, following §6. The working draft's `tldr` section is the document's
+   `tldr` field, not an entry in `sections[]`.
 4. Run `pnpm export:draft check {ID}-{slug}`. Any difference is a sync defect: fix it before
    handing over.
 5. A clean check sets the stamp to the new `_rev` and status `synced`.

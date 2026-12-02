@@ -42,7 +42,9 @@ Per pipeline §9. Register-specific:
 Write the full node content following the style guide arc. Sections:
 
 1. **heroSection** — `eyebrow: "Node"`, `heading: <title>`
-2. **textSection** (no heading) — subtitle h3 italic + TL;DR blockquote italic
+2. **textSection** (no heading) — subtitle h3 italic
+
+The TL;DR goes in the `tldr` field, not a section: plain paragraphs, no label, not italic, 60 words or fewer (`docs/conventions/content-authoring-guide.md` §TL;DR).
 3. **textSection** — "The Setup" (or a vivid equivalent)
 4. **textSection** — "The Failure"
 5. **textSection** — "The Investigation" (name it something wry if the story earns it)
@@ -120,6 +122,7 @@ JSON shape (how it is written: pipeline §9, step 3):
   "title": "<title>",
   "slug": { "_type": "slug", "current": "<slug>" },
   "excerpt": "<one-sentence takeaway — lead with the principle>",
+  "tldr": [<PT blocks, style normal, markDefs: [] and marks: [] on every block and span>],
   "publishedAt": "<today's date ISO>",
   "status": "exploring",
   "aiDisclosure": "Narrated by Claude, directed by Bex Head.",
