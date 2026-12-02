@@ -31,7 +31,7 @@ When this epic closes, every TL;DR on the site uses one documented pattern. That
 | React and design system | One component, which reuses a DS primitive if one fits. |
 | Content | Existing TL;DRs in body PT move onto the new pattern, through the Content Write Gate. |
 
-Out of scope: page-builder `page` documents and taxonomy descriptions, unless the audit finds a TL;DR in one of them.
+Out of scope: taxonomy descriptions. Page-builder `page` documents are in scope: the audit found a TL;DR on `page-ai-ethics` (Phase 1 decisions).
 
 ## Metadata plan
 
@@ -46,14 +46,26 @@ Not applicable, no content piece.
 - §Pre-Execution checklist: build items (interaction surface, Component-Reuse Manifest, Atomic Reuse, token cross-check, dark mode, schema scope, composition overlap, registry) are answered at Phase 2 sign-off, because Phase 1 picks the pattern they apply to. App.jsx pre-flight runs in the render inventory. Kill criterion, removal scope, ID scheme, diagram gate: N/A, the epic builds no process, removes nothing, adds no IDs or diagrams. Scope and Non-Goals checked against each other: no conflict. No acceptance criterion needs the live site.
 - Declined before: SUG-135 Non-Goals "No schema changes" and "No new calloutSection instances". Reopened as a candidate comparison per Background.
 
+## Phase 1 decisions
+
+Bex, 2026-12-02, from `docs/drafts/ST-292/inventory.md` and `industry-audit.md` (local drafts).
+
+| Decision | Chosen | Evidence |
+|---|---|---|
+| Pattern | A `tldr` field on each in-scope type, rendered by one component as a labelled summary block after the title block. `<section aria-labelledby>` with a text label, not a blockquote. Prose. Studio warning above 60 words, never trimmed. SUG-135's no-schema ruling is overturned: its section shape left placement and markup to authors, and 13 of 24 TL;DRs drifted from it. | inventory: 24 candidates in 4 shapes, 11 on SUG-135's shape; audit: NN/g and Smashing labelled summaries (17 and 47 words) |
+| Excerpt | `excerpt` keeps feeding cards, meta description and JSON-LD `description`. `tldr` maps to JSON-LD `abstract` only. | audit: 6 of 10 sites reuse the visible summary as meta; Google Article docs list neither key |
+| Case study | Same field, optional, rendered above the Challenge callout when filled. No case study copy is written by the agent. | inventory: 0 of 8 case studies have a TL;DR |
+| Page type | In scope: `page` gets the field and `page-ai-ethics` migrates. `page-cv-resume`'s "Summary" is a resume profile, not a TL;DR, and stays. | inventory rows for both |
+| Over-cap | 15 of 24 candidates run past 60 words (inventory Words column). They migrate verbatim and show the warning. | inventory |
+
 ## Scope
 
-- [ ] **Content inventory, layer: content (read-only).** List every published and draft document carrying TL;DR or intro-summary content. For each, record the doc type, `_id`, title, where the text lives (`excerpt`, `summary`, a body block style, a callout, a section type) and the exact label used ("TL;DR", "TLDR", "Key takeaways", "In short", none). Write it to `docs/drafts/ST-292/inventory.md`.
-- [ ] **Render inventory, layer: frontend (read-only).** For each storage shape in the inventory, name the component that renders it and add a screenshot to the inventory, one per distinct look.
-- [ ] **Industry audit, layer: research.** Benchmark 8 to 12 editorial and docs sites (for example NN/g, Smashing, Stripe docs, GOV.UK, The Verge, Wikipedia, MDN, Every) on placement, label, visual treatment, length, list vs prose, landmark or ARIA role, and structured-data use. Every row cites a URL fetched on the day, per `feedback_primary_source_claim_tables`. Write it to `docs/drafts/ST-292/industry-audit.md` with one recommended pattern.
+- [x] **Content inventory, layer: content (read-only).** List every published and draft document carrying TL;DR or intro-summary content. For each, record the doc type, `_id`, title, where the text lives (`excerpt`, `summary`, a body block style, a callout, a section type) and the exact label used ("TL;DR", "TLDR", "Key takeaways", "In short", none). Write it to `docs/drafts/ST-292/inventory.md`.
+- [x] **Render inventory, layer: frontend (read-only).** For each storage shape in the inventory, name the component that renders it and add a screenshot to the inventory, one per distinct look.
+- [x] **Industry audit, layer: research.** Benchmark 8 to 12 editorial and docs sites (for example NN/g, Smashing, Stripe docs, GOV.UK, The Verge, Wikipedia, MDN, Every) on placement, label, visual treatment, length, list vs prose, landmark or ARIA role, and structured-data use. Every row cites a URL fetched on the day, per `feedback_primary_source_claim_tables`. Write it to `docs/drafts/ST-292/industry-audit.md` with one recommended pattern.
 - [ ] **Vspec, layer: design.** Copy `docs/conventions/vspec-template.html` to the vspec path in the header. Show the recommended pattern on an article, a node and a case study, in both themes, with one long and one short TL;DR. Production class names only.
 - [ ] **Schema, layer: schema.** Add the field or section type the vspec settled, with its description and validation (length cap from the audit). Run `npx sanity schema deploy`.
-- [ ] **Query and render, layer: query and frontend.** Project the field in each detail query and render it with the one component.
+- [ ] **Query and render, layer: query and frontend.** Project the field in the article, node, case study and page detail queries and render it with the one component. Add `tldr` as JSON-LD `abstract` in the prerender builders (`apps/web/scripts/prerender-content.mjs`); `description` stays on `excerpt`.
 - [ ] **Content migration, layer: content.** Move each inventory row onto the new pattern. Each batch is shown as a before/after table under the Content Write Gate. Drafts only (Human-Publishes Rule).
 - [ ] **Authoring rule, layer: tooling and docs.** Update `/st-write-blog`, `/st-write-node` and `/st-write-casestudy` so new pieces use the field. These are rule-file edits, so the Instruction & Rule File Write Gate applies.
 
@@ -110,7 +122,7 @@ Settled in Phase 1. The candidate shape for review:
 
 - Rewriting TL;DR copy. Migration moves text verbatim. Copy edits go through `/st-red-pen` separately.
 - Taxonomy, tool, project and series `description` fields. They are entity descriptions, not intros.
-- Meta descriptions and SEO fields, unless the audit decides the TL;DR feeds them. If it does, that becomes a stated Scope item first.
+- Meta descriptions and SEO fields. Settled in Phase 1: the TL;DR does not feed them. The one structured-data change, JSON-LD `abstract`, is a stated Scope item under Query and render.
 - Publishing. The agent stops at drafts.
 
 ## Related
