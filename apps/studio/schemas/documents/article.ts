@@ -1,6 +1,7 @@
 import {defineType, defineField, defineArrayMember} from 'sanity'
 import {DocumentTextIcon} from '@sanity/icons'
 import {standardPortableText} from '../objects/portableTextConfig'
+import {tldrField} from '../objects/tldrField'
 
 /**
  * Article Document
@@ -61,6 +62,7 @@ export default defineType({
         Rule.max(300)
           .warning('Keep excerpts concise - under 300 characters recommended')
     }),
+    tldrField,
     defineField({
       name: 'sections',
       title: 'Article Sections',

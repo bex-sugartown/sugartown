@@ -1,5 +1,6 @@
 import {defineType, defineField, defineArrayMember} from 'sanity'
 import {DocumentIcon} from '@sanity/icons'
+import {tldrField} from '../objects/tldrField'
 // Stage 4: taxonomy references added to page — same primitives as post/caseStudy/node
 
 /**
@@ -57,6 +58,7 @@ export default defineType({
         Rule.required()
           .error('Slug is required. Click "Generate" to create from title.')
     }),
+    tldrField,
     // SUG-48: parent and template moved to content tab, beneath slug
     defineField({
       name: 'parent',

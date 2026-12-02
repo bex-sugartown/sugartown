@@ -1,5 +1,6 @@
 import {defineType, defineField, defineArrayMember} from 'sanity'
 import {CaseIcon} from '@sanity/icons'
+import {tldrField} from '../objects/tldrField'
 
 /**
  * Case Study Document - Portfolio Work
@@ -59,6 +60,7 @@ export default defineType({
         Rule.max(300)
           .warning('Keep excerpts concise - under 300 characters recommended')
     }),
+    tldrField,
     defineField({
       name: 'sections',
       title: 'Case Study Sections',

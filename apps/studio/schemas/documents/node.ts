@@ -1,6 +1,7 @@
 import {defineType, defineField, defineArrayMember} from 'sanity'
 import {DiamondIcon} from '@sanity/icons'
 import {standardPortableText, metadataPortableText} from '../objects/portableTextConfig'
+import {tldrField} from '../objects/tldrField'
 
 /**
  * Node Document - Knowledge Graph Node
@@ -61,6 +62,7 @@ export default defineType({
         Rule.max(300)
           .warning('Keep to a single takeaway sentence — under 300 characters recommended')
     }),
+    tldrField,
     defineField({
       name: 'keyTakeaway',
       title: 'Key Takeaway (Deprecated)',
