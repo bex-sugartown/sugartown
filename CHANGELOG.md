@@ -12,6 +12,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #292: articles, nodes, case studies and pages have a TL;DR field shown as one labelled block after the metadata card (below a legacy notice), by a new Inset component that also replaces Blockquote; 25 existing TL;DRs moved into it as drafts for Bex to publish after deploy, and the writing guides now use the field. (smoke 84 passed; acceptance check 25 of 25, 0 left in body; Chromatic pending)
 - #303: `pnpm validate:content` runs to the end again; its image check reads the AI tool list from `aiToolList.ts`, where #204 moved it. (validate:content exit 0 with 150 warnings; liveness probes 0 inert)
 - #287: a status claim (✅, Pass, approved, compliant) in content, docs or commits now names the check that produced it, or is not written; the write pipeline runs this as self-check §3e. (CLAUDE.md figure rule widened; walkthrough found 1 gap, fixed before commit)
 - #204: switching AI-Generated on in Studio now asks to confirm, then a Sanity Function stamps the image (IBM Plex Mono mark in the pixels, IPTC metadata in the file) on the draft; all 42 AI images on the site were stamped or re-stamped and published. (81 of 81 copies pass `stamp.py --verify`; 45 tests; smoke 84 passed)

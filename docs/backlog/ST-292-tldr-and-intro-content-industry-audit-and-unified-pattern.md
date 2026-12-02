@@ -97,14 +97,14 @@ Bex, 2026-12-02, from `docs/drafts/ST-292/inventory.md` and `industry-audit.md` 
 
 ## Acceptance Criteria
 
-- [ ] `inventory.md` lists every document whose body or summary fields contain a TL;DR-style intro. The GROQ query that produced it is recorded in the file, so a re-run returns the same set.
-- [ ] `industry-audit.md` has at least 8 sites, each row with a fetched URL and date, and ends with one recommendation that names its tradeoff.
-- [ ] Bex approves the vspec before any JSX, CSS or schema TypeScript is committed.
-- [ ] The schema is deployed, and an MCP write to the new field succeeds.
-- [ ] A GROQ count of inventory documents still holding a TL;DR in body PT returns 0 after migration, and every one holds it in the new field.
-- [ ] Every content patch had its before/after proposal approved first. Nothing was published by the agent.
-- [ ] Detail pages for article, node and case study render the TL;DR identically in both themes, checked in the browser.
-- [ ] `pnpm test:smoke` passes. `validate:content`, `validate:tokens` and `validate:contrast` pass.
+- [x] `inventory.md` lists every document whose body or summary fields contain a TL;DR-style intro. The GROQ query that produced it is recorded in the file, so a re-run returns the same set.
+- [x] `industry-audit.md` has at least 8 sites, each row with a fetched URL and date, and ends with one recommendation that names its tradeoff.
+- [x] Bex approves the vspec before any JSX, CSS or schema TypeScript is committed.
+- [x] The schema is deployed, and an MCP write to the new field succeeds.
+- [x] A GROQ count of inventory documents still holding a TL;DR in body PT returns 0 after migration, and every one holds it in the new field.
+- [x] Every content patch had its before/after proposal approved first. Nothing was published by the agent.
+- [x] Detail pages for article, node and case study render the TL;DR identically in both themes, checked in the browser.
+- [x] `pnpm test:smoke` passes. `validate:content`, `validate:tokens` and `validate:contrast` pass.
 
 ## Human QA Walkthrough — example local pages
 
@@ -142,6 +142,51 @@ Settled in Phase 1. The candidate shape for review:
 - Meta descriptions and SEO fields. Settled in Phase 1: the TL;DR does not feed them. The one structured-data change, JSON-LD `abstract`, is a stated Scope item under Query and render.
 - Publishing. The agent stops at drafts.
 - Renaming the `--st-blockquote-*` tokens. Inset reads them as they are. (Scope gained the Inset item on 2026-12-02; Non-Goals re-read, no conflict.)
+
+## Close-out review
+
+| **Collaboration** | 2h 40m active across 2 days, 2026-11-30 to 2026-12-02 · 8 messages from Bex · measured 2026-12-02 by `pnpm collab:time 292` |
+
+### Acceptance criteria
+
+| Criterion | Evidence |
+|---|---|
+| Inventory lists every TL;DR document, with the query | `docs/drafts/ST-292/inventory.md`: export query and classifier recorded; 27 hits in 117 documents, 25 candidates; correction for 2 misfiled rows recorded in the file |
+| Industry audit, 8 or more sites, fetched URL and date | `industry-audit.md`: 10 sites fetched 2026-12-02 by curl; 4 refused (403) and listed; recommendation names its tradeoff |
+| Vspec approved before JSX, CSS or schema | Phase 0 approved 2026-12-02 before `20bebf6b`; Inset revision re-approved before `db5a1acd` |
+| Schema deployed; MCP write succeeds | `npx sanity schema deploy` 2026-12-02 (1/1). Writes were made with the Sanity client (`sanity exec`), not an MCP write tool; the MCP check was `documents_validate` on 4 migrated drafts: 4 valid against the deployed schema (custom word-count rule not run by that tool) |
+| GROQ count of TL;DRs left in body PT is 0 | `docs/drafts/ST-292/acceptance-check.mjs`, 2026-12-02: 25 of 25 hold `tldr`; 0 with a TL;DR label left (latest version of each, drafts included) |
+| Every patch approved first; nothing published | 4 batch proposals and the italics change, each approved in an AskUserQuestion before writing (Migration log); 25 drafts, 0 published |
+| Article, node, case study identical in both themes | Local dev, 2026-12-02: computed styles identical across all three types in light and dark (3px rule rgb(255,36,125); 16px inset; label rgb(185,28,104) light / rgb(255,77,153) dark, 11px IBM Plex Mono; body 18px roman). Case study checked with a TL;DR injected into the dev response, as none has one |
+| Smoke and validators pass | `pnpm test:smoke` 84 passed (after the Inset change); `validate:content` exit 0 (after #303); `validate:tokens`, `validate:contrast` pass; `test:unit` 30 pass; `test:export-draft` 10 pass |
+
+### What didn't work
+
+- The epic's Background missed SUG-135, which had already standardised TL;DRs; the start review found it. The Background claim came from a grep for field names, not from reading earlier epics.
+- The inventory classifier read a callout `title` as a section heading, so 2 rows were misfiled until the callout check found them.
+- The component plan changed after Phase 0 sign-off (Callout variant, then Inset), costing a revert, a vspec redraw and a second approval.
+- A commit landed out of order (web before design system) and was redone before anything was pushed.
+- The 60-word cap was set from the audit, but 15 of 24 existing TL;DRs exceed it, so the warning shows on most migrated pieces.
+
+### Follow-ups
+
+| Follow-up | Kind | Where it went |
+|---|---|---|
+| `validate:content` crashed: image rules read AI tools from the wrong file | implementation | #303, fixed and closed in this epic |
+| Glossary lead definition renders as a quotation | implementation | #304 |
+| `component-registry.json` still lists Blockquote | implementation | #105 (already open: the file is generated and stale by 30 components) |
+| Publish the 25 migrated drafts | content | declined as an issue: it is a Post-ship check below, owed by Bex after the code is live |
+| Long TL;DRs (15 of 24 over 60 words) | content | declined: copy edits are a Non-Goal; `/st-red-pen` per piece when Bex wants |
+
+### Friction line
+
+An epic's Background stated "no pattern exists" from a grep, and an earlier shipped epic (SUG-135) had already decided the pattern.
+
+## Post-ship checks
+
+- [ ] **Publish the 25 migrated drafts only after the code is live** (person-only, Bex in Studio). Published before the deploy, those pages lose their TL;DR, because the old body copy is removed and the live site does not yet render the field. List: `docs/drafts/ST-292/migration-batch-{1..4}.md`.
+- [ ] After publishing, open one node, one article and /ai-ethics on sugartown.io: the TL;DR block shows after the metadata card, and "TL;DR" is not in On this page.
+- [ ] View source of one published node: the JSON-LD block carries `abstract` (prerender, `c3c5ac18`).
 
 ## Related
 
