@@ -1,8 +1,9 @@
 ---
 **Epic:** ST-292 — TL;DR and intro content: industry audit and unified pattern
 **Issue:** [#292](https://github.com/bex-sugartown/sugartown/issues/292)
-**Status:** Todo
-**Priority:** 🟢 Next
+**Status:** In Progress
+**Priority:** High
+**Aligned:** 2026-12-02
 **Merge strategy:** (a) Merge-as-you-go — one commit per phase, one CHANGELOG line at end
 **Visual:** yes
 **Vspec:** `docs/drafts/ST-292/ST-292-tldr-and-intro-content-industry-audit-and-unified-pattern.vspec.html`
@@ -15,6 +16,7 @@ TL;DR and intro summary content is stored and rendered inconsistently across San
 ## Background
 
 - **Current state:** No schema field holds a TL;DR. Checked 2026-11-30 by grepping `apps/studio/schemas` for `tldr`, `summary`, `excerpt`, `keyTakeaways`, `dek`, `lede`. The closest fields are `excerpt` on `article`, `node`, `caseStudy` and `post`, and `summary` on `releaseNote`. The grep found no `tl;dr` string in `apps/web/src`, `apps/studio/schemas` or `packages/design-system/src`. TL;DR text is therefore hand-authored inside body Portable Text. Depending on the piece it may be a callout, a heading followed by paragraphs, a bold lead-in or a list, and each of those renders differently. Bex reports it is "all over the place".
+- **Prior decision, SUG-135 (shipped v0.25.4, commit `77fbeb88`):** set one canonical shape, a `textSection` with `heading: "TL;DR"` and a blockquote body, and ruled out a schema field and a `calloutSection`. `docs/write-node-prompt.md:45` then describes a different shape: a `textSection` with no heading, a subtitle h3 and a TL;DR blockquote. Two documented shapes is a likely cause of the drift. Bex decided 2026-12-02 that Phase 1 audits SUG-135's shape as one candidate against a schema field; the recommendation must say why SUG-135's no-schema reason no longer holds, if it picks a field.
 - **Why now:** Intro summaries are what readers, search snippets and answer engines (AEO/GEO) read first. Until one pattern exists, every new article, node and case study invents its own.
 - **Reference surfaces:** article, node, case study and release note detail pages. The `excerpt` and `summary` fields also feed cards and meta descriptions, so the audit must decide whether a TL;DR is the same thing as an excerpt.
 
@@ -34,6 +36,15 @@ Out of scope: page-builder `page` documents and taxonomy descriptions, unless th
 ## Metadata plan
 
 Not applicable, no content piece.
+
+## Start audit
+
+2026-12-02, `check-epic-doc.js --drift`: one rule file changed since 2026-11-30.
+
+- `CLAUDE.md` (#287): a figure or status claim names the command or check that produced it. The epic already records the inventory GROQ query. Fix: every count and every status cell in `inventory.md` and `industry-audit.md` names its query or fetch (URL and date).
+- `../conventions/`: no commits since 2026-11-30.
+- §Pre-Execution checklist: build items (interaction surface, Component-Reuse Manifest, Atomic Reuse, token cross-check, dark mode, schema scope, composition overlap, registry) are answered at Phase 2 sign-off, because Phase 1 picks the pattern they apply to. App.jsx pre-flight runs in the render inventory. Kill criterion, removal scope, ID scheme, diagram gate: N/A, the epic builds no process, removes nothing, adds no IDs or diagrams. Scope and Non-Goals checked against each other: no conflict. No acceptance criterion needs the live site.
+- Declined before: SUG-135 Non-Goals "No schema changes" and "No new calloutSection instances". Reopened as a candidate comparison per Background.
 
 ## Scope
 
