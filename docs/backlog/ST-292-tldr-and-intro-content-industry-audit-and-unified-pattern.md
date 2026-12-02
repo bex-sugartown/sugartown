@@ -68,8 +68,9 @@ Bex, 2026-12-02, from `docs/drafts/ST-292/inventory.md` and `industry-audit.md` 
 - [x] **Vspec, layer: design.** Approved as drawn by Bex 2026-12-02. Copy `docs/conventions/vspec-template.html` to the vspec path in the header. Show the recommended pattern on an article, a node and a case study, in both themes, with one long and one short TL;DR. Production class names only.
 - [x] **Schema, layer: schema.** Done 2026-12-02, `20bebf6b`, deployed. Add the field or section type the vspec settled, with its description and validation (length cap from the audit). Run `npx sanity schema deploy`.
 - [x] **Query and render, layer: query and frontend.** Done 2026-12-02, `94987906`, `bbae2b82`. Project the field in the article, node, case study and page detail queries and render it with the one component. Add `tldr` as JSON-LD `abstract` in the prerender builders (`apps/web/scripts/prerender-content.mjs`); `description` stays on `excerpt`.
+- [ ] **Inset component, layer: design system.** Added 2026-12-02 by Bex's decision (vspec sections 5 to 7, re-approved the same day). New DS component `Inset` with variants `summary` (the TL;DR) and `quote`; `Blockquote` retires into `Inset variant="quote"` across its 4 uses (PageSections PT, richTextComponents, GlossaryTermPage, its story); the Callout `summary` variant from `94987906` is removed. Look unchanged in both cases.
 - [ ] **Content migration, layer: content.** Move each inventory row onto the new pattern. Each batch is shown as a before/after table under the Content Write Gate. Drafts only (Human-Publishes Rule).
-- [ ] **Authoring rule, layer: tooling and docs.** Update `/st-write-blog`, `/st-write-node` and `/st-write-casestudy` so new pieces use the field. These are rule-file edits, so the Instruction & Rule File Write Gate applies.
+- [ ] **Authoring rule, layer: tooling and docs.** Update `/st-write-blog`, `/st-write-node` and `/st-write-casestudy` so new pieces use the field, plus `docs/write-node-prompt.md:45` and `docs/conventions/content-authoring-guide.md` (which still teaches SUG-135's blockquote TL;DR). These are rule-file edits, so the Instruction & Rule File Write Gate applies.
 
 ## Phases
 
@@ -77,7 +78,7 @@ Bex, 2026-12-02, from `docs/drafts/ST-292/inventory.md` and `industry-audit.md` 
 |---|---|---|---|
 | 1. Audit | Content inventory, render inventory, industry audit | The three files in `docs/drafts/ST-292/`, plus a recommendation | Bex picks the pattern |
 | 2. Phase 0 vspec | Vspec | An approved vspec | Phase 0 visual spec gate |
-| 3. Build | Schema, query and render | The field deployed and rendering, smoke green | none |
+| 3. Build | Schema, query and render, Inset component | The field deployed and rendering through Inset, Blockquote retired, smoke green | none |
 | 4. Migrate | Content migration, authoring rule | Every inventory row on the new pattern, as drafts; skills updated | Content Write Gate per batch; rule-file diff approval |
 
 ## Acceptance Criteria
@@ -126,6 +127,7 @@ Settled in Phase 1. The candidate shape for review:
 - Taxonomy, tool, project and series `description` fields. They are entity descriptions, not intros.
 - Meta descriptions and SEO fields. Settled in Phase 1: the TL;DR does not feed them. The one structured-data change, JSON-LD `abstract`, is a stated Scope item under Query and render.
 - Publishing. The agent stops at drafts.
+- Renaming the `--st-blockquote-*` tokens. Inset reads them as they are. (Scope gained the Inset item on 2026-12-02; Non-Goals re-read, no conflict.)
 
 ## Related
 
