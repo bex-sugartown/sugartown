@@ -34,7 +34,7 @@ Not applicable, no content piece.
 - [x] Function writes only `provenanceFiles` on the draft, never touches `asset`, `alt`, `caption`, `credit`, `hotspot`, `crop`, `link`, and never publishes — layer: Sanity Function
 - [x] Test run on one existing AI-generated image: stamp, then diff every other field before and after, then `--verify` the downloaded copy — layer: content (draft only) and tooling
 - [x] Backfill of every already-flagged image after the test is approved, with a per-image before/after table — layer: content (draft only)
-- [ ] Docs: update `docs/workflows/ai-image-provenance.md` and `docs/ai/ai-generated-images.md` for the automatic path — layer: docs (Instruction & Rule File Write Gate applies)
+- [x] Docs: update `docs/workflows/ai-image-provenance.md` and `docs/ai/ai-generated-images.md` for the automatic path — layer: docs (Instruction & Rule File Write Gate applies)
 
 ## Phases
 

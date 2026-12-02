@@ -15,9 +15,10 @@
 
 ## How to record it
 
-1. Set **AI-Generated** on the image in Studio, and pick the **AI Tool**.
-2. Ask a Claude session to stamp the image so the label also travels with the file. Steps: `docs/workflows/ai-image-provenance.md`. It can suggest the tool from the source file's own metadata (`stamp.py --detect`), and you confirm it.
-3. A flagged image shows an "AI-generated" label on the page and in the lightbox. Keep diagram legends out of the label's corner: `docs/diagrams/README.md` rule 4.
+1. Switch **AI-Generated** on in Studio and click **Stamp copies** in the confirm. The copies, with the label in the pixels and the metadata in the file, appear on the draft in under a minute.
+2. Pick the **AI Tool** (the field appears once the switch is on), then click **Stamp again** so the copies name the tool. Skip this if the confirm already named the right tool.
+3. Publish. How it works: `docs/workflows/ai-image-provenance.md`.
+4. A flagged image shows an "AI-generated" label on the page and in the lightbox. Keep diagram legends out of the label's corner: `docs/diagrams/README.md` rule 4.
 
 ## Alt text and caption
 
