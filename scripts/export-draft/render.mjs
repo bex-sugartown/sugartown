@@ -3,6 +3,7 @@
  * The runner is apps/studio/scripts/export-draft.mjs; the workflow is
  * docs/write-pipeline-prompt.md §0b. Tested by render.test.mjs (`node --test`).
  */
+import { withTldr } from '../../apps/web/src/lib/tldr.js'
 
 export const esc = (s) =>
   String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -77,6 +78,9 @@ export function renderSection(s) {
       return section(s._type, s._key, `<p class="draftMarker">${esc(s.eyebrow)}</p><h1>${esc(s.heading)}</h1>`)
     case 'textSection':
       return section(s._type, s._key, `${s.heading ? `<h2>${esc(s.heading)}</h2>` : ''}${portableText(s.content)}`)
+    case 'tldr':
+      // ST-292: the document's tldr field, placed where the site shows it (lib/tldr.js withTldr)
+      return section('tldr', 'tldr', `<p class="draftMarker">TL;DR (tldr field)</p>${portableText(s.body)}`)
     case 'htmlSection':
       return section(s._type, s._key, `<div class="draftHtml">${s.html || ''}</div>`)
     case 'mermaidSection':
@@ -127,7 +131,7 @@ ${row('Length', `${bodyWords(doc)} body words (text blocks only; tables and char
   const cits = (doc.citations || [])
     .map((c, i) => `<li id="cit-${i + 1}">${esc(c.text)} <a href="${esc(c.url)}">${esc(c.label || c.url)}</a></li>`)
     .join('\n')
-  const sections = (doc.sections || []).map(renderSection).join('')
+  const sections = withTldr(doc.sections || [], doc.tldr).map(renderSection).join('')
   return `${stamp}\n${front}\n${sections}<section class="draftSection" data-type="citations" data-key="citations">\n<h2>Citations</h2>\n<ol>\n${cits}\n</ol>\n</section>`
 }
 

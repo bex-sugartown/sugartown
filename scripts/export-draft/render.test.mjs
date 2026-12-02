@@ -84,3 +84,14 @@ test('a code block renders its text, so a check can compare it', () => {
   assert.ok(h.includes('<pre>## Rules\n- one</pre>'))
   assert.ok(!h.includes('not rendered'))
 })
+
+// ST-292: the tldr field renders as its own section, after the hero, and a changed TL;DR is a difference
+test('tldr field renders after the hero and is compared on check', () => {
+  const tldr = [{ _key: 'q1', _type: 'block', style: 'normal', markDefs: [], children: [{ _key: 's', _type: 'span', marks: [], text: 'The short version.' }] }]
+  const h = html({ ...doc, tldr })
+  assert.match(h, /data-type="heroSection"[\s\S]*data-type="tldr" data-key="tldr"[\s\S]*data-key="s1"/)
+  assert.match(h, /The short version\./)
+  const changed = html({ ...doc, tldr: [{ ...tldr[0], children: [{ ...tldr[0].children[0], text: 'Edited.' }] }] })
+  assert.ok(compareSections(h, changed).some((d) => d.key === 'tldr'))
+  assert.equal((html(doc).match(/data-type="tldr"/g) || []).length, 0)
+})
