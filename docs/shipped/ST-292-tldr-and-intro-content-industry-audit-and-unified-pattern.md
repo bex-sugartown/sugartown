@@ -170,6 +170,7 @@ Approved by Bex 2026-12-02. Comparison table: `docs/drafts/ST-292/vqa.md` (desig
 - The inventory classifier read a callout `title` as a section heading, so 2 rows were misfiled until the callout check found them.
 - The component plan changed after Phase 0 sign-off (Callout variant, then Inset), costing a revert, a vspec redraw and a second approval.
 - A commit landed out of order (web before design system) and was redone before anything was pushed.
+- Batch 1 left the TL;DR quote in the body on 5 pieces whose old section also held body text, so it showed twice once published (Bex found it on sanity-table-authoring-ux). The write script chained two `.unset()` calls on one patch and the Sanity client kept only the second. The acceptance check looked for leftover TL;DR labels, not repeated text, so it passed. Fixed 2026-12-02: one combined unset per piece (`docs/drafts/ST-292/migration-batch-1-fix.plan.json`), published on Bex's instruction; `docs/drafts/ST-292/duplicate-check.mjs` over all 25 now reports 0 duplicates, and the live page shows the TL;DR once.
 - The 60-word cap was set from the audit, but 15 of 24 existing TL;DRs exceed it, so the warning shows on most migrated pieces.
 
 ### Follow-ups
