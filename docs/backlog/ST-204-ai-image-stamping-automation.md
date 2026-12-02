@@ -33,7 +33,7 @@ Not applicable, no content piece.
 - [x] Studio confirm step wired to the Function, off by default for non-flagged images, never auto-fires on save without the confirm — layer: Studio
 - [x] Function writes only `provenanceFiles` on the draft, never touches `asset`, `alt`, `caption`, `credit`, `hotspot`, `crop`, `link`, and never publishes — layer: Sanity Function
 - [x] Test run on one existing AI-generated image: stamp, then diff every other field before and after, then `--verify` the downloaded copy — layer: content (draft only) and tooling
-- [ ] Backfill of every already-flagged image after the test is approved, with a per-image before/after table — layer: content (draft only)
+- [x] Backfill of every already-flagged image after the test is approved, with a per-image before/after table — layer: content (draft only)
 - [ ] Docs: update `docs/workflows/ai-image-provenance.md` and `docs/ai/ai-generated-images.md` for the automatic path — layer: docs (Instruction & Rule File Write Gate applies)
 
 ## Phases
@@ -78,6 +78,47 @@ Not applicable, no content piece.
 - **Cost:** stamping uses no image generation. The costs are Function runs, file-asset storage for 3 copies per image, and a session to run the backfill.
 - **Rule-file edits:** the two docs in Scope item 8 go through the Instruction & Rule File Write Gate, diff first.
 - **Mechanism rule:** the readers of the output are the site (serves `provenanceFiles`) and `pnpm validate:ai-provenance`; both exist.
+
+## Phase 5 result: backfill
+
+Run 2026-12-02 after Bex approved the table (`docs/drafts/ST-204/ST-204-backfill-table.md`, local): 41 images in 20 documents, 24 first stamps and 17 re-stamps from Menlo to Plex (Bex, 2026-12-02). One document at a time, each request written the way the Studio confirm writes it, stopping at the first failure.
+
+- **First pass:** 39 stamped. The `page-cv-resume` hero failed with "image could not be downloaded (502)"; the run stopped there, leaving `siteSettings` untouched. The same three CDN URLs answered 200 a minute later.
+- **Fix:** the Function now retries a 5xx download once after 3 s (`fetchWithRetry()`, tested), redeployed. The two remaining rows then stamped.
+
+| Document | Type | Images | Result |
+|---|---|---|---|
+| If It Were Up to Me: The Design System I Would Build Unsupervised | node | 4 | stamped |
+| Bait and Switch, or Just a Bug | article | 1 | stamped |
+| The Epic That Executed Itself | node | 1 | stamped |
+| Section Module Showcase | page | 4 | stamped |
+| We Never Actually Adopted Structured Content | article | 1 | stamped |
+| The Great Disconnection | node | 2 | stamped |
+| Claude Code Joins the Agentic Caucus | article | 1 | stamped |
+| Oh, oh… Atomic! Shared model for a Composable Content & Design Ecosystem | article | 2 | stamped |
+| The Great iCloud Divorce: A Tale of Two AIs and One Very Angry Mac | article | 3 | stamped |
+| About | page | 2 | stamped |
+| I Automated the Pipeline | article | 1 | stamped |
+| Three Headless CMSes Walk Into a Bar | article | 1 | stamped |
+| Sugartown: The Platform Is the Portfolio | caseStudy | 5 | stamped |
+| I Treated My Job Search Like a Data Pipeline | article | 1 | stamped |
+| Show Me the Computed Values | node | 1 | stamped |
+| Meet Becky B00p: The Cast That Keeps My Hero Banners From Drifting | article | 4 | stamped |
+| AI Illustration Review: The Node That Audited Itself | node | 4 | stamped |
+| Confession: I Don’t Lack Memory, I Just Forgot to Mention Projects | node | 1 | stamped |
+| CV / Resume | page | 1 | stamped |
+| Sugartown Digital | siteSettings | 1 | stamped |
+
+**Checks** (`sanity exec`, raw perspective, 2026-12-02):
+
+| Check | Result |
+|---|---|
+| Flagged images on the 20 drafts with Plex copies and `stampedAt` | 42 of 42 (41 backfill + the Phase 4 test); 0 unstamped |
+| Each draft vs its published version, ignoring the four stamp fields | identical for all 20 |
+| Published documents updated today | only `c1415fdb`, the Phase 4 test Bex chose to publish |
+| `stamp.py --verify` on every new copy, downloaded from the file CDN | 81 of 81 pass (identical copies are stored once) |
+
+The 20 drafts wait for Bex to publish (Human-Publishes Rule). Until they are published the site keeps serving the old copies, or the unmarked image for the 24 first stamps. The acceptance criterion "zero flagged images still show the warning" holds on the drafts now and on the site once they are published.
 
 ## Phase 4 result: deployed, test run on one image
 

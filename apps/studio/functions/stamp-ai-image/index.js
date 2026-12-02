@@ -63,6 +63,17 @@ export function findPendingImages(doc) {
   return found
 }
 
+/**
+ * Fetch, retrying once after a 5xx. The image CDN can answer 502 the first time it builds a new size
+ * (seen once in the Phase 5 backfill, 2026-12-02; the same URL answered 200 a minute later).
+ */
+export async function fetchWithRetry(fetchImpl, url, waitMs = 3000) {
+  const res = await fetchImpl(url)
+  if (res.ok || res.status < 500) return res
+  await new Promise((r) => setTimeout(r, waitMs))
+  return fetchImpl(url)
+}
+
 const sourceName = (asset) => (asset?.originalFilename || asset?._id || 'image').replace(/\.[^.]+$/, '')
 
 /** Make and upload the copies for one image. Returns the provenanceFiles array. */
@@ -81,7 +92,7 @@ export async function stampImage({client, imageUrlBuilder, fetchImpl = fetch}, e
         url: imageUrlBuilder.image(picture.asset).width(w).format('png').url()}))
   const files = []
   for (const job of jobs) {
-    const res = await fetchImpl(job.url)
+    const res = await fetchWithRetry(fetchImpl, job.url)
     if (!res.ok) throw new Error(`image could not be downloaded (${res.status})`)
     const out = renderRendition(Buffer.from(await res.arrayBuffer()), {
       spec, sfnt, metrics, tool: entry.image.aiTool, toolVersion: entry.image.aiToolVersion || '',

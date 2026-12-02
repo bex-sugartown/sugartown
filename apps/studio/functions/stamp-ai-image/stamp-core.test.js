@@ -13,7 +13,7 @@ import {Resvg} from '@resvg/resvg-wasm'
 import {evaluate, parse} from 'groq-js'
 import {loadAssets} from './assets.js'
 import {buildXmp, labelText, markGeometry, renderRendition, renditionWidths} from './stamp-core.js'
-import {findPendingImages, finishedAt, run} from './index.js'
+import {fetchWithRetry, findPendingImages, finishedAt, run} from './index.js'
 import {buildResolvedSpec, OUT, serialise} from '../../../../scripts/ai-provenance/build-resolved-spec.mjs'
 import {STAMP_FILTER} from '../../sanity.blueprint.ts'
 
@@ -212,4 +212,15 @@ test('inline (richImage) and gallery (galleryImage) images, with the picture one
   const out = await run({client, imageUrlBuilder: urlBuilder, fetchImpl: fetchPng, documentId: 'drafts.f'})
   assert.deepEqual(out.results.map((r) => [r.ok, r.widths.join('/')]), [[true, '480/960/1670'], [true, '480/960/1670']])
   assert.ok(client.patches[0].set['sections[_key=="s1"].content[_key=="r1"].provenanceFiles'])
+})
+
+test('a 5xx download is retried once; a 4xx is not', async () => {
+  let calls = 0
+  const flaky = async () => (++calls === 1 ? {ok: false, status: 502} : {ok: true, status: 200})
+  assert.equal((await fetchWithRetry(flaky, 'u', 0)).ok, true)
+  assert.equal(calls, 2)
+  calls = 0
+  const missing = async () => (calls++, {ok: false, status: 404})
+  assert.equal((await fetchWithRetry(missing, 'u', 0)).status, 404)
+  assert.equal(calls, 1)
 })
