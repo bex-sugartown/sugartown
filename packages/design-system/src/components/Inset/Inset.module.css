@@ -18,14 +18,14 @@
   font-style: italic;
 }
 
-.quote p { margin: 0 0 0.75rem; }
+.quote p { margin: 0 0 var(--st-space-3); }
 .quote p:last-child { margin-bottom: 0; }
 
-.footer { margin-top: 0.75rem; }
+.footer { margin-top: var(--st-space-3); }
 
 .cite {
   font-style: normal;
-  font-size: 0.875rem;
+  font-size: var(--st-font-size-sm);
   color: var(--st-color-text-secondary);
   opacity: 0.8;
 }
@@ -54,4 +54,4 @@
 .summary > .body { padding-left: var(--st-blockquote-padding-left); }
 
 .body p { margin: 0; }
-.body p + p { margin-top: 0.75rem; }
+.body p + p { margin-top: var(--st-space-3); }
