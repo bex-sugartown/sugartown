@@ -107,7 +107,9 @@ Final run (request 30 s ahead of the server clock on purpose): one invocation, a
 
 **Copies:** all three, downloaded from the Sanity file CDN, pass `stamp.py --verify` (`digitalSourceType: true`, `xmpPresent: true`) and carry `AISystemUsed` ChatGPT. Files: `article-twice-the-applications-hero-{480,960,1670}.jpg`. The three runs uploaded byte-identical copies, which Sanity stores under one content-hash file ID each, so the repeats left no orphan files.
 
-The draft with the copies is waiting for Bex to publish in Studio (Human-Publishes Rule).
+Bex approved the test and chose to publish the draft (2026-12-02); published by the session on that instruction.
+
+**Fourth defect, found while measuring the backfill (2026-12-02):** inline (`richImage`) and gallery (`galleryImage`) images keep the picture one level down (`asset.asset._ref`), and the handler only looked at `asset._ref`. The deployed Function would have skipped 31 of the 42 flagged images without an error. Fixed with `pictureOf()`, covered by a test, redeployed before any backfill write. The trigger filter and the Studio input were not affected (they read the wrapper's fields).
 
 ## Phase 3 result: Studio confirm step
 

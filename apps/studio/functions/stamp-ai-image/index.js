@@ -27,6 +27,13 @@ const SHARE_PATHS = [/^seo\.openGraph\.image$/, /^defaultOgImage$/]
  */
 export const finishedAt = (now, requestedAt) => (requestedAt && requestedAt > now ? requestedAt : now)
 
+/**
+ * The image object that holds the picture. A plain image has asset._ref; richImage and galleryImage
+ * wrap an image one level down (asset.asset._ref), with the AI fields on the wrapper.
+ */
+export const pictureOf = (node) =>
+  node?.asset?._ref ? node : node?.asset?.asset?._ref ? node.asset : null
+
 const isPending = (img) => img.stampRequestedAt && (!img.stampedAt || img.stampRequestedAt > img.stampedAt)
 
 /**
@@ -44,7 +51,7 @@ export function findPendingImages(doc) {
       return
     }
     if (!node || typeof node !== 'object') return
-    if (node.aiGenerated === true && node.asset?._ref && isPending(node)) {
+    if (node.aiGenerated === true && pictureOf(node) && isPending(node)) {
       found.push({path, label, image: node, share: SHARE_PATHS.some((re) => re.test(label))})
     }
     for (const [k, v] of Object.entries(node)) {
@@ -61,16 +68,17 @@ const sourceName = (asset) => (asset?.originalFilename || asset?._id || 'image')
 /** Make and upload the copies for one image. Returns the provenanceFiles array. */
 export async function stampImage({client, imageUrlBuilder, fetchImpl = fetch}, entry) {
   const {spec, sfnt, metrics} = await loadAssets()
+  const picture = pictureOf(entry.image)
   const asset = await client.fetch('*[_id == $id][0]{_id, originalFilename, "w": metadata.dimensions.width}', {
-    id: entry.image.asset._ref,
+    id: picture.asset._ref,
   })
-  if (!asset?.w) throw new Error(`image asset ${entry.image.asset._ref} not found`)
+  if (!asset?.w) throw new Error(`image asset ${picture.asset._ref} not found`)
   const base = sourceName(asset)
   const jobs = entry.share
     ? [{key: `pf${spec.shareSize[0]}`, name: `${base}-share-${spec.shareSize[0]}`,
-        url: imageUrlBuilder.image(entry.image).width(spec.shareSize[0]).height(spec.shareSize[1]).fit('crop').format('png').url()}]
+        url: imageUrlBuilder.image(picture).width(spec.shareSize[0]).height(spec.shareSize[1]).fit('crop').format('png').url()}]
     : renditionWidths(asset.w, spec).map((w) => ({key: `pf${w}`, name: `${base}-${w}`,
-        url: imageUrlBuilder.image(entry.image.asset).width(w).format('png').url()}))
+        url: imageUrlBuilder.image(picture.asset).width(w).format('png').url()}))
   const files = []
   for (const job of jobs) {
     const res = await fetchImpl(job.url)

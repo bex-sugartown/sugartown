@@ -200,3 +200,16 @@ test('stampedAt is never earlier than the request, so a fast editor clock cannot
   const after = {_id: 'drafts.e', sections: [{_key: 's1', backgroundImage: img({stampRequestedAt: ahead, stampedAt: client.patches[0].set['sections[_key=="s1"].backgroundImage.stampedAt']})}]}
   assert.ok(!(await matches(after)), 'its own write must not match the trigger')
 })
+
+test('inline (richImage) and gallery (galleryImage) images, with the picture one level down, are stamped', async () => {
+  const wrapped = (extra) => ({_type: 'richImage', asset: {_type: 'image', asset: {_ref: 'image-abc-1670x942-webp'}}, aiGenerated: true, aiTool: 'claude', stampRequestedAt: REQ, ...extra})
+  const doc = {_id: 'drafts.f', sections: [
+    {_key: 's1', content: [{_key: 'p', _type: 'block'}, {_key: 'r1', ...wrapped()}]},
+    {_key: 's2', images: [{_key: 'g1', ...wrapped({_type: 'galleryImage'})}]},
+  ]}
+  assert.deepEqual(findPendingImages(doc).map((e) => e.path), ['sections[_key=="s1"].content[_key=="r1"]', 'sections[_key=="s2"].images[_key=="g1"]'])
+  const client = stubClient(doc)
+  const out = await run({client, imageUrlBuilder: urlBuilder, fetchImpl: fetchPng, documentId: 'drafts.f'})
+  assert.deepEqual(out.results.map((r) => [r.ok, r.widths.join('/')]), [[true, '480/960/1670'], [true, '480/960/1670']])
+  assert.ok(client.patches[0].set['sections[_key=="s1"].content[_key=="r1"].provenanceFiles'])
+})
