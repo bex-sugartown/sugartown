@@ -4,6 +4,8 @@
 **Status:** In Progress
 **Priority:** High
 **Aligned:** 2026-12-02
+<!-- Chromatic: pending -->
+**Chromatic:** deferred to the ship step by Bex, 2026-12-02 (CSS, Callout component and story changed in `94987906`).
 **Merge strategy:** (a) Merge-as-you-go — one commit per phase, one CHANGELOG line at end
 **Visual:** yes
 **Vspec:** `docs/drafts/ST-292/ST-292-tldr-and-intro-content-industry-audit-and-unified-pattern.vspec.html`
