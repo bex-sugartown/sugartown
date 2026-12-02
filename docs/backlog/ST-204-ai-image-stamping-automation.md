@@ -118,7 +118,7 @@ Run 2026-12-02 after Bex approved the table (`docs/drafts/ST-204/ST-204-backfill
 | Published documents updated today | only `c1415fdb`, the Phase 4 test Bex chose to publish |
 | `stamp.py --verify` on every new copy, downloaded from the file CDN | 81 of 81 pass (identical copies are stored once) |
 
-The 20 drafts wait for Bex to publish (Human-Publishes Rule). Until they are published the site keeps serving the old copies, or the unmarked image for the 24 first stamps. The acceptance criterion "zero flagged images still show the warning" holds on the drafts now and on the site once they are published.
+**Published 2026-12-02** on Bex's instruction (publish popup, "All 20 documents"). Each draft was re-checked just before (still identical to published apart from the stamp fields) and published with `ifRevisionId` on the checked revision. After publishing, a published-perspective query found 0 flagged images without `stampedAt` on any of the six image paths. Live check: `https://sugartown.io/articles/i-automated-the-pipeline` loads the hero from the stamped file `13c98e04520d1ca0d66259d5b25795f476b624ab.jpg`.
 
 ## Phase 4 result: deployed, test run on one image
 
