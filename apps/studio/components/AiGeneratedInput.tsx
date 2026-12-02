@@ -15,8 +15,10 @@
  */
 import {createContext, useCallback, useContext, useEffect, useState, type ReactNode} from 'react'
 import {
+  getPublishedId,
   PatchEvent,
   set,
+  useEditState,
   useFormValue,
   type BooleanInputProps,
   type InputProps,
@@ -70,6 +72,10 @@ export function AiGeneratedInput(props: BooleanInputProps) {
   const {value, onChange, path, renderDefault} = props
   const parentPath = path.slice(0, -1)
   const parent = useFormValue(parentPath) as ImageParent | undefined
+  // Only tell the editor to publish while there is a draft to publish (ST-204 Phase 6 addendum).
+  const docId = getPublishedId((useFormValue(['_id']) as string) || '')
+  const docType = (useFormValue(['_type']) as string) || ''
+  const hasDraft = !!useEditState(docId, docType, 'low').draft
   const onObjectChange = useContext(StampObjectChange)
   const [confirming, setConfirming] = useState<null | 'switch' | 'stamp'>(null)
   const [now, setNow] = useState(() => Date.now())
@@ -146,8 +152,11 @@ export function AiGeneratedInput(props: BooleanInputProps) {
               {parent?.provenanceFiles?.length ?? 0} stamped {parent?.provenanceFiles?.length === 1 ? 'copy' : 'copies'}{' '}
               added at {time(parent?.stampedAt)}.
             </strong>{' '}
-            They are on the draft. Publish the document to put them live.
+            {hasDraft ? 'They are on the draft. Publish the document to put them live.' : 'They are live.'}
           </Text>
+          <Box marginTop={3}>
+            <Button text="Stamp again" mode="ghost" fontSize={1} onClick={() => setConfirming('stamp')} />
+          </Box>
         </Card>
       )}
 

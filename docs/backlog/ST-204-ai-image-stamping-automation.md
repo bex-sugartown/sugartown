@@ -174,6 +174,8 @@ Checked in local Studio on a scratch draft (`drafts.st204-studio-probe`, discard
 
 The Function itself is not deployed yet, so Stamping to Done end to end is Phase 4.
 
+**Addendum, 2026-12-02 (Bex):** writing the Phase 6 docs showed there was no way to re-stamp a stamped image (after a tool change or a replaced picture): the Done card had no button. The Done card now has **Stamp again**, and its publish sentence shows only while a draft exists ("They are live." otherwise, read with the public `useEditState`). Checked on the published `c1415fdb` hero: Done reads "They are live.", Stamp again opens the confirm, Cancel created no draft and left the published `_rev` unchanged.
+
 ## Phase 2 result: stamping Function, not deployed
 
 Built 2026-12-01: `apps/studio/functions/stamp-ai-image/` (core `stamp-core.mjs`, handler `index.mjs`) and `apps/studio/sanity.blueprint.ts`. Nothing is deployed; the first `npx sanity blueprints deploy` is Phase 4, behind its gate.
