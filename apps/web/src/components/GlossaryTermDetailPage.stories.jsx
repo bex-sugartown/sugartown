@@ -8,14 +8,14 @@ import React from 'react'
  *   Breadcrumb (Library / Glossary — no term crumb)
  *   H1 + neutral abbreviation Chip (variant="badge", md, no dot)
  *   Templated pronunciation (/ … / added by template)
- *   Lead definition in DS Blockquote
+ *   Lead definition in DS Inset (quote)
  *   Extended definition — full Portable Text incl. nested ordered lists
  *   Metadata ledger — DescriptionList columns={2} ledger
  */
 import { MemoryRouter, Link } from 'react-router-dom'
 import { PortableText } from '@portabletext/react'
 import sharedPTComponents from '../lib/portableTextComponents'
-import { Blockquote, Breadcrumb, Chip, DescriptionList, PageHeader } from '../design-system'
+import { Inset, Breadcrumb, Chip, DescriptionList, PageHeader } from '../design-system'
 import pageStyles from '../pages/pages.module.css'
 import styles from '../pages/GlossaryPage.module.css'
 
@@ -100,12 +100,12 @@ function TermShell({ term, abbreviation, pronunciation, items }) {
         {pronunciation && <p className={styles.pronunciation}>{pronunciation}</p>}
       </PageHeader>
 
-      <Blockquote>
+      <Inset>
         <PortableText
           value={LEAD_DEFINITION}
           components={{ block: { normal: ({ children }) => <p>{children}</p> } }}
         />
-      </Blockquote>
+      </Inset>
 
       <div className={pageStyles.detailContent}>
         <PortableText value={EXTENDED_DEFINITION} components={sharedPTComponents} />

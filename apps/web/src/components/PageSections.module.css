@@ -402,7 +402,7 @@
   color: var(--st-color-text-default);
 }
 
-/* Canonical blockquote — matches DS Blockquote component */
+/* Canonical blockquote — matches DS Inset quote variant */
 .blockquote {
   border-left: var(--st-blockquote-border-width) solid var(--st-blockquote-border-color);
   padding-left: var(--st-blockquote-padding-left);
@@ -1100,7 +1100,7 @@
   }
 }
 
-/* ── Blockquote — matches DS Blockquote component ────────────────────────── */
+/* ── Blockquote — matches DS Inset quote variant ────────────────────────── */
 :global(.st-html-section) blockquote {
   border-left: var(--st-blockquote-border-width) solid var(--st-blockquote-border-color);
   padding-left: var(--st-blockquote-padding-left);

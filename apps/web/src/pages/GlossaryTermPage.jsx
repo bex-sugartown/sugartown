@@ -2,7 +2,7 @@
  * GlossaryTermPage — /glossary/:slug
  * Individual glossary term definition with related terms, used-in back-refs, and sources.
  * Layout per SUG-162 design handoff: H1 + neutral abbreviation chip, templated
- * pronunciation, Blockquote lead definition, two-column DescriptionList ledger.
+ * pronunciation, Inset (quote) lead definition, two-column DescriptionList ledger.
  * JSON-LD: DefinedTerm (schema.org)
  */
 import { useEffect } from 'react'
@@ -15,7 +15,7 @@ import { useSanityDoc } from '../lib/useSanityDoc'
 import { useSiteSettings } from '../lib/SiteSettingsContext'
 import { resolveSeo } from '../lib/seo'
 import { generateDefinedTermJsonLd } from '../lib/jsonLd'
-import { Blockquote, Breadcrumb, Chip, DescriptionList, PageHeader } from '../design-system'
+import { Inset, Breadcrumb, Chip, DescriptionList, PageHeader } from '../design-system'
 import SeoHead from '../components/SeoHead'
 import ContentNav from '../components/ContentNav'
 import { setPreviewDoc } from '../lib/previewDoc'
@@ -222,12 +222,12 @@ export default function GlossaryTermPage() {
 
             {/* ── Definition ────────────────────────────────────────── */}
             {term.definition && (
-              <Blockquote>
+              <Inset>
                 <PortableText
                   value={term.definition}
                   components={{ block: { normal: ({ children }) => <p>{children}</p> } }}
                 />
-              </Blockquote>
+              </Inset>
             )}
 
             {term.extendedDefinition && (

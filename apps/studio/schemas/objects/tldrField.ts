@@ -5,7 +5,7 @@ import {summaryPortableText} from './portableTextConfig'
  * TL;DR field (ST-292)
  *
  * One definition shared by article, node, caseStudy and page. The web app renders it with the
- * design-system Callout `summary` variant, labelled "TL;DR", after the MetadataCard (or after a
+ * design-system Inset `summary` variant, labelled "TL;DR", after the MetadataCard (or after a
  * leading danger/warn notice), and the prerender maps it to JSON-LD `abstract`.
  * `excerpt` stays the source for cards, meta description and JSON-LD `description`.
  *

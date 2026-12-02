@@ -7,7 +7,7 @@ import { getLinkProps } from '../lib/linkUtils'
 import { trackCtaClick } from '../lib/trackCtaClick'
 import { useReleaseNoteHref } from '../lib/useReleaseNoteHref'
 import { PortableText } from '@portabletext/react'
-import { Button, ButtonGroup, Media, Blockquote, CodeBlock, Table, TableWrap, Callout, CitationMarker, Accordion, Grid, SectionLabel, MediaLabel } from '../design-system'
+import { Button, ButtonGroup, Media, Inset, CodeBlock, Table, TableWrap, Callout, CitationMarker, Accordion, Grid, SectionLabel, MediaLabel } from '../design-system'
 import { getOverlayStyles, parseOverlay } from '@sugartown/design-system'
 import { aiLabelProps, aiMediaProps } from '../lib/provenance'
 import { heroImageUrl } from '../lib/heroImage'
@@ -98,7 +98,7 @@ const portableTextComponents = {
     h2: ({ children }) => <h2 className={styles.h2} id={headingAnchor(children)}>{children}</h2>,
     h3: ({ children }) => <h3 className={styles.h3} id={headingAnchor(children)}>{children}</h3>,
     h4: ({ children }) => <h4 className={styles.h4} id={headingAnchor(children)}>{children}</h4>,
-    blockquote: ({ children }) => <Blockquote>{children}</Blockquote>,
+    blockquote: ({ children }) => <Inset>{children}</Inset>,
     subtle: ({ children }) => <p className={styles.textSectionSubtle}>{children}</p>,
     subtleCentered: ({ children }) => <p className={[styles.textSectionSubtle, styles.textSectionCenter].join(' ')}>{children}</p>,
   },
@@ -825,13 +825,13 @@ function CalloutSection({ section }) {
 }
 
 // TL;DR (ST-292) — the document's `tldr` field, inserted as a synthetic section by
-// lib/tldr.js withTldr(). Callout `summary` variant, exposed as a region named "TL;DR".
+// lib/tldr.js withTldr(). Inset `summary` variant: a <section> region named "TL;DR".
 // No anchor id: it is not a heading and stays out of On this page.
 function TldrSection({ section }) {
   return (
-    <Callout variant="summary" title="TL;DR" role="region" ariaLabel="TL;DR">
+    <Inset variant="summary">
       <PortableText value={preprocessPortableText(section.body)} components={portableTextComponents} />
-    </Callout>
+    </Inset>
   )
 }
 

@@ -1,4 +1,4 @@
-import { Blockquote } from '../design-system'
+import { Inset } from '../design-system'
 import { LinkAnnotation } from './portableTextComponents'
 import GlossaryTermAnnotation from './GlossaryTermAnnotation'
 import styles from './RichText.module.css'
@@ -15,7 +15,7 @@ export const defaultRichTextComponents = {
     h2: ({ children }) => <h2 className={styles.h2}>{children}</h2>,
     h3: ({ children }) => <h3 className={styles.h3}>{children}</h3>,
     h4: ({ children }) => <h4 className={styles.h4}>{children}</h4>,
-    blockquote: ({ children }) => <Blockquote>{children}</Blockquote>,
+    blockquote: ({ children }) => <Inset>{children}</Inset>,
     subtle: ({ children }) => <p className={styles.subtle}>{children}</p>,
     subtleCentered: ({ children }) => <p className={styles.subtleCentered}>{children}</p>,
   },

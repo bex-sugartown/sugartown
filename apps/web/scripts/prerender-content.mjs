@@ -207,7 +207,7 @@ function sectionToHtml(section) {
     }
 
     case 'tldr':
-      // ST-292: the TL;DR field, placed by withTldr(); same label and region as the live Callout
+      // ST-292: the TL;DR field, placed by withTldr(); same label and region as the live Inset
       return `<section aria-label="TL;DR">\n<p><strong>TL;DR</strong></p>\n${ptBlocksToHtml(section.body || [])}\n</section>`
 
     case 'htmlSection':

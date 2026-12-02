@@ -337,7 +337,7 @@ export const nodeBySlugQuery = `
     "content": content${PT_CONTENT_PROJECTION},
     "body": content${PT_CONTENT_PROJECTION},
     excerpt,
-    // ST-292: the TL;DR, rendered by the Callout summary variant
+    // ST-292: the TL;DR, rendered by the Inset summary variant
     "tldr": tldr${PT_CONTENT_PROJECTION},
     sections[]{
       _type,
@@ -696,7 +696,7 @@ export const articleBySlugQuery = `
     "content": content${PT_CONTENT_PROJECTION},
     "body": content${PT_CONTENT_PROJECTION},
     excerpt,
-    // ST-292: the TL;DR, rendered by the Callout summary variant
+    // ST-292: the TL;DR, rendered by the Inset summary variant
     "tldr": tldr${PT_CONTENT_PROJECTION},
     ${SECTIONS_PROJECTION}
     author,
@@ -781,7 +781,7 @@ export const pageBySlugQuery = `
     title,
     slug,
     template,
-    // ST-292: the TL;DR, rendered by the Callout summary variant
+    // ST-292: the TL;DR, rendered by the Inset summary variant
     "tldr": tldr${PT_CONTENT_PROJECTION},
     sections[]{
       _type,
@@ -1021,7 +1021,7 @@ export const caseStudyBySlugQuery = `
     companySize,
     region,
     excerpt,
-    // ST-292: the TL;DR, rendered by the Callout summary variant
+    // ST-292: the TL;DR, rendered by the Inset summary variant
     "tldr": tldr${PT_CONTENT_PROJECTION},
     dateRange,
     publishedAt,

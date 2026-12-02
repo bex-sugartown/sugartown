@@ -2,7 +2,7 @@
  * TL;DR placement (ST-292)
  *
  * The `tldr` field renders as a synthetic `tldr` section so every template places it the
- * same way and PageSections draws it with the design-system Callout `summary` variant.
+ * same way and PageSections draws it with the design-system Inset `summary` variant.
  *
  * Placement (approved vspec, 2026-12-02):
  *   1. after a leading hero, if the list starts with one;
