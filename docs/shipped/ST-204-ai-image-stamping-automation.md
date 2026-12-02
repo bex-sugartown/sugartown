@@ -1,12 +1,12 @@
 ---
 **Epic:** ST-204 — AI image stamping: automatic on AI-Generated, with confirm, test first, then backfill
 **Issue:** [#204](https://github.com/bex-sugartown/sugartown/issues/204)
-**Status:** In Progress
+**Status:** Done
 **Priority:** 🟣 Soon
 **Merge strategy:** (a) Merge-as-you-go — one commit per phase, one CHANGELOG line at end
 **Aligned:** 2026-12-01
 **Visual:** yes
-**Vspec:** `docs/drafts/ST-204/ST-204-ai-image-stamping-automation.vspec.html`
+**Vspec:** `docs/shipped/ST-204-ai-image-stamping-automation.vspec.html`
 ---
 
 # ST-204 — AI image stamping: automatic on AI-Generated, with confirm, test first, then backfill
@@ -50,22 +50,22 @@ Not applicable, no content piece.
 
 ## Acceptance Criteria
 
-- [ ] Switching AI-Generated on shows a confirm step; cancelling leaves the document unchanged; confirming starts exactly one stamping run.
-- [ ] After a run, the draft has `provenanceFiles` entries for 480, 960 and 1920 widths (never upscaled), and `stamp.py --verify` on a downloaded copy reports `digitalSourceType: true`.
-- [ ] Field diff on the test image shows only `provenanceFiles` changed; `asset._ref`, alt, caption, credit, hotspot, crop and link are identical before and after. The query and result are quoted in the epic doc.
-- [ ] The Function never publishes: the published document is unchanged after a run (compare `_updatedAt` of the published version).
-- [ ] A run on an image not flagged `aiGenerated` does nothing.
-- [ ] The backfill table lists every flagged image found, with its result, and zero flagged images still show the "no stamped copies yet" warning.
-- [ ] `pnpm validate:ai-provenance` passes.
-- [ ] Schema deployed if any schema field changes, and an MCP write succeeds (`npx sanity schema deploy`).
+- [x] Switching AI-Generated on shows a confirm step; cancelling leaves the document unchanged; confirming starts exactly one stamping run.
+- [x] After a run, the draft has `provenanceFiles` entries for 480, 960 and 1920 widths (never upscaled), and `stamp.py --verify` on a downloaded copy reports `digitalSourceType: true`.
+- [x] Field diff on the test image shows only `provenanceFiles` changed; `asset._ref`, alt, caption, credit, hotspot, crop and link are identical before and after. The query and result are quoted in the epic doc.
+- [x] The Function never publishes: the published document is unchanged after a run (compare `_updatedAt` of the published version).
+- [x] A run on an image not flagged `aiGenerated` does nothing.
+- [x] The backfill table lists every flagged image found, with its result, and zero flagged images still show the "no stamped copies yet" warning.
+- [x] `pnpm validate:ai-provenance` passes.
+- [x] Schema deployed if any schema field changes, and an MCP write succeeds (`npx sanity schema deploy`).
 
 ## Human QA Walkthrough — example local pages
 
-> Activation audit: read `apps/web/src/App.jsx`, list every page-type whose CSS this epic
-> can reach, and build the Human QA Walkthrough table (one example local URL per page-type,
-> incl. unchanged pages as regression guards) per `docs/epic-template.md` §Human QA
-> Walkthrough. Capture one real published slug per detail page-type and datestamp it.
-> Expected result: no site CSS changes, so the table is regression guards for pages that show an AI label.
+No file under `apps/web/` changed (`git diff --stat` over the epic's commits touches only `apps/studio/`, `scripts/ai-provenance/`, root config and docs), so no page's CSS or JSX is reachable. The site already serves `provenanceFiles` for flagged images; what changed is the content of those files.
+
+| Page | Checked 2026-12-02 | Result |
+|---|---|---|
+| `https://sugartown.io/articles/i-automated-the-pipeline` | hero `img` source read in the browser | serves the new Plex copy `13c98e04…jpg` |
 
 ## Technical notes
 
@@ -233,9 +233,48 @@ Run 2026-12-01. `check-epic-doc.js` exits 0; `--drift` listed 29 rule files chan
 - Earlier decisions this Scope touches, all still holding: replace-the-asset rejected (this epic, Technical notes); C2PA signing and invisible watermarking a no-go (ST-178); no "AI-edited" state (ST-181).
 - Functions runtime (Sanity docs, read 2026-12-01): Node 24, default 10 s and up to 900 s per run, 1 to 10 GB memory, 200 MB package limit, prefer non-native packages. `stamp.py` is Python, so Phase 1 tests a pure-JS port, the IPTC write being the risk.
 
+## Close-out review
+
+Visual QA approved by Bex 2026-12-02, on the design-reviewer table (every vspec element Match, zero drift) and the live Studio checks in Phase 3. Chromatic: not applicable, no file under `apps/web/` or `packages/` changed (`git diff --stat be0b817d..HEAD -- apps/web packages` is empty). Smoke: `pnpm test:smoke` 84 passed, 2026-12-02.
+
+| **Collaboration** | 7h 40m active across 4 days, 2026-11-06 to 2026-12-02 · 57 messages from Bex · measured 2026-12-02 by `pnpm collab:time 204` |
+
+### Acceptance criteria
+
+| Criterion | Evidence |
+|---|---|
+| Confirm on switch; Cancel unchanged; one run per confirm | Phase 3 table (Cancel left `_rev` unchanged); Phase 4 final run, one invocation in the logs |
+| 480, 960, 1920 copies, never upscaled; `--verify` true | Phase 4: 480/960/1670 for a 1670 source; Phase 5: 81 of 81 copies pass `--verify` from the file CDN |
+| Field diff shows only the stamp fields | Phase 4 field diff table. Caption, credit and link do not exist on a hero image, so they are not in the diff. `stampRequestedAt` and `stampedAt` are added too, by design (signed-off field table) |
+| The Function never publishes | Phase 4: published `_rev` unchanged after the run; Phase 5: no published document updated by the backfill. Publishing was done separately, on Bex's instruction |
+| An unflagged image does nothing | test "a published document, an unflagged image and an already-handled request are left alone" (`stamp-core.test.js`) |
+| Backfill table and zero warnings | `docs/drafts/ST-204/ST-204-backfill-table.md`; after publishing, 0 flagged images without `stampedAt` (published-perspective query, Phase 5) |
+| `pnpm validate:ai-provenance` passes | 22 Python and 23 Node tests, 2026-12-02 |
+| Schema deployed, MCP write succeeds | `1f6d1da1`: deploy plus a scratch-draft MCP write, discarded |
+
+### What didn't work
+
+- **Four Function defects reached Sanity before they were caught**, each found by running against the real dataset, not by the tests: draft creation is a `create` event, the runtime loads `index.js`, a fast editor clock re-triggered a finished run, and inline and gallery images nest the picture one level down. The tests stubbed exactly the parts that broke (the event, the runtime, the clock, the document shape). The last was knowable: `MEMORY.md` already records that `richImage` and `galleryImage` use `asset.asset._ref`, and the start review's "existing-system claims verified" item did not ask for the shape of every image type.
+- **`useFormCallbacks` was the first route for the confirm's sibling write**, and Studio rejected its patch. Replaced with a public context wrapper.
+- **The signed-off vspec had no way to re-stamp**; found while writing the Phase 6 docs, added as "Stamp again" with Bex's approval.
+- **One CDN 502** stopped the first backfill pass; the Function now retries once.
+
+### Follow-ups
+
+| Follow-up | Kind | Where it went |
+|---|---|---|
+| Start review lists the stored shape of every type the Scope touches | workflow-docs | #299 |
+| Decide on the Function's `package-lock.json` (two lockfiles, nothing checks they agree) | implementation | #300 |
+| Delete the unused Menlo-marked copies from the 17 re-stamps | implementation | #301 |
+| Warn in Studio when stamped copies are stale (tool or picture changed) | implementation | #302 |
+
+### Friction line
+
+Four defects in the stamping Function were found only by running it against real Sanity, because the tests stubbed the event, runtime, clock and document shape that broke.
+
 ## Post-ship checks
 
-None. Every acceptance criterion is checked in Sanity or locally.
+None. The Function is deployed and every image is stamped and published; nothing waits on a code push. The commits carry no site change.
 
 ## Model & Mode [REQUIRED]
 

@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en" data-theme="light-pink-moon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ST-204 vspec: AI image stamping confirm</title>
+<link rel="stylesheet" href="../../apps/web/src/design-system/styles/tokens.css">
+<link rel="stylesheet" href="../../apps/web/src/design-system/styles/theme.pink-moon.css">
+<link rel="stylesheet" href="../conventions/doc-base.css">
+<style>
+/* Template-only styles. Every value is a Pink Moon token. Nothing here ships: the Studio build uses @sanity/ui (section 6). */
+:root{--doc-max-width:1000px;--doc-line-height:1.5;--doc-h1-gap:var(--st-space-1);--doc-p-gap:var(--st-space-2)}
+h2{font-size:var(--st-font-size-xl);margin:var(--st-space-8) 0 var(--st-space-2);padding-top:var(--st-space-5);border-top:1px solid var(--st-color-rule-accent)}
+.vspecNote{background:var(--st-color-bg-surface);border:1px solid var(--st-color-border-strong);padding:var(--st-space-3) var(--st-space-4);margin:var(--st-space-4) 0;font-size:var(--st-font-size-sm)}
+.vspecTag{display:inline-block;font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs);font-weight:var(--st-font-weight-bold);padding:var(--st-space-half) var(--st-space-2);border:1px solid var(--st-color-border-strong);color:var(--st-color-text-default);background:var(--st-color-bg-surface-strong)}
+.vspecTagAfter{border-color:var(--st-color-brand-primary);color:var(--st-color-text-brand)}
+.vspecPair{display:grid;grid-template-columns:1fr 1fr;gap:var(--st-space-4)}
+@media (max-width:768px){.vspecPair{grid-template-columns:1fr}}
+.vspecFrame{border:1px solid var(--st-color-border-default);background:var(--st-color-bg-surface);padding:var(--st-space-3);font-size:var(--st-font-size-sm);position:relative}
+.vspecCaption{font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs);color:var(--st-color-text-muted);margin-top:var(--st-space-2)}
+.vspecChecklist{list-style:none;padding:0;margin:var(--st-space-2) 0}
+.vspecChecklist li{padding:var(--st-space-1) 0}
+
+/* Studio mock, template-only */
+.vspecStates{display:flex;flex-wrap:wrap;gap:var(--st-space-2);margin:0 0 var(--st-space-3)}
+.vspecStates button{font:inherit;font-size:var(--st-font-size-xs);font-family:var(--st-font-family-mono);padding:var(--st-space-1) var(--st-space-2);border:1px solid var(--st-color-border-strong);background:var(--st-color-bg-canvas);color:var(--st-color-text-default);cursor:pointer}
+.vspecStates button[aria-pressed="true"]{border-color:var(--st-color-brand-primary);color:var(--st-color-text-brand)}
+.vspecField{display:grid;gap:var(--st-space-3);max-width:560px}
+.vspecLabel{font-weight:var(--st-font-weight-bold);font-size:var(--st-font-size-sm)}
+.vspecHelp{color:var(--st-color-text-muted);font-size:var(--st-font-size-xs)}
+.vspecInputBox{border:1px solid var(--st-color-border-default);background:var(--st-color-bg-canvas);padding:var(--st-space-2);color:var(--st-color-text-muted)}
+.vspecImg{height:120px;border:1px solid var(--st-color-border-default);background:var(--st-color-bg-surface-strong);display:flex;align-items:center;justify-content:center;color:var(--st-color-text-muted);font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs)}
+.vspecSwitchRow{display:flex;gap:var(--st-space-3);align-items:flex-start}
+.vspecSwitch{flex:none;width:36px;height:20px;border:1px solid var(--st-color-border-strong);background:var(--st-color-bg-canvas);position:relative;cursor:pointer;padding:0}
+.vspecSwitch::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;background:var(--st-color-text-muted)}
+.vspecSwitch[aria-checked="true"]{background:var(--st-color-brand-primary);border-color:var(--st-color-brand-primary)}
+.vspecSwitch[aria-checked="true"]::after{left:18px;background:var(--st-color-bg-canvas)}
+.vspecCallout{border:1px solid var(--st-color-border-strong);border-left-width:4px;padding:var(--st-space-2) var(--st-space-3);font-size:var(--st-font-size-sm);display:grid;gap:var(--st-space-2)}
+.vspecCallout[data-tone="caution"]{border-left-color:var(--st-color-warning)}
+.vspecCallout[data-tone="primary"]{border-left-color:var(--st-color-brand-primary)}
+.vspecCallout[data-tone="positive"]{border-left-color:var(--st-posture-strong)}
+.vspecCallout[data-tone="critical"]{border-left-color:var(--st-color-error)}
+.vspecBtn{justify-self:start;font:inherit;font-size:var(--st-font-size-sm);padding:var(--st-space-1) var(--st-space-3);border:1px solid var(--st-color-border-strong);background:var(--st-color-bg-canvas);color:var(--st-color-text-default);cursor:pointer}
+.vspecBtnPrimary{background:var(--st-color-brand-primary);border-color:var(--st-color-brand-primary);color:var(--st-chip-inverse-fg)}
+.vspecCopies{display:grid;gap:var(--st-space-1)}
+.vspecCopies div{border:1px solid var(--st-color-border-default);background:var(--st-color-bg-canvas);padding:var(--st-space-1) var(--st-space-2);font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs)}
+.vspecScrim{position:absolute;inset:0;background:var(--st-color-bg-surface-strong);display:flex;align-items:center;justify-content:center;padding:var(--st-space-4)}
+.vspecDialog{background:var(--st-color-bg-canvas);border:1px solid var(--st-color-border-strong);max-width:460px;padding:var(--st-space-4);display:grid;gap:var(--st-space-3)}
+.vspecDialog h3{margin:0;font-size:var(--st-font-size-lg)}
+.vspecDialog p{margin:0}
+.vspecDialogActions{display:flex;gap:var(--st-space-2);justify-content:flex-end}
+[hidden]{display:none !important}
+</style>
+</head>
+<body>
+<main>
+<button class="docThemeToggle" id="themeToggle" aria-pressed="false">Switch to dark view</button>
+<h1>ST-204 · AI image stamping: the Studio confirm step</h1>
+<p>Issue #204. Phase 0 visual spec. What an editor sees in Studio when an image is flagged AI-Generated, from the confirm to the stamped copies. The site does not change.</p>
+<div class="vspecNote"><strong>Status:</strong> signed off by Bex, 2026-12-01. Decisions in section 9.</div>
+
+<h2>1. Interactive prototype</h2>
+<p>A mock of one image field in Studio. Click the AI-Generated switch to walk the flow, or jump to any state with the buttons. The mock uses Pink Moon tokens so it reads in both themes; the build uses Studio's own components and theme (section 6).</p>
+<div class="vspecStates" role="group" aria-label="Jump to state">
+  <button data-go="off">1 Off</button>
+  <button data-go="confirm">2 Confirm</button>
+  <button data-go="stamping">3 Stamping</button>
+  <button data-go="done">4 Done</button>
+  <button data-go="failed">5 Failed</button>
+  <button data-go="pending">6 Flagged, no copies</button>
+</div>
+<div class="vspecFrame" id="prototype" style="min-height:520px">
+  <div class="vspecField">
+    <div class="vspecImg">image (asset unchanged by every state)</div>
+    <div><div class="vspecLabel">Alt text</div><div class="vspecInputBox">A pink moon over a terminal window</div></div>
+    <div><div class="vspecLabel">Caption</div><div class="vspecInputBox">Hero illustration</div></div>
+    <div class="vspecSwitchRow">
+      <button class="vspecSwitch" id="aiSwitch" role="switch" aria-checked="false" aria-label="AI-Generated"></button>
+      <div><div class="vspecLabel">AI-Generated</div><div class="vspecHelp">Flag it when an AI tool authored the content, including diagrams and screenshots of AI-authored content. Full rule: docs/ai/ai-generated-images.md</div></div>
+    </div>
+    <div id="toolRow" hidden><div class="vspecLabel">AI Tool</div><div class="vspecInputBox">Claude</div></div>
+
+    <div class="vspecCallout" data-tone="caution" data-state="pending" hidden>
+      <div><strong>Flagged AI-generated, no stamped copies yet.</strong> The image has no baked mark or embedded metadata.</div>
+      <button class="vspecBtn" data-go="confirm">Stamp copies</button>
+    </div>
+    <div class="vspecCallout" data-tone="primary" data-state="stamping" hidden>
+      <div><strong>Stamping copies…</strong> Requested at 10:42. This usually takes under a minute. You can keep editing.</div>
+    </div>
+    <div class="vspecCallout" data-tone="positive" data-state="done" hidden>
+      <div><strong>3 stamped copies added at 10:43.</strong> They are on the draft. Publish the document to put them live.</div>
+    </div>
+    <div class="vspecCallout" data-tone="critical" data-state="failed" hidden>
+      <div><strong>Stamping failed at 10:43:</strong> the image could not be downloaded. The original image and every other field are unchanged.</div>
+      <button class="vspecBtn" data-go="confirm">Try again</button>
+    </div>
+    <div id="copies" hidden>
+      <div class="vspecLabel">Stamped copies</div>
+      <div class="vspecCopies"><div>480px</div><div>960px</div><div>1920px</div></div>
+    </div>
+  </div>
+
+  <div class="vspecScrim" id="dialog" hidden>
+    <div class="vspecDialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+      <h3 id="dlgTitle">Stamp this image as AI-generated?</h3>
+      <p>This makes 3 marked copies, 480, 960 and 1920 px wide, with the AI label in the pixels and provenance metadata in the file.</p>
+      <p>The original image, alt text, caption, crop, hotspot and link stay as they are. The copies go on the draft. Nothing goes live until you publish.</p>
+      <p class="vspecHelp">AI tool: Claude</p>
+      <div class="vspecDialogActions">
+        <button class="vspecBtn" data-go="cancel">Cancel</button>
+        <button class="vspecBtn vspecBtnPrimary" data-go="stamping">Stamp copies</button>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="vspecCaption">Share images (SEO and the site default) read "1 marked copy, 1200 × 630" in the dialog and "1 stamped copy" in the done state.</p>
+
+<h2>2. Before and after</h2>
+<div class="vspecPair">
+  <div class="vspecFrame"><span class="vspecTag">BEFORE</span>
+    <figure style="margin:var(--st-space-2) 0 0"><img src="ST-204-before-live-2026-12-01.webp" alt="Studio image field flagged AI-Generated with the warning: Flagged AI-generated but no stamped copies yet" style="max-width:100%"><figcaption class="vspecCaption">Captured 2026-12-01 · localhost:3333, article "I Automated the Pipeline" (c1415fdb), hero image. The warning only shows on hover over the ⚠ icon; the switch has no confirm, and Stamped copies reads "No items".</figcaption></figure></div>
+  <div class="vspecFrame"><span class="vspecTag vspecTagAfter">AFTER</span>
+    <p style="margin-top:var(--st-space-2)">The prototype in section 1. Switching AI-Generated on asks first, then stamps. The warning moves out of the hover tooltip into a visible card with a "Stamp copies" button.</p><div class="vspecCaption">Source: section 1</div></div>
+</div>
+
+<h2>3. Behaviour annotations</h2>
+<p>Not applicable: no sidebar, nav rail, tab bar or anchor surface. The state behaviour the six rows would cover is in section 10.</p>
+
+<h2>4. Contrast, measured</h2>
+<p>Not applicable: nothing renders on the site. The build uses Studio's own <code>@sanity/ui</code> components and theme, whose tones (caution, primary, positive, critical) Sugartown does not style. The mock's Pink Moon colours are for reading the vspec only.</p>
+
+<h2>5. Class naming table</h2>
+<p>No production classes. The Studio input is built from <code>@sanity/ui</code> components with no CSS file. Every class in this file is template-only and carries the <code>vspec</code> prefix.</p>
+
+<h2>6. Component choice audit</h2>
+<table>
+<tr><th>Element</th><th>What exists</th><th>Decision</th></tr>
+<tr><td>Confirm dialog</td><td><code>apps/studio/components/RemoveReferenceAction.tsx</code> uses a document action's built-in <code>type: 'confirm'</code> dialog. That only exists for document actions, not for a field.</td><td>New field input <code>AiGeneratedInput</code> (custom <code>components.input</code> on the <code>aiGenerated</code> field) using <code>@sanity/ui</code> <code>Dialog</code>. It wraps the default boolean input. One definition, so every image type that spreads <code>aiImageFields</code> gets it.</td></tr>
+<tr><td>Status callouts</td><td>The current state is a validation warning string on <code>aiGenerated</code>.</td><td><code>@sanity/ui</code> <code>Card</code> with tones caution, primary, positive and critical, inside <code>AiGeneratedInput</code>. The validation warning stays as the fallback for document lists and the publish check.</td></tr>
+<tr><td>Spinner</td><td><code>@sanity/ui</code> <code>Spinner</code></td><td>Use.</td></tr>
+<tr><td>Stamped copies list</td><td>The existing <code>provenanceFiles</code> array preview, "480px" and so on.</td><td>Use, unchanged.</td></tr>
+</table>
+
+<h2>7. Token list</h2>
+<p>Not applicable to the build: Studio's theme, no <code>--st-*</code> tokens. The mock uses <code>--st-color-bg-*</code>, <code>--st-color-border-*</code>, <code>--st-color-text-*</code>, <code>--st-color-brand-primary</code>, <code>--st-color-warning</code>, <code>--st-color-error</code>, <code>--st-posture-strong</code>, <code>--st-space-*</code> and <code>--st-font-*</code>, all read from the linked token files.</p>
+
+<h2>8. Governance checks</h2>
+<table>
+<tr><th>Check</th><th>Applies</th><th>Evidence</th></tr>
+<tr><td>Phase 0 trigger (unreviewed visual format)</td><td>Yes</td><td>A new Studio dialog and four new status states</td></tr>
+<tr><td>Nav annotations (six)</td><td>No</td><td>Section 3</td></tr>
+<tr><td>Interactive prototype</td><td>Yes, panel switching</td><td>Section 1, vanilla JS below</td></tr>
+<tr><td>CSS class reuse audit</td><td>No production classes</td><td>Section 5</td></tr>
+<tr><td>Component choice audit</td><td>Yes</td><td>Section 6</td></tr>
+<tr><td>Content Write Gate</td><td>Exempt per run</td><td>Bex, 2026-12-01: a confirmed run is a technical patch. The test run and the backfill get before/after tables.</td></tr>
+<tr><td>Human-Publishes Rule</td><td>Yes</td><td>The Function writes to the draft only. The done state tells the editor to publish.</td></tr>
+<tr><td>Rule-file write gate</td><td>Phase 6</td><td>Two docs, diff first</td></tr>
+<tr><td>Diagram red-pen gate</td><td>No</td><td>No diagram</td></tr>
+</table>
+
+<h2>9. Decisions answered</h2>
+<ol>
+<li><strong>How the confirm triggers the Function:</strong> a hidden <code>stampRequestedAt</code> field set by the confirm (2026-12-01).</li>
+<li><strong>Content Write Gate:</strong> a confirmed run counts as a technical patch (2026-12-01).</li>
+<li><strong>A failed runtime spike:</strong> stop and bring the evidence back (2026-12-01).</li>
+<li><strong>Record the result as well as the request:</strong> yes (2026-12-01). Add <code>stampedAt</code> and <code>stampError</code> (table in section 10), so the Done and Failed states are real and the Function never repeats a request it already handled. Without them, the input can only show "Stamping…" until copies appear, and a failure looks like waiting forever.</li>
+<li><strong>Cancelling the confirm:</strong> (2026-12-01) the switch goes back to off and the document is unchanged (the acceptance criterion). The alternative leaves the flag on without copies, which is today's warning state.</li>
+<li><strong>AI tool not set:</strong> allow stamping; the dialog says "AI tool: not set, the copies will not name a tool" (2026-12-01).</li>
+</ol>
+
+<h2>10. Change-specific sections</h2>
+<h3>State table</h3>
+<table>
+<tr><th>State</th><th>When</th><th>Shows</th><th>Writes</th></tr>
+<tr><td>Off</td><td><code>aiGenerated</code> false</td><td>The switch</td><td>Nothing</td></tr>
+<tr><td>Confirm</td><td>Switch turned on, or "Stamp copies" or "Try again" clicked</td><td>Dialog</td><td>Nothing until confirmed. Cancel from the switch returns it to off.</td></tr>
+<tr><td>Stamping</td><td><code>stampRequestedAt</code> newer than <code>stampedAt</code>, no error, under 5 minutes old</td><td>Primary card, spinner</td><td>Confirm sets <code>aiGenerated: true</code> and <code>stampRequestedAt</code> on the draft</td></tr>
+<tr><td>Done</td><td><code>stampedAt</code> at or after the request, no <code>stampError</code></td><td>Positive card, the copies list</td><td>The Function sets <code>provenanceFiles</code> and <code>stampedAt</code>, clears <code>stampError</code></td></tr>
+<tr><td>Failed</td><td><code>stampError</code> set, or the request is over 5 minutes old with no result</td><td>Critical card with the reason, "Try again"</td><td>The Function sets <code>stampError</code> and <code>stampedAt</code> (it sets <code>stampedAt</code> on every finished attempt, so a failure does not retrigger it; Phase 2, 2026-12-01)</td></tr>
+<tr><td>Flagged, no copies</td><td><code>aiGenerated</code> true, no copies, no request (the 25 images found 2026-12-01)</td><td>Caution card, "Stamp copies"</td><td>Nothing until confirmed</td></tr>
+</table>
+<p><strong>Addendum, approved by Bex 2026-12-02:</strong> the Done card carries a <strong>Stamp again</strong> button (same confirm), for a changed AI tool or a replaced picture. Its second sentence reads "They are on the draft. Publish the document to put them live." only while a draft exists; otherwise "They are live."</p>
+<p>Switching AI-Generated off does what it does today: the copies stay on the image but are hidden, and the site stops serving them.</p>
+
+<h3>Field table for sign-off</h3>
+<table>
+<tr><th>Field</th><th>Type</th><th>Studio</th><th>Written by</th><th>Status</th></tr>
+<tr><td><code>stampRequestedAt</code></td><td>datetime</td><td>hidden</td><td>The confirm</td><td>Decided 2026-12-01</td></tr>
+<tr><td><code>stampedAt</code></td><td>datetime</td><td>hidden</td><td>The Function, on success</td><td>Decided 2026-12-01</td></tr>
+<tr><td><code>stampError</code></td><td>string</td><td>hidden</td><td>The Function, on failure; cleared on success</td><td>Decided 2026-12-01</td></tr>
+</table>
+<p>All three go in <code>aiImageFields</code> in <code>apps/studio/schemas/objects/aiImageFields.ts</code>, committed as <code>feat(studio):</code>, then <code>npx sanity schema deploy</code>. None renders on the site and no GROQ query changes.</p>
+
+<h3>Known risk for Phase 1</h3>
+<p><code>label-spec.json</code> draws the mark with macOS system fonts (Menlo, Courier New). A Function runs on Linux and cannot load them, and Menlo cannot be bundled under its licence. Phase 1 has to pick an open mono font that matches, and <code>test_stamp.py</code>'s comparison has to hold with it.</p>
+
+<h2>11. Phase 0 checklist</h2>
+<ul class="vspecChecklist">
+<li>[x] vspec reviewed</li>
+<li>[x] class table approved (no production classes)</li>
+<li>[x] component choice audit approved</li>
+<li>[x] open decisions answered</li>
+</ul>
+</main>
+<script src="../conventions/doc-theme-toggle.js"></script>
+<script>
+(function () {
+  const root = document.getElementById('prototype');
+  const sw = document.getElementById('aiSwitch');
+  const dialog = document.getElementById('dialog');
+  const tool = document.getElementById('toolRow');
+  const copies = document.getElementById('copies');
+  // `current` is the state behind the dialog; Cancel returns to it (Off when opened from the switch).
+  let current = 'off', timer;
+  function show(state) {
+    clearTimeout(timer);
+    if (state === 'cancel') state = current;
+    if (state !== 'confirm') current = state;
+    const flagged = state !== 'off';
+    sw.setAttribute('aria-checked', String(flagged));
+    tool.hidden = !flagged;
+    dialog.hidden = state !== 'confirm';
+    root.querySelectorAll('[data-state]').forEach(el => { el.hidden = el.dataset.state !== current || state === 'off'; });
+    copies.hidden = current !== 'done';
+    document.querySelectorAll('.vspecStates button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.go === state)));
+    if (state === 'stamping') timer = setTimeout(() => show('done'), 2500);
+  }
+  document.addEventListener('click', e => {
+    const go = e.target.closest('[data-go]');
+    if (!go) return;
+    if (go.dataset.go === 'confirm' && go.closest('.vspecStates')) current = 'off';
+    show(go.dataset.go);
+  });
+  sw.addEventListener('click', () => show(sw.getAttribute('aria-checked') === 'true' ? 'off' : 'confirm'));
+  show('off');
+})();
+</script>
+</body>
+</html>
