@@ -8,7 +8,9 @@ import styles from './Callout.module.css';
  * 2px accent top border, 1px rule-accent box border. No radius.
  *
  * Variants: info (pink, default), tip (violet), warn (orange), danger (maroon),
- *           banner (single-row strip)
+ *           banner (single-row strip),
+ *           summary (ST-292: single column, label above prose, left accent rule, no boxes;
+ *           used for the TL;DR with role="region" ariaLabel="TL;DR")
  *
  * banner: flat flex row — inline label + body, full-width, no label column.
  * Used for page-level status messages (role="status").
@@ -26,7 +28,7 @@ import styles from './Callout.module.css';
  * Mirrors: apps/web/src/design-system/components/callout/Callout.jsx
  */
 
-export type CalloutVariant = 'info' | 'tip' | 'warn' | 'danger' | 'banner';
+export type CalloutVariant = 'info' | 'tip' | 'warn' | 'danger' | 'banner' | 'summary';
 
 export interface CalloutProps {
   /** Colour variant. `banner` renders the flat full-width strip. */

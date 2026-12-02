@@ -137,3 +137,33 @@
   }
   .bannerBody { align-self: stretch; }
 }
+
+/* ── Summary variant (ST-292) ─────────────────────────────────────────────
+   The TL;DR block: one column, mono label above the prose, a pink rule on the
+   left, no boxes, so it stays distinct from an info or danger Callout beside it.
+   Body is roman one step up from body text; long TL;DRs (up to 127 words) read
+   badly in italic. Approved vspec: docs/drafts/ST-292/ (local), Phase 0 2026-12-02. */
+.summary {
+  --_callout-accent: var(--st-color-pink);
+  grid-template-columns: 1fr;
+  border-top: 0;
+  border-right: 0;
+  border-bottom: 0;
+  border-left: 3px solid var(--_callout-accent);  /* same width as Blockquote's rule */
+  margin: 0;  /* the page layout owns spacing (Section Layout Contract) */
+}
+
+.summary .labelCol {
+  background: transparent;  /* no label strip: the label sits above the body */
+  border-right: 0;
+  padding: 0 0 var(--st-space-2) var(--st-space-4);
+}
+
+/* Pink on canvas fails text contrast in light; brand text is maroon there and pink in dark (5.47 / 5.99). */
+.summary .label { color: var(--st-color-text-brand); }
+
+.summary .body {
+  background: transparent;
+  padding: 0 0 0 var(--st-space-4);
+  font-size: var(--st-font-size-lg);
+}

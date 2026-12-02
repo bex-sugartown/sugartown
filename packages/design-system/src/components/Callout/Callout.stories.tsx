@@ -26,8 +26,8 @@ const meta: Meta<typeof Callout> = {
   argTypes: {
     variant: {
       control: { type: 'select' },
-      options: ['info', 'tip', 'warn', 'danger', 'banner'],
-      description: 'Colorway — info: pink (default). tip: violet. warn: orange. danger: maroon. banner: full-width strip, no label column.',
+      options: ['info', 'tip', 'warn', 'danger', 'banner', 'summary'],
+      description: 'Colorway — info: pink (default). tip: violet. warn: orange. danger: maroon. banner: full-width strip, no label column. summary: the TL;DR block, one column, left rule, no boxes.',
     },
     title:   { control: 'text', description: 'Bold label shown in the label column (or inline for banner)', defaultValue: 'The Challenge' },
     number:  { control: 'text', description: 'Folio number shown above the title (e.g. § 01)', defaultValue: '§ 01' },
@@ -121,6 +121,33 @@ export const BannerMultiLine: Story = {
   ),
 };
 
+/** Summary — the TL;DR block (ST-292). Short and long text, and below a danger notice as on a legacy node. */
+export const Summary: Story = {
+  render: () => (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '40px' }}>
+      <Callout variant="summary" title="TL;DR" role="region" ariaLabel="TL;DR">
+        <p>Core Web Vitals are not a frontend problem, a CMS problem, or a performance team problem. They are an ecosystem outcome.</p>
+      </Callout>
+      <Callout variant="summary" title="TL;DR" role="region" ariaLabel="TL;DR">
+        <p>
+          The agent was given a simple task: make the MetadataCard’s dark mode look like its sibling, the standard
+          Ledger card. It failed three times in a row, because it trusted that a CSS variable called “card background”
+          would produce a background that looked like a card. Bex opened DevTools each time and read the actual colour
+          value back. The correct fix was available from the start. The agent now checks.
+        </p>
+      </Callout>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '40px' }}>
+        <Callout variant="danger" title="Nomenclature">
+          <p>This node predates the current stack.</p>
+        </Callout>
+        <Callout variant="summary" title="TL;DR" role="region" ariaLabel="TL;DR">
+          <p>A notice callout renders first; the TL;DR follows it.</p>
+        </Callout>
+      </div>
+    </div>
+  ),
+};
+
 /** Snapshot — all colorways for Chromatic VRT. */
 export const Snapshot: Story = {
   name: 'Snapshot (Chromatic)',
@@ -141,6 +168,9 @@ export const Snapshot: Story = {
       </Callout>
       <Callout variant="banner" title="Note">
         <p>Banner — single-row strip, full-width, no label column.</p>
+      </Callout>
+      <Callout variant="summary" title="TL;DR" role="region" ariaLabel="TL;DR">
+        <p>Summary — the TL;DR block: one column, left rule, no boxes.</p>
       </Callout>
     </div>
   ),
