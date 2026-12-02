@@ -32,7 +32,7 @@ Not applicable, no content piece.
 - [x] Stamping port or wrapper so the Function produces copies equal to `stamp.py` output (same sizes, mark from `label-spec.json`, IPTC `digitalSourceType`), with `pnpm validate:ai-provenance` still passing — layer: Sanity Function and tooling
 - [x] Studio confirm step wired to the Function, off by default for non-flagged images, never auto-fires on save without the confirm — layer: Studio
 - [x] Function writes only `provenanceFiles` on the draft, never touches `asset`, `alt`, `caption`, `credit`, `hotspot`, `crop`, `link`, and never publishes — layer: Sanity Function
-- [ ] Test run on one existing AI-generated image: stamp, then diff every other field before and after, then `--verify` the downloaded copy — layer: content (draft only) and tooling
+- [x] Test run on one existing AI-generated image: stamp, then diff every other field before and after, then `--verify` the downloaded copy — layer: content (draft only) and tooling
 - [ ] Backfill of every already-flagged image after the test is approved, with a per-image before/after table — layer: content (draft only)
 - [ ] Docs: update `docs/workflows/ai-image-provenance.md` and `docs/ai/ai-generated-images.md` for the automatic path — layer: docs (Instruction & Rule File Write Gate applies)
 
@@ -78,6 +78,36 @@ Not applicable, no content piece.
 - **Cost:** stamping uses no image generation. The costs are Function runs, file-asset storage for 3 copies per image, and a session to run the backfill.
 - **Rule-file edits:** the two docs in Scope item 8 go through the Instruction & Rule File Write Gate, diff first.
 - **Mechanism rule:** the readers of the output are the site (serves `provenanceFiles`) and `pnpm validate:ai-provenance`; both exist.
+
+## Phase 4 result: deployed, test run on one image
+
+**Deployed 2026-12-02** to a new Blueprint Stack `ST-4npkafiruz` (project `poalmzla`), Function `stamp-ai-image`, from `apps/studio` with `npx sanity blueprints deploy`. The local link lives in `apps/studio/.sanity/blueprint.config.json` (gitignored). The Stack was created with `blueprints init` in a scratch folder so it could not overwrite the committed `sanity.blueprint.ts`.
+
+**Test image:** the hero of article `c1415fdb` ("I Automated the Pipeline", `sections[_key=="hero-1"].backgroundImage`), approved by Bex 2026-12-02. The request was written as the Studio confirm writes it (`stampRequestedAt` on the draft); no draft existed, so the write created one.
+
+Three defects were found and fixed during the run, each redeployed:
+
+| Defect | Seen as | Fix |
+|---|---|---|
+| Function never saw a draft's first edit | creating a draft is a `create` event, and the event list had only `update` | `on: ['create', 'update']` |
+| Function crashed on start | logs: `Cannot find module '/var/task/index.js'` | entry and modules renamed `.mjs` to `.js` (the package is `"type": "module"`); spec JSON imported, not read from disk |
+| A finished request could re-trigger | request time ahead of the server clock; logs showed a second full run | `stampedAt` is never earlier than the request (`finishedAt()`, with a test) |
+
+Final run (request 30 s ahead of the server clock on purpose): one invocation, about 6 s, `stampedAt` equal to the request.
+
+**Field diff** (before: published `wdQd2n1rTMrh6VoQ9RhSKT`; after: the draft), read with `sanity exec` and a raw-perspective client:
+
+| Field on the test image | Result |
+|---|---|
+| `asset`, `alt`, `crop`, `hotspot`, `aiGenerated`, `aiTool`, `_type` | same |
+| `provenanceFiles` | added: 480, 960, 1670 (source is 1670 wide, not upscaled) |
+| `stampRequestedAt`, `stampedAt` | added |
+| every other section, `title`, `seo` | same |
+| published `_rev` / `_updatedAt` | `wdQd2n1rTMrh6VoQ9RhSKT` / `2026-11-22T15:28:37Z`, unchanged: nothing was published |
+
+**Copies:** all three, downloaded from the Sanity file CDN, pass `stamp.py --verify` (`digitalSourceType: true`, `xmpPresent: true`) and carry `AISystemUsed` ChatGPT. Files: `article-twice-the-applications-hero-{480,960,1670}.jpg`. The three runs uploaded byte-identical copies, which Sanity stores under one content-hash file ID each, so the repeats left no orphan files.
+
+The draft with the copies is waiting for Bex to publish in Studio (Human-Publishes Rule).
 
 ## Phase 3 result: Studio confirm step
 

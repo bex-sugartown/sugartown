@@ -11,9 +11,9 @@ import {join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {Resvg} from '@resvg/resvg-wasm'
 import {evaluate, parse} from 'groq-js'
-import {loadAssets} from './assets.mjs'
-import {buildXmp, labelText, markGeometry, renderRendition, renditionWidths} from './stamp-core.mjs'
-import {findPendingImages, run} from './index.mjs'
+import {loadAssets} from './assets.js'
+import {buildXmp, labelText, markGeometry, renderRendition, renditionWidths} from './stamp-core.js'
+import {findPendingImages, finishedAt, run} from './index.js'
 import {buildResolvedSpec, OUT, serialise} from '../../../../scripts/ai-provenance/build-resolved-spec.mjs'
 import {STAMP_FILTER} from '../../sanity.blueprint.ts'
 
@@ -189,4 +189,14 @@ test('the trigger ignores ordinary edits and the Function\'s own write', async (
   ]) {
     assert.ok(!(await matches({_id: 'drafts.x', ...doc})), JSON.stringify(doc))
   }
+})
+
+test('stampedAt is never earlier than the request, so a fast editor clock cannot re-trigger the Function', async () => {
+  assert.equal(finishedAt('2026-12-02T10:29:55.660Z', '2026-12-02T10:30:00.000Z'), '2026-12-02T10:30:00.000Z')
+  assert.equal(finishedAt('2026-12-02T10:31:00.000Z', '2026-12-02T10:30:00.000Z'), '2026-12-02T10:31:00.000Z')
+  const ahead = '2026-12-02T10:30:00.000Z'
+  const client = stubClient({_id: 'drafts.e', sections: [{_key: 's1', backgroundImage: img({stampRequestedAt: ahead})}]})
+  await run({client, imageUrlBuilder: urlBuilder, fetchImpl: fetchPng, documentId: 'drafts.e', now: () => '2026-12-02T10:29:55.660Z'})
+  const after = {_id: 'drafts.e', sections: [{_key: 's1', backgroundImage: img({stampRequestedAt: ahead, stampedAt: client.patches[0].set['sections[_key=="s1"].backgroundImage.stampedAt']})}]}
+  assert.ok(!(await matches(after)), 'its own write must not match the trigger')
 })

@@ -1,9 +1,9 @@
 /**
  * ST-204: the stamping core, ported from scripts/ai-provenance/stamp.py so it can run inside a
  * Sanity Function (Node, no Python, no native packages). stamp.py stays the reference: the parity
- * tests in stamp-core.test.mjs compare this module's output with it.
+ * tests in stamp-core.test.js compare this module's output with it.
  *
- * Pure functions only. Fetching, uploading and patching live in index.mjs.
+ * Pure functions only. Fetching, uploading and patching live in index.js.
  */
 import {inflateSync} from 'node:zlib'
 import {initWasm, Resvg} from '@resvg/resvg-wasm'

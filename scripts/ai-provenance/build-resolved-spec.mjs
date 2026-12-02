@@ -5,7 +5,7 @@
  * The deployed Function cannot read the repo's CSS, so the mark colours are resolved here from the
  * same token files stamp.py reads (stamp.colours(): the theme file's first occurrence wins over
  * tokens.css, var() chains are followed). label-spec.json stays the single source; the resolved file
- * is generated, and stamp-core.test.mjs fails when it is stale.
+ * is generated, and stamp-core.test.js fails when it is stale.
  *
  * Usage: node scripts/ai-provenance/build-resolved-spec.mjs [--check]
  */

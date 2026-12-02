@@ -3,7 +3,7 @@
  *
  * Trigger (sanity.blueprint.ts): a draft update where an image's stampRequestedAt is newer than its
  * stampedAt. For each such image flagged aiGenerated, this makes the sized JPEG copies (baked mark
- * plus IPTC/XMP, stamp-core.mjs), uploads them as file assets, and patches that image on the draft:
+ * plus IPTC/XMP, stamp-core.js), uploads them as file assets, and patches that image on the draft:
  * provenanceFiles and stampedAt set, stampError cleared. On failure it sets stampError and stampedAt.
  *
  * It never writes asset, alt, caption, credit, hotspot, crop or link, never writes a published
@@ -13,12 +13,19 @@
 import {createClient} from '@sanity/client'
 import {createImageUrlBuilder} from '@sanity/image-url'
 import {documentEventHandler} from '@sanity/functions'
-import {loadAssets} from './assets.mjs'
-import {renderRendition, renditionWidths} from './stamp-core.mjs'
+import {loadAssets} from './assets.js'
+import {renderRendition, renditionWidths} from './stamp-core.js'
 
 const API_VERSION = '2025-05-01'
 // Image paths rendered as the social share image: one 1200 x 630 copy (ST-181).
 const SHARE_PATHS = [/^seo\.openGraph\.image$/, /^defaultOgImage$/]
+
+/**
+ * stampedAt is never earlier than the request it answers. The request time comes from the editor's
+ * clock and stampedAt from the Function's; a fast editor clock would otherwise leave a finished
+ * request looking pending and re-trigger the Function (seen in the Phase 4 test, 2026-12-02).
+ */
+export const finishedAt = (now, requestedAt) => (requestedAt && requestedAt > now ? requestedAt : now)
 
 const isPending = (img) => img.stampRequestedAt && (!img.stampedAt || img.stampRequestedAt > img.stampedAt)
 
@@ -88,14 +95,14 @@ export async function run({client, imageUrlBuilder, fetchImpl, documentId, now =
     try {
       const files = await stampImage({client, imageUrlBuilder, fetchImpl}, entry)
       await client.patch(documentId)
-        .set({[`${entry.path}.provenanceFiles`]: files, [`${entry.path}.stampedAt`]: now()})
+        .set({[`${entry.path}.provenanceFiles`]: files, [`${entry.path}.stampedAt`]: finishedAt(now(), entry.image.stampRequestedAt)})
         .unset([`${entry.path}.stampError`])
         .commit()
       results.push({path: entry.path, ok: true, widths: files.map((f) => f.width)})
     } catch (err) {
       const message = String(err?.message || err).slice(0, 200)
       await client.patch(documentId)
-        .set({[`${entry.path}.stampError`]: message, [`${entry.path}.stampedAt`]: now()})
+        .set({[`${entry.path}.stampError`]: message, [`${entry.path}.stampedAt`]: finishedAt(now(), entry.image.stampRequestedAt)})
         .commit()
       results.push({path: entry.path, ok: false, error: message})
     }

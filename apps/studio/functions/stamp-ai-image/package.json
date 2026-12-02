@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "description": "ST-204: Sanity Function that stamps AI-generated images (baked mark + IPTC/XMP) on request",
-  "main": "index.mjs",
+  "main": "index.js",
   "scripts": {
     "test": "node --test"
   },

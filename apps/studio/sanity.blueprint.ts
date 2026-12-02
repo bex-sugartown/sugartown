@@ -33,7 +33,8 @@ export default defineBlueprint({
       timeout: 60,
       memory: 1,
       event: {
-        on: ['update'],
+        // 'create' too: confirming on a published document with no draft creates the draft.
+        on: ['create', 'update'],
         includeDrafts: true,
         filter: STAMP_FILTER,
         projection: '{_id}',
