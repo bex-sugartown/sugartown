@@ -191,7 +191,7 @@ An epic's Background stated "no pattern exists" from a grep, and an earlier ship
 
 - [x] **Publish the 25 migrated drafts only after the code is live** — 2026-12-02: code live (bundle carries the tldr queries), then 21 already-live pieces published on Bex's instruction via `publish_documents`. The 4 never-published drafts (fire alarm, control group, witness, platforms-are-adjacent) stay drafts for their own review. (person-only, Bex in Studio). Published before the deploy, those pages lose their TL;DR, because the old body copy is removed and the live site does not yet render the field. List: `docs/drafts/ST-292/migration-batch-{1..4}.md`.
 - [x] After publishing, open one node, one article and /ai-ethics on sugartown.io — 2026-12-02: all three show the TL;DR region, 0 TL;DR links in On this page, the claude-vs-devtools TL;DR sits below its Nomenclature notice, the old AI Ethics callout is gone: the TL;DR block shows after the metadata card, and "TL;DR" is not in On this page.
-- [ ] View source of one published node: the JSON-LD block carries `abstract` (owed: the prerendered HTML updates at the next Netlify build) (prerender, `c3c5ac18`).
+- [x] View source of one published node: the JSON-LD block carries `abstract` — 2026-12-03, after the `d8971c59` deploy: `curl` of /nodes/claude-vs-devtools-a-cautionary-tale-of-assumed-striping shows `"abstract":"Claude had full access to style.css…"`. (owed: the prerendered HTML updates at the next Netlify build) (prerender, `c3c5ac18`).
 
 ## Related
 
