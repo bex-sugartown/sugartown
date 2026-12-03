@@ -1,7 +1,7 @@
 # Skills Index
 
 **Version:** v1.1
-**Last updated:** 2026-11-27 (generated block)
+**Last updated:** 2026-12-03 (generated block)
 **Owner:** Bex Head
 
 ---
@@ -46,7 +46,6 @@ not the table. `pnpm docs:skills-index --check` fails when it is stale.
 | `st-restart` | `/st-restart` | `skills/` | Check which Sugartown dev servers are running and restart any that are down. |
 | `st-ship` | `/st-ship` | `commands/` | Thin command. Prompt: `docs/ship-prompt.md` |
 | `st-switch` | `/st-switch` | `skills/` | Sync the Sugartown repo across machines (desktop ⇄ laptop). |
-| `st-update-cwv` | `/st-update-cwv` | `skills/` | Run Lighthouse CI against production, update PERF_BACKUP in CwvSnapshot.jsx, show diff summary, offer to commit |
 | `st-write-blog` | `/st-write-blog` | `skills/` | Draft an article (blog post) in a local HTML working draft in docs/drafts/ (Pink Moon, light/dark toggle) where every draft and edit round happens, then sync it to a Sanity draft for final review once Bex approves the ro |
 | `st-write-casestudy` | `/st-write-casestudy` | `skills/` | Draft a portfolio case study in a local HTML working draft in docs/drafts/ (Pink Moon, light/dark toggle) where every draft and edit round happens, then sync it to a Sanity draft for final review once Bex approves the ro |
 | `st-write-node` | `/st-write-node` | `skills/` | Draft a Knowledge Graph node in a local HTML working draft in docs/drafts/ (Pink Moon, light/dark toggle) where every draft and edit round happens, then sync it to a Sanity draft for final review once Bex approves the ro |
