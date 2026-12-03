@@ -10,7 +10,8 @@
  * ─── Resolution order ─────────────────────────────────────────────────────────
  *
  *   autoGenerate === true (or missing/null — missing is treated as true):
- *     title       → `${doc.title} | Sugartown Digital`  (doc.title capped at 40 chars → 60 total)
+ *     title       → buildSeoTitle(doc.title): `${doc.title} | Sugartown Digital` within 60 chars,
+ *                   else the title alone, else cut on a word (seoTitle.js, #306)
  *     description → doc.seo?.description (explicit override even in auto mode)
  *                   ?? doc.excerpt
  *                   ?? extractPlainText(doc.body, 160)
@@ -45,6 +46,7 @@
 
 import { getCanonicalPath } from './routes'
 import { SHARE_IMAGE_FIELDS, HERO_SHARE_IMAGE_PROJECTION, resolveShareImage } from './shareImage.js'
+import { buildSeoTitle } from './seoTitle.js'
 
 // ─── GROQ fragments ───────────────────────────────────────────────────────────
 
@@ -222,23 +224,12 @@ export function resolveSeo(doc, siteSettings) {
   const autoGenerate = docSeo?.autoGenerate !== false
 
   // ── Title ──────────────────────────────────────────────────────────────────
-  const TITLE_SUFFIX = ' | Sugartown Digital'       // 20 chars
-  const MAX_TITLE_LENGTH = 60
-  const MAX_DOC_TITLE = MAX_TITLE_LENGTH - TITLE_SUFFIX.length  // 40 chars
-
   let title
   if (autoGenerate) {
     // Auto mode: resolve the primary display field across doc types.
     // Priority: title (most types) → term (glossaryTerm) → name (taxonomies: tag/category/person/project/tool) → shortName
     const rawTitle = doc?.title ?? doc?.term ?? doc?.name ?? doc?.shortName ?? null
-    if (rawTitle) {
-      const docTitle = rawTitle.length > MAX_DOC_TITLE
-        ? rawTitle.slice(0, MAX_DOC_TITLE - 1).trimEnd() + '…'
-        : rawTitle
-      title = `${docTitle}${TITLE_SUFFIX}`
-    } else {
-      title = null
-    }
+    title = buildSeoTitle(rawTitle)
   } else {
     // Manual override mode: use the exact seo.title value
     title = docSeo?.title || null

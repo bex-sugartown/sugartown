@@ -38,6 +38,7 @@ import { getCanonicalPath, ARCHIVE_PATHS, TAXONOMY_BASE_PATHS } from '../src/lib
 import { SHARE_IMAGE_FIELDS, HERO_SHARE_IMAGE_PROJECTION, resolveShareImage, shareImageTags } from '../src/lib/shareImage.js'
 import { MIN_INDEXABLE_ITEMS } from '../src/lib/indexability.js'
 import { withTldr } from '../src/lib/tldr.js'
+import { buildSeoTitle } from '../src/lib/seoTitle.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const DIST = resolve(__dirname, '../dist')
@@ -276,7 +277,7 @@ function buildHtml({ title, description, canonicalUrl, share, bodyHtml, assets, 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${safeTitle} — Sugartown</title>
+  <title>${escHtml(buildSeoTitle(title) || 'Sugartown Digital')}</title>
   <meta name="description" content="${safeDesc}" />${robots ? `\n  <meta name="robots" content="${escAttr(robots)}" />` : ''}
   <link rel="canonical" href="${safeUrl}" />
   <meta property="og:type" content="${ogType}" />
