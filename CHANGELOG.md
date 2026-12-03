@@ -12,6 +12,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #309: /platform stats are measured, dated and scoped: speed tiles show lab LCP, CLS and TBT from the daily Lighthouse run instead of invented estimates, Desktop no longer borrows mobile scores, vulnerabilities count the site's production dependencies (30, was 428 for the whole monorepo), epics shipped counts epics only (119), the release diagram shows 5 gates, and both stat rows carry a measured date; `/st-update-cwv` retired. (smoke 86 passed; unit 34 pass; Visual QA approved; Chromatic pending)
 - #307: wide tables anywhere on the site can be scrolled by keyboard (the table becomes a named, focusable region only while it overflows), and retired rows in the component registry use muted grey text instead of a fade that failed contrast; the registry joins the axe routes. (smoke 86 passed; axe registry 0 violations light and dark; Chromatic pending)
 - #272: the governance roadmap can be scrolled by keyboard (a focusable, named region with a focus ring), and registry schema-object links use the text-safe brand colour; the axe allowlist is now empty. (axe passes both themes; keyboard PageDown scrolls 464px; smoke 84 passed; Chromatic pending)
 - #271: /platform/governance passes colour contrast in both themes: its links and active sidebar label use the text-safe brand colour, dark tables and speed tiles no longer stack their translucent surface, and the light "Good" badge is darker. (axe 0 nodes light and dark, was 19 and 25; smoke 84 passed; Chromatic pending)
