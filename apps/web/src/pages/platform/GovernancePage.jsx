@@ -278,7 +278,14 @@ export default function GovernancePage() {
                   <a href="https://github.com/users/bex-sugartown/projects/1" target="_blank" rel="noreferrer">GitHub ↗</a>.
                 </Callout>
               )}
-              <div ref={roadmapRef} className={styles.roadmapScroll}>
+              {/* Focusable so keyboard users can scroll it (#272, axe scrollable-region-focusable). */}
+              <div
+                ref={roadmapRef}
+                className={styles.roadmapScroll}
+                role="region"
+                aria-label="Roadmap epics"
+                tabIndex={0}
+              >
                 {inProgress.length > 0
                   ? <RoadmapLane label="In progress" epics={inProgress} />
                   : <p className={styles.empty}>No epics currently in progress.</p>

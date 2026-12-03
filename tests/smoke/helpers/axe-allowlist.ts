@@ -17,8 +17,4 @@ export type AxeAllowEntry = {
 }
 
 export const AXE_ALLOWLIST: AxeAllowEntry[] = [
-  // /platform/governance, recorded 2026-11-26 when #189 added it.
-  // #272: the roadmap scroll region is not keyboard focusable (1 node, both themes).
-  { rule: 'scrollable-region-focusable', route: '/platform/governance', theme: 'light', date: '2026-11-26', issue: '#272', maxNodes: 1 },
-  { rule: 'scrollable-region-focusable', route: '/platform/governance', theme: 'dark', date: '2026-11-26', issue: '#272', maxNodes: 1 },
 ]
