@@ -43,10 +43,19 @@ jobs:
       - name: Install Lighthouse CI
         run: pnpm add -g @lhci/cli
 
-      - name: Run Lighthouse CI
-        run: |
-          lhci collect --config=lighthouserc.cjs --settings.formFactor=mobile --settings.screenEmulation.mobile=true --settings.throttlingMethod=simulate --settings.throttling.rttMs=150 --settings.throttling.throughputKbps=1638.4
-          lhci collect --config=lighthouserc.cjs --settings.preset=desktop
+      # #309: one step per form factor. As a single step, a mobile failure (one 404 URL)
+      # exited the shell before the desktop line ran, and continue-on-error hid it:
+      # desktop data stopped on 2026-11-23 and nobody saw.
+      - name: Run Lighthouse CI (mobile)
+        id: lhci_mobile
+        run: lhci collect --config=lighthouserc.cjs --settings.formFactor=mobile --settings.screenEmulation.mobile=true --settings.throttlingMethod=simulate --settings.throttling.rttMs=150 --settings.throttling.throughputKbps=1638.4
+        env:
+          LHCI_ORIGIN: https://sugartown.io
+        continue-on-error: true  # Lighthouse flakiness should not block stats commit
+
+      - name: Run Lighthouse CI (desktop)
+        id: lhci_desktop
+        run: lhci collect --config=lighthouserc.cjs --settings.preset=desktop
         env:
           LHCI_ORIGIN: https://sugartown.io
         continue-on-error: true  # Lighthouse flakiness should not block stats commit
@@ -109,3 +118,11 @@ jobs:
       - name: Assert Lighthouse accessibility score
         if: always()
         run: lhci assert --config=lighthouserc.cjs
+
+      # #309: make a failed collect visible. It runs after the stats commit, so the
+      # page keeps whatever data did arrive, but the run goes red.
+      - name: Fail if a Lighthouse collect failed
+        if: always() && (steps.lhci_mobile.outcome == 'failure' || steps.lhci_desktop.outcome == 'failure')
+        run: |
+          echo "::error::Lighthouse collect failed (mobile: ${{ steps.lhci_mobile.outcome }}, desktop: ${{ steps.lhci_desktop.outcome }}). Check lighthouserc.cjs URLs return 200."
+          exit 1

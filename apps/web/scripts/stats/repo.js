@@ -22,7 +22,9 @@ export function collectRepo() {
 
   let epicsShipped = 0
   try {
-    epicsShipped = readdirSync(SHIPPED_DIR).filter(f => /\.md$/.test(f)).length
+    // #309: epic docs only (SUG-N / ST-N). Any .md counted a non-epic
+    // (AOP-0-governance-probe-backlog.md) as a shipped epic.
+    epicsShipped = readdirSync(SHIPPED_DIR).filter(f => /^(SUG|ST)-\d+.*\.md$/.test(f)).length
   } catch { /* empty */ }
 
   return { commits, epicsShipped }

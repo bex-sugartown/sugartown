@@ -12,6 +12,7 @@ import { useSanityList } from '../../lib/useSanityDoc'
 import { releaseNoteSlugsQuery } from '../../lib/queries'
 import { useReleaseNoteHref } from '../../lib/useReleaseNoteHref'
 import stats from '../../generated/stats.json'
+import { formatMeasuredDate, statsMeasuredAt } from '../../lib/stats'
 import styles from './PlatformHubPage.module.css'
 import pageSectionStyles from '../../components/PageSections.module.css'
 
@@ -62,6 +63,7 @@ const byPriority = (a, b) =>
 
 const roadmap    = stats.githubRoadmap ?? {}
 const inProgress = roadmap.inProgress ?? []
+const measuredLabel = formatMeasuredDate(statsMeasuredAt(['security', 'githubRoadmap']))
 
 const allBacklog = roadmap.backlog ?? []
 const todo    = allBacklog.filter(e => e.status === 'Todo').sort(byPriority)
@@ -120,7 +122,7 @@ const ARTIFACTS = [
   {
     eyebrow: 'Prompt',
     title: 'Release Assistant',
-    body: 'Structured prompt for running the mini-release sequence — CHANGELOG stub, version bump, and ship doc.',
+    body: 'Structured prompt for cutting a release: five gates from the CHANGELOG entry to the version bump, then the tag and a draft release note.',
     href: 'https://github.com/bex-sugartown/sugartown/blob/main/docs/workflows/release-assistant-prompt.md',
   },
 ]
@@ -135,11 +137,12 @@ const RELEASE_DIAGRAM = {
     C -->|"Gate 2"| D["CHANGELOG\\nEntry"]
     D -->|"Gate 3"| E["Release\\nNotes"]
     E -->|"Gate 4"| F["Commit +\\nVersion"]
-    F -->|"Gate 5"| G["Backlog\\nReconcile"]
-    G -->|"Gate 6"| H["Backlog\\nWrite"]
-    H -->|"Gate 7"| I["Backlog\\nCommit"]`,
+    F -->|"Gate 5"| G["Tag\\nRelease"]
+    G --> H["Sanity\\nDraft"]`,
   width: 'wide',
-  caption: 'Release process — 7 gates',
+  // #309: 5 gates. Backlog gates 6–7 retired with the backlog file, 2026-08-05.
+  // Tag (Step 3D) and Sanity draft (Step 3E) run after Gate 5 with no gate of their own.
+  caption: 'Release process — 5 gates',
 }
 
 // ── Workflow lifecycle diagram (SUG-244) ──────────────────
@@ -173,7 +176,7 @@ const WORKFLOW_DOCS = [
   { phase: 'Design', docLabel: 'CLAUDE.md §Phase 0 + Design Handoff Template', docHref: `${GH}docs/conventions/design-handoff-template.md`, outputLabel: 'Vspec (drafts/ → shipped/ copy)', outputHref: null },
   { phase: 'Implementation', docLabel: 'CLAUDE.md conventions', docHref: `${GH}CLAUDE.md`, outputLabel: 'Commits, Storybook stories', outputHref: null },
   { phase: 'Verification', docLabel: 'VQA Workflow + CLAUDE.md §Visual Verification', docHref: `${GH}docs/conventions/vqa-workflow.md`, outputLabel: 'VQA table, Chromatic build', outputHref: null },
-  { phase: 'Close-out', docLabel: 'CLAUDE.md §Session Discipline', docHref: `${GH}CLAUDE.md`, outputLabel: 'Shipped epic doc, mini-release commit', outputHref: null },
+  { phase: 'Close-out', docLabel: 'CLAUDE.md §Session Discipline', docHref: `${GH}CLAUDE.md`, outputLabel: 'Shipped epic doc, CHANGELOG [Unreleased] line', outputHref: null },
   { phase: 'Release', docLabel: 'Release Assistant', docHref: `${GH}docs/workflows/release-assistant-prompt.md`, outputLabel: 'CHANGELOG', outputHref: TRUST_LINKS.changelog },
   { phase: 'Feedback', docLabel: 'Feedback Loop', docHref: `${GH}docs/conventions/feedback-loop.md`, outputLabel: 'Evidence digest (dated block)', outputHref: `${GH}docs/reports/evidence-digest.md` },
 ]
@@ -203,7 +206,8 @@ const toWorkflowDocRow = (r) => ({
 
 function RoadmapLane({ label, epics }) {
   const rows = epics.map((r) => toRoadmapRow(r, styles.issueId, styles.statusCell, styles.labelChips))
-  const captionMeta = epics.length ? `${epics.length} ${epics.length === 1 ? 'epic' : 'epics'}` : undefined
+  // #309: the lanes hold every open issue (bugs, articles, chores), not only epics.
+  const captionMeta = epics.length ? `${epics.length} ${epics.length === 1 ? 'issue' : 'issues'}` : undefined
   return (
     <TableWrap caption={label} captionMeta={captionMeta}>
       <Table tone="subdued" zebra={false} columns={ROADMAP_COLUMNS} rows={rows} />
@@ -228,8 +232,11 @@ export default function GovernancePage() {
       />
       <div className={styles.hub}>
 
-        <Grid spacing="0" accentTop accentColor="ink" columns={4} tabletColumns={2} className={styles.statsSection}>
-          <StatCard label="In flight"       value={inProgress.length || '—'} href="https://github.com/users/bex-sugartown/projects/1" />
+        {/* #309: the grid keeps no margin of its own; the wrapper carries .statsSection
+            so the measured line sits directly under the row. */}
+        <div className={styles.statsSection}>
+        <Grid spacing="0" accentTop accentColor="ink" columns={4} tabletColumns={2}>
+          <StatCard label="In flight"       value={noData ? '—' : inProgress.length} href="https://github.com/users/bex-sugartown/projects/1" />
           <StatCard label="Current release" value={stats.release?.current?.version ?? '—'} href={currentReleaseHref} />
           <StatCard label="Epics shipped"   value={stats.repo?.epicsShipped ?? '—'} href={TRUST_LINKS.commits} />
           {/* Derived from `pnpm audit` via apps/web/scripts/stats/security.js, not
@@ -238,6 +245,8 @@ export default function GovernancePage() {
               and nothing failed when it stopped being true. */}
           <StatCard label="Vulnerabilities" value={stats.security?.vulnerabilities?.total ?? '—'} href={TRUST_LINKS.security} />
         </Grid>
+        {measuredLabel && <p className={styles.sectionLede}>Measured {measuredLabel} · vulnerabilities in the site&apos;s production dependencies</p>}
+        </div>
 
         <section id="recent-releases" className={styles.section}>
           <SectionLabel
@@ -259,8 +268,8 @@ export default function GovernancePage() {
             level="h3"
             number="§02"
             name="ROADMAP"
-            title="GitHub epics, in flight and on deck"
-            kicker={noData ? '—' : `${inProgress.length + todo.length + backlog.length} epics`}
+            title="GitHub issues, in flight and on deck"
+            kicker={noData ? '—' : `${inProgress.length + todo.length + backlog.length} open issues`}
           />
 
           {noData && (
@@ -283,12 +292,12 @@ export default function GovernancePage() {
                 ref={roadmapRef}
                 className={styles.roadmapScroll}
                 role="region"
-                aria-label="Roadmap epics"
+                aria-label="Roadmap issues"
                 tabIndex={0}
               >
                 {inProgress.length > 0
                   ? <RoadmapLane label="In progress" epics={inProgress} />
-                  : <p className={styles.empty}>No epics currently in progress.</p>
+                  : <p className={styles.empty}>No issues in progress at the last measurement.</p>
                 }
 
                 {todo.length > 0 && <RoadmapLane label="To do" epics={todo} />}
@@ -323,8 +332,8 @@ export default function GovernancePage() {
             level="h3"
             number="§04"
             name="SITE PERFORMANCE"
-            title="Lighthouse + Core Web Vitals"
-            kicker="Live data"
+            title="Lighthouse lab scores and vitals"
+            kicker="Lab · measured daily"
           />
           <CwvSnapshot section={{ cwvUrl: 'https://sugartown.io/' }} />
         </section>

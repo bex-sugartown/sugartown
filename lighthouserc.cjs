@@ -22,9 +22,11 @@ const URLS = [
   `${ORIGIN}/knowledge-graph`,
   `${ORIGIN}/platform`,
   `${ORIGIN}/about`,
-  // Representative detail pages (slugs must exist in production)
-  `${ORIGIN}/articles/test-preview-post`,
-  `${ORIGIN}/nodes/test-node`,
+  // Representative detail pages. Slugs must exist in production: one 404 fails the
+  // whole lhci collect for that form factor (#309: test-preview-post and test-node
+  // 404ed from 2026-11-23, and desktop data stopped). Taken from sitemap.xml 2026-12-03.
+  `${ORIGIN}/articles/sanity-table-authoring-ux`,
+  `${ORIGIN}/nodes/post-mortems-as-system-upgrades`,
 ]
 
 const ASSERT = {

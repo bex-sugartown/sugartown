@@ -39,6 +39,30 @@ export function getRepoStats() {
   return stats.repo ?? { commits: 0, epicsShipped: 0 }
 }
 
+/**
+ * Format a stat's measurement date for display, e.g. "3 Dec 2026" (#309).
+ * Every published stat carries its measurement date (CLAUDE.md §Technical diagram
+ * red-pen gate, published governance statistics). Returns null for a missing date.
+ */
+export function formatMeasuredDate(iso) {
+  if (!iso) return null
+  const d = new Date(iso)
+  if (Number.isNaN(d.getTime())) return null
+  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+}
+
+/**
+ * The measurement date for a row of stats: the oldest date among the sources the
+ * row draws on, so the caption never claims a number is newer than it is (#309).
+ * Sources without their own date (release, repo) are measured at build: generatedAt.
+ */
+export function statsMeasuredAt(namespaces = ['security', 'githubRoadmap']) {
+  const dates = [stats.generatedAt, ...namespaces.map((ns) => stats[ns]?.fetchedAt)]
+    .filter(Boolean)
+    .sort()
+  return dates[0] ?? null
+}
+
 // ── Interpolator ─────────────────────────────────────────────────────────────
 
 /**

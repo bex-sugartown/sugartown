@@ -10,10 +10,11 @@
  * Output shape (SUG-100: per-form-factor split):
  * {
  *   generatedAt: "2026-04-22T...",
+ *   fetchedAt:   latest Lighthouse fetchTime across runs (#309), or null,
  *   runs: {
  *     "https://sugartown.io/": {
  *       // Flat (single-form-factor, backward compat):
- *       url, lcp, cls, inp, performance, accessibility, seo, rating,
+ *       url, lcp, cls, inp, tbt, fetchTime, performance, accessibility, seo, rating,
  *       // Per-form-factor (present when both presets ran):
  *       mobile:  { lcp, cls, inp, performance, accessibility, seo, bestPractices, rating } | null,
  *       desktop: { lcp, cls, inp, performance, accessibility, seo, bestPractices, rating } | null,
@@ -63,6 +64,8 @@ function extractRunData(url, result) {
   const lcp = audits['largest-contentful-paint']?.numericValue ?? null
   const cls = audits['cumulative-layout-shift']?.numericValue ?? null
   const inp = audits['interaction-to-next-paint']?.numericValue ?? null
+  // #309: TBT is Lighthouse's lab stand-in for INP (INP needs a real interaction).
+  const tbt = audits['total-blocking-time']?.numericValue ?? null
   const perfScore = cats.performance?.score != null ? Math.round(cats.performance.score * 100) : null
 
   return {
@@ -70,6 +73,8 @@ function extractRunData(url, result) {
     lcp: lcp != null ? Math.round(lcp) : null,
     cls: cls != null ? Math.round(cls * 1000) / 1000 : null,
     inp: inp != null ? Math.round(inp) : null,
+    tbt: tbt != null ? Math.round(tbt) : null,
+    fetchTime: result.fetchTime ?? null,
     performance:   perfScore,
     accessibility: cats.accessibility?.score != null ? Math.round(cats.accessibility.score * 100) : null,
     bestPractices: cats['best-practices']?.score != null ? Math.round(cats['best-practices'].score * 100) : null,
@@ -138,7 +143,7 @@ export function collectPerf() {
     if (!run.mobile && run.desktop && run.performance != null) {
       runs[url].mobile = {
         url: run.url,
-        lcp: run.lcp, cls: run.cls, inp: run.inp,
+        lcp: run.lcp, cls: run.cls, inp: run.inp, tbt: run.tbt, fetchTime: run.fetchTime,
         performance:   run.performance,
         accessibility: run.accessibility,
         bestPractices: run.bestPractices,
@@ -148,9 +153,15 @@ export function collectPerf() {
     }
   }
 
+  // #309: the measurement date is when Lighthouse ran, not when this collector ran.
+  const fetchTimes = Object.values(runs)
+    .flatMap(r => [r.fetchTime, r.mobile?.fetchTime, r.desktop?.fetchTime])
+    .filter(Boolean)
+    .sort()
   return {
     stale: false,
     generatedAt: new Date().toISOString(),
+    fetchedAt: fetchTimes.at(-1) ?? null,
     runs,
   }
 }

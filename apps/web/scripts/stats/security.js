@@ -39,10 +39,22 @@
  * own bound, it falls back to `stats.last-good.json` and refreshes the next
  * scheduled run — no worse than any other transient collector failure.
  *
+ * Scope (#309): the published number is what the website ships. It runs
+ * `pnpm audit --prod` and counts distinct advisories with at least one path
+ * through `apps/web` (paths start `apps__web>`). The whole-monorepo figure
+ * (428 on 2026-12-03, mostly Studio, the Contentful POC and Storybook tooling)
+ * measured dev tooling the site never ships, and is kept only as
+ * `monorepoTotal` for reference.
+ *
+ * Netlify does not re-run the audit (#309): it reads the daily CI measurement
+ * from stats.last-good.json, so local, CI and production show one number.
+ *
  * Output shape:
  * {
  *   fetchedAt: "2026-04-22T...",
- *   vulnerabilities: { total: 0, critical: 0, high: 0, moderate: 0, low: 0, info: 0 }
+ *   scope: "apps/web production dependencies",
+ *   vulnerabilities: { total, critical, high, moderate, low, info },  // site scope
+ *   monorepoTotal: 0,  // pnpm audit --prod metadata total, whole workspace
  * }
  */
 
@@ -57,7 +69,7 @@ const AUDIT_TIMEOUT_MS = process.env.CI ? AUDIT_TIMEOUT_MS_CI : AUDIT_TIMEOUT_MS
 /** Run `pnpm audit --json`, killing the whole process group if it outlives AUDIT_TIMEOUT_MS. */
 function runAuditBounded() {
   return new Promise((resolvePromise) => {
-    const child = spawn('pnpm', ['audit', '--json'], {
+    const child = spawn('pnpm', ['audit', '--prod', '--json'], {
       cwd: MONOREPO_ROOT,
       stdio: ['ignore', 'pipe', 'ignore'],
       detached: true,
@@ -101,71 +113,51 @@ function runAuditBounded() {
 }
 
 export async function collectSecurity() {
+  if (process.env.NETLIFY) {
+    return { stale: true, error: 'skipped on Netlify: the daily CI measurement is used (#309)' }
+  }
   const { timedOut, stdout: raw } = await runAuditBounded()
   if (timedOut) {
     return {
       stale: true,
-      error: `pnpm audit --json did not complete within ${AUDIT_TIMEOUT_MS}ms`,
+      error: `pnpm audit --prod --json did not complete within ${AUDIT_TIMEOUT_MS}ms`,
     }
   }
 
+  return { fetchedAt: new Date().toISOString(), ...parseAudit(raw) }
+}
+
+export const SITE_SCOPE = 'apps/web production dependencies'
+const SITE_PATH_PREFIX = 'apps__web>'
+
+/**
+ * Parse `pnpm audit --prod --json` output (pnpm v9: one JSON object, see below).
+ * Exported so a saved audit file can be re-parsed without re-running the audit.
+ *
+ * pnpm v9+ (confirmed live 2026-08-21 against pnpm 9.1.0): the ENTIRE output is
+ * one pretty-printed multi-line JSON object, not NDJSON. An earlier per-line parse
+ * silently reported zero for months.
+ */
+export function parseAudit(raw) {
   const counts = { total: 0, critical: 0, high: 0, moderate: 0, low: 0, info: 0 }
-
-  // pnpm v9+ (confirmed live 2026-08-21 against pnpm 9.1.0): the ENTIRE output
-  // is one pretty-printed multi-line JSON object, not NDJSON — every prior
-  // per-line JSON.parse below threw on the first non-trivial line and the
-  // surrounding try/catch swallowed it, so this collector has been silently
-  // reporting zero vulnerabilities regardless of the real count. Measured
-  // real count on this repo: 211 (1 critical, 89 high, 103 moderate, 18 low).
-  // Try the whole-output parse first; it's the actually-installed version's
-  // real shape, not a documented-but-unverified one.
+  let whole
   try {
-    const whole = JSON.parse(raw)
-    if (whole.metadata?.vulnerabilities) {
-      const v = whole.metadata.vulnerabilities
-      Object.assign(counts, {
-        critical: v.critical ?? 0,
-        high:     v.high ?? 0,
-        moderate: v.moderate ?? 0,
-        low:      v.low ?? 0,
-        info:     v.info ?? 0,
-      })
-      counts.total = counts.critical + counts.high + counts.moderate + counts.low + counts.info
-      return { fetchedAt: new Date().toISOString(), vulnerabilities: counts }
-    }
-  } catch { /* not a single JSON object — fall through to the NDJSON path below */ }
-
-  try {
-    // pnpm v8 NDJSON format: one JSON object per line — kept as a fallback in
-    // case an older pnpm ever produces this shape again, not verified live.
-    for (const line of raw.split('\n')) {
-      const trimmed = line.trim()
-      if (!trimmed) continue
-      const obj = JSON.parse(trimmed)
-      if (obj.type === 'auditAdvisory' && obj.data?.advisory?.severity) {
-        const sev = obj.data.advisory.severity.toLowerCase()
-        if (sev in counts) {
-          counts[sev]++
-          counts.total++
-        }
-      }
-      if (obj.metadata?.vulnerabilities) {
-        const v = obj.metadata.vulnerabilities
-        Object.assign(counts, {
-          critical: v.critical ?? 0,
-          high:     v.high ?? 0,
-          moderate: v.moderate ?? 0,
-          low:      v.low ?? 0,
-          info:     v.info ?? 0,
-        })
-        counts.total = counts.critical + counts.high + counts.moderate + counts.low + counts.info
-        break
-      }
-    }
-  } catch { /* empty */ }
-
-  return {
-    fetchedAt: new Date().toISOString(),
-    vulnerabilities: counts,
+    whole = JSON.parse(raw)
+  } catch {
+    throw new Error('pnpm audit output was not a single JSON object')
   }
+  for (const adv of Object.values(whole.advisories ?? {})) {
+    const reachesSite = (adv.findings ?? []).some((f) =>
+      (f.paths ?? []).some((p) => p.startsWith(SITE_PATH_PREFIX)))
+    if (!reachesSite) continue
+    const sev = String(adv.severity ?? '').toLowerCase()
+    if (sev in counts) {
+      counts[sev]++
+      counts.total++
+    }
+  }
+  const m = whole.metadata?.vulnerabilities ?? {}
+  const monorepoTotal = ['critical', 'high', 'moderate', 'low', 'info']
+    .reduce((sum, k) => sum + (m[k] ?? 0), 0)
+  return { scope: SITE_SCOPE, vulnerabilities: counts, monorepoTotal }
 }

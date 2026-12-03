@@ -225,15 +225,17 @@
     "reason": "no-data"
   },
   "security": {
-    "fetchedAt": "2026-12-03T06:13:01.708Z",
+    "fetchedAt": "2026-12-03T16:28:58.124Z",
+    "scope": "apps/web production dependencies",
     "vulnerabilities": {
-      "total": 428,
-      "critical": 13,
-      "high": 172,
-      "moderate": 205,
-      "low": 38,
+      "total": 30,
+      "critical": 0,
+      "high": 10,
+      "moderate": 17,
+      "low": 3,
       "info": 0
-    }
+    },
+    "monorepoTotal": 382
   },
   "github": {
     "fetchedAt": "2026-12-03T06:13:02.730Z",

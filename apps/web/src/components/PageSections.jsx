@@ -13,6 +13,7 @@ import { aiLabelProps, aiMediaProps } from '../lib/provenance'
 import { heroImageUrl } from '../lib/heroImage'
 import StatCard from './StatCard'
 import stats from '../generated/stats.json'
+import { formatMeasuredDate, statsMeasuredAt } from '../lib/stats'
 import { TRUST_LINKS, getCanonicalPath } from '../lib/routes'
 import RichText from './RichText'
 import CardBuilderSection from './CardBuilderSection'
@@ -180,23 +181,28 @@ function StatRail() {
     { value: `v${stats.release?.current?.version ?? '—'}`, label: 'Current release', href: currentReleaseHref },
     { value: stats.repo?.epicsShipped ?? '—',              label: 'Epics shipped',   href: TRUST_LINKS.changelog },
     { value: stats.repo?.commits ?? '—',                   label: 'Commits',          href: TRUST_LINKS.commits },
-    { value: stats.security?.vulnerabilities?.total ?? 0,  label: 'Vulnerabilities',  href: TRUST_LINKS.security },
+    { value: stats.security?.vulnerabilities?.total ?? '—', label: 'Vulnerabilities',  href: TRUST_LINKS.security },
   ]
+  const measured = formatMeasuredDate(statsMeasuredAt(['security']))
   return (
-    <div className={styles.heroStatRail}>
-      {items.map(({ value, label, href }) => {
-        const { isExternal, linkProps } = getLinkProps(href)
-        const content = (
-          <>
-            <span className={styles.heroStatValue}>{value}</span>
-            <span className={styles.heroStatLabel}>{label}</span>
-          </>
-        )
-        return isExternal
-          ? <a key={label} className={styles.heroStatItem} {...linkProps}>{content}</a>
-          : <Link key={label} to={href} className={styles.heroStatItem}>{content}</Link>
-      })}
-    </div>
+    <>
+      <div className={styles.heroStatRail}>
+        {items.map(({ value, label, href }) => {
+          const { isExternal, linkProps } = getLinkProps(href)
+          const content = (
+            <>
+              <span className={styles.heroStatValue}>{value}</span>
+              <span className={styles.heroStatLabel}>{label}</span>
+            </>
+          )
+          return isExternal
+            ? <a key={label} className={styles.heroStatItem} {...linkProps}>{content}</a>
+            : <Link key={label} to={href} className={styles.heroStatItem}>{content}</Link>
+        })}
+      </div>
+      {/* #309: every published stat carries its measurement date. Reuses .heroMeta. */}
+      {measured && <p className={styles.heroMeta}>Measured {measured} · vulnerabilities in the site&apos;s production dependencies</p>}
+    </>
   )
 }
 

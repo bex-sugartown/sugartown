@@ -136,7 +136,7 @@ function buildDigest(stats) {
   const ci = ciLiveness()
 
   const sentences = [
-    `Homepage Lighthouse performance held at ${performanceScore} (desktop) with ${vulnerabilities} known dependency vulnerabilit${vulnTotal === 1 ? 'y' : 'ies'}.`,
+    `Homepage Lighthouse performance held at ${performanceScore} (desktop) with ${vulnerabilities} known vulnerabilit${vulnTotal === 1 ? 'y' : 'ies'} in the site's production dependencies.`,
     `${contentDocs} published documents across article, node, case study, and page types; the GitHub backlog holds ${backlogSize} open item${backlogSize === 1 ? '' : 's'} not yet started.`,
     `${cruxNote} Source: stats.json generated ${statsDate}.`,
     ci.sentence,
@@ -146,7 +146,7 @@ function buildDigest(stats) {
     date: OVERRIDE_DATE ?? today(),
     lines: [
       `- **Performance:** ${performanceScore} (homepage, desktop Lighthouse)`,
-      `- **Security:** ${vulnerabilities} known vulnerabilit${vulnTotal === 1 ? 'y' : 'ies'}`,
+      `- **Security:** ${vulnerabilities} known vulnerabilit${vulnTotal === 1 ? 'y' : 'ies'} (apps/web production dependencies)`,
       `- **Content:** ${contentDocs} published documents (article + node + caseStudy + page)`,
       `- **Backlog:** ${backlogSize} open GitHub items`,
       ci.line,

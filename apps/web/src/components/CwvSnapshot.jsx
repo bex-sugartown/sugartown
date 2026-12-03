@@ -2,59 +2,36 @@
  * CwvSnapshot — CWV Snapshot report block for TrustReportSection (SUG-100).
  *
  * Renders 4 Lighthouse score rings (Performance / Accessibility / Best Practices / SEO)
- * and 3 CWV metric tiles (LCP / CLS / INP) with a mobile/desktop form-factor toggle.
+ * and 3 lab vitals tiles (LCP / CLS / TBT) with a mobile/desktop form-factor toggle.
  *
- * Data sources:
- *   stats.perf.runs[cwvUrl]          — Lighthouse lab data (per URL)
- *   stats.crux                       — Chrome UX Report field data (origin-level)
+ * Data source: stats.perf.runs[cwvUrl], Lighthouse lab data from the daily stats run
+ * (.github/workflows/stats.yml). perf.js slots the two passes by form factor.
  *
- * LHCI runs two passes (mobile + desktop) — perf.js slots them by configSettings.formFactor.
- * CrUX data remains origin-level (no per-form-factor split) — future extension noted.
- *
- * Handles gracefully: stale perf data, unavailable CrUX, missing cwvUrl fallback.
+ * #309: no hard-coded fallbacks. A May 2026 snapshot (PERF_BACKUP) and an invented
+ * CrUX baseline (CRUX_BACKUP) used to render whenever real data was missing, under a
+ * "Live data" label. CrUX has returned no-data for this origin every day since May
+ * (too little traffic), so the tiles now show lab vitals. INP needs a real interaction,
+ * so TBT stands in for it in the lab. A missing form factor shows DataUnavailable,
+ * never the other form factor's numbers.
  */
 import { useState } from 'react'
 import stats from '../generated/stats.json'
+import { formatMeasuredDate } from '../lib/stats'
 import { ScoreRing, SegmentedControl, Grid } from '@sugartown/design-system'
 import styles from './CwvSnapshot.module.css'
-
-// Static backup data — manual Lighthouse run 2026-05-15 (sugartown.io homepage).
-// CLS is higher in real browser due to Google Fonts layout shift (headless omits fonts).
-// INP null: cannot be measured in lab Lighthouse (interaction metric requires real user).
-const PERF_BACKUP = {
-  stale: false,
-  runs: {
-    'https://sugartown.io/': {
-      performance: 61, accessibility: 93, bestPractices: 96, seo: 100,
-      lcp: 6500, cls: 0.244, inp: null, rating: 'poor',
-      mobile:  { performance: 61, accessibility: 93, bestPractices: 96, seo: 100, lcp: 6500, cls: 0.244, inp: null, rating: 'poor' },
-      desktop: { performance: 81, accessibility: 96, bestPractices: 100, seo: 100, lcp: 1400, cls: 0.282, inp: null, rating: 'good' },
-    },
-  },
-}
-
-// CrUX backup — estimated pre-launch baseline. Used when CrUX has no-data (insufficient
-// real-user traffic for origin). Marked with reason:'backup' so UI can label it as estimated.
-const CRUX_BACKUP = {
-  available: true,
-  reason: 'backup',
-  lcp: { p75: 2800, rating: 'needs-improvement' },
-  cls: { p75: 0.08, rating: 'good' },
-  inp: { p75: 210,  rating: 'needs-improvement' },
-  mobile:  { lcp: { p75: 3200, rating: 'needs-improvement' }, cls: { p75: 0.10, rating: 'good' }, inp: { p75: 260, rating: 'needs-improvement' } },
-  desktop: { lcp: { p75: 1900, rating: 'good' },              cls: { p75: 0.04, rating: 'good' }, inp: { p75: 160, rating: 'good' } },
-}
 
 const FORM_FACTOR_OPTIONS = [
   { label: 'Mobile', value: 'mobile' },
   { label: 'Desktop', value: 'desktop' },
 ]
+const FORM_FACTOR_OPTIONS_BY_VALUE = Object.fromEntries(FORM_FACTOR_OPTIONS.map((o) => [o.value, o]))
 
-// CrUX thresholds for badge display
+// Badge thresholds. LCP/CLS: web.dev Core Web Vitals. TBT: Lighthouse scoring
+// (good <= 200ms, poor > 600ms).
 const CWV_THRESHOLDS = {
   lcp: { good: 2500, poor: 4000, unit: 'ms', label: 'LCP', desc: 'Largest Contentful Paint' },
   cls: { good: 0.1,  poor: 0.25, unit: '',   label: 'CLS', desc: 'Cumulative Layout Shift' },
-  inp: { good: 200,  poor: 500,  unit: 'ms', label: 'INP', desc: 'Interaction to Next Paint' },
+  tbt: { good: 200,  poor: 600,  unit: 'ms', label: 'TBT', desc: 'Total Blocking Time' },
 }
 
 function cwvRating(key, value) {
@@ -82,10 +59,10 @@ function badgeClass(rating) {
   return `${styles.cwvTileBadge} ${styles[`badge${rating.charAt(0).toUpperCase() + rating.slice(1)}`] ?? ''}`
 }
 
-function CwvTile({ metricKey, p75, rating: ratingOverride, isEstimated }) {
+function CwvTile({ metricKey, value, sub }) {
   const t = CWV_THRESHOLDS[metricKey]
-  const rating = ratingOverride ?? cwvRating(metricKey, p75)
-  const { num, unit } = formatCwvValue(metricKey, p75)
+  const rating = cwvRating(metricKey, value)
+  const { num, unit } = formatCwvValue(metricKey, value)
   return (
     <div className={[styles.cwvTile, ratingClass(rating)].filter(Boolean).join(' ')}>
       <span className={styles.cwvTileLabel}>{t.label}</span>
@@ -93,7 +70,7 @@ function CwvTile({ metricKey, p75, rating: ratingOverride, isEstimated }) {
         {num}
         {unit && <span className={styles.cwvTileUnit}>{unit}</span>}
       </div>
-      <span className={styles.cwvTileSub}>{isEstimated ? 'static · no field data' : 'p75 · field data'}</span>
+      <span className={styles.cwvTileSub}>{sub}</span>
       {rating && <span className={badgeClass(rating)}>{rating === 'warn' ? 'needs improvement' : rating}</span>}
     </div>
   )
@@ -104,10 +81,10 @@ function DataUnavailable({ reason }) {
     <div className={styles.unavailable}>
       <span className={styles.unavailableIcon} aria-hidden="true">◦</span>
       <span className={styles.unavailableText}>
-        {reason === 'no-lhci'
+        {reason === 'no-form-factor'
+          ? 'No Lighthouse run for this device in the latest stats collection.'
+          : reason === 'no-lhci'
           ? 'Lighthouse data not available — run the stats pipeline to populate scores.'
-          : reason === 'no-crux'
-          ? 'Chrome UX Report data not available — configure CRUX_API_KEY to enable field data.'
           : 'Performance data not available.'}
       </span>
     </div>
@@ -117,39 +94,25 @@ function DataUnavailable({ reason }) {
 export default function CwvSnapshot({ section }) {
   const { defaultFormFactor = 'desktop', cwvUrl } = section ?? {}
 
-  const [formFactor, setFormFactor] = useState(defaultFormFactor)
-
-  // ── Perf (lab data) ────────────────────────────────────────────────────────
-  // Use real CI data when present: check stale===false OR presence of runs (older
-  // collector versions didn't emit stale:false explicitly).
-  const hasCiPerf = stats.perf?.stale === false || (stats.perf?.runs && Object.keys(stats.perf.runs).length > 0)
-  // Detect uncalibrated CI data: if mobile and desktop scores are identical, the mobile
-  // LHCI pass wasn't properly throttled (old emulatedFormFactor flag — fixed in SUG-117).
-  // Fall back to PERF_BACKUP (real manual run with distinct m/d scores) until CI recollects.
-  const ciRun = stats.perf?.runs?.[cwvUrl ?? 'https://sugartown.io/']
-  const isUncalibrated = hasCiPerf && ciRun?.mobile && ciRun?.desktop &&
-    ciRun.mobile.performance === ciRun.desktop.performance &&
-    ciRun.mobile.lcp === ciRun.desktop.lcp
-  const perfData = (hasCiPerf && !isUncalibrated) ? stats.perf : PERF_BACKUP
-  const perfRuns = perfData?.runs ?? {}
-  // Resolve URL key: prefer section.cwvUrl, fall back to the first available run
-  const origin = 'https://sugartown.io'
-  const runKey = cwvUrl ?? origin
-  // Try exact key, then with/without trailing slash, then first available run
+  // ── Lighthouse lab data, real CI runs only ────────────────────────────────
+  const perfRuns = stats.perf?.stale ? {} : (stats.perf?.runs ?? {})
+  const runKey = cwvUrl ?? 'https://sugartown.io'
+  // Try exact key, then with/without trailing slash
   const runFlat = perfRuns[runKey]
     ?? perfRuns[runKey + '/']
     ?? perfRuns[runKey.replace(/\/$/, '')]
-    ?? Object.values(perfRuns)[0]
     ?? null
-  const runForFormFactor = runFlat?.[formFactor] ?? runFlat
-  const perfAvailable = !perfData?.stale && runForFormFactor != null
+  // Open on a form factor that has data, so a missing pass is not the first thing shown.
+  const [formFactor, setFormFactor] = useState(() =>
+    runFlat?.[defaultFormFactor] ? defaultFormFactor
+      : (Object.keys(FORM_FACTOR_OPTIONS_BY_VALUE).find((ff) => runFlat?.[ff]) ?? defaultFormFactor))
 
-  // ── CrUX (field data) ──────────────────────────────────────────────────────
-  const cruxData = (stats.crux?.available === true ? stats.crux : null) ?? CRUX_BACKUP
-  // Per-form-factor: crux.mobile / crux.desktop when extended; fall through to flat
-  const cruxForFormFactor = cruxData?.[formFactor] ?? cruxData
-  const cruxAvailable = cruxData?.available === true
-  const cruxIsEstimated = cruxData?.reason === 'backup'
+  // Per-form-factor only: the flat fields mirror whichever pass ran, so falling back
+  // to them made Desktop silently show mobile scores (#309).
+  const run = runFlat?.[formFactor] ?? null
+  const unavailableReason = !runFlat ? 'no-lhci' : 'no-form-factor'
+  const measured = formatMeasuredDate(run?.fetchTime ?? stats.perf?.fetchedAt)
+  const tileSub = measured ? `lab · ${measured}` : 'lab'
 
   return (
     <div className={styles.root}>
@@ -164,36 +127,28 @@ export default function CwvSnapshot({ section }) {
 
       {/* Score rings — Lighthouse lab scores */}
       <div className={styles.ringsSection}>
-        {perfAvailable ? (
+        {run ? (
           <div className={styles.ringGrid}>
-            <ScoreRing score={runForFormFactor.performance ?? 0}   label="Performance" />
-            <ScoreRing score={runForFormFactor.accessibility ?? 0} label="Accessibility" />
-            <ScoreRing score={runForFormFactor.bestPractices ?? 0} label="Best Practices" />
-            <ScoreRing score={runForFormFactor.seo ?? 0}           label="SEO" />
+            <ScoreRing score={run.performance ?? 0}   label="Performance" />
+            <ScoreRing score={run.accessibility ?? 0} label="Accessibility" />
+            <ScoreRing score={run.bestPractices ?? 0} label="Best Practices" />
+            <ScoreRing score={run.seo ?? 0}           label="SEO" />
           </div>
         ) : (
-          <DataUnavailable reason="no-lhci" />
+          <DataUnavailable reason={unavailableReason} />
         )}
       </div>
 
-      {/* CWV tiles — Chrome UX Report field data */}
-      <div className={styles.cwvSection}>
-        {cruxAvailable ? (
+      {/* Lab vitals tiles — same Lighthouse run as the rings (#309) */}
+      {run && (
+        <div className={styles.cwvSection}>
           <Grid spacing="0" columns={3} tabletColumns={3} accentTop accentColor="ink">
-            {['lcp', 'cls', 'inp'].map((key) => (
-              <CwvTile
-                key={key}
-                metricKey={key}
-                p75={cruxForFormFactor?.[key]?.p75}
-                rating={cruxForFormFactor?.[key]?.rating}
-                isEstimated={cruxIsEstimated}
-              />
+            {['lcp', 'cls', 'tbt'].map((key) => (
+              <CwvTile key={key} metricKey={key} value={run[key]} sub={tileSub} />
             ))}
           </Grid>
-        ) : (
-          <DataUnavailable reason="no-crux" />
-        )}
-      </div>
+        </div>
+      )}
 
     </div>
   )

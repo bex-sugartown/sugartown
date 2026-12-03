@@ -5,14 +5,13 @@ import { getCanonicalPath } from '../lib/routes'
 import { useReleaseNoteHref } from '../lib/useReleaseNoteHref'
 import { Grid } from '../design-system'
 import stats from '../generated/stats.json'
+import { formatMeasuredDate } from '../lib/stats'
 
+// #309: the kicker states when Lighthouse ran, not when the build ran. generatedAt
+// was the collector's own clock, so every local build read as "measured now".
 function buildKicker() {
-  const iso = stats.perf?.generatedAt ?? stats.crux?.fetchedAt
-  if (!iso) return null
-  const d = new Date(iso)
-  const date = d.toISOString().slice(0, 10)
-  const time = d.toISOString().slice(11, 16)
-  return `Built ${date} · ${time} UTC`
+  const measured = formatMeasuredDate(stats.perf?.fetchedAt)
+  return measured ? `Lab · measured ${measured}` : 'Lab'
 }
 import { TRUST_LINKS } from '../lib/routes'
 import Tile from '../design-system/components/tile/Tile'
