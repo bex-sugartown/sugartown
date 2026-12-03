@@ -26,7 +26,7 @@ Node is 25.3 locally, above the 22.12 minimum. React needs 18 or later, which bo
 
 The motivation is the features listed in [What's new in Storybook 11](https://storybook.js.org/blog/whats-new/storybook-11): server-side docgen from TypeScript types, official agent skills and a headless `storybook tools` command, typed CSF 4 story factories, and smaller packages (a 29% figure that is the vendor's claim). None is urgent. Medium priority and the phase split let 11.x get a few patch releases before Phase 2 runs.
 
-Chromatic credits ran out as of 2026-12-03. Phase 1 needs no snapshots; Phase 2 does.
+Chromatic credits ran out as of 2026-12-03 and renew about 2026-12-13 (Bex, 2026-12-03: "won't reset for 10 days"). Phase 1 needs no snapshots; Phase 2 does.
 
 ## Objective
 
@@ -52,7 +52,7 @@ Not applicable, no content piece.
 | Phase | Scope items | Ships | Gate |
 |---|---|---|---|
 | 1 — Prerequisites on 10.5.7 | Vite, Vitest, TypeScript, Chromatic CLI bumps | Merged to `main` when local checks pass. No Chromatic snapshots needed | none |
-| 2 — Storybook 11 | upgrade and automigrations, docgen check, manager separator, Chromatic run | Merged to `main` after the Chromatic run is approved | **Blocked on Chromatic credits renewing**, and on 11.x having at least one patch release beyond 11.0.0 |
+| 2 — Storybook 11 | upgrade and automigrations, docgen check, manager separator, Chromatic run | Merged to `main` after the Chromatic run is approved | **Blocked on Chromatic credits renewing, about 2026-12-13**, and on 11.x having at least one patch release beyond 11.0.0 |
 
 ## Acceptance Criteria
 
