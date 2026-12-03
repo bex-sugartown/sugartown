@@ -12,6 +12,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #306: Studio lists show the hero heading where it differs from the title, which is now labelled "Title (search and browser tab)"; search titles cut on a whole word within 60 characters instead of mid-word at 40; the TL;DR warns above 400 characters instead of 60 words; 67 documents published with hero whitespace, "B00p" and ignored SEO titles cleaned. (unit 34 pass; smoke 84 passed; acceptance queries 0/0/0 over 117 docs)
 - #292: articles, nodes, case studies and pages have a TL;DR field shown as one labelled block after the metadata card (below a legacy notice), by a new Inset component that also replaces Blockquote; 25 existing TL;DRs moved into it as drafts for Bex to publish after deploy, and the writing guides now use the field. (smoke 84 passed; acceptance check 25 of 25, 0 left in body; Chromatic pending)
 - #303: `pnpm validate:content` runs to the end again; its image check reads the AI tool list from `aiToolList.ts`, where #204 moved it. (validate:content exit 0 with 150 warnings; liveness probes 0 inert)
 - #287: a status claim (✅, Pass, approved, compliant) in content, docs or commits now names the check that produced it, or is not written; the write pipeline runs this as self-check §3e. (CLAUDE.md figure rule widened; walkthrough found 1 gap, fixed before commit)
