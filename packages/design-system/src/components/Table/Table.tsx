@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import styles from './Table.module.css';
 
 /* ── TableWrap ───────────────────────────────────────────────────────────────
@@ -13,10 +13,33 @@ export interface TableWrapProps {
   variant?: 'default' | 'wide';
   children: React.ReactNode;
   className?: string;
+  /** Accessible name for the scroll region. Defaults to the caption when it is a string. */
+  label?: string;
 }
 
-export function TableWrap({ caption, captionMeta, variant, children, className }: TableWrapProps) {
+/* A table wider than its wrap scrolls sideways. While it does, the wrap is a focusable,
+ * named region so keyboard users can scroll it (WCAG 2.1.1, axe scrollable-region-focusable, #307).
+ * A wrap that does not overflow adds no Tab stop. */
+function useOverflowsX(ref: React.RefObject<HTMLDivElement | null>) {
+  const [overflows, setOverflows] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const check = () => setOverflows(el.scrollWidth > el.clientWidth + 1);
+    check();
+    const ro = new ResizeObserver(check);
+    ro.observe(el);
+    if (el.lastElementChild) ro.observe(el.lastElementChild);
+    return () => ro.disconnect();
+  }, [ref]);
+  return overflows;
+}
+
+export function TableWrap({ caption, captionMeta, variant, children, className, label }: TableWrapProps) {
   const hasCaption = !!(caption || captionMeta);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const overflows = useOverflowsX(wrapRef);
+  const regionLabel = label ?? (typeof caption === 'string' ? caption : 'Scrollable table');
 
   const wrapClass = [
     styles.tableWrap,
@@ -28,7 +51,11 @@ export function TableWrap({ caption, captionMeta, variant, children, className }
     .join(' ');
 
   return (
-    <div className={wrapClass}>
+    <div
+      ref={wrapRef}
+      className={wrapClass}
+      {...(overflows ? { role: 'region', 'aria-label': regionLabel, tabIndex: 0 } : {})}
+    >
       {hasCaption && (
         <div className={styles.caption}>
           <span className={styles.captionLabel}>{caption}</span>

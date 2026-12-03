@@ -20,6 +20,10 @@
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
+.tableWrap:focus-visible {
+  outline: var(--st-focus-ring);
+  outline-offset: var(--st-focus-ring-offset);
+}
 
 /* When caption is present, tableWrap records the caption height for thead offset */
 .tableWrap.hasCaption {

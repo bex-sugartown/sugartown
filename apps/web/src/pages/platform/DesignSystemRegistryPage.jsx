@@ -42,10 +42,10 @@ function SchemaObjCell({ value }) {
   )
 }
 
-function RegistryTable({ columns, rows }) {
+function RegistryTable({ columns, rows, label }) {
   const schemaColIdx = columns.findIndex((c) => ERD_LINK_COLS.has(c))
   return (
-    <TableWrap>
+    <TableWrap label={label}>
       <Table tone="subdued" density="compact">
         <thead>
           <tr>
@@ -113,6 +113,7 @@ export default function DesignSystemRegistryPage() {
             <RegistryTable
               columns={section.table.columns}
               rows={section.table.rows}
+              label={`${section.heading} table`}
             />
           </section>
         ))}

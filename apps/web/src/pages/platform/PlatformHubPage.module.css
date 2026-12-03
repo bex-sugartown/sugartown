@@ -202,9 +202,10 @@
   color: var(--st-color-text-muted);
 }
 
-/* Deprecated / retired / deleted registry rows */
-.retiredRow {
-  opacity: 0.45;
+/* Deprecated / retired / deleted registry rows: muted text, links keep text-brand.
+   Was opacity 0.45, which put every cell under 4.5:1 (#307). */
+.retiredRow td {
+  color: var(--st-color-text-muted);
 }
 
 .statusCell {
