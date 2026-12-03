@@ -234,7 +234,7 @@
 .schemaObjLink {
   font-family: var(--st-font-family-mono);
   font-size: inherit;
-  color: var(--st-color-brand-primary);
+  color: var(--st-color-text-brand); /* AA in both themes, as #271 */
   text-decoration: none;
 }
 
