@@ -12,6 +12,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #272: the governance roadmap can be scrolled by keyboard (a focusable, named region with a focus ring), and registry schema-object links use the text-safe brand colour; the axe allowlist is now empty. (axe passes both themes; keyboard PageDown scrolls 464px; smoke 84 passed; Chromatic pending)
 - #271: /platform/governance passes colour contrast in both themes: its links and active sidebar label use the text-safe brand colour, dark tables and speed tiles no longer stack their translucent surface, and the light "Good" badge is darker. (axe 0 nodes light and dark, was 19 and 25; smoke 84 passed; Chromatic pending)
 - #305: the table authoring article has a December 2026 update: Sanity's built-in tables solve the click count, but a paste from Google Sheets still lands in one cell. (harness test 2026-12-03; red-pen 5 of 5 applied; live page checked)
 - #306: Studio lists show the hero heading where it differs from the title, which is now labelled "Title (search and browser tab)"; search titles cut on a whole word within 60 characters instead of mid-word at 40; the TL;DR warns above 400 characters instead of 60 words; 67 documents published with hero whitespace, "B00p" and ignored SEO titles cleaned. (unit 34 pass; smoke 84 passed; acceptance queries 0/0/0 over 117 docs)
