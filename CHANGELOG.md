@@ -12,6 +12,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #271: /platform/governance passes colour contrast in both themes: its links and active sidebar label use the text-safe brand colour, dark tables and speed tiles no longer stack their translucent surface, and the light "Good" badge is darker. (axe 0 nodes light and dark, was 19 and 25; smoke 84 passed; Chromatic pending)
 - #305: the table authoring article has a December 2026 update: Sanity's built-in tables solve the click count, but a paste from Google Sheets still lands in one cell. (harness test 2026-12-03; red-pen 5 of 5 applied; live page checked)
 - #306: Studio lists show the hero heading where it differs from the title, which is now labelled "Title (search and browser tab)"; search titles cut on a whole word within 60 characters instead of mid-word at 40; the TL;DR warns above 400 characters instead of 60 words; 67 documents published with hero whitespace, "B00p" and ignored SEO titles cleaned. (unit 34 pass; smoke 84 passed; acceptance queries 0/0/0 over 117 docs)
 - #292: articles, nodes, case studies and pages have a TL;DR field shown as one labelled block after the metadata card (below a legacy notice), by a new Inset component that also replaces Blockquote; 25 existing TL;DRs moved into it as drafts for Bex to publish after deploy, and the writing guides now use the field. (smoke 84 passed; acceptance check 25 of 25, 0 left in body; Chromatic pending)
