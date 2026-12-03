@@ -160,7 +160,7 @@
 
   /* ── CWV Score Ring — light overrides (SUG-100) ──── */
   --st-cwv-good-track:  rgba(43, 212, 170, 0.15);
-  --st-cwv-good-fg:     var(--st-color-seafoam-700);
+  --st-cwv-good-fg:     var(--st-color-seafoam-800);   /* 700 was 3.2:1 on the good track (#271) */
   --st-cwv-warn-arc:    var(--st-color-amber-600);
   --st-cwv-warn-track:  rgba(251, 186, 36, 0.15);
   --st-cwv-warn-fg:     var(--st-color-amber-700);

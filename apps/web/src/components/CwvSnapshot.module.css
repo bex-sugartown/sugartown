@@ -46,7 +46,8 @@
   flex-direction: column;
   gap: var(--st-space-1);
   padding: var(--st-space-4) var(--st-space-4);
-  background: var(--st-color-bg-surface); /* covers parent rule-accent gap bg */
+  /* Solid in dark (midnight-700): the translucent bg-surface let the grid's hairline bg show through (#271). */
+  background: var(--st-stat-tile-bg); /* covers parent rule-accent gap bg */
   min-width: 0;
 }
 

@@ -81,6 +81,12 @@
   color: var(--st-color-text-default);
 }
 
+/* Inside a TableWrap, the wrap paints the surface. Painting it twice doubles the
+   translucent dark surface and drops text contrast below 4.5:1 (#271). */
+.tableWrap .table {
+  background: transparent;
+}
+
 /* ── Cells ──────────────────────────────────────────────────────────────────── */
 .table th,
 .table td {

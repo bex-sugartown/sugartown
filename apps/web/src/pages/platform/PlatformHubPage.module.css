@@ -106,7 +106,7 @@
 /* ── Governance inline styles → CSS classes (§06, §13) ───── */
 
 .releaseVersionLink {
-  color: var(--st-color-brand-primary);
+  color: var(--st-color-text-brand); /* text-safe brand colour, AA in both themes (#271) */
   font-family: var(--st-font-family-mono);
   font-size: var(--st-font-size-sm);
   text-decoration: none;

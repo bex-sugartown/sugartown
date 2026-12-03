@@ -24,7 +24,7 @@
   }
 }
 .sectionLabelActive {
-  color: var(--st-color-brand-primary);
+  color: var(--st-color-text-brand); /* brand-primary is 3.2:1 on the light sidebar (#271) */
 }
 
 .navLink {
