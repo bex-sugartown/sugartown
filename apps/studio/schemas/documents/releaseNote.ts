@@ -1,4 +1,5 @@
 import {defineType, defineField, defineArrayMember} from 'sanity'
+import {TITLE_FIELD_TITLE, TITLE_FIELD_DESCRIPTION, heroPreviewSelect, withHeroSubtitle} from '../lib/titleAndHero'
 import {RocketIcon} from '@sanity/icons'
 
 /**
@@ -24,10 +25,9 @@ export default defineType({
   fields: [
     defineField({
       name: 'title',
-      title: 'Internal Title',
+      title: TITLE_FIELD_TITLE,
       type: 'string',
-      description:
-        'Internal reference title, used for SEO <title>, Studio previews and slugs. The visible page title is the Hero Section heading. (max. 100 characters)',
+      description: TITLE_FIELD_DESCRIPTION,
       group: 'content',
       validation: (Rule) =>
         Rule.required().max(100).error('Title is required and must be under 100 characters'),
@@ -124,11 +124,11 @@ export default defineType({
     }),
   ],
   preview: {
-    select: {title: 'title', version: 'version', date: 'releasedAt'},
-    prepare({title, version, date}) {
+    select: {title: 'title', version: 'version', date: 'releasedAt', ...heroPreviewSelect},
+    prepare({title, version, date, heroType, heroHeading}) {
       return {
         title: title || 'Untitled Release Note',
-        subtitle: [version ? `v${version}` : null, date].filter(Boolean).join(' · '),
+        subtitle: withHeroSubtitle(title, heroType, heroHeading, [version ? `v${version}` : null, date].filter(Boolean).join(' · ')),
       }
     },
   },

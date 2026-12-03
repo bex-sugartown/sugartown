@@ -1,4 +1,5 @@
 import {defineType, defineField, defineArrayMember} from 'sanity'
+import {TITLE_FIELD_TITLE, TITLE_FIELD_DESCRIPTION, heroPreviewSelect, withHeroSubtitle} from '../lib/titleAndHero'
 import {DiamondIcon} from '@sanity/icons'
 import {standardPortableText, metadataPortableText} from '../objects/portableTextConfig'
 import {tldrField} from '../objects/tldrField'
@@ -17,6 +18,9 @@ export default defineType({
   title: 'Node',
   type: 'document',
   icon: DiamondIcon,
+  fieldsets: [
+    {name: 'tldr', title: 'TL;DR (optional)', options: {collapsible: true, collapsed: true}},
+  ],
   groups: [
     {name: 'content', title: 'Content', default: true},
     {name: 'metadata', title: 'Metadata'},
@@ -28,9 +32,9 @@ export default defineType({
     // CONTENT GROUP
     defineField({
       name: 'title',
-      title: 'Internal Title',
+      title: TITLE_FIELD_TITLE,
       type: 'string',
-      description: 'Internal reference title — used for SEO <title>, Studio previews, and slugs. The visible page title is the Hero Section heading. (max. 100 characters)',
+      description: TITLE_FIELD_DESCRIPTION,
       group: 'content',
       validation: (Rule) =>
         Rule.required()
@@ -62,7 +66,7 @@ export default defineType({
         Rule.max(300)
           .warning('Keep to a single takeaway sentence — under 300 characters recommended')
     }),
-    tldrField,
+    {...tldrField, fieldset: 'tldr'},
     defineField({
       name: 'keyTakeaway',
       title: 'Key Takeaway (Deprecated)',
@@ -408,9 +412,10 @@ export default defineType({
       aiTool: 'aiTool',
       status: 'status',
       date: 'publishedAt',
-      excerpt: 'excerpt'
+      excerpt: 'excerpt',
+      ...heroPreviewSelect,
     },
-    prepare({title, aiTool, status, date, excerpt}) {
+    prepare({title, aiTool, status, date, excerpt, heroType, heroHeading}) {
       const aiToolLabels = {
         claude: '🤖 Claude',
         chatgpt: '💬 ChatGPT',
@@ -431,7 +436,7 @@ export default defineType({
 
       return {
         title: title || 'Untitled Node',
-        subtitle: `${aiToolLabels[aiTool as keyof typeof aiToolLabels] || aiTool} • ${statusLabels[status as keyof typeof statusLabels] || status} • ${formattedDate}`,
+        subtitle: withHeroSubtitle(title, heroType, heroHeading, `${aiToolLabels[aiTool as keyof typeof aiToolLabels] || aiTool} • ${statusLabels[status as keyof typeof statusLabels] || status} • ${formattedDate}`),
         description: excerpt
       }
     }

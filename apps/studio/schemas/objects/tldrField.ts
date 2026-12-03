@@ -12,18 +12,17 @@ import {summaryPortableText} from './portableTextConfig'
  * Reuses the summary Portable Text config (normal style; bold, italic, links, glossary terms,
  * citations) without its divider, so migrated TL;DRs keep their marks verbatim.
  */
-const TLDR_SOFT_MAX_WORDS = 60
+const TLDR_SOFT_MAX_CHARS = 400 // #306: was 60 words; every other soft max is in characters
 
 type PtBlock = {_type?: string; children?: {text?: string}[]}
 
-export function tldrWordCount(blocks: PtBlock[] | undefined): number {
+/** Plain-text length, blocks joined the way GROQ `pt::text()` joins them, so Studio and audits agree. */
+export function tldrCharCount(blocks: PtBlock[] | undefined): number {
   return (blocks || [])
     .filter((b) => b._type === 'block')
-    .flatMap((b) => b.children || [])
-    .map((c) => c.text || '')
-    .join(' ')
-    .split(/\s+/)
-    .filter(Boolean).length
+    .map((b) => (b.children || []).map((c) => c.text || '').join(''))
+    .join('\n\n')
+    .trim().length
 }
 
 export const tldrField = defineField({
@@ -31,14 +30,14 @@ export const tldrField = defineField({
   title: 'TL;DR',
   type: 'array',
   description:
-    'Reader-facing summary shown at the top of the page, labelled "TL;DR" by the site. Do not type the label. Not used for cards or search snippets: that is Excerpt. (soft max. 60 words)',
+    'Reader-facing summary shown at the top of the page, labelled "TL;DR" by the site. Do not type the label. Not used for cards or search snippets: that is Excerpt. (soft max. 400 characters)',
   group: 'content',
   of: summaryPortableText.filter((member) => member.type === 'block'),
   validation: (Rule) =>
     Rule.custom((value: PtBlock[] | undefined) => {
-      const words = tldrWordCount(value)
-      return words > TLDR_SOFT_MAX_WORDS
-        ? `TL;DR is ${words} words; aim for ${TLDR_SOFT_MAX_WORDS} or fewer.`
+      const chars = tldrCharCount(value)
+      return chars > TLDR_SOFT_MAX_CHARS
+        ? `TL;DR is ${chars} characters; aim for ${TLDR_SOFT_MAX_CHARS} or fewer.`
         : true
     }).warning(),
 })

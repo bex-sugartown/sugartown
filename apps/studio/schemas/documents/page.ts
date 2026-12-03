@@ -1,4 +1,5 @@
 import {defineType, defineField, defineArrayMember} from 'sanity'
+import {TITLE_FIELD_TITLE, TITLE_FIELD_DESCRIPTION, heroPreviewSelect, withHeroSubtitle} from '../lib/titleAndHero'
 import {DocumentIcon} from '@sanity/icons'
 import {tldrField} from '../objects/tldrField'
 // Stage 4: taxonomy references added to page — same primitives as post/caseStudy/node
@@ -25,6 +26,9 @@ export default defineType({
   title: 'Page',
   type: 'document',
   icon: DocumentIcon,
+  fieldsets: [
+    {name: 'tldr', title: 'TL;DR (optional)', options: {collapsible: true, collapsed: true}},
+  ],
   groups: [
     {name: 'content', title: 'Content', default: true},
     {name: 'metadata', title: 'Metadata'},
@@ -35,9 +39,9 @@ export default defineType({
     // CONTENT GROUP
     defineField({
       name: 'title',
-      title: 'Internal Title',
+      title: TITLE_FIELD_TITLE,
       type: 'string',
-      description: 'Internal reference title — used for SEO <title>, Studio previews, and slugs. The visible page title is the Hero Section heading. (max. 100 characters)',
+      description: TITLE_FIELD_DESCRIPTION,
       group: 'content',
       validation: (Rule) =>
         Rule.required()
@@ -58,7 +62,7 @@ export default defineType({
         Rule.required()
           .error('Slug is required. Click "Generate" to create from title.')
     }),
-    tldrField,
+    {...tldrField, fieldset: 'tldr'},
     // SUG-48: parent and template moved to content tab, beneath slug
     defineField({
       name: 'parent',
@@ -276,12 +280,13 @@ export default defineType({
       title: 'title',
       slug: 'slug.current',
       parentTitle: 'parent.title',
-      template: 'template'
+      template: 'template',
+      ...heroPreviewSelect,
     },
-    prepare({title, slug, parentTitle, template}) {
+    prepare({title, slug, parentTitle, template, heroType, heroHeading}) {
       return {
         title: title || 'Untitled Page',
-        subtitle: parentTitle ? `↳ ${parentTitle} / ${slug || ''}` : `/${slug || ''}`,
+        subtitle: withHeroSubtitle(title, heroType, heroHeading, parentTitle ? `↳ ${parentTitle} / ${slug || ''}` : `/${slug || ''}`),
         description: template ? `Template: ${template}` : undefined
       }
     }

@@ -1,4 +1,5 @@
 import {defineType, defineField, defineArrayMember} from 'sanity'
+import {TITLE_FIELD_TITLE, TITLE_FIELD_DESCRIPTION, heroPreviewSelect, withHeroSubtitle} from '../lib/titleAndHero'
 import {CaseIcon} from '@sanity/icons'
 import {tldrField} from '../objects/tldrField'
 
@@ -15,6 +16,9 @@ export default defineType({
   title: 'Case Study',
   type: 'document',
   icon: CaseIcon,
+  fieldsets: [
+    {name: 'tldr', title: 'TL;DR (optional)', options: {collapsible: true, collapsed: true}},
+  ],
   groups: [
     {name: 'content', title: 'Content', default: true},
     {name: 'metadata', title: 'Metadata'},
@@ -26,9 +30,9 @@ export default defineType({
     // CONTENT GROUP
     defineField({
       name: 'title',
-      title: 'Internal Title',
+      title: TITLE_FIELD_TITLE,
       type: 'string',
-      description: 'Internal reference title — used for SEO <title>, Studio previews, and slugs. The visible page title is the Hero Section heading. (max. 100 characters)',
+      description: TITLE_FIELD_DESCRIPTION,
       group: 'content',
       validation: (Rule) =>
         Rule.required()
@@ -60,7 +64,7 @@ export default defineType({
         Rule.max(300)
           .warning('Keep excerpts concise - under 300 characters recommended')
     }),
-    tldrField,
+    {...tldrField, fieldset: 'tldr'},
     defineField({
       name: 'sections',
       title: 'Case Study Sections',
@@ -458,14 +462,15 @@ export default defineType({
       title: 'title',
       client: 'client',
       role: 'role',
-      startDate: 'dateRange.startDate'
+      startDate: 'dateRange.startDate',
+      ...heroPreviewSelect,
     },
-    prepare({title, client, role, startDate}) {
+    prepare({title, client, role, startDate, heroType, heroHeading}) {
       const year = startDate ? new Date(startDate).getFullYear() : null
 
       return {
         title: title || 'Untitled Case Study',
-        subtitle: [client, role, year].filter(Boolean).join(' • '),
+        subtitle: withHeroSubtitle(title, heroType, heroHeading, [client, role, year].filter(Boolean).join(' • ')),
       }
     }
   },

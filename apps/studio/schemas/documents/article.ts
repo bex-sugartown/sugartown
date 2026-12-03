@@ -1,4 +1,5 @@
 import {defineType, defineField, defineArrayMember} from 'sanity'
+import {TITLE_FIELD_TITLE, TITLE_FIELD_DESCRIPTION, heroPreviewSelect, withHeroSubtitle} from '../lib/titleAndHero'
 import {DocumentTextIcon} from '@sanity/icons'
 import {standardPortableText} from '../objects/portableTextConfig'
 import {tldrField} from '../objects/tldrField'
@@ -17,6 +18,9 @@ export default defineType({
   title: 'Article',
   type: 'document',
   icon: DocumentTextIcon,
+  fieldsets: [
+    {name: 'tldr', title: 'TL;DR (optional)', options: {collapsible: true, collapsed: true}},
+  ],
   groups: [
     {name: 'content', title: 'Content', default: true},
     {name: 'metadata', title: 'Metadata'},
@@ -28,9 +32,9 @@ export default defineType({
     // CONTENT GROUP
     defineField({
       name: 'title',
-      title: 'Internal Title',
+      title: TITLE_FIELD_TITLE,
       type: 'string',
-      description: 'Internal reference title — used for SEO <title>, Studio previews, and slugs. The visible page title is the Hero Section heading. (max. 100 characters)',
+      description: TITLE_FIELD_DESCRIPTION,
       group: 'content',
       validation: (Rule) =>
         Rule.required()
@@ -62,7 +66,7 @@ export default defineType({
         Rule.max(300)
           .warning('Keep excerpts concise - under 300 characters recommended')
     }),
-    tldrField,
+    {...tldrField, fieldset: 'tldr'},
     defineField({
       name: 'sections',
       title: 'Article Sections',
@@ -318,12 +322,13 @@ export default defineType({
     select: {
       title: 'title',
       date: 'publishedAt',
+      ...heroPreviewSelect,
     },
-    prepare({title, date}) {
+    prepare({title, date, heroType, heroHeading}) {
       const formattedDate = date ? new Date(date).toLocaleDateString() : 'No date'
       return {
         title: title || 'Untitled Article',
-        subtitle: formattedDate,
+        subtitle: withHeroSubtitle(title, heroType, heroHeading, formattedDate),
       }
     }
   },
