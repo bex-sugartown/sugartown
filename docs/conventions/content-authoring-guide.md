@@ -25,7 +25,7 @@ The `standardPortableText` config (used on `article`, `node`, `caseStudy`, and `
 **In Studio:**
 1. Open the **TL;DR** field.
 2. Write the summary as plain paragraphs. Do not type a label: the site adds "TL;DR".
-3. Keep it to 60 words or fewer. Studio warns above that; it never blocks.
+3. Keep it to 400 characters or fewer. Studio warns above that; it never blocks.
 
 **Rules:**
 - No label in the text (`TL;DR`, `tl;dr:`, `Summary`).

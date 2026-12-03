@@ -108,7 +108,7 @@ JSON shape (how it is written: pipeline §9, step 3):
   "title": "<title>",
   "slug": { "_type": "slug", "current": "<slug>" },
   "excerpt": "<one-sentence summary — what does the reader learn or take away?>",
-  "tldr": [<optional: PT blocks, style normal, no label, 60 words or fewer; content-authoring-guide.md §TL;DR>],
+  "tldr": [<optional: PT blocks, style normal, no label, 400 characters or fewer; content-authoring-guide.md §TL;DR>],
   "publishedAt": "<today's date ISO>",
   "aiDisclosure": "<string from Step 2.6, or omit if Bex wrote entirely>",
   "authors": [{ "_type": "reference", "_ref": "<bex person _id>", "_key": "author-1" }],

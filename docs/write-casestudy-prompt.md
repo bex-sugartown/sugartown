@@ -163,7 +163,7 @@ JSON shape (how it is written: pipeline §9, step 3):
   "title": "<internal title — drives SEO <title> and slug>",
   "slug": { "_type": "slug", "current": "<slug>" },
   "excerpt": "<≤300 chars, strongest receipt first>",
-  "tldr": [<optional, written by Bex: PT blocks, style normal, no label, 60 words or fewer; shown above the Challenge>],
+  "tldr": [<optional, written by Bex: PT blocks, style normal, no label, 400 characters or fewer; shown above the Challenge>],
   "publishedAt": "<today's date ISO>",
   "updatedAt": "<today's date ISO>",
   "client": "<client>",
