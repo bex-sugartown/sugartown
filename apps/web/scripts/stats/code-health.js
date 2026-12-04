@@ -86,6 +86,15 @@ function measureBundle() {
   }
 }
 
+/**
+ * Pure: a build with no bundle report (a Netlify build in a fresh checkout) keeps the
+ * last measured figure, still dated by the build that produced it, rather than nulling it.
+ */
+export function keepLastBundle(measured, previous) {
+  if (measured?.value != null) return measured
+  return previous?.bundle?.value != null ? previous.bundle : measured
+}
+
 /** Unused code (#314): knip findings across the workspace (knip.json). */
 function measureUnused() {
   try {
@@ -107,7 +116,7 @@ export function countTests(paths) {
 /**
  * @param {{ security?: object }} input  the security collector's result, already resolved
  */
-export async function collectCodeHealth({ security } = {}) {
+export async function collectCodeHealth({ security, previous } = {}) {
   if (git(['rev-parse', '--is-shallow-repository']) === 'true') {
     return { stale: true, error: 'shallow clone: review history incomplete' }
   }
@@ -140,7 +149,7 @@ export async function collectCodeHealth({ security } = {}) {
         }
       : null,
     tests: { ...tests, scope: 'tracked test files; smoke specs in tests/smoke' },
-    bundle: measureBundle(),
+    bundle: keepLastBundle(measureBundle(), previous),
     unused: measureUnused(),
     sweeps: { value: null, pending: '#315' },
   }

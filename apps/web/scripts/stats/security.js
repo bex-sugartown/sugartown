@@ -158,8 +158,13 @@ function parseWhole(raw) {
  */
 export function siteAdvisories(raw) {
   const whole = typeof raw === 'string' ? parseWhole(raw) : raw
+  // A failed audit prints an error object with no advisories key; reading it as zero
+  // advisories would pass the ceiling on an audit that never ran (#314 review).
+  if (whole?.error || !whole?.advisories) {
+    throw new Error(`pnpm audit returned no advisories object${whole?.error ? `: ${JSON.stringify(whole.error).slice(0, 200)}` : ''}`)
+  }
   const out = []
-  for (const adv of Object.values(whole.advisories ?? {})) {
+  for (const adv of Object.values(whole.advisories)) {
     const path = (adv.findings ?? [])
       .flatMap((f) => f.paths ?? [])
       .find((p) => p.startsWith(SITE_PATH_PREFIX))

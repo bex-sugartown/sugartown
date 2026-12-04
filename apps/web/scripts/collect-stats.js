@@ -91,7 +91,7 @@ export async function run(outputPath = OUTPUT_PATH, lastGoodPath = LAST_GOOD_PAT
     githubRoadmap: () => tryNetworkCollector('githubRoadmap', () => import('./stats/github-projects.js').then(m => m.collectGithubProjects)),
     // ST-316: local git, but stale on a shallow clone, so it needs the last-good fallback.
     // Runs after `security` (insertion order) and reads its resolved result.
-    codeHealth:    () => tryNetworkCollector('codeHealth',    () => import('./stats/code-health.js').then(m => () => m.collectCodeHealth({ security: networkResults.security }))),
+    codeHealth:    () => tryNetworkCollector('codeHealth',    () => import('./stats/code-health.js').then(m => () => m.collectCodeHealth({ security: networkResults.security, previous: lastGood.codeHealth ?? existing.codeHealth }))),
   }
 
   const networkResults = {}

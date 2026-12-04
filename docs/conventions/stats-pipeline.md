@@ -42,7 +42,7 @@ literal `{{token}}` form in dev (fail-visible), and are stripped in production.
 | `perf`          | Lighthouse CI JSON (`.lighthouseci/`) | Daily CI       | 1b    | —                   |
 | `siteGraph`     | Sanity GROQ relationship queries      | Daily CI       | 1b    | `VITE_SANITY_TOKEN` |
 | `githubRoadmap` | GitHub Projects v2 GraphQL API        | Daily CI       | 1b    | `GH_PROJECTS_TOKEN` |
-| `codeHealth`    | git history + tracked test files      | Every build, stale on a shallow clone | 1b | — |
+| `codeHealth`    | git history, tracked test files, the last build's bundle report, knip | Every build, stale on a shallow clone | 1b | — |
 | `ga4`           | Google Analytics Data API             | Phase 2        | 2     | —                   |
 | `gsc`           | Google Search Console API             | Phase 2        | 2     | —                   |
 
@@ -189,7 +189,7 @@ fresh collector result
 - Runs after `security` and copies its vulnerability counts. It never runs a second audit.
 - `review`: feat, fix and refactor commits from `REVIEW_BASELINE` to `HEAD`, judged by `judgeCoverage` from `scripts/check-reviewed-trailer.js` (the same code as `pnpm check:reviewed`); findings are summed from the `Reviewed:` trailers in that range.
 - `tests`: tracked `*.test.*` and `*.spec.*` files outside `tests/smoke`, and `tests/smoke/*.spec.*`.
-- `bundle` (#314): the entry chunk named in `apps/web/.bundle-report.json`, gzipped, against `bundle-budget.json`. The report is written by the `sugartown:bundle-report` Vite plugin, so the figure is from the last build and is dated by it; `stats.yml` builds first (with `ST_SKIP_STATS=1`, so the build does not collect twice). `{ value: null, error }` when no build has run.
+- `bundle` (#314): the entry chunk named in `apps/web/.bundle-report.json`, gzipped, against `bundle-budget.json`. The report is written by the `sugartown:bundle-report` Vite plugin, so the figure is from the last build and is dated by it; `stats.yml` builds first (with `ST_SKIP_STATS=1`, so the build does not collect twice). A build with no report (Netlify, a fresh checkout) keeps the last measured figure and its date; `{ value: null, error }` only when no figure has ever been measured.
 - `unused` (#314): knip's finding count and counts by type (`scripts/check-knip.js`, `knip.json`), with the date it stops being advisory.
 - `sweeps`: `{ value: null, pending: '#315' }` until that issue ships; the page renders "Not measured yet".
 - Liveness probe: `stats-code-health` in `scripts/validate-liveness-probes.js`.
