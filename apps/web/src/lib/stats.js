@@ -15,29 +15,7 @@
 // the time module resolution runs (statsPlugin runs before module bundling).
 import statsData from '../generated/stats.json'
 
-export const stats = statsData
-
-// ── Helpers ──────────────────────────────────────────────────────────────────
-
-export function getRelease() {
-  return stats.release?.current ?? null
-}
-
-export function getLatestReleases(n = 5) {
-  return stats.release?.latestN?.slice(0, n) ?? []
-}
-
-export function getDsTokenCounts() {
-  return stats.ds?.tokens ?? { total: 0, primitives: 0, component: 0, byCategory: {} }
-}
-
-export function getStorybookCounts() {
-  return stats.storybook ?? { stories: 0, components: 0 }
-}
-
-export function getRepoStats() {
-  return stats.repo ?? { commits: 0, epicsShipped: 0 }
-}
+const stats = statsData
 
 /**
  * Format a stat's measurement date for display, e.g. "3 Dec 2026" (#309).
@@ -100,12 +78,4 @@ export function interpolateStatsVars(text, data = stats, { dev = IS_DEV } = {}) 
     }
     return String(value)
   })
-}
-
-/**
- * React hook — returns the full stats object.
- * Synchronous (stats are baked in at build time, no async required).
- */
-export function useStats() {
-  return stats
 }

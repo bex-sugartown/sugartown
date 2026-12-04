@@ -20,7 +20,7 @@ import { JSONLD_PRIMARY_PERSON_SELECT } from './jsonLdQueries'
  * Expand a single person (author) reference or an array item.
  * Usage in GROQ: authors[]->{${PERSON_FRAGMENT}}
  */
-export const PERSON_FRAGMENT = `
+const PERSON_FRAGMENT = `
   _id,
   name,
   shortName,
@@ -45,7 +45,7 @@ export const PERSON_FRAGMENT = `
  * parent-> is projected to support optional groupByParent in buildFilterModel().
  * Usage in GROQ: categories[]->{${CATEGORY_FRAGMENT}}
  */
-export const CATEGORY_FRAGMENT = `
+const CATEGORY_FRAGMENT = `
   _id,
   name,
   "slug": slug.current,
@@ -58,7 +58,7 @@ export const CATEGORY_FRAGMENT = `
  * Expand a single tag reference or an array item.
  * Usage in GROQ: tags[]->{${TAG_FRAGMENT}}
  */
-export const TAG_FRAGMENT = `
+const TAG_FRAGMENT = `
   _id,
   name,
   "slug": slug.current
@@ -69,7 +69,7 @@ export const TAG_FRAGMENT = `
  * Expand a single tool reference or an array item.
  * Usage in GROQ: tools[]->{${TOOL_FRAGMENT}}
  */
-export const TOOL_FRAGMENT = `
+const TOOL_FRAGMENT = `
   _id,
   name,
   "slug": slug.current
@@ -81,7 +81,7 @@ export const TOOL_FRAGMENT = `
  * project stores colorHex as a @sanity/color-input object; projected as .hex string.
  * Usage in GROQ: projects[]->{${PROJECT_FRAGMENT}}
  */
-export const PROJECT_FRAGMENT = `
+const PROJECT_FRAGMENT = `
   _id,
   projectId,
   name,
@@ -95,7 +95,7 @@ export const PROJECT_FRAGMENT = `
  * Compact projection for glossary term references in popovers and MetadataCard chips.
  * Usage: relatedTerms[]->{${GLOSSARY_TERM_FRAGMENT}}
  */
-export const GLOSSARY_TERM_FRAGMENT = `
+const GLOSSARY_TERM_FRAGMENT = `
   _id,
   term,
   abbreviation,
@@ -111,7 +111,7 @@ export const GLOSSARY_TERM_FRAGMENT = `
  * maintained by hand. Add a path here when a new section type carries rich text.
  * Usage: "inlineTerms": ${INLINE_TERMS_PROJECTION}
  */
-export const INLINE_TERMS_PROJECTION = `
+const INLINE_TERMS_PROJECTION = `
     coalesce(sections[].content[].markDefs[_type == "glossaryTermRef"].term->{${GLOSSARY_TERM_FRAGMENT}}, [])
     + coalesce(sections[].body[].markDefs[_type == "glossaryTermRef"].term->{${GLOSSARY_TERM_FRAGMENT}}, [])
     + coalesce(sections[].items[].content[].markDefs[_type == "glossaryTermRef"].term->{${GLOSSARY_TERM_FRAGMENT}}, [])
@@ -124,7 +124,7 @@ export const INLINE_TERMS_PROJECTION = `
  * Bundles all five taxonomy primitives into a single reusable spread.
  * Usage in GROQ: spread at document level — ${TAXONOMY_FRAGMENT}
  */
-export const TAXONOMY_FRAGMENT = `
+const TAXONOMY_FRAGMENT = `
   "authors": authors[]->{${PERSON_FRAGMENT}},
   "categories": categories[]->{${CATEGORY_FRAGMENT}},
   "tags": tags[]->{${TAG_FRAGMENT}},
@@ -174,7 +174,7 @@ const LINKITEM_URL_EXPR_BARE = `select(
  * Use inside a ctaButtonDoc or any doc that has a `link` field of type linkItem.
  * Produces: { url, label, openInNewTab }
  */
-export const LINKITEM_FRAGMENT = `
+const LINKITEM_FRAGMENT = `
   "url": ${LINKITEM_URL_EXPR},
   "label": link.label,
   "openInNewTab": link.openInNewTab
@@ -304,28 +304,6 @@ export const siteSettingsQuery = `
 `
 
 // ---- KNOWLEDGE GRAPH NODES ----
-
-export const allNodesQuery = `
-  *[_type == "node"] | order(publishedAt desc) {
-    _id,
-
-    title,
-    slug,
-    excerpt,
-    "cardImageUrl": cardImage.asset->url,
-    "cardImageAlt": cardImage.alt,
-    aiTool,
-    conversationType,
-    status,
-    "tools": tools[]->{${TOOL_FRAGMENT}},
-    publishedAt,
-    authors[]->{${PERSON_FRAGMENT}},
-    categories[]->{${CATEGORY_FRAGMENT}},
-    tags[]->{${TAG_FRAGMENT}},
-    projects[]->{${PROJECT_FRAGMENT}},
-    relatedProjects[]->{${PROJECT_FRAGMENT}}
-  }
-`
 
 export const nodeBySlugQuery = `
   *[_type == "node" && slug.current == $slug][0] {
@@ -515,7 +493,7 @@ export const nodeBySlugQuery = `
 
 // Shared by every content type that renders the article `sections` array
 // (article, releaseNote). Moved verbatim out of articleBySlugQuery (#147).
-export const SECTIONS_PROJECTION = `
+const SECTIONS_PROJECTION = `
 sections[]{
   _type,
   _key,
@@ -664,27 +642,6 @@ sections[]{
 `
 
 // ---- ARTICLES ----
-
-export const allArticlesQuery = `
-  *[_type == "article"] | order(publishedAt desc) {
-    _id,
-
-    title,
-    slug,
-    excerpt,
-    "cardImageUrl": cardImage.asset->url,
-    "cardImageAlt": cardImage.alt,
-    author,
-    authors[]->{${PERSON_FRAGMENT}},
-    status,
-    "tools": tools[]->{${TOOL_FRAGMENT}},
-    publishedAt,
-    categories[]->{${CATEGORY_FRAGMENT}},
-    tags[]->{${TAG_FRAGMENT}},
-    projects[]->{${PROJECT_FRAGMENT}},
-    relatedProjects[]->{${PROJECT_FRAGMENT}}
-  }
-`
 
 export const articleBySlugQuery = `
   *[_type == "article" && slug.current == $slug][0] {
@@ -981,31 +938,6 @@ export const seriesBySlugQuery = `
 
 // ---- CASE STUDIES ----
 
-export const allCaseStudiesQuery = `
-  *[_type == "caseStudy"] | order(publishedAt desc) {
-    _id,
-
-    title,
-    slug,
-    client,
-    role,
-    excerpt,
-    "cardImageUrl": cardImage.asset->url,
-    "cardImageAlt": cardImage.alt,
-    dateRange,
-    publishedAt,
-    status,
-    "tools": tools[]->{${TOOL_FRAGMENT}},
-    authors[]->{${PERSON_FRAGMENT}},
-    categories[]->{${CATEGORY_FRAGMENT}},
-    tags[]->{${TAG_FRAGMENT}},
-    projects[]->{${PROJECT_FRAGMENT}},
-    relatedProjects[]->{${PROJECT_FRAGMENT}},
-    series->{_id, title, "slug": slug.current},
-    partNumber
-  }
-`
-
 export const caseStudyBySlugQuery = `
   *[_type == "caseStudy" && slug.current == $slug][0] {
     _id,
@@ -1223,53 +1155,6 @@ export const archivePageBySlugQuery = `
       imageOverride { asset-> }
     },
     ${SEO_FRAGMENT}
-  }
-`
-
-/**
- * allPublishedArchivePagesQuery
- * Returns all published archivePage docs with their slugs + contentTypes.
- * Used by nav validation and validate-urls.js.
- */
-export const allPublishedArchivePagesQuery = `
-  *[_type == "archivePage"] | order(title asc) {
-    _id,
-    title,
-    "slug": slug.current,
-    contentTypes
-  }
-`
-
-// ---- URL VALIDATION (dev-time only) ----
-// Fetches minimal slug + type data for all published docs that require unique URLs.
-// Used by scripts/validate-urls.js
-
-export const allPublishedSlugsQuery = `
-  {
-    "pages": *[_type == "page" && defined(slug.current)] {
-      _id,
-      _type,
-      title,
-      "slug": slug.current
-    },
-    "articles": *[_type == "article" && defined(slug.current)] {
-      _id,
-      _type,
-      title,
-      "slug": slug.current
-    },
-    "caseStudies": *[_type == "caseStudy" && defined(slug.current)] {
-      _id,
-      _type,
-      title,
-      "slug": slug.current
-    },
-    "nodes": *[_type == "node" && defined(slug.current)] {
-      _id,
-      _type,
-      title,
-      "slug": slug.current
-    }
   }
 `
 

@@ -170,5 +170,3 @@ export function Table({
     </table>
   );
 }
-
-export default Table;

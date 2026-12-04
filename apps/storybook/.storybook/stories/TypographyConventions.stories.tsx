@@ -143,7 +143,6 @@ function TypographyConventionsPage() {
         <li><code style={s.code}>apps/web/src/pages/pages.module.css</code> — <code style={s.code}>.narrativeHeading</code> (roman default), <code style={s.code}>.narrativeHeadingItalic</code> (person modifier), <code style={s.code}>.archiveHeading</code>, <code style={s.code}>.archiveHeadingItalic</code></li>
         <li><code style={s.code}>apps/web/src/pages/PersonProfilePage.jsx</code> — applies both <code style={s.code}>.narrativeHeading .narrativeHeadingItalic</code></li>
         <li><code style={s.code}>apps/web/src/pages/ToolDetailPage.jsx</code> — applies <code style={s.code}>.narrativeHeading</code> only (roman)</li>
-        <li><code style={s.code}>apps/web/src/components/Hero.module.css</code> — <code style={s.code}>.heading</code> sets font-size only; roman via global h1 rule in <code style={s.code}>globals.css</code></li>
       </ul>
 
       <h2 style={s.h2}>Adding a new entity type</h2>

@@ -1,15 +1,38 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
+  // #319: every entry and ignore below names why knip cannot see the use itself.
   "ignore": ["zArchive/**", "docs/**"],
   "workspaces": {
     ".": {
-      "entry": ["scripts/**/*.{js,mjs,cjs}", "lighthouserc.cjs"]
+      // tests/probes: hand-run tools named in docs/epic-template.md
+      "entry": ["scripts/**/*.{js,mjs,cjs}", "lighthouserc.cjs", "tests/probes/**/*.{js,cjs}"],
+      // sanity: scripts/upload-case-study-diagrams.mjs runs under `sanity exec` from apps/studio.
+      "ignoreDependencies": ["sanity"]
     },
     "apps/web": {
-      "entry": ["scripts/**/*.{js,mjs}", "src/main.jsx"]
+      // stories: loaded by apps/storybook's main.ts globs, outside this workspace.
+      // pageSnapshots.entry.js: built by scripts/build-page-snapshots.mjs via `vite build --ssr`.
+      "entry": [
+        "scripts/**/*.{js,mjs}",
+        "src/main.jsx",
+        "src/**/*.stories.{js,jsx,ts,tsx}",
+        "src/ssr/pageSnapshots.entry.js"
+      ],
+      // @storybook/react: the stories above are compiled by apps/storybook, which provides it.
+      "ignoreDependencies": ["@storybook/react"]
+    },
+    "apps/storybook": {
+      // mocks: swapped in by main.ts resolveId. _*.tsx and boilerplate: copy-from templates
+      // named in docs/conventions/usage-doc-style-guide.md.
+      "entry": [".storybook/mocks/*.js", ".storybook/stories/_*.tsx", ".storybook/stories/stories.boilerplate.tsx"],
+      // chromatic: run by scripts/chromatic.sh, which knip does not parse.
+      // react-router-dom, @portabletext/react: named in main.ts dedupe and alias so stories
+      // share apps/web's single copy; nothing imports them directly.
+      "ignoreDependencies": ["chromatic", "react-router-dom", "@portabletext/react"]
     },
     "apps/studio": {
-      "entry": ["scripts/**/*.{js,mjs,ts}"]
+      // migrations: run by hand with `sanity exec`.
+      "entry": ["scripts/**/*.{js,mjs,ts}", "migrations/**/*.{js,ts}"]
     },
     "apps/contentful-poc": {
       "entry": ["scripts/**/*.{js,mjs,ts}"]

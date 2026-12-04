@@ -2,8 +2,7 @@
  * HomePage — renders the site homepage.
  *
  * Fetches the Sanity `page` with slug "home" if it exists, otherwise
- * falls back to a generic empty state. The `NodesExample` component
- * is preserved from the original App.jsx for parity.
+ * falls back to a generic empty state.
  *
  * Route: /
  */

@@ -111,7 +111,6 @@ const FOCUS_OUTLINE_OK_RE = /var\(\s*--st-focus-ring\s*\)|--st-color-focus\b|^no
  * classification as not a bundle. Key: "<path relative to repo root> :: <selector>".
  */
 const TYPE_BUNDLE_EXCEPTIONS = new Map([
-  ['apps/web/src/components/Hero.module.css :: .subheading', 'hero lead paragraph, not a heading'],
   ['apps/web/src/components/PageSections.module.css :: .heroSubheading', 'hero lead paragraph, not a heading'],
   ['apps/web/src/components/PageSections.module.css :: .heroStatValue', 'stat numeral, not a heading'],
   ['apps/web/src/components/StatCard.module.css :: .foot', 'mono meta line: no weight, no uppercase'],

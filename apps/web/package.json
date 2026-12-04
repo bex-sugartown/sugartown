@@ -37,7 +37,6 @@
     "@sugartown/design-system": "workspace:*",
     "lucide-react": "^0.575.0",
     "mermaid": "^11.13.0",
-    "prismjs": "^1.30.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-force-graph-2d": "^1.29.1",

@@ -35,6 +35,9 @@ importers:
       linkedom:
         specifier: ^0.18.12
         version: 0.18.12
+      nanoid:
+        specifier: ^5.1.6
+        version: 5.1.6
       prettier:
         specifier: ^3.1.1
         version: 3.8.1
@@ -218,9 +221,6 @@ importers:
       globals:
         specifier: ^16.5.0
         version: 16.5.0
-      prettier:
-        specifier: ^3.5
-        version: 3.8.1
       typescript:
         specifier: ^5.8
         version: 5.9.3
@@ -273,9 +273,6 @@ importers:
       mermaid:
         specifier: ^11.13.0
         version: 11.13.0
-      prismjs:
-        specifier: ^1.30.0
-        version: 1.30.0
       react:
         specifier: ^19.2.0
         version: 19.2.4
