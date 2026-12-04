@@ -41,12 +41,15 @@ const matches = (sha, ref) => sha.startsWith(ref.toLowerCase())
  * Parse every `Reviewed:` trailer in a commit body.
  * @returns {{ from: string, fromInclusive: boolean, to: string, found: number|null, fixed: number|null, declined: number|null, raw: string }[]}
  */
-export function parseTrailers(body) {
+export function parseTrailers(body, unparsed = []) {
   const out = []
   for (const m of body.matchAll(TRAILER)) {
     const raw = m[1].trim()
     const r = raw.match(RANGE)
-    if (!r) continue
+    if (!r) {
+      unparsed.push(raw)
+      continue
+    }
     const c = raw.match(COUNTS)
     out.push({
       from: r[1],
@@ -69,21 +72,24 @@ export function parseTrailers(body) {
 export function judgeCoverage(commits) {
   const covered = new Set()
   const trailers = []
+  const unparsed = []
 
   commits.forEach((carrier, carrierIdx) => {
-    for (const t of parseTrailers(carrier.body)) {
+    const bad = []
+    for (const t of parseTrailers(carrier.body, bad)) {
       trailers.push({ ...t, carrier: carrier.sha })
-      const fromIdx = commits.findIndex((c) => matches(c.sha, t.from))
+      const fromIdx = t.from === 'HEAD' ? carrierIdx : commits.findIndex((c) => matches(c.sha, t.from))
       const start = fromIdx === -1 ? 0 : t.fromInclusive ? fromIdx : fromIdx + 1
       const toIdx = t.to === 'HEAD' ? carrierIdx : commits.findIndex((c) => matches(c.sha, t.to))
       if (toIdx === -1) continue
       for (let i = start; i <= toIdx; i++) covered.add(commits[i].sha)
     }
+    for (const raw of bad) unparsed.push({ carrier: carrier.sha, raw })
   })
 
   const code = commits.filter((c) => !c.merge && CODE_SUBJECT.test(c.subject))
   const uncovered = code.filter((c) => !covered.has(c.sha))
-  return { code, uncovered, trailers }
+  return { code, uncovered, trailers, unparsed }
 }
 
 /** Read a range from git, oldest first. */
@@ -119,13 +125,16 @@ function main() {
     return 2
   }
 
-  const { code, uncovered, trailers } = judgeCoverage(commits)
+  const { code, uncovered, trailers, unparsed } = judgeCoverage(commits)
   const reviewed = code.length - uncovered.length
   const pct = code.length ? Math.round((reviewed / code.length) * 100) : 100
 
   console.log(`\nReview coverage for ${range}`)
   console.log(`  ${reviewed} of ${code.length} feat/fix/refactor commits reviewed (${pct}%)`)
   console.log(`  ${trailers.length} Reviewed: trailer(s)`)
+  for (const u of unparsed) {
+    console.log(`  ⚠️  ${u.carrier.slice(0, 8)} has a Reviewed: line with no <sha>..<sha> range, ignored: ${u.raw}`)
+  }
 
   if (uncovered.length) {
     console.log('\n  Not reviewed:')

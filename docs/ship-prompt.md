@@ -201,8 +201,8 @@ After delivering the briefing, propose actions in this order:
      issue's own review (close-out step 1c) could not see.
    - Fix each finding or decline it with a reason. Commit the fixes with the trailer
      `Reviewed: code-review high <origin/main sha>..HEAD; found N, fixed N, declined N`. With
-     nothing to fix, make the trailer commit with `git commit --allow-empty -m "chore(ship): review
-     origin/main..HEAD"` and the trailer in its body.
+     nothing to fix, make an empty commit carrying the trailer. The second `-m` is the body:
+     `git commit --allow-empty -m "chore(ship): review origin/main..HEAD" -m "Reviewed: code-review high <origin/main sha>..HEAD; found N, fixed 0, declined N"`
    - Report the counts and any declined findings in Phase 4.
    - Then run `pnpm check:reviewed origin/main..HEAD`. It must exit 0 before the push.
 
@@ -412,6 +412,7 @@ Ship complete.
 Branch: [current branch]
 Commits pushed: [count or "none"]
 Chromatic: [no changes / N changes (approved | overridden) / skipped — no visual surfaces / not run]
+Code review (step 2c): [found N, fixed N, declined N: each declined finding with its reason]
 Netlify deploy: [triggered / not needed]
 CI run: [run ID] — [success / failure (failing step) / still running at close]
 Issues shipped (Done → Shipped): [list, or "none — CI did not conclude success" / "none — nothing was Done"]
