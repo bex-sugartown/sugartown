@@ -42,6 +42,7 @@ literal `{{token}}` form in dev (fail-visible), and are stripped in production.
 | `perf`          | Lighthouse CI JSON (`.lighthouseci/`) | Daily CI       | 1b    | —                   |
 | `siteGraph`     | Sanity GROQ relationship queries      | Daily CI       | 1b    | `VITE_SANITY_TOKEN` |
 | `githubRoadmap` | GitHub Projects v2 GraphQL API        | Daily CI       | 1b    | `GH_PROJECTS_TOKEN` |
+| `codeHealth`    | git history + tracked test files      | Every build, stale on a shallow clone | 1b | — |
 | `ga4`           | Google Analytics Data API             | Phase 2        | 2     | —                   |
 | `gsc`           | Google Search Console API             | Phase 2        | 2     | —                   |
 
@@ -180,6 +181,16 @@ fresh collector result
 - Auth: `Authorization: Bearer <token>` header against `api.github.com/graphql`
 - Query: fetches project 1's items via `user(login:) { projectV2(number:) { items } }` — `bex-sugartown` is a user account, not an org, so `user(login:)` is required (`organization(login:)` 404s). Groups by the board's own `Status` field (`In Progress`, `Todo`/`Backlog`, `Done`/`Shipped`); `On Hold`/`Canceled` excluded from every bucket.
 - Diagnosis: if `githubRoadmap.stale === true` in stats.json after a CI run, check the `Collect all stats` step log for `[stats] githubProjects: GH_PROJECTS_TOKEN not set` or a GraphQL error. Replaced `linearRoadmap`/`linear.js` (ST-117, 2026-09-05).
+
+### `codeHealth`
+
+- Read by the Code health section (§05) on `/platform/governance` (ST-316).
+- Registered in `networkCollectors`, not with the local collectors, although it makes no network call: it returns `{ stale: true }` on a shallow clone or when `REVIEW_BASELINE` (`c8f8c005`, #313's first commit) is not in history, and the last-good fallback then keeps the previous figures. A build on a shallow clone therefore shows the last figure from the daily CI run, which checks out with `fetch-depth: 0` (`stats.yml`) so it can measure.
+- Runs after `security` and copies its vulnerability counts. It never runs a second audit.
+- `review`: feat, fix and refactor commits from `REVIEW_BASELINE` to `HEAD`, judged by `judgeCoverage` from `scripts/check-reviewed-trailer.js` (the same code as `pnpm check:reviewed`); findings are summed from the `Reviewed:` trailers in that range.
+- `tests`: tracked `*.test.*` and `*.spec.*` files outside `tests/smoke`, and `tests/smoke/*.spec.*`.
+- `bundle`, `unused`, `sweeps`: `{ value: null, pending: '#314' | '#315' }` until those issues ship; the page renders "Not measured yet".
+- Liveness probe: `stats-code-health` in `scripts/validate-liveness-probes.js`.
 
 ### `crux`
 

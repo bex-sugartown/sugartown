@@ -22,6 +22,7 @@ const NAV_SECTIONS = [
       { label: 'Roadmap', to: `${PLATFORM_ROUTES.governance}#roadmap` },
       { label: 'Release process', to: `${PLATFORM_ROUTES.governance}#release-process` },
       { label: 'Site performance', to: `${PLATFORM_ROUTES.governance}#site-performance` },
+      { label: 'Code health', to: `${PLATFORM_ROUTES.governance}#code-health` },
       { label: 'Artifacts', to: `${PLATFORM_ROUTES.governance}#governance-artifacts` },
     ],
   },

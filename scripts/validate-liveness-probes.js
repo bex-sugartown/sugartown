@@ -47,6 +47,7 @@ import { spawnSync } from 'child_process'
 import { createRequire } from 'module'
 import { requiredSections, requiredSubsections } from './check-epic-doc.js'
 import { judgeCoverage } from './check-reviewed-trailer.js'
+import { summariseReview } from '../apps/web/scripts/stats/code-health.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const ROOT = resolve(__dirname, '..')
@@ -950,6 +951,24 @@ const PROBES = [
         broken: [feat, closer('docs(probe): close')],
         fires: (r) => r.uncovered.length > 0,
         success: 'reported the unreviewed feat commit',
+      })
+    },
+  },
+
+  // ST-316: the codeHealth collector's published coverage figure must drop below 100%
+  // when a feat commit in its range carries no Reviewed: trailer.
+  {
+    gate: 'stats-code-health',
+    why: 'the published review coverage must count an unreviewed feat commit',
+    run: () => {
+      const feat = { sha: 'cccc3333cccc', subject: 'feat(probe): y', body: 'feat(probe): y', merge: false }
+      const closer = (body) => ({ sha: 'dddd4444dddd', subject: 'docs(probe): close', body, merge: false })
+      return ruleProbe({
+        judge: (commits) => summariseReview(judgeCoverage(commits)),
+        clean: [feat, closer('docs(probe): close\n\nReviewed: code-review medium cccc3333^..HEAD; found 2, fixed 2, declined 0')],
+        broken: [feat, closer('docs(probe): close')],
+        fires: (r) => r.coveragePct !== 100,
+        success: 'coverage fell below 100% for the unreviewed feat commit',
       })
     },
   },

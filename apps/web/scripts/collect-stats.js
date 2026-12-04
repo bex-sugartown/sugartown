@@ -6,7 +6,8 @@
  * apps/web/src/generated/stats.json.
  *
  * Local collectors (no network): changelog, ds, storybook, repo
- * Network collectors (Phase 1b): perf, crux, security, github, sanity
+ * Network collectors (Phase 1b): perf, crux, security, github, sanity, siteGraph,
+ *   githubRoadmap, codeHealth (ST-316: git-based, but needs the last-good fallback)
  *
  * Failure modes:
  *   - Local collector failure → throws (fails the build)
@@ -88,6 +89,9 @@ export async function run(outputPath = OUTPUT_PATH, lastGoodPath = LAST_GOOD_PAT
     sanity:        () => tryNetworkCollector('sanity',        () => import('./stats/sanity.js').then(m => m.collectSanity)),
     siteGraph:     () => tryNetworkCollector('siteGraph',     () => import('./stats/graph.js').then(m => m.collectSiteGraph)),
     githubRoadmap: () => tryNetworkCollector('githubRoadmap', () => import('./stats/github-projects.js').then(m => m.collectGithubProjects)),
+    // ST-316: local git, but stale on a shallow clone, so it needs the last-good fallback.
+    // Runs after `security` (insertion order) and reads its resolved result.
+    codeHealth:    () => tryNetworkCollector('codeHealth',    () => import('./stats/code-health.js').then(m => () => m.collectCodeHealth({ security: networkResults.security }))),
   }
 
   const networkResults = {}
