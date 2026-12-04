@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en" data-theme="light-pink-moon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ST-316 vspec: Code health section</title>
+<!-- Rules: docs/conventions/vspec-rules.md. Folder depth: docs/drafts/ST-316/, so paths carry one extra ../ -->
+<link rel="stylesheet" href="../../apps/web/src/design-system/styles/tokens.css">
+<link rel="stylesheet" href="../../apps/web/src/design-system/styles/theme.pink-moon.css">
+<link rel="stylesheet" href="../conventions/doc-base.css">
+<!-- The shipped component styles, linked as the site uses them (module class names are unhashed here). -->
+<link rel="stylesheet" href="../../packages/design-system/src/components/Grid/Grid.module.css">
+<link rel="stylesheet" href="../../packages/design-system/src/components/SectionLabel/SectionLabel.module.css">
+<link rel="stylesheet" href="../../packages/design-system/src/styles/type.module.css">
+<link rel="stylesheet" href="../../apps/web/src/components/StatCard.module.css">
+<link rel="stylesheet" href="../../apps/web/src/pages/platform/PlatformHubPage.module.css">
+<style>
+/* Template-only styles. Every value is a Pink Moon token. */
+:root{--doc-max-width:1000px;--doc-line-height:1.5;--doc-h1-gap:var(--st-space-1);--doc-p-gap:var(--st-space-2)}
+h2{font-size:var(--st-font-size-xl);margin:var(--st-space-8) 0 var(--st-space-2);padding-top:var(--st-space-5);border-top:1px solid var(--st-color-rule-accent)}
+.vspecNote{background:var(--st-color-bg-surface);border:1px solid var(--st-color-border-strong);padding:var(--st-space-3) var(--st-space-4);margin:var(--st-space-4) 0;font-size:var(--st-font-size-sm)}
+.vspecPass,.vspecFail{font-weight:var(--st-font-weight-bold);padding:0 var(--st-space-2);border:2px solid var(--st-color-border-strong)}
+.vspecPass{border-color:var(--st-posture-strong)}
+.vspecFail{border-color:var(--st-color-error)}
+.vspecTag{display:inline-block;font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs);font-weight:var(--st-font-weight-bold);padding:var(--st-space-half) var(--st-space-2);border:1px solid var(--st-color-border-strong);color:var(--st-color-text-default);background:var(--st-color-bg-surface-strong)}
+.vspecTagAfter{border-color:var(--st-color-brand-primary);color:var(--st-color-text-brand)}
+.vspecPair{display:grid;grid-template-columns:1fr 1fr;gap:var(--st-space-4)}
+@media (max-width:768px){.vspecPair{grid-template-columns:1fr}}
+.vspecFrame{border:1px solid var(--st-color-border-default);background:var(--st-color-bg-surface);padding:var(--st-space-3);font-size:var(--st-font-size-sm)}
+.vspecCanvas{background:var(--st-color-bg-canvas);padding:var(--st-space-5)}
+.vspecCaption{font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs);color:var(--st-color-text-muted);margin-top:var(--st-space-2)}
+.vspecChecklist{list-style:none;padding:0;margin:var(--st-space-2) 0}
+.vspecChecklist li{padding:var(--st-space-1) 0}
+.vspecFrame img{max-width:100%;display:block}
+</style>
+</head>
+<body>
+<main>
+<button class="docThemeToggle" id="themeToggle" aria-pressed="false">Switch to dark view</button>
+<h1>ST-316 · Code health on /platform/governance</h1>
+<p>Issue #316. Phase 0 visual spec. Class names are the production names. Values are tokens unless marked.</p>
+<div class="vspecNote"><strong>Status:</strong> awaiting Bex sign-off. Nothing in <code>apps/web/src/</code> changes until the Phase 0 boxes are ticked. Open decisions are in section 9.</div>
+
+<h2>1. Interactive prototype</h2>
+<p>Section §05, placed after §04 Site performance. Built only from shipped parts: <code>SectionLabel</code>, <code>Grid spacing="0" accentTop accentColor="ink" columns={4} tabletColumns={2}</code>, <code>StatCard</code>, and the <code>sectionLede</code> measured line. Figures are the real values as of 2026-12-04 (commands in section 10). Use the toggle for dark.</p>
+<div class="vspecFrame vspecCanvas" id="prototype">
+  <section id="code-health" class="section" data-cell="section">
+    <div class="root">
+      <div class="left"><span class="number">§05</span><span class="name monoLabel">CODE HEALTH</span></div>
+      <h3 class="title">Review, tests and upkeep</h3>
+      <span class="kicker">Since 2026-12-04</span>
+    </div>
+    <div class="grid spacing0 accentTopInk" style="--grid-columns:4;--grid-columns-tablet:2">
+      <a class="statCard linked" href="#" data-cell="tile-coverage">
+        <div class="label labelInk">Review coverage</div>
+        <div class="value titleSize-2xl">100<span class="unit">%</span></div>
+        <div class="sub">2 of 2 code commits</div>
+      </a>
+      <a class="statCard linked" href="#" data-cell="tile-findings">
+        <div class="label labelInk">Review findings</div>
+        <div class="value titleSize-2xl">5</div>
+        <div class="sub">fixed 5 · declined 0</div>
+      </a>
+      <div class="statCard" data-cell="tile-unit">
+        <div class="label labelInk">Unit test files</div>
+        <div class="value titleSize-2xl">12</div>
+        <div class="sub">apps, packages, scripts</div>
+      </div>
+      <div class="statCard" data-cell="tile-smoke">
+        <div class="label labelInk">Smoke specs</div>
+        <div class="value titleSize-2xl">16</div>
+        <div class="sub">Playwright, before Done</div>
+      </div>
+      <a class="statCard linked" href="#" data-cell="tile-vulns">
+        <div class="label labelInk">High + critical vulns</div>
+        <div class="value titleSize-2xl">10</div>
+        <div class="sub">moderate 17 · low 3</div>
+      </a>
+      <a class="statCard linked" href="#" data-cell="tile-bundle">
+        <div class="label labelInk">Entry bundle</div>
+        <div class="value titleSize-lg">Not measured yet</div>
+        <div class="sub">#314</div>
+      </a>
+      <a class="statCard linked" href="#" data-cell="tile-unused">
+        <div class="label labelInk">Unused code</div>
+        <div class="value titleSize-lg">Not measured yet</div>
+        <div class="sub">#314</div>
+      </a>
+      <a class="statCard linked" href="#" data-cell="tile-sweeps">
+        <div class="label labelInk">Code sweeps</div>
+        <div class="value titleSize-lg">Not measured yet</div>
+        <div class="sub">#315</div>
+      </a>
+    </div>
+    <p class="sectionLede" data-cell="lede">Measured 4 Dec 2026 · review figures count code commits since the review step began on 2026-12-04 (#313) · vulnerabilities in the site's production dependencies</p>
+  </section>
+</div>
+<p class="vspecCaption">Links: coverage and findings open the commit log (<code>TRUST_LINKS.commits</code>); vulnerabilities open <code>TRUST_LINKS.security</code>; pending tiles open their issue. Test tiles have no link (no page lists them). Below 900px the grid is 2 columns; below 600px, 1 column (Grid's own breakpoints).</p>
+
+<h2>2. Before and after</h2>
+<div class="vspecPair">
+  <div class="vspecFrame"><span class="vspecTag">BEFORE</span>
+    <figure style="margin:var(--st-space-2) 0 0"><img src="ST-316-before-live-2026-12-04-perf.webp" alt="Live governance page: §04 Site performance (score rings and LCP, CLS, INP tiles) followed directly by §05 AI governance workflow. No code health section."><figcaption class="vspecCaption">Captured 2026-12-04 · https://sugartown.io/platform/governance, §04 to §05. Live is pre-#309: score rings read 0, which #309 fixes on main.</figcaption></figure>
+    <figure style="margin:var(--st-space-3) 0 0"><img src="ST-316-before-live-2026-12-04-top.webp" alt="Live governance page top: hero, Governance sidebar listing Recent releases, Roadmap, Release process, Site performance, Artifacts, and the stats row In flight, Current release, Epics shipped, Vulnerabilities."><figcaption class="vspecCaption">Captured 2026-12-04 · same URL, top of page with the sidebar</figcaption></figure></div>
+  <div class="vspecFrame"><span class="vspecTag vspecTagAfter">AFTER</span>
+    <p style="margin-top:var(--st-space-2)">Section 1 sits between §04 Site performance and the AI governance workflow, which becomes §06; Artifacts becomes §07. The sidebar under Governance reads:</p>
+    <ol>
+      <li>Recent releases</li><li>Roadmap</li><li>Release process</li><li>Site performance</li><li><strong>Code health</strong> (new)</li><li>Artifacts</li>
+    </ol>
+    <div class="vspecCaption">Source: section 1</div></div>
+</div>
+
+<h2>3. Behaviour annotations</h2>
+<p>For the new sidebar item <strong>Code health</strong>. Every row reuses the existing Governance items' behaviour in <code>PlatformSidebar.jsx</code>.</p>
+<table>
+<tr><th>Item</th><th>Spec</th></tr>
+<tr><td>Active state</td><td>Same as Site performance: <code>SidebarNav</code> active styling when <code>activeId</code> is <code>code-health</code>.</td></tr>
+<tr><td>Hash/anchor behaviour</td><td>Same as Site performance: links to <code>/platform/governance#code-health</code>; the URL updates and the page scrolls to the section.</td></tr>
+<tr><td>Scroll-spy</td><td>Same as Site performance: the id joins <code>ALL_HASH_IDS</code> automatically, so <code>useScrollspy</code> marks it active as the section reaches the top.</td></tr>
+<tr><td>Sticky/fixed</td><td>Same as the rest of the sidebar (DS <code>Sidebar</code>); nothing new.</td></tr>
+<tr><td>Mobile collapse</td><td>Same as the rest: below <code>lg</code> the item sits in the Platform drawer opened from the contents strip.</td></tr>
+<tr><td>Click side-effects</td><td>Same as Site performance: none beyond the hash scroll.</td></tr>
+</table>
+
+<h2>4. Contrast, measured</h2>
+<table>
+<tr><th>Pair</th><th>Light ratio</th><th>Dark ratio</th><th>Verdict</th></tr>
+<tr><td>Tile label</td><td>5.01</td><td>6.06</td><td><span class="vspecPass">Pass</span></td></tr>
+<tr><td>Tile value</td><td>18.35</td><td>14.64</td><td><span class="vspecPass">Pass</span></td></tr>
+<tr><td>Tile sub line</td><td>5.01</td><td>6.06</td><td><span class="vspecPass">Pass</span></td></tr>
+<tr><td>Pending value ("Not measured yet")</td><td>18.35</td><td>14.64</td><td><span class="vspecPass">Pass</span></td></tr>
+<tr><td>Pending sub (issue number)</td><td>5.01</td><td>6.06</td><td><span class="vspecPass">Pass</span></td></tr>
+<tr><td>Measured line</td><td>4.68</td><td>7.24</td><td><span class="vspecPass">Pass</span></td></tr>
+<tr><td>Section number</td><td>5.47</td><td>5.99</td><td><span class="vspecPass">Pass</span></td></tr>
+<tr><td>Section kicker</td><td>6.98</td><td>8.56</td><td><span class="vspecPass">Pass</span></td></tr>
+<tr><td colspan="4">Measured 2026-12-04 from the sidecar <code>ST-316-code-health-on-platform-governance.contrast.json</code>, minimum 4.5:1 for every pair.</td></tr>
+</table>
+<p><strong>Command:</strong> <code>node apps/web/scripts/validate-vspec-contrast.js docs/drafts/ST-316/ST-316-code-health-on-platform-governance.contrast.json</code></p>
+
+<h2>5. Class naming table</h2>
+<p>No new classes. Every class in section 1 already ships:</p>
+<table>
+<tr><th>Class</th><th>Where it lives</th><th>Decision</th></tr>
+<tr><td><code>.section</code>, <code>.sectionLede</code></td><td><code>PlatformHubPage.module.css</code></td><td>use</td></tr>
+<tr><td><code>.root</code>, <code>.left</code>, <code>.number</code>, <code>.name</code>, <code>.title</code>, <code>.kicker</code></td><td><code>SectionLabel</code> (DS)</td><td>use, via the component</td></tr>
+<tr><td><code>.grid</code>, <code>.spacing0</code>, <code>.accentTopInk</code></td><td><code>Grid</code> (DS)</td><td>use, via the component</td></tr>
+<tr><td><code>.statCard</code>, <code>.linked</code>, <code>.label</code>, <code>.value</code>, <code>.titleSize-lg</code>, <code>.titleSize-2xl</code>, <code>.unit</code>, <code>.sub</code></td><td><code>StatCard.module.css</code></td><td>use, via the component (<code>titleSize="lg"</code> for pending tiles)</td></tr>
+</table>
+
+<h2>6. Component choice audit</h2>
+<ul>
+<li><strong>StatCard</strong>: the tile the governance stats row, §07 Artifacts and the design-system page already use for one labelled figure. Covers label, value, unit, sub line and link. 100% fit: use.</li>
+<li><strong>CwvSnapshot</strong>: the §04 tiles carry a rating badge (Good, Poor) tied to Core Web Vitals thresholds. Code-health figures have no agreed thresholds, so a badge would assert a judgement nothing measures. Not used.</li>
+<li><strong>Table</strong>: would fit a list of figures, but the page shows single figures as tiles everywhere else. Not used.</li>
+<li><strong>Callout</strong>: for the pending figures. A callout would explain one thing at the expense of the grid's shape; a tile reading "Not measured yet" keeps the layout stable as #314 and #315 land. Not used.</li>
+</ul>
+<p>No new component and no DS primitive change.</p>
+
+<h2>7. Token list</h2>
+<p>No new token. The section inherits the tokens of the parts it uses:</p>
+<table>
+<tr><th>Role</th><th>Tokens</th></tr>
+<tr><td>Tile surface, hover</td><td><code>--st-stat-tile-bg</code>, <code>--st-color-bg-subtle</code>, <code>--st-color-brand-primary</code> (hover rule)</td></tr>
+<tr><td>Tile text</td><td><code>--st-stat-tile-label-color</code>, <code>--st-stat-tile-value-color</code>, <code>--st-stat-tile-sub-color</code></td></tr>
+<tr><td>Grid frame</td><td><code>--st-color-border-wrap</code>, <code>--st-color-text-default</code> (ink accent)</td></tr>
+<tr><td>Measured line</td><td><code>--st-color-text-muted</code>, <code>--st-font-size-sm</code></td></tr>
+<tr><td>Section label</td><td><code>--st-color-text-brand</code>, <code>--st-color-ink</code>, <code>--st-label-*</code></td></tr>
+</table>
+
+<h2>8. Governance checks</h2>
+<table>
+<tr><th>Check</th><th>Applies</th><th>Evidence</th></tr>
+<tr><td>Phase 0 trigger (unreviewed visual format)</td><td>Yes</td><td>A new section of published figures</td></tr>
+<tr><td>Nav annotations (six)</td><td>Yes</td><td>Section 3</td></tr>
+<tr><td>Interactive prototype</td><td>No</td><td>No trigger fires: scroll-spy is reused, not new behaviour</td></tr>
+<tr><td>CSS class reuse audit</td><td>Yes</td><td>Section 5: no new class</td></tr>
+<tr><td>Component choice audit</td><td>Yes</td><td>Section 6</td></tr>
+<tr><td>Governance statistics gate</td><td>Yes</td><td>Section 10, claim table, with measurement date</td></tr>
+<tr><td>Content Write Gate</td><td>No</td><td>No Sanity content; copy is in the page component</td></tr>
+<tr><td>Rule-file write gate</td><td>No</td><td>No rule file in Scope; <code>docs/conventions/stats-pipeline.md</code> is a convention doc and goes through it at Phase 1</td></tr>
+<tr><td>Diagram red-pen gate</td><td>No</td><td>No diagram</td></tr>
+</table>
+
+<h2>9. Decisions answered</h2>
+<ol>
+<li><strong>Section or separate page:</strong> section on /platform/governance (2026-12-04).</li>
+<li><strong>Phases:</strong> vspec first, then collector and section ship together (2026-12-04).</li>
+<li><strong>Review coverage baseline:</strong> from #313's first commit, labelled "since 2026-12-04" (2026-12-04).</li>
+<li><strong>Vulnerabilities:</strong> current counts by severity, no trend (2026-12-04).</li>
+<li><strong>Open: what the vulnerabilities tile shows.</strong> Drawn: high + critical as the figure (10), moderate and low in the sub line. Alternative: total (30), which the stats row at the top of the page already shows.</li>
+<li><strong>Open: section title copy.</strong> Drawn: "Review, tests and upkeep", kicker "Since 2026-12-04".</li>
+</ol>
+
+<h2>10. Change-specific sections</h2>
+<h3>Claim table (governance statistics gate)</h3>
+<p>Measured 2026-12-04. At build, every figure comes from <code>stats.codeHealth</code>; this table records what produced the prototype's values.</p>
+<table>
+<tr><th>Figure</th><th>Evidence (command)</th><th>Class</th></tr>
+<tr><td>Review coverage 100%, 2 of 2</td><td><code>pnpm check:reviewed c8f8c005^..HEAD</code></td><td>enforced-by-code</td></tr>
+<tr><td>Review findings 5, fixed 5, declined 0</td><td>Trailer on <code>2e64b680</code>: <code>git log -1 --format=%B 2e64b680</code></td><td>measured</td></tr>
+<tr><td>Unit test files 12</td><td><code>git ls-files | grep -E '\.(test|spec)\.(js|mjs|cjs|ts|tsx|jsx)$' | grep -v '^tests/smoke/' | wc -l</code></td><td>measured</td></tr>
+<tr><td>Smoke specs 16</td><td><code>git ls-files 'tests/smoke/*.spec.*' | wc -l</code></td><td>measured</td></tr>
+<tr><td>High + critical vulnerabilities 10; moderate 17; low 3</td><td><code>stats.security.vulnerabilities</code>, fetched 2026-12-03 by <code>apps/web/scripts/stats/security.js</code> (<code>pnpm audit</code>, apps/web production dependencies)</td><td>measured</td></tr>
+<tr><td>Entry bundle, unused code</td><td>none yet: #314</td><td>roadmap (rendered as "Not measured yet")</td></tr>
+<tr><td>Code sweeps</td><td>none yet: #315</td><td>roadmap (rendered as "Not measured yet")</td></tr>
+<tr><td>Measured line "since the review step began on 2026-12-04"</td><td><code>git log -1 --format=%cs c8f8c005</code></td><td>measured</td></tr>
+</table>
+
+<h2>11. Phase 0 checklist</h2>
+<ul class="vspecChecklist">
+<li>[x] vspec reviewed</li>
+<li>[x] class table approved</li>
+<li>[x] component choice audit approved</li>
+<li>[x] open decisions answered</li>
+</ul>
+</main>
+<script src="../conventions/doc-theme-toggle.js"></script>
+</body>
+</html>

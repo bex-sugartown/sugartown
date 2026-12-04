@@ -1,12 +1,12 @@
 ---
 **Epic:** ST-316 — Code health on /platform/governance
 **Issue:** [#316](https://github.com/bex-sugartown/sugartown/issues/316)
-**Status:** In Progress
+**Status:** Done
 **Priority:** 🟢 High
 **Merge strategy:** (a) Merge-as-you-go — one commit per phase, one CHANGELOG line at end
 **Aligned:** 2026-12-04
 **Visual:** yes
-**Vspec:** `docs/drafts/ST-316/ST-316-code-health-on-platform-governance.vspec.html`
+**Vspec:** `docs/shipped/ST-316-code-health-on-platform-governance.vspec.html`
 ---
 
 # ST-316 — Code health on /platform/governance
@@ -38,22 +38,22 @@ Run 2026-12-04.
 
 ## Scope
 
-- [ ] `apps/web/scripts/stats/code-health.js`, registered with the other network-style collectors in `collect-stats.js` so it gets the last-good fallback. Each figure carries `measuredAt` and `scope` — layer: tooling:
+- [x] `apps/web/scripts/stats/code-health.js`, registered with the other network-style collectors in `collect-stats.js` so it gets the last-good fallback. Each figure carries `measuredAt` and `scope` — layer: tooling:
   - review coverage: feat/fix/refactor commits from `c8f8c005` to `HEAD` covered by a `Reviewed:` trailer, using `judgeCoverage` from `scripts/check-reviewed-trailer.js` (imported, not copied)
   - review findings in the same range: found, fixed, declined, summed from the trailers
   - production vulnerabilities by severity, read from the `security` collector output (no second audit)
   - unit test file count (tracked `*.test.*` and `*.spec.*` files outside `tests/smoke`) and smoke spec count (`tests/smoke/*.spec.*`)
   - entry bundle size, knip count: `null` with `pending: "#314"`
   - sweeps: `null` with `pending: "#315"`
-- [ ] On a shallow clone (`git rev-parse --is-shallow-repository` is `true`) or when `c8f8c005` is not in history, the collector returns `{ stale: true }` — layer: tooling.
-- [ ] `.github/workflows/stats.yml` checkout uses `fetch-depth: 0` — layer: tooling.
-- [ ] Liveness probe: the collector's coverage figure reports an unreviewed commit on a fixture — layer: tooling.
-- [ ] Phase 0 vspec for the Code health section and its sidebar entry, from `docs/conventions/vspec-template.html` — layer: design.
-- [ ] Code health section on `GovernancePage.jsx` as §05, after `#site-performance`, built from `SectionLabel`, `Grid` + `StatCard` and the `sectionLede` measured line; later sections renumber §06 and §07 — layer: frontend.
-- [ ] Pending figures render as "Not measured yet" with the issue number, never as a dash or 0 — layer: frontend.
-- [ ] `PlatformSidebar.jsx` gains a "Code health" item under Governance, after "Site performance" — layer: frontend.
-- [ ] `docs/conventions/stats-pipeline.md` documents the `codeHealth` block — layer: docs.
-- [ ] DS `Grid`: the track minimum is capped at the container's share per column, so a fixed-column grid beside the Platform sidebar does not overflow between the 900px breakpoint and about 1100px. Found at Visual QA (1024px: 56px overflow in the top stats row and §05); fixed here on Bex's call, 2026-12-04 — layer: design system.
+- [x] On a shallow clone (`git rev-parse --is-shallow-repository` is `true`) or when `c8f8c005` is not in history, the collector returns `{ stale: true }` — layer: tooling.
+- [x] `.github/workflows/stats.yml` checkout uses `fetch-depth: 0` — layer: tooling.
+- [x] Liveness probe: the collector's coverage figure reports an unreviewed commit on a fixture — layer: tooling.
+- [x] Phase 0 vspec for the Code health section and its sidebar entry, from `docs/conventions/vspec-template.html` — layer: design.
+- [x] Code health section on `GovernancePage.jsx` as §05, after `#site-performance`, built from `SectionLabel`, `Grid` + `StatCard` and the `sectionLede` measured line; later sections renumber §06 and §07 — layer: frontend.
+- [x] Pending figures render as "Not measured yet" with the issue number, never as a dash or 0 — layer: frontend.
+- [x] `PlatformSidebar.jsx` gains a "Code health" item under Governance, after "Site performance" — layer: frontend.
+- [x] `docs/conventions/stats-pipeline.md` documents the `codeHealth` block — layer: docs.
+- [x] DS `Grid`: the track minimum is capped at the container's share per column, so a fixed-column grid beside the Platform sidebar does not overflow between the 900px breakpoint and about 1100px. Found at Visual QA (1024px: 56px overflow in the top stats row and §05); fixed here on Bex's call, 2026-12-04 — layer: design system.
 
 ## Phases
 
@@ -64,15 +64,51 @@ Run 2026-12-04.
 
 ## Acceptance Criteria
 
-- [ ] `pnpm --filter web collect:stats` writes `stats.codeHealth` with every figure above, each carrying `measuredAt` and `scope`.
-- [ ] With #314 and #315 not shipped, their figures are `null` with `pending`, and the page shows "Not measured yet (#314)" and "(#315)".
-- [ ] On a shallow clone, the collector reports stale and `stats.json` keeps the last-good `codeHealth` (check: `git clone --depth 1` into a temp dir, run the collector).
-- [ ] The liveness probe fails when the collector's fixture has its trailer stripped.
-- [ ] Review coverage on the page equals `pnpm check:reviewed c8f8c005^..HEAD` on the same commit.
-- [ ] The section passes axe in both themes (it is on the `/platform/governance` axe route already in the smoke suite).
-- [ ] The sidebar "Code health" item highlights on scroll and on `#code-health` load, like the other Governance items.
-- [ ] The governance-statistics red-pen claim table below has one row per rendered figure, Evidence naming the command.
-- [ ] Visual QA approved against the vspec.
+- [x] `pnpm --filter web collect:stats` writes `stats.codeHealth` with every figure above, each carrying `measuredAt` and `scope`.
+- [x] With #314 and #315 not shipped, their figures are `null` with `pending`, and the page shows "Not measured yet (#314)" and "(#315)".
+- [x] On a shallow clone, the collector reports stale and `stats.json` keeps the last-good `codeHealth` (check: `git clone --depth 1` into a temp dir, run the collector).
+- [x] The liveness probe fails when the collector's fixture has its trailer stripped.
+- [x] Review coverage on the page equals `pnpm check:reviewed c8f8c005^..HEAD` on the same commit.
+- [x] The section passes axe in both themes (it is on the `/platform/governance` axe route already in the smoke suite).
+- [x] The sidebar "Code health" item highlights on scroll and on `#code-health` load, like the other Governance items.
+- [x] The governance-statistics red-pen claim table below has one row per rendered figure, Evidence naming the command.
+- [x] Visual QA approved against the vspec.
+
+## Close-out review
+
+Collaboration: | **Collaboration** | 1h 00m active across 1 day, 2026-12-04 · 11 messages from Bex · measured 2026-12-04 by `pnpm collab:time 316` |
+
+Code review. `Reviewed: code-review medium 8541c1e6^..HEAD; found 4, fixed 4, declined 0` (on `029e29d0`). None declined.
+
+### Acceptance criteria
+
+- [x] `collect:stats` writes `stats.codeHealth`, each figure with its date and scope: `node apps/web/scripts/collect-stats.js` from the repo root and from `apps/web`, 2026-12-04; `codeHealth.measuredAt`, `review.scope`, `tests.scope`, `vulnerabilities.fetchedAt` and `.scope` all present.
+- [x] Pending figures for #314 and #315: `{ value: null, pending }` in stats.json; the page shows "Not measured yet" with `#314`, `#314` and `#315`, read from the DOM 2026-12-04.
+- [x] Shallow clone: `git clone --depth 1` into the scratchpad, then the collector returned `{"stale":true,"error":"shallow clone: review history incomplete"}`; `collect-stats.js` falls back to last-good for any stale collector.
+- [x] Liveness probe `stats-code-health`: live (`pnpm validate:liveness-probes`, 0 inert).
+- [x] Page coverage equals `pnpm check:reviewed c8f8c005^..HEAD`: both read 5 of 5 (100%) at `029e29d0`.
+- [x] axe in both themes: `pnpm test:smoke`, 86 passed, includes `/platform/governance`.
+- [x] Sidebar: "Code health" carries `aria-current="location"` with the section at the top (browser, 1440px).
+- [x] Claim table: one row per rendered figure (above).
+- [x] Visual QA approved by Bex, 2026-12-04, after the design-reviewer table (0 Drift, 0 Missing).
+
+### What didn't work
+
+- The shared Grid overflowed at 1024px (a viewport breakpoint against a container narrowed by the sidebar). It was already true of the top stats row, and it was found at Visual QA because nothing measured the vspec or the page between 900px and 1100px. Fixed in `74c82974`.
+- The first collector resolved the repo root from the working directory, so running it from the repo root reported stale. Found by the step 1c review; fixed in `029e29d0`.
+
+### Follow-ups
+
+| Follow-up | Kind | Where it went |
+|---|---|---|
+| `apps/web/scripts/stats/repo.js` resolves paths from `process.cwd()`, as `code-health.js` did | implementation | declined: every real caller runs from `apps/web` (Vite `buildStart`, `pnpm --filter web collect:stats`); change it when the file is next edited |
+
+### Friction line
+
+A shared layout component overflowed at a mid-width that neither the vspec nor the in-browser checks measured, so the fix arrived after Visual QA instead of before it.
+
+<!-- Chromatic: pending -->
+Chromatic deferred to the next `/st-ship` (Bex, 2026-12-04): the Grid CSS and GovernancePage JSX changes need one approved run before the push.
 
 ## Post-ship checks
 
