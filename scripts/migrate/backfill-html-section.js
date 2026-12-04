@@ -23,7 +23,7 @@
  *   Z skipped (htmlSection already exists in sections[])
  */
 
-// nanoid may not be installed at root — fall back to a random ID generator
+// nanoid is a root devDependency (#319); the fallback covers a checkout without it
 const { nanoid } = await import('nanoid').catch(() => ({
   nanoid: () => Math.random().toString(36).slice(2, 11)
 }))

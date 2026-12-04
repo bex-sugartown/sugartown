@@ -18,7 +18,8 @@
         "src/**/*.stories.{js,jsx,ts,tsx}",
         "src/ssr/pageSnapshots.entry.js"
       ],
-      // @storybook/react: the stories above are compiled by apps/storybook, which provides it.
+      // @storybook/react: the stories above are compiled by apps/storybook, where it resolves as a
+      // dependency of @storybook/react-vite (not declared directly anywhere).
       "ignoreDependencies": ["@storybook/react"]
     },
     "apps/storybook": {
