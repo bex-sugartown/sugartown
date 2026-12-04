@@ -5,21 +5,33 @@
  *                 gap: 0 — no hairline gaps between cells; children cover the grid bg.
  */
 
+/* Track minimum (ST-316): 200px, capped at the container's share per column.
+ * A fixed 200px floor overflowed whenever the container was narrower than
+ * columns × 200px but the viewport was still above the tablet breakpoint (a 4-col
+ * grid beside the Platform sidebar at 1024px overflowed by 56px). The cap divides
+ * the container's width, less the gaps, by the column count; auto-fit (no
+ * --grid-columns) gets min(200px, 100%), so it is unchanged. */
 .grid {
+  --grid-track-min: min(
+    200px,
+    calc((100% - (var(--grid-columns, 1) - 1) * var(--grid-gap, 0px)) / var(--grid-columns, 1))
+  );
   display: grid;
-  grid-template-columns: repeat(var(--grid-columns, auto-fit), minmax(200px, 1fr));
+  grid-template-columns: repeat(var(--grid-columns, auto-fit), minmax(var(--grid-track-min), 1fr));
   overflow: hidden;
 }
 
 /* ── spacing="lg" — open card gap ────────────────────────────────── */
 .spacingLg {
-  gap: var(--st-space-card-gap);
+  --grid-gap: var(--st-space-card-gap);
+  gap: var(--grid-gap);
 }
 
 /* ── spacing="0" — 1px hairline bg-through-gap ───────────────────── */
 /* gap: 1px shows grid bg as hairline dividers; border matches table-wrap */
 .spacing0 {
-  gap: var(--st-space-0);
+  --grid-gap: var(--st-space-0);
+  gap: var(--grid-gap);
   background: var(--st-color-border-wrap);
   border: 1px solid var(--st-color-border-wrap);
 }
@@ -37,7 +49,11 @@
 /* ── Tablet: honour --grid-columns-tablet if set (e.g. 4→2 stacked) ── */
 @media (max-width: 900px) {
   .grid {
-    grid-template-columns: repeat(var(--grid-columns-tablet, var(--grid-columns, auto-fit)), minmax(200px, 1fr));
+    --grid-track-min: min(
+      200px,
+      calc((100% - (var(--grid-columns-tablet, var(--grid-columns, 1)) - 1) * var(--grid-gap, 0px)) / var(--grid-columns-tablet, var(--grid-columns, 1)))
+    );
+    grid-template-columns: repeat(var(--grid-columns-tablet, var(--grid-columns, auto-fit)), minmax(var(--grid-track-min), 1fr));
   }
 }
 

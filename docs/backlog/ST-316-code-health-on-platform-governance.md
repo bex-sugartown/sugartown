@@ -53,13 +53,14 @@ Run 2026-12-04.
 - [ ] Pending figures render as "Not measured yet" with the issue number, never as a dash or 0 — layer: frontend.
 - [ ] `PlatformSidebar.jsx` gains a "Code health" item under Governance, after "Site performance" — layer: frontend.
 - [ ] `docs/conventions/stats-pipeline.md` documents the `codeHealth` block — layer: docs.
+- [ ] DS `Grid`: the track minimum is capped at the container's share per column, so a fixed-column grid beside the Platform sidebar does not overflow between the 900px breakpoint and about 1100px. Found at Visual QA (1024px: 56px overflow in the top stats row and §05); fixed here on Bex's call, 2026-12-04 — layer: design system.
 
 ## Phases
 
 | Phase | Scope items | Ships | Gate |
 |---|---|---|---|
 | 0 — Vspec | vspec, class naming table, component-reuse manifest, claim table | Nothing ships; sign-off only | **Bex signs off the vspec** |
-| 1 — Collector and section | collector, shallow fallback, `stats.yml`, probe, section, pending rendering, sidebar entry, stats-pipeline doc | Merged to `main` together, so the writer never ships without its reader | Visual QA approved |
+| 1 — Collector and section | collector, shallow fallback, `stats.yml`, probe, section, pending rendering, sidebar entry, stats-pipeline doc, Grid overflow fix | Merged to `main` together, so the writer never ships without its reader | Visual QA approved |
 
 ## Acceptance Criteria
 
