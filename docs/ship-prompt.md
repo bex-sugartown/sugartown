@@ -118,6 +118,8 @@ Write a short briefing using this structure:
 - How many commits are ahead of `origin/main`?
 - List them (oneline format)
 - Note: pushing will trigger a Netlify deploy (~15 credits — SUG-100 S9b)
+- Review coverage: paste the summary line of `pnpm check:reviewed origin/main..HEAD`, and list the
+  commits it says are not reviewed. Step 2c reviews the whole batch either way (#313).
 
 ---
 
@@ -193,6 +195,16 @@ After delivering the briefing, propose actions in this order:
      Re-run after "Fixed". On "Stop", end the ship with nothing pushed and say so in Phase 4.
    - Content is live in Sanity whether or not the code is pushed. The check runs here because the
      ship is the one routine step that happens every few days (Bex, 2026-11-29).
+
+2c. **Code review of the ship batch** (always, before the push; #313)
+   - Run `/code-review high origin/main..HEAD`. It catches problems between issues that each
+     issue's own review (close-out step 1c) could not see.
+   - Fix each finding or decline it with a reason. Commit the fixes with the trailer
+     `Reviewed: code-review high <origin/main sha>..HEAD; found N, fixed N, declined N`. With
+     nothing to fix, make the trailer commit with `git commit --allow-empty -m "chore(ship): review
+     origin/main..HEAD"` and the trailer in its body.
+   - Report the counts and any declined findings in Phase 4.
+   - Then run `pnpm check:reviewed origin/main..HEAD`. It must exit 0 before the push.
 
 3. **Push to origin** (single push for all accumulated commits)
    - Show: "This will push N commits to origin/main, triggering 1 Netlify deploy"

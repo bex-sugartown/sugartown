@@ -56,7 +56,8 @@
     "validate:taxonomy": "pnpm --filter web validate:taxonomy",
     "validate:tokens": "pnpm --filter web validate:tokens",
     "validate:tokens:strict": "pnpm --filter web validate:tokens:strict",
-    "validate:urls": "pnpm --filter web validate:urls"
+    "validate:urls": "pnpm --filter web validate:urls",
+    "check:reviewed": "node scripts/check-reviewed-trailer.js"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",

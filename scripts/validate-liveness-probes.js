@@ -46,6 +46,7 @@ import { fileURLToPath, pathToFileURL } from 'url'
 import { spawnSync } from 'child_process'
 import { createRequire } from 'module'
 import { requiredSections, requiredSubsections } from './check-epic-doc.js'
+import { judgeCoverage } from './check-reviewed-trailer.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const ROOT = resolve(__dirname, '..')
@@ -931,6 +932,24 @@ const PROBES = [
         args: ['scripts/check-epic-doc.js', EPIC_PROBE_DOC, '--stage', 'close-out'],
         success: 'rejected the unrouted follow-up',
         breakIt: () => mutateFile(EPIC_PROBE_DOC, (src) => src.replace('| probe item | implementation | #1 |', '| probe item | implementation | later |')),
+      })
+    },
+  },
+
+  // Review coverage (#313). The script judges git history, so the probe feeds its pure
+  // judge a fixture range: one feat commit, reviewed (clean) and with the trailer stripped.
+  {
+    gate: 'check-reviewed-trailer',
+    why: 'a feat commit with no Reviewed: trailer covering it must be reported',
+    run: () => {
+      const feat = { sha: 'aaaa1111aaaa', subject: 'feat(probe): x', body: 'feat(probe): x', merge: false }
+      const closer = (body) => ({ sha: 'bbbb2222bbbb', subject: 'docs(probe): close', body, merge: false })
+      return ruleProbe({
+        judge: judgeCoverage,
+        clean: [feat, closer('docs(probe): close\n\nReviewed: code-review medium aaaa1111^..HEAD; found 1, fixed 1, declined 0')],
+        broken: [feat, closer('docs(probe): close')],
+        fires: (r) => r.uncovered.length > 0,
+        success: 'reported the unreviewed feat commit',
       })
     },
   },

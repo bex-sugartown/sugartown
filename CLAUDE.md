@@ -67,11 +67,12 @@ file it governs has not been read yet in this session.
 
 When an epic is complete, run these steps in order before starting the next epic.
 
-Steps 1, 1b, 5c, 7, 8 and 9 always run. **The other steps from 2 to 6b fire only on their stated trigger**; a
+Steps 1, 1b, 1c, 5c, 7, 8 and 9 always run. **The other steps from 2 to 6b fire only on their stated trigger**; a
 step whose trigger did not fire is recorded as N/A with the reason, never silently skipped.
 
 1. **Commit** all epic changes with a scoped message (`feat(...)`, `refactor(...)`, etc.)
 1b. **Route smoke tests, local half** — `pnpm test:smoke` passes locally before the epic reaches `Done`. Five Playwright specs prove the app renders end-to-end, not just builds: homepage, one archive, one detail, one taxonomy route, a 404. A red suite blocks the epic from closing (SUG-240). If CI is known-red for reasons outside the epic, say so and name the tracking issue. **The CI-conclusion half moves to the ship step** — watching the pushed commit's CI run to a `success` conclusion, not stopping at "the deploy responded". That step is `/st-ship` Phase 3 step 5 (SUG-100 S1, consolidated 2026-08-19 — Phase 3b).
+1c. **Code review** — run `/code-review medium <first-epic-commit>^..HEAD`, where the first epic commit is `git log --reverse --format=%h -i -E --grep='(st-|#){n}([^0-9]|$)' | head -1`. Fix each finding or decline it with a reason. Put the trailer `Reviewed: code-review medium <first-epic-commit>^..HEAD; found N, fixed N, declined N` on the next commit of the epic (the fix commit, or the step 6 `docs: ship` commit), and list declined findings with their reasons under Close-out review. `pnpm check:reviewed <range>` lists code commits no trailer covers. (Nothing else reads a diff for correctness; the reviewers before this checked visuals and procedure only. #313.)
 2. **Deploy schema** (if epic touched `apps/studio/schemas/`) — run `npx sanity schema deploy` from `apps/studio/`. Schema changes are not live until deployed. MCP tools, the Content Lake API, and embedded Studios all validate against the deployed schema, not local code. Skipping this step causes silent write failures.
 3. **Visual QA gate (Tier 1 — stop and ask)** — wait for the literal text **"Visual QA approved"** before proceeding. The `docs/shipped/` move is blocked until it arrives. If the epic has a vspec, produce the vspec-to-build comparison table (typography, spacing, colours, layout, each flagged Match / Drift / Missing) via the design-reviewer subagent (`.claude/agents/design-reviewer.md`, `docs/conventions/vqa-workflow.md`), which runs in a fresh context with no view of the session that wrote the code. **With no vspec, and only if every visual element was verified in-browser during implementation, cite that evidence per element instead of building a table** — rows all reading "Match", assembled afterwards from checks already run, give false confidence that a fresh review happened. The gate still fires and still blocks whenever a vspec exists or *any* element went unverified at implementation time; list those elements rather than padding the table with the ones that were. **If the epic shipped a detail, archive, or entity page**, open a sibling page of the same kind (e.g. new entity page vs `/tools/vercel`) and compare shell, folio, section labels, grids, chips. Unjustified structural divergence is a Drift row.
 4. **Chromatic (Tier 1 — stop and ask)** — a push to `origin/main` touching CSS, component JSX, or Storybook stories needs one human-approved Chromatic VRT pass before it lands. Run it now, at close-out, or defer to the ship step — either is fine. If deferred, annotate the shipped doc with `<!-- Chromatic: pending -->` and a note. Deferral is a checklist deferral only — it does not unblock the shipped/ move. **"Defer Chromatic" is not the same as "epic is closed."** This is the one place the run-now-or-defer rule is defined; `/st-ship` executes it and may still
@@ -239,6 +240,9 @@ Four rules make this safe:
    setting `Done`** (close-out step 4: run now, or defer). Record a deferral in the `Done`
    comment, since a bare issue has no shipped doc to annotate. (#185 and #84 both reached `Done`
    without it.)
+5. **Before setting `Done` on a `feat`, `fix` or `refactor` issue, run close-out step 1c**
+   on the issue's commits. The trailer goes on the commit that adds the `CHANGELOG.md` line,
+   and the `Done` comment carries the same counts and the declined reasons. (#313)
 
 Abandoning execution returns the issue to `Todo`, or `On Hold` if blocked. Never leave it at
 `In Progress`.

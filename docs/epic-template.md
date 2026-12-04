@@ -717,6 +717,9 @@ State how re-running the script produces no change:
 > Deliberately prose rather than its own `###`: `check-epic-doc.js` treats every `###` under a
 > required section as a required subsection, and adding one here newly failed 42 already-shipped
 > epics (measured 2026-11-27).
+>
+> **Code review.** Paste the `Reviewed:` trailer from close-out step 1c, and list each declined
+> finding with its reason. Prose for the same reason as collaboration time (#313).
 
 ### Acceptance criteria
 
