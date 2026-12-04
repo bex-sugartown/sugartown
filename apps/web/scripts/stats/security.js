@@ -59,15 +59,20 @@
  */
 
 import { spawn } from 'child_process'
-import { resolve } from 'path'
+import { resolve, dirname } from 'path'
+import { fileURLToPath } from 'url'
 
-const MONOREPO_ROOT = resolve(process.cwd(), '../../')
+// From this file, not process.cwd(): the audit ceiling (#314) runs from the repo root.
+const MONOREPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../../../')
 const AUDIT_TIMEOUT_MS_LOCAL = 5_000
 const AUDIT_TIMEOUT_MS_CI = 180_000
 const AUDIT_TIMEOUT_MS = process.env.CI ? AUDIT_TIMEOUT_MS_CI : AUDIT_TIMEOUT_MS_LOCAL
 
-/** Run `pnpm audit --json`, killing the whole process group if it outlives AUDIT_TIMEOUT_MS. */
-function runAuditBounded() {
+/**
+ * Run `pnpm audit --prod --json`, killing the whole process group if it outlives the bound.
+ * Exported for `scripts/check-audit-ceiling.js` (#314), which passes the CI bound.
+ */
+export function runAuditBounded(timeoutMs = AUDIT_TIMEOUT_MS) {
   return new Promise((resolvePromise) => {
     const child = spawn('pnpm', ['audit', '--prod', '--json'], {
       cwd: MONOREPO_ROOT,
@@ -92,7 +97,7 @@ function runAuditBounded() {
         /* process group already gone */
       }
       resolvePromise({ timedOut: true, stdout })
-    }, AUDIT_TIMEOUT_MS)
+    }, timeoutMs)
 
     child.stdout.on('data', (chunk) => {
       stdout += chunk
@@ -138,21 +143,44 @@ const SITE_PATH_PREFIX = 'apps__web>'
  * one pretty-printed multi-line JSON object, not NDJSON. An earlier per-line parse
  * silently reported zero for months.
  */
-export function parseAudit(raw) {
-  const counts = { total: 0, critical: 0, high: 0, moderate: 0, low: 0, info: 0 }
-  let whole
+function parseWhole(raw) {
   try {
-    whole = JSON.parse(raw)
+    return JSON.parse(raw)
   } catch {
     throw new Error('pnpm audit output was not a single JSON object')
   }
+}
+
+/**
+ * The advisories with at least one path through apps/web (#309 scope), one row each.
+ * Shared by the stats count below and the CI ceiling (#314), so both count the same set.
+ * @returns {{ id: string, severity: string, module: string, title: string, path: string }[]}
+ */
+export function siteAdvisories(raw) {
+  const whole = typeof raw === 'string' ? parseWhole(raw) : raw
+  const out = []
   for (const adv of Object.values(whole.advisories ?? {})) {
-    const reachesSite = (adv.findings ?? []).some((f) =>
-      (f.paths ?? []).some((p) => p.startsWith(SITE_PATH_PREFIX)))
-    if (!reachesSite) continue
-    const sev = String(adv.severity ?? '').toLowerCase()
-    if (sev in counts) {
-      counts[sev]++
+    const path = (adv.findings ?? [])
+      .flatMap((f) => f.paths ?? [])
+      .find((p) => p.startsWith(SITE_PATH_PREFIX))
+    if (!path) continue
+    out.push({
+      id: adv.github_advisory_id ?? String(adv.id),
+      severity: String(adv.severity ?? '').toLowerCase(),
+      module: adv.module_name,
+      title: adv.title ?? '',
+      path,
+    })
+  }
+  return out
+}
+
+export function parseAudit(raw) {
+  const counts = { total: 0, critical: 0, high: 0, moderate: 0, low: 0, info: 0 }
+  const whole = parseWhole(raw)
+  for (const { severity } of siteAdvisories(whole)) {
+    if (severity in counts) {
+      counts[severity]++
       counts.total++
     }
   }

@@ -1,0 +1,5 @@
+{
+  "$comment": "Vulnerability ceiling (#314), read by scripts/check-audit-ceiling.js. High + critical advisories in apps/web production dependencies. Never raise the ceiling to fit a breach; add an entry { id, reason, reviewBy: YYYY-MM-DD } instead. A lapsed reviewBy fails CI.",
+  "ceiling": 0,
+  "allow": []
+}

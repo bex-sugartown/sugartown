@@ -61,6 +61,17 @@ jobs:
           LHCI_ORIGIN: https://sugartown.io
         continue-on-error: true  # Lighthouse flakiness should not block stats commit
 
+      # #314: build the client bundle so codeHealth can measure the entry chunk.
+      # ST_SKIP_STATS stops the build from running the collectors a second time.
+      - name: Build web for the bundle figure
+        run: pnpm --filter web exec vite build
+        env:
+          ST_SKIP_STATS: '1'
+          # Same inlined config as production, so the measured chunk matches what ships.
+          VITE_SANITY_PROJECT_ID:   poalmzla
+          VITE_SANITY_DATASET:      production
+          VITE_SANITY_API_VERSION:  '2025-02-02'
+
       - name: Collect all stats
         run: pnpm --filter web collect:stats
         env:

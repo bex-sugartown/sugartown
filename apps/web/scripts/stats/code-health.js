@@ -20,7 +20,8 @@
  *                findings summed from the trailers in the same range
  *   vulnerabilities  copied from the security collector's output (no second audit)
  *   tests        tracked *.test.* / *.spec.* files outside tests/smoke; smoke specs
- *   bundle, unused   null until #314 ships
+ *   bundle       entry chunk gzipped vs bundle-budget.json, from the last build (#314)
+ *   unused       knip finding count (#314)
  *   sweeps       null until #315 ships
  */
 
@@ -28,6 +29,9 @@ import { spawnSync } from 'child_process'
 import { resolve, dirname } from 'path'
 import { fileURLToPath } from 'url'
 import { judgeCoverage, readRange } from '../../../../scripts/check-reviewed-trailer.js'
+import { gzipBytes } from '../../../../scripts/check-bundle-budget.js'
+import { runKnip, flattenKnip, countKnip, BLOCK_FROM } from '../../../../scripts/check-knip.js'
+import { readFileSync, existsSync, statSync } from 'fs'
 
 // From this file, not process.cwd(): collect-stats.js may run from the repo root.
 const GIT_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../../../')
@@ -59,6 +63,36 @@ export function summariseReview(judged) {
     reviewed,
     coveragePct: judged.code.length ? Math.round((reviewed / judged.code.length) * 100) : null,
     findings: { found: sum('found'), fixed: sum('fixed'), declined: sum('declined'), uncountedTrailers: uncounted },
+  }
+}
+
+/**
+ * Entry bundle (#314): the chunk named in apps/web/.bundle-report.json, gzipped, against
+ * bundle-budget.json. Dated by the report's write time: the build that produced it, which
+ * may be older than this run. Null when no build has run in this checkout.
+ */
+function measureBundle() {
+  const report = resolve(GIT_ROOT, 'apps/web/.bundle-report.json')
+  if (!existsSync(report)) return { value: null, error: 'no build in this checkout' }
+  const { entry } = JSON.parse(readFileSync(report, 'utf8'))
+  const chunk = resolve(GIT_ROOT, 'apps/web/dist', entry)
+  if (!existsSync(chunk)) return { value: null, error: `${entry} missing from dist` }
+  const budget = JSON.parse(readFileSync(resolve(GIT_ROOT, 'bundle-budget.json'), 'utf8')).entryGzipBytes
+  return {
+    value: gzipBytes(readFileSync(chunk)),
+    budget,
+    measuredAt: statSync(report).mtime.toISOString(),
+    scope: 'apps/web entry chunk, gzipped',
+  }
+}
+
+/** Unused code (#314): knip findings across the workspace (knip.json). */
+function measureUnused() {
+  try {
+    const { total, byType } = countKnip(flattenKnip(runKnip(GIT_ROOT)))
+    return { value: total, byType, advisoryUntil: BLOCK_FROM, scope: 'knip: unused files, exports, types and dependencies' }
+  } catch (err) {
+    return { value: null, error: err.message }
   }
 }
 
@@ -106,8 +140,8 @@ export async function collectCodeHealth({ security } = {}) {
         }
       : null,
     tests: { ...tests, scope: 'tracked test files; smoke specs in tests/smoke' },
-    bundle: { value: null, pending: '#314' },
-    unused: { value: null, pending: '#314' },
+    bundle: measureBundle(),
+    unused: measureUnused(),
     sweeps: { value: null, pending: '#315' },
   }
 }

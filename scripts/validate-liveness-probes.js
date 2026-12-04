@@ -48,6 +48,9 @@ import { createRequire } from 'module'
 import { requiredSections, requiredSubsections } from './check-epic-doc.js'
 import { judgeCoverage } from './check-reviewed-trailer.js'
 import { summariseReview } from '../apps/web/scripts/stats/code-health.js'
+import { judgeCeiling } from './check-audit-ceiling.js'
+import { judgeBundle } from './check-bundle-budget.js'
+import { runKnip, flattenKnip } from './check-knip.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const ROOT = resolve(__dirname, '..')
@@ -970,6 +973,55 @@ const PROBES = [
         fires: (r) => r.coveragePct !== 100,
         success: 'coverage fell below 100% for the unreviewed feat commit',
       })
+    },
+  },
+
+  // #314 budgets. The ceiling and bundle probes feed the pure judges a fixture one over
+  // the limit; the knip probe writes a real unused file and runs knip itself.
+  {
+    gate: 'audit-ceiling',
+    why: 'one high advisory over the ceiling, or a lapsed allowlist entry, must fail',
+    run: () => {
+      const adv = { id: 'GHSA-probe-0000-0000', severity: 'high', module: 'probe', title: 'probe', path: 'apps__web>probe' }
+      const over = ruleProbe({
+        judge: ({ list, config }) => judgeCeiling(list, config, '2026-12-04'),
+        clean: { list: [adv], config: { ceiling: 1, allow: [] } },
+        broken: { list: [adv, { ...adv, id: 'GHSA-probe-1111-1111' }], config: { ceiling: 1, allow: [] } },
+        fires: (r) => !r.ok,
+        success: 'failed one advisory over the ceiling',
+      })
+      if (!over.live) return over
+      return ruleProbe({
+        judge: ({ list, config }) => judgeCeiling(list, config, '2026-12-04'),
+        clean: { list: [adv], config: { ceiling: 0, allow: [{ id: adv.id, reason: 'probe', reviewBy: '2027-01-01' }] } },
+        broken: { list: [adv], config: { ceiling: 0, allow: [{ id: adv.id, reason: 'probe', reviewBy: '2026-12-01' }] } },
+        fires: (r) => !r.ok,
+        success: 'failed one advisory over the ceiling, and a lapsed allowlist entry',
+      })
+    },
+  },
+  {
+    gate: 'bundle-budget',
+    why: 'an entry chunk one byte over the budget must fail',
+    run: () => ruleProbe({
+      judge: (bytes) => judgeBundle(bytes, { entryGzipBytes: 1000 }),
+      clean: 1000,
+      broken: 1001,
+      fires: (r) => r.over,
+      success: 'failed a padded chunk one byte over budget',
+    }),
+  },
+  {
+    gate: 'knip',
+    why: 'a file nothing imports must appear in the knip report',
+    run: () => {
+      const rel = 'apps/web/src/lib/__knip-liveness-probe.js'
+      const listed = () => flattenKnip(runKnip(ROOT)).some((f) => f.file === rel)
+      if (listed()) return { live: false, invalid: true, detail: `${rel} already reported before the probe wrote it` }
+      tempFile(rel, 'export const knipLivenessProbe = 1\n')
+      return listed()
+        ? { live: true, detail: 'reported the unused probe file' }
+        : { live: false, detail: 'knip did not report a file nothing imports' }
     },
   },
 

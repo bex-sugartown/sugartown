@@ -1,0 +1,35 @@
+# #314: one grouped PR a month for minor and patch updates across the workspace.
+# Security updates open as they appear (GitHub's Dependabot security updates,
+# grouped separately so they are not held for the monthly run).
+# Reviewed and merged in the next /st-ship.
+# Kill criterion: three monthly PRs in a row unmerged past the next ship → turn it off.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      minor-and-patch:
+        applies-to: version-updates
+        update-types: [minor, patch]
+      security:
+        applies-to: security-updates
+        update-types: [minor, patch]
+    ignore:
+      # Majors are planned work, not a monthly merge.
+      - dependency-name: "*"
+        update-types: [version-update:semver-major]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: chore(ci)
+    groups:
+      actions:
+        patterns: ["*"]

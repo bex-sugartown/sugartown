@@ -23,3 +23,6 @@ dist-ssr
 *.sln
 *.sw?
 .claude/worktrees/
+
+# #314: written by the bundle-report Vite plugin, read by scripts/check-bundle-budget.js
+.bundle-report.json

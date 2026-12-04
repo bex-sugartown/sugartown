@@ -130,6 +130,19 @@ jobs:
           CONTENTFUL_SPACE_ID: ${{ secrets.CONTENTFUL_SPACE_ID }}
           CONTENTFUL_ACCESS_TOKEN: ${{ secrets.CONTENTFUL_ACCESS_TOKEN }}
 
+      # #314: budgets. Each prints the measured value and the limit; a failure is cleared
+      # by reducing the value or an allowlist entry, never by raising the limit.
+      - name: Entry bundle budget
+        run: pnpm check:bundle
+
+      - name: Vulnerability ceiling
+        run: pnpm audit:ceiling
+
+      # Advisory (exit 0, job summary) until 2027-01-04, then fails on findings
+      # not in knip-baseline.json. BLOCK_FROM lives in scripts/check-knip.js.
+      - name: Unused code (knip)
+        run: pnpm knip:check
+
       - name: Route smoke tests
         run: pnpm test:smoke
         env:

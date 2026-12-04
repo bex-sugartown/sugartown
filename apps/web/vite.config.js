@@ -103,7 +103,8 @@ function statsPlugin() {
   return {
     name: 'sugartown:stats',
     // #235: the SSR build for build-home-snapshot.mjs bundles no stats; skip the second collection.
-    apply: (_config, { isSsrBuild }) => !isSsrBuild,
+    // ST_SKIP_STATS (#314): stats.yml builds only to measure the bundle, then collects once.
+    apply: (_config, { isSsrBuild }) => !isSsrBuild && !process.env.ST_SKIP_STATS,
     buildStart() {
       generate()
     },
@@ -119,9 +120,40 @@ function statsPlugin() {
   }
 }
 
+/**
+ * bundleReportPlugin — #314
+ *
+ * Writes .bundle-report.json (gitignored, outside dist/ so it is never deployed):
+ * the entry chunk's file name and its modules by rendered size. Read by
+ * scripts/check-bundle-budget.js, which gzips the chunk and names the largest
+ * modules when the budget fails.
+ */
+function bundleReportPlugin() {
+  return {
+    name: 'sugartown:bundle-report',
+    apply: (_config, { command, isSsrBuild }) => command === 'build' && !isSsrBuild,
+    generateBundle(_options, bundle) {
+      const entry = Object.values(bundle).find((c) => c.type === 'chunk' && c.isEntry)
+      if (!entry) return
+      const modules = Object.entries(entry.modules)
+        .map(([id, m]) => ({
+          id: id
+            .replace(/^.*node_modules\/(\.pnpm\/[^/]+\/node_modules\/)?/, '')
+            .replace(resolve(__dirname, '../..') + '/', ''),
+          bytes: m.renderedLength,
+        }))
+        .sort((a, b) => b.bytes - a.bytes)
+      writeFileSync(
+        resolve(__dirname, '.bundle-report.json'),
+        JSON.stringify({ entry: entry.fileName, modules }, null, 2),
+      )
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), contentStateSafety(), statsPlugin()],
+  plugins: [react(), contentStateSafety(), statsPlugin(), bundleReportPlugin()],
   define: {
     __APP_VERSION__: JSON.stringify(parseAppVersion()),
     __BUILD_DATE__: JSON.stringify(parseReleaseDate()),

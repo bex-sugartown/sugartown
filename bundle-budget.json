@@ -1,0 +1,4 @@
+{
+  "$comment": "Entry bundle budget (#314), read by scripts/check-bundle-budget.js. Set 2026-12-04 from the measured gzipped entry chunk (205973 bytes) plus 5%. Never raise it to fit a breach.",
+  "entryGzipBytes": 216272
+}

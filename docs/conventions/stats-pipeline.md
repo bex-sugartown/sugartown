@@ -189,7 +189,9 @@ fresh collector result
 - Runs after `security` and copies its vulnerability counts. It never runs a second audit.
 - `review`: feat, fix and refactor commits from `REVIEW_BASELINE` to `HEAD`, judged by `judgeCoverage` from `scripts/check-reviewed-trailer.js` (the same code as `pnpm check:reviewed`); findings are summed from the `Reviewed:` trailers in that range.
 - `tests`: tracked `*.test.*` and `*.spec.*` files outside `tests/smoke`, and `tests/smoke/*.spec.*`.
-- `bundle`, `unused`, `sweeps`: `{ value: null, pending: '#314' | '#315' }` until those issues ship; the page renders "Not measured yet".
+- `bundle` (#314): the entry chunk named in `apps/web/.bundle-report.json`, gzipped, against `bundle-budget.json`. The report is written by the `sugartown:bundle-report` Vite plugin, so the figure is from the last build and is dated by it; `stats.yml` builds first (with `ST_SKIP_STATS=1`, so the build does not collect twice). `{ value: null, error }` when no build has run.
+- `unused` (#314): knip's finding count and counts by type (`scripts/check-knip.js`, `knip.json`), with the date it stops being advisory.
+- `sweeps`: `{ value: null, pending: '#315' }` until that issue ships; the page renders "Not measured yet".
 - Liveness probe: `stats-code-health` in `scripts/validate-liveness-probes.js`.
 
 ### `crux`

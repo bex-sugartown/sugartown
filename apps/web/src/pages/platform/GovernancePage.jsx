@@ -72,6 +72,12 @@ const healthMeasured = formatMeasuredDate(health?.measuredAt)
 const healthVulns = health?.vulnerabilities
 // The vulnerability figure is the security audit's, dated by its own fetch, not this run.
 const healthVulnsMeasured = formatMeasuredDate(healthVulns?.fetchedAt)
+// #314: the bundle figure comes from the last build, dated by it; knip runs with the collector.
+const CI_RUNS = 'https://github.com/bex-sugartown/sugartown/actions/workflows/ci.yml'
+const healthBundle = health?.bundle?.value != null ? health.bundle : null
+const healthUnused = health?.unused?.value != null ? health.unused : null
+const healthBundleMeasured = formatMeasuredDate(healthBundle?.measuredAt)
+const kb = (bytes) => (bytes / 1024).toFixed(1)
 const pendingTile = (label, figure) => (
   <StatCard
     label={label}
@@ -386,13 +392,28 @@ export default function GovernancePage() {
               sub={healthVulns ? `moderate ${healthVulns.moderate} · low ${healthVulns.low}` : undefined}
               href={TRUST_LINKS.security}
             />
-            {pendingTile('Entry bundle', health?.bundle)}
-            {pendingTile('Unused code', health?.unused)}
+            {healthBundle ? (
+              <StatCard
+                label="Entry bundle"
+                value={kb(healthBundle.value)}
+                unit="KB"
+                sub={`gzipped · budget ${kb(healthBundle.budget)} KB`}
+                href={CI_RUNS}
+              />
+            ) : pendingTile('Entry bundle', health?.bundle)}
+            {healthUnused ? (
+              <StatCard
+                label="Unused code"
+                value={healthUnused.value}
+                sub={`knip findings · advisory until ${healthUnused.advisoryUntil}`}
+                href={CI_RUNS}
+              />
+            ) : pendingTile('Unused code', health?.unused)}
             {pendingTile('Code sweeps', health?.sweeps)}
           </Grid>
           {healthMeasured && (
             <p className={styles.sectionLede}>
-              Measured {healthMeasured} · review figures count code commits since the review step began on {health.review.since} (#313) · vulnerabilities in the site&apos;s production dependencies{healthVulnsMeasured && healthVulnsMeasured !== healthMeasured ? `, measured ${healthVulnsMeasured}` : ''}
+              Measured {healthMeasured} · review figures count code commits since the review step began on {health.review.since} (#313) · vulnerabilities in the site&apos;s production dependencies{healthVulnsMeasured && healthVulnsMeasured !== healthMeasured ? `, measured ${healthVulnsMeasured}` : ''}{healthBundleMeasured && healthBundleMeasured !== healthMeasured ? ` · bundle from the build of ${healthBundleMeasured}` : ''}
             </p>
           )}
           </div>

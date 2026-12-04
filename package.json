@@ -57,12 +57,16 @@
     "validate:tokens": "pnpm --filter web validate:tokens",
     "validate:tokens:strict": "pnpm --filter web validate:tokens:strict",
     "validate:urls": "pnpm --filter web validate:urls",
-    "check:reviewed": "node scripts/check-reviewed-trailer.js"
+    "check:reviewed": "node scripts/check-reviewed-trailer.js",
+    "audit:ceiling": "node scripts/check-audit-ceiling.js",
+    "check:bundle": "node scripts/check-bundle-budget.js",
+    "knip:check": "node scripts/check-knip.js"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",
     "@playwright/test": "^1.62.0",
     "husky": "^9.0.0",
+    "knip": "^6.51.1",
     "linkedom": "^0.18.12",
     "prettier": "^3.1.1",
     "stylelint": "^17.3.0",
@@ -82,7 +86,8 @@
   "pnpm": {
     "overrides": {
       "@sugartown/contentful-poc>@types/react": "19.2.10",
-      "@sugartown/contentful-poc>@types/react-dom": "19.2.3"
+      "@sugartown/contentful-poc>@types/react-dom": "19.2.3",
+      "lodash-es": "^4.18.1"
     }
   }
 }
