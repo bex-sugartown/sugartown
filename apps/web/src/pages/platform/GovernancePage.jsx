@@ -70,6 +70,8 @@ const ISSUES = 'https://github.com/bex-sugartown/sugartown/issues/'
 const health = stats.codeHealth?.stale ? null : stats.codeHealth
 const healthMeasured = formatMeasuredDate(health?.measuredAt)
 const healthVulns = health?.vulnerabilities
+// The vulnerability figure is the security audit's, dated by its own fetch, not this run.
+const healthVulnsMeasured = formatMeasuredDate(healthVulns?.fetchedAt)
 const pendingTile = (label, figure) => (
   <StatCard
     label={label}
@@ -376,7 +378,7 @@ export default function GovernancePage() {
               sub={health?.review ? `fixed ${health.review.findings.fixed} · declined ${health.review.findings.declined}` : undefined}
               href={TRUST_LINKS.commits}
             />
-            <StatCard label="Unit test files" value={health?.tests?.unitFiles ?? '—'} sub="apps, packages, scripts" />
+            <StatCard label="Unit test files" value={health?.tests?.unitFiles ?? '—'} sub="tracked *.test and *.spec files" />
             <StatCard label="Smoke specs" value={health?.tests?.smokeSpecs ?? '—'} sub="Playwright, before Done" />
             <StatCard
               label="High + critical vulns"
@@ -390,7 +392,7 @@ export default function GovernancePage() {
           </Grid>
           {healthMeasured && (
             <p className={styles.sectionLede}>
-              Measured {healthMeasured} · review figures count code commits since the review step began on {health.review.since} (#313) · vulnerabilities in the site&apos;s production dependencies
+              Measured {healthMeasured} · review figures count code commits since the review step began on {health.review.since} (#313) · vulnerabilities in the site&apos;s production dependencies{healthVulnsMeasured && healthVulnsMeasured !== healthMeasured ? `, measured ${healthVulnsMeasured}` : ''}
             </p>
           )}
           </div>

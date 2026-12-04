@@ -92,12 +92,12 @@ export function judgeCoverage(commits) {
   return { code, uncovered, trailers, unparsed }
 }
 
-/** Read a range from git, oldest first. */
-export function readRange(range) {
+/** Read a range from git, oldest first. `cwd` is any directory inside the repo. */
+export function readRange(range, cwd = process.cwd()) {
   const res = spawnSync(
     'git',
     ['log', '--reverse', '--format=%H%x1f%P%x1f%s%x1f%B%x1e', range],
-    { encoding: 'utf8' }
+    { encoding: 'utf8', cwd }
   )
   if (res.status !== 0) throw new Error(res.stderr.trim() || `git log ${range} failed`)
   return res.stdout

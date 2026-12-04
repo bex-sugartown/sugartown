@@ -25,10 +25,12 @@
  */
 
 import { spawnSync } from 'child_process'
-import { resolve } from 'path'
+import { resolve, dirname } from 'path'
+import { fileURLToPath } from 'url'
 import { judgeCoverage, readRange } from '../../../../scripts/check-reviewed-trailer.js'
 
-const GIT_ROOT = resolve(process.cwd(), '../../')
+// From this file, not process.cwd(): collect-stats.js may run from the repo root.
+const GIT_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../../../')
 
 /** First commit of the review step (#313). Coverage counts from here, inclusive. */
 export const REVIEW_BASELINE = 'c8f8c005'
@@ -49,11 +51,14 @@ function git(args) {
 export function summariseReview(judged) {
   const reviewed = judged.code.length - judged.uncovered.length
   const sum = (key) => judged.trailers.reduce((n, t) => n + (t[key] ?? 0), 0)
+  // A trailer whose range parsed but whose counts did not adds nothing to the sums;
+  // report how many, so an understated findings figure is visible.
+  const uncounted = judged.trailers.filter((t) => t.found == null).length
   return {
     codeCommits: judged.code.length,
     reviewed,
     coveragePct: judged.code.length ? Math.round((reviewed / judged.code.length) * 100) : null,
-    findings: { found: sum('found'), fixed: sum('fixed'), declined: sum('declined') },
+    findings: { found: sum('found'), fixed: sum('fixed'), declined: sum('declined'), uncountedTrailers: uncounted },
   }
 }
 
@@ -80,7 +85,10 @@ export async function collectCodeHealth({ security } = {}) {
   }
 
   const measuredAt = new Date().toISOString()
-  const review = summariseReview(judgeCoverage(readRange(`${REVIEW_BASELINE}^..HEAD`)))
+  const review = summariseReview(judgeCoverage(readRange(`${REVIEW_BASELINE}^..HEAD`, GIT_ROOT)))
+  if (review.findings.uncountedTrailers) {
+    console.warn(`  [stats] codeHealth: ${review.findings.uncountedTrailers} Reviewed: trailer(s) with no parseable counts; findings understated`)
+  }
   const tests = countTests(git(['ls-files']).split('\n'))
 
   const v = security?.stale ? null : security?.vulnerabilities
