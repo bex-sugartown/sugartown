@@ -139,3 +139,7 @@ None. The only row below strong is Length economy, and the words that would rais
 
 - `node-market-scan-top-headless-cms-platforms-2025` has one "CMS" in its body, inside "Headless CMS" (section `aou8ztep9`, block `kbkft07w`), already linked to Headless CMS. Bex chose to split it: "Headless" keeps the Headless CMS link, "CMS" links to `glossaryTerm-cms`. Block text compared before and after: unchanged.
 - Draft validated clean and was published on Bex's popup selection.
+
+### DITA added to the CMS term's related terms (2026-12-06)
+
+- Bex asked whether DITA XML should get its own row. DITA is a content standard, not a CMS type, and the CCMS row already names it, so Bex chose to add Darwin Information Typing Architecture (`14e435e4…`) to `glossaryTerm-cms` relatedTerms instead. Published on her popup selection.
