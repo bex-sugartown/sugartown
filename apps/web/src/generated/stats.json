@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T15:15:37.160Z",
+  "generatedAt": "2026-12-06T15:16:39.404Z",
   "release": {
     "current": {
       "version": "0.41.0",
@@ -83,25 +83,25 @@
   },
   "perf": {
     "stale": false,
-    "generatedAt": "2026-12-05T15:12:35.719Z",
+    "generatedAt": "2026-12-06T15:13:35.266Z",
     "runs": {
       "https://sugartown.io/": {
         "url": "https://sugartown.io/",
         "mobile": {
           "url": "https://sugartown.io/",
-          "lcp": 4137,
-          "cls": 0,
+          "lcp": 4975,
+          "cls": 0.001,
           "inp": null,
-          "performance": 83,
+          "performance": 75,
           "accessibility": 100,
           "bestPractices": 96,
           "seo": 100,
           "rating": "poor"
         },
-        "lcp": 4137,
-        "cls": 0,
+        "lcp": 4975,
+        "cls": 0.001,
         "inp": null,
-        "performance": 83,
+        "performance": 75,
         "accessibility": 100,
         "bestPractices": 96,
         "seo": 100,
@@ -111,19 +111,19 @@
         "url": "https://sugartown.io/articles",
         "mobile": {
           "url": "https://sugartown.io/articles",
-          "lcp": 6270,
+          "lcp": 6258,
           "cls": 0,
           "inp": null,
-          "performance": 76,
+          "performance": 74,
           "accessibility": 99,
           "bestPractices": 96,
           "seo": 100,
           "rating": "poor"
         },
-        "lcp": 6270,
+        "lcp": 6258,
         "cls": 0,
         "inp": null,
-        "performance": 76,
+        "performance": 74,
         "accessibility": 99,
         "bestPractices": 96,
         "seo": 100,
@@ -133,19 +133,19 @@
         "url": "https://sugartown.io/case-studies",
         "mobile": {
           "url": "https://sugartown.io/case-studies",
-          "lcp": 6289,
+          "lcp": 6208,
           "cls": 0,
           "inp": null,
-          "performance": 76,
+          "performance": 74,
           "accessibility": 99,
           "bestPractices": 96,
           "seo": 100,
           "rating": "poor"
         },
-        "lcp": 6289,
+        "lcp": 6208,
         "cls": 0,
         "inp": null,
-        "performance": 76,
+        "performance": 74,
         "accessibility": 99,
         "bestPractices": 96,
         "seo": 100,
@@ -155,19 +155,19 @@
         "url": "https://sugartown.io/knowledge-graph",
         "mobile": {
           "url": "https://sugartown.io/knowledge-graph",
-          "lcp": 6270,
-          "cls": 0,
+          "lcp": 5400,
+          "cls": 0.088,
           "inp": null,
-          "performance": 73,
+          "performance": 64,
           "accessibility": 95,
           "bestPractices": 96,
           "seo": 100,
           "rating": "poor"
         },
-        "lcp": 6270,
-        "cls": 0,
+        "lcp": 5400,
+        "cls": 0.088,
         "inp": null,
-        "performance": 73,
+        "performance": 64,
         "accessibility": 95,
         "bestPractices": 96,
         "seo": 100,
@@ -177,19 +177,19 @@
         "url": "https://sugartown.io/platform",
         "mobile": {
           "url": "https://sugartown.io/platform",
-          "lcp": 6510,
+          "lcp": 6496,
           "cls": 0.629,
           "inp": null,
-          "performance": 53,
+          "performance": 52,
           "accessibility": 100,
           "bestPractices": 96,
           "seo": 100,
           "rating": "poor"
         },
-        "lcp": 6510,
+        "lcp": 6496,
         "cls": 0.629,
         "inp": null,
-        "performance": 53,
+        "performance": 52,
         "accessibility": 100,
         "bestPractices": 96,
         "seo": 100,
@@ -199,19 +199,19 @@
         "url": "https://sugartown.io/about",
         "mobile": {
           "url": "https://sugartown.io/about",
-          "lcp": 6859,
-          "cls": 0.039,
+          "lcp": 6860,
+          "cls": 0.023,
           "inp": null,
-          "performance": 76,
+          "performance": 71,
           "accessibility": 100,
           "bestPractices": 96,
           "seo": 100,
           "rating": "poor"
         },
-        "lcp": 6859,
-        "cls": 0.039,
+        "lcp": 6860,
+        "cls": 0.023,
         "inp": null,
-        "performance": 76,
+        "performance": 71,
         "accessibility": 100,
         "bestPractices": 96,
         "seo": 100,
@@ -220,7 +220,7 @@
     }
   },
   "crux": {
-    "fetchedAt": "2026-12-05T15:12:35.909Z",
+    "fetchedAt": "2026-12-06T15:13:35.427Z",
     "origin": "https://sugartown.io",
     "available": false,
     "reason": "no-data"
@@ -237,19 +237,19 @@
     }
   },
   "github": {
-    "fetchedAt": "2026-12-05T15:15:33.642Z",
+    "fetchedAt": "2026-12-06T15:16:36.342Z",
     "repo": "bex-sugartown/sugartown",
     "stars": 1,
     "watchers": 1,
     "forks": 0,
     "openIssues": 124,
     "contributors": 3,
-    "lastCommit": "2026-12-04T14:21:08Z"
+    "lastCommit": "2026-12-05T15:15:37Z"
   },
   "sanity": {
-    "fetchedAt": "2026-12-05T15:15:34.091Z",
+    "fetchedAt": "2026-12-06T15:16:36.847Z",
     "counts": {
-      "article": 18,
+      "article": 19,
       "node": 53,
       "caseStudy": 8,
       "page": 11,
@@ -261,7 +261,7 @@
     }
   },
   "siteGraph": {
-    "generatedAt": "2026-12-05T15:15:34.572Z",
+    "generatedAt": "2026-12-06T15:16:37.058Z",
     "nodes": [
       {
         "id": "project:sugartown-cms",
@@ -779,6 +779,13 @@
         "type": "tag",
         "label": "release management",
         "href": "/tags/release-management",
+        "size": "small"
+      },
+      {
+        "id": "tag:requirements",
+        "type": "tag",
+        "label": "Requirements",
+        "href": "/tags/requirements",
         "size": "small"
       },
       {
@@ -2233,6 +2240,46 @@
         ]
       },
       {
+        "id": "item:article:composable-platform-framework",
+        "_id": "35374994-a25e-436d-81c7-bf5076ef94e9",
+        "type": "item",
+        "docType": "article",
+        "slug": "composable-platform-framework",
+        "label": "Seven Steps I Run Before Choosing a Composable Platform",
+        "href": "/articles/composable-platform-framework",
+        "size": "small",
+        "tags": [
+          {
+            "slug": "vendor-evaluation",
+            "label": "Vendor Evaluation"
+          },
+          {
+            "slug": "requirements",
+            "label": "Requirements"
+          },
+          {
+            "slug": "ai-workflows",
+            "label": "AI Workflows"
+          },
+          {
+            "slug": "content-modeling",
+            "label": "Content Modeling"
+          },
+          {
+            "slug": "headless",
+            "label": "Headless"
+          },
+          {
+            "slug": "stakeholder-alignment",
+            "label": "Stakeholder Alignment"
+          },
+          {
+            "slug": "poc",
+            "label": "POC"
+          }
+        ]
+      },
+      {
         "id": "item:node:show-me-the-computed-values",
         "_id": "f02c656c-5041-4d83-a3cc-8d9e48ed5d17",
         "type": "item",
@@ -3541,6 +3588,21 @@
         "kind": "membership"
       },
       {
+        "source": "item:article:composable-platform-framework",
+        "target": "project:poc",
+        "kind": "membership"
+      },
+      {
+        "source": "item:article:composable-platform-framework",
+        "target": "category:product-platform-strategy",
+        "kind": "membership"
+      },
+      {
+        "source": "item:article:composable-platform-framework",
+        "target": "category:content-architecture",
+        "kind": "membership"
+      },
+      {
         "source": "item:node:show-me-the-computed-values",
         "target": "project:sugartown-design-system",
         "kind": "membership"
@@ -4171,6 +4233,12 @@
       },
       {
         "source": "item:caseStudy:beauty-retail-from-monolith-to-microservice",
+        "target": "item:article:composable-platform-framework",
+        "kind": "sharedTag",
+        "weight": 2
+      },
+      {
+        "source": "item:caseStudy:beauty-retail-from-monolith-to-microservice",
         "target": "item:caseStudy:sugartown-platform-is-the-portfolio",
         "kind": "sharedTag",
         "weight": 2
@@ -4447,6 +4515,12 @@
       },
       {
         "source": "item:article:lessons-from-replacing-oracle-atg-bcc-with-a-headless-cms",
+        "target": "item:article:composable-platform-framework",
+        "kind": "sharedTag",
+        "weight": 2
+      },
+      {
+        "source": "item:article:lessons-from-replacing-oracle-atg-bcc-with-a-headless-cms",
         "target": "item:article:three-headless-cmses-walk-into-a-bar",
         "kind": "sharedTag",
         "weight": 2
@@ -4474,6 +4548,12 @@
         "target": "item:node:project-sugartown-cms-architecture",
         "kind": "sharedTag",
         "weight": 3
+      },
+      {
+        "source": "item:node:market-scan-top-headless-cms-platforms-2025",
+        "target": "item:article:composable-platform-framework",
+        "kind": "sharedTag",
+        "weight": 2
       },
       {
         "source": "item:node:market-scan-top-headless-cms-platforms-2025",
@@ -4567,6 +4647,12 @@
       },
       {
         "source": "item:article:oh-oh-atomic-one-model-two-systems",
+        "target": "item:article:composable-platform-framework",
+        "kind": "sharedTag",
+        "weight": 2
+      },
+      {
+        "source": "item:article:oh-oh-atomic-one-model-two-systems",
         "target": "item:article:three-headless-cmses-walk-into-a-bar",
         "kind": "sharedTag",
         "weight": 2
@@ -4586,6 +4672,12 @@
       {
         "source": "item:node:poc-platform-agnostic-by-design",
         "target": "item:caseStudy:prestige-beauty-pilot-headless-cms-enterprise-design-system",
+        "kind": "sharedTag",
+        "weight": 2
+      },
+      {
+        "source": "item:node:poc-platform-agnostic-by-design",
+        "target": "item:article:composable-platform-framework",
         "kind": "sharedTag",
         "weight": 2
       },
@@ -4633,6 +4725,12 @@
       },
       {
         "source": "item:article:platform-selection-risk-composable-architecture",
+        "target": "item:article:composable-platform-framework",
+        "kind": "sharedTag",
+        "weight": 4
+      },
+      {
+        "source": "item:article:platform-selection-risk-composable-architecture",
         "target": "item:caseStudy:sugartown-platform-is-the-portfolio",
         "kind": "sharedTag",
         "weight": 2
@@ -4675,6 +4773,12 @@
       },
       {
         "source": "item:caseStudy:prestige-beauty-pilot-headless-cms-enterprise-design-system",
+        "target": "item:article:composable-platform-framework",
+        "kind": "sharedTag",
+        "weight": 2
+      },
+      {
+        "source": "item:caseStudy:prestige-beauty-pilot-headless-cms-enterprise-design-system",
         "target": "item:caseStudy:sugartown-platform-is-the-portfolio",
         "kind": "sharedTag",
         "weight": 3
@@ -4699,12 +4803,36 @@
       },
       {
         "source": "item:node:project-sugartown-cms-architecture",
+        "target": "item:article:composable-platform-framework",
+        "kind": "sharedTag",
+        "weight": 2
+      },
+      {
+        "source": "item:node:project-sugartown-cms-architecture",
         "target": "item:article:three-headless-cmses-walk-into-a-bar",
         "kind": "sharedTag",
         "weight": 2
       },
       {
         "source": "item:node:project-sugartown-cms-architecture",
+        "target": "item:article:we-never-adopted-structured-content",
+        "kind": "sharedTag",
+        "weight": 2
+      },
+      {
+        "source": "item:article:composable-platform-framework",
+        "target": "item:caseStudy:sugartown-platform-is-the-portfolio",
+        "kind": "sharedTag",
+        "weight": 2
+      },
+      {
+        "source": "item:article:composable-platform-framework",
+        "target": "item:article:three-headless-cmses-walk-into-a-bar",
+        "kind": "sharedTag",
+        "weight": 3
+      },
+      {
+        "source": "item:article:composable-platform-framework",
         "target": "item:article:we-never-adopted-structured-content",
         "kind": "sharedTag",
         "weight": 2
@@ -5763,6 +5891,41 @@
         "kind": "tag-membership"
       },
       {
+        "source": "item:article:composable-platform-framework",
+        "target": "tag:vendor-evaluation",
+        "kind": "tag-membership"
+      },
+      {
+        "source": "item:article:composable-platform-framework",
+        "target": "tag:requirements",
+        "kind": "tag-membership"
+      },
+      {
+        "source": "item:article:composable-platform-framework",
+        "target": "tag:ai-workflows",
+        "kind": "tag-membership"
+      },
+      {
+        "source": "item:article:composable-platform-framework",
+        "target": "tag:content-modeling",
+        "kind": "tag-membership"
+      },
+      {
+        "source": "item:article:composable-platform-framework",
+        "target": "tag:headless",
+        "kind": "tag-membership"
+      },
+      {
+        "source": "item:article:composable-platform-framework",
+        "target": "tag:stakeholder-alignment",
+        "kind": "tag-membership"
+      },
+      {
+        "source": "item:article:composable-platform-framework",
+        "target": "tag:poc",
+        "kind": "tag-membership"
+      },
+      {
         "source": "item:node:show-me-the-computed-values",
         "target": "tag:design-tokens",
         "kind": "tag-membership"
@@ -6170,18 +6333,8 @@
     ]
   },
   "githubRoadmap": {
-    "fetchedAt": "2026-12-05T15:15:37.158Z",
-    "inProgress": [
-      {
-        "identifier": "#119",
-        "title": "Article: Seven Steps Before Any Composable Platform Decision — red-pen, diagram, hero image before publish",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/119",
-        "updatedAt": "2026-09-19T09:35:42Z",
-        "priority": "Medium",
-        "status": "In Progress",
-        "projects": []
-      }
-    ],
+    "fetchedAt": "2026-12-06T15:16:39.402Z",
+    "inProgress": [],
     "backlog": [
       {
         "identifier": "#237",
@@ -7271,9 +7424,27 @@
         "priority": "No priority",
         "status": "Backlog",
         "projects": []
+      },
+      {
+        "identifier": "#320",
+        "title": "Red-pen strictness dial — what counts as a claim, and the bar before a Sanity sync",
+        "url": "https://github.com/bex-sugartown/sugartown/issues/320",
+        "updatedAt": "2026-12-06T12:09:45Z",
+        "priority": "High",
+        "status": "Todo",
+        "projects": []
       }
     ],
     "completed": [
+      {
+        "identifier": "#119",
+        "title": "Article: Seven Steps I Run Before Choosing a Composable Platform — red-pen, diagram, hero image before publish",
+        "url": "https://github.com/bex-sugartown/sugartown/issues/119",
+        "updatedAt": "2026-12-06T14:15:24Z",
+        "priority": "Medium",
+        "status": "Done",
+        "projects": []
+      },
       {
         "identifier": "#319",
         "title": "knip cleanup: config gaps, dead files and package declarations",
@@ -7441,15 +7612,6 @@
         "title": "Remove unread legacy token JSON in apps/web/src/design-system/tokens/",
         "url": "https://github.com/bex-sugartown/sugartown/issues/283",
         "updatedAt": "2026-11-29T11:47:34Z",
-        "priority": "No priority",
-        "status": "Shipped",
-        "projects": []
-      },
-      {
-        "identifier": "#282",
-        "title": "Old font names on /platform, in PRD v3.0 and the FilterBar README",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/282",
-        "updatedAt": "2026-11-29T11:43:27Z",
         "priority": "No priority",
         "status": "Shipped",
         "projects": []
