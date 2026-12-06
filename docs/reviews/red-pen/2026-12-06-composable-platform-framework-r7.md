@@ -117,3 +117,4 @@ None. The only row below strong is Length economy, and the words that would rais
 - Article draft, sec-1 block `d15fe0c41330`: markDef `44cf869d59d9` changed from an internal link to node-market-scan-top-headless-cms-platforms-2025 to a `glossaryTermRef` to `glossaryTerm-long-shortlist`. Rev-guarded from `crIbKs2KKed2zpDi7Uqj0F`, new rev `00Q6LLkgB5VTiwm34U6Mwj`. Block text re-read after the write: unchanged.
 - `pnpm validate:content --doc composable-platform-framework`: no errors for this article (site-wide warnings only).
 - Working draft link and `_rev` stamp updated to match.
+- Published 2026-12-06 on Bex's popup instruction ("Publish the article draft"), rev-guarded on `00Q6LLkgB5VTiwm34U6Mwj`.
