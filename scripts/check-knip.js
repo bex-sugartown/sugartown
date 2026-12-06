@@ -13,7 +13,8 @@
  * Usage:
  *   pnpm knip:check                     report, compare with the baseline
  *   pnpm knip:check --write-baseline    regenerate knip-baseline.json from the current findings
- * Exit 0 ok (or advisory), 1 new findings after BLOCK_FROM, 2 knip did not run.
+ * Exit 0 ok (or advisory, including a knip crash before BLOCK_FROM), 1 new findings after
+ * BLOCK_FROM, 2 knip did not run (from BLOCK_FROM, or with --write-baseline).
  */
 
 import { readFileSync, writeFileSync, appendFileSync, existsSync } from 'fs'
@@ -91,6 +92,12 @@ function main() {
     findings = flattenKnip(runKnip())
   } catch (err) {
     console.error(`❌  ${err.message}`)
+    // Advisory until BLOCK_FROM: a knip crash or timeout must not fail CI either (ship review).
+    const today = new Date().toISOString().slice(0, 10)
+    if (today < BLOCK_FROM && !process.argv.includes('--write-baseline')) {
+      if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### knip did not run (advisory until ${BLOCK_FROM})\n\n${err.message}\n`)
+      return 0
+    }
     return 2
   }
 

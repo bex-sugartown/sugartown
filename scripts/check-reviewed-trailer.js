@@ -66,10 +66,13 @@ export function parseTrailers(body, unparsed = []) {
 
 /**
  * Pure judge. `commits` is oldest first: [{ sha, subject, body, merge }].
- * A trailer's `from` that is not in the list is treated as older than the whole list.
+ * A trailer's `from` that is not in the list is treated as older than the whole list,
+ * but only when `isOlder(from, carrierSha)` agrees. Callers reading real history pass
+ * `ancestorCheck`, so a mistyped sha covers nothing instead of everything (ship review).
+ * @param {{ isOlder?: (ref: string, carrierSha: string) => boolean }} [opts]
  * @returns {{ code: object[], uncovered: object[], trailers: object[] }}
  */
-export function judgeCoverage(commits) {
+export function judgeCoverage(commits, { isOlder } = {}) {
   const covered = new Set()
   const trailers = []
   const unparsed = []
@@ -79,6 +82,10 @@ export function judgeCoverage(commits) {
     for (const t of parseTrailers(carrier.body, bad)) {
       trailers.push({ ...t, carrier: carrier.sha })
       const fromIdx = t.from === 'HEAD' ? carrierIdx : commits.findIndex((c) => matches(c.sha, t.from))
+      if (fromIdx === -1 && isOlder && !isOlder(t.from, carrier.sha)) {
+        bad.push(`${t.raw} (from ${t.from} is not in this commit's history)`)
+        continue
+      }
       const start = fromIdx === -1 ? 0 : t.fromInclusive ? fromIdx : fromIdx + 1
       const toIdx = t.to === 'HEAD' ? carrierIdx : commits.findIndex((c) => matches(c.sha, t.to))
       if (toIdx === -1) continue
@@ -92,11 +99,23 @@ export function judgeCoverage(commits) {
   return { code, uncovered, trailers, unparsed }
 }
 
-/** Read a range from git, oldest first. `cwd` is any directory inside the repo. */
+/**
+ * `isOlder` for judgeCoverage: is `ref` an ancestor of the commit carrying the trailer?
+ * A sha git cannot resolve (a typo) is not. Checked against the carrier, not the range's
+ * first commit, because a merge from origin puts origin/main outside the first commit's history.
+ */
+export function ancestorCheck(cwd = process.cwd()) {
+  return (ref, carrierSha) =>
+    spawnSync('git', ['merge-base', '--is-ancestor', ref, carrierSha], { cwd }).status === 0
+}
+
+/** Read a range from git, oldest first, parents before children. `cwd` is any directory inside the repo. */
 export function readRange(range, cwd = process.cwd()) {
   const res = spawnSync(
     'git',
-    ['log', '--reverse', '--format=%H%x1f%P%x1f%s%x1f%B%x1e', range],
+    // --topo-order: judgeCoverage matches ranges by list position, so a commit with an
+    // out-of-order committer date must not sort ahead of its parent (ship review).
+    ['log', '--reverse', '--topo-order', '--format=%H%x1f%P%x1f%s%x1f%B%x1e', range],
     { encoding: 'utf8', cwd }
   )
   if (res.status !== 0) throw new Error(res.stderr.trim() || `git log ${range} failed`)
@@ -125,7 +144,7 @@ function main() {
     return 2
   }
 
-  const { code, uncovered, trailers, unparsed } = judgeCoverage(commits)
+  const { code, uncovered, trailers, unparsed } = judgeCoverage(commits, { isOlder: ancestorCheck() })
   const reviewed = code.length - uncovered.length
   const pct = code.length ? Math.round((reviewed / code.length) * 100) : 100
 
@@ -133,7 +152,7 @@ function main() {
   console.log(`  ${reviewed} of ${code.length} feat/fix/refactor commits reviewed (${pct}%)`)
   console.log(`  ${trailers.length} Reviewed: trailer(s)`)
   for (const u of unparsed) {
-    console.log(`  ⚠️  ${u.carrier.slice(0, 8)} has a Reviewed: line with no <sha>..<sha> range, ignored: ${u.raw}`)
+    console.log(`  ⚠️  ${u.carrier.slice(0, 8)} has a Reviewed: line that covers nothing, ignored: ${u.raw}`)
   }
 
   if (uncovered.length) {

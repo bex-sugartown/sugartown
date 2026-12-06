@@ -28,7 +28,7 @@
 import { spawnSync } from 'child_process'
 import { resolve, dirname } from 'path'
 import { fileURLToPath } from 'url'
-import { judgeCoverage, readRange } from '../../../../scripts/check-reviewed-trailer.js'
+import { judgeCoverage, readRange, ancestorCheck } from '../../../../scripts/check-reviewed-trailer.js'
 import { gzipBytes } from '../../../../scripts/check-bundle-budget.js'
 import { runKnip, flattenKnip, countKnip, BLOCK_FROM } from '../../../../scripts/check-knip.js'
 import { readFileSync, existsSync, statSync } from 'fs'
@@ -128,7 +128,8 @@ export async function collectCodeHealth({ security, previous } = {}) {
   }
 
   const measuredAt = new Date().toISOString()
-  const review = summariseReview(judgeCoverage(readRange(`${REVIEW_BASELINE}^..HEAD`, GIT_ROOT)))
+  const commits = readRange(`${REVIEW_BASELINE}^..HEAD`, GIT_ROOT)
+  const review = summariseReview(judgeCoverage(commits, { isOlder: ancestorCheck(GIT_ROOT) }))
   if (review.findings.uncountedTrailers) {
     console.warn(`  [stats] codeHealth: ${review.findings.uncountedTrailers} Reviewed: trailer(s) with no parseable counts; findings understated`)
   }
