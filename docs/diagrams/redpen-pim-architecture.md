@@ -19,4 +19,4 @@ All sources are vendor pages. No neutral reference architecture was found, so ev
 | "PIM owns the product content" (copy) | Akeneo: the PIM is the reference for marketing product information. Wording requested by Bex | convention |
 
 Bottom-left label zone (`README.md` rule 4): does not apply. This is text in a code block, not an image flagged AI-generated.
-Renderer check (rule 5): rendered at 360 px wide in a monospace `pre-wrap` block before sync; no line wraps. Not yet checked on the live glossary page, which shows published content only.
+Renderer check (rule 5): rendered at 360 px wide in a monospace `pre-wrap` block before sync, and checked live on 2026-12-06 at 375 px: no line wraps (`pre` scrollWidth 323 = clientWidth 323).
