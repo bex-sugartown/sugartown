@@ -63,14 +63,14 @@
     "knip:check": "node scripts/check-knip.js"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.13.0",
-    "@playwright/test": "^1.62.0",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
     "husky": "^9.0.0",
     "knip": "^6.51.1",
-    "linkedom": "^0.18.12",
-    "nanoid": "^5.1.6",
-    "prettier": "^3.1.1",
-    "stylelint": "^17.3.0",
+    "linkedom": "^0.18.15",
+    "nanoid": "^5.1.16",
+    "prettier": "^3.10.2",
+    "stylelint": "^17.16.0",
     "stylelint-config-standard": "^40.0.0",
     "turbo": "^1.11.3",
     "typescript": "^5.3.3"
@@ -81,8 +81,8 @@
     "pnpm": ">=9.0.0"
   },
   "dependencies": {
-    "@sanity/client": "^7.14.1",
-    "style-dictionary": "^5.4.0"
+    "@sanity/client": "^7.28.0",
+    "style-dictionary": "^5.8.0"
   },
   "pnpm": {
     "overrides": {
