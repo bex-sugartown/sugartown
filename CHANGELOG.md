@@ -12,37 +12,86 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
-- #119: the article "Seven Steps I Run Before Choosing a Composable Platform" is live, with a summary table, a POC callout, a Becky B00p hero, MACH citations, and glossary links including five new terms (TCO, POC, PIM, RFP, MVP); the PIM term gained a PXM architecture diagram. (7 red-pen rounds, strict bar met 7 strong 1 adequate; validate:content no errors; published by Bex 2026-12-06)
-- #319: knip's unused-code count drops from 196 to 95: knip now knows about code that runs in ways it cannot trace (stories, the snapshot build, Storybook mocks), and 37 dead files go (an old copy of the Studio schemas, five unused components, an unrouted dev page), along with unused queries, helpers and packages; unused files and packages are now 0. (smoke 86 passed; unit 34 pass; probes 0 inert)
-- #314: CI now fails when the site's entry bundle grows past its budget (201.1 KB gzipped, budget 211.2 KB) or when a high or critical vulnerability reaches the site's production dependencies (now 0, after upgrading react-router and lodash-es); knip reports unused code (196 findings, advisory until 2027-01-04); Dependabot opens one grouped update a month; both figures appear on /platform/governance. (smoke 86 passed; liveness probes 0 inert; Chromatic pending)
-- ST-316: /platform/governance has a Code health section: review coverage and findings since the review step began, unit test files, smoke specs and high and critical vulnerabilities, each dated, with bundle, unused code and sweeps marked not measured yet until #314 and #315; the shared Grid no longer overflows beside the Platform sidebar at mid widths. (smoke 86 passed; probe live; Visual QA approved; Chromatic pending)
-- #313: every issue and every ship now gets a correctness code review (`/code-review` at Done and before the push), recorded as a `Reviewed:` commit trailer, and `pnpm check:reviewed <range>` lists code commits no review covers. (liveness probes 0 inert; its own first review found 5, fixed 5)
-- #309: /platform stats are measured, dated and scoped: speed tiles show lab LCP, CLS and TBT from the daily Lighthouse run instead of invented estimates, Desktop no longer borrows mobile scores, vulnerabilities count the site's production dependencies (30, was 428 for the whole monorepo), epics shipped counts epics only (119), the release diagram shows 5 gates, and both stat rows carry a measured date; `/st-update-cwv` retired. (smoke 86 passed; unit 34 pass; Visual QA approved; Chromatic pending)
-- #307: wide tables anywhere on the site can be scrolled by keyboard (the table becomes a named, focusable region only while it overflows), and retired rows in the component registry use muted grey text instead of a fade that failed contrast; the registry joins the axe routes. (smoke 86 passed; axe registry 0 violations light and dark; Chromatic pending)
-- #272: the governance roadmap can be scrolled by keyboard (a focusable, named region with a focus ring), and registry schema-object links use the text-safe brand colour; the axe allowlist is now empty. (axe passes both themes; keyboard PageDown scrolls 464px; smoke 84 passed; Chromatic pending)
-- #271: /platform/governance passes colour contrast in both themes: its links and active sidebar label use the text-safe brand colour, dark tables and speed tiles no longer stack their translucent surface, and the light "Good" badge is darker. (axe 0 nodes light and dark, was 19 and 25; smoke 84 passed; Chromatic pending)
-- #305: the table authoring article has a December 2026 update: Sanity's built-in tables solve the click count, but a paste from Google Sheets still lands in one cell. (harness test 2026-12-03; red-pen 5 of 5 applied; live page checked)
-- #306: Studio lists show the hero heading where it differs from the title, which is now labelled "Title (search and browser tab)"; search titles cut on a whole word within 60 characters instead of mid-word at 40; the TL;DR warns above 400 characters instead of 60 words; 67 documents published with hero whitespace, "B00p" and ignored SEO titles cleaned. (unit 34 pass; smoke 84 passed; acceptance queries 0/0/0 over 117 docs)
-- #292: articles, nodes, case studies and pages have a TL;DR field shown as one labelled block after the metadata card (below a legacy notice), by a new Inset component that also replaces Blockquote; 25 existing TL;DRs moved into it as drafts for Bex to publish after deploy, and the writing guides now use the field. (smoke 84 passed; acceptance check 25 of 25, 0 left in body; Chromatic pending)
-- #303: `pnpm validate:content` runs to the end again; its image check reads the AI tool list from `aiToolList.ts`, where #204 moved it. (validate:content exit 0 with 150 warnings; liveness probes 0 inert)
-- #287: a status claim (✅, Pass, approved, compliant) in content, docs or commits now names the check that produced it, or is not written; the write pipeline runs this as self-check §3e. (CLAUDE.md figure rule widened; walkthrough found 1 gap, fixed before commit)
-- #204: switching AI-Generated on in Studio now asks to confirm, then a Sanity Function stamps the image (IBM Plex Mono mark in the pixels, IPTC metadata in the file) on the draft; all 42 AI images on the site were stamped or re-stamped and published. (81 of 81 copies pass `stamp.py --verify`; 45 tests; smoke 84 passed)
-- #116: the AI Illustration Review node is live: an announcement about labelling AI images that audited its own three illustrations, the image gate as a copyable checklist, and a nine-step mini process for rolling out a rule. (7 red-pen rounds, 3 post-mortems; check M passes all 4 images; published by Bex 2026-12-01)
-- #293: Google Analytics counts visitors outside the EU, EEA, UK and Switzerland by default, with "Cookie settings" as the opt-out; the banner still asks first inside those regions, and a visitor who accepts after moving to another page keeps the campaign from the link they arrived on. (smoke 84 passed, 33 unit tests, netlify dev mock geo US and DE, Chromatic pending)
-- #288: `/st-red-pen` now reads the rendered page cold, opens with a cold-read pass, treats ✅ and "approved" as claims to check, runs any checklist in the piece, has a Structure findings tier, and sends prose added outside approved rows back for review; outlines come before reframes. (eval 5 on the #116 round 3 text: old skill 3 of 9, new skill 9 of 9)
-- #284: `validate:content` now checks every image's alt text and caption against the AI image rules; a piece cannot be handed over for publish with any image finding, and a ship stops on a live image with no alt text. (6 liveness probes; production dry run 2026-11-30: 72 of 141 images have a finding, 6 with no alt)
-- #283: three unread legacy token JSON files are gone from apps/web/src/design-system/tokens/, so font and colour searches no longer find stale values; tokens still come from tokens/source/tokens.json. (build 5 of 5, smoke 84 passed)
-- #282: the /platform design system card names Cormorant Garamond instead of EB Garamond (and loses its em dash); PRD v3.1, the FilterBar README and code fallbacks name the shipped fonts, and the manifesto's broken links are fixed. (checked live on local /platform/design-system)
-- #281: a vspec now lives in a numbered drafts folder with its Before images and contrast sidecar; the vspec rules give the relative paths for each depth, and new epics, the design reviewer and close-out step 6b use the folder. (ST-279 stub passes check-epic-doc; the ST-177 sidecar is found in its folder)
-- #277: the CLAUDE.md header names the fonts the site ships (Cormorant Garamond, DM Sans, IBM Plex Mono) with their tokens, instead of EB Garamond and Courier Prime. (3 of 3 tokens resolve in both tokens.css copies)
-- ST-177: a CMS comparison of AEM Cloud Service (traditional, headless, Edge Delivery Services), Contentful, Storyblok and Sanity, as a Pink Moon FigJam board with its SVG source, a sourced claim table, a recommendations brief and a reusable layout for PIM and DAM; not published. (132 claim rows, each sourced to vendor docs fetched 2026-11-29)
-- ST-275: every archive (/library, /nodes, /articles, /case-studies, /releases) has a Sort by control for Published, Updated or Alphabetical, shareable in the URL; list view gains a column header, cards show a PUB or UPD date, and case study cards now show a date. Studio `publishedAt` fields say to reset the date when a rewrite goes live. (smoke 84 passed, 8 sort unit tests, axe clean on /library in both themes, Chromatic pending)
-- SUG-177: footer, ledger and list dividers now follow three line tiers, so footer separators and rules that were invisible on the page canvas (Person profile, page eyebrow, content nav) show; glossary term pages gain an AI Attribution row. (smoke 77 passed, tokens and contrast validators pass)
-- #246: Storybook docs pages and 10 story files now pass the colour-contrast gate in both themes; 15 of 49 `todo` entries retired, the remaining 34 (production colour tokens) moved to #270. (a11y gate 780 of 780 pass)
-- #270: pink text, Callout tip and warn, Card next step, CodeBlock labels, Swatch and Chip labels now meet 4.5:1 contrast in both themes; the last 34 Storybook `todo` entries are gone and the a11y gate runs with none. (a11y gate 780 of 780, smoke 77 passed)
-- #267: hover effects (lifts, glows, washes, underlines) apply only on devices that can hover, so a tap on a phone no longer leaves them stuck; a new check fails any hover rule outside `(hover: hover)`. (159 rules in 53 stylesheets, smoke 78 passed, Chromatic build 121 no changes)
-- #189: the axe accessibility gate now scans /platform and /platform/governance in both themes (/about was already in); /platform is clean, and /platform/governance carries two known failures, tracked in #271 (colour contrast) and #272 (roadmap scroll region keyboard access). (smoke 84 passed)
-- #226: the AI ethics brief no longer says no image is flagged or stamped; image 3 is, on its five uses since #225. The live /ai-ethics page already read correctly (scanned 2026-11-28).
+---
+
+## [0.42.0] — 2026-12-06
+
+Measured and dated stats on /platform, a Code health section, code review and CI budgets, image provenance stamping, TL;DR fields, archive sorting, region-aware analytics, and accessibility fixes across governance, tables and Storybook. Aggregates everything since v0.41.0.
+
+### apps/web
+
+#### Added
+- /platform/governance has a Code health section: review coverage and findings, unit test files, smoke specs, high and critical vulnerabilities, entry bundle and unused code, each with its measurement date. (ST-316)
+- Articles, nodes, case studies and pages show a TL;DR as one labelled block after the metadata card. (#292)
+- Every archive (/library, /nodes, /articles, /case-studies, /releases) has a Sort by control for Published, Updated or Alphabetical, kept in the URL; list view gains a column header and cards show a PUB or UPD date. (ST-275; 8 sort unit tests)
+- Glossary term pages gain an AI Attribution row. (SUG-177)
+
+#### Changed
+- /platform stats are measured, dated and scoped: speed tiles show lab LCP, CLS and TBT from the daily Lighthouse run, Desktop shows its own scores, vulnerabilities count the site's production dependencies (30, was 428 for the whole monorepo), epics shipped counts epics only (119), and the release diagram shows 5 gates. (#309)
+- Google Analytics counts visitors outside the EU, EEA, UK and Switzerland by default, with "Cookie settings" as the opt-out; inside those regions the banner still asks first. (#293; 33 unit tests)
+- Footer, ledger and list dividers follow three line tiers, so dividers that were invisible on the page canvas now show. (SUG-177)
+- The /platform design system card names Cormorant Garamond instead of EB Garamond. (#282)
+
+#### Fixed
+- /platform/governance passes colour contrast in both themes. (#271; axe 0 nodes, was 19 light and 25 dark)
+- The governance roadmap scrolls by keyboard, and registry schema-object links use the text-safe brand colour. (#272)
+- Wide tables anywhere on the site scroll by keyboard while they overflow; retired registry rows use muted grey text instead of a fade that failed contrast. (#307)
+- Hover effects apply only on devices that can hover, so a tap on a phone no longer leaves them stuck. (#267; 159 rules in 53 stylesheets)
+
+### apps/studio
+
+#### Added
+- Articles, nodes, case studies and pages have a TL;DR field. (#292)
+- Switching AI-Generated on asks to confirm, then a Sanity Function stamps the image on the draft: a visible IBM Plex Mono mark and IPTC metadata. (#204)
+
+#### Changed
+- Studio lists show the hero heading where it differs from the title, now labelled "Title (search and browser tab)"; search titles cut on a whole word within 60 characters; the TL;DR warns above 400 characters. (#306)
+- `publishedAt` fields say to reset the date when a rewrite goes live. (ST-275)
+
+### packages/design-system
+
+#### Added
+- Inset component for labelled side content such as the TL;DR. (#292)
+
+#### Removed
+- **Breaking:** Blockquote is replaced by Inset. (#292)
+
+#### Fixed
+- Pink text, Callout tip and warn, Card next step, CodeBlock labels, Swatch and Chip labels meet 4.5:1 contrast in both themes. (#270)
+- Grid columns fit a container narrower than columns × 200px, so a Grid beside the Platform sidebar no longer overflows at mid widths. (ST-316)
+
+### apps/storybook
+
+#### Fixed
+- Docs pages and story files pass the colour-contrast gate in both themes, and the a11y gate runs with no `todo` entries left. (#246, #270; 780 of 780 pass)
+
+### Sanity production data
+
+- "Seven Steps I Run Before Choosing a Composable Platform" is live, with five new glossary terms (TCO, POC, PIM, RFP, MVP) and a PXM architecture diagram on the PIM term. (#119)
+- The AI Illustration Review node is live. (#116)
+- The table authoring article has a December 2026 update. (#305)
+- All 42 AI images on the site are stamped and published. (#204; 81 of 81 copies pass `stamp.py --verify`)
+- 67 documents republished with hero whitespace, "B00p" and ignored SEO titles cleaned. (#306)
+- 25 existing TL;DRs moved into the new field as drafts. (#292)
+
+### Other
+
+- CI fails when the entry bundle exceeds its budget (201.1 of 211.2 KB gzipped) or a high or critical vulnerability reaches the site's production dependencies (now 0); knip reports unused code, advisory until 2027-01-04; Dependabot opens one grouped update a month. (#314)
+- Every issue and every ship gets a `/code-review`, recorded as a `Reviewed:` trailer; `pnpm check:reviewed` lists code commits no review covers. (#313)
+- knip findings fall from 196 to 95: 37 dead files go, along with unused queries, helpers and packages. (#319)
+- `validate:content` runs to the end again. (#303)
+- `validate:content` checks every image's alt text and caption; a ship stops on a live image with no alt text. (#284)
+- The axe gate scans /platform and /platform/governance in both themes. (#189)
+- A status claim in content, docs or commits names the check that produced it. (#287)
+- `/st-red-pen` reads the rendered page cold, treats ✅ and "approved" as claims to check, and has a Structure findings tier. (#288; eval 9 of 9, was 3 of 9)
+- `/st-update-cwv` is retired. (#309)
+- `collab-time --check` reports a stored collaboration-time figure that has drifted. (#218)
+- Three unread legacy token JSON files are removed. (#283)
+- A stale axe allowlist entry is removed. (#171)
+- Vspecs live in numbered drafts folders with their Before images. (#281)
+- The CLAUDE.md header names the shipped fonts. (#277)
+- The AI ethics brief no longer says no image is flagged. (#226)
+- A CMS comparison board (AEM, Contentful, Storyblok, Sanity) with a sourced claim table; not published. (ST-177; 132 claim rows)
 
 ---
 

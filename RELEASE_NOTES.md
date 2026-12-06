@@ -1,74 +1,88 @@
-# Release Notes — v0.41.0
+# Release Notes — v0.42.0
 
-**Date:** 2026-11-24
-**Scope:** Sugartown monorepo (apps/web, apps/studio, packages/design-system, apps/storybook, CI and validators)
+**Date:** 2026-12-06
+**Scope:** Sugartown monorepo (apps/web, apps/studio, packages/design-system, apps/storybook, Sanity production data, CI and tooling)
 
 ---
 
 ## What this release is
 
-The design system now has one interaction-state contract: hover, pressed, selected, open and focus look the same on tags, buttons, links, rows, accordions and form fields, including in forced-colours mode. Alongside it, 56 issues landed across search visibility, contrast, accessibility testing and CI hardening. It aggregates everything since v0.40.0.
+The numbers Sugartown publishes about itself are now measured, dated and scoped, and a new Code health section reports how the code is reviewed and kept. Every issue and every ship now gets a code review, and CI enforces a bundle budget and a vulnerability ceiling. Alongside that: AI image stamping in Studio, a TL;DR field, archive sorting, region-aware analytics, and accessibility fixes. It aggregates everything since v0.41.0.
 
 ---
 
 ## What changed
 
-### Interaction states (#251, #252, #262, #264, #266)
+### Published stats you can check (#309, ST-316)
 
-Tags, badges, buttons, icon buttons and segmented controls share one set of states: a pressed look, a soft hover glow, a solid selected fill that holds on hover, and the design-system focus ring. Links, rows, accordions and form fields gain a pressed state, hover is added where it was missing, and the open accordion item gets a pink rule. Three hover colours that failed contrast now underline in pink. In forced-colours mode, hover and pressed show as system-colour outlines, and the linked Tile gets pressed and focus states. The knowledge-graph filter strip and the grid, list and graph view toggle use the design-system components instead of their own copies. The Contents button no longer hides behind the header below desktop width.
+The /platform stats used to mix real data with fallbacks. Speed tiles showed a May 2026 snapshot and an invented field-data baseline under a "Live data" label, Desktop borrowed mobile scores, and the vulnerability count covered the whole monorepo (428) rather than what the site ships. Now the speed tiles show lab LCP, CLS and TBT from the daily Lighthouse run, Desktop shows only its own run, vulnerabilities count the site's production dependencies (30), epics shipped counts epic docs only (119), and the release diagram shows the 5 gates that exist. Each stat row says when it was measured.
 
-### Search visibility and structured data (#82, #83, #212, #239, #249, #255, #256, #257, #258)
+/platform/governance gains a Code health section: review coverage and findings since the review step began, unit test files, smoke specs, high and critical vulnerabilities, the entry bundle against its budget, and knip's unused-code count. Each figure carries its own date. A figure with no measurement yet says "Not measured yet" and links the issue that will supply it. The shared Grid no longer overflows beside the Platform sidebar at mid widths.
 
-Google now gets JSON-LD in the HTML it fetches. /about carries ProfilePage, and article, node, case study, release, page, person, glossary and series routes are prerendered (197 snapshots, was 98). Project and tool pages carry their own JSON-LD. Every prerendered page carries og:image. The homepage and the six archive pages carry title, description and canonical in the HTML, and unknown URLs return a real 404 instead of 200. Tag pages under three posts are noindex and out of the sitemap, `/home` redirects to the homepage, and 186 dead WordPress redirects now point at real pages. The About and article structured data no longer exposes the email address.
+### Review and CI budgets (#313, #314, #319)
 
-### Contrast and accessibility (#164, #165, #170, #171, #172, #184, #185, #187, #247, #84)
+Every issue is reviewed with `/code-review` when it reaches Done, and every ship reviews its whole batch before the push. Each review is recorded as a `Reviewed:` commit trailer, and `pnpm check:reviewed <range>` lists code commits no review covers. This release's own ship review found 3 problems in the new tooling and fixed all 3.
 
-Brand text, muted labels, next and previous titles, the homepage tile labels, the 404 link and the knowledge-graph Case chip now meet 4.5:1. /about passes its accessibility checks and joins the axe smoke routes. Carousel dots are 24px tap targets. Glossary links expose their underline to assistive checks. The footnote zone no longer uses the deprecated `doc-endnote` roles, and llms.txt follows the llmstxt.org format. Five status colour pairs that failed contrast were removed with their unused tokens (654 tokens to 641).
+CI now fails when the entry bundle grows past its budget (201.1 KB gzipped against 211.2 KB) or a high or critical vulnerability reaches the site's production dependencies (now 0, after upgrading react-router and lodash-es). knip reports unused code; it is advisory until 2027-01-04, then fails on findings not in its baseline. A cleanup took knip's count from 196 to 95 and removed 37 dead files, including an old copy of the Studio schemas and five unused components. Dependabot opens one grouped update a month.
 
-### Performance (#213, #235, #236)
+### AI image stamping and image checks (#204, #284, #303)
 
-The homepage shows content and hero image without waiting for the Sanity query (local mobile LCP 4.75-5.17s to 2.75-2.78s). The header and pre-header paint with the page and the footer waits below the fold, so pages no longer jump while loading (homepage CLS 0.21 to 0.001). The homepage also loads lighter on phones.
+Switching AI-Generated on for an image in Studio now asks to confirm. A Sanity Function then stamps the image on the draft: a visible IBM Plex Mono mark in the pixels and IPTC metadata in the file. All 42 AI images on the site were stamped and published (81 of 81 copies pass `stamp.py --verify`).
 
-### Storybook testing (#50, #248)
+`validate:content` checks every image's alt text and caption against the AI image rules, and a ship stops on a live image with no alt text. It also runs to the end again: it had crashed reading the AI tool list from a file #204 moved.
 
-Every story is checked for accessibility in both Pink Moon themes on each CI run, and a new violation fails the build. 49 known contrast failures are listed in #246 instead of hidden. 17 interaction tests on 10 components run in both themes, and each CI run adds a per-component coverage table. A fresh-checkout failure in the new job is fixed.
+### Writing and Studio (#292, #306, ST-275)
 
-### Validators and CI (#93, #143, #215, #216, #221, #224, #227, #263)
+Articles, nodes, case studies and pages have a TL;DR field, shown as one labelled block after the metadata card by a new Inset component. Inset replaces the design system's Blockquote, the one breaking change in this release. 25 existing TL;DRs moved into the field as drafts. Studio lists show the hero heading where it differs from the title, search titles cut on a whole word within 60 characters, and the TL;DR warns above 400 characters; 67 documents were republished with these cleaned up.
 
-`validate:states` runs on every commit, and `validate:vspec-contrast` measures a vspec's colour pairs in both themes. CI now installs Playwright before the liveness probes, which fixes the red run on the first push of this release. Liveness probes grew from 17 to 39 gates, covering the five Sanity-backed validators, and the archive filter gate checks the filter code the site runs. `validate:content` flags nested anchors and typed [N] citations; `validate:tokens` fails a hand-typed heading, label or focus-ring copy.
+Every archive (/library, /nodes, /articles, /case-studies, /releases) has a Sort by control for Published, Updated or Alphabetical, kept in the URL so a sorted view can be shared. Cards show a PUB or UPD date.
 
-### Components, Studio and content (#210, #211, #221, #225, #227, #228, #259, #162)
+### Accessibility (#246, #267, #270, #271, #272, #307, #189)
 
-The contents-strip and archive filter chips, people avatar, Core Web Vitals grid and release badges render shared components. On phones h3 is 22.4px, was 18px. A citation typed as [N] in a table cell renders as a linked pill. Studio archive page settings moved out of the "coming soon" tab into Content, Filtering and Display, the CLI default dataset is `production`, and the tool description field says it is public copy. An AI image on two articles and the showcase page is redacted and stamped. "I Automated the Pipeline" is published.
+/platform/governance passes colour contrast in both themes (axe 0 nodes, was 19 light and 25 dark), and its roadmap scrolls by keyboard. Wide tables anywhere on the site become a named, focusable region while they overflow, so they scroll by keyboard too. The design system's pink text, Callout, Card, CodeBlock, Swatch and Chip labels meet 4.5:1, and Storybook's a11y gate runs with no `todo` entries left (780 of 780). Hover effects apply only on devices that can hover, so a tap on a phone no longer leaves a card lifted. The axe gate now covers /platform and /platform/governance.
 
-### Security and process (#240, #68, #134, #222, #250, #261, ST-202)
+### Analytics and site details (#293, SUG-177, #282)
 
-The Netlify build hook URL is out of the public repo, and the leaked hook is deleted and replaced. Audits and verdicts are recorded: style-cluster drift, chip and toggle states, sidebar states, and the ST-95 and ST-100 kill criteria. Vspecs start from one template, and the design-reviewer finds ST- vspecs.
+Google Analytics counts visitors outside the EU, EEA, UK and Switzerland by default, with "Cookie settings" as the opt-out. Inside those regions the banner still asks first, and a visitor who accepts after moving to another page keeps the campaign from the link they arrived on. Footer, ledger and list dividers follow three line tiers, so dividers that were invisible on the page canvas now show, and glossary term pages gain an AI Attribution row. The /platform design system card names the font the site ships.
+
+### Content (#119, #116, #305)
+
+"Seven Steps I Run Before Choosing a Composable Platform" is live, with five new glossary terms (TCO, POC, PIM, RFP, MVP) and a PXM architecture diagram on the PIM term. The AI Illustration Review node is live. The table authoring article has a December 2026 update.
+
+### Process and docs (#287, #288, #218, #281, #283, #277, #226, #171, ST-177)
+
+A status claim in content, docs or commits now names the check that produced it. `/st-red-pen` reads the rendered page cold and treats ✅ and "approved" as claims to check (eval: 9 of 9, was 3 of 9). `collab-time --check` reports a stored collaboration-time figure that has drifted. Vspecs live in numbered drafts folders. Three unread legacy token files and a stale axe allowlist entry are removed, CLAUDE.md and the AI ethics brief are corrected, and a sourced CMS comparison board (AEM, Contentful, Storyblok, Sanity; 132 claim rows) exists but is not published.
 
 ---
 
 ## Not in this release
 
-- Hover rules still stick on touch devices; the fix is #267.
-- 49 Storybook stories still fail colour contrast and are listed, not fixed (#246).
-- The brand-pink h2 is 3.47:1 in light, above WCAG large-text 3:1 but below the 4.5:1 vspec rule (#231).
-- Raw 150ms transitions and two spacing scales remain from the style-drift audit (#229, #230).
-- `validate:filters` still fetches with copied queries (#245).
-- Archive page deferred Display and Advanced tab configs (#37).
-- AI illustration doc and red-pen follow-ups (#116, #226) and the design-reviewer gap on vspec elements it never rendered (#156) are open.
-- Sanity drafts awaiting a human publish: three tool descriptions (#211), the homepage title and four archive page descriptions (#256).
+- No Chromatic visual comparison ran for this batch: the snapshot quota was used up (build 125). #271, #272 and #307 are tracked in #312; #292, #309, #314 and ST-316 are also marked Chromatic pending.
+- The Desktop Lighthouse tab, the live Entry bundle tile and the Unused code figure fill in after the first daily stats run on this code (06:00 UTC).
+- Real-user Core Web Vitals from the site's own visitors are not collected (#310).
+- /platform overview cards still show a wrong token count, block-type count and tool chip (#311).
+- The entry bundle still loads stats.json on every page (#317) and react-router's development build (#318).
+- Image-rule warnings are listed, not cleared: 84 across 147 images in today's `validate:content` run (#295).
+- The /library grid and list views are not in the axe gate (#276).
+- Glossary term lead definitions render as a quotation (#304).
+- The Blu-nami Congress article is not published; only its `collab-time --check` tooling shipped (#218).
+- Sanity drafts awaiting a human publish: the 25 moved TL;DRs (#292) and a newer draft of the composable-platform article (#119).
 
 ---
 
 ## Validator state at release
 
-Run 2026-11-24 on the release commit's parent tree:
+Run 2026-12-06 during the ship of `12185163`:
 
-- `pnpm validate:tokens`: all `var(--st-*)` references resolve to defined tokens; no raw fallbacks.
-- `pnpm validate:contrast`: every derived colour pair meets WCAG 2.2 AA (two archived-status pairs in dark themes could not be resolved and were not checked).
-- `pnpm validate:states`: 6 gaps, all allowlisted.
+- `pnpm validate:tokens` and `validate:tokens:strict`: all 644 `var(--st-*)` references resolve; no raw fallbacks or hard-coded colours.
 - `pnpm validate:style-mirror`: all enforced mirrors byte-identical.
-- CI on `3e8c91a3`: success, including 46 liveness gates proven live.
+- `pnpm validate:states`: 6 gaps, all allowlisted.
+- `pnpm lint`: 0 errors (19 warnings).
+- `pnpm validate:content`: exit 0, 0 errors, 207 warnings (84 from the image check across 147 images).
+- `pnpm validate:liveness-probes`: 0 gates inert.
+- `pnpm check:reviewed origin/main..HEAD`: 10 of 10 code commits reviewed.
+- CI run 47673076783 on `12185163`: success, including Entry bundle budget, Vulnerability ceiling and Unused code (knip).
+- Chromatic build 125: published, not compared (snapshot quota used up).
 
 ---
 
@@ -76,62 +90,39 @@ Run 2026-11-24 on the release commit's parent tree:
 
 | ID | Title | State |
 |---|---|---|
-| #50 | SUG-161: Storybook testing infrastructure: interaction tests, a11y CI gate, Vitest | Closed |
-| #68 | SUG-206: Property-cluster (hypertoken) drift audit | Closed |
-| #82 | SUG-251: SEO meta & structured-data prerendering (fix CSR mainEntity race) | Closed |
-| #83 | SUG-252: Add type-specific JSON-LD for Project and Tool detail pages | Closed |
-| #84 | SUG-253: CWV audit & Agentic Browsing fixes (llms.txt, accessibility tree, mobile performance) | Closed |
-| #93 | SUG-269: Make the Sanity-backed validators probeable | Closed |
-| #95 (ST-95) | Liveness probes only, no register | Closed |
-| #100 (ST-100) | Move epic close-out to epic finish, keep push and spend at EOD | Closed |
-| #134 | Liveness-probe verdict, due 2026-10-20: did the probes catch anything a human would not have? | Closed |
-| #143 | Span with both a link and a glossary term renders nested <a> (hydration error) | Closed |
-| #162 | Article: I Automated the Pipeline (Career Engineering part 2) | Closed |
-| #164 | Citation component uses deprecated ARIA roles doc-endnote and doc-endnotes | Closed |
-| #165 | Lighthouse accessibility audits fail on /about (contrast, heading order, redundant alt, link in text block, ARIA role) | Closed |
-| #169 | Status tokens --st-status-*-fg fail text contrast (draft, designing, testing, exploring, validated, active, archived, implemented, deprecated) | Closed |
-| #170 | Knowledge-graph Case chip is off-white text on a pink fill (3.24:1) in dark Pink Moon | Closed |
+| #116 | Node: AI Illustration Review: red-pen pass and image metadata before publish | Closed |
+| #119 | Article: Seven Steps I Run Before Choosing a Composable Platform: red-pen, diagram, hero image before publish | Closed |
 | #171 | Remaining token text pairs under 4.5:1: text-brand on the dark surface, and text-muted and text-eyebrow in the legacy light theme | Closed |
-| #172 | Hot pink text still on small labels and a link: home tile labels (3.46:1) and the 404 'Back to home' link (3.23:1) | Closed |
-| #174 | Tag schema points to docs/taxonomy/controlled-vocabulary.md, which does not exist | Closed |
-| #184 | ContentNav next and previous titles fail text contrast on case study, node and glossary pages (3.23:1) | Closed |
-| #185 | Glossary term links in body text are told apart by colour alone (axe link-in-text-block) | Closed |
-| #187 | Muted grey text (#888888) fails contrast in the dark theme: article filter counts and node sidebar series label | Closed |
-| #202 (ST-202) | Vspec template and rules: light and dark, Pink Moon prototype, decisions log | Closed |
-| #209 | design-reviewer only finds vspecs named docs/drafts/SUG-{N}-*, so ST-{N} vspecs are skipped | Closed |
-| #210 | Archive page settings: audit, fix Display style tab, default /releases to list | Closed |
-| #211 | Tool descriptions are editor notes and now ship into JSON-LD | Closed |
-| #212 | Prerender JSON-LD for project and tool detail routes | Closed |
-| #213 | Homepage mobile Core Web Vitals remediation | Closed |
-| #215 | post-commit wip mirror: fetch refuses a non-fast-forward ref, so a second writer fails every mirror | Closed |
-| #216 | validate:filters judges a copy of src/lib/filterModel.js, so the gate can pass while the app's filter code is broken | Closed |
-| #221 | Citations: link [N] in table cells, and add authoring guidance and a check | Closed |
-| #222 | ST-100 kill-criterion check is overdue: record a verdict on the Done/Shipped split | Closed |
-| #224 | export:draft: start, export and check a content working draft | Closed |
-| #225 | Content: AI image with brand names in its pixels is live on two articles, unlabelled | Closed |
-| #227 | Heading, label and focus-ring bundles: one definition each (SUG-206 follow-up) | Closed |
-| #228 | Surfaces re-typed outside their DS component: reuse Chip, IndexCell, Avatar, Input, Grid (SUG-206 follow-up) | Closed |
-| #235 | Homepage mobile LCP: remove the JS, query, image chain before the hero | Closed |
-| #236 | Homepage mobile layout shift (CLS 0.24) | Closed |
-| #239 | og:image missing from prerendered pages, so LinkedIn previews show no image | Closed |
-| #240 | Netlify build hook URL is committed in the public repo | Closed |
-| #246 | Storybook stories fail color-contrast in 49 story files (the #50 gate's todo list) | Open |
-| #247 | Carousel slide dots are below the 24px minimum target size (WCAG 2.5.8) | Closed |
-| #248 | CI is red on main | Closed |
-| #249 | Audit Sanity redirects: every To Path must resolve to a real page | Closed |
-| #250 | Audit chip and toggle interaction states across the DS and web app | Closed |
-| #251 | DS interaction state contract for chips, toggles and buttons | Closed |
-| #252 | Extend the interaction state contract to links, rows, disclosures and form fields | Closed |
-| #255 | Inbound Visibility E1.1: one canonical host, with /home and the other host redirecting to it | Closed |
-| #256 | Inbound Visibility E1.2 + E1.4: real 404 for unknown URLs and prerendered home and index routes | Closed |
-| #257 | Inbound Visibility E1.3 + E1.5: soft 404 rule for tags, nodes and roadmap URLs, then a clean sitemap | Closed |
-| #258 | Inbound Visibility E1.7: JSON-LD schema cleanup (sameAs, alternateName, knowsAbout, Article images) | Closed |
-| #259 | apps/studio/sanity.cli.ts points at a dataset that does not exist (test) | Closed |
-| #261 | Render and verify Sidebar toggle, SidebarNav and PageSidebar link states | Closed |
-| #262 | DS pressed state disappears in forced-colors mode, and hover sticks on touch | Closed |
-| #263 | Check composed hover and pressed contrast for every vspec in CI | Closed |
-| #264 | Disabled, error and loading states for DS interactive components, and Tile states | Closed |
-| #266 | Contents strip hides behind the header until the page is scrolled | Closed |
+| #177 (ST-177) | CMS platform comparison: AEM, Contentful, Sanity | Closed |
+| #189 | Axe and link coverage for platform pages and /about | Closed |
+| #204 | AI image stamping: automatic on AI-Generated, with confirm, test first, then backfill | Closed |
+| #218 | Article: Blu-nami Congress Needs a Product Manager for Its Roadmap | Open |
+| #226 | Docs: Principle 13 still says no image is flagged or stamped | Closed |
+| #246 | Storybook stories fail color-contrast in 49 story files (the #50 gate's todo list) | Closed |
+| #267 | Hover rules stick on touch: put hover effects behind (hover: hover) | Closed |
+| #270 | Production colour tokens fail color-contrast: pink text and fills, Callout, Card, CodeBlock, Swatch | Closed |
+| #271 | a11y: /platform/governance fails colour contrast in both themes | Closed |
+| #272 | a11y: governance roadmap scroll region has no keyboard access | Closed |
+| #275 (ST-275) | Sort control for archive pages | Closed |
+| #277 | CLAUDE.md header names fonts the site does not ship | Closed |
+| #281 | vspec rules: allow a vspec inside a numbered drafts folder | Closed |
+| #282 | Old font names on /platform, in PRD v3.0 and the FilterBar README | Closed |
+| #283 | Remove unread legacy token JSON in apps/web/src/design-system/tokens/ | Closed |
+| #284 | validate:content image check: no published image without alt text or with an unflagged AI tool | Closed |
+| #287 | Content status claims (Pass, approved) must cite the check that produced them | Closed |
+| #288 | /st-red-pen: add a Cold open row to the structure score | Closed |
+| #292 | TL;DR and intro content: industry audit and unified pattern | Closed |
+| #293 | Recover campaign tracking under cookie consent | Closed |
+| #303 | validate:content crashes: image rules read the AI tool list from the wrong file | Closed |
+| #305 | Article: update table authoring piece with Sanity native tables test | Closed |
+| #306 | Title, hero and TL;DR normalisation: Studio preview, search title, 400-char TL;DR | Closed |
+| #307 | a11y: design-system registry fails contrast on retired rows and has a keyboard-inaccessible scroll region | Closed |
+| #309 | Platform pages: stat accuracy audit and fixes (vulns, Lighthouse desktop, CWV tiles, gate count) | Closed |
+| #313 | Code review at Done and at ship: /code-review on every issue range and every ship batch | Closed |
+| #314 | CI budgets: bundle size, unused code, a high-vulnerability ceiling, monthly grouped upgrades | Closed |
+| #316 (ST-316) | Code health on /platform/governance | Closed |
+| #319 | knip cleanup: config gaps, dead files and package declarations | Closed |
+| SUG-177 | List component audit: surface all site list patterns for DS List integration | Shipped (legacy ID) |
 
 ---
 
@@ -139,18 +130,34 @@ Run 2026-11-24 on the release commit's parent tree:
 
 | ID | Title | State | Relation |
 |---|---|---|---|
-| #37 | SUG-018: Archive page deferred fields: wire Display + Advanced tab configs | Open | related to #210 |
-| #116 | Node: AI Illustration Review: red-pen pass and image metadata before publish | Open | related to #225 |
-| #156 | Design-reviewer passes vspec elements it never rendered | Open | related to #209 |
-| #166 | Axe and link-check coverage for case study, node and glossary pages (light theme) | Closed | related to #164, #171, #172, #184, #185, #187 |
-| #226 | Docs: Principle 13 still says no image is flagged or stamped | Open | related to #225 |
-| #229 | Raw 150ms transitions duplicate --st-transition-fast (SUG-206 follow-up) | Open | related to #68 |
-| #230 | Two spacing scales and 332 raw spacing values (SUG-206 follow-up) | Open | related to #68 |
-| #231 | Brand-pink h2 is 3.47:1 in light: below the 4.5:1 vspec rule, above WCAG large-text 3:1 | Open | related to #227 |
-| #232 | Delete unused .heading and .priorityBadge in PlatformHubPage.module.css (ST-227 follow-up) | Open | related to #227 |
-| #233 | tokens.md type-bundle rule: add the DS import path, say heading-4 is exempt (ST-227 follow-up) | Open | related to #227 |
-| #234 | Merge StatCard and the deprecated web Tile into one stat tile | Open | related to #228 |
-| #245 | validate:filters: fetch with the app's own archive and facet queries, not copies | Open | related to #216 |
-| #260 | Citation back-link resting colour is 4.45:1 in dark | Closed | related to #252 |
-| #265 | Remove the dead Sidebar toggle and SidebarNav collapsible summary | Closed | related to #252, #261 |
-| #267 | Hover rules stick on touch: put hover effects behind (hover: hover) | Open | related to #252, #262 |
+| #50 | SUG-161: Storybook testing infrastructure: interaction tests, a11y CI gate, Vitest | Closed | related to #246 |
+| #149 | Re-run #145 GA4 verification: Explore dimensions and consent-denied check | Open | related to #293 |
+| #166 | Axe and link-check coverage for case study, node and glossary pages (light theme) | Closed | related to #171, #189 |
+| #220 | Article: Platforms are adjacent, and the JD keyword filter does not know it | Open | related to #177 |
+| #225 | Content: AI image with brand names in its pixels is live on two articles, unlabelled | Closed | related to #116, #226 |
+| #252 | Extend the interaction state contract to links, rows, disclosures and form fields | Closed | related to #267 |
+| #262 | DS pressed state disappears in forced-colors mode, and hover sticks on touch | Closed | related to #267 |
+| #276 | Add /library grid and list views to the axe accessibility gate | Open | related to #275 |
+| #278 | Daily cookie-free visitor count: Netlify log count with drop alert | Open | related to #293 |
+| #279 | PIM platform comparison | Open | related to #177 |
+| #280 | DAM platform comparison | Open | related to #177 |
+| #285 | AI image re-audit script: re-check live images when an image rule changes | Closed | related to #116 |
+| #286 | Write pipeline: ask whether the process a piece announces exists before drafting it | Open | related to #116 |
+| #289 | Live captions on the showcase page and the iCloud article do not name the AI tool | Open | related to #116 |
+| #290 | /ai-ethics page: decide whether Principle 13 states the caption rule | Open | related to #116 |
+| #291 | Followability walkthrough scope omits docs/write-pipeline-prompt.md and docs/ai/ai-generated-images.md | Open | related to #116 |
+| #294 | Run the edge-function tests in test:unit | Open | related to #293 |
+| #295 | Image rules: clear 109 warnings and map where each requirement is checked | Open | related to #284, #293 |
+| #296 | Mini brief: one issue body for a rule rollout (frame, rule, check, audit) | Open | related to #116 |
+| #297 | Write pipeline: read the last post-mortem's Status column before a new round | Open | related to #116, #287 |
+| #299 | Start review: list the stored shape of every type the Scope touches | Open | related to #204 |
+| #300 | stamp-ai-image Function: decide on its package-lock.json | Open | related to #204 |
+| #301 | Delete the unused Menlo-marked AI image copies | Open | related to #204 |
+| #302 | Studio: warn when AI image stamped copies are stale | Open | related to #204 |
+| #304 | Glossary term lead definition renders as a quotation | Open | related to #292 |
+| #310 | Real-user Core Web Vitals from sugartown.io's own visitors (web-vitals beacon) | Open | follow-up filed by #309 |
+| #311 | /platform overview cards: correct token count, block-type count and Linear tool chip | Open | follow-up filed by #309 |
+| #312 | Run Chromatic for #271, #272, #307 after credits renew; add a wide TableWrap story case | Open | related to #271, #272, #307 |
+| #317 | Load stats.json only on the pages that read it | Open | related to #314 |
+| #318 | Bundle react-router's production build, not its development build | Open | related to #314 |
+| #320 | Red-pen strictness dial: what counts as a claim, and the bar before a Sanity sync | Open | related to #119 |
