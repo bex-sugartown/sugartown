@@ -134,3 +134,8 @@ None. The only row below strong is Length economy, and the words that would rais
 - No "CMS" tag exists (pre-flight: only `tag-headless`) and articles have no glossary field, so the article is tied to the term the same way as TCO, POC, PIM, RFP and MVP: sec-intro block `36733eeb2f4d`, "four CMS RFPs", "CMS" carries a `glossaryTermRef` to `glossaryTerm-cms`. Block text compared before and after the split: unchanged.
 - Headless CMS (`4a41dafd…`): `status` ("evergreen"), a field the schema no longer has, removed.
 - Both drafts validated clean (`documents_validate`) and were published on Bex's popup selection ("All the below").
+
+### CMS term linked from the Market Scan node (2026-12-06)
+
+- `node-market-scan-top-headless-cms-platforms-2025` has one "CMS" in its body, inside "Headless CMS" (section `aou8ztep9`, block `kbkft07w`), already linked to Headless CMS. Bex chose to split it: "Headless" keeps the Headless CMS link, "CMS" links to `glossaryTerm-cms`. Block text compared before and after: unchanged.
+- Draft validated clean and was published on Bex's popup selection.
