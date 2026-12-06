@@ -91,3 +91,12 @@ None. The only row below strong is Length economy, and the words that would rais
 ## 5. Verdict
 
 **Meets the strict bar:** 7 strong and 1 adequate (Length economy), 0 Wrong claims, 0 handoffs. Cleared to sync to the Sanity draft.
+
+---
+
+## Sync log
+
+- 2026-12-06: Bex approved the AI disclosure at "seven review rounds. Seven." and the sync, by popup (proposal: `docs/drafts/ST-119-composable-platform-framework/ST-119-sanity-sync-proposal.md`). The POC callout's three items went in as paragraphs, because the callout body allows no lists (Bex, by popup).
+- Written to `drafts.35374994-a25e-436d-81c7-bf5076ef94e9` with one revision-guarded `set` (from `CExpR06NzHRSckuOdAQhno` to `crIbKs2KKed2zpDi7UlwR9`). Category Documentation and section `sec-5` were removed, as proposed.
+- `pnpm export:draft check`: every section matches except the hero, whose subheading the check does not compare (#298). The subheading, front matter, references, SEO and citations were confirmed by GROQ. `pnpm validate:content --doc composable-platform-framework`: no finding on this article beyond "draft-only".
+- Not published. The hero image is still to make.
