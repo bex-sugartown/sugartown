@@ -128,3 +128,9 @@ None. The only row below strong is Length economy, and the words that would rais
 - Vendor examples come from Bex's sheet and were not checked against vendor sites.
 - Published 2026-12-06 on Bex's popup selection ("All the below"): the CMS term first, then Long-shortlist, Headless CMS, CCMS and PIM. The back-link references read strong after publish (`_weak` null).
 - Live check, https://sugartown.io/glossary/content-management-system at 375px: table renders as cards, 16 rows (header plus 15), no sideways overflow (scrollWidth 375 = clientWidth 375), and all six related terms are listed.
+
+### CMS term linked from the article; Headless CMS status field removed (2026-12-06)
+
+- No "CMS" tag exists (pre-flight: only `tag-headless`) and articles have no glossary field, so the article is tied to the term the same way as TCO, POC, PIM, RFP and MVP: sec-intro block `36733eeb2f4d`, "four CMS RFPs", "CMS" carries a `glossaryTermRef` to `glossaryTerm-cms`. Block text compared before and after the split: unchanged.
+- Headless CMS (`4a41dafd…`): `status` ("evergreen"), a field the schema no longer has, removed.
+- Both drafts validated clean (`documents_validate`) and were published on Bex's popup selection ("All the below").
