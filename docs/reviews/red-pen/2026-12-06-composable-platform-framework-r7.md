@@ -143,3 +143,9 @@ None. The only row below strong is Length economy, and the words that would rais
 ### DITA added to the CMS term's related terms (2026-12-06)
 
 - Bex asked whether DITA XML should get its own row. DITA is a content standard, not a CMS type, and the CCMS row already names it, so Bex chose to add Darwin Information Typing Architecture (`14e435e4…`) to `glossaryTerm-cms` relatedTerms instead. Published on her popup selection.
+
+### RFI added to the RFP term; "RFPs and RFIs" linked as one (2026-12-06)
+
+- `glossaryTerm-rfp` definition: appended "(A request for information, or RFI, comes earlier: it gathers prices, capabilities and market information for planning, and the answers are not offers.)" Checked against FAR 15.201(e), fetched 2026-12-06 (FAC 2026-01): RFIs are for price, delivery, market information or capabilities for planning, and responses are not offers. Added as the term's second source.
+- Article sec-intro block `36733eeb2f4d`: the RFP link now covers "RFPs and RFIs" (one span, one mark). Block text compared before and after: unchanged. Step 2's "the CMS RFI started" left unlinked.
+- Both drafts validated clean and were published on Bex's popup selection ("Write both, then publish").
