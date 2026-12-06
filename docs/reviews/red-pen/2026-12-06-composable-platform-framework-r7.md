@@ -118,3 +118,11 @@ None. The only row below strong is Length economy, and the words that would rais
 - `pnpm validate:content --doc composable-platform-framework`: no errors for this article (site-wide warnings only).
 - Working draft link and `_rev` stamp updated to match.
 - Published 2026-12-06 on Bex's popup instruction ("Publish the article draft"), rev-guarded on `00Q6LLkgB5VTiwm34U6Mwj`.
+
+### Content management system glossary term (2026-12-06)
+
+- Bex asked for a CMS term with a table of content management types, modelled on her "CMS Types and Acronyms" sheet. No general CMS term existed; Bex chose a new parent term over adding the table to Headless CMS, and 15 rows over all 33.
+- Proposal approved with "Write them, and clear CMS off Headless CMS".
+- Drafts written: `drafts.glossaryTerm-cms` (definition from Wikipedia, 15-row responsive tableBlock, closing line linking to `glossaryTerm-long-shortlist`); back-links appended to `relatedTerms` of Long-shortlist, Headless CMS, CCMS and PIM as weak references (`_strengthenOnPublish`), because the CMS term is not yet published; `abbreviation` removed from the Headless CMS draft.
+- `documents_validate`: the CMS draft is valid. The four back-link drafts fail only on "referenced document must be published" until the CMS term publishes. Headless CMS also carries a pre-existing `status` field not in the schema (present on the published doc, not added here).
+- Vendor examples come from Bex's sheet and were not checked against vendor sites.
