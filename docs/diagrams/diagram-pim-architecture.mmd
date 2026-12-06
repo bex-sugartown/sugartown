@@ -1,0 +1,19 @@
+flowchart LR
+  ERP["ERP<br/>SKUs, prices, inventory"]
+  subgraph PXM["PXM: PIM + DAM, product experience management"]
+    DAM["DAM<br/>images, video"]
+    PIM["PIM<br/>product content"]
+  end
+  CMS["CMS"]
+  ECOM["Ecommerce platform"]
+  FE["Storefront"]
+  CUST(["Customer"])
+  ERP -->|"product record"| PIM
+  DAM -->|"asset URLs, metadata"| PIM
+  PIM -->|"product content"| ECOM
+  PIM -->|"product content"| CMS
+  DAM -->|"approved media"| CMS
+  ERP -->|"prices, inventory"| ECOM
+  CMS --> FE
+  ECOM --> FE
+  FE --> CUST

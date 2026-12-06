@@ -1,0 +1,17 @@
+        ERP
+ SKUs, prices, inventory
+           |       |
+        record  prices,
+           |   inventory
+           v       |
++-- PXM -------+   |
+| DAM --> PIM  |   |
++--|-------|---+   |
+ media  content    |
+   |   /     \     |
+   v  v       v    v
+  [ CMS ]   [ Ecommerce ]
+     \           /
+      Storefront
+          v
+       Customer
