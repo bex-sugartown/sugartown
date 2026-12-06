@@ -1,0 +1,99 @@
+---
+**Epic:** ST-321 — Knowledge graph linking audit and taxonomy click-path QA
+**Issue:** [#321](https://github.com/bex-sugartown/sugartown/issues/321)
+**Status:** Backlog
+**Priority:** 🟣 Soon
+**Merge strategy:** (a) Merge-as-you-go — one commit per phase, one CHANGELOG line at end
+**Visual:** no
+---
+
+# ST-321 — Knowledge graph linking audit and taxonomy click-path QA
+
+Audit the site knowledge graph for broken and dead-end links, make a selected category or project node carry into grid and list views as an active filter, and set up a repeatable QA method for clicking through taxonomy, navigation and content.
+
+## Background
+
+The knowledge graph renders on two surfaces: `/knowledge-graph` (`SiteGraphPage.jsx`) and archive pages in graph view (`ArchivePage.jsx`, `?view=graph`). A code read on 2026-12-06, not yet browser-verified, found that a node click on either surface only sets local React state (`SiteGraphPage.jsx` `handleNodeClick`; `ArchivePage.jsx:288` `setSelectedGraphNode`). On `/knowledge-graph`, the `ViewToggle` sends grid and list to the bare archive href with no filter param (`SiteGraphPage.jsx:213`). A reader who picks a category in the graph and switches to list or card view loses the selection.
+
+Nothing tests the click paths between taxonomy, navigation and content today. The smoke suite (`tests/smoke/`) proves routes render. It does not prove that a chip, nav item, graph node or term link lands somewhere sensible with the expected state. Related open work: SUG-236 (#78, pages as knowledge-graph nodes) and SUG-228 (taxonomy and glossary browsing UX audit).
+
+## Objective
+
+After this epic, the graph's selection carries into grid and list views: selecting a category or project hub node and switching view opens the matching archive with that term applied as an active filter, through the existing `useFilterState` URL params. Every outbound link from the graph (rail links, hub links, item links) is audited and either works or is fixed. Four QA mechanisms exist and are wired to something that runs them: Playwright click-path specs, a link and orphan validator, a graph-to-content agreement check, and a written manual walkthrough checklist.
+
+Layers touched: React render (`SiteGraphPage.jsx`, `ArchivePage.jsx`, `ViewToggle.jsx`), the filter URL contract (`useFilterState`), tooling (Playwright specs, validator scripts, `package.json` scripts, CI wiring). Out of scope: Sanity schema, GROQ queries beyond reading what exists, and Sanity content.
+
+## Metadata plan
+
+Not applicable, no content piece.
+
+## Scope
+
+- [ ] **S1 Audit.** Click through every node type on `/knowledge-graph` and on each archive's `?view=graph` in the browser. Record each link target, state carried, and result in a findings table in this doc — layer: frontend (read only)
+- [ ] **S2 Carry-over fix.** A selected category or project hub node passes its slug to the grid and list toggle targets as the archive's existing filter param. On `ArchivePage` graph view, switching back to grid keeps the selection as an active filter — layer: frontend
+- [ ] **S3 Fix audit findings.** Each broken or dead-end link found in S1 is fixed, or filed as an issue with a reason — layer: frontend
+- [ ] **S4 Click-path specs.** Playwright specs under `tests/` covering: graph node → view toggle → filter held; taxonomy chip on a detail page → archive with filter applied; nav item → expected route; glossary term link → term page; back button restores prior state — layer: tooling
+- [ ] **S5 Link and orphan validator.** A `pnpm validate:*` script that reads the generated site data and fails when a category, tag, project or glossary term page cannot be reached from navigation or content, or when an internal link resolves to no route — layer: tooling
+- [ ] **S6 Graph-to-content agreement check.** A check that every `siteGraph` edge in `stats.json` matches a real reference in content, and every content taxonomy reference appears as an edge — layer: tooling
+- [ ] **S7 Manual walkthrough checklist.** A step-by-step click-through list in this doc's Human QA Walkthrough section, written for Bex to follow at Visual QA — layer: docs
+- [ ] **S8 Wiring.** S4 runs in the smoke suite or its own CI step; S5 and S6 run in CI and appear in `docs/ai/repo-map.md` §Validators — layer: tooling
+
+## Phases
+
+| Phase | Scope | Ships |
+|---|---|---|
+| 1 | S1, S2, S3 | Audit findings table; category and project selection carries into grid and list views |
+| 2 | S4, S5, S6, S7, S8 | Click-path specs, link and orphan validator, graph-to-content check, manual checklist, all wired to CI |
+
+Merge strategy (a): Phase 1 merges to `main` on completion, so the reader-facing fix does not wait for the tooling.
+
+## Acceptance Criteria
+
+- [ ] On `/knowledge-graph`, selecting a category hub node then clicking list view lands on the archive with that category active in the filter bar and the result count matching the filter
+- [ ] Same for card (grid) view, and for a project hub node
+- [ ] On an archive in `?view=graph`, selecting a category hub then switching to grid keeps that category as an active filter
+- [ ] With no node selected, the view toggle behaves exactly as today (regression guard)
+- [ ] The S1 findings table lists every graph node type and link kind, each marked Works, Fixed, or Filed (#n)
+- [ ] `pnpm test:smoke`, or the new click-path command, runs the S4 specs and passes locally; each spec fails when its click path is broken, shown by temporarily reverting S2 and seeing the graph spec go red
+- [ ] The S5 validator exits non-zero on a fixture with an orphaned term and on a fixture with a link to a missing route, and passes on the current site data
+- [ ] The S6 check exits non-zero on a fixture edge with no matching content reference, and passes on current `stats.json`
+- [ ] S5 and S6 are added to `scripts/validate-liveness-probes.js`, so a check that stays green on bad input is caught
+
+## Human QA Walkthrough — example local pages
+
+> Activation audit: read `apps/web/src/App.jsx`, list every page-type whose CSS this epic
+> can reach, and build the Human QA Walkthrough table (one example local URL per page-type,
+> incl. unchanged pages as regression guards) per `docs/epic-template.md` §Human QA
+> Walkthrough. Capture one real published slug per detail page-type and datestamp it.
+
+The S7 manual click-through checklist is written here in Phase 2. It covers, at minimum: graph → list, graph → grid, archive graph → grid, chip → archive, nav → route, term link → term page, and back-button state.
+
+## Technical notes
+
+- **Content Write Gate:** does not fire. No Sanity content is written.
+- **Schema changes:** none.
+- **Upstream dependencies:** none blocking. SUG-236 (#78) adds pages as graph nodes. If it lands first, S1 and S6 must cover page nodes too. Not a blocker either way.
+- **Activation audits:**
+  - Read `apps/web/src/lib/useFilterState.js` for the exact URL param name and value format of a category and a project filter (slug or id). S2 must emit that format, not invent one.
+  - Read `ViewToggle.jsx` props (`gridHref`, `listHref`, `graphHref`) and confirm whether list vs grid layout is carried by URL or by `sessionStorage` (`archive-layout-*` in `ArchivePage.jsx`). Clicking list must actually land in list layout.
+  - Read the `siteGraph` node shape in `apps/web/scripts/collect-stats.js` and `scripts/stats/` to confirm hub nodes carry a slug and `docType`/type usable as a filter value.
+  - Read `tests/smoke/archive.spec.ts` and the Playwright config to decide whether S4 extends the smoke suite or gets its own command (smoke is a close-out gate; keep it fast).
+  - Confirm tag nodes: the graph hides them in the "all" view (`filterGraph`). Decide in S1 whether tag selection also carries over.
+- **Chromatic:** S2 touches component JSX, so close-out step 4 applies (run or defer).
+
+## Model & Mode [REQUIRED]
+
+`/model sonnet`. The fix is a URL-param handoff using an existing filter contract, and the tooling follows existing validator and Playwright patterns. No architectural ambiguity.
+
+## Non-Goals
+
+- Redesigning the graph visual, layout, or rail. No new visual format (Visual: no).
+- New taxonomy, schema fields, or content edits to fix orphans. S5 findings that need content changes are filed as issues and go through the Content Write Gate separately.
+- Persisting graph zoom or pan position across views.
+- Tag-node carry-over, unless S1 shows it is needed; if so it is added to Scope with Non-Goals re-read.
+
+## Related
+
+- **GitHub:** [#321](https://github.com/bex-sugartown/sugartown/issues/321)
+- **Related:** #78 (SUG-236 pages as knowledge-graph nodes), `docs/backlog/SUG-228-taxonomy-glossary-browsing-ux-audit.md`, #21 (original graph renderer epic)
+- **Epic template:** `docs/epic-template.md` — complete Doc Type Coverage, Query Layer Checklist, Schema Enum Audit, and Files to Modify at activation time
