@@ -1,0 +1,93 @@
+# ST-119 cold re-rate, round 7
+
+- **Date:** 2026-12-06
+- **Round:** 7 (confirming re-rate before Sanity sync)
+- **Level:** strict (every structure row strong, at most 1 adequate)
+- **Piece:** "Seven Steps I Run Before Any Composable Platform Decision" (article, first-person PM)
+- **Draft read:** `/Users/beckyalice/SUGARTOWN_DEV/sugartown/docs/drafts/ST-119-composable-platform-framework/ST-119-composable-platform-framework.html`
+- **Prose word count:** 1,835 (hero 20 + body 1,702 + callout 113; tables excluded). Command: `python3 -I /private/tmp/claude-502/s/489973430099/scratchpad/wc2.py <draft>`
+- **Independence:** no earlier red-pen report or rerate file was opened.
+
+## 1. Accuracy
+
+Story bank = `resume-factory/data/00 PROMPT + PROTOTYPE/Becky-Head_STORY-BANK_Master_2026.md` (cited as SB with line number).
+
+| # | Claim | Location | Status | Source |
+|---|---|---|---|---|
+| 1 | Four CMS RFPs and RFIs over seven years | Intro | Verified | SB 334, 950 (Module 6: Backroads 2017 and StubHub RFIs, Sephora and ELC 2024 RFPs) |
+| 2 | More evaluations than that | Intro | Verified | SB 334 (PIM, dynamic media, work-management evaluations named as additional) |
+| 3 | PIM RFP ran Akeneo, Salsify, Pimcore and Riversand through one weighted scoring model with a five-year TCO line | Step 1 | Verified | SB 334, 356, 357 (no scores given, guardrail held) |
+| 4 | "I represented product" | Step 1 | Verified | SB 356 (verb guardrail: "represented product in") |
+| 5 | Riversand won | Step 1 | Verified | SB 334, 356 |
+| 6 | POC 1: complete ecommerce site built from scratch (cart, design system, CMS, design, content) | Callout | Verified | SB 296 |
+| 7 | POC 1 was the first of its kind in the org | Callout | Verified | SB 295 ("the single proof of concept for a composable system") |
+| 8 | POC 2: headless CMS rollout on a homepage, 40-plus content types, structure for essentially the whole site | Callout | Verified | SB 456 (approved public form) |
+| 9 | The site served roughly 300M sessions and $1B online GMV a year | Callout | Verified | SB 456 (figures describe the site, as the draft says), 950 |
+| 10 | It was also called the MVP | Callout | Verified | SB 456 |
+| 11 | Backroads: nine guest-journey stages, current and future state, personas built from it before the CMS RFI | Step 2 | Verified | SB 334, 950 |
+| 12 | StubHub: 14 workshops, 29 stakeholder interviews, 100 requirements | Step 3 | Verified | SB 1142 to 1143 (confirmed 2026-12-06) |
+| 13 | tomfordbeauty.com was the first composable launch, meant to prove the approach for our use cases | Step 4 | Verified | SB 295 |
+| 14 | Three months, fixed by legal requirements, set for us | Step 4 | Verified | SB 295 (approved public form) |
+| 15 | Against a nine to twelve month average for earlier rollouts | Step 4 | Verified | SB 295, 298 |
+| 16 | It launched in under three | Step 4 | Verified | SB 297, 334 ("in 3 months"; "under three months") |
+| 17 | The first content model was already under way and flat, one content type per page type | Step 4 | Verified | SB 455 |
+| 18 | The condition: change a shared component in one place, every model inherits it | Step 4 | Verified | SB 455 |
+| 19 | Button example, "one update, or 37?" | Step 4 | Verified | SB 455 (hypothetical; the draft frames it as a question) |
+| 20 | Engineering couldn't show a flat model allowed reuse; an atomic model on references could | Step 4 | Verified | SB 455 (approved public form for this article) |
+| 21 | Drew the ERD, got it approved, built the 40 content types in Contentful herself, trained the team | Step 4 | Verified | SB 455 |
+| 22 | Landed early enough to ship with the launch, before the 500 pages migrated | Step 4 | Verified | SB 455 |
+| 23 | Condition arrived halfway through the build | Step 4 | Verified | SB 457 |
+| 24 | On the PIM, proving cost would be prohibitive made a lot of the decisions | Step 4 | Verified | SB 455 ("Related, same day", approved public form, word for word) |
+| 25 | Token flattening at the beauty group after the Tom Ford launch; carved out as sprints; four to six sprints or it wouldn't scale | Step 4 | Verified | SB 268, 274, 276 ("made the case", no blame on engineering: held) |
+| 26 | CMS comparison covered four platforms | Step 5 | Verified | `docs/shipped/ST-177-cms-platform-comparison-aem-contentful-sanity.md`; table columns are AEM (three modes), Contentful, Storyblok, Sanity |
+| 27 | 132 claims | Step 5 | Verified | `docs/diagrams/redpen-cms-platform-comparison.md` line 7 ("132 rows"); `grep -c` gives 110 `measured` + 22 `convention` |
+| 28 | Every vendor claim sourced to the vendor's own docs | Step 5 | Verified | Same file, line 8 ("read the vendor's own documentation, not search snippets") |
+| 29 | All fetched on one date | Step 5 | Verified | Same file, line 8 (2026-11-29) |
+| 30 | MACH = Microservices, API-first, cloud-native, headless | Step 6, citation 1 | Verified | machalliance.org MACH Maturity Assessment Whitepaper, fetched 2026-12-06: "Microservices-based, API-first, Cloud native SaaS, Headless" |
+| 31 | Each layer is independently replaceable | Step 6, citation 2 | Verified | machalliance.org/mach-principles, fetched 2026-12-06: "You can swap a component without a migration project." |
+| 32 | Citation text for [1] and [2] matches the pages | Citations | Verified | Same two fetches |
+| 33 | aiDisclosure: six review rounds | Metadata | Verified | Per caller (correct as of this round) |
+
+**Counts:** 33 Verified, 0 Wrong, 0 Handoff.
+
+**Stances:** 33 stances, not checked.
+
+**Handoff list:** none.
+
+Precision note, no edit proposed: the 132 are rows in the claim table. 22 of them are drawing conventions or "our mapping" analogy rows, not vendor claims. The draft says "132 claims" and then "every *vendor* claim sourced", which is true as written.
+
+## 2. Cold read
+
+**Hero:** "Seven Steps I Run Before Any Composable Platform Decision" / "Decide what you need before a vendor demo decides for you."
+
+**What a cold reader gets:** a practitioner's ordered method for choosing a platform in a composable stack. It matters because demos make the decision when nobody has set criteria. The takeaway is to fix the criteria first, then watch the demo. All three are present on the first screen.
+
+- **One job per slot:** the title names the piece and the subtitle names the turn. They do not overlap. The excerpt repeats the subtitle at greater length, but it feeds cards and SEO, not the hero.
+- **Undefined terms in the hero:** "composable" is the only one. It is native to the audience, and the intro sentence that follows links it to the glossary.
+- **Notation before argument:** none. The summary table comes after the intro and works as a map, not a key.
+- **Turn position:** "It never ends well." ends at word 57 of 1,835 (3%).
+
+## 3. Scorecard
+
+**Thesis:** the order of the evaluation protects the decision. Decide who it's for, what's broken, what success looks like and when you'd stop, then watch the demo. No accuracy finding touches it.
+
+| Structure | Rating | Why |
+|---|---|---|
+| Cold open | strong | The hero slots do separate jobs, the tension lands at 3%, and the "Here's the framework..." sentence names the scope in the second paragraph. |
+| Thesis clarity | strong | The intro, the subtitle and the closer make one claim, about order, and no Wrong claim undercuts it. |
+| Beat completeness | strong | The arc runs setup (the demo trap), method (seven steps, five of them carrying a named receipt), then the closer. Steps 6 and 7 argue without a story, but both are decided content and neither needs one. |
+| Momentum | strong | The turn is at 3%. Every step is numbered and promised by the table, and the cross-references (step 1 template, step 2 scenarios, step 4 measures) pull the reader forward. Step 4 is the heaviest section, but it is also the most story-rich. |
+| Payoff | strong | "Then watch the demo" closes the opening's demo, and the outro names the weighting levers from steps 1, 2 and 6. It carries no status claims. |
+| Skim integrity | strong | The summary table, the imperative step headings and standalone first sentences ("VoC is not a survey.", "Requirements workshops have a trap...") rebuild the thesis and the arc. |
+| Length economy | adequate | 1,835 words is about 15% over the 1,600-word article peak. Step 4 holds 409 words (22%). The overage sits in decided content (step 4, the step 6 MACH paragraphs, step 7's deliverables), so no cut is proposed. |
+| Theme discipline | strong | There is no metaphor. The framing device is seven numbered steps plus a table. Its rules (one row per step in the same order, each deliverable present in its step's text, later steps cite earlier ones by number) are all honoured, and the POC callout illustrates step 1's glossary point. |
+
+**Voice spot-check (style, last):** no em dashes, no banned vocabulary, no filler transitions and no triple sentence-openers in the article copy. Guardrails held: "represented product", "made the case", no scores or pricing, no employer names.
+
+## 4. Findings
+
+None. The only row below strong is Length economy, and the words that would raise it sit in decided content. Any other cut large enough to move it would trim the voice, which the charter forbids.
+
+## 5. Verdict
+
+**Meets the strict bar:** 7 strong and 1 adequate (Length economy), 0 Wrong claims, 0 handoffs. Cleared to sync to the Sanity draft.
