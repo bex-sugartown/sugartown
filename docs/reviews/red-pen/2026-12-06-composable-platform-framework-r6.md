@@ -88,3 +88,4 @@ Voice pass: 0 em dashes, 0 en dashes, no banned vocabulary; the two "we" uses re
 - 2026-12-06: Bex chose by popup: aiDisclosure becomes "for six review rounds. Six." Applied, exact match found once.
 - F1 (cut step 6's "This isn't abstraction..." paragraph): declined by Bex, kept. Length economy stays the one adequate row allowed at the strict level.
 - Sanity sync: not yet, per Bex. The working draft is local only; Sanity is still on rev `CExpR06NzHRSckuOdAQhno`.
+- 2026-12-06, after round 6, Bex's edit: the intro now says "Here's the framework I actually use when the platform is one piece of a composable content and commerce ecosystem." "composable" carries a glossary link to Composable architecture (`ed0080f2-9da3-42d9-b32d-7c74e21c67e0`), chosen by popup. +14 words, not re-rated; Length economy stays the one adequate row. Backup: scratchpad `ST-119-before-intro.html`.
