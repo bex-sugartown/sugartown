@@ -6,6 +6,7 @@ import { useReleaseNoteHref } from '../lib/useReleaseNoteHref'
 import { Grid } from '../design-system'
 import stats from '../generated/stats.json'
 import { formatMeasuredDate } from '../lib/stats'
+import { formatDate } from '../lib/formatDate'
 
 // #309: the kicker states when Lighthouse ran, not when the build ran. generatedAt
 // was the collector's own clock, so every local build read as "measured now".
@@ -98,8 +99,7 @@ function MiniReleasesReport() {
 // ── Recently Shipped Report ─────────────────────────────────────────────────
 
 function formatTileDate(iso) {
-  if (!iso) return null
-  return new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })
+  return formatDate(iso, { year: 'numeric', month: 'short', day: 'numeric' }, 'en-US')
 }
 
 function RecentlyShippedReport() {

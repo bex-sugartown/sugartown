@@ -21,6 +21,7 @@ import Form from '../components/Form'
 import NotFoundPage from './NotFoundPage'
 import styles from './pages.module.css'
 import { withTldr } from '../lib/tldr'
+import { formatDate } from '../lib/formatDate'
 
 const contactFormFields = [
   { name: 'name',    label: 'Name',    type: 'text',     required: true,  autoComplete: 'name' },
@@ -77,7 +78,7 @@ export default function RootPage({ slugOverride, hideSidebar = false } = {}) {
   // Slug-derived label removed — redundant with hero eyebrow field.
   const heroShowsDate = leadHero?.showMetaFinePrint
   const updatedLabel = !heroShowsDate && page.publishedAt
-    ? new Date(page.publishedAt).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }).toUpperCase()
+    ? formatDate(page.publishedAt, { month: 'short', year: 'numeric' }, 'en-US')?.toUpperCase() ?? null
     : null
   const hasEyebrow = updatedLabel || hasDraft
 

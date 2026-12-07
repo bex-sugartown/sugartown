@@ -3,6 +3,7 @@ import SeoHead from '../components/SeoHead'
 import { useSanityDoc } from '../lib/useSanityDoc'
 import { sitemapQuery } from '../lib/queries'
 import { getCanonicalPath } from '../lib/routes'
+import { formatDate } from '../lib/formatDate'
 import styles from './SitemapPage.module.css'
 import pageStyles from './pages.module.css'
 
@@ -49,15 +50,6 @@ function groupByType(docs) {
   return groups
 }
 
-function formatDate(iso) {
-  if (!iso) return null
-  const d = new Date(iso)
-  return d.toLocaleDateString('en-GB', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  })
-}
 
 // ─── Component ──────────────────────────────────────────────────────────────
 

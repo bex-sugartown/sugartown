@@ -14,6 +14,7 @@
 // Vite replaces this import at build time; stats.json is always present by
 // the time module resolution runs (statsPlugin runs before module bundling).
 import statsData from '../generated/stats.json'
+import { formatDate } from './formatDate'
 
 const stats = statsData
 
@@ -24,9 +25,7 @@ const stats = statsData
  */
 export function formatMeasuredDate(iso) {
   if (!iso) return null
-  const d = new Date(iso)
-  if (Number.isNaN(d.getTime())) return null
-  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+  return formatDate(iso)
 }
 
 /**

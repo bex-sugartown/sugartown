@@ -194,6 +194,9 @@ function formatDate(iso: string): string {
       day: 'numeric',
       month: 'short',
       year: 'numeric',
+      // #238: the stored calendar day. A date-only string parses as midnight UTC,
+      // so formatting in the viewer's timezone showed the day before west of UTC.
+      timeZone: 'UTC',
     }).format(new Date(iso));
   } catch {
     return iso;

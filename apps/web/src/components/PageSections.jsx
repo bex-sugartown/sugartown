@@ -6,6 +6,9 @@ import { urlFor } from '../lib/sanity'
 import { getLinkProps } from '../lib/linkUtils'
 import { trackCtaClick } from '../lib/trackCtaClick'
 import { useReleaseNoteHref } from '../lib/useReleaseNoteHref'
+import { formatDate } from '../lib/formatDate'
+
+const LONG_DATE = { year: 'numeric', month: 'long', day: 'numeric' }
 import { PortableText } from '@portabletext/react'
 import { Button, ButtonGroup, Media, Inset, CodeBlock, Table, TableWrap, Callout, CitationMarker, Accordion, Grid, SectionLabel, MediaLabel } from '../design-system'
 import { getOverlayStyles, parseOverlay } from '@sugartown/design-system'
@@ -309,8 +312,8 @@ export function HeroSection({ section }) {
         const showUpdated = updated && published && (updated - published) > 86400000
         return (
           <p className={styles.heroMeta}>
-            {published && `Published ${published.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}`}
-            {showUpdated && ` · Updated ${updated.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}`}
+            {published && `Published ${formatDate(published, LONG_DATE, 'en-US')}`}
+            {showUpdated && ` · Updated ${formatDate(updated, LONG_DATE, 'en-US')}`}
             {meta.status && ` · ${meta.status}`}
             {meta.readingTime && ` · ${meta.readingTime} min read`}
           </p>

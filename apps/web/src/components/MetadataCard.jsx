@@ -25,6 +25,7 @@ import { Chip } from '../design-system'
 import TaxonomyChips from './TaxonomyChips'
 import { getAuthorByline, getPrimaryAuthor } from '../lib/person'
 import { getCanonicalPath, GLOSSARY_ROUTES, TAXONOMY_NAMESPACES } from '../lib/routes'
+import { formatDate } from '../lib/formatDate'
 import styles from './MetadataCard.module.css'
 
 // ─── Display label maps (mirror Sanity schema option lists) ───────────────────
@@ -67,20 +68,16 @@ const COMPANY_SIZE_LABELS = {
 /** Short mono-friendly date: "Feb 28 2026" */
 function formatDateShort(dateStr) {
   if (!dateStr) return null
+  const month = formatDate(dateStr, { month: 'short' }, 'en-US')
+  if (!month) return null
   const d = new Date(dateStr)
-  const month = d.toLocaleDateString('en-US', { month: 'short' })
-  const day   = d.getDate()
-  const year  = d.getFullYear()
-  return `${month} ${day} ${year}`
+  return `${month} ${d.getUTCDate()} ${d.getUTCFullYear()}`
 }
 
 /** Format date range: "Jan 2024 – Mar 2026" or "Jan 2024 – Present" */
 function formatDateRange(dateRange) {
   if (!dateRange?.startDate) return null
-  const fmt = (d) => {
-    const date = new Date(d)
-    return date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
-  }
+  const fmt = (d) => formatDate(d, { month: 'short', year: 'numeric' }, 'en-US')
   const start = fmt(dateRange.startDate)
   const end = dateRange.endDate ? fmt(dateRange.endDate) : 'Present'
   return `${start} – ${end}`

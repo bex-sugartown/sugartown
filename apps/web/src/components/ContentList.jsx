@@ -11,6 +11,7 @@
  */
 import { List } from '../design-system'
 import { getCanonicalPath } from '../lib/routes'
+import { formatDate } from '../lib/formatDate'
 import styles from './ContentList.module.css'
 
 // Real node status enum (apps/studio/schemas/documents/node.ts) — no `active`.
@@ -22,13 +23,6 @@ const STATUS_LABELS = {
   evergreen: 'Evergreen',
 }
 
-// Pre-formatted ledger date, e.g. "28 Apr 2026".
-function formatDate(iso) {
-  if (!iso) return undefined
-  const d = new Date(iso)
-  if (Number.isNaN(d.getTime())) return undefined
-  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
-}
 
 function toRow(item, fallbackDocType, dateField) {
   const docType = fallbackDocType ?? item._type
@@ -47,7 +41,7 @@ function toRow(item, fallbackDocType, dateField) {
     key: item._id,
     tag,
     title: item.title,
-    date: formatDate(item[dateField]),
+    date: formatDate(item[dateField]) ?? undefined, // ledger date, e.g. "28 Apr 2026"
     href: getCanonicalPath({ docType, slug: item.slug }),
     leading: useStatus ? <span className={styles.statusDot} data-status={status} /> : null,
   }
