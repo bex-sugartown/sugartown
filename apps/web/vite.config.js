@@ -4,6 +4,7 @@ import { readFileSync, mkdirSync, writeFileSync } from 'fs'
 import { spawnSync } from 'child_process'
 import { resolve, dirname } from 'path'
 import { fileURLToPath } from 'url'
+import { createRequire } from 'module'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
@@ -151,9 +152,37 @@ function bundleReportPlugin() {
   }
 }
 
+/**
+ * reactRouterProductionBuild — bundle react-router's production build (#318).
+ *
+ * react-router's package exports name only dist/development, whatever the mode.
+ * The production build differs by one flag (ENABLE_DEV_WARNINGS = false), which
+ * lets the minifier drop the dev-only warning code. Build only; dev keeps the warnings.
+ * Resolved through react-router-dom, the package the app imports, so a version bump
+ * follows automatically.
+ */
+function reactRouterProductionBuild() {
+  return {
+    name: 'sugartown:react-router-production',
+    apply: 'build',
+    config() {
+      const fromDom = createRequire(createRequire(import.meta.url).resolve('react-router-dom/package.json'))
+      const dist = resolve(dirname(fromDom.resolve('react-router/package.json')), 'dist/production')
+      return {
+        resolve: {
+          alias: [
+            { find: /^react-router$/, replacement: resolve(dist, 'index.mjs') },
+            { find: /^react-router\/dom$/, replacement: resolve(dist, 'dom-export.mjs') },
+          ],
+        },
+      }
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), contentStateSafety(), statsPlugin(), bundleReportPlugin()],
+  plugins: [react(), contentStateSafety(), statsPlugin(), bundleReportPlugin(), reactRouterProductionBuild()],
   define: {
     __APP_VERSION__: JSON.stringify(parseAppVersion()),
     __BUILD_DATE__: JSON.stringify(parseReleaseDate()),
