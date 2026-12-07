@@ -6,7 +6,8 @@ import { Maximize2 } from 'lucide-react'
 import { useParams } from 'react-router-dom'
 import { PortableText } from '@portabletext/react'
 import { detailPTComponents as sharedPTComponents } from '../lib/portableTextComponents'
-import { preprocessPortableText } from '../lib/portableTextStatsVars'
+import { preprocessPortableText, hasStatsTokens } from '../lib/portableTextStatsVars'
+import { useStats } from '../lib/stats'
 import { decodePortableText } from '../lib/htmlUtils'
 import { markGlossaryFirstOccurrences } from '../lib/glossaryFirstOccurrence'
 import { articleBySlugQuery } from '../lib/queries'
@@ -93,6 +94,7 @@ export default function ArticlePage() {
   }, [post?._id])
   const siteSettings = useSiteSettings()
   const hasDraft = useDocHasDraft(post?._id)
+  const stats = useStats(hasStatsTokens(post?.content))
 
   const seo = resolveSeo(post ?? null, siteSettings)
 
@@ -131,7 +133,7 @@ export default function ArticlePage() {
 
         {post.content && (
           <div className={styles.detailContent}>
-            <PortableText value={markGlossaryFirstOccurrences(preprocessPortableText(decodePortableText(post.content)))} components={portableTextComponents} />
+            <PortableText value={markGlossaryFirstOccurrences(preprocessPortableText(decodePortableText(post.content), stats))} components={portableTextComponents} />
           </div>
         )}
 

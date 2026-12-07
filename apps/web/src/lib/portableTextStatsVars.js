@@ -5,7 +5,9 @@
  * in text spans before the array is passed to <PortableText>.
  *
  * This is a pure data transform — it does not modify the serializer config.
- * Apply it at the call site: <PortableText value={preprocessPortableText(blocks)} />
+ * Apply it at the call site, loading stats only when the blocks carry a token (#317):
+ *   const stats = useStats(hasStatsTokens(blocks))
+ *   <PortableText value={preprocessPortableText(blocks, stats)} />
  *
  * Only processes blocks of _type "block". Non-block types (images, custom
  * sections) are passed through untouched.
@@ -13,11 +15,16 @@
 
 import { interpolateStatsVars } from './stats'
 
+/** True when any of the given PortableText values contains a {{token}}. */
+export function hasStatsTokens(...values) {
+  return values.some((v) => Array.isArray(v) && v.length > 0 && JSON.stringify(v).includes('{{'))
+}
+
 /**
  * Preprocesses a PortableText block array, replacing all {{token}} references.
  *
  * @param {Array}  blocks   PortableText value (array of block objects)
- * @param {object} [data]   Override stats data (defaults to imported stats)
+ * @param {object|null} data  Stats data from useStats(); null renders tokens as placeholders
  * @param {object} [opts]   Options forwarded to interpolateStatsVars
  * @returns {Array}         New block array with tokens replaced; original untouched
  */

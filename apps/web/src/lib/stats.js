@@ -1,22 +1,47 @@
 /**
  * stats.js — SUG-67 trust reporting data layer
  *
- * Imports the build-time generated stats.json and exports typed helpers
+ * Loads the build-time generated stats.json on demand and exports helpers
  * plus the interpolateStatsVars() string transformer used by the
  * PortableText pre-processor.
  *
  * stats.json is written by scripts/collect-stats.js at buildStart (Vite plugin).
+ * #317: it is never imported statically from code the entry chunk reaches.
+ * Entry-reachable code calls useStats() / loadStats(), which fetch it as its own
+ * chunk only when a page needs it. Lazy route chunks may import it directly.
  *
  * Token syntax: {{namespace.path}} — dot-path into the stats object.
  * Unknown tokens: render as literal in dev, strip in prod.
  */
 
-// Vite replaces this import at build time; stats.json is always present by
-// the time module resolution runs (statsPlugin runs before module bundling).
-import statsData from '../generated/stats.json'
+import { useEffect, useState } from 'react'
 import { formatDate } from './formatDate'
 
-const stats = statsData
+let loaded = null
+let loading = null
+
+/** Fetch stats.json once (its own chunk); resolves to the stats object. */
+export function loadStats() {
+  if (!loading) {
+    loading = import('../generated/stats.json').then((m) => (loaded = m.default))
+  }
+  return loading
+}
+
+/**
+ * The stats object, or null until it has loaded. Pass enabled=false to skip the
+ * fetch (e.g. a Portable Text block with no {{tokens}}).
+ */
+export function useStats(enabled = true) {
+  const [data, setData] = useState(loaded)
+  useEffect(() => {
+    if (!enabled || data) return
+    let live = true
+    loadStats().then((d) => { if (live) setData(d) })
+    return () => { live = false }
+  }, [enabled, data])
+  return data
+}
 
 /**
  * Format a stat's measurement date for display, e.g. "3 Dec 2026" (#309).
@@ -33,7 +58,8 @@ export function formatMeasuredDate(iso) {
  * row draws on, so the caption never claims a number is newer than it is (#309).
  * Sources without their own date (release, repo) are measured at build: generatedAt.
  */
-export function statsMeasuredAt(namespaces = ['security', 'githubRoadmap']) {
+export function statsMeasuredAt(stats, namespaces = ['security', 'githubRoadmap']) {
+  if (!stats) return null
   const dates = [stats.generatedAt, ...namespaces.map((ns) => stats[ns]?.fetchedAt)]
     .filter(Boolean)
     .sort()
@@ -54,20 +80,25 @@ function resolvePath(obj, path) {
   }, obj)
 }
 
+/** Shown in place of a token while stats.json is still loading. */
+const LOADING_PLACEHOLDER = '—'
+
 /**
  * Replace {{namespace.path}} tokens in a string with live values from stats.
  *
  * @param {string} text       Raw string potentially containing {{tokens}}
- * @param {object} [data]     Stats data to resolve against (defaults to stats)
+ * @param {object|null} data  Stats data to resolve against; null while loading,
+ *                            which renders every token as a placeholder
  * @param {object} [options]
  * @param {boolean} [options.dev]  If true, unknown tokens render as literal.
  *                                 If false (prod), unknown tokens are stripped.
  */
 const IS_DEV = typeof import.meta !== 'undefined' && import.meta.env?.DEV
 
-export function interpolateStatsVars(text, data = stats, { dev = IS_DEV } = {}) {
+export function interpolateStatsVars(text, data, { dev = IS_DEV } = {}) {
   if (!text || !text.includes('{{')) return text
   return text.replace(/\{\{([\w.]+)\}\}/g, (match, path) => {
+    if (!data) return LOADING_PLACEHOLDER
     const value = resolvePath(data, path)
     if (value === undefined || value === null) {
       if (dev) {

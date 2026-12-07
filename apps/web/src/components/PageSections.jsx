@@ -1,5 +1,5 @@
 import { Maximize2 } from 'lucide-react'
-import { useState, useRef, useEffect, useCallback, Children } from 'react'
+import { useState, useRef, useEffect, useCallback, Children, lazy, Suspense } from 'react'
 import { preload } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { urlFor } from '../lib/sanity'
@@ -13,18 +13,20 @@ import { getOverlayStyles, parseOverlay } from '@sugartown/design-system'
 import { aiLabelProps, aiMediaProps } from '../lib/provenance'
 import { heroImageUrl } from '../lib/heroImage'
 import StatCard from './StatCard'
-import stats from '../generated/stats.json'
-import { formatMeasuredDate, statsMeasuredAt } from '../lib/stats'
+// #317: stats.json loads on demand (useStats), never in the entry chunk.
+import { formatMeasuredDate, statsMeasuredAt, useStats } from '../lib/stats'
 import { TRUST_LINKS, getCanonicalPath } from '../lib/routes'
 import RichText from './RichText'
 import CardBuilderSection from './CardBuilderSection'
-import TrustReportSection from './TrustReportSection'
 import ImageLightbox from './ImageLightbox'
 import { LinkAnnotation, DividerBlock } from './portableTextComponents'
 import GlossaryTermAnnotation from './GlossaryTermAnnotation'
-import { preprocessPortableText } from '../lib/portableTextStatsVars'
+import { preprocessPortableText, hasStatsTokens } from '../lib/portableTextStatsVars'
 import { citedText } from '../lib/citedText'
 import styles from './PageSections.module.css'
+
+// #317: TrustReportSection imports stats.json statically, so it loads as its own chunk.
+const TrustReportSection = lazy(() => import('./TrustReportSection'))
 
 // Hero fine print: "November 14, 2025"
 const LONG_DATE = { year: 'numeric', month: 'long', day: 'numeric' }
@@ -180,14 +182,16 @@ const mapCtaStyle = (style, fallback = 'primary') =>
 
 // Trust stat rail — build-time metrics, rendered inside hero when showStatRail is true
 function StatRail() {
-  const currentReleaseHref = useReleaseNoteHref(stats.release?.current?.version)
+  // Null until stats.json has loaded; the '—' fallbacks hold the rail's layout meanwhile.
+  const stats = useStats()
+  const currentReleaseHref = useReleaseNoteHref(stats?.release?.current?.version)
   const items = [
-    { value: `v${stats.release?.current?.version ?? '—'}`, label: 'Current release', href: currentReleaseHref },
-    { value: stats.repo?.epicsShipped ?? '—',              label: 'Epics shipped',   href: TRUST_LINKS.changelog },
-    { value: stats.repo?.commits ?? '—',                   label: 'Commits',          href: TRUST_LINKS.commits },
-    { value: stats.security?.vulnerabilities?.total ?? '—', label: 'Vulnerabilities',  href: TRUST_LINKS.security },
+    { value: `v${stats?.release?.current?.version ?? '—'}`, label: 'Current release', href: currentReleaseHref },
+    { value: stats?.repo?.epicsShipped ?? '—',              label: 'Epics shipped',   href: TRUST_LINKS.changelog },
+    { value: stats?.repo?.commits ?? '—',                   label: 'Commits',          href: TRUST_LINKS.commits },
+    { value: stats?.security?.vulnerabilities?.total ?? '—', label: 'Vulnerabilities',  href: TRUST_LINKS.security },
   ]
-  const measured = formatMeasuredDate(statsMeasuredAt(['security']))
+  const measured = formatMeasuredDate(statsMeasuredAt(stats, ['security']))
   return (
     <>
       <div className={styles.heroStatRail}>
@@ -379,13 +383,14 @@ export function HeroSection({ section }) {
 // Text Section Component
 function TextSection({ section }) {
   const { heading, content } = section
+  const stats = useStats(hasStatsTokens(content))
 
   return (
     <section className={styles.textSection} id={section._sectionId}>
       {heading && <h2 className={styles.sectionHeading}>{heading}</h2>}
       {content && (
         <div className={styles.textContent}>
-          <RichText content={preprocessPortableText(content)} components={portableTextComponents} />
+          <RichText content={preprocessPortableText(content, stats)} components={portableTextComponents} />
         </div>
       )}
     </section>
@@ -816,6 +821,7 @@ function HtmlSection({ section }) {
 
 // Callout Section Component (EPIC-0164, upgraded to Portable Text in EPIC-0173)
 function CalloutSection({ section }) {
+  const stats = useStats(hasStatsTokens(section.body))
   if (!section.body) return null
   // body can be Portable Text (array) or legacy plain text (string)
   const isPortableText = Array.isArray(section.body)
@@ -823,7 +829,7 @@ function CalloutSection({ section }) {
     <div className={styles.calloutSection} id={section._sectionId}>
       <Callout variant={section.variant} number={section.number} title={section.title}>
         {isPortableText ? (
-          <PortableText value={preprocessPortableText(section.body)} components={portableTextComponents} />
+          <PortableText value={preprocessPortableText(section.body, stats)} components={portableTextComponents} />
         ) : (
           <p style={{ whiteSpace: 'pre-line' }}>{section.body}</p>
         )}
@@ -836,9 +842,10 @@ function CalloutSection({ section }) {
 // lib/tldr.js withTldr(). Inset `summary` variant: a <section> region named "TL;DR".
 // No anchor id: it is not a heading and stays out of On this page.
 function TldrSection({ section }) {
+  const stats = useStats(hasStatsTokens(section.body))
   return (
     <Inset variant="summary">
-      <PortableText value={preprocessPortableText(section.body)} components={portableTextComponents} />
+      <PortableText value={preprocessPortableText(section.body, stats)} components={portableTextComponents} />
     </Inset>
   )
 }
@@ -872,12 +879,13 @@ function CTASection({ section }) {
 
 // Accordion Section Component (SUG-44)
 function AccordionSection({ section }) {
+  const stats = useStats(hasStatsTokens(...(section.items ?? []).map((item) => item.content)))
   if (!section.items || section.items.length === 0) return null
   const accordionItems = section.items.map((item) => ({
     id: item._key,
     trigger: item.title,
     content: item.content ? (
-      <PortableText value={preprocessPortableText(item.content)} components={portableTextComponents} />
+      <PortableText value={preprocessPortableText(item.content, stats)} components={portableTextComponents} />
     ) : null,
   }))
   return (
@@ -899,6 +907,7 @@ function AccordionSection({ section }) {
 // citedBlock — callout-style box (top/bottom rules + bg tint) with heading + body prose,
 // and an optional "Further reading" reference strip below the box.
 function CitedBlockSection({ section }) {
+  const stats = useStats(hasStatsTokens(section.body))
   if (!section.heading && !section.body) return null
   return (
     <div className={styles.citedBlockSection} id={section._sectionId}>
@@ -906,7 +915,7 @@ function CitedBlockSection({ section }) {
         {section.heading && <h3 className={styles.citedBlockHeading}>{section.heading}</h3>}
         {section.body && (
           <div className={styles.citedBlockBody}>
-            <PortableText value={preprocessPortableText(section.body)} components={portableTextComponents} />
+            <PortableText value={preprocessPortableText(section.body, stats)} components={portableTextComponents} />
           </div>
         )}
         {section.references?.length > 0 && (
@@ -997,7 +1006,11 @@ export default function PageSections({ sections, context = 'full', docMeta }) {
       case 'accordionSection':
         return <AccordionSection key={key} section={{ ...section, _sectionId: sectionId }} />
       case 'trustReportSection':
-        return <TrustReportSection key={key} section={{ ...section, _sectionId: sectionId }} />
+        return (
+          <Suspense key={key} fallback={null}>
+            <TrustReportSection section={{ ...section, _sectionId: sectionId }} />
+          </Suspense>
+        )
       case 'citedBlock':
         return <CitedBlockSection key={key} section={{ ...section, _sectionId: sectionId }} />
       case 'cardSection':
