@@ -12,6 +12,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #245: The filter validator now fetches with the site's own archive and facet queries instead of copies that had drifted, so it judges what the site actually loads. (pnpm validate:filters: 23 `[object Object]` lines to 0; liveness probe "fetches with the app's queries" goes inert on three plants.)
 - #317: Pages load the build-time stats only when they show them, so every other page downloads 26 KB less gzipped. (pnpm check:bundle: 205,971 B to 179,905 B; .bundle-report.json lists no stats.json.)
 - #318: The site bundles react-router's production build instead of its development build, so the entry bundle is 468 bytes smaller gzipped. (pnpm check:bundle: 206,439 B to 205,971 B.)
 - #238: Dates on cards and pages show the stored calendar day for every visitor, where anyone west of UTC used to see the day before. (formatDate.test.js runs in Los Angeles time; Card shows 14 Nov 2025 in local Storybook.)

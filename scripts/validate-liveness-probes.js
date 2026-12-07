@@ -464,7 +464,10 @@ function filtersProbes() {
         const app = loaded(appQueriesModule)
         const drifted = names.filter((n) => typeof app[n] !== 'string' || rules()[n] !== app[n])
         const src = readFileSync(resolve(ROOT, 'apps/web/scripts/validate-filters.js'), 'utf8')
-        const localCopies = names.filter((n) => new RegExp(`\\b(const|let|var)\\s+${n}\\b`).test(src))
+        const importBlock = src.match(/import\s*\{([^}]*)\}\s*from\s*'\.\/lib\/filters-rules\.js'/)?.[1] ?? ''
+        const localCopies = names.filter(
+          (n) => new RegExp(`\\b(const|let|var)\\s+${n}\\b`).test(src) || !new RegExp(`\\b${n}\\b`).test(importBlock),
+        )
         const live = drifted.length === 0 && localCopies.length === 0
         return {
           live,
@@ -472,7 +475,7 @@ function filtersProbes() {
             ? "fetches with the app's own archive and facet queries"
             : [
                 drifted.length ? `filters-rules.js does not re-export the app's ${drifted.join(', ')}` : null,
-                localCopies.length ? `validate-filters.js declares its own ${localCopies.join(', ')}` : null,
+                localCopies.length ? `validate-filters.js does not take ${localCopies.join(', ')} from filters-rules.js alone` : null,
               ].filter(Boolean).join('; ') + ', so the gate fetches with a copy',
         }
       },
