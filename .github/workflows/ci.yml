@@ -213,3 +213,7 @@ jobs:
         run: pnpm --filter storybook chromatic --exit-zero-on-changes
         env:
           CHROMATIC_PROJECT_TOKEN: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+          # On a push to main, origin/main already equals HEAD, so the script's default
+          # base sees no changes and skips every time (#324). Diff against what the push
+          # replaced instead. Empty on pull_request, where origin/main is the right base.
+          CHROMATIC_DIFF_BASE: ${{ github.event_name == 'push' && github.event.before || '' }}
