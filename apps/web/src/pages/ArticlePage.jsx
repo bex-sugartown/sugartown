@@ -19,7 +19,7 @@ import { getArchivePath } from '../lib/routes'
 import { generateJsonLd } from '../lib/jsonLd'
 import { seoShareImageUrl } from '../lib/shareImageUrl'
 import { extractLeadHero } from '../lib/heroUtils'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import { setPreviewDoc } from '../lib/previewDoc'
 import { CitationNote, CitationZone, Media } from '../design-system'
 import { aiMediaProps } from '../lib/provenance'
@@ -94,7 +94,10 @@ export default function ArticlePage() {
   }, [post?._id])
   const siteSettings = useSiteSettings()
   const hasDraft = useDocHasDraft(post?._id)
-  const stats = useStats(hasStatsTokens(post?.content))
+  // Decode first: the token check must see the text PortableText will render (#317).
+  const rawContent = post?.content
+  const content = useMemo(() => (rawContent ? decodePortableText(rawContent) : null), [rawContent])
+  const stats = useStats(hasStatsTokens(content))
 
   const seo = resolveSeo(post ?? null, siteSettings)
 
@@ -133,7 +136,7 @@ export default function ArticlePage() {
 
         {post.content && (
           <div className={styles.detailContent}>
-            <PortableText value={markGlossaryFirstOccurrences(preprocessPortableText(decodePortableText(post.content), stats))} components={portableTextComponents} />
+            <PortableText value={markGlossaryFirstOccurrences(preprocessPortableText(content, stats))} components={portableTextComponents} />
           </div>
         )}
 

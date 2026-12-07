@@ -15,9 +15,20 @@
 
 import { interpolateStatsVars } from './stats'
 
-/** True when any of the given PortableText values contains a {{token}}. */
+const TOKEN = /\{\{[\w.]+\}\}/
+const checked = new WeakMap()
+
+/** True when a text span in any of the given PortableText values carries a {{token}}. */
 export function hasStatsTokens(...values) {
-  return values.some((v) => Array.isArray(v) && v.length > 0 && JSON.stringify(v).includes('{{'))
+  return values.some((v) => {
+    if (!Array.isArray(v) || v.length === 0) return false
+    if (!checked.has(v)) {
+      checked.set(v, v.some((block) =>
+        block?._type === 'block' && Array.isArray(block.children) &&
+        block.children.some((span) => typeof span?.text === 'string' && TOKEN.test(span.text))))
+    }
+    return checked.get(v)
+  })
 }
 
 /**

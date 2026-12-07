@@ -23,7 +23,13 @@ let loading = null
 /** Fetch stats.json once (its own chunk); resolves to the stats object. */
 export function loadStats() {
   if (!loading) {
-    loading = import('../generated/stats.json').then((m) => (loaded = m.default))
+    loading = import('../generated/stats.json').then(
+      (m) => (loaded = m.default),
+      (err) => {
+        loading = null // let the next caller retry, e.g. after a deploy replaced the chunk
+        throw err
+      },
+    )
   }
   return loading
 }
@@ -37,7 +43,10 @@ export function useStats(enabled = true) {
   useEffect(() => {
     if (!enabled || data) return
     let live = true
-    loadStats().then((d) => { if (live) setData(d) })
+    loadStats().then(
+      (d) => { if (live) setData(d) },
+      (err) => console.warn('[stats] stats.json failed to load', err), // placeholders stay
+    )
     return () => { live = false }
   }, [enabled, data])
   return data

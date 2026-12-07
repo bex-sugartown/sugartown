@@ -1007,7 +1007,8 @@ export default function PageSections({ sections, context = 'full', docMeta }) {
         return <AccordionSection key={key} section={{ ...section, _sectionId: sectionId }} />
       case 'trustReportSection':
         return (
-          <Suspense key={key} fallback={null}>
+          // The fallback carries the section id so an #anchor resolves before the chunk lands.
+          <Suspense key={key} fallback={<div id={sectionId} />}>
             <TrustReportSection section={{ ...section, _sectionId: sectionId }} />
           </Suspense>
         )
