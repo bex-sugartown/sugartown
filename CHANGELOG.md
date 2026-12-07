@@ -12,6 +12,8 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #237: Storybook renders components under React 19, the same version as the site, so a story that passes means the component works on the site. (test:a11y 784 tests pass; React 18 is no longer in the lockfile.)
+
 ---
 
 ## [0.42.0] — 2026-12-06

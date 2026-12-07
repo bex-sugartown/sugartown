@@ -7,8 +7,8 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const mocks = resolve(__dirname, './mocks');
 
-// Resolve React 19 package roots from apps/web so Storybook uses the same
-// React instance as the web components, not its own React 18 copy.
+// Pin React to apps/web's copy so every workspace package in the preview shares one
+// React instance. apps/storybook also depends on React 19 (#237): this alias alone did not stop 18.3.1 being served.
 const webRequire = createRequire(resolve(__dirname, '../../../apps/web/package.json'));
 const reactRoot      = dirname(webRequire.resolve('react/package.json'));
 const reactDomRoot   = dirname(webRequire.resolve('react-dom/package.json'));
