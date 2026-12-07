@@ -12,6 +12,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #238: Dates on cards and pages show the stored calendar day for every visitor, where anyone west of UTC used to see the day before. (formatDate.test.js runs in Los Angeles time; Card shows 14 Nov 2025 in local Storybook.)
 - #237: Storybook renders components under React 19, the same version as the site, so a story that passes means the component works on the site. (test:a11y 784 tests pass; React 18 is no longer in the lockfile.)
 
 ---

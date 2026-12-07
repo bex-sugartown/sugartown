@@ -7,8 +7,6 @@ import { getLinkProps } from '../lib/linkUtils'
 import { trackCtaClick } from '../lib/trackCtaClick'
 import { useReleaseNoteHref } from '../lib/useReleaseNoteHref'
 import { formatDate } from '../lib/formatDate'
-
-const LONG_DATE = { year: 'numeric', month: 'long', day: 'numeric' }
 import { PortableText } from '@portabletext/react'
 import { Button, ButtonGroup, Media, Inset, CodeBlock, Table, TableWrap, Callout, CitationMarker, Accordion, Grid, SectionLabel, MediaLabel } from '../design-system'
 import { getOverlayStyles, parseOverlay } from '@sugartown/design-system'
@@ -27,6 +25,9 @@ import GlossaryTermAnnotation from './GlossaryTermAnnotation'
 import { preprocessPortableText } from '../lib/portableTextStatsVars'
 import { citedText } from '../lib/citedText'
 import styles from './PageSections.module.css'
+
+// Hero fine print: "November 14, 2025"
+const LONG_DATE = { year: 'numeric', month: 'long', day: 'numeric' }
 
 /**
  * InlineImage — richImage block in PortableText with lightbox support.
