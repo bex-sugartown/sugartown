@@ -12,6 +12,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #324: Chromatic visual checks in CI run again on pushes to main that touch visual files; since 2026-07-28 every main push had skipped them. (Dry runs: replay of run 47827977417 finds 23 changed files and runs VRT; a CHANGELOG-only push still skips.)
 - #317: Pages load the build-time stats only when they show them, so every other page downloads 26 KB less gzipped. (pnpm check:bundle: 205,971 B to 179,905 B; .bundle-report.json lists no stats.json.)
 - #318: The site bundles react-router's production build instead of its development build, so the entry bundle is 468 bytes smaller gzipped. (pnpm check:bundle: 206,439 B to 205,971 B.)
 - #238: Dates on cards and pages show the stored calendar day for every visitor, where anyone west of UTC used to see the day before. (formatDate.test.js runs in Los Angeles time; Card shows 14 Nov 2025 in local Storybook.)
