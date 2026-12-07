@@ -24,7 +24,12 @@
  *   --no-token           (force an anonymous run)
  */
 
-import { detectWpKeysInString, judgeArchive } from './lib/filters-rules.js'
+import {
+  detectWpKeysInString,
+  judgeArchive,
+  archivePageWithFilterConfigQuery,
+  facetsRawQuery,
+} from './lib/filters-rules.js'
 import { createClient } from '@sanity/client'
 import { readFileSync } from 'fs'
 import { resolve, dirname } from 'path'
@@ -75,51 +80,9 @@ if (NO_TOKEN) console.log('🔓  --no-token: querying anonymously\n')
 const client = createClient({ projectId, dataset, apiVersion, token, useCdn: false })
 
 
-// ─── GROQ queries (inline — no bundler dependency) ────────────────────────────
-// Must be kept in sync with src/lib/queries.js.
-// CATEGORY_FRAGMENT includes parent-> for hierarchy support (v0.11.0+).
-
-const PERSON_FRAGMENT   = `_id, name, "slug": slug.current`
-const CATEGORY_FRAGMENT = `_id, name, "slug": slug.current, colorHex, "parent": parent->{ _id, name, "slug": slug.current }`
-const TAG_FRAGMENT      = `_id, name, "slug": slug.current`
-const TOOL_FRAGMENT     = `_id, name, "slug": slug.current`
-const PROJECT_FRAGMENT  = `_id, projectId, name, "slug": slug.current, status, colorHex`
-
-const archivePageWithFilterConfigQuery = `
-  *[_type == "archivePage" && slug.current == $slug][0] {
-    _id,
-    title,
-    "slug": slug.current,
-    contentTypes,
-    filterConfig {
-      facets[] {
-        facet,
-        label,
-        enabled,
-        order,
-        selection,
-        defaultSelectedSlugs
-      }
-    }
-  }
-`
-
-// facetsRawQuery — includes client, status and tools (v0.11.0+; tools promoted to reference in v0.12.0+)
-const facetsRawQuery = `
-  *[_type in $contentTypes && defined(slug.current)] {
-    _id,
-    _type,
-    "slug": slug.current,
-    client,
-    status,
-    "tools": tools[]->{${TOOL_FRAGMENT}},
-    authors[]->{${PERSON_FRAGMENT}},
-    categories[]->{${CATEGORY_FRAGMENT}},
-    tags[]->{${TAG_FRAGMENT}},
-    projects[]->{${PROJECT_FRAGMENT}},
-    relatedProjects[]->{${PROJECT_FRAGMENT}}
-  }
-`
+// ─── GROQ queries ─────────────────────────────────────────────────────────────
+// The app's own queries from src/lib/queries.js, via lib/filters-rules.js (#245).
+// Never declare local copies here; the liveness probe fails if this file does.
 
 // Check query strings for WP keys at startup
 const QUERY_STRINGS = [archivePageWithFilterConfigQuery, facetsRawQuery]

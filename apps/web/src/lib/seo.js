@@ -44,7 +44,7 @@
  *   doc.seo.openGraph.type   — 'website' | 'article' | 'profile'
  */
 
-import { getCanonicalPath } from './routes'
+import { getCanonicalPath } from './routes.js'
 import { SHARE_IMAGE_FIELDS, HERO_SHARE_IMAGE_PROJECTION, resolveShareImage } from './shareImage.js'
 import { buildSeoTitle } from './seoTitle.js'
 

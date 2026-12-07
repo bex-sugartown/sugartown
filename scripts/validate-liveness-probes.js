@@ -392,6 +392,7 @@ function urlsProbes() {
 const loadModule = (path) => import(pathToFileURL(resolve(ROOT, path)).href).catch((err) => ({ __loadError: err }))
 const filtersRulesModule = await loadModule('apps/web/scripts/lib/filters-rules.js')
 const appFilterModelModule = await loadModule('apps/web/src/lib/filterModel.js')
+const appQueriesModule = await loadModule('apps/web/src/lib/queries.js')
 const loaded = (mod) => {
   if (mod.__loadError) throw mod.__loadError
   return mod
@@ -449,6 +450,30 @@ function filtersProbes() {
           detail: same
             ? "builds models with the app's own buildFilterModel"
             : 'filters-rules.js no longer re-exports buildFilterModel from src/lib/filterModel.js, so the gate judges a copy',
+        }
+      },
+    },
+    {
+      gate: "validate:filters (fetches with the app's queries)",
+      why: 'the gate must fetch with the archive and facet queries in src/lib/queries.js, not copies of them (#245)',
+      // Two checks. filters-rules.js must hand out the app's own query strings, and
+      // validate-filters.js must import them from there rather than declaring its own.
+      // Strings compare by value, so the source check is what catches a local copy.
+      run: () => {
+        const names = ['archivePageWithFilterConfigQuery', 'facetsRawQuery']
+        const app = loaded(appQueriesModule)
+        const drifted = names.filter((n) => typeof app[n] !== 'string' || rules()[n] !== app[n])
+        const src = readFileSync(resolve(ROOT, 'apps/web/scripts/validate-filters.js'), 'utf8')
+        const localCopies = names.filter((n) => new RegExp(`\\b(const|let|var)\\s+${n}\\b`).test(src))
+        const live = drifted.length === 0 && localCopies.length === 0
+        return {
+          live,
+          detail: live
+            ? "fetches with the app's own archive and facet queries"
+            : [
+                drifted.length ? `filters-rules.js does not re-export the app's ${drifted.join(', ')}` : null,
+                localCopies.length ? `validate-filters.js declares its own ${localCopies.join(', ')}` : null,
+              ].filter(Boolean).join('; ') + ', so the gate fetches with a copy',
         }
       },
     },

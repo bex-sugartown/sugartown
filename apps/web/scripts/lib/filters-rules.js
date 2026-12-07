@@ -15,6 +15,13 @@
 
 import { buildFilterModel } from '../../src/lib/filterModel.js'
 
+// The two queries validate-filters.js fetches with, re-exported from the app's own
+// src/lib/queries.js (#245). Until then the validator held copies that had drifted
+// (colorHex fetched as an object, not colorHex.hex). Do not reintroduce a copy: the
+// liveness probe "validate:filters (fetches with the app's queries)" fails if these
+// stop being the app's strings or validate-filters.js declares its own.
+export { archivePageWithFilterConfigQuery, facetsRawQuery } from '../../src/lib/queries.js'
+
 // ─── WP-era key guard ─────────────────────────────────────────────────────────
 // Hard fail if any of these keys appear in GROQ projections or model output.
 // They were purged in v0.11.0 and must not reappear.

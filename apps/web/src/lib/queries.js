@@ -7,9 +7,13 @@
 // SEO: detail queries embed SEO_FRAGMENT from src/lib/seo.js.
 // Use resolveSeo() in page components to merge doc overrides with site defaults.
 
-import { SEO_FRAGMENT, SITE_SEO_FRAGMENT } from './seo'
-import { AI_PROVENANCE_PROJECTION } from './provenance'
-import { JSONLD_PRIMARY_PERSON_SELECT } from './jsonLdQueries'
+// Explicit .js extensions and no import of sanity.js, direct or transitive: plain Node
+// loads this file for validate-filters.js (#245). AI_PROVENANCE_PROJECTION comes from
+// shareImage.js, not provenance.js, because provenance.js imports sanity.js, which reads
+// import.meta.env and fails under Node.
+import { SEO_FRAGMENT, SITE_SEO_FRAGMENT } from './seo.js'
+import { AI_PROVENANCE_PROJECTION } from './shareImage.js'
+import { JSONLD_PRIMARY_PERSON_SELECT } from './jsonLdQueries.js'
 
 // ---- TAXONOMY FRAGMENTS (centralized — use in every query that expands categories/projects) ----
 // Stage 4: PERSON_FRAGMENT and TAG_FRAGMENT added alongside existing fragments.
