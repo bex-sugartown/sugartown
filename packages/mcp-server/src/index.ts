@@ -28,7 +28,7 @@ server.registerTool(
   'sugartown_get_schema',
   {
     title: 'Get Sanity schema',
-    description: 'Returns the live field/type/validation data for a Sanity document type, read from apps/studio/schemas/documents/*.ts via AST parsing.',
+    description: 'Returns the field, type and validation data for a Sanity document, object or section type, read from apps/studio/schemas/ by AST parsing, with imported constants and spread fields resolved.',
     inputSchema: getSchemaInputSchema,
     annotations: READ_ONLY,
   },
