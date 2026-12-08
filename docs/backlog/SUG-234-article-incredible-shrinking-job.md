@@ -31,7 +31,10 @@ Take the "The Incredible Shrinking Job" article from HTML mock to a live Sanity 
 * Content Write Gate before any create/patch; Human-Publishes Rule for go-live.
 * Reuse the detail-page recipe; no new DS component unless an audit proves the mock's sidebar/pull-quote/data-table patterns can't map to existing components.
 
-**Relationship to** [SUG-213](https://linear.app/sugartown/issue/SUG-213/article-shrinking-job-article-gap-parallel-recruitment-timeline-aside)**:** [SUG-213](https://linear.app/sugartown/issue/SUG-213/article-shrinking-job-article-gap-parallel-recruitment-timeline-aside) adds the GAP parallel timeline aside to the *mock only* and is explicitly out of scope for Sanity publishing. This ticket owns the mock → Sanity → publish step. Sequence: [SUG-213](https://linear.app/sugartown/issue/SUG-213/article-shrinking-job-article-gap-parallel-recruitment-timeline-aside)'s GAP aside can either land in the mock first (then both ship together here) or be added post-publish — decide at activation.
+**Merged with SUG-213 (#71), 2026-12-08.** SUG-213 added the Gap parallel timeline aside to the
+mock only and left publishing to this issue. The aside is a section of this article, so its scope
+now lives here (§Scope, Gap aside) and #71 is closed as a duplicate. Whether the aside ships with
+the first publish or after it is still an open decision at activation.
 
 Filed to give the base article a home. See content audit: `docs/drafts/content-audit-backlog-burn.md`.
 
@@ -41,6 +44,23 @@ Scope is carried in the Background above, which came over from Linear complete. 
 executing, confirm it still holds — several of these were written between 2026-07-23 and
 2026-08-09 and the platform has moved since (SUG-284 removed the governance layer; v0.33.0
 shipped 2026-08-15).
+
+### Gap aside (merged from SUG-213, #71)
+
+`docs/backlog/SUG-213-shrinking-job-article-gap-parallel-recruitment-timeline-aside.md` keeps the
+full technical notes, the VMS source text and the activation audits. Read it before starting this
+part.
+
+- [ ] Bex confirms the Gap recruitment data points (dates, titles, contract/FTE type, approx. comp,
+      agency count). Blocking: no placeholder or invented figures. The 2026-10-12 activation notes
+      put the aside at 14 rows.
+- [ ] Add the Gap parallel timeline/aside to the mock beside the existing company timeline, reusing
+      the mock's `.sidebar-block`, `.pull-quote` and `.data-table-wrap` patterns; a new class only
+      with a documented reuse-first audit.
+- [ ] Adapt Bex's VMS/contingent-staffing explainer into on-voice prose or a boxed callout
+      (anti-slop rules pass).
+- [ ] No new DS component for the aside unless the component choice gate documents an exception.
+- [ ] Bex reviews the updated mock and signs it off before any Sanity work on the aside.
 
 ## Activation notes, 2026-10-12
 
@@ -71,4 +91,5 @@ Read before activating. Source material lives outside this repo, in
 ## Related
 
 - **Linear:** [SUG-234](https://linear.app/sugartown/issue/sug-234)
+- **Merged in:** SUG-213 (#71), closed as a duplicate 2026-12-08
 - Backfilled by the Phase 2 parity audit — `docs/briefs/linear-to-github-migration-plan.md` §5.1

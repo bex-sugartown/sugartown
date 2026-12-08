@@ -1,7 +1,7 @@
 ---
 **Epic:** SUG-213 — Shrinking Job article — GAP parallel recruitment timeline aside
 **Linear Issue:** [SUG-213](https://linear.app/sugartown/issue/SUG-213/shrinking-job-article-gap-parallel-recruitment-timeline-aside)
-**Status:** Backlog
+**Status:** Merged into SUG-234 (#76), 2026-12-08. Its scope is in that doc's §Scope, Gap aside; this doc stays as the reference for the technical notes and VMS source text.
 **Priority:** 🟣 Soon
 **Merge strategy:** (b) Single close-out — one long-lived branch, one mini-release at the end
 ---
