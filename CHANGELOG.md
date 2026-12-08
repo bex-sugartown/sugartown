@@ -12,6 +12,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #274: Diagrams draw their arrows at right angles again, as SUG-70 decided; the ELK layout engine was never installed for Mermaid 11, so arrows had been routed with diagonal runs. (Browser check on 5 diagrams across 4 pages: diagonal edge segments 3 to 0; pnpm test:smoke 86 passed.)
 - #330: The Sugartown MCP server's tools return what their names promise: the current epic comes from the project board, rules and field deprecations are read from their source files, schemas resolve shared fields across documents, objects and sections, tokens come from tokens.json with light-theme values, and components are found in every layer. (pnpm --filter @sugartown/mcp-server test: 32 pass, now run in CI; get_epic() returned Backlog epic ST-321, now #330.)
 - #245: The filter validator now fetches with the site's own archive and facet queries instead of copies that had drifted, so it judges what the site actually loads. (pnpm validate:filters: 23 `[object Object]` lines to 0; liveness probe "fetches with the app's queries" goes inert on three plants.)
 - #317: Pages load the build-time stats only when they show them, so every other page downloads 26 KB less gzipped. (pnpm check:bundle: 205,971 B to 179,905 B; .bundle-report.json lists no stats.json.)

@@ -626,6 +626,9 @@ function ImageGallerySection({ section }) {
 //
 // Renderer config (locked SUG-70 Phase 0):
 //   layout: 'elk' — only renderer that supports true orthogonal edge routing.
+//     Global: it applies to every diagram type on the unified renderer
+//     (state, class, ER too), not only flowcharts. All diagrams were
+//     flowcharts when this was set (2026-12-08); review a new type in both.
 //     Mermaid 11 ships ELK separately: @mermaid-js/layout-elk (0.2.x, the
 //     Mermaid 11 line) is lazy-loaded and registered below (#274). Without
 //     it, Mermaid silently falls back to dagre with diagonal edges.
