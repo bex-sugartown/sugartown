@@ -96,7 +96,7 @@ server.registerTool(
   'sugartown_get_rule',
   {
     title: 'Get governance rule',
-    description: 'Returns the canonical status and instruction text for a named Sugartown governance rule.',
+    description: 'Returns a rule section, read at call time from CLAUDE.md, .claude/rules/*.md or docs/epic-template.md by heading. Pass "list" for every rule name.',
     inputSchema: getRuleInputSchema,
     annotations: READ_ONLY,
   },
@@ -113,7 +113,7 @@ server.registerTool(
   'sugartown_validate_field',
   {
     title: 'Validate field name',
-    description: 'Checks a proposed Sanity field name against known Single Field Authority violations (e.g. deprecated/superseded fields).',
+    description: 'Checks a Sanity field name against every field the Studio schemas mark deprecated (documents, objects, sections), optionally on one schema type.',
     inputSchema: validateFieldInputSchema,
     annotations: READ_ONLY,
   },
