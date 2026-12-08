@@ -1,19 +1,35 @@
 import { z } from 'zod'
 import { listRepoDir, readRepoFile, repoFileExists } from '../lib/file-reader.js'
 
-const COMPONENTS_DIR = ['packages', 'design-system', 'src', 'components']
+// The three component layers CLAUDE.md §Atomic Reuse Gate says to search (#330 G5). v1 read the
+// first only, so an app-only component came back not_found.
+const LAYERS: { layer: ComponentLayer; dir: string[] }[] = [
+  { layer: 'design-system', dir: ['packages', 'design-system', 'src', 'components'] },
+  { layer: 'web-adapter', dir: ['apps', 'web', 'src', 'design-system', 'components'] },
+  { layer: 'app', dir: ['apps', 'web', 'src', 'components'] },
+]
+const COMPONENT_FILE = /^([A-Z][A-Za-z0-9]*)\.(jsx|tsx)$/
+const SKIP_DIRS = new Set(['__fixtures__', '__tests__', 'node_modules'])
+
+export type ComponentLayer = 'design-system' | 'web-adapter' | 'app'
 
 export const getComponentInputSchema = {
-  name: z.string().describe('Component name, e.g. "Button" (case-sensitive, matches the component directory name)'),
+  name: z.string().describe('Component name, e.g. "Button" or "SidebarNav" (case and hyphens ignored)'),
 }
 
-export interface ComponentResult {
-  status: 'found'
+export interface ComponentMatch {
+  layer: ComponentLayer
   name: string
   path: string
   storyCount: number
   hasStories: boolean
   hasCssModule: boolean
+}
+
+export interface ComponentResult {
+  status: 'found'
+  name: string
+  matches: ComponentMatch[]
 }
 
 export interface ComponentNotFoundResult {
@@ -22,19 +38,43 @@ export interface ComponentNotFoundResult {
   suggestions: string[]
 }
 
-function listComponentNames(): string[] {
-  return listRepoDir(...COMPONENTS_DIR)
-    .filter((e) => e.isDirectory)
-    .map((e) => e.name)
-    .sort()
+export function normalise(name: string): string {
+  return name.toLowerCase().replace(/[^a-z0-9]/g, '')
 }
 
-function nearestNameSuggestions(name: string, candidates: string[], max = 5): string[] {
-  const needle = name.toLowerCase()
-  const scored = candidates
-    .map((c) => ({ c, score: levenshtein(needle, c.toLowerCase()) }))
-    .sort((a, b) => a.score - b.score)
-  return scored.slice(0, max).map((s) => s.c)
+/** Every component file in every layer, found by walking the folders, never by a list. */
+export function listComponents(): ComponentMatch[] {
+  const found: ComponentMatch[] = []
+  const walk = (layer: ComponentLayer, dir: string[], depth: number) => {
+    if (depth > 3 || !repoFileExists(...dir)) return
+    const entries = listRepoDir(...dir)
+    const names = new Set(entries.map((e) => e.name))
+    for (const e of entries) {
+      if (e.isDirectory) {
+        if (!SKIP_DIRS.has(e.name)) walk(layer, [...dir, e.name], depth + 1)
+        continue
+      }
+      const m = COMPONENT_FILE.exec(e.name)
+      if (!m) continue
+      const base = m[1]
+      // Card.stories.tsx and Card.listing.stories.tsx both count toward Card.
+      const storyFiles = [...names].filter((n) => n.startsWith(`${base}.`) && /\.stories\.(t|j)sx?$/.test(n))
+      const storyCount = storyFiles.reduce(
+        (sum, f) => sum + (readRepoFile(...dir, f).match(/^export const \w+/gm) ?? []).length,
+        0
+      )
+      found.push({
+        layer,
+        name: base,
+        path: [...dir, e.name].join('/'),
+        storyCount,
+        hasStories: storyFiles.length > 0,
+        hasCssModule: names.has(`${base}.module.css`),
+      })
+    }
+  }
+  for (const { layer, dir } of LAYERS) walk(layer, dir, 0)
+  return found
 }
 
 function levenshtein(a: string, b: string): number {
@@ -48,28 +88,19 @@ function levenshtein(a: string, b: string): number {
   return dp[a.length][b.length]
 }
 
-export function getComponent(name: string): ComponentResult | ComponentNotFoundResult {
-  const componentDir = [...COMPONENTS_DIR, name]
-  if (!repoFileExists(...componentDir)) {
-    return { status: 'not_found', name, suggestions: nearestNameSuggestions(name, listComponentNames()) }
-  }
+export function getComponent(
+  name: string,
+  components: ComponentMatch[] = listComponents()
+): ComponentResult | ComponentNotFoundResult {
+  const wanted = normalise(name)
+  const matches = components.filter((c) => normalise(c.name) === wanted)
+  if (matches.length > 0) return { status: 'found', name, matches }
 
-  const entries = listRepoDir(...componentDir)
-  const storiesFile = entries.find((e) => !e.isDirectory && /\.stories\.tsx?$/.test(e.name))
-  const hasCssModule = entries.some((e) => !e.isDirectory && /\.module\.css$/.test(e.name))
-
-  let storyCount = 0
-  if (storiesFile) {
-    const source = readRepoFile(...componentDir, storiesFile.name)
-    storyCount = (source.match(/^export const \w+/gm) ?? []).length
-  }
-
-  return {
-    status: 'found',
-    name,
-    path: [...componentDir].join('/'),
-    storyCount,
-    hasStories: !!storiesFile,
-    hasCssModule,
-  }
+  const unique = [...new Set(components.map((c) => c.name))]
+  const suggestions = unique
+    .map((c) => ({ c, score: levenshtein(wanted, normalise(c)) }))
+    .sort((a, b) => a.score - b.score)
+    .slice(0, 5)
+    .map((s) => s.c)
+  return { status: 'not_found', name, suggestions }
 }

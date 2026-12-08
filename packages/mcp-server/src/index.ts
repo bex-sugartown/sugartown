@@ -45,7 +45,7 @@ server.registerTool(
   'sugartown_get_tokens',
   {
     title: 'Get design tokens',
-    description: 'Returns design tokens from tokens.css (optionally filtered by tier or name substring), with resolved values and mirror-drift detection between the web and DS-package copies.',
+    description: 'Returns design tokens from tokens/source/tokens.json (optionally filtered by tier or name substring), with per-theme overrides, and reports drift between the source and the two generated tokens.css copies.',
     inputSchema: getTokensInputSchema,
     annotations: READ_ONLY,
   },
@@ -62,7 +62,7 @@ server.registerTool(
   'sugartown_get_component',
   {
     title: 'Get design system component',
-    description: 'Checks whether a named component exists in packages/design-system, returning its path and Storybook story count, or not_found with nearest-name suggestions.',
+    description: 'Finds a component in every layer: packages/design-system, the web adapter (apps/web/src/design-system) and app components (apps/web/src/components). Returns each match with its layer, path and Storybook story count, or not_found with nearest-name suggestions.',
     inputSchema: getComponentInputSchema,
     annotations: READ_ONLY,
   },
