@@ -1,4 +1,5 @@
-import { execFileSync } from 'node:child_process'
+import { execFile } from 'node:child_process'
+import { promisify } from 'node:util'
 import { z } from 'zod'
 import { listRepoDir, mostRecentFile, readRepoFile } from '../lib/file-reader.js'
 
@@ -38,15 +39,18 @@ export interface BoardItem {
 }
 
 /** Reads the project board. Injectable so tests never call GitHub. */
-export type BoardReader = () => BoardItem[]
+export type BoardReader = () => Promise<BoardItem[]> | BoardItem[]
 
-export const readBoardWithGh: BoardReader = () => {
-  const out = execFileSync(
+const execFileAsync = promisify(execFile)
+
+// Async, so a slow GitHub response does not hold up other tool calls.
+export const readBoardWithGh: BoardReader = async () => {
+  const { stdout } = await execFileAsync(
     'gh',
     ['project', 'item-list', PROJECT_NUMBER, '--owner', PROJECT_OWNER, '--limit', '1000', '--format', 'json'],
-    { encoding: 'utf-8', timeout: 20_000, stdio: ['ignore', 'pipe', 'pipe'] }
+    { encoding: 'utf-8', timeout: 20_000 }
   )
-  const parsed = JSON.parse(out) as { items?: BoardItem[] }
+  const parsed = JSON.parse(stdout) as { items?: BoardItem[] }
   return parsed.items ?? []
 }
 
@@ -60,28 +64,29 @@ function backlogDocs(): string[] {
  * The backlog doc for issue n: `ST-{n}-*.md`, or a legacy `SUG-*` doc whose header links the
  * issue (`/issues/{n}`). Returns undefined when the issue has no doc, which is normal for tools.
  */
-export function findDocForIssue(n: number, docs: string[] = backlogDocs()): string | undefined {
+export function findDocForIssue(n: number, docs: string[] = backlogDocs(), dir: string[] = BACKLOG_DIR): string | undefined {
   const byName = docs.find((name) => name.startsWith(`ST-${n}-`))
   if (byName) return byName
   const link = new RegExp(`/issues/${n}(?!\\d)`)
   return docs.find((name) => {
-    const head = readRepoFile(...BACKLOG_DIR, name).split('\n').slice(0, 20).join('\n')
+    const head = readRepoFile(...dir, name).split('\n').slice(0, 20).join('\n')
     return link.test(head)
   })
 }
 
 export function getEpicById(id: string): EpicResult {
-  const match = backlogDocs().find((name) => name.startsWith(id))
+  // "ST-32" must not match ST-321-....md.
+  const match = backlogDocs().find((name) => name === id || name === `${id}.md` || name.startsWith(`${id}-`))
   if (!match) {
     throw new Error(`No epic file in docs/backlog/ matching "${id}"`)
   }
   return { file: match, content: readRepoFile(...BACKLOG_DIR, match) }
 }
 
-export function getActiveWork(readBoard: BoardReader = readBoardWithGh): ActiveWorkResult {
+export async function getActiveWork(readBoard: BoardReader = readBoardWithGh): Promise<ActiveWorkResult> {
   let items: BoardItem[]
   try {
-    items = readBoard()
+    items = await readBoard()
   } catch (e) {
     const reason = e instanceof Error ? e.message.split('\n')[0] : String(e)
     const latest = mostRecentFile(BACKLOG_DIR, (name) => name.endsWith('.md'))
@@ -123,6 +128,9 @@ export function getActiveWork(readBoard: BoardReader = readBoardWithGh): ActiveW
   }
 }
 
-export function getEpic(id?: string, readBoard: BoardReader = readBoardWithGh): EpicResult | ActiveWorkResult {
+export async function getEpic(
+  id?: string,
+  readBoard: BoardReader = readBoardWithGh
+): Promise<EpicResult | ActiveWorkResult> {
   return id ? getEpicById(id) : getActiveWork(readBoard)
 }

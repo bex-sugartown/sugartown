@@ -4,7 +4,7 @@
       "command": "sh",
       "args": [
         "-c",
-        "packages/mcp-server/node_modules/.bin/tsc -p packages/mcp-server/tsconfig.json 1>&2 && exec node packages/mcp-server/dist/index.js"
+        "packages/mcp-server/node_modules/.bin/tsc -p packages/mcp-server/tsconfig.build.json 1>&2 && exec node packages/mcp-server/dist/index.js"
       ]
     }
   }

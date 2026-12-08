@@ -1,5 +1,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { readdirSync, readFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { repoPath } from '../lib/repo-root.js'
 import { getComponent, listComponents } from '../tools/component.js'
 
 test('G5: an app-only component is found in its layer, not not_found', () => {
@@ -16,12 +19,16 @@ test('G5: all three layers are walked', () => {
   assert.equal(getComponent('ContentCard').status, 'found')
 })
 
-test('G5: stories in every Name.*.stories file count toward the component', () => {
-  const result = getComponent('Card')
-  assert.equal(result.status, 'found')
-  if (result.status !== 'found') return
-  const card = result.matches.find((m) => m.layer === 'design-system')
-  assert.ok(card && card.storyCount > 11, `Card counts Card.listing.stories too (got ${card?.storyCount})`)
+test('G5: story count sums every Name.*.stories file beside the component', () => {
+  let multiFile = 0
+  for (const c of listComponents()) {
+    const dir = dirname(repoPath(c.path))
+    const files = readdirSync(dir).filter((f) => f.startsWith(`${c.name}.`) && /\.stories\.(t|j)sx?$/.test(f))
+    if (files.length > 1) multiFile++
+    const expected = files.reduce((sum, f) => sum + (readFileSync(join(dir, f), 'utf-8').match(/^export const \w+/gm) ?? []).length, 0)
+    assert.equal(c.storyCount, expected, c.path)
+  }
+  assert.ok(multiFile > 0, 'at least one component has more than one story file, so the sum is exercised')
 })
 
 test('an unknown name suggests near names', () => {

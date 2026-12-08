@@ -26,7 +26,7 @@ export const getRuleInputSchema = {
     .string()
     .describe(
       'A heading in CLAUDE.md, .claude/rules/*.md or docs/epic-template.md, as words or a slug, e.g. "Atomic Reuse Gate" or ' +
-        '"single-field-authority". Partial names match when only one heading fits. Pass "list" for every rule name.'
+        '"single-field-authority". Partial names match when only one heading fits; "CLAUDE.md §Heading" picks between same-named headings. Pass "list" for every rule name.'
     ),
 }
 
@@ -93,13 +93,20 @@ export class RuleNotFoundError extends Error {
   constructor(public readonly ruleName: string, candidates: string[]) {
     super(
       candidates.length > 1
-        ? `"${ruleName}" matches ${candidates.length} rules; be more specific: ${candidates.join(', ')}`
+        ? `"${ruleName}" matches ${candidates.length} rules; pass one of these exactly: ${candidates.join(', ')}`
         : `Unknown rule "${ruleName}". Call with ruleName "list" for every rule name.`
     )
   }
 }
 
 export function findRule(ruleName: string, sections: RuleSection[]): RuleSection {
+  // "CLAUDE.md §Heading" or "CLAUDE.md:Heading" picks one of several same-named headings.
+  const qualified = /^(.+?\.md)\s*(?:§|:)\s*(.+)$/.exec(ruleName.trim())
+  if (qualified) {
+    const [, file, heading] = qualified
+    sections = sections.filter((s) => s.source.startsWith(`${file} §`))
+    ruleName = heading
+  }
   const wanted = LEGACY_NAMES[ruleName] ?? slugify(ruleName)
   const exact = sections.filter((s) => s.rule === wanted)
   if (exact.length === 1) return exact[0]
@@ -123,6 +130,23 @@ export interface DeprecatedField {
   file: string
 }
 
+function isDefineTypeArg(node: Node): boolean {
+  const parent = node.getParent()
+  return !!parent && Node.isCallExpression(parent) && parent.getExpression().getText() === 'defineType'
+}
+
+/** The `name` of the defineType that contains this node: the type get_schema knows it by. */
+function enclosingTypeName(node: Node): string | undefined {
+  for (let current = node.getParent(); current; current = current.getParent()) {
+    if (Node.isObjectLiteralExpression(current) && isDefineTypeArg(current)) {
+      const name = current.getProperty('name')
+      const init = name && Node.isPropertyAssignment(name) ? name.getInitializer() : undefined
+      return init && Node.isStringLiteral(init) ? init.getLiteralValue() : undefined
+    }
+  }
+  return undefined
+}
+
 /** Every field in the Studio schemas that declares `deprecated: { reason }`. */
 export function deprecatedFields(): DeprecatedField[] {
   const project = new Project({ useInMemoryFileSystem: false, skipAddingFilesFromTsConfig: true })
@@ -135,6 +159,8 @@ export function deprecatedFields(): DeprecatedField[] {
       const source = project.addSourceFileAtPath(repoPath(...dir, entry.name))
       source.forEachDescendant((node) => {
         if (!Node.isObjectLiteralExpression(node)) return
+        // A deprecated defineType is a deprecated type, not a field.
+        if (isDefineTypeArg(node)) return
         const deprecated = node.getProperty('deprecated')
         const name = node.getProperty('name')
         if (!deprecated || !name || !Node.isPropertyAssignment(deprecated) || !Node.isPropertyAssignment(name)) return
@@ -149,7 +175,7 @@ export function deprecatedFields(): DeprecatedField[] {
             reason = rInit.getLiteralValue()
           }
         }
-        found.push({ field: nameInit.getLiteralValue(), schema: entry.name.replace(/\.ts$/, ''), reason, file })
+        found.push({ field: nameInit.getLiteralValue(), schema: enclosingTypeName(node) ?? entry.name.replace(/\.ts$/, ''), reason, file })
       })
     }
   }

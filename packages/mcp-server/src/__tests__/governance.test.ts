@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { allRuleSections, findRule, getRule, parseSections, slugify, validateField } from '../tools/governance.js'
+import { allRuleSections, deprecatedFields, findRule, getRule, parseSections, slugify, validateField } from '../tools/governance.js'
 
 test('G2: rule text is read from the file, so an edit shows up with no server change', () => {
   const v1 = parseSections('## Some Rule\n\nOld text.\n\n## Next\n\nx', 'fixture.md')
@@ -52,4 +52,20 @@ test('G2: live schemas mark article.cardImage deprecated', () => {
   const result = validateField('cardImage', 'article')
   assert.equal(result.valid, false)
   assert.match(result.reason ?? '', /SUG-50/)
+})
+
+test('G2: "file §heading" picks between same-named headings', () => {
+  const sections = [
+    ...parseSections('## Why\n\none', 'a.md'),
+    ...parseSections('## Why\n\ntwo', 'b.md'),
+  ]
+  assert.throws(() => findRule('why', sections), /pass one of these exactly/)
+  assert.equal(findRule('b.md §Why', sections).instruction, 'two')
+  assert.equal(findRule('a.md:Why', sections).instruction, 'one')
+})
+
+test('G2: deprecations are keyed by type name, and deprecated types are not fields', () => {
+  const all = deprecatedFields()
+  assert.ok(all.every((d) => !['footer', 'header', 'hero', 'contentBlock'].includes(d.field) || d.schema !== d.field))
+  assert.ok(all.some((d) => d.schema === 'cardBuilderItem'), 'objects use their defineType name')
 })

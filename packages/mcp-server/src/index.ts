@@ -136,7 +136,7 @@ server.registerTool(
   },
   async ({ id }) => {
     try {
-      return ok(getEpic(id))
+      return ok(await getEpic(id))
     } catch (e) {
       return err(e)
     }

@@ -15,10 +15,13 @@ test('G4: a token in the source but not in the generated CSS is reported as buil
   assert.ok(result.buildDrift?.missingFromCss.includes('st-not-built-yet'))
 })
 
-test('G4: light-theme overrides are returned beside the dark-first default', () => {
-  const t = getTokens({ name: 'st-color-rule-accent' }).tokens[0]
-  assert.equal(t.value, 'rgba(255, 255, 255, 0.15)')
-  assert.equal(t.themes?.['light-pink-moon'], 'var(--st-color-neutral-300)')
+test('G4: theme overrides are returned beside the dark-first default', () => {
+  const themed = getTokens({}).tokens.filter((t) => t.themes)
+  assert.ok(themed.length > 0, 'some token has a theme override')
+  for (const t of themed) {
+    for (const v of Object.values(t.themes!)) assert.notEqual(v, t.value, `${t.name} override differs from default`)
+  }
+  assert.ok(themed.some((t) => t.themes!['light-pink-moon']), 'the light theme is read')
 })
 
 test('parseThemes reads each data-theme block, ignoring comments and joining multi-line values', () => {
