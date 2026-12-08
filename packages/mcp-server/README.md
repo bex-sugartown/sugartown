@@ -5,7 +5,7 @@ rules as callable tools. Read-only against the repo — makes zero writes to San
 operations, and imports nothing from `apps/*` or `packages/design-system`. Its one network
 read is the GitHub project board, through `gh`, for `sugartown_get_epic` with no id.
 
-Full product spec: `docs/briefs/sugartown-mcp-prd.md`. Implementation epic: `docs/backlog/SUG-225-sugartown-mcp-server-v1.md` (v1); v2: #330.
+Full product spec: `docs/briefs/sugartown-mcp-prd.md`. Implementation epic: `docs/shipped/SUG-225-sugartown-mcp-server-v1.md` (v1); v2: #330.
 
 ## Running
 
