@@ -2,35 +2,41 @@
 
 Local stdio MCP server exposing Sugartown's governance docs, schema, tokens, and boundary
 rules as callable tools. Read-only against the repo — makes zero writes to Sanity, zero git
-operations, and imports nothing from `apps/*` or `packages/design-system`.
+operations, and imports nothing from `apps/*` or `packages/design-system`. Its one network
+read is the GitHub project board, through `gh`, for `sugartown_get_epic` with no id.
 
-Full product spec: `docs/briefs/sugartown-mcp-prd.md`. Implementation epic: `docs/backlog/SUG-225-sugartown-mcp-server-v1.md`.
+Full product spec: `docs/briefs/sugartown-mcp-prd.md`. Implementation epic: SUG-225 (v1). v2: #330.
 
 ## Running
 
+`.mcp.json` starts the server for Claude Code. It rebuilds `dist/` before each start, so a
+source change is live in the next session with no manual build (#330 G6).
+
 ```bash
 pnpm --filter @sugartown/mcp-server build
-pnpm --filter @sugartown/mcp-server dev   # watch mode
-pnpm --filter @sugartown/mcp-server start # run the built server
+pnpm --filter @sugartown/mcp-server test   # node:test suite, also run in CI
+pnpm --filter @sugartown/mcp-server start  # run the built server
 ```
 
-The server communicates over stdin/stdout. It is spawned by an MCP client (Claude Code), not
-run standalone in normal use.
+The server talks over stdin/stdout. Nothing but JSON-RPC may go to stdout; logs go to stderr.
 
-## Tools (v1)
+## Tools (v2)
 
-| Tool | Input | Output |
-|------|-------|--------|
-| `sugartown_get_schema` | `docType: string` | Fields array with name, type, required, validation |
-| `sugartown_get_tokens` | `tier?, name?` | Token array with name, value, tier, source |
-| `sugartown_get_component` | `name: string` | Component path, story count, or `not_found` + suggestions |
-| `sugartown_check_boundary` | `from: string, to: string` | `{ permitted, rule?, source }` |
-| `sugartown_get_rule` | `ruleName: string` | `{ rule, status, instruction, source }` |
-| `sugartown_validate_field` | `fieldName: string, schema?` | `{ valid, reason?, alternative? }` |
-| `sugartown_get_epic` | `id?: string` | Epic markdown content |
-| `sugartown_get_changelog` | `n?: number` (default 5) | Array of `{ version, date?, summary, body }` |
+Every tool reads its source at call time. None holds a copy of rule text, schema, tokens or
+component lists (#330).
 
-`sugartown_get_gate_status` is deferred to v2 — see the PRD's Out of Scope section.
+| Tool | Input | Reads | Output |
+|------|-------|-------|--------|
+| `sugartown_get_schema` | `docType` | `apps/studio/schemas/{documents,objects,sections}` | Fields with name, type, fieldset, validation; imported constants and spread fields resolved |
+| `sugartown_get_tokens` | `tier?, name?` | `tokens/source/tokens.json`, theme stylesheets | Tokens with default value, per-theme overrides, tier (name heuristic), and source-to-CSS and mirror drift |
+| `sugartown_get_component` | `name` | design-system, web adapter and app component folders | Every match with layer, path, story count; or `not_found` + suggestions |
+| `sugartown_check_boundary` | `from, to` | `packages/eslint-config/boundaries.js` | `{ permitted, rule?, source }` |
+| `sugartown_get_rule` | `ruleName` (or `"list"`) | headings in `CLAUDE.md`, `.claude/rules/*.md`, `docs/epic-template.md` | The section text and its `file §heading` |
+| `sugartown_validate_field` | `fieldName, schema?` | `deprecated` fields in the Studio schemas | `{ valid, reason?, deprecatedOn? }` |
+| `sugartown_get_epic` | `id?` | `docs/backlog/`; with no id, the GitHub project board via `gh` | The epic doc; with no id, the In Progress issues and their docs, or a labelled fallback when `gh` cannot read the board |
+| `sugartown_get_changelog` | `n?` (default 5) | `CHANGELOG.md` | Array of `{ version, date?, summary, body }` |
+
+`sugartown_get_gate_status` is deferred — see the PRD's Out of Scope section.
 
 ## Tool Aliases (CLAUDE.md shorthand)
 
@@ -57,6 +63,7 @@ Do not define aliases anywhere else.
 ```
 src/
 ├── index.ts          # Server entry point, tool registration
+├── __tests__/        # node:test suite, one file per tool
 ├── tools/
 │   ├── schema.ts     # sugartown_get_schema (ts-morph AST read)
 │   ├── tokens.ts      # sugartown_get_tokens
@@ -70,14 +77,15 @@ src/
     └── file-reader.ts  # shared file I/O
 ```
 
-## Governance rule accuracy
+## Rule names
 
-`governance.ts` copies rule text from CLAUDE.md and sibling convention docs at authoring
-time. It will drift silently if those docs change and `governance.ts` isn't updated in
-lockstep — there is no automated sync. When editing a rule this file quotes, update
-`governance.ts` in the same commit.
+`sugartown_get_rule` finds a rule by its heading, so a new heading in a rule file is reachable
+with no change here. Three v1 names that are not headings map to the heading that holds the
+rule now, in `LEGACY_NAMES` in `src/tools/governance.ts`: `web-adapter-rule`,
+`four-slug-queries`, `orient-before-acting`. Renaming one of those headings breaks its alias;
+the governance test catches it.
 
-## Known non-goals (v1)
+## Known non-goals
 
 Write operations to Sanity, git operations, Storybook rendering, Netlify deploy
 orchestration, and `sugartown_get_gate_status` are all out of scope — see the PRD's

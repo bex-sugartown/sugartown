@@ -13,7 +13,7 @@ import { getTokens, getTokensInputSchema } from './tools/tokens.js'
 
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false } as const
 
-const server = new McpServer({ name: 'sugartown-mcp-server', version: '0.1.0' })
+const server = new McpServer({ name: 'sugartown-mcp-server', version: '0.2.0' })
 
 function ok(data: unknown): CallToolResult {
   return { content: [{ type: 'text', text: JSON.stringify(data, null, 2) }] }

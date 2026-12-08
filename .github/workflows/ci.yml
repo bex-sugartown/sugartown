@@ -72,6 +72,9 @@ jobs:
       - name: Type check
         run: pnpm typecheck
 
+      - name: MCP server tests
+        run: pnpm --filter @sugartown/mcp-server test
+
       - name: Validate URLs
         run: pnpm validate:urls
 
