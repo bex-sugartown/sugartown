@@ -1,6 +1,6 @@
 #!/bin/sh
 # Pre-commit hook — fast, local CSS validators only
-# Validators that require Sanity API (validate:urls, validate:content) run manually pre-PR.
+# Validators that need the Sanity API (validate:urls, validate:content, ...) run in CI, not here.
 
 # Block direct edits to generated tokens.css files — edit tokens/source/tokens.json and run pnpm tokens:build
 # Exception: allow when the JSON source is also staged (legitimate regeneration)

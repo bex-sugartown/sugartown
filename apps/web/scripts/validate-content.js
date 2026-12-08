@@ -85,7 +85,10 @@ loadEnv()
 const projectId = process.env.VITE_SANITY_PROJECT_ID
 const dataset = process.env.VITE_SANITY_DATASET ?? 'production'
 const apiVersion = process.env.VITE_SANITY_API_VERSION ?? '2025-02-02'
-const token = process.env.VITE_SANITY_TOKEN // optional — required for wp.* dot-namespace IDs
+// --no-token forces an anonymous run, the same view CI has. loadEnv() fills a blank
+// VITE_SANITY_TOKEN from apps/web/.env, so blanking it in the shell cannot do this (#217).
+const NO_TOKEN = process.argv.includes('--no-token')
+const token = NO_TOKEN ? undefined : process.env.VITE_SANITY_TOKEN
 
 if (!projectId) {
   console.error('[validate-content] ERROR: VITE_SANITY_PROJECT_ID is not set.')

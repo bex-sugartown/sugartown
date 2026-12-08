@@ -84,6 +84,12 @@ jobs:
       - name: Validate taxonomy
         run: pnpm validate:taxonomy
 
+      # #217: errors only (duplicate slugs, empty or invalid archivePage contentTypes,
+      # missing image alt). Warnings exit 0. Anonymous like the steps above, so check G
+      # (draft-only docs) is skipped here; run it locally with a token.
+      - name: Validate content
+        run: pnpm validate:content
+
       - name: Validate token contrast
         run: pnpm validate:contrast
 
