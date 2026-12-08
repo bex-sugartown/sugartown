@@ -30,6 +30,8 @@
  *              Check M judges only this document, draft included (needs VITE_SANITY_TOKEN),
  *              and every image finding is an error. Run before publishing a piece (#284).
  *              Checks A to L still run sitewide.
+ *   --no-token Query anonymously, ignoring any token in apps/web/.env: the view CI has.
+ *              Check G is skipped (#217).
  *
  * Complements:
  *   validate:urls    — URL authority and routing correctness
@@ -113,7 +115,11 @@ if (docArgIdx !== -1 && (!DOC || DOC.startsWith('--'))) {
   process.exit(1)
 }
 if (DOC && !token) {
-  console.error('[validate-content] ERROR: --doc reads the draft, which needs VITE_SANITY_TOKEN.')
+  console.error(
+    NO_TOKEN
+      ? '[validate-content] ERROR: --doc reads the draft and cannot run with --no-token.'
+      : '[validate-content] ERROR: --doc reads the draft, which needs VITE_SANITY_TOKEN.',
+  )
   process.exit(1)
 }
 
