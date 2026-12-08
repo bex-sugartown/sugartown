@@ -130,7 +130,7 @@ server.registerTool(
   'sugartown_get_epic',
   {
     title: 'Get active epic',
-    description: 'Returns the content of an epic from docs/backlog/ by ID, or the most recently modified epic if no ID is given.',
+    description: 'With an ID, returns that epic doc from docs/backlog/. With no ID, returns the issues In Progress on the GitHub project board, each with its backlog doc when one exists; if the board cannot be read, falls back to the most recently edited backlog doc and says so.',
     inputSchema: getEpicInputSchema,
     annotations: READ_ONLY,
   },

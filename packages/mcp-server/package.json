@@ -14,7 +14,8 @@
     "start": "node dist/index.js",
     "lint": "eslint . --ext .ts",
     "typecheck": "tsc --noEmit",
-    "clean": "rm -rf dist .turbo"
+    "clean": "rm -rf dist .turbo",
+    "test": "tsc -p tsconfig.json && node --test dist/__tests__/*.test.js"
   },
   "devDependencies": {
     "@sugartown/eslint-config": "workspace:*",
