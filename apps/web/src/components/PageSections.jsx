@@ -1,5 +1,5 @@
 import { Maximize2 } from 'lucide-react'
-import { useState, useRef, useEffect, useCallback, Children, lazy, Suspense } from 'react'
+import { useState, useRef, useEffect, useCallback, useId, Children, lazy, Suspense } from 'react'
 import { preload } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { urlFor } from '../lib/sanity'
@@ -625,16 +625,37 @@ function ImageGallerySection({ section }) {
 // mermaidSection — renders Mermaid markup as themed SVG via dynamic import
 //
 // Renderer config (locked SUG-70 Phase 0):
-//   layout: 'elk' (via flowchart.defaultRenderer) — only renderer that
-//     supports true orthogonal edge routing.
+//   layout: 'elk' — only renderer that supports true orthogonal edge routing.
+//     Mermaid 11 ships ELK separately: @mermaid-js/layout-elk (0.2.x, the
+//     Mermaid 11 line) is lazy-loaded and registered below (#274). Without
+//     it, Mermaid silently falls back to dagre with diagonal edges.
+//   ELK layered routes edges ORTHOGONAL by default — perpendicular gridded
+//     arrows per Pink Moon "honest structure" aesthetic. layout-elk does not
+//     pass an edgeRouting option through, so none is set here.
 //   flowchart.curve: 'linear' — combined with ORTHOGONAL routing, produces
 //     clean 90° joins; 'step' added visible step bumps.
 //   flowchart.htmlLabels: true — better text wrapping + token font inheritance.
-//   elk.edgeRouting: 'ORTHOGONAL' — perpendicular gridded arrows per Pink
-//     Moon "honest structure" aesthetic, replacing the default soft Béziers.
 // If you change any of these, retest against the 3 /platform diagrams
 // (architecture flow, release process, token architecture) at column +
 // wide width before merging.
+let mermaidPromise = null
+function loadMermaid() {
+  // One shared load per page: imports Mermaid and the ELK layout together and
+  // registers ELK once, before any diagram renders.
+  if (!mermaidPromise) {
+    mermaidPromise = Promise.all([import('mermaid'), import('@mermaid-js/layout-elk')])
+      .then(([{ default: mermaid }, { default: elkLayouts }]) => {
+        mermaid.registerLayoutLoaders(elkLayouts)
+        return mermaid
+      })
+      .catch((err) => {
+        mermaidPromise = null // allow a retry on the next render
+        throw err
+      })
+  }
+  return mermaidPromise
+}
+
 function MermaidDiagram({ code, direction, caption, sectionId, className, _key }) {
   // Patch the layout direction into the first flowchart/graph line if specified
   const resolvedCode = direction && code
@@ -643,13 +664,16 @@ function MermaidDiagram({ code, direction, caption, sectionId, className, _key }
 
   const containerRef = useRef(null)
   const [error, setError] = useState(null)
-  const renderIdRef = useRef(`mermaid-${_key || Math.random().toString(36).slice(2)}`)
+  // useId is stable and pure; strip its punctuation so the id is a valid
+  // CSS selector, which Mermaid needs for the SVG's scoped <style>.
+  const fallbackId = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const renderIdRef = useRef(`mermaid-${_key || fallbackId}`)
 
   const renderDiagram = useCallback(async () => {
     if (!resolvedCode || !containerRef.current) return
     setError(null)
     try {
-      const mermaid = (await import('mermaid')).default
+      const mermaid = await loadMermaid()
       const theme = document.documentElement.getAttribute('data-theme') || ''
       const isDark = !theme.includes('light')
 
@@ -681,14 +705,11 @@ function MermaidDiagram({ code, direction, caption, sectionId, className, _key }
         startOnLoad: false,
         securityLevel: 'strict',
         theme: 'base',
+        layout: 'elk',
         flowchart: {
           curve: 'linear',
-          defaultRenderer: 'elk',
           htmlLabels: true,
           useMaxWidth: true,
-        },
-        elk: {
-          'elk.edgeRouting': 'ORTHOGONAL',
         },
         themeVariables: {
           fontFamily: token('--st-font-family-ui', 'DM Sans, system-ui, sans-serif'),
