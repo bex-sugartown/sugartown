@@ -67,6 +67,19 @@ same piece:
 - If the piece stalls or the user drops it, leave the issue in its last state. Don't
   auto-cancel it.
 
+**Before every round after the first, read the piece's post-mortems.** Run
+`grep -l "#<issue>" docs/reviews/post-mortem/*.md` with the tracking issue number. In each file
+found, read the fix table's Status column (`docs/post-mortem-prompt.md`); a post-mortem older than
+that column records status in a Decisions table instead. A fix is unfinished when its status is
+not `done` or `declined`, or when it names an issue that `gh issue view <n> --json state` reports
+`OPEN`.
+
+**Stop if an unfinished Must-have covers work this round will do**, and name the fix and its
+issue. Bex decides with `AskUserQuestion`: do the fix first, or go ahead and record the reason on
+the tracking issue. (#297: #116 round 5 wrote `[script]` status tags while #287, status claims cite
+their check, was still open.) An unfinished fix that does not cover this round's work does not
+stop it; list it in the round's report.
+
 Each `write-*-prompt.md`'s own Step 0.5 points here instead of repeating this section.
 
 ---
@@ -516,6 +529,10 @@ the register-specific addition.
 ---
 
 ## Changelog
+
+### v2026.12.09 (#297 post-mortem read)
+- §0: before every round after the first, read the piece's post-mortems and stop on an unfinished
+  Must-have that covers the round's work.
 
 ### v2026.12.02 (#287 status claims)
 - §3e: every status claim in a draft names the check that produced it, or is cut. The rule
