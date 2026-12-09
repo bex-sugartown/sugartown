@@ -12,6 +12,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #332: The content validator no longer flags working nav links or SEO titles the site writes itself, and each ship now fixes small batches of content warnings or files them to an issue. (pnpm validate:content: 207 warnings to 106; liveness probes 62 live.)
 - #298: The draft sync check now compares a hero's eyebrow and subtitle, so a Studio edit to either stops the sync instead of passing unseen. (pnpm test:export-draft: 11 pass; the new probe fails on the old renderer.)
 - #297: Before a new writing round, the write pipeline reads the piece's post-mortems and stops on an unfinished must-have fix that covers the round's work. (Mock round on #116: finds 3 post-mortems and the #287 status-claims fix.)
 - #217: CI now runs the content validator on every push, so a duplicate slug, an archive page with no valid content types, or an image with no alt text fails the build instead of going unnoticed. (validate:content --no-token: exit 0, 0 errors, 2.45s; liveness probes 60 live, 0 inert.)

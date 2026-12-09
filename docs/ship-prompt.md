@@ -181,7 +181,17 @@ After delivering the briefing, propose actions in this order:
 
 2b. **Content check** (always, before the push; #284)
    - Run `pnpm validate:content` and read the output.
-   - Exit 0: proceed to push. Report the warning count in one line, including check M's image warnings.
+   - Exit 0: triage the warnings, then proceed to push. Group them by check (the headings in the
+     output, A to M). For each check, in order:
+     - **5 or fewer warnings, all content:** fix them in this session. Each Sanity edit goes through
+       the Content Write Gate; a publish still needs Bex's standalone instruction.
+     - **More than 5, or any warning that is a validator bug:** list open validate:content issues
+       (`gh issue list --search "validate:content in:title" --state open`) and pick the one whose
+       Scope covers that check (#333 holds the content clean-up as of 2026-12-09). Add the new
+       instances to it as a comment, or file one with the output lines (check, document,
+       field) and set it Relates to #332.
+     - Report one line per check with warnings: `fixed N`, `#N`, or `declined: <reason>`.
+     Triage never blocks the push: a check left unfixed still gets its issue line. (#332)
    - Exit 1: do not push. List each `❌` line: the page, and which image (its alt text, or its path in
      the document). A missing alt on a published image is an error sitewide (check M); every other
      image rule warns here and blocks only at publish (`docs/write-pipeline-prompt.md` §9 step 4).
@@ -413,6 +423,7 @@ Branch: [current branch]
 Commits pushed: [count or "none"]
 Chromatic: [no changes / N changes (approved | overridden) / skipped — no visual surfaces / not run]
 Code review (step 2c): [found N, fixed N, declined N: each declined finding with its reason]
+Content check (step 2b): [N errors, N warnings; per check: fixed N / #N / declined: reason]
 Netlify deploy: [triggered / not needed]
 CI run: [run ID] — [success / failure (failing step) / still running at close]
 Issues shipped (Done → Shipped): [list, or "none — CI did not conclude success" / "none — nothing was Done"]
