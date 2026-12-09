@@ -18,7 +18,7 @@
  */
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { getCanonicalPath } from '../lib/routes'
+import { getCanonicalPath, AI_ETHICS_PATH } from '../lib/routes'
 import { Sidebar } from '@sugartown/design-system'
 import SidebarNav from '../design-system/components/sidebar-nav/SidebarNav'
 import Drawer from './Drawer'
@@ -196,7 +196,7 @@ export default function PageSidebar({
         <div className={styles.block}>
           <p className={styles.label}>AI Disclosure</p>
           <p className={styles.ai}>{aiText}</p>
-          <Link to="/ai-ethics" className={styles.ethicsLink}>AI Ethics Statement →</Link>
+          <Link to={AI_ETHICS_PATH} className={styles.ethicsLink}>AI Ethics Statement →</Link>
         </div>
       )}
     </div>

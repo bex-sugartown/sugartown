@@ -156,8 +156,12 @@ function BuilderCard({ card, variant }) {
       : undefined
 
   // Build card-local citation index map so body markers match footnote numbering
-  const citationIndexMap = buildCitationIndexMap(card.body)
-  const cardBodyComponents = makeBodyComponents(citationIndexMap)
+  // Memoised: a new components map is a new component type to React, which would remount
+  // every paragraph and mark (and reset an open glossary popover) on each re-render
+  const cardBodyComponents = useMemo(
+    () => makeBodyComponents(buildCitationIndexMap(card.body)),
+    [card.body],
+  )
 
   const { parsedType: overlayType, preset: overlayPreset, showPanel } = parseOverlay(card.overlay)
   const hasOverlay = overlayType && overlayType !== 'none'

@@ -9,7 +9,8 @@ import { getCanonicalPath, TRUST_LINKS } from './routes'
  * none is published (an unpublished draft is invisible to the published client).
  */
 export function useReleaseNoteHref(version) {
-  const { data } = useSanityDoc(releaseNoteByVersionQuery, { version: version ?? '' })
+  // No version yet (stats still loading): skip the request, it could only return nothing
+  const { data } = useSanityDoc(version ? releaseNoteByVersionQuery : null, { version: version ?? '' })
   return data?.slug
     ? getCanonicalPath({ docType: 'releaseNote', slug: data.slug })
     : TRUST_LINKS.changelog

@@ -448,54 +448,6 @@
   color: var(--st-code-inline-color);
 }
 
-/* Block code — matches DS CodeBlock component */
-.codeBlock {
-  background-color: var(--st-code-bg);
-  color: var(--st-code-color);
-  padding: var(--st-code-padding);
-  border-radius: var(--st-radius-sm);
-  border-left: var(--st-code-border-left);
-  box-shadow: var(--st-code-shadow);
-  margin: var(--st-code-margin-block) auto;
-  width: 100%;
-  box-sizing: border-box;
-  font-family: var(--st-font-family-mono);
-  font-size: 0.9rem;
-  overflow-x: auto;
-  line-height: 1.6;
-}
-
-.codeBlock code {
-  background: none;
-  padding: 0;
-  color: inherit;
-  font-size: inherit;
-  font-family: inherit;
-  border: none;
-}
-
-.codeBlockMeta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 0.5rem;
-}
-
-.codeBlockLanguage {
-  font-family: var(--st-font-family-mono);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--st-color-white-40);
-}
-
-.codeBlockFilename {
-  font-family: var(--st-font-family-mono);
-  font-size: 0.75rem;
-  color: var(--st-color-white-60);
-}
-
 /* Inline richImage in Portable Text */
 .inlineImage {
   margin: var(--st-spacing-stack-lg) 0;
@@ -906,13 +858,6 @@
   .citedBlockRefsList a:hover {
     border-bottom-style: solid;
   }
-}
-
-/* Recent Content Ticker — wide max-width, needs own gutter (not inside detailContext) */
-.recentContentSection {
-  max-width: var(--st-width-detail-wide);
-  margin: 0 auto;
-  padding: 0 var(--st-page-gutter);
 }
 
 /* Stat Card Section (SUG-96 → cardSection) */

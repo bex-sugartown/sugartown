@@ -10,10 +10,8 @@ import DrawerNav from './DrawerNav'
 import Preheader from './Preheader'
 import ThemeToggle from './ThemeToggle'
 import styles from './Header.module.css'
+import { mapCtaStyle } from '../lib/ctaVariant'
 
-// Map Sanity CTA style values to DS Button variant props
-// 'ghost' kept for backward compat with existing Sanity docs not yet re-saved
-const CTA_STYLE_TO_VARIANT = { primary: 'primary', secondary: 'secondary', tertiary: 'tertiary', ghost: 'tertiary' }
 
 export default function Header({ siteSettings }) {
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -44,7 +42,7 @@ export default function Header({ siteSettings }) {
 
   const ctaElement = headerCta?.url ? (
     <Button
-      variant={CTA_STYLE_TO_VARIANT[headerCta.style] || 'primary'}
+      variant={mapCtaStyle(headerCta.style)}
       href={headerCta.url}
       openInNewTab={headerCta.openInNewTab}
       className={styles.headerCtaButton}

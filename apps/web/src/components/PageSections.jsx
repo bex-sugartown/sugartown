@@ -9,7 +9,8 @@ import { useReleaseNoteHref } from '../lib/useReleaseNoteHref'
 import { formatDate } from '../lib/formatDate'
 import { PortableText } from '@portabletext/react'
 import { Button, ButtonGroup, Media, Inset, CodeBlock, Table, TableWrap, Callout, CitationMarker, Accordion, Grid, SectionLabel, MediaLabel } from '../design-system'
-import { getOverlayStyles, parseOverlay } from '@sugartown/design-system'
+import { getOverlayStyles, parseOverlay, ensureSvgFilter } from '@sugartown/design-system'
+import { mapCtaStyle } from '../lib/ctaVariant'
 import { aiLabelProps, aiMediaProps } from '../lib/provenance'
 import { heroImageUrl } from '../lib/heroImage'
 import StatCard from './StatCard'
@@ -174,11 +175,9 @@ const portableTextComponents = {
   },
 }
 
-// Map Sanity CTA style values to DS Button variant props
-// 'ghost' kept for backward compat with existing Sanity docs not yet re-saved
-const CTA_STYLE_TO_VARIANT = { primary: 'primary', secondary: 'secondary', tertiary: 'tertiary', ghost: 'tertiary' }
-const mapCtaStyle = (style, fallback = 'primary') =>
-  CTA_STYLE_TO_VARIANT[style] || fallback
+
+// Fallback Button variant for hero CTA 1, 2 and 3 when the CTA has no style
+const HERO_CTA_FALLBACK_VARIANTS = ['primary', 'secondary', 'tertiary']
 
 // Trust stat rail — build-time metrics, rendered inside hero when showStatRail is true
 function StatRail() {
@@ -244,32 +243,11 @@ export function HeroSection({ section }) {
     Object.assign(backgroundStyles, overlayStyles)
   }
 
-  // For extreme duotone, inject the SVG filter element
-  if (isExtremeHero && typeof window !== 'undefined') {
-    // Lazy-inject the SVG filter (same as Media component)
-    if (!document.getElementById('st-duotone-extreme')) {
-      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
-      svg.setAttribute('width', '0')
-      svg.setAttribute('height', '0')
-      svg.setAttribute('aria-hidden', 'true')
-      svg.style.position = 'absolute'
-      svg.innerHTML = `
-        <filter id="st-duotone-extreme" color-interpolation-filters="sRGB">
-          <feColorMatrix type="saturate" values="0" />
-          <feComponentTransfer>
-            <feFuncR type="table" tableValues="1.0 0.17" />
-            <feFuncG type="table" tableValues="0.14 0.83" />
-            <feFuncB type="table" tableValues="0.49 0.67" />
-          </feComponentTransfer>
-        </filter>
-      `
-      document.body.appendChild(svg)
-    }
-  }
+  // Extreme duotone needs the DS SVG filter in the document (one definition, Media.tsx)
+  if (isExtremeHero) ensureSvgFilter()
 
-  const primary = ctas?.[0]
-  const secondary = ctas?.[1]
-  const tertiary = ctas?.[2]
+  // Up to three hero CTAs; each position has its own fallback variant
+  const heroCtas = (ctas ?? []).slice(0, HERO_CTA_FALLBACK_VARIANTS.length)
 
   const widthClass = imageWidth === 'full-width'
     ? styles.heroFullWidth
@@ -324,38 +302,19 @@ export function HeroSection({ section }) {
           </p>
         )
       })()}
-      {(primary || secondary || tertiary) && (
+      {heroCtas.some(Boolean) && (
         <ButtonGroup align="center" className={styles.heroActions}>
-          {primary && (
+          {heroCtas.map((cta, i) => cta && (
             <Button
-              variant={mapCtaStyle(primary.style, 'primary')}
-              href={primary.url}
-              openInNewTab={primary.openInNewTab}
-              onClickCapture={() => trackCtaClick({ label: primary.label, style: primary.style, section: 'hero', url: primary.url })}
+              key={cta._key ?? i}
+              variant={mapCtaStyle(cta.style, HERO_CTA_FALLBACK_VARIANTS[i])}
+              href={cta.url}
+              openInNewTab={cta.openInNewTab}
+              onClickCapture={() => trackCtaClick({ label: cta.label, style: cta.style, section: 'hero', url: cta.url })}
             >
-              {primary.label}
+              {cta.label}
             </Button>
-          )}
-          {secondary && (
-            <Button
-              variant={mapCtaStyle(secondary.style, 'secondary')}
-              href={secondary.url}
-              openInNewTab={secondary.openInNewTab}
-              onClickCapture={() => trackCtaClick({ label: secondary.label, style: secondary.style, section: 'hero', url: secondary.url })}
-            >
-              {secondary.label}
-            </Button>
-          )}
-          {tertiary && (
-            <Button
-              variant={mapCtaStyle(tertiary.style, 'tertiary')}
-              href={tertiary.url}
-              openInNewTab={tertiary.openInNewTab}
-              onClickCapture={() => trackCtaClick({ label: tertiary.label, style: tertiary.style, section: 'hero', url: tertiary.url })}
-            >
-              {tertiary.label}
-            </Button>
-          )}
+          ))}
         </ButtonGroup>
       )}
       {showStatRail && <StatRail />}

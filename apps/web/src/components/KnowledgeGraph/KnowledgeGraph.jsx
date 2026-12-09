@@ -12,6 +12,8 @@ import styles from './KnowledgeGraph.module.css'
 
 // Node visual radii by type
 const RADIUS = { project: 18, category: 12, tag: 8, item: 6 }
+// Stable accessor: an inline arrow would be a changed prop, and a repaint, on every render
+const NODE_CANVAS_MODE = () => 'replace'
 
 // Resolve a CSS custom property chain to a computed rgb() colour.
 // Uses a probe element so the browser resolves all var() references.
@@ -297,7 +299,7 @@ export default function KnowledgeGraph({
             width={dims.width}
             height={dims.height}
             nodeCanvasObject={nodeCanvasObject}
-            nodeCanvasObjectMode={() => 'replace'}
+            nodeCanvasObjectMode={NODE_CANVAS_MODE}
             nodePointerAreaPaint={nodePointerAreaPaint}
             nodeLabel=""
             linkColor={linkColor}

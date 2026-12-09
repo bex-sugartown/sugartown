@@ -34,19 +34,6 @@
   gap: var(--st-space-4);
 }
 
-/* ── Card wrapper ─────────────────────────────────────── */
-/* Grid stretches cardWrap to row height; the nested Card
-   <article> must also fill the wrapper so its flex layout
-   (header shrink / body grow / footer auto) aligns footers
-   across cards of different content heights. */
-.cardWrap {
-  height: 100%;
-}
-
-.cardWrap > :first-child {
-  height: 100%;
-}
-
 /* ── Body text (portable text inside card) ────────────── */
 .body {
   font-size: var(--st-font-size-sm);
@@ -82,8 +69,8 @@
  */
 
 /*
- * Overlay classes are now applied directly to the thumbnail container
- * (.thumbnailHero or .thumbnailRail) via Card's thumbnailClassName prop.
+ * Overlay classes are applied to the Card thumbnail container via Card's
+ * thumbnailClassName prop.
  */
 
 /* Shared: thumbnail container needs position for overlay pseudo-element */
