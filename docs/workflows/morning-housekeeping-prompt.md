@@ -200,6 +200,38 @@ fi
 - Stale Vite caches cause "Failed to fetch dynamically imported module" errors across multiple pages.
 - Clear commands: `rm -rf node_modules/.cache/sb-vite` (Storybook), `rm -rf apps/web/node_modules/.vite` (web).
 
+**Code sweep: is one due?** (#315) One package is swept every two weeks with `/simplify` then
+`/security-review`, and the fix commit carries a `Sweep: <package>; ...` trailer. The rotation
+and history come from git, not from a list kept by hand.
+```bash
+python3 - <<'EOF'
+import subprocess
+from datetime import date
+ROTATION = ['apps/web/src/lib', 'apps/web/src/components', 'apps/web/src/pages',
+            'packages/design-system', 'apps/studio/schemas', 'scripts/', 'packages/mcp-server']
+log = subprocess.run(['git', 'log', 'main', '--grep=^Sweep:', '--format=%ad%x09%B%x00', '--date=short'],
+                     capture_output=True, text=True).stdout
+last = {}
+for entry in filter(None, (e.strip() for e in log.split('\0'))):
+    day, body = entry.split('\t', 1)
+    for line in body.splitlines():
+        if line.startswith('Sweep: '):
+            pkg = line[len('Sweep: '):].split(';')[0].strip()
+            last[pkg] = max(last.get(pkg, day), day)
+due = next((p for p in ROTATION if p not in last), None) or min(ROTATION, key=lambda p: last[p])
+if not last:
+    print(f'sweep: none on record; due: {due}')
+else:
+    newest = max(last.values())
+    age = (date.today() - date.fromisoformat(newest)).days
+    state = 'STALLED' if age > 28 else 'due' if age >= 14 else 'not due'
+    print(f'sweep: last {newest} ({age}d ago); {state}; next package: {due}')
+EOF
+```
+- `due` (14 days or more): add "Sweep due: `<package>`" to Unfinished Business.
+- `STALLED` (more than 28 days): say the sweep has stalled, not just that it is due.
+- `not due`: say nothing about it.
+
 Do not take any action yet. Collect everything first.
 
 ---
@@ -266,6 +298,7 @@ Examples of things to flag:
 - A branch I'm on that is behind `main` (I might be working on stale code)
 - Stashed changes I may have forgotten about
 - Remote branches with no local counterpart that have unmerged work
+- A code sweep that is due or stalled (Phase 1, Code sweep). Name the package. A sweep is advisory: it never blocks other work
 
 Do not flag things that are fine. Only flag things that need a decision or action.
 
