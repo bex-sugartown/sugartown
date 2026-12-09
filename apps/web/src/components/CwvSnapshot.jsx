@@ -178,7 +178,11 @@ export default function CwvSnapshot({ section }) {
             <ScoreRing score={run.seo ?? 0}           label="SEO" />
           </div>
         ) : (
-          <DataUnavailable reason={unavailableReason} />
+          <>
+            {/* No run: the Lab row keeps its label, like Field (ST-310, Bex 2026-12-09) */}
+            <TileGroupLabel name="Lab" meta="one Lighthouse run" />
+            <DataUnavailable reason={unavailableReason} />
+          </>
         )}
       </div>
 

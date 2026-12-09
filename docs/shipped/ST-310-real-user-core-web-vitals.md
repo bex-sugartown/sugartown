@@ -127,6 +127,8 @@ Data pipeline gap (close-out step 5): `stats.fieldVitals` currently reads `{stal
 - The vspec first went out without its section 11 checklist, and with a mobile annotation ("three columns at every width") that the DS Grid does not do. Both were corrected before sign-off.
 - The data contract named `stats.perf.field`. Phase 2 moved it to `stats.fieldVitals`, because nesting under `perf` would bypass the pipeline's stale and last-good handling. The vspec contract should have been checked against `collect-stats.js` at Phase 0.
 
+- After Visual QA, Bex found the Lab row with no Lighthouse run had no LAB label while Field did. The vspec never drew that state with a label. Fixed after approval (label added to the code and the vspec), and Bex reviewed it in the browser.
+
 ### Follow-ups
 
 | Follow-up | Kind | Where it went |

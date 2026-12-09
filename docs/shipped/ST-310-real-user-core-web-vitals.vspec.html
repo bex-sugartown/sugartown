@@ -254,7 +254,7 @@ pre{font-size:var(--st-font-size-xs);background:var(--st-color-bg-surface);borde
         `<div class="C_toggleRow"><div role="radiogroup" aria-label="View options" class="SC_pill">` +
           ['mobile', 'desktop'].map(v => `<button type="button" role="radio" aria-checked="${v === ff}" data-ff="${v}" class="SC_pillSegment ${v === ff ? 'SC_pillActive' : ''}"><span>${cap(v)}</span></button>`).join('') +
         `</div></div>` +
-        `<div class="C_ringsSection">${lab ? `<div class="C_ringGrid">${['Performance', 'Accessibility', 'Best Practices', 'SEO'].map((l, i) => ring(lab.scores[i], l)).join('')}</div>` : unavailable('No Lighthouse run for this device in the latest stats collection.')}</div>` +
+        `<div class="C_ringsSection">${lab ? `<div class="C_ringGrid">${['Performance', 'Accessibility', 'Best Practices', 'SEO'].map((l, i) => ring(lab.scores[i], l)).join('')}</div>` : `<div class="tileGroupLabel"><span>Lab</span><span class="tileGroupMeta">one Lighthouse run</span></div>` + unavailable('No Lighthouse run for this device in the latest stats collection.')}</div>` +
         (lab ? `<div class="C_cwvSection"><div class="tileGroupLabel"><span>Lab</span><span class="tileGroupMeta">one Lighthouse run, ${lab.date}</span></div>${grid(['lcp', 'cls', 'tbt'].map(k => tile(k, lab[k], `lab · ${lab.date}`)).join(''))}</div>` : '') +
         `<div class="C_cwvSection"><div class="tileGroupLabel"><span>Field</span><span class="tileGroupMeta">real visitors, p75 · ${FIELD.window}</span></div>` +
           (anyOk ? grid(fieldTiles) : unavailable(`Not enough visits yet for real-user figures on ${device}: ${n('lcp')} of ${FIELD.min} in the last 28 days. They appear once there are ${FIELD.min}.`)) +
