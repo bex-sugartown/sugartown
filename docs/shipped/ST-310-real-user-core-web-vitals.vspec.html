@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en" data-theme="light-pink-moon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ST-310 vspec: real-user Core Web Vitals on §04</title>
+<link rel="stylesheet" href="../../apps/web/src/design-system/styles/tokens.css">
+<link rel="stylesheet" href="../../apps/web/src/design-system/styles/theme.pink-moon.css">
+<link rel="stylesheet" href="../conventions/doc-base.css">
+<style>
+/* Template-only styles. Every value is a Pink Moon token. */
+:root{--doc-max-width:1000px;--doc-line-height:1.5;--doc-h1-gap:var(--st-space-1);--doc-p-gap:var(--st-space-2)}
+h2{font-size:var(--st-font-size-xl);margin:var(--st-space-8) 0 var(--st-space-2);padding-top:var(--st-space-5);border-top:1px solid var(--st-color-rule-accent)}
+.vspecNote{background:var(--st-color-bg-surface);border:1px solid var(--st-color-border-strong);padding:var(--st-space-3) var(--st-space-4);margin:var(--st-space-4) 0;font-size:var(--st-font-size-sm)}
+.vspecTag{display:inline-block;font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs);font-weight:var(--st-font-weight-bold);padding:var(--st-space-half) var(--st-space-2);border:1px solid var(--st-color-border-strong);color:var(--st-color-text-default);background:var(--st-color-bg-surface-strong)}
+.vspecTagAfter{border-color:var(--st-color-brand-primary);color:var(--st-color-text-brand)}
+.vspecPair{display:grid;grid-template-columns:1fr;gap:var(--st-space-4)}
+.vspecFrame{border:1px solid var(--st-color-border-default);background:var(--st-color-bg-surface);padding:var(--st-space-3);font-size:var(--st-font-size-sm)}
+.vspecCanvas{background:var(--st-color-bg-canvas);padding:var(--st-space-5)}
+.vspecCaption{font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs);color:var(--st-color-text-muted);margin-top:var(--st-space-2)}
+.vspecChecklist{list-style:none;padding:0;margin:var(--st-space-2) 0}
+.vspecChecklist li{padding:var(--st-space-1) 0}
+.vspecFrame img{max-width:100%;display:block}
+.vspecControls{display:flex;flex-wrap:wrap;gap:var(--st-space-2);align-items:center;margin-bottom:var(--st-space-3);font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs)}
+.vspecControls button{font:inherit;padding:var(--st-space-1) var(--st-space-2);border:1px solid var(--st-color-border-strong);background:var(--st-color-bg-surface);color:var(--st-color-text-default);cursor:pointer}
+.vspecControls button[aria-pressed="true"]{border-color:var(--st-color-brand-primary);color:var(--st-color-text-brand)}
+.vspecSample{font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs);color:var(--st-color-text-muted);margin:var(--st-space-2) 0 0}
+pre{font-size:var(--st-font-size-xs);background:var(--st-color-bg-surface);border:1px solid var(--st-color-border-default);padding:var(--st-space-3);overflow-x:auto}
+
+/* ── New production classes (section 5). Live in CwvSnapshot.module.css at implementation. ── */
+.tileGroupLabel {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--st-space-3);
+  margin-bottom: var(--st-space-2);
+  font-family: var(--st-font-family-mono);
+  font-size: var(--st-font-size-xs);
+  font-weight: 600;
+  color: var(--st-color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.tileGroupMeta {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+</style>
+</head>
+<body>
+<main>
+<button class="docThemeToggle" id="themeToggle" aria-pressed="false">Switch to dark view</button>
+<h1>ST-310 · Real-user Core Web Vitals on §04</h1>
+<p>Issue #310. Phase 0 visual spec and data contract. Class names are the production names. Values are tokens unless marked.</p>
+<div class="vspecNote"><strong>Status:</strong> signed off by Bex 2026-12-09; decisions in section 9. <strong>Every field number in the prototype is a sample value, not a measurement:</strong> no field data exists yet.</div>
+
+<h2>1. Interactive prototype</h2>
+<p>§04 on /platform/governance, whole. The device toggle switches lab and field together. The state buttons above the frame are prototype-only: they show the three field states the build must handle. Use the theme toggle for dark.</p>
+<div class="vspecControls" role="group" aria-label="Prototype field state">
+  <span>Field state (prototype only):</span>
+  <button type="button" data-state="ready" aria-pressed="true">Enough visits</button>
+  <button type="button" data-state="partial" aria-pressed="false">INP below minimum</button>
+  <button type="button" data-state="none" aria-pressed="false">All below minimum</button>
+</div>
+<div class="vspecCanvas" id="prototype">Loading the prototype (serve the repo root; see vspec-rules.md §Contrast).</div>
+<p class="vspecSample">Field values are samples. Lab values are the live mobile run in <code>apps/web/src/generated/stats.json</code> (2026-12-09); desktop has no lab run there today, so the lab half shows its live empty state.</p>
+
+<h2>2. Before and after</h2>
+<div class="vspecPair">
+  <div class="vspecFrame"><span class="vspecTag">BEFORE</span>
+    <figure style="margin:var(--st-space-2) 0 0"><img src="ST-310-before-live-2026-12-09.webp" alt="Live §04 Site Performance: section label, Mobile and Desktop toggle, four Lighthouse score rings (83, 100, 96, 100), and three lab tiles: LCP 4.0 s poor, CLS 0.001 good, TBT with no value."><figcaption class="vspecCaption">Captured 2026-12-09 · https://sugartown.io/platform/governance §04, 800px wide, mobile tab</figcaption></figure></div>
+  <div class="vspecFrame"><span class="vspecTag vspecTagAfter">AFTER</span>
+    <p style="margin-top:var(--st-space-2)">The prototype in section 1. Changes: a LAB label above the existing tiles, a new FIELD row of three tiles (LCP, CLS, INP) with sample size and window, and the section title and kicker reworded.</p><div class="vspecCaption">Source: section 1</div></div>
+</div>
+
+<h2>3. Behaviour annotations</h2>
+<table>
+<tr><th>Item</th><th>Spec</th></tr>
+<tr><td>Active state</td><td>Same as today's SegmentedControl: the selected device pill is filled. It now drives both the lab and field rows.</td></tr>
+<tr><td>Hash/anchor behaviour</td><td>Unchanged: <code>#site-performance</code> anchors the section. The toggle does not touch the URL.</td></tr>
+<tr><td>Scroll-spy</td><td>None. §04 is a section, not a nav surface.</td></tr>
+<tr><td>Sticky/fixed</td><td>None.</td></tr>
+<tr><td>Mobile collapse</td><td>Same as the lab tiles today, because both rows use the same DS <code>Grid columns={3} tabletColumns={3}</code>: one column at phone width (checked at 375px), three columns wider. the group label wraps its meta text under the name when the row is too narrow (<code>flex-wrap: wrap</code>).</td></tr>
+<tr><td>Click side-effects</td><td>Toggle only re-renders §04. No fetch: field data is read from <code>stats.json</code> at build time, like the lab data.</td></tr>
+</table>
+
+<h2>4. Contrast, measured</h2>
+<table>
+<tr><th>Pair</th><th>Light ratio</th><th>Dark ratio</th><th>Verdict</th></tr>
+<tr><td>Group label (muted mono) on canvas</td><td id="c1">run</td><td id="c1d">run</td><td id="c1v"></td></tr>
+<tr><td>Group label meta on canvas</td><td id="c2">run</td><td id="c2d">run</td><td id="c2v"></td></tr>
+<tr><td>Tile sub line (sample size) on tile</td><td id="c3">run</td><td id="c3d">run</td><td id="c3v"></td></tr>
+<tr><td>Below-minimum notice text on canvas</td><td id="c4">run</td><td id="c4d">run</td><td id="c4v"></td></tr>
+</table>
+<p><strong>Command:</strong> the browser script in <code>docs/conventions/vspec-rules.md</code> §Contrast, run on this served file on 2026-12-09, with the four selectors above. Results are filled in by the script at the bottom of this file, so they reflect the rendered page, not a typed number. Every other text pair is existing CwvSnapshot styling, unchanged and covered by <code>pnpm validate:contrast</code>.</p>
+
+<h2>5. Class naming table</h2>
+<table>
+<tr><th>Class</th><th>Closest existing pattern</th><th>Decision</th></tr>
+<tr><td><code>.tileGroupLabel</code> (CwvSnapshot.module.css)</td><td><code>SectionLabel</code> (a whole-section folio with baseline rule: too heavy for a sub-group); <code>.cwvTileLabel</code> (same type treatment, but it is the label inside one tile)</td><td>New class. Same mono/xs/600/uppercase treatment as <code>.cwvTileLabel</code>, as a flex row with the window on the right.</td></tr>
+<tr><td><code>.tileGroupMeta</code> (CwvSnapshot.module.css)</td><td><code>.cwvTileSub</code> (UI font, inside a tile)</td><td>New class: the right-hand span of <code>.tileGroupLabel</code>, sentence case.</td></tr>
+<tr><td><code>.unavailable</code>, <code>.cwvTile</code>, <code>.cwvTileSub</code>, badges</td><td>Existing in CwvSnapshot.module.css</td><td>Reused unchanged for the field tiles and the all-below-minimum notice.</td></tr>
+</table>
+
+<h2>6. Component choice audit</h2>
+<ul>
+<li><strong>Field tiles:</strong> the existing <code>CwvTile</code> inside DS <code>Grid spacing="0"</code>, same as the lab row. 100% fit; INP gets a threshold entry (good ≤ 200 ms, poor &gt; 500 ms, web.dev). No new component.</li>
+<li><strong>Below-minimum, one metric:</strong> <code>CwvTile</code> with value <code>—</code>, no badge, sub line "38 of 100 visits". No new state class.</li>
+<li><strong>Below-minimum, all metrics:</strong> the existing <code>DataUnavailable</code> with a third reason, <code>below-threshold</code>. Its text is reader-facing copy, below.</li>
+<li><strong>Group label:</strong> checked <code>SectionLabel</code> (DS, whole-section folio, adds a baseline rule and a heading element: wrong weight for a sub-group) and <code>Card</code>/<code>Callout</code> (containers, not labels). Neither fits, so two new classes (section 5) inside CwvSnapshot, not a DS primitive. If a second page needs group labels over tile grids, promote then.</li>
+<li><strong>Beacon, collector, aggregator:</strong> no visual surface.</li>
+</ul>
+
+<h2>7. Token list</h2>
+<table>
+<tr><th>Role</th><th>Tokens</th></tr>
+<tr><td>Group label type</td><td><code>--st-font-family-mono</code>, <code>--st-font-size-xs</code>, <code>--st-color-text-muted</code></td></tr>
+<tr><td>Group label spacing</td><td><code>--st-space-2</code> (below), <code>--st-space-3</code> (name to meta)</td></tr>
+<tr><td>Rows</td><td><code>.root</code> gap <code>--st-space-5</code>, unchanged</td></tr>
+<tr><td>Tiles, badges, rings, toggle</td><td>Existing: <code>--st-stat-tile-bg</code>, <code>--st-cwv-{good,warn,poor}-{fg,track,arc}</code>, <code>--st-color-border-wrap</code>, <code>--st-color-text-default</code> (ink accent)</td></tr>
+</table>
+<p>Literal values: <code>font-weight: 600</code> and <code>letter-spacing: 0.06em</code> copy <code>.cwvTileLabel</code> exactly, which uses the same literals today.</p>
+
+<h2>8. Governance checks</h2>
+<table>
+<tr><th>Check</th><th>Applies</th><th>Evidence</th></tr>
+<tr><td>Phase 0 trigger (unreviewed visual format)</td><td>Yes</td><td>New field row and below-minimum states on §04</td></tr>
+<tr><td>Nav annotations (six)</td><td>Not a nav surface; filled anyway</td><td>Section 3</td></tr>
+<tr><td>Interactive prototype</td><td>Yes: tab switching (device toggle)</td><td>Section 1</td></tr>
+<tr><td>CSS class reuse audit</td><td>Yes, two new classes</td><td>Section 5</td></tr>
+<tr><td>Component choice audit</td><td>Yes</td><td>Section 6</td></tr>
+<tr><td>Content Write Gate</td><td>Yes, Phase 1: the Privacy &amp; Terms page is Sanity content</td><td>Draft copy in section 10; a before/after proposal goes through the gate before any patch. The §04 title and kicker are JSX strings in <code>GovernancePage.jsx</code>, signed off here.</td></tr>
+<tr><td>Rule-file write gate</td><td>No rule file changes in scope</td><td>Epic Scope</td></tr>
+<tr><td>Diagram red-pen gate</td><td>No diagram</td><td>None</td></tr>
+<tr><td>Published governance statistics</td><td>Yes: field numbers are a public claim about the site</td><td>Each tile carries its sample size and window; the meta line names the measurement window's dates (CLAUDE.md §Technical diagram red-pen gate, governance statistics)</td></tr>
+</table>
+
+<h2>9. Decisions answered</h2>
+<ol>
+<li><strong>Who the beacon measures:</strong> only visitors whose analytics consent is in force, same rule as GA in <code>lib/consent.js</code> (2026-12-09).</li>
+<li><strong>Merge strategy:</strong> (a) merge as you go, so data starts accumulating after Phase 1 (2026-12-09).</li>
+<li><strong>Minimum sample before a value shows:</strong> 50 per metric per device over the window (2026-12-09).</li>
+<li><strong>Window:</strong> rolling 28 days, the same window CrUX uses (2026-12-09).</li>
+<li><strong>Threshold per tile or per row:</strong> per tile, because INP only records on visits with an interaction (2026-12-09).</li>
+<li><strong>Section title and kicker:</strong> as drawn, "Lab scores and real-user vitals" and "Lab and field · measured daily" (approved with the vspec, 2026-12-09).</li>
+</ol>
+
+<h2>10. Change-specific sections</h2>
+
+<h3>10a. Data contract</h3>
+<p><strong>Beacon payload</strong> (one per page view, sent with <code>navigator.sendBeacon</code> on <code>visibilitychange</code> to hidden; the last value of each metric wins):</p>
+<pre>POST /.netlify/functions/vitals   Content-Type: text/plain (avoids a CORS preflight)
+{
+  "v": 1,                      // payload version
+  "route": "/articles/:slug",  // route template from routes.js, never the full URL or query string
+  "ff": "mobile",              // "mobile" | "desktop", from matchMedia('(max-width: 768px)')
+  "lcp": 2140,                 // ms, integer, optional
+  "cls": 0.012,                // unitless, 3 decimals, optional
+  "inp": 96                    // ms, integer, optional (absent when the visitor never interacted)
+}</pre>
+<p>No cookie, no ID, no timestamp from the client (the function stamps the day). The function rejects anything else with 400 and stores nothing: unknown keys, <code>v</code> ≠ 1, an <code>ff</code> outside the two values, a route not starting with <code>/</code> or over 200 characters, LCP or INP outside 0 to 60000, CLS outside 0 to 10, or a body over 1 KB. It reads no IP and no user agent into storage.</p>
+<p><strong>Storage</strong> (Netlify Blobs, store <code>vitals</code>): one blob per beacon, key <code>{YYYY-MM-DD}/{random}</code>, value the validated payload. Blobs older than 35 days are deleted by the aggregator.</p>
+<p><strong><code>stats.perf.field</code></strong>, written by <code>apps/web/scripts/stats/field-vitals.js</code> in the daily stats run:</p>
+<pre>"field": {
+  "window": { "from": "2026-11-11", "to": "2026-12-08", "days": 28 },
+  "minSamples": 50,
+  "mobile":  { "lcp": { "p75": 2140, "n": 412 }, "cls": { "p75": 0.012, "n": 412 }, "inp": { "p75": 96, "n": 38 } },
+  "desktop": { "lcp": { "p75": 1180, "n": 260 }, "cls": { "p75": 0.0,   "n": 260 }, "inp": { "p75": 48, "n": 121 } },
+  "fetchedAt": "2026-12-09T06:00:00Z"
+}</pre>
+<p>A metric with <code>n &lt; minSamples</code> keeps its <code>n</code> and has <code>p75: null</code>, so the tile can say how far off it is. A failed read leaves the previous <code>field</code> in place and sets <code>stale: true</code>, the same way <code>stats.perf</code> handles a failed Lighthouse run.</p>
+
+<h3>10b. Reader-facing copy</h3>
+<table>
+<tr><th>Where</th><th>Text</th></tr>
+<tr><td>§04 title</td><td>Lab scores and real-user vitals</td></tr>
+<tr><td>§04 kicker</td><td>Lab and field · measured daily</td></tr>
+<tr><td>Lab group label</td><td>LAB · one Lighthouse run, {date}</td></tr>
+<tr><td>Field group label</td><td>FIELD · real visitors, p75 · {from} to {to}</td></tr>
+<tr><td>Field tile sub, enough visits</td><td>p75 · {n} visits</td></tr>
+<tr><td>Field tile sub, below minimum</td><td>{n} of {min} visits</td></tr>
+<tr><td>All below minimum</td><td>Not enough visits yet for real-user figures on {device}: {n} of {min} in the last 28 days. They appear once there are {min}.</td></tr>
+<tr><td>Privacy &amp; Terms addition (draft; goes through the Content Write Gate in Phase 1)</td><td>When you allow analytics, each page you view also sends three speed measurements (how fast the main content appeared, how much the layout moved, and how quickly the page responded to a tap or click), with the page type and whether you are on a phone or a computer. They carry no cookie or identifier, are kept for 35 days, and are only ever shown as a site-wide average.</td></tr>
+</table>
+
+<h2>11. Phase 0 checklist</h2>
+<ul class="vspecChecklist">
+<li>[x] vspec reviewed (Bex, 2026-12-09)</li>
+<li>[x] class table approved</li>
+<li>[x] component choice audit approved</li>
+<li>[x] open decisions answered</li>
+</ul>
+</main>
+
+<script src="../conventions/doc-theme-toggle.js"></script>
+<script>
+/* Prototype: renders §04 with the production class names, and switches device and field state.
+   The module CSS files are loaded with each class prefixed by its module (G_, SL_, SR_, SC_, C_, T_), as CSS modules
+   hash them on the site; otherwise SectionLabel's .root and CwvSnapshot's .root collide. */
+(async function () {
+  const MODS = { T_: 'packages/design-system/src/styles/type.module.css', G_: 'packages/design-system/src/components/Grid/Grid.module.css',
+    SL_: 'packages/design-system/src/components/SectionLabel/SectionLabel.module.css', SR_: 'packages/design-system/src/components/ScoreRing/ScoreRing.module.css',
+    SC_: 'packages/design-system/src/components/SegmentedControl/SegmentedControl.module.css', C_: 'apps/web/src/components/CwvSnapshot.module.css' };
+  for (const [pre, path] of Object.entries(MODS)) {
+    const css = await (await fetch('../../' + path)).text();
+    const el = document.createElement('style');
+    el.textContent = css.replace(/composes:[^;]+;/g, '').replace(/\.([a-zA-Z][\w-]*)/g, '.' + pre + '$1');
+    document.head.appendChild(el);
+  }
+  const LAB = { mobile: { scores: [83, 100, 96, 100], lcp: 4028, cls: 0.001, tbt: null, date: '9 Dec 2026' }, desktop: null };
+  const FIELD = {
+    window: '11 Nov to 8 Dec 2026', min: 50,
+    mobile:  { lcp: [2140, 412], cls: [0.012, 412], inp: [96, 138] },
+    desktop: { lcp: [1180, 260], cls: [0.0, 260],   inp: [48, 121] },
+  };
+  const T = { lcp: [2500, 4000], cls: [0.1, 0.25], tbt: [200, 600], inp: [200, 500] };
+  const LABEL = { lcp: 'LCP', cls: 'CLS', tbt: 'TBT', inp: 'INP' };
+  let ff = 'mobile', state = 'ready';
+
+  const rating = (k, v) => v == null ? null : v <= T[k][0] ? 'good' : v <= T[k][1] ? 'warn' : 'poor';
+  const fmt = (k, v) => v == null ? ['—', ''] : k === 'cls' ? [v.toFixed(3), ''] : k === 'lcp' ? [(v / 1000).toFixed(1), 's'] : [String(Math.round(v)), 'ms'];
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  function tile(k, v, sub) {
+    const r = rating(k, v), [num, unit] = fmt(k, v);
+    return `<div class="C_cwvTile ${r ? 'C_tile' + cap(r) : ''}"><span class="C_cwvTileLabel">${LABEL[k]}</span>` +
+      `<div class="C_cwvTileValue">${num}${unit ? `<span class="C_cwvTileUnit">${unit}</span>` : ''}</div>` +
+      `<span class="C_cwvTileSub">${sub}</span>` +
+      (r ? `<span class="C_cwvTileBadge C_badge${cap(r)}">${r === 'warn' ? 'needs improvement' : r}</span>` : '') + `</div>`;
+  }
+  function ring(score, label) {
+    const r = score >= 90 ? 'good' : score >= 50 ? 'warn' : 'poor', len = 191.0088, gap = 38.2018, fill = len * score / 100;
+    return `<div class="SR_wrapper"><div class="SR_ringWrap" style="width:96px;height:96px"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">` +
+      `<circle cx="48" cy="48" r="36.48" fill="none" stroke-width="8" stroke-dasharray="${len} ${gap}" stroke-linecap="round" transform="rotate(120 48 48)" class="SR_${r}Track"></circle>` +
+      `<circle cx="48" cy="48" r="36.48" fill="none" stroke-width="8" stroke-dasharray="${fill} ${len + gap - fill}" stroke-linecap="round" transform="rotate(120 48 48)" class="SR_arc SR_${r}"></circle></svg>` +
+      `<div class="SR_inner"><span class="SR_scoreValue SR_${r}Fg">${score}</span></div></div><span class="SR_label">${label}</span></div>`;
+  }
+  const unavailable = text => `<div class="C_unavailable"><span class="C_unavailableIcon" aria-hidden="true">◦</span><span class="C_unavailableText">${text}</span></div>`;
+  const grid = inner => `<div class="G_grid G_spacing0 G_accentTopInk" style="--grid-columns:3;--grid-columns-tablet:3">${inner}</div>`;
+
+  function render() {
+    const lab = LAB[ff];
+    const f = FIELD[ff];
+    const n = k => state === 'none' ? [23, 23, 4][['lcp', 'cls', 'inp'].indexOf(k)] : (state === 'partial' && k === 'inp') ? 19 : f[k][1];
+    const ok = k => n(k) >= FIELD.min;
+    const fieldTiles = ['lcp', 'cls', 'inp'].map(k => tile(k, ok(k) ? f[k][0] : null, ok(k) ? `p75 · ${n(k)} visits` : `${n(k)} of ${FIELD.min} visits`)).join('');
+    const anyOk = ['lcp', 'cls', 'inp'].some(ok);
+    const device = ff === 'mobile' ? 'phones' : 'computers';
+    document.getElementById('prototype').innerHTML =
+      `<section id="site-performance">` +
+      `<div class="SL_root" style="margin-bottom:var(--st-space-5)"><div class="SL_left"><span class="SL_number">§04</span><span class="T_monoLabel SL_name">SITE PERFORMANCE</span></div><h3 class="SL_title">Lab scores and real-user vitals</h3><span class="SL_kicker">Lab and field · measured daily</span></div>` +
+      `<div class="C_root">` +
+        `<div class="C_toggleRow"><div role="radiogroup" aria-label="View options" class="SC_pill">` +
+          ['mobile', 'desktop'].map(v => `<button type="button" role="radio" aria-checked="${v === ff}" data-ff="${v}" class="SC_pillSegment ${v === ff ? 'SC_pillActive' : ''}"><span>${cap(v)}</span></button>`).join('') +
+        `</div></div>` +
+        `<div class="C_ringsSection">${lab ? `<div class="C_ringGrid">${['Performance', 'Accessibility', 'Best Practices', 'SEO'].map((l, i) => ring(lab.scores[i], l)).join('')}</div>` : unavailable('No Lighthouse run for this device in the latest stats collection.')}</div>` +
+        (lab ? `<div class="C_cwvSection"><div class="tileGroupLabel"><span>Lab</span><span class="tileGroupMeta">one Lighthouse run, ${lab.date}</span></div>${grid(['lcp', 'cls', 'tbt'].map(k => tile(k, lab[k], `lab · ${lab.date}`)).join(''))}</div>` : '') +
+        `<div class="C_cwvSection"><div class="tileGroupLabel"><span>Field</span><span class="tileGroupMeta">real visitors, p75 · ${FIELD.window}</span></div>` +
+          (anyOk ? grid(fieldTiles) : unavailable(`Not enough visits yet for real-user figures on ${device}: ${n('lcp')} of ${FIELD.min} in the last 28 days. They appear once there are ${FIELD.min}.`)) +
+        `</div>` +
+      `</div></section>`;
+    document.querySelectorAll('[data-ff]').forEach(b => b.addEventListener('click', () => { ff = b.dataset.ff; render(); }));
+  }
+  document.querySelectorAll('[data-state]').forEach(b => b.addEventListener('click', () => {
+    state = b.dataset.state;
+    document.querySelectorAll('[data-state]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    render();
+  }));
+  render();
+
+  /* Contrast for section 4, measured on the rendered prototype (vspec-rules.md §Contrast script). */
+  window.measureContrast = function () {
+    const parse = c => { const m = c.match(/[\d.]+/g).map(Number); return { r: m[0], g: m[1], b: m[2], a: m.length > 3 ? m[3] : 1 }; };
+    const over = (t, b) => { const a = t.a + b.a * (1 - t.a); return { r: (t.r*t.a + b.r*b.a*(1-t.a))/a, g: (t.g*t.a + b.g*b.a*(1-t.a))/a, b: (t.b*t.a + b.b*b.a*(1-t.a))/a, a }; };
+    const lin = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+    const lum = c => 0.2126*lin(c.r) + 0.7152*lin(c.g) + 0.0722*lin(c.b);
+    const ratio = (f, b) => { const x = lum(f), y = lum(b); return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05); };
+    const bgOf = el => { const ch = []; for (let e = el; e && e.id !== 'prototype'; e = e.parentElement) ch.push(parse(getComputedStyle(e).backgroundColor)); ch.push(parse(getComputedStyle(document.getElementById('prototype')).backgroundColor)); let acc = parse(getComputedStyle(document.body).backgroundColor); for (let i = ch.length - 1; i >= 0; i--) acc = over(ch[i], acc); return acc; };
+    const pairs = [['c1', '.tileGroupLabel > span:first-child'], ['c2', '.tileGroupMeta'], ['c3', '.C_cwvSection:last-child .C_cwvTileSub'], ['c4', '.C_unavailableText']];
+    const keepState = state, keepTheme = document.documentElement.getAttribute('data-theme');
+    const out = {};
+    for (const [theme, suf] of [['light-pink-moon', ''], ['dark-pink-moon', 'd']]) {
+      document.documentElement.setAttribute('data-theme', theme);
+      for (const [id, sel] of pairs) {
+        state = id === 'c4' ? 'none' : 'ready'; ff = id === 'c4' ? 'desktop' : 'mobile'; render();
+        const el = document.querySelector('#prototype ' + sel), bg = bgOf(el);
+        out[id + suf] = ratio(over(parse(getComputedStyle(el).color), bg), bg);
+      }
+    }
+    state = keepState; ff = 'mobile'; document.documentElement.setAttribute('data-theme', keepTheme); render();
+    for (const [id] of pairs) {
+      document.getElementById(id).textContent = out[id].toFixed(2) + ':1';
+      document.getElementById(id + 'd').textContent = out[id + 'd'].toFixed(2) + ':1';
+      document.getElementById(id + 'v').textContent = Math.min(out[id], out[id + 'd']) >= 4.5 ? 'Pass' : 'Fail';
+    }
+    return out;
+  };
+  window.measureContrast();
+})();
+</script>
+</body>
+</html>
