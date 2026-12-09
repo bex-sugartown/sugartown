@@ -4,11 +4,11 @@ import { useOutletContext } from 'react-router-dom'
 import PageSections from '../PageSections'
 import styles from './PlatformHero.module.css'
 
-// Fallback band shown while the platform page hero loads from Sanity
+// Fallback band shown when the /platform page has no hero (or failed to load)
 function FallbackHero({ title, subtitle }) {
   return (
-    <div className={styles.fallback}>
-      <div className={styles.fallbackInner}>
+    <div className={styles.hero}>
+      <div className={styles.inner}>
         <p className={styles.eyebrow}>Platform</p>
         <h1 className={styles.heading}>{title}</h1>
         {subtitle && <p className={styles.subtitle}>{subtitle}</p>}

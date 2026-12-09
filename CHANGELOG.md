@@ -12,6 +12,8 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #327: /platform pages no longer jump down when their hero loads; CLS on /platform/governance is 0 on desktop and mobile, from 0.12 and 0.15. (3 local Lighthouse runs each, full build, US region; perf desktop 0.85 to 0.89.)
+- #336: The /platform fallback hero band, shown when the platform page has no hero, is styled again; its class names did not exist.
 - #315: A two-weekly code sweep (/simplify then /security-review, one package in rotation) now runs, and /st-morning says when one is due; the first two runs fixed 21 small issues in apps/web lib and components, including a duplicated duotone filter and card bodies that remounted on every render. (Sweep trailers on 458a17de and 2d757b64; 0 security findings; smoke 86 passed.)
 - #311: The /platform overview cards now show the live design-token count, the real number of section types (11) and GitHub instead of Linear, and card bodies can carry live stats. (Tokens: jq .ds.tokens.total stats.json gives 644; published 2026-12-09.)
 - #334: The knowledge-graph image on Visualizing the Knowledge Graph now reads "&" in its labels instead of "&amp;", re-rendered from the original script and data. (Published 2026-12-09; the repeated Pink Moon & Ledger poster was kept as a deliberate pair.)

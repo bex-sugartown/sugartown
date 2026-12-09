@@ -25,11 +25,15 @@ function useHashScroll() {
 export default function PlatformLayout() {
   useHashScroll()
   const [heroSlot, setHeroSlot] = useState(null)
-  const { data: platformPage } = useSanityDoc(pageBySlugQuery, { slug: 'platform' })
+  const { data: platformPage, loading: platformLoading } = useSanityDoc(pageBySlugQuery, { slug: 'platform' })
   const { leadHero: platformHeroSection } = extractLeadHero(platformPage?.sections)
 
+  // #327: subpages render a fallback hero until the /platform hero arrives, and the real
+  // hero is taller, so the page below jumped (CLS 0.159). The subpage stays mounted (its
+  // own fetches run in parallel) but is not shown until the hero it will use is known.
+  // display: contents adds no box, so layout is unchanged once visible.
   return (
-    <>
+    <div style={{ display: 'contents', visibility: platformLoading ? 'hidden' : undefined }}>
       {heroSlot}
       <Container size="site" style={{ paddingBlockStart: 'var(--st-space-section-break-detail)' }}>
         <Stack direction={{ base: 'vertical', lg: 'horizontal' }} gap="4" align="start">
@@ -39,6 +43,6 @@ export default function PlatformLayout() {
           </main>
         </Stack>
       </Container>
-    </>
+    </div>
   )
 }
