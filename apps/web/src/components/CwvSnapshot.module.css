@@ -112,6 +112,29 @@
   color: var(--st-cwv-poor-fg);
 }
 
+/* ── Tile group label (ST-310) ───────────────────────── */
+/* Names a tile row (Lab, Field) with its source and date on the right. Same type as .cwvTileLabel. */
+.tileGroupLabel {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--st-space-3);
+  margin-bottom: var(--st-space-2);
+  font-family: var(--st-font-family-mono);
+  font-size: var(--st-font-size-xs);
+  font-weight: 600;
+  color: var(--st-color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.tileGroupMeta {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
 /* ── Data unavailable placeholder ────────────────────── */
 
 .unavailable {
