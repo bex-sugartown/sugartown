@@ -12,6 +12,8 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #298: The draft sync check now compares a hero's eyebrow and subtitle, so a Studio edit to either stops the sync instead of passing unseen. (pnpm test:export-draft: 11 pass; the new probe fails on the old renderer.)
+- #297: Before a new writing round, the write pipeline reads the piece's post-mortems and stops on an unfinished must-have fix that covers the round's work. (Mock round on #116: finds 3 post-mortems and the #287 status-claims fix.)
 - #217: CI now runs the content validator on every push, so a duplicate slug, an archive page with no valid content types, or an image with no alt text fails the build instead of going unnoticed. (validate:content --no-token: exit 0, 0 errors, 2.45s; liveness probes 60 live, 0 inert.)
 - #274: Diagrams draw their arrows at right angles again, as SUG-70 decided; the ELK layout engine was never installed for Mermaid 11, so arrows had been routed with diagonal runs. (Browser check on 5 diagrams across 4 pages: diagonal edge segments 3 to 0; pnpm test:smoke 86 passed.)
 - #330: The Sugartown MCP server's tools return what their names promise: the current epic comes from the project board, rules and field deprecations are read from their source files, schemas resolve shared fields across documents, objects and sections, tokens come from tokens.json with light-theme values, and components are found in every layer. (pnpm --filter @sugartown/mcp-server test: 32 pass, now run in CI; get_epic() returned Backlog epic ST-321, now #330.)
