@@ -43,6 +43,24 @@ Every finding depends on which voice the piece is supposed to be in. Identify th
 
 Always read `docs/brand/master-voice-cheatsheet.md` (it is short) plus the primary guide for the detected register. Do not review from memory of what the guides say; they have changelogs and they move.
 
+## Step 2b — Set the strictness level
+
+**Every report runs at one level and records it in its header.** The level sets the structure bar a piece must meet before a Sanity sync. This table is the only copy of the defaults (#320).
+
+| Content type | Default level |
+|---|---|
+| Article, case study | strict |
+| Node | standard |
+| Glossary term, page copy | lenient |
+
+| Level | Structure bar before a Sanity sync |
+|---|---|
+| Strict | every scorecard row strong, at most 1 adequate |
+| Standard | every scorecard row strong, at most 3 adequate |
+| Lenient | no weak row; any number adequate |
+
+A run can override the default when Bex asks (`/st-red-pen strict`, "review this at standard"). Record an override as `Level: <level> (override; default <level>)`. Theme discipline rated n/a does not count against the bar.
+
 ## Step 3 — Run the passes
 
 Work through the passes in order. The cold read comes first because the other passes need to know what the piece is. Accuracy comes next because a beautifully sharpened false claim is worse than a clumsy true one.
@@ -61,19 +79,25 @@ Quote the hero in the report. This pass feeds the Cold open and Momentum rows of
 
 ### Pass 1: Accuracy (blocking)
 
-Check every factual claim: names, dates, version numbers, metrics, tool names, links, code references, claims about what shipped. Verify against the repo, Sanity, or the web where checkable. Three possible outcomes per claim, and honesty about which one you reached matters more than coverage:
+Check every factual claim: names, dates, version numbers, metrics, tool names, links, code references, claims about what shipped. Verify against the repo, Sanity, or the web where checkable.
+
+**Only checkable statements go in the claim table.** Opinions, stances, how Bex works and deliberate rough edges are not claims. Count them in one line ("N stances, not checked") and never list or label them. ("It never ends well." is a stance.)
+
+Three possible outcomes per claim, and honesty about which one you reached matters more than coverage:
 
 - **Verified**: you checked it against a source. Say which source.
 - **Wrong**: you checked and it contradicts the source. This is a blocking finding; show the evidence.
-- **Unverifiable**: you could not check it. Flag it as "confirm before publish", never as an error and never silently passed.
+- **Handoff**: a checkable claim you have not been able to check yet. It goes on the handoff list for Bex, because she or the repo may hold the record. Never an error, never silently passed. (The "Unverifiable" outcome is retired, #320.)
 
-Do not guess. "I could not verify the 40% figure" is a legitimate finding. A confident correction based on a hunch is not.
+**A career claim found in the story bank is Verified**, with its module as the source ("Story bank, Module 19"). The story bank is `resume-factory/data/00 PROMPT + PROTOTYPE/Becky-Head_STORY-BANK_Master_2026.md`: read it, never write it, and honour its guardrails on wording. A career claim the bank does not hold goes to the handoff list.
+
+Do not guess. "I could not check the 40% figure" is a handoff line. A confident correction based on a hunch is not.
 
 **Status marks are claims.** A ✅, ⚠️, "Pass", "approved", "compliant" or "done" in prose or a table cell asserts a check was run and passed. Put each one in the claim table. It is Verified only if you can name the check that produced it, quote the condition that check tests, and give its result. A check that tests a narrower condition than the mark claims makes the mark Wrong (`/st-fact-check`, claim table rules). A mark that becomes true "at sync" or "once X ships" is Wrong today. Treating these marks as typography is a Voice ruling, and it does not excuse them from this pass. (#116: rounds 2 to 4 called the ✅ grades "status markers, not decoration" and never checked them.)
 
 **If the piece contains a checklist or gate, run it.** Apply it to the piece's own subjects (its images, examples, code) and report each row's result. A piece that publishes a gate it fails is an Accuracy finding. (#116 carried a five-row media gate; no round ran it against the node's three images.)
 
-**Use `/st-fact-check` for the method.** It holds the source hierarchy (a secondary source is a lead, not a citation), the claim-table format, the routes to try when a primary source will not open, and the human handoff list. The three outcomes above stay defined here, because they are part of this report's shape; everything about *how* to reach one lives in that skill. A claim verified only against reporting or a search snippet is Unverifiable, not Verified.
+**Use `/st-fact-check` for the method.** It holds the source hierarchy (a secondary source is a lead, not a citation), the claim-table format, the routes to try when a primary source will not open, and the human handoff list. The three outcomes above stay defined here, because they are part of this report's shape; everything about *how* to reach one lives in that skill. A claim verified only against reporting or a search snippet goes to the handoff list, not Verified.
 
 ### Pass 2: Voice compliance (blocking-ish)
 
@@ -136,12 +160,17 @@ Present the report in this structure. Findings get sequential IDs so Bex can app
 ```
 ## Red Pen — <title> (<content type>, <register>)
 
+**Level:** <strict | standard | lenient> (<the bar, from Step 2b>)
+
 ### Editor's verdict
 <One short paragraph, holistic. Where the piece is strong, where the weak
-link is, whether it is publishable as-is. Honest, specific, no grades-for-
+link is, whether it is ready to sync. Honest, specific, no grades-for-
 effort. This is the professor's note in the margin of page one.
-"Publishable" is allowed only when every structure row is adequate or
-better and every status claim is Verified.>
+End with one of two lines:
+"Ready to sync": only when the scorecard meets the level's bar, no claim
+is Wrong, and every status claim is Verified.
+"Not ready to sync": otherwise, naming each row short of the bar and
+each Wrong claim.>
 
 ### Cold read
 <Pass 0: the hero quoted, what a cold reader gets in two or three sentences,
@@ -174,19 +203,24 @@ Do This table, so be specific about WHY each line works.>
 
 ### Findings
 
-| # | Tier | Location | Current | Proposed | Why |
-|---|------|----------|---------|----------|-----|
-| 1 | Accuracy | ... | ... | ... | ... |
-| 2 | Structure | ... | ... | ... | ... |
-| 3 | Voice | ... | ... | ... | ... |
-| 4 | Sharpness | ... | ... | ... | ... |
+| # | Tier | Location | Current | Proposed | Raises | Net words | Why |
+|---|------|----------|---------|----------|--------|-----------|-----|
+| 1 | Accuracy | ... | ... | ... | ... | ... | ... |
+| 2 | Structure | ... | ... | ... | ... | ... | ... |
+| 3 | Voice | ... | ... | ... | ... | ... | ... |
+| 4 | Sharpness | ... | ... | ... | ... | ... | ... |
+
+### Claims
+<The claim table: claim, location, outcome (Verified / Wrong / Handoff),
+source. Then the counts, and "N stances, not checked.">
 
 ### Notes to the writer (no edit proposed)
 <Narrative observations, thesis-level questions, "needs a receipt" flags,
 anything the charter says you may raise but not edit.>
 
-### Unverifiable claims
-<List, or "none". Each needs Bex's confirmation before publish.>
+### Handoff list
+<Each checkable claim not yet checked, written for Bex: what to check and
+where. Or "none".>
 ```
 
 The report reads in that order deliberately: verdict, then what a reader
@@ -194,6 +228,8 @@ gets (cold read), then what the piece is doing (narrative map), then what it
 does well (what worked), then what to
 change. An editor who opens with the defect list has already told the writer
 the piece is a defect list.
+
+**Every proposed row is a path to improvement.** Its Raises cell names the scorecard row it lifts (or the Wrong claim it fixes), its Why says it lowers no other row, and Net words gives the change in prose words (`-18`, `+6`). A row that raises nothing is a note, not a finding.
 
 Order findings by tier (accuracy, then structure, then voice, then sharpness — theme findings sort inside sharpness). **Structure** is a tier with rows to approve, not a note: a proposed title, hero rewrite, section order, cut or added section, each with current → proposed. When any scorecard row is weak, hold Sharpness and Theme findings for every section a Structure row would move or cut; list them under Notes to the writer as "held until the structure settles", not in the findings table. (#116 rounds 2 and 3 polished 18 sentences in sections round 4 then moved.) If a pass produced nothing, say so; an empty accuracy section is information. Then stop and wait. Gate 1 ends with the report. Do not apply anything, do not "fix the obvious ones while waiting", do not touch Sanity.
 
@@ -223,6 +259,12 @@ Only after explicit row-level approval:
 Portable Text mechanics: CLAUDE.md §Portable Text blocks written via MCP, and `docs/write-pipeline-prompt.md` §6 for citations. Re-fetch before patching, because `_key` values do not reliably survive earlier patches, and re-fetch after to confirm the change landed. One `unset` call per block when removing `markDefs`.
 
 Edits apply to the draft, never auto-publish. Publishing stays a human action.
+
+### After Gate 2: confirming cold re-rate (blocking before a sync)
+
+**After Gate 2, run a fresh cold re-rate before any Sanity sync.** Read the working draft as it now stands, cold: no earlier report opened until Pass 0, the claim table and the scorecard are written (Step 1, second-round rule). Write it to its own archive file, at the same level, with the verdict line from the template. Spawn a fresh-context subagent for it when the Gate 2 edits were made in this session.
+
+The write pipeline's sync step (`docs/write-pipeline-prompt.md` §0b stage 2) reads this verdict. A re-rate that says "Not ready to sync" stops the sync. Bex clears it by raising the rows in another round, or by an explicit instruction to sync anyway, which the re-rate's archive file logs with the date.
 
 ## Scope boundaries
 

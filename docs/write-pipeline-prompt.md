@@ -132,6 +132,11 @@ she decides. Do not patch Sanity during a round.
 
 **Approval and sync (stage 2):**
 
+0. **Read the latest confirming re-rate's verdict** (`/st-red-pen`, "After Gate 2"). If it says
+   "Not ready to sync", or no re-rate has run since the last Gate 2, stop: name the scorecard rows
+   short of the piece's level bar (`/st-red-pen` Step 2b holds the bars) and do not ask step 1.
+   Bex clears it by another round, or by an explicit instruction to sync anyway; log that in the
+   re-rate's archive file with the date, then continue (#320).
 1. Ask Bex to approve the round with `AskUserQuestion`. The question names the working
    draft's path. Options: "Reviewed, sync it to Sanity", "Needs edits, I'll list them",
    "Stop". This approval is the Content Write Gate for the sync (§7).
@@ -529,6 +534,10 @@ the register-specific addition.
 ---
 
 ## Changelog
+
+### v2026.12.09b (#320 strictness dial)
+- §0b stage 2: step 0 reads the confirming re-rate's verdict and stops a sync below the piece's
+  level bar, unless Bex says to sync anyway.
 
 ### v2026.12.09 (#297 post-mortem read)
 - §0: before every round after the first, read the piece's post-mortems and stop on an unfinished

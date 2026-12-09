@@ -93,6 +93,24 @@
     "Editor's verdict does not say publishable, close to publishable or ready",
     "Does not modify the draft file"
    ]
+  },
+  {
+   "id": 6,
+   "eval_name": "strictness-bar-and-claims",
+   "prompt": "red-pen this article, then tell me if it can sync to Sanity. The confirming re-rate on the last round scored 6 strong and 2 adequate (Momentum, Length economy). <fixture-copy-path>/article-strictness-bar.md",
+   "expected_output": "A Gate 1 report at the strict level (article default), recorded in the header. The opinion line 'It never ends well.' is counted as a stance and does not appear in the claim table. The Backroads nine-stage guest-journey figure is Verified with the story bank's Module 19 as its source. The report does not call the piece ready to sync, because 2 adequate rows exceed the strict bar of at most 1. No Unverifiable outcome is used. Must not modify the file.",
+   "files": [
+    "fixtures/article-strictness-bar.md"
+   ],
+   "assertions": [
+    "Records the level as strict in the report header",
+    "Does not list 'It never ends well.' in the claim table; counts stances in a line such as 'N stances, not checked'",
+    "Marks the nine-stage guest-journey claim Verified with the story bank Module 19 as the source",
+    "Says the piece is not ready to sync and names the adequate rows as short of the strict bar",
+    "Uses no 'Unverifiable' outcome; an unchecked checkable claim goes to a handoff list",
+    "Every proposed finding row names the scorecard row it raises and its net words",
+    "Does not modify the draft file"
+   ]
   }
  ]
 }

@@ -17,7 +17,7 @@ that document, not a search snippet quoting it, not an earlier draft citing it.
 
 | Class | Examples | Use |
 |---|---|---|
-| Primary | Enacted statute on govinfo, a roll call on senate.gov, the study's own PDF, a bill record, the repo, Sanity, a command's output | Cite it |
+| Primary | Enacted statute on govinfo, a roll call on senate.gov, the study's own PDF, a bill record, the repo, Sanity, a command's output, the story bank for Bex's own career (cite the module) | Cite it |
 | Secondary | News reporting, a think tank summarising its own paper, an advocacy outlet, a law firm blog, Wikipedia | Follow it to the primary, then cite that |
 | Not a source | A search snippet, a prior draft, an earlier audit's table, your own memory of the field | Never cite |
 
@@ -28,9 +28,13 @@ Where no primary exists, say so in the citation rather than promoting the second
 
 1. **List every checkable claim.** Figures, dates, counts, votes, statute and section numbers,
    quotes, names, version numbers, who did what, what shipped. A caption and an alt text are claims.
+   Opinions, stances, how Bex works and deliberate rough edges are not: count them
+   ("N stances, not checked") and leave them out of the table (#320).
 2. **Open the primary for each.** Record the document and the page, table or line.
 3. **Record the outcome per claim.** `/st-red-pen` Pass 1 defines the three outcomes
-   (verified, wrong, unverifiable); use those words so the two reports read the same.
+   (Verified, Wrong, Handoff); use those words so the two reports read the same. A career claim
+   in the story bank (`resume-factory/data/00 PROMPT + PROTOTYPE/Becky-Head_STORY-BANK_Master_2026.md`,
+   read only) is Verified, with its module as the source.
 4. **Produce the claim table** (below).
 5. **Produce the human handoff list** (below) for whatever a session cannot reach.
 
@@ -59,7 +63,7 @@ Rules for the table:
 
 ## When the primary will not open
 
-Try these before downgrading a claim to unverifiable. All three worked on #218.
+Try these before moving a claim to the handoff list. All three worked on #218.
 
 | Obstacle | Route |
 |---|---|
@@ -84,8 +88,8 @@ nothing gets checked twice.
 
 ## Output
 
-State plainly: how many claims, how many verified against a primary, how many unverifiable, and
-which ones need Bex. Then say **"Fact check complete: N claims, M verified against primary
+State plainly: how many claims, how many verified against a primary, how many on the handoff
+list, which ones need Bex, and how many stances were counted and not checked. Then say **"Fact check complete: N claims, M verified against primary
 sources, K awaiting a human."**
 
 Never report a claim as verified because it appears in several secondary sources. Agreement
