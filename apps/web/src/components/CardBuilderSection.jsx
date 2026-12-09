@@ -12,6 +12,7 @@
  * Grid layout: max 3 columns, column count derived from card count.
  *   1 card → 1 col, 2 or 4 cards → 2 cols, 3/5/6+ → 3 cols.
  */
+import { useMemo } from 'react'
 import { PortableText } from '@portabletext/react'
 import { urlFor } from '../lib/sanity'
 import { stampedCopies, imageUrlFor, aiLabelProps } from '../lib/provenance'
@@ -284,8 +285,13 @@ export default function CardBuilderSection({ section }) {
   const { heading, layout = 'grid' } = section
   // #311: card bodies take {{stats}} tokens, like every other PT section. Hook before the early return.
   const stats = useStats(hasStatsTokens(...(section.cards ?? []).map((card) => card.body)))
-  const cards = section.cards?.map((card) =>
-    card.body ? { ...card, body: preprocessPortableText(card.body, stats) } : card,
+  const cards = useMemo(
+    () =>
+      section.cards?.map((card) => {
+        const body = card.body ? preprocessPortableText(card.body, stats) : card.body
+        return body === card.body ? card : { ...card, body }
+      }),
+    [section.cards, stats],
   )
 
   if (!cards?.length) return null

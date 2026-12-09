@@ -12,6 +12,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #311: The /platform overview cards now show the live design-token count, the real number of section types (11) and GitHub instead of Linear, and card bodies can carry live stats. (Tokens: jq .ds.tokens.total stats.json gives 644; draft written 2026-12-09, waiting for Bex to publish.)
 - #334: The knowledge-graph image on Visualizing the Knowledge Graph now reads "&" in its labels instead of "&amp;", re-rendered from the original script and data. (Published 2026-12-09; the repeated Pink Moon & Ledger poster was kept as a deliberate pair.)
 - #333: Every AI-made image on the site is now labelled AI-generated, names its tool and carries stamped copies, every image has its own alt text and caption, and every piece has at least three tags. (pnpm validate:content: 106 warnings to 5; 44 documents published 2026-12-09.)
 - #332: The content validator no longer flags working nav links or SEO titles the site writes itself, and each ship now fixes small batches of content warnings or files them to an issue. (pnpm validate:content: 207 warnings to 106; liveness probes 62 live.)
