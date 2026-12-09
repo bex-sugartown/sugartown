@@ -95,3 +95,16 @@ test('tldr field renders after the hero and is compared on check', () => {
   assert.ok(compareSections(h, changed).some((d) => d.key === 'tldr'))
   assert.equal((html(doc).match(/data-type="tldr"/g) || []).length, 0)
 })
+
+// #298: a hero subtitle, eyebrow or heading change is a difference, named by the hero's key
+test('hero eyebrow, heading and subheading are compared on check', () => {
+  const withSub = { ...doc, sections: [{ ...doc.sections[0], subheading: 'Or, How It Began' }, doc.sections[1]] }
+  const h = html(withSub)
+  assert.match(h, /Or, How It Began/)
+  for (const [from, to] of [['Or, How It Began', 'Or, Something Else'], ['>Article<', '>Node<'], ['<h1>T</h1>', '<h1>T2</h1>']]) {
+    const d = compareSections(h.replace(from, to), h)
+    assert.equal(d.length, 1, `${from} -> ${to}`)
+    assert.equal(d[0].key, 'hero-1')
+  }
+  assert.ok(compareSections(html(doc), h).some((x) => x.key === 'hero-1'), 'subheading only in Sanity is caught')
+})

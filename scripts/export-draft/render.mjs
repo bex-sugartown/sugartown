@@ -75,7 +75,9 @@ const section = (type, key, inner) =>
 export function renderSection(s) {
   switch (s._type) {
     case 'heroSection':
-      return section(s._type, s._key, `<p class="draftMarker">${esc(s.eyebrow)}</p><h1>${esc(s.heading)}</h1>`)
+      // #298: eyebrow and subheading are compared on check. `draftMarker draftEyebrow` keeps the
+      // marker styling but is not stripped by visibleText, which removes only bare draftMarker labels.
+      return section(s._type, s._key, `<p class="draftMarker draftEyebrow">${esc(s.eyebrow)}</p><h1>${esc(s.heading)}</h1>${s.subheading ? `<p class="draftSubheading">${esc(s.subheading)}</p>` : ''}`)
     case 'textSection':
       return section(s._type, s._key, `${s.heading ? `<h2>${esc(s.heading)}</h2>` : ''}${portableText(s.content)}`)
     case 'tldr':
