@@ -25,6 +25,10 @@ const ENTITY_RE = /&#\d+;|&[a-zA-Z]+;/
 
 // What a typed citation looks like is defined once, in the renderer's parser (ST-221).
 const { splitCitations } = require('../../src/lib/citations.js')
+// Checks A and J judge with the site's own resolvers, so they cannot drift from what renders (#332).
+const { resolveNavLink } = require('../../src/lib/resolveNavUrl.js')
+const { resolveSeo } = require('../../src/lib/seo.js')
+
 const typedCites = (text) => splitCitations(text).filter((p) => typeof p === 'object' && p).map((p) => p.cite)
 
 /**
@@ -62,7 +66,8 @@ function judgeContent(data, { strict = false } = {}) {
       ...(nav.items ?? []),
       ...(nav.items ?? []).flatMap((i) => i.children ?? []),
     ]
-    for (const item of allItems) {
+    for (const raw of allItems) {
+      const item = { ...raw, url: resolveNavLink(raw).url }
       if (!item.url) {
         navIssues.push({ kind: 'missingUrl', item, navTitle: nav.title })
         warnings++
@@ -244,8 +249,12 @@ function judgeContent(data, { strict = false } = {}) {
   const seoGaps = []
   for (const doc of contentDocs) {
     const issues = []
-    if (!doc.hasSeoTitle) issues.push('missing seo.title')
-    if (!doc.hasSeoDescription) issues.push('missing seo.description')
+    // A gap is what the page would fall back to site defaults for. With autoGenerate on
+    // (or unset) the title comes from doc.title and the description from the excerpt or body,
+    // so only autoGenerate === false needs seo.title set (src/lib/seo.js resolveSeo).
+    const manual = doc.seo?.autoGenerate === false
+    if (manual ? !doc.seo?.title : !doc.title) issues.push('missing seo.title')
+    if (!resolveSeo(doc, {}).description) issues.push('missing seo.description')
     if (issues.length > 0) {
       seoGaps.push({ doc, issues })
       if (strict) { errors++ } else { warnings++ }

@@ -14,7 +14,7 @@
  *   import { resolveNavLink } from '../lib/resolveNavUrl'
  *   const { url, openInNewTab } = resolveNavLink(navItem)
  */
-import { toInternalPath } from './linkUtils'
+import { toInternalPath } from './linkUtils.js'
 
 export function resolveNavLink(item) {
   if (!item) return {url: null, openInNewTab: false}

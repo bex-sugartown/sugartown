@@ -15,7 +15,8 @@
  *   H) Minimum taxonomy coverage — categories ≥1, tags ≥3, tools ≥1 (articles/nodes)
  *      (EPIC-0183)
  *   I) Missing author attribution — every content doc should have ≥1 author (EPIC-0183)
- *   J) SEO metadata completeness — seo.title and seo.description (EPIC-0183)
+ *   J) SEO metadata completeness — a title and description that do not fall back to
+ *      site defaults, judged by resolveSeo() (EPIC-0183, #332)
  *   K) Spans carrying both a link and a glossary term mark — only one anchor renders (#143)
  *   L) Citations — a typed [N] in body text (should be a citationRef mark), or a citation
  *      number with no citations[] entry, which links nowhere (ST-221)
@@ -157,8 +158,10 @@ const query = `{
     "categoryCount": count(categories),
     "tagCount": count(tags),
     "authorCount": count(authors),
-    "hasSeoTitle": defined(seo.title) && seo.title != "",
-    "hasSeoDescription": defined(seo.description) && seo.description != ""
+    // Check J judges what resolveSeo() (src/lib/seo.js) would render, so it needs that
+    // function's inputs (#332).
+    "seo": seo{ autoGenerate, title, description },
+    body
   },
   "portableTextDocs": *[_type in $contentTypes && defined(slug.current)] {
     _id,
@@ -210,12 +213,24 @@ const query = `{
   "nav": *[_type == "navigation"][0...10] {
     _id,
     title,
+    // Same projection as the site's nav query (src/lib/queries.js), so check A resolves
+    // URLs with the site's own resolveNavLink() (#332).
     items[]{
       label,
-      "url": link.url,
+      linkType,
+      "internalPage": internalPage->{ _type, "slug": slug.current },
+      "archiveRef": archiveRef->{ _type, "slug": slug.current },
+      externalUrl,
+      openInNewTab,
+      link{ url, openInNewTab },
       children[]{
         label,
-        "url": link.url
+        linkType,
+        "internalPage": internalPage->{ _type, "slug": slug.current },
+        "archiveRef": archiveRef->{ _type, "slug": slug.current },
+        externalUrl,
+        openInNewTab,
+        link{ url, openInNewTab }
       }
     }
   },
@@ -590,7 +605,7 @@ async function run() {
   console.log()
 
   // ── J) SEO metadata completeness ──────────────────────────────────────────
-  //    EPIC-0183: seo.title and seo.description should be set
+  //    EPIC-0183, #332: flag only where resolveSeo() would fall back to site defaults
 
   console.log('🔍  SEO Metadata Completeness (J)')
   console.log('──────────────────────────────────────────────')

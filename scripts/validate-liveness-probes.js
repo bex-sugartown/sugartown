@@ -529,7 +529,7 @@ function contentProbes() {
   const doc = {
     _id: 'c1', _type: 'article', title: 'A', slug: 'a', excerpt: 'x',
     authorRefs: ['p1'], categoryRefs: [], tagRefs: [], projectRefs: [], toolRefs: [],
-    toolCount: 1, categoryCount: 1, tagCount: 3, authorCount: 1, hasSeoTitle: true, hasSeoDescription: true,
+    toolCount: 1, categoryCount: 1, tagCount: 3, authorCount: 1, seo: null,
   }
   const clean = {
     content: [doc],
@@ -537,7 +537,8 @@ function contentProbes() {
     pages: [],
     archivePages: [{ _id: 'ap1', title: 'Articles', slug: 'articles', contentTypes: ['article'] }],
     portableTextDocs: [],
-    nav: [],
+    // A typed nav item that resolves, so the nav probe's control proves resolveNavLink() is used (#332).
+    nav: [{ title: 'Primary', items: [{ label: 'Work', linkType: 'internal', internalPage: { _type: 'page', slug: 'work' } }] }],
     missingTitle: [],
     missingSlug: [],
   }
@@ -568,6 +569,12 @@ function contentProbes() {
     probe('validate:content (missing slug)', 'a document with no slug must be reported (warning-level, exits 0)',
       (c) => ({ ...c, missingSlug: [{ _id: 'x', _type: 'article', title: 'No slug' }] }),
       (r) => r.missingSlug.length > 0, 'reported the missing slug'),
+    probe('validate:content (nav missing URL)', 'a typed nav item whose page has no slug must be reported (warning-level, exits 0; #332)',
+      (c) => ({ ...c, nav: [{ title: 'Primary', items: [{ label: 'Work', linkType: 'internal', internalPage: { _type: 'page' } }] }] }),
+      (r) => r.navIssues.some((n) => n.kind === 'missingUrl'), 'reported the unresolved nav item'),
+    probe('validate:content (manual SEO title)', 'autoGenerate off with no seo.title must be reported (warning-level, exits 0; #332)',
+      (c) => ({ ...c, content: [{ ...doc, seo: { autoGenerate: false, title: '' } }] }),
+      (r) => r.seoGaps.some((g) => g.issues.includes('missing seo.title')), 'reported the missing manual title'),
     probe('validate:content (HTML entity)', 'a literal HTML entity in a Portable Text span must be reported (warning-level, exits 0)',
       (c) => ({
         ...c,
