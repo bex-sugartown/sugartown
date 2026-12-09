@@ -75,8 +75,11 @@ export function useSanityList(query, params) {
   const paramsKey = JSON.stringify(params ?? {})
 
   useEffect(() => {
-    // A null query means "nothing to fetch": no request, no console error (#315 sweep)
+    // A null query means "nothing to fetch": no request, no console error (#315 sweep).
+    // Clear the list so a previous query's results do not linger (e.g. glossary terms
+    // when TaxonomyDetailPage moves from a category to a tag)
     if (!query) {
+      setData([])
       setLoading(false)
       return
     }
