@@ -158,10 +158,11 @@ const query = `{
     "categoryCount": count(categories),
     "tagCount": count(tags),
     "authorCount": count(authors),
-    // Check J judges what resolveSeo() (src/lib/seo.js) would render, so it needs that
-    // function's inputs (#332).
+    // Check J judges what resolveSeo() (src/lib/seo.js) would render, so it gets that
+    // function's inputs as the pages pass them: nodes and articles pass content as body
+    // (queries.js nodeBySlugQuery, articleBySlugQuery); case studies pass none (#332).
     "seo": seo{ autoGenerate, title, description },
-    body
+    "body": select(_type in ["node", "article"] => content)
   },
   "portableTextDocs": *[_type in $contentTypes && defined(slug.current)] {
     _id,
