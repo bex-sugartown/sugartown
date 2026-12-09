@@ -310,12 +310,9 @@ export function validateNavItem(rawUrl) {
     return { valid: true }
   }
 
-  // Root page: /:slug (single segment, no reserved prefix)
-  // IMPORTANT: This also enforces that content-type paths appear with their namespace prefix.
-  // e.g. /my-article (article type, no prefix) is rejected here because:
-  //   - it has 1 segment, but "my-article" is not in reservedPrefixes
-  //   wait — actually that would be accepted. The rejection happens below for multi-segment
-  //   paths and for single-segment paths that ARE reserved prefixes (e.g. /articles alone).
+  // Root page: /:slug (single segment, no reserved prefix).
+  // Multi-segment paths and single segments that ARE reserved prefixes (e.g. /articles alone)
+  // are rejected below.
   //
   // Non-canonical content paths like /articles-no-prefix/my-article (2 segments, no known
   // namespace prefix) fall through all checks above and are caught by the final `return false`.

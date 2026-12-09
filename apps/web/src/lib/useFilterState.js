@@ -6,13 +6,13 @@
  * No component-local state duplicates the URL.
  *
  * URL format:
- *   /articles?tags=ai,design&categories=systems&page=2
+ *   /articles?tag=ai,design&category=systems&page=2   (param names are FACET_IDS)
  *
  * Multi-value filter params are comma-separated slugs.
  * Unknown params are preserved (pass-through) and not stripped.
  *
  * API:
- *   activeFilters    { [facetId]: string[] }   — e.g. { tags: ['ai','design'] }
+ *   activeFilters    { [facetId]: string[] }   — e.g. { tag: ['ai','design'] }
  *   currentPage      number                    — 1-indexed, default 1
  *   setFilter(facetId, slug, checked)          — toggle one slug in one facet
  *   clearFacet(facetId)                        — remove all slugs for a facet

@@ -20,6 +20,14 @@ export function useSanityDoc(query, params, initialData) {
   const [initialKey] = useState(() => (initialData === undefined ? null : paramsKey))
 
   useEffect(() => {
+    // A null query has nothing to fetch: report notFound without a request
+    // (TaxonomyDetailPage passes null for an unknown path segment and relies on notFound)
+    if (!query) {
+      setData(undefined)
+      setNotFound(true)
+      setLoading(false)
+      return
+    }
     let cancelled = false
     const showingInitial = paramsKey === initialKey
     if (!showingInitial) {
@@ -67,6 +75,11 @@ export function useSanityList(query, params) {
   const paramsKey = JSON.stringify(params ?? {})
 
   useEffect(() => {
+    // A null query means "nothing to fetch": no request, no console error (#315 sweep)
+    if (!query) {
+      setLoading(false)
+      return
+    }
     let cancelled = false
     setLoading(true)
 

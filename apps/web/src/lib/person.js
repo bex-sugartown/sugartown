@@ -33,19 +33,6 @@ export function getPrimaryAuthor(authors) {
 }
 
 /**
- * getAuthorDisplayName(author)
- *
- * Returns the display name for a person object.
- * Falls back to 'Unknown Author' if no name is set.
- *
- * @param {object|null|undefined} author
- * @returns {string}
- */
-export function getAuthorDisplayName(author) {
-  return author?.shortName || author?.name || 'Unknown Author'
-}
-
-/**
  * getAuthorByline(authors)
  *
  * Returns the display name of the primary author for a byline.
@@ -59,31 +46,4 @@ export function getAuthorByline(authors) {
   const primary = getPrimaryAuthor(authors)
   if (primary) return primary.shortName || primary.name
   return null
-}
-
-/**
- * getAuthorImageUrl(author)
- *
- * Returns the image URL for a person, or null if no image.
- *
- * @param {object|null|undefined} author
- * @returns {string|null}
- */
-export function getAuthorImageUrl(author) {
-  return author?.image?.asset?.url ?? null
-}
-
-/**
- * getLinkByKind(author, kind)
- *
- * Returns the first link of a given kind from a person's links[].
- * Useful for rendering specific social icons.
- *
- * @param {object|null|undefined} author
- * @param {'website'|'linkedin'|'github'|'twitter'|'instagram'|'other'} kind
- * @returns {{ label, url, kind }|null}
- */
-export function getLinkByKind(author, kind) {
-  if (!author?.links) return null
-  return author.links.find((l) => l.kind === kind) ?? null
 }

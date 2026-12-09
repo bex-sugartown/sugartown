@@ -24,6 +24,7 @@
  */
 export function decodeHtml(str) {
   if (!str || typeof str !== 'string') return str
+  if (!str.includes('&')) return str  // no entity to decode, skip the DOM parse
   if (typeof document === 'undefined') return str  // SSR guard (future-proof)
   const el = document.createElement('textarea')
   el.innerHTML = str

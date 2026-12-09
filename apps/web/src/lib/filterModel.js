@@ -327,37 +327,3 @@ export function buildFilterModel(archivePage, contentItems, options = {}) {
     facets,
   }
 }
-
-// ─── Async entry point ────────────────────────────────────────────────────────
-
-/**
- * fetchFilterModel(slug, sanityClient, options?) → Promise<FilterModel>
- *
- * High-level convenience function.
- * Fetches the archivePage and its content items, then builds the FilterModel.
- * Used by validate-filters.js and can be used by archive page components.
- *
- * @param {string} slug - archive page slug (e.g., 'knowledge-graph', 'articles')
- * @param {import('@sanity/client').SanityClient} client
- * @param {{ groupByParent?: boolean }} [options]
- * @returns {Promise<FilterModel>}
- */
-export async function fetchFilterModel(slug, client, options = {}) {
-  const { archivePageWithFilterConfigQuery, facetsRawQuery } = await import('./queries.js')
-
-  const archivePage = await client.fetch(archivePageWithFilterConfigQuery, { slug })
-  if (!archivePage) {
-    return {
-      archive: { slug, title: null, contentTypes: [] },
-      facets: [],
-      _error: `No published archivePage doc found with slug "${slug}"`,
-    }
-  }
-
-  const contentTypes = archivePage.contentTypes ?? []
-  const contentItems = contentTypes.length > 0
-    ? await client.fetch(facetsRawQuery, { contentTypes })
-    : []
-
-  return buildFilterModel(archivePage, contentItems, options)
-}

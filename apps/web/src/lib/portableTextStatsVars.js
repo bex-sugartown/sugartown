@@ -42,9 +42,8 @@ export function hasStatsTokens(...values) {
 export function preprocessPortableText(blocks, data, opts) {
   if (!Array.isArray(blocks) || blocks.length === 0) return blocks
 
-  // Skip the whole pass if no block contains a token (fast path)
-  const raw = JSON.stringify(blocks)
-  if (!raw.includes('{{')) return blocks
+  // Skip the whole pass if no block contains a token (cached per array)
+  if (!hasStatsTokens(blocks)) return blocks
 
   return blocks.map(block => {
     if (block._type !== 'block' || !Array.isArray(block.children)) return block

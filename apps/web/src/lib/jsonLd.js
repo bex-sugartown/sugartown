@@ -13,7 +13,7 @@
  *
  * Pass doc=null for pages without a Sanity document (e.g. archive pages).
  */
-import { getCanonicalPath } from './routes.js' // .js: scripts/prerender-content.mjs imports this file in plain Node
+import { getCanonicalPath, GLOSSARY_ROUTES } from './routes.js' // .js: scripts/prerender-content.mjs imports this file in plain Node
 
 // ─── helpers ──────────────────────────────────────────────────────────────────
 
@@ -235,11 +235,11 @@ export function generateDefinedTermJsonLd(term, siteSettings) {
     '@type': 'DefinedTerm',
     name: term.term,
     description: blocksToText(term.definition),
-    url: `${base}/glossary/${term.slug}`,
+    url: `${base}${getCanonicalPath({ docType: 'glossaryTerm', slug: term.slug })}`,
     inDefinedTermSet: {
       '@type': 'DefinedTermSet',
       name: 'Sugartown Glossary',
-      url: `${base}/glossary`,
+      url: `${base}${GLOSSARY_ROUTES.root}`,
     },
   }
 }

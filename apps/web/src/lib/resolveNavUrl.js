@@ -15,6 +15,7 @@
  *   const { url, openInNewTab } = resolveNavLink(navItem)
  */
 import { toInternalPath } from './linkUtils.js'
+import { getCanonicalPath } from './routes.js'
 
 export function resolveNavLink(item) {
   if (!item) return {url: null, openInNewTab: false}
@@ -25,14 +26,14 @@ export function resolveNavLink(item) {
     case 'internal':
       // page docs live at /:slug (root namespace)
       return {
-        url: internalPage?.slug ? `/${internalPage.slug}` : null,
+        url: internalPage?.slug ? getCanonicalPath({ docType: 'page', slug: internalPage.slug }) : null,
         openInNewTab: false
       }
 
     case 'archive':
       // archivePage slugs ARE the URL path (e.g. 'articles' → '/articles')
       return {
-        url: archiveRef?.slug ? `/${archiveRef.slug}` : null,
+        url: archiveRef?.slug ? getCanonicalPath({ docType: 'archivePage', slug: archiveRef.slug }) : null,
         openInNewTab: false
       }
 

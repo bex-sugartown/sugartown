@@ -9,7 +9,7 @@
  *
  * SUG-33 — Detail Page Hero & Metadata Refinement
  */
-import { urlFor } from './sanity'
+import { heroImageUrl as pickHeroImageUrl } from './heroImage'
 
 /**
  * isHeroSection(section) → boolean
@@ -23,7 +23,7 @@ export function isHeroSection(section) {
  * extractLeadHero(sections) → { leadHero, restSections, heroImageUrl }
  *
  * Extracts the leading hero section (if sections[0] is a hero type) and
- * returns the hero, remaining sections, and a pre-built OG image URL.
+ * returns the hero, remaining sections, and the hero image URL HeroSection renders.
  *
  * @param {Array} sections — the sections array from a Sanity document
  * @returns {{ leadHero: object|null, restSections: Array, heroImageUrl: string|undefined }}
@@ -32,8 +32,9 @@ export function extractLeadHero(sections) {
   const allSections = sections ?? []
   const leadHero = allSections[0] && isHeroSection(allSections[0]) ? allSections[0] : null
   const restSections = leadHero ? allSections.slice(1) : allSections
+  // Same URL HeroSection renders (lib/heroImage.js), so the SeoHead preload is not wasted
   const heroImageUrl = leadHero?.backgroundImage?.asset
-    ? urlFor(leadHero.backgroundImage.asset).width(1920).quality(90).url()
+    ? pickHeroImageUrl(leadHero.backgroundImage)
     : undefined
 
   return { leadHero, restSections, heroImageUrl }
