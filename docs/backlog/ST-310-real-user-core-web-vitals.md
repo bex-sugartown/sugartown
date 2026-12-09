@@ -22,7 +22,7 @@ Show real-user Core Web Vitals (LCP, CLS, INP) on /platform/governance §04, mea
 
 ## Objective
 
-After this epic, every page view from a consenting visitor sends one anonymous beacon with its LCP, CLS and INP values, collected by Google's `web-vitals` library. A Netlify Function stores the beacon in Netlify Blobs. The daily stats run reads the stored beacons and writes p75 per metric and per form factor, plus sample size and window, into `stats.json`. §04 renders those field values next to the lab values, or an honest below-threshold state. The Privacy & Terms page says what is collected.
+After this epic, every page load from a consenting visitor sends one anonymous beacon with its LCP, CLS and INP values, collected by Google's `web-vitals` library. A Netlify Function stores the beacon in Netlify Blobs. The daily stats run reads the stored beacons and writes p75 per metric and per form factor, plus sample size and window, into `stats.json`. §04 renders those field values next to the lab values, or an honest below-threshold state. The Privacy & Terms page says what is collected.
 
 Layers touched: frontend runtime (beacon), Netlify Function and Blobs (collection and storage), build-time stats pipeline (aggregation), React render (§04 tiles), and Sanity content (privacy copy, under the Content Write Gate).
 
@@ -34,9 +34,9 @@ Not applicable, no content piece.
 
 ## Scope
 
-- [ ] **Beacon (frontend runtime).** Add `web-vitals` to `apps/web`. One beacon per page view reports LCP, CLS and INP via `navigator.sendBeacon` at page hide. It is gated on `getEffectiveConsent() === 'granted'` and re-checked when `CONSENT_CHANGE_EVENT` fires. Payload: metric values, route template (not the full URL, so no query strings), form factor and a timestamp. No cookies, no IDs, no storage. Lazy-loaded, so it adds nothing to the entry chunk budget (`pnpm check:bundle`).
+- [ ] **Beacon (frontend runtime).** Add `web-vitals` to `apps/web`. One beacon per page load (an in-app navigation is not a new load) reports LCP, CLS and INP via `navigator.sendBeacon` at page hide. It is gated on `getEffectiveConsent() === 'granted'` and re-checked when `CONSENT_CHANGE_EVENT` fires. Payload: metric values, route template (not the full URL, so no query strings), form factor and a timestamp. No cookies, no IDs, no storage. Lazy-loaded, so it adds nothing to the entry chunk budget (`pnpm check:bundle`).
 - [ ] **Collector (Netlify Function and Blobs).** `apps/web/netlify/functions/` receives the beacon, validates the payload shape and value ranges, drops anything malformed, and appends it to a Blobs store keyed by day. No IP or user agent is stored.
-- [ ] **Aggregation (stats pipeline).** A new `apps/web/scripts/stats/field-vitals.js` reads the last 28 days of Blobs. It writes `stats.perf.field` with p75 per metric × form factor, sample size and window dates, and a `belowThreshold` flag when the sample falls under the minimum. Wired into `stats.yml`.
+- [ ] **Aggregation (stats pipeline).** A new `apps/web/scripts/stats/field-vitals.js` reads the last 28 days of Blobs. It writes `stats.fieldVitals` (decided in Phase 2, was `stats.perf.field`) with p75 per metric × form factor, sample size and window dates, with `p75: null` when the sample falls under the 50-visit minimum. Wired into `stats.yml`.
 - [ ] **§04 tiles (React render).** `CwvSnapshot.jsx` shows the field values with their sample size and date range, or the below-threshold state, according to the approved vspec. Lab tiles stay.
 - [ ] **Privacy copy (Sanity content).** The Privacy & Terms page states what the beacon sends and who it measures. Content Write Gate proposal first; Bex publishes.
 
@@ -53,10 +53,10 @@ Phase 1 lands first (merge-as-you-go) so data starts accumulating while Phases 2
 
 ## Acceptance Criteria
 
-- [ ] With consent in force, one beacon per page view reaches the function. With consent rejected, or still unasked in a consent-required region, none is sent (checked in the browser network panel for both states).
+- [ ] With consent in force, one beacon per page load reaches the function. With consent rejected, or still unasked in a consent-required region, none is sent (checked in the browser network panel for both states).
 - [ ] The beacon payload holds no cookie, no identifier, no query string and no IP. The function stores none.
 - [ ] The function rejects a malformed or out-of-range payload with a 400 and stores nothing (unit test).
-- [ ] `stats.perf.field` holds p75 LCP, CLS and INP per form factor, with the sample size and window, or `belowThreshold: true` under the minimum sample.
+- [ ] `stats.fieldVitals` holds p75 LCP, CLS and INP per form factor, with the sample size and window, or `p75: null` under the 50-visit minimum.
 - [ ] §04 tiles show the field p75 with sample size and date range, or the below-threshold state, matching the vspec (Visual QA approved).
 - [ ] Privacy & Terms copy approved through the Content Write Gate and published by Bex.
 - [ ] No regression: `pnpm check:bundle` entry chunk is unchanged within 1 KB, and Lighthouse performance on /platform/governance is unchanged across 3 local runs.
@@ -71,10 +71,10 @@ Phase 1 lands first (merge-as-you-go) so data starts accumulating while Phases 2
 
 ## Technical notes
 
-- **Building a mechanism, rule 1 (reader before writer):** the reader is `CwvSnapshot.jsx` via `stats.perf.field`, and its shape is fixed in Phase 0 before the beacon or function is written.
+- **Building a mechanism, rule 1 (reader before writer):** the reader is `CwvSnapshot.jsx` via `stats.fieldVitals`, and its shape is fixed in Phase 0 before the beacon or function is written.
 - **Data pipeline gap (close-out step 5):** field data needs days of traffic. At close-out, record whether real data has flowed through CI or the tiles still show below-threshold.
 - **Content Write Gate** fires for the privacy copy. Human-Publishes Rule applies.
-- **Cost:** Netlify Function invocations (one per consenting page view) and Blobs storage count against the plan. Activation audit: check the current Netlify plan's function and Blobs allowances, and state the expected monthly volume from GA page views.
+- **Cost:** Netlify Function invocations (one per consenting page load) and Blobs storage count against the plan. Activation audit: check the current Netlify plan's function and Blobs allowances, and state the expected monthly volume from GA page views.
 - **Activation audits:**
   - Read `apps/web/src/lib/consent.js` `getEffectiveConsent` and `initAnalytics` for how GA is gated, and reuse the same gate.
   - Read `apps/web/scripts/stats/perf.js` and `crux.js` for the stats module pattern and how `stats.perf` is written.

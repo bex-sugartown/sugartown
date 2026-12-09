@@ -3,10 +3,13 @@
 // Netlify Blobs store "vitals". It reads the body only: no IP, user agent, cookie or geo
 // reaches storage. Serves at /.netlify/functions/vitals.
 import { getStore } from '@netlify/blobs'
-import { parseVitals, blobKey } from './payload.js'
+import { parseVitals, blobKey, MAX_BODY_BYTES } from './payload.js'
 
 export default async (request) => {
   if (request.method !== 'POST') return new Response(null, { status: 405, headers: { allow: 'POST' } })
+
+  // Refuse an oversized body before reading it into memory; parseVitals re-checks the size.
+  if (Number(request.headers.get('content-length')) > MAX_BODY_BYTES) return new Response(null, { status: 413 })
 
   const payload = parseVitals(await request.text())
   if (!payload) return new Response(null, { status: 400 })
