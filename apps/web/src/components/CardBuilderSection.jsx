@@ -20,6 +20,8 @@ import { Card, Chip, CitationMarker, CitationNote, CitationZone, SectionLabel, G
 import { getOverlayStyles, parseOverlay, ensureSvgFilter } from '@sugartown/design-system'
 import StatCard from './StatCard'
 import { LinkAnnotation } from './portableTextComponents'
+import { useStats } from '../lib/stats'
+import { preprocessPortableText, hasStatsTokens } from '../lib/portableTextStatsVars'
 import GlossaryTermAnnotation from './GlossaryTermAnnotation'
 import styles from './CardBuilderSection.module.css'
 
@@ -279,7 +281,12 @@ function BuilderCard({ card, variant }) {
  * Receives { heading, layout, cards[] } from the GROQ projection.
  */
 export default function CardBuilderSection({ section }) {
-  const { heading, layout = 'grid', cards } = section
+  const { heading, layout = 'grid' } = section
+  // #311: card bodies take {{stats}} tokens, like every other PT section. Hook before the early return.
+  const stats = useStats(hasStatsTokens(...(section.cards ?? []).map((card) => card.body)))
+  const cards = section.cards?.map((card) =>
+    card.body ? { ...card, body: preprocessPortableText(card.body, stats) } : card,
+  )
 
   if (!cards?.length) return null
 
