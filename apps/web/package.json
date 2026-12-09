@@ -11,7 +11,7 @@
     "generate:schema-manifest": "node ../../scripts/generate-schema-manifest.mjs",
     "build": "pnpm --filter @sugartown/design-system build && node ../../scripts/generate-schema-manifest.mjs && node ../../scripts/generate-content-models.mjs && node scripts/build-redirects.js && vite build && node scripts/prerender-content.mjs && node scripts/build-sitemap.js && node scripts/build-page-snapshots.mjs && node scripts/prerender-index-routes.mjs && node scripts/build-route-manifest.mjs",
     "lint": "eslint .",
-    "test:unit": "node --test \"src/lib/**/*.test.js\" \"netlify/**/*.test.mjs\"",
+    "test:unit": "node --test \"src/lib/**/*.test.js\" \"netlify/**/*.test.mjs\" \"scripts/stats/**/*.test.mjs\"",
     "preview": "vite preview",
     "validate:urls": "node scripts/validate-urls.js",
     "validate:filters": "node scripts/validate-filters.js",

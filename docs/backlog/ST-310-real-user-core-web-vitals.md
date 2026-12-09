@@ -45,8 +45,8 @@ Not applicable, no content piece.
 | Phase | What ships at the end | Gate | Done |
 |---|---|---|---|
 | 0 | Vspec (tile states incl. below-threshold, sample line), data contract (payload, Blobs key layout, `stats.perf.field` shape), minimum sample and window values, CSS naming table | Bex signs off the vspec and contract | [x] 2026-12-09 |
-| 1 | Beacon + collector + privacy copy draft. Scope: Beacon, Collector, Privacy copy | Privacy copy goes through the Content Write Gate; a push to `origin/main` is the ship step's job | [ ] |
-| 2 | Aggregation into `stats.json`. Scope: Aggregation | none | [ ] |
+| 1 | Beacon + collector + privacy copy draft. Scope: Beacon, Collector, Privacy copy | Privacy copy goes through the Content Write Gate; a push to `origin/main` is the ship step's job | [x] 2026-12-09 (`548e4917`; privacy copy in the Sanity draft, unpublished) |
+| 2 | Aggregation into `stats.json`. Scope: Aggregation | none | [x] 2026-12-09 (no data until the two Netlify secrets are set; written to `stats.fieldVitals`, not `stats.perf.field`, so it gets the pipeline's own stale and last-good handling) |
 | 3 | §04 tiles render field data. Scope: §04 tiles | Visual QA | [ ] |
 
 Phase 1 lands first (merge-as-you-go) so data starts accumulating while Phases 2 and 3 are built.

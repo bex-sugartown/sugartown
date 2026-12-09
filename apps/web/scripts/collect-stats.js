@@ -78,12 +78,15 @@ export async function run(outputPath = OUTPUT_PATH, lastGoodPath = LAST_GOOD_PAT
   // skip the collector entirely — no failed network call, no stale write.
   const envGuards = {
     githubRoadmap: 'GH_PROJECTS_TOKEN',
+    fieldVitals:   'NETLIFY_AUTH_TOKEN',
     github:        'GITHUB_TOKEN',
   }
 
   const networkCollectors = {
     perf:          () => tryNetworkCollector('perf',          () => import('./stats/perf.js').then(m => m.collectPerf)),
     crux:          () => tryNetworkCollector('crux',          () => import('./stats/crux.js').then(m => m.collectCrux)),
+    // ST-310: real-user Web Vitals from the site's own beacon (Netlify Blobs).
+    fieldVitals:   () => tryNetworkCollector('fieldVitals',   () => import('./stats/field-vitals.js').then(m => m.collectFieldVitals)),
     security:      () => tryNetworkCollector('security',      () => import('./stats/security.js').then(m => m.collectSecurity)),
     github:        () => tryNetworkCollector('github',        () => import('./stats/github.js').then(m => m.collectGithub)),
     sanity:        () => tryNetworkCollector('sanity',        () => import('./stats/sanity.js').then(m => m.collectSanity)),

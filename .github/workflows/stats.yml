@@ -91,6 +91,9 @@ jobs:
           # none of the `permissions:` block's grantable scopes cover Projects — so
           # the roadmap collector needs its own token with project read access.
           GH_PROJECTS_TOKEN:        ${{ secrets.GH_PROJECTS_TOKEN }}
+          # ST-310: read access to the Netlify Blobs store "vitals" (real-user Web Vitals).
+          NETLIFY_SITE_ID:          ${{ secrets.NETLIFY_SITE_ID }}
+          NETLIFY_AUTH_TOKEN:       ${{ secrets.NETLIFY_AUTH_TOKEN }}
 
       - name: Validate stats — fail if critical collectors are stale
         run: |
