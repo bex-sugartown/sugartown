@@ -18,8 +18,10 @@ import './index.css'
 import App from './App.jsx'
 import DesignSystemProvider from './components/DesignSystemProvider.jsx'
 import { initAnalytics } from './lib/consent.js'
+import { initVitals } from './lib/vitals.js'
 
 initAnalytics()
+initVitals()
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

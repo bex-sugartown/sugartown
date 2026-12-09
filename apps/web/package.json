@@ -11,7 +11,7 @@
     "generate:schema-manifest": "node ../../scripts/generate-schema-manifest.mjs",
     "build": "pnpm --filter @sugartown/design-system build && node ../../scripts/generate-schema-manifest.mjs && node ../../scripts/generate-content-models.mjs && node scripts/build-redirects.js && vite build && node scripts/prerender-content.mjs && node scripts/build-sitemap.js && node scripts/build-page-snapshots.mjs && node scripts/prerender-index-routes.mjs && node scripts/build-route-manifest.mjs",
     "lint": "eslint .",
-    "test:unit": "node --test \"src/lib/**/*.test.js\"",
+    "test:unit": "node --test \"src/lib/**/*.test.js\" \"netlify/**/*.test.mjs\"",
     "preview": "vite preview",
     "validate:urls": "node scripts/validate-urls.js",
     "validate:filters": "node scripts/validate-filters.js",
@@ -32,6 +32,7 @@
   "dependencies": {
     "@icons-pack/react-simple-icons": "^13.12.0",
     "@mermaid-js/layout-elk": "^0.2.3",
+    "@netlify/blobs": "^10",
     "@portabletext/react": "^6.0.2",
     "@sanity/client": "^7.14.1",
     "@sanity/image-url": "^2.0.3",
@@ -41,7 +42,8 @@
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-force-graph-2d": "^1.29.1",
-    "react-router-dom": "^7.18.7"
+    "react-router-dom": "^7.18.7",
+    "web-vitals": "^5"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",
