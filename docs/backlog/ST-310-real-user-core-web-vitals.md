@@ -1,7 +1,7 @@
 ---
 **Epic:** ST-310 — Real-user Core Web Vitals from sugartown.io's own visitors
 **Issue:** [#310](https://github.com/bex-sugartown/sugartown/issues/310)
-**Status:** Todo
+**Status:** In Progress
 **Priority:** 🟢 Next (High)
 **Merge strategy:** (a) Merge-as-you-go — one commit per phase, one CHANGELOG line at end
 **Visual:** yes
@@ -17,6 +17,7 @@ Show real-user Core Web Vitals (LCP, CLS, INP) on /platform/governance §04, mea
 - **Current state:** §04 shows Lighthouse lab vitals (LCP, CLS, TBT) since #309. The lab has no real interaction, so TBT stands in for INP. Field data comes from nowhere.
 - **Why there is no field data:** CrUX, Google's public field data, has returned `no-data` for sugartown.io every day since 2026-05, because traffic is below its threshold (`apps/web/scripts/stats/crux.js`). Field data has to come from the site itself.
 - **Surfaces:** the site's runtime (a beacon on every page), a new Netlify Function plus Blobs store, the daily stats run (`.github/workflows/stats.yml`, `apps/web/scripts/stats/`), `CwvSnapshot.jsx` on /platform/governance §04, and the Privacy & Terms page (`PRIVACY_PATH`, a Sanity page).
+- **Phase 0 signed off 2026-12-09 (Bex):** vspec as drawn, including the data contract (vspec §10a), copy (§10b) and two new classes `.tileGroupLabel`, `.tileGroupMeta`. Minimum 50 visits per metric per device, rolling 28-day window, threshold per tile.
 - **Decided 2026-12-09 (Bex):** the beacon measures only visitors whose analytics consent is in force, using the same rule as Google Analytics in `apps/web/src/lib/consent.js` (`getEffectiveConsent() === 'granted'`). That means on by default in the US, and in the EU/UK only after Accept. Promoted from a bare issue to this epic before Phase 0.
 
 ## Objective
@@ -43,7 +44,7 @@ Not applicable, no content piece.
 
 | Phase | What ships at the end | Gate | Done |
 |---|---|---|---|
-| 0 | Vspec (tile states incl. below-threshold, sample line), data contract (payload, Blobs key layout, `stats.perf.field` shape), minimum sample and window values, CSS naming table | Bex signs off the vspec and contract | [ ] |
+| 0 | Vspec (tile states incl. below-threshold, sample line), data contract (payload, Blobs key layout, `stats.perf.field` shape), minimum sample and window values, CSS naming table | Bex signs off the vspec and contract | [x] 2026-12-09 |
 | 1 | Beacon + collector + privacy copy draft. Scope: Beacon, Collector, Privacy copy | Privacy copy goes through the Content Write Gate; a push to `origin/main` is the ship step's job | [ ] |
 | 2 | Aggregation into `stats.json`. Scope: Aggregation | none | [ ] |
 | 3 | §04 tiles render field data. Scope: §04 tiles | Visual QA | [ ] |
