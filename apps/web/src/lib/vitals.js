@@ -4,7 +4,7 @@
  * Where analytics consent is in force (getEffectiveConsent() === 'granted', the same rule as
  * Google Analytics in consent.js), measures LCP, CLS and INP with Google's web-vitals library and
  * sends them once per page load, when the page is first hidden, to the collector at
- * VITALS_ENDPOINT (netlify/functions/vitals). The payload is the route pattern, the device class
+ * VITALS_ENDPOINT (/api/vitals, netlify/functions/vitals). The payload is the route pattern, the device class
  * and the three numbers: no cookie, no identifier, no full URL. Without consent the library is
  * never loaded. A visitor who accepts mid-visit is measured from then on (web-vitals reads the
  * buffered entries); one who withdraws before the page is hidden sends nothing.
@@ -15,7 +15,7 @@
 import { getEffectiveConsent, CONSENT_CHANGE_EVENT } from './consent.js'
 import { routeTemplate } from './routeTemplate.js'
 
-export const VITALS_ENDPOINT = '/.netlify/functions/vitals'
+export const VITALS_ENDPOINT = '/api/vitals'
 const MOBILE_QUERY = '(max-width: 768px)'
 
 /** The beacon body (data contract v1), or null when nothing was measured. */
