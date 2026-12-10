@@ -150,12 +150,15 @@ export default function CwvSnapshot({ section }) {
   const tileSub = measured ? `lab · ${measured}` : 'lab'
 
   // ── Real-user field data (ST-310) ──────────────────────────────────────────
-  // Missing or stale with no window yet is the same as zero visits: the honest state.
+  // Missing or stale with no window means nothing was measured: show no count, since
+  // "0 of 50" would claim a measurement that never ran (ship review 2026-12-10).
   const field = stats.fieldVitals?.window ? stats.fieldVitals : null
   const fieldMin = field?.minSamples ?? FIELD_MIN_DEFAULT
   const fieldRange = field ? formatRange(field.window.from, field.window.to) : null
   const fieldFor = (key) => field?.[formFactor]?.[key] ?? { p75: null, n: 0 }
   const anyField = FIELD_METRICS.some((key) => fieldFor(key).p75 != null)
+  // The notice speaks for all three metrics, so it reports the closest one to the minimum.
+  const fieldMaxN = Math.max(...FIELD_METRICS.map((key) => fieldFor(key).n ?? 0))
 
   return (
     <div className={styles.root}>
@@ -218,9 +221,13 @@ export default function CwvSnapshot({ section }) {
               )
             })}
           </Grid>
+        ) : !field ? (
+          <DataUnavailable>
+            Real-user figures are not measured yet for {DEVICE_WORD[formFactor]}.
+          </DataUnavailable>
         ) : (
           <DataUnavailable>
-            Not enough visits yet for real-user figures on {DEVICE_WORD[formFactor]}: {fieldFor('lcp').n} of {fieldMin} in the
+            Not enough visits yet for real-user figures on {DEVICE_WORD[formFactor]}: {fieldMaxN} of {fieldMin} in the
             last {FIELD_WINDOW_DAYS} days. They appear once there are {fieldMin}.
           </DataUnavailable>
         )}
