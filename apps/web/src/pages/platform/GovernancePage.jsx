@@ -233,7 +233,7 @@ function RoadmapLane({ label, epics }) {
   const captionMeta = epics.length ? `${epics.length} ${epics.length === 1 ? 'issue' : 'issues'}` : undefined
   return (
     <TableWrap caption={label} captionMeta={captionMeta}>
-      <Table tone="subdued" zebra={false} columns={ROADMAP_COLUMNS} rows={rows} />
+      <Table tone="subdued" variant="responsive" zebra={false} columns={ROADMAP_COLUMNS} rows={rows} />
     </TableWrap>
   )
 }
@@ -279,7 +279,7 @@ export default function GovernancePage() {
             title="Latest shipped versions"
             kicker="Last 5"
           />
-          <TableWrap><Table tone="subdued" columns={releaseColumns(slugByVersion)} rows={RECENT_RELEASES} /></TableWrap>
+          <TableWrap><Table tone="subdued" variant="responsive" columns={releaseColumns(slugByVersion)} rows={RECENT_RELEASES} /></TableWrap>
           <div className={styles.trustLinks}>
             <a href={TRUST_LINKS.changelog} className={styles.trustLink} target="_blank" rel="noreferrer">Full changelog</a>
             <a href={TRUST_LINKS.commits}   className={styles.trustLink} target="_blank" rel="noreferrer">Commit log</a>
@@ -439,7 +439,7 @@ export default function GovernancePage() {
             className={pageSectionStyles.mermaidSectionWide}
           />
           <TableWrap caption="Governance doc index" captionMeta="8 phases">
-            <Table tone="subdued" zebra={false} columns={WORKFLOW_DOCS_COLUMNS} rows={WORKFLOW_DOCS.map(toWorkflowDocRow)} />
+            <Table tone="subdued" variant="responsive" zebra={false} columns={WORKFLOW_DOCS_COLUMNS} rows={WORKFLOW_DOCS.map(toWorkflowDocRow)} />
           </TableWrap>
         </section>
 
