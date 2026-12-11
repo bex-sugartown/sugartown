@@ -5,7 +5,7 @@ import { slotRuns } from './perf.js'
 const lhr = (url, formFactor, fetchTime, performance) => ({
   finalUrl: url,
   fetchTime,
-  configSettings: { formFactor },
+  configSettings: formFactor ? { formFactor } : {},
   categories: { performance: { score: performance / 100 } },
   audits: { 'largest-contentful-paint': { numericValue: 1000 } },
 })
@@ -28,10 +28,41 @@ test('both form factors keep their own results', () => {
   assert.notEqual(run.mobile.fetchTime, run.desktop.fetchTime)
 })
 
-test('the latest file wins within one form factor', () => {
+test('one run per form factor is kept as it is', () => {
+  const runs = slotRuns([{ file: 'lhr-1.json', result: lhr('https://sugartown.io/', 'mobile', '2026-12-11T14:53:00Z', 80) }])
+  assert.equal(runs['https://sugartown.io/'].mobile.performance, 80)
+})
+
+test('an unkeyed result plus desktop: mobile stays absent, flat keeps the unkeyed values', () => {
+  const unkeyed = { finalUrl: 'https://sugartown.io/', fetchTime: '2026-06-01T00:00:00Z', configSettings: {}, categories: {}, audits: { 'largest-contentful-paint': { numericValue: 1800 } } }
   const runs = slotRuns([
-    { file: 'lhr-2.json', result: lhr('https://sugartown.io/', 'mobile', '2026-12-11T14:54:00Z', 85) },
-    { file: 'lhr-1.json', result: lhr('https://sugartown.io/', 'mobile', '2026-12-11T14:53:00Z', 80) },
+    { file: 'lhr-1.json', result: unkeyed },
+    { file: 'lhr-2.json', result: lhr('https://sugartown.io/', 'desktop', '2026-12-11T14:56:00Z', 96) },
   ])
-  assert.equal(runs['https://sugartown.io/'].mobile.performance, 85)
+  const run = runs['https://sugartown.io/']
+  assert.equal('mobile' in run, false)
+  assert.equal(run.lcp, 1800)
+  assert.equal(run.fetchTime, '2026-06-01T00:00:00Z')
+})
+
+test('emulatedFormFactor is read for older Lighthouse results', () => {
+  const old = { ...lhr('https://sugartown.io/', undefined, '2026-01-01T00:00:00Z', 70), configSettings: { emulatedFormFactor: 'mobile' } }
+  assert.equal(slotRuns([{ file: 'lhr-1.json', result: old }])['https://sugartown.io/'].mobile.performance, 70)
+})
+
+test('the median run by performance is kept, not the last file', () => {
+  const runs = slotRuns([
+    { file: 'lhr-1.json', result: lhr('https://sugartown.io/', 'mobile', '2026-12-11T14:53:00Z', 62) },
+    { file: 'lhr-2.json', result: lhr('https://sugartown.io/', 'mobile', '2026-12-11T14:54:00Z', 85) },
+    { file: 'lhr-3.json', result: lhr('https://sugartown.io/', 'mobile', '2026-12-11T14:55:00Z', 80) },
+  ])
+  assert.equal(runs['https://sugartown.io/'].mobile.performance, 80)
+})
+
+test('flat fields mirror desktop when both form factors ran', () => {
+  const runs = slotRuns([
+    { file: 'lhr-1.json', result: lhr('https://sugartown.io/', 'mobile', '2026-12-11T14:53:00Z', 83) },
+    { file: 'lhr-2.json', result: lhr('https://sugartown.io/', 'desktop', '2026-12-11T14:56:00Z', 96) },
+  ])
+  assert.equal(runs['https://sugartown.io/'].performance, 96)
 })

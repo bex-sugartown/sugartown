@@ -6,7 +6,7 @@
  * Results land in .lighthouseci/ and are read by scripts/stats/perf.js.
  * The scheduled CI workflow (/.github/workflows/stats.yml) runs this daily.
  *
- * perf.js detects form factor from configSettings.emulatedFormFactor in each
+ * perf.js detects form factor from configSettings.formFactor in each
  * result file, so both presets can write to the same .lighthouseci/ directory. The second
  * collect passes --additive, or lhci deletes the first pass's results (#346).
  *
@@ -44,7 +44,7 @@ const ASSERT = {
 }
 
 // collect is a flat object (not array) — lhci collect reads ci.collect.url directly.
-// Form factor is passed as a CLI override (--settings.emulatedFormFactor=mobile|desktop)
+// Form factor is passed as a CLI override (--settings.formFactor=mobile, --settings.preset=desktop)
 // so the workflow runs lhci collect twice: once per preset.
 module.exports = {
   ci: {

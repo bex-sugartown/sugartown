@@ -16,16 +16,16 @@
  *       // Flat (single-form-factor, backward compat):
  *       url, lcp, cls, inp, tbt, fetchTime, performance, accessibility, seo, rating,
  *       // Per-form-factor; a form factor with no result of its own is absent (#346):
- *       mobile:  { lcp, cls, inp, performance, accessibility, seo, bestPractices, rating } | null,
- *       desktop: { lcp, cls, inp, performance, accessibility, seo, bestPractices, rating } | null,
+ *       mobile:  { lcp, cls, inp, tbt, fetchTime, performance, accessibility, seo, bestPractices, rating } (key absent if none),
+ *       desktop: { lcp, cls, inp, tbt, fetchTime, performance, accessibility, seo, bestPractices, rating } (key absent if none),
  *     },
  *     ...
  *   }
  * }
  *
- * Form-factor detection: reads configSettings.emulatedFormFactor or
- * configSettings.formFactor from the Lighthouse result. Desktop preset
- * sets emulatedFormFactor: "desktop"; mobile preset sets "mobile".
+ * Form-factor detection: reads configSettings.formFactor (Lighthouse 7+), or the
+ * older emulatedFormFactor. stats.yml passes --settings.formFactor=mobile for the
+ * mobile pass and --settings.preset=desktop (which sets formFactor) for desktop.
  */
 
 import { readdirSync, readFileSync } from 'fs'
@@ -87,34 +87,42 @@ function extractRunData(url, result) {
  * Slots Lighthouse results by URL and form factor, keeping the latest file per pair.
  * A form factor with no result of its own stays missing (#346): it is never filled
  * from the other one, which is how desktop figures used to appear as mobile.
+ * Each (url, form factor) pair keeps its median run by performance score; with an even
+ * number of runs, the lower of the two middle runs (numberOfRuns is 2 in lighthouserc.cjs).
  */
 export function slotRuns(results) {
-  const byUrlFormFactor = new Map()  // key: `${url}::${formFactor|''}` → { file, result }
-  for (const { file, result } of results) {
-    const url = result?.finalUrl || result?.requestedUrl
+  const byUrlFormFactor = new Map()  // key: `${url}::${formFactor|''}` → [{ file, result }]
+  for (const entry of results) {
+    const url = entry.result?.finalUrl || entry.result?.requestedUrl
     if (!url) continue
-    const mapKey = `${url}::${extractFormFactor(result) ?? ''}`
-    const existing = byUrlFormFactor.get(mapKey)
-    if (!existing || file > existing.file) byUrlFormFactor.set(mapKey, { file, result })
+    const mapKey = `${url}::${extractFormFactor(entry.result) ?? ''}`
+    if (!byUrlFormFactor.has(mapKey)) byUrlFormFactor.set(mapKey, [])
+    byUrlFormFactor.get(mapKey).push(entry)
   }
 
   const runs = {}
-  for (const [mapKey, { result }] of byUrlFormFactor) {
+  const hasUnkeyed = new Set()
+  for (const [mapKey, entries] of byUrlFormFactor) {
+    const sorted = entries.slice().sort((a, b) =>
+      (a.result.categories?.performance?.score ?? 0) - (b.result.categories?.performance?.score ?? 0)
+      || a.file.localeCompare(b.file))
+    const { result } = sorted[Math.floor((sorted.length - 1) / 2)]
     const [url, ff] = mapKey.split('::')
     const runData = extractRunData(url, result)
     if (!runs[url]) runs[url] = { url }
     if (ff === 'mobile') runs[url].mobile = runData
     else if (ff === 'desktop') runs[url].desktop = runData
     // No form-factor info: merge flat (backward compat with old single-preset runs)
-    else Object.assign(runs[url], runData)
+    else { Object.assign(runs[url], runData); hasUnkeyed.add(url) }
   }
 
-  // Flat fields mirror one form factor for older readers. They never feed a form-factor slot.
-  for (const run of Object.values(runs)) {
-    if (run.performance == null) {
-      const source = run.mobile ?? run.desktop
-      if (source) Object.assign(run, source)
-    }
+  // Flat fields mirror desktop for older readers (in practice they were desktop before
+  // #346, when the mobile pass was always deleted). They never feed a form-factor slot,
+  // and never overwrite an unkeyed result.
+  for (const [url, run] of Object.entries(runs)) {
+    if (hasUnkeyed.has(url)) continue
+    const source = run.desktop ?? run.mobile
+    if (source) Object.assign(run, source)
   }
   return runs
 }
