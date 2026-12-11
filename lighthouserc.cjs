@@ -7,7 +7,8 @@
  * The scheduled CI workflow (/.github/workflows/stats.yml) runs this daily.
  *
  * perf.js detects form factor from configSettings.emulatedFormFactor in each
- * result file, so both presets can write to the same .lighthouseci/ directory.
+ * result file, so both presets can write to the same .lighthouseci/ directory. The second
+ * collect passes --additive, or lhci deletes the first pass's results (#346).
  *
  * LHCI v0.15 note: omit startServerCommand entirely for external URLs.
  * An empty string triggers staticDistDir auto-detection and fails in CI.
