@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { buildPerfSnapshot } from './perf-snapshot.js'
 import { monthWindow, aggregateMonth, previousPeriod } from './field-vitals.js'
 
-const perf = { fetchedAt: '2026-12-11T16:56:56Z', runs: { 'https://sugartown.io/': { mobile: { performance: 95, fetchTime: '2026-12-11T16:52:38Z' } } } }
+const perf = { fetchedAt: '2026-12-11T16:56:56Z', runs: { 'https://sugartown.io/': { mobile: { performance: 95, fetchTime: '2026-12-11T16:52:38Z' }, desktop: { performance: 96 } } } }
 const month = (period) => ({ window: { from: `${period}-01`, to: `${period}-10`, days: 10 }, firstDay: `${period}-10`, mobile: { lcp: { p75: 2600, n: 4 } }, desktop: {} })
 const fieldVitals = { minSamples: 50, months: { '2026-11': month('2026-11'), '2026-12': month('2026-12'), '2027-01': month('2027-01') } }
 const fresh = { perf: true, fieldVitals: true }
@@ -67,4 +67,11 @@ test('a month reports p75 from one sample, with its count and first day', () => 
 test('a partial previous month is kept, not replaced, when days 1 to 4 all failed (code review)', () => {
   const previous = { period: '2026-12', partial: true }
   assert.equal(buildPerfSnapshot({ now: at('2027-01-05T06:00:00Z'), previous, perf, fieldVitals, fresh }), previous)
+})
+
+test('a full snapshot waits for both devices until the 4th (ship review)', () => {
+  const previous = { period: '2026-12', partial: true }
+  const desktopOnly = { fetchedAt: 'x', runs: { 'https://sugartown.io/': { desktop: { performance: 96 } } } }
+  assert.equal(buildPerfSnapshot({ now: at('2027-01-01T06:00:00Z'), previous, perf: desktopOnly, fieldVitals, fresh }).partial, true)
+  assert.equal(buildPerfSnapshot({ now: at('2027-01-04T06:00:00Z'), previous, perf: desktopOnly, fieldVitals, fresh }).partial, false)
 })

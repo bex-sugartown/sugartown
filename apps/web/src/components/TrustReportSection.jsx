@@ -11,7 +11,7 @@ import { formatDate } from '../lib/formatDate'
 // #309: the kicker states when Lighthouse ran, not when the build ran. ST-347: the figures
 // come from the monthly snapshot, so the date is the snapshot's run, not today's daily run.
 function buildKicker() {
-  const measured = formatMeasuredDate(stats.perfSnapshot?.lab?.fetchedAt)
+  const measured = formatMeasuredDate(stats.perfSnapshot?.lab?.fetchedAt ?? stats.perf?.fetchedAt)
   return measured ? `Lab · measured ${measured}` : 'Lab'
 }
 import { TRUST_LINKS } from '../lib/routes'

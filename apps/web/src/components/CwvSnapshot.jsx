@@ -132,7 +132,12 @@ function DataUnavailable({ children }) {
 
 export default function CwvSnapshot({ section }) {
   const { defaultFormFactor = 'desktop', cwvUrl } = section ?? {}
-  const snapshot = stats.perfSnapshot ?? null
+  // Until the first snapshot is deployed, show the daily Lighthouse run, dated, and no Field row
+  // (ship review: stats commits do not redeploy the site, so the first snapshot arrives with a push).
+  const snapshot = stats.perfSnapshot ?? (stats.perf?.runs ? {
+    period: (stats.perf.fetchedAt ?? '').slice(0, 7), partial: true, takenAt: stats.perf.fetchedAt,
+    lab: { fetchedAt: stats.perf.fetchedAt, runs: stats.perf.runs }, field: null,
+  } : null)
 
   // ── Lab: the snapshot's Lighthouse runs ────────────────────────────────────
   const labRuns = snapshot?.lab?.runs ?? {}
@@ -159,7 +164,10 @@ export default function CwvSnapshot({ section }) {
   // Read in the browser: the site is rebuilt only on a push, so the build date can be weeks old.
   const [now] = useState(() => Date.now())
   const ageDays = snapshot?.takenAt ? (now - Date.parse(snapshot.takenAt)) / 86400000 : 0
-  const outOfDate = ageDays > STALE_AFTER_DAYS
+  // A partial snapshot of a month that has ended: the full one was not taken on the 1st to the 4th.
+  const today = new Date(now)
+  const unfinished = Boolean(snapshot?.partial && snapshot.period && snapshot.period < new Date(now).toISOString().slice(0, 7))
+  const outOfDate = ageDays > STALE_AFTER_DAYS || (unfinished && today.getUTCDate() > 4)
 
   return (
     <div className={styles.root}>
@@ -173,7 +181,9 @@ export default function CwvSnapshot({ section }) {
           <span aria-hidden="true">!</span>
           <span>
             <strong>Out of date.</strong>{' '}
-            {snapshot.partial
+            {unfinished
+              ? `This is the ${monthLabel(snapshot.period)} snapshot, taken before the month ended; the full ${MONTHS[Number(snapshot.period.slice(5)) - 1]} snapshot has not been taken.`
+              : snapshot.partial
               ? `This is the ${monthLabel(snapshot.period)} snapshot so far; the daily stats update has not run since ${formatMeasuredDate(snapshot.takenAt)}.`
               : `This is the ${monthLabel(snapshot.period)} snapshot; the ${nextMonthName(snapshot.period)} update has not run.`}
           </span>
@@ -234,7 +244,7 @@ export default function CwvSnapshot({ section }) {
             </Grid>
             {visits < fieldMin && (
               <p className={styles.sampleNote}>
-                Too few visits to be representative: {visits} {snapshot.partial ? 'so far this month' : `in ${MONTHS[Number(snapshot.period.slice(5)) - 1]}`}.
+                Too few visits to be representative: {visits} {snapshot.partial && !unfinished ? 'so far this month' : `in ${MONTHS[Number(snapshot.period.slice(5)) - 1]}`}.
                 Figures settle at {fieldMin} or more.
               </p>
             )}

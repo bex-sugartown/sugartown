@@ -9,6 +9,8 @@
  * Rules, in order:
  *   1. A full snapshot of the previous month already exists: keep it, byte for byte.
  *   2. Day 1 to FULL_BUILD_LAST_DAY, fresh Lab and Field data: take the full previous month.
+ *      Before the last day it waits for a Lighthouse result with both devices, so a flaky
+ *      mobile pass is not frozen into the month (ship review).
  *      (Beacons are kept 35 days, so the whole previous month is still readable up to the 4th.)
  *   3. Any full snapshot exists, or a partial one of the previous month: keep it. After 35 days
  *      §04 labels it out of date. (A partial previous month is never replaced by a partial of
@@ -23,9 +25,12 @@
  *   field: { minSamples, window, firstDay, mobile, desktop }  // p75 whenever n >= 1
  * }
  */
-import { periodOf, previousPeriod, MIN_SAMPLES } from './field-vitals.js'
+import { periodOf, previousPeriod, MIN_SAMPLES, FULL_BUILD_LAST_DAY } from './field-vitals.js'
 
-export const FULL_BUILD_LAST_DAY = 4
+export { FULL_BUILD_LAST_DAY }
+
+/** True when some page has both a mobile and a desktop Lighthouse run. */
+const hasBothDevices = (runs) => Object.values(runs ?? {}).some((r) => r?.mobile && r?.desktop)
 
 function take(period, partial, { now, perf, fieldVitals }) {
   return {
@@ -52,7 +57,9 @@ export function buildPerfSnapshot({ now, previous, perf, fieldVitals, fresh }) {
   const args = { now, perf, fieldVitals }
 
   if (previous && !previous.partial && previous.period === prev) return previous
-  if (canTake && now.getUTCDate() <= FULL_BUILD_LAST_DAY && fieldVitals.months[prev]) return take(prev, false, args)
+  const day = now.getUTCDate()
+  if (canTake && day <= FULL_BUILD_LAST_DAY && fieldVitals.months[prev] &&
+      (hasBothDevices(perf.runs) || day === FULL_BUILD_LAST_DAY)) return take(prev, false, args)
   if (previous && (!previous.partial || previous.period === prev)) return previous
   if (canTake && fieldVitals.months[current]) return take(current, true, args)
   return previous ?? null

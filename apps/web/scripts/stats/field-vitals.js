@@ -15,7 +15,7 @@
  *   months: { 'YYYY-MM': { window: { from, to, days }, firstDay,
  *             mobile: { lcp: { p75, n }, cls: { p75, n }, inp: { p75, n } }, desktop: { ...same } } },
  * }
- * months holds the previous calendar month and the current month to date. p75 is reported
+ * months holds the current month to date, and on the 1st to the 4th the previous calendar month. p75 is reported
  * whenever n >= 1, because the snapshot shows low samples with their count (Bex, 2026-12-11).
  * ST-347 retired the 28-day aggregate (ST-310): §04 reads the monthly snapshot only.
  *
@@ -25,6 +25,8 @@
 
 export const RETENTION_DAYS = 35
 export const MIN_SAMPLES = 50
+/** The full previous-month snapshot is taken on the 1st to this day (perf-snapshot.js rule 2). */
+export const FULL_BUILD_LAST_DAY = 4
 const METRICS = ['lcp', 'cls', 'inp']
 const FORM_FACTORS = ['mobile', 'desktop']
 
@@ -82,7 +84,10 @@ export async function collectFieldVitals() {
   const store = getStore({ name: 'vitals', siteID, token })
   const now = new Date()
   const oldestKept = dayString(addDays(now, -RETENTION_DAYS))
-  const monthWindows = Object.fromEntries([previousPeriod(now), periodOf(now)]
+  // The previous month is read only while a snapshot can still take it (days 1 to 4); after that
+  // retention has already deleted its first days and nothing reads it (ship review).
+  const periods = now.getUTCDate() <= FULL_BUILD_LAST_DAY ? [previousPeriod(now), periodOf(now)] : [periodOf(now)]
+  const monthWindows = Object.fromEntries(periods
     .map((period) => [period, monthWindow(period, now)])
     .filter(([, w]) => w))
   const readFrom = Object.values(monthWindows).map((w) => w.from).sort()[0]
