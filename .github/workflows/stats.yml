@@ -63,8 +63,12 @@ jobs:
 
       # #314: build the client bundle so codeHealth can measure the entry chunk.
       # ST_SKIP_STATS stops the build from running the collectors a second time.
+      # web imports @sugartown/design-system from its built dist/, so build web's
+      # workspace dependencies first (failed daily 2026-12-07 to 12-11 without it).
       - name: Build web for the bundle figure
-        run: pnpm --filter web exec vite build
+        run: |
+          pnpm turbo run build --filter=web^...
+          pnpm --filter web exec vite build
         env:
           ST_SKIP_STATS: '1'
           # Same inlined config as production, so the measured chunk matches what ships.
