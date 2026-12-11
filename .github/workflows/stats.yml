@@ -63,11 +63,13 @@ jobs:
 
       # #314: build the client bundle so codeHealth can measure the entry chunk.
       # ST_SKIP_STATS stops the build from running the collectors a second time.
-      # web imports @sugartown/design-system from its built dist/, so build web's
-      # workspace dependencies first (failed daily 2026-12-07 to 12-11 without it).
+      # vite build alone skips the steps apps/web's own build script runs first: the
+      # design-system dist/ and the gitignored schemaManifest.js. Run those two here
+      # (the daily run failed 2026-12-07 to 12-11 without them).
       - name: Build web for the bundle figure
         run: |
-          pnpm turbo run build --filter=web^...
+          pnpm --filter @sugartown/design-system build
+          pnpm --filter web generate:schema-manifest
           pnpm --filter web exec vite build
         env:
           ST_SKIP_STATS: '1'
