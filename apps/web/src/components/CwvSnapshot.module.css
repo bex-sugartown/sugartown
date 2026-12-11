@@ -173,7 +173,7 @@
 
 /* ── Out-of-date notice (ST-347) ─────────────────────── */
 /* The snapshot is older than 35 days. Warn colour on the border only; text stays default for contrast
-   (vspec section 4: border 4.13:1 light, text 17.12:1). */
+   (border 4.69:1 light on the canvas since the warn token moved to amber-800; text 17.12:1). */
 .staleNotice {
   display: flex;
   align-items: flex-start;
