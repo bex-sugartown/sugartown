@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en" data-theme="light-pink-moon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ST-347 vspec: Monthly §04 site-performance snapshot</title>
+<link rel="stylesheet" href="../../apps/web/src/design-system/styles/tokens.css">
+<link rel="stylesheet" href="../../apps/web/src/design-system/styles/theme.pink-moon.css">
+<link rel="stylesheet" href="../conventions/doc-base.css">
+<style>
+/* Template-only styles. Every value is a Pink Moon token. */
+:root{--doc-max-width:1000px;--doc-line-height:1.5;--doc-h1-gap:var(--st-space-1);--doc-p-gap:var(--st-space-2)}
+h2{font-size:var(--st-font-size-xl);margin:var(--st-space-8) 0 var(--st-space-2);padding-top:var(--st-space-5);border-top:1px solid var(--st-color-rule-accent)}
+.vspecNote{background:var(--st-color-bg-surface);border:1px solid var(--st-color-border-strong);padding:var(--st-space-3) var(--st-space-4);margin:var(--st-space-4) 0;font-size:var(--st-font-size-sm)}
+.vspecTag{display:inline-block;font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs);font-weight:var(--st-font-weight-bold);padding:var(--st-space-half) var(--st-space-2);border:1px solid var(--st-color-border-strong);color:var(--st-color-text-default);background:var(--st-color-bg-surface-strong)}
+.vspecTagAfter{border-color:var(--st-color-brand-primary);color:var(--st-color-text-brand)}
+.vspecPair{display:grid;grid-template-columns:1fr 1fr;gap:var(--st-space-4)}
+@media (max-width:768px){.vspecPair{grid-template-columns:1fr}}
+.vspecFrame{border:1px solid var(--st-color-border-default);background:var(--st-color-bg-surface);padding:var(--st-space-3);font-size:var(--st-font-size-sm)}
+.vspecFrame img{width:100%;height:auto;display:block}
+.vspecCaption{font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs);color:var(--st-color-text-muted);margin-top:var(--st-space-2)}
+.vspecChecklist{list-style:none;padding:0;margin:var(--st-space-2) 0}
+.vspecChecklist li{padding:var(--st-space-1) 0}
+.vspecControls{display:flex;flex-wrap:wrap;gap:var(--st-space-2);margin:var(--st-space-3) 0}
+.vspecControls button{font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs);padding:var(--st-space-1) var(--st-space-3);border:1px solid var(--st-color-border-strong);background:var(--st-color-bg-surface);color:var(--st-color-text-default);cursor:pointer}
+.vspecControls button[aria-pressed="true"]{background:var(--st-color-text-default);color:var(--st-color-bg-canvas)}
+.vspecAnno{font-family:var(--st-font-family-mono);font-size:var(--st-font-size-2xs);color:var(--st-color-text-brand)}
+/* Stand-in for the live section header (TrustReportSection) and DS Grid accentTop; not shipped by this epic. */
+.vspecSectionHead{display:flex;justify-content:space-between;align-items:baseline;gap:var(--st-space-3);border-bottom:2px solid var(--st-color-text-default);padding-bottom:var(--st-space-2);margin-bottom:var(--st-space-4);font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs);text-transform:uppercase;letter-spacing:0.06em}
+.vspecSectionHead strong{font-family:var(--st-font-family-narrative);font-size:var(--st-font-size-lg);text-transform:none;letter-spacing:0;font-weight:400}
+.vspecGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--st-color-rule-accent);border:1px solid var(--st-color-rule-accent);border-top:2px solid var(--st-color-text-default)}
+.vspecRing{display:flex;flex-direction:column;align-items:center;gap:var(--st-space-2);font-family:var(--st-font-family-mono);font-size:var(--st-font-size-2xs);text-transform:uppercase;letter-spacing:0.06em;color:var(--st-color-text-muted)}
+.vspecRing span:first-child{width:72px;height:72px;border-radius:50%;border:6px solid var(--st-cwv-good-fg);display:grid;place-items:center;font-family:var(--st-font-family-narrative);font-size:var(--st-font-size-lg);color:var(--st-color-text-default);text-transform:none}
+.vspecRing.warn span:first-child{border-color:var(--st-cwv-warn-fg)}
+.vspecSegment{display:inline-flex;border:1px solid var(--st-color-border-strong);font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs)}
+.vspecSegment span{padding:var(--st-space-1) var(--st-space-3)}
+.vspecSegment span.on{background:var(--st-color-text-default);color:var(--st-color-bg-canvas)}
+
+/* ── Production classes, copied from CwvSnapshot.module.css (unchanged) ── */
+.root{display:flex;flex-direction:column;gap:var(--st-space-5)}
+.toggleRow{display:flex;justify-content:flex-end}
+.ringsSection,.cwvSection{display:flex;flex-direction:column}
+.ringGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--st-space-5);justify-items:center}
+@media (max-width:600px){.ringGrid{grid-template-columns:repeat(2,1fr)}}
+.cwvTile{display:flex;flex-direction:column;gap:var(--st-space-1);padding:var(--st-space-4);background:var(--st-stat-tile-bg);min-width:0}
+.tileGood{--tile-value-color:var(--st-cwv-good-fg)}
+.tileWarn{--tile-value-color:var(--st-cwv-warn-fg)}
+.tilePoor{--tile-value-color:var(--st-cwv-poor-fg)}
+.cwvTileLabel{font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs);font-weight:600;color:var(--st-color-text-muted);text-transform:uppercase;letter-spacing:0.06em}
+.cwvTileValue{font-family:var(--st-font-family-narrative);font-size:var(--st-font-size-display);font-weight:700;color:var(--tile-value-color,var(--st-color-text-primary));line-height:1.05}
+.cwvTileUnit{font-size:var(--st-font-size-lg);font-weight:400;color:var(--st-color-text-secondary);margin-left:2px}
+.cwvTileSub{font-family:var(--st-font-family-ui);font-size:var(--st-font-size-xs);color:var(--st-color-text-muted)}
+.cwvTileBadge{display:inline-block;margin-top:var(--st-space-1);padding:2px var(--st-space-2);border-radius:var(--st-radius-tag);font-family:var(--st-font-family-mono);font-size:var(--st-font-size-2xs);font-weight:600;text-transform:uppercase;letter-spacing:0.06em;width:fit-content}
+.badgeGood{background:var(--st-cwv-good-track);color:var(--st-cwv-good-fg)}
+.badgeWarn{background:var(--st-cwv-warn-track);color:var(--st-cwv-warn-fg)}
+.badgePoor{background:var(--st-cwv-poor-track);color:var(--st-cwv-poor-fg)}
+.tileGroupLabel{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--st-space-3);margin-bottom:var(--st-space-2);font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs);font-weight:600;color:var(--st-color-text-muted);text-transform:uppercase;letter-spacing:0.06em}
+.tileGroupMeta{font-weight:400;text-transform:none;letter-spacing:0}
+.unavailable{display:flex;align-items:flex-start;gap:var(--st-space-2);padding:var(--st-space-4);border:1px dashed var(--st-color-border-subtle);border-radius:var(--st-radius-sm);color:var(--st-color-text-muted)}
+.unavailableIcon{font-size:var(--st-font-size-md);line-height:1;flex-shrink:0}
+.unavailableText{font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs);line-height:1.5}
+
+/* ── New production classes (section 5) ── */
+/* TBD: one line under a tile row qualifying its figures. Same type as .unavailableText, no box. */
+.sampleNote{margin-top:var(--st-space-2);font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs);line-height:1.5;color:var(--st-color-text-muted)}
+/* TBD: the out-of-date state for the whole section. Solid border in the warn colour; text stays default for contrast. */
+.staleNotice{display:flex;align-items:flex-start;gap:var(--st-space-2);padding:var(--st-space-3) var(--st-space-4);border:1px solid var(--st-cwv-warn-fg);border-left-width:4px;font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs);line-height:1.5;color:var(--st-color-text-default)}
+.staleNotice strong{text-transform:uppercase;letter-spacing:0.06em}
+</style>
+</head>
+<body>
+<main>
+<button class="docThemeToggle" id="themeToggle" aria-pressed="false">Switch to dark view</button>
+<h1>ST-347 · Monthly §04 site-performance snapshot</h1>
+<p>Issue #347. Phase 0 visual spec. Class names are the production names. Values are tokens. Figures in the prototype are illustrative, not measured.</p>
+<div class="vspecNote"><strong>Status:</strong> signed off by Bex 2026-12-11. Phase 1 starts once #346 is fixed.</div>
+
+<h2>1. Interactive prototype</h2>
+<p>§04 as it would render on /platform/governance. Use the buttons to switch device and state. Lab and Field use the same label line (name left, period and sample right), the same three-tile grid, and the same sub-line under each figure. The differences are the source name, the third metric (TBT vs INP) and the sample size.</p>
+<div class="vspecControls" role="group" aria-label="Device">
+  <button data-ff="mobile" aria-pressed="true">Phone</button>
+  <button data-ff="desktop" aria-pressed="false">Computer</button>
+</div>
+<div class="vspecControls" role="group" aria-label="State">
+  <button data-state="enough" aria-pressed="false">Enough visits (63)</button>
+  <button data-state="low" aria-pressed="true">Low sample (4) · today's reality</button>
+  <button data-state="noinp" aria-pressed="false">No interactions (INP)</button>
+  <button data-state="none" aria-pressed="false">No engaged visits</button>
+  <button data-state="stale" aria-pressed="false">Out of date (41 days)</button>
+</div>
+
+<div class="vspecFrame" id="prototype">
+  <div class="vspecSectionHead"><span>§04 Site performance</span><strong>Lab scores and real-user vitals</strong><span>Lab and field · measured monthly</span></div>
+  <div class="root" id="snap"></div>
+</div>
+<p class="vspecAnno">Annotations: the kicker changes from "measured daily" to "measured monthly" (GovernancePage.jsx line 359). The Lab label moves above the rings, so the rings read as part of Lab. The rings and the Lab tiles come from the same run.</p>
+
+<h2>2. Before and after</h2>
+<div class="vspecPair">
+  <div class="vspecFrame"><span class="vspecTag">BEFORE</span>
+    <figure style="margin:var(--st-space-2) 0 0"><img src="ST-347-before-live-2026-12-11-mobile.webp" alt="Live §04 on Mobile: rings 83, 100, 96, 100; Lab LCP 4.0 s poor, CLS 0.001 good, TBT blank; Field says real-user figures are not measured yet for phones; header says measured daily"><figcaption class="vspecCaption">Captured 2026-12-11 by Bex · sugartown.io/platform/governance, Mobile. Lab figures undated; TBT missing.</figcaption></figure>
+    <figure style="margin:var(--st-space-3) 0 0"><img src="ST-347-before-live-2026-12-11-desktop.webp" alt="Live §04 on Desktop, same day"><figcaption class="vspecCaption">Captured 2026-12-11 by Bex · same page, Desktop.</figcaption></figure></div>
+  <div class="vspecFrame"><span class="vspecTag vspecTagAfter">AFTER</span>
+    <p style="margin-top:var(--st-space-2)">The prototype in section 1, in its "Low sample (4)" state: what §04 would show on 1 January 2027 at today's traffic.</p><div class="vspecCaption">Source: section 1</div></div>
+</div>
+
+<h2>3. Behaviour annotations</h2>
+<p>Not a nav surface. The only control is the existing Phone/Computer SegmentedControl, unchanged.</p>
+<table>
+<tr><th>Item</th><th>Spec</th></tr>
+<tr><td>Active state</td><td>Same as today's SegmentedControl: the selected device is filled.</td></tr>
+<tr><td>Hash/anchor behaviour</td><td>None. Not an anchor surface.</td></tr>
+<tr><td>Scroll-spy</td><td>None.</td></tr>
+<tr><td>Sticky/fixed</td><td>None.</td></tr>
+<tr><td>Mobile collapse</td><td>Same as today: rings go to 2 columns below 600px; the tile grid stays 3 columns (DS Grid <code>tabletColumns={3}</code>).</td></tr>
+<tr><td>Click side-effects</td><td>Switching device swaps both rows together. The page opens on a device that has Lab data, as today (#309).</td></tr>
+</table>
+
+<h2>4. Contrast, measured</h2>
+<p>Pairs reused from the live component were measured for ST-310 and are unchanged. New pairs:</p>
+<table>
+<tr><th>Pair</th><th>Light ratio</th><th>Dark ratio</th><th>Verdict</th></tr>
+<tr><td><code>.sampleNote</code> text on canvas</td><td colspan="3">Same token pair as <code>.unavailableText</code> (text-muted on canvas), already live. Sidecar: <code>ST-347-…contrast.json</code></td></tr>
+<tr><td><code>.staleNotice</code> text on canvas</td><td colspan="3">text-default on canvas. Sidecar measures it.</td></tr>
+<tr><td>Field value with no rating colour (low sample)</td><td colspan="3">text-primary on stat-tile-bg. Sidecar measures it.</td></tr>
+<tr><td><code>.staleNotice</code> border (non-text, 3:1)</td><td colspan="3">cwv-warn-fg, the same colour as live "needs improvement" values. Sidecar measures it.</td></tr>
+</table>
+<div class="vspecFrame"><span class="vspecCaption">Specimens the sidecar measures</span>
+<p class="sampleNote" data-cell="note">Too few visits to be representative: 4 in November. Figures settle at 50 or more.</p>
+<div class="staleNotice" data-cell="stale" style="margin-top:var(--st-space-3)"><span aria-hidden="true">!</span><span><strong>Out of date.</strong> This is the November 2026 snapshot; the December update has not run.</span></div>
+<div class="cwvTile" data-cell="plain" style="margin-top:var(--st-space-3)"><span class="cwvTileLabel">LCP</span><div class="cwvTileValue">2.6<span class="cwvTileUnit">s</span></div><span class="cwvTileSub">p75 · 4 visits</span></div>
+</div>
+<p><strong>Command:</strong> <code>pnpm --filter web validate:vspec-contrast</code>. Run 2026-12-11, all pass: sample note 4.68 light / 7.24 dark; out-of-date text 17.12 / 17.5; out-of-date border 4.13 / 12.87 (3:1 minimum); plain field value 18.35 / 14.64; field sub line 5.01 / 6.06.</p>
+
+<h2>5. Class naming table</h2>
+<table>
+<tr><th>Class</th><th>Closest existing pattern</th><th>Decision</th></tr>
+<tr><td><code>.tileGroupLabel</code>, <code>.tileGroupMeta</code>, <code>.cwvTile*</code>, <code>.unavailable*</code></td><td>Themselves (CwvSnapshot.module.css)</td><td>Reuse unchanged. Only the text they carry changes.</td></tr>
+<tr><td><code>.sampleNote</code> /* TBD */</td><td><code>.unavailable</code>: same type, but it draws a dashed box that means "no data". A note qualifying figures that are shown is not missing data.</td><td>New class, in CwvSnapshot.module.css. Name is semantic, not "lowSample", so it can carry any qualifier.</td></tr>
+<tr><td><code>.staleNotice</code> /* TBD */</td><td><code>.unavailable</code> (no warning tone); DS Callout (prose container with a heading slot; heavier than a one-line status).</td><td>New class. If you'd rather it be DS Callout, say so in section 9 item 4.</td></tr>
+</table>
+
+<h2>6. Component choice audit</h2>
+<ul>
+<li><strong>CwvSnapshot:</strong> extend in place. It already renders both rows; this changes where its data comes from and adds states.</li>
+<li><strong>CwvTile:</strong> reuse. Low sample changes only the <code>sub</code> line; ratings stay. No new prop.</li>
+<li><strong>TileGroupLabel:</strong> reuse. Lab and Field pass the same meta shape: "{period} · {sample}".</li>
+<li><strong>DataUnavailable:</strong> reuse for "no engaged visits".</li>
+<li><strong>Callout</strong> for the out-of-date notice: checked. It fits a paragraph with a title, and the notice is one line. Not used, unless decided otherwise.</li>
+<li>No new component.</li>
+</ul>
+
+<h2>7. Token list</h2>
+<table>
+<tr><th>Role</th><th>Tokens</th></tr>
+<tr><td>Tiles and labels (unchanged)</td><td><code>--st-stat-tile-bg</code>, <code>--st-cwv-{good,warn,poor}-{fg,track}</code>, <code>--st-color-text-{muted,primary,secondary}</code>, <code>--st-font-size-{xs,2xs,lg,display}</code>, <code>--st-radius-tag</code></td></tr>
+<tr><td>Sample note</td><td><code>--st-color-text-muted</code>, <code>--st-font-family-mono</code>, <code>--st-font-size-xs</code>, <code>--st-space-2</code></td></tr>
+<tr><td>Out-of-date notice</td><td><code>--st-cwv-warn-fg</code> (border), <code>--st-color-text-default</code>, <code>--st-space-{2,3,4}</code>. Border widths 1px and 4px are literals, as in the live <code>.unavailable</code> border.</td></tr>
+</table>
+
+<h2>8. Governance checks</h2>
+<table>
+<tr><th>Check</th><th>Applies</th><th>Evidence</th></tr>
+<tr><td>Phase 0 trigger (unreviewed visual format)</td><td>Yes</td><td>New states (low sample, no interactions, out of date) and changed copy on a public page.</td></tr>
+<tr><td>Nav annotations (six)</td><td>No</td><td>Section 3: not a nav surface; rows filled anyway.</td></tr>
+<tr><td>Interactive prototype</td><td>Yes</td><td>State switching is a panel switch in the prototype only; the live page has no state control. Section 1.</td></tr>
+<tr><td>CSS class reuse audit</td><td>Yes</td><td>Section 5</td></tr>
+<tr><td>Component choice audit</td><td>Yes</td><td>Section 6</td></tr>
+<tr><td>Content Write Gate</td><td>Maybe</td><td>Only if the Privacy &amp; Terms page must describe the engagement rule. Proposal at Phase 2.</td></tr>
+<tr><td>Rule-file write gate</td><td>No</td><td>No rule file in scope.</td></tr>
+<tr><td>Diagram red-pen gate</td><td>No</td><td>No diagram.</td></tr>
+<tr><td>Published figures carry their check</td><td>Yes</td><td>Every figure shows its date and sample; this is the epic's point.</td></tr>
+</table>
+
+<h2>9. Decisions answered</h2>
+<ol>
+<li><strong>Lab cadence:</strong> monthly, one shared snapshot with Field (2026-12-11).</li>
+<li><strong>Low sample:</strong> show the figures with visit count and a label (2026-12-11).</li>
+<li><strong>Which visits count:</strong> interaction or scroll, "Real visitors who engaged" (2026-12-11).</li>
+<li><strong>Rating colour at low sample:</strong> keep the good/poor colours and badges at every sample size; the sample note carries the caveat (2026-12-11).</li>
+<li><strong>Low-sample wording:</strong> as drawn (2026-12-11): "Too few visits to be representative: 4 in November. Figures settle at 50 or more."</li>
+<li><strong>Out-of-date threshold and wording:</strong> as drawn (2026-12-11): after 35 days, "Out of date. This is the November 2026 snapshot; the December update has not run." Figures stay visible under it.</li>
+<li><strong>First partial month (added at Visual QA, approved 2026-12-11):</strong> until the first full-month snapshot exists, the low-sample note reads "Too few visits to be representative: 3 so far this month. Figures settle at 50 or more." and the out-of-date notice reads "Out of date. This is the December 2026 snapshot so far; the daily stats update has not run since 11 Dec 2026."</li>
+<li><strong>Out-of-date notice style:</strong> new <code>.staleNotice</code> class, not Callout (2026-12-11).</li>
+</ol>
+
+<h2>10. Change-specific sections</h2>
+<h3>Copy per state</h3>
+<table>
+<tr><th>Where</th><th>Lab</th><th>Field</th></tr>
+<tr><td>Row label (left)</td><td>Lab · one simulated Lighthouse run</td><td>Field · real visitors who engaged, p75</td></tr>
+<tr><td>Row meta (right)</td><td>Run 1 Dec 2026</td><td>November 2026 · 4 visits</td></tr>
+<tr><td>Tile sub-line</td><td>lab · 1 Dec 2026</td><td>p75 · 4 visits</td></tr>
+<tr><td>Third metric</td><td>TBT (blocking time in the test)</td><td>INP (response to a real tap or click)</td></tr>
+<tr><td>INP, no interactions</td><td>n/a</td><td>value "—", sub "no interactions recorded"</td></tr>
+<tr><td>No data</td><td>"No Lighthouse run for phones in this snapshot."</td><td>"No engaged visits on phones in November 2026."</td></tr>
+</table>
+<h3>What counts as a visit</h3>
+<p>A page load where the visitor tapped, clicked, pressed a key or scrolled, and has not declined analytics. Visitors outside opt-in regions count by default; EU visitors count after clicking Accept (consent.js, unchanged).</p>
+
+<h2>11. Phase 0 checklist</h2>
+<ul class="vspecChecklist">
+<li>[x] vspec reviewed (Bex, 2026-12-11)</li>
+<li>[x] class table approved</li>
+<li>[x] component choice audit approved</li>
+<li>[x] open decisions answered (4 to 7)</li>
+</ul>
+</main>
+
+<script>
+// Prototype only: switches device and state. Figures are illustrative.
+const LAB = {
+  mobile:  { rings: [83, 100, 96, 100], lcp: 4028, cls: 0.001, tbt: 140 },
+  desktop: { rings: [96, 100, 96, 100], lcp: 730,  cls: 0,     tbt: 0 }
+}
+const FIELD = {
+  enough: { mobile: { lcp: [2100, 63], cls: [0.02, 63], inp: [140, 41] }, desktop: { lcp: [1200, 58], cls: [0.01, 58], inp: [80, 37] } },
+  low:    { mobile: { lcp: [2600, 4],  cls: [0.004, 4], inp: [96, 1] },   desktop: { lcp: [900, 2],   cls: [0, 2],     inp: [64, 1] } },
+  noinp:  { mobile: { lcp: [2600, 4],  cls: [0.004, 4], inp: [null, 0] }, desktop: { lcp: [900, 2],   cls: [0, 2],     inp: [null, 0] } },
+  none:   { mobile: null, desktop: null }
+}
+const T = { lcp: [2500, 4000, 'LCP'], cls: [0.1, 0.25, 'CLS'], tbt: [200, 600, 'TBT'], inp: [200, 500, 'INP'] }
+const WORD = { mobile: 'phones', desktop: 'computers' }
+let ff = 'mobile', state = 'low'
+
+const rating = (k, v) => v == null ? null : v <= T[k][0] ? 'good' : v <= T[k][1] ? 'warn' : 'poor'
+const fmt = (k, v) => v == null ? ['—', ''] : k === 'cls' ? [v.toFixed(3), ''] : k === 'lcp' ? [(v / 1000).toFixed(1), 's'] : [String(Math.round(v)), 'ms']
+const cap = (s) => s[0].toUpperCase() + s.slice(1)
+function tile(k, v, sub, showRating) {
+  const r = showRating ? rating(k, v) : null
+  const [num, unit] = fmt(k, v)
+  return `<div class="cwvTile ${r ? 'tile' + cap(r) : ''}" data-cell="tile-${k}">
+    <span class="cwvTileLabel">${T[k][2]}</span>
+    <div class="cwvTileValue">${num}${unit ? `<span class="cwvTileUnit">${unit}</span>` : ''}</div>
+    <span class="cwvTileSub">${sub}</span>
+    ${r ? `<span class="cwvTileBadge badge${cap(r)}">${r === 'warn' ? 'needs improvement' : r}</span>` : ''}
+  </div>`
+}
+const label = (name, meta) => `<div class="tileGroupLabel"><span>${name}</span><span class="tileGroupMeta">${meta}</span></div>`
+
+function render() {
+  const lab = LAB[ff]
+  const fieldState = state === 'stale' ? 'low' : state
+  const field = FIELD[fieldState][ff]
+  const period = 'November 2026', runDate = '1 Dec 2026'
+  let html = ''
+  html += `<div class="toggleRow"><span class="vspecSegment"><span class="${ff === 'mobile' ? 'on' : ''}">Mobile</span><span class="${ff === 'desktop' ? 'on' : ''}">Desktop</span></span></div>`
+  if (state === 'stale') {
+    html += `<div class="staleNotice" data-cell="stale"><span aria-hidden="true">!</span><span><strong>Out of date.</strong> This is the ${period} snapshot; the December update has not run. Figures are 41 days old.</span></div>`
+  }
+  // Lab
+  html += `<div class="cwvSection">${label('Lab · one simulated Lighthouse run', `Run ${runDate}`)}
+    <div class="ringGrid">${['Performance', 'Accessibility', 'Best practices', 'SEO'].map((n, i) =>
+      `<div class="vspecRing ${lab.rings[i] < 90 ? 'warn' : ''}"><span>${lab.rings[i]}</span><span>${n}</span></div>`).join('')}</div>
+    <div class="vspecGrid" style="margin-top:var(--st-space-5)">${['lcp', 'cls', 'tbt'].map(k => tile(k, lab[k], `lab · ${runDate}`, true)).join('')}</div></div>`
+  // Field
+  if (!field) {
+    html += `<div class="cwvSection">${label('Field · real visitors who engaged, p75', `${period} · 0 visits`)}
+      <div class="unavailable"><span class="unavailableIcon" aria-hidden="true">◦</span><span class="unavailableText">No engaged visits on ${WORD[ff]} in ${period}.</span></div></div>`
+  } else {
+    const n = Math.max(field.lcp[1], field.cls[1])
+    const low = n < 50
+    html += `<div class="cwvSection">${label('Field · real visitors who engaged, p75', `${period} · ${n} visits`)}
+      <div class="vspecGrid">${['lcp', 'cls', 'inp'].map(k => {
+        const [v, kn] = field[k]
+        const sub = v == null ? 'no interactions recorded' : `p75 · ${kn} visit${kn === 1 ? '' : 's'}`
+        return tile(k, v, sub, true)
+      }).join('')}</div>
+      ${low ? `<p class="sampleNote" data-cell="note">Too few visits to be representative: ${n} in November. Figures settle at 50 or more.</p>` : ''}</div>`
+  }
+  document.getElementById('snap').innerHTML = html
+}
+document.querySelectorAll('[data-ff]').forEach(b => b.addEventListener('click', () => {
+  ff = b.dataset.ff
+  document.querySelectorAll('[data-ff]').forEach(x => x.setAttribute('aria-pressed', x === b))
+  render()
+}))
+document.querySelectorAll('[data-state]').forEach(b => b.addEventListener('click', () => {
+  state = b.dataset.state
+  document.querySelectorAll('[data-state]').forEach(x => x.setAttribute('aria-pressed', x === b))
+  render()
+}))
+render()
+</script>
+<script src="../conventions/doc-theme-toggle.js"></script>
+</body>
+</html>
