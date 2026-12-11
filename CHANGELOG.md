@@ -12,6 +12,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #344: Page "UPDATED" labels show the last publish date instead of the first, and /privacy-and-terms drops its hand-typed date, so it shows one date. (Local preview: "UPDATED DEC 2026"; page published 2026-12-11.)
 - #340: /platform pages fit a 375px phone instead of laying out 655px wide, and the governance tables reflow to labelled cards below 860px. (Browser pane at 375px: scrollWidth 375 on all eight /platform pages.)
 - #339: The real-user vitals collector refuses more than 10 beacons a minute from one client, so a script can no longer flood the public §04 figures; it now serves at /api/vitals. (Netlify code-based rate limit; vitals.test.mjs pins the beacon URL to the function path; test:unit 69 pass.)
 - #320: /st-red-pen runs every review at a strictness level (articles and case studies strict, nodes standard, glossary and page copy lenient) and blocks a Sanity sync below that level's structure bar; stances are counted, not fact-checked, and story-bank claims count as verified. (Eval 6 passed 7 of 7.)

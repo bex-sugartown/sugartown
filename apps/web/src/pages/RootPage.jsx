@@ -78,8 +78,10 @@ export default function RootPage({ slugOverride, hideSidebar = false } = {}) {
   // Slug-derived label removed — redundant with hero eyebrow field.
   const heroShowsDate = leadHero?.showMetaFinePrint
   // "UPDATED" shows the last publish (updatedAt, stamped by Studio's autoTimestamps
-  // plugin), falling back to publishedAt for docs never re-published (#344).
-  const updatedSource = page.updatedAt || page.publishedAt
+  // plugin), or publishedAt when that is later or updatedAt is empty (#344).
+  const updatedSource = [page.updatedAt, page.publishedAt]
+    .filter(Boolean)
+    .sort((a, b) => new Date(b) - new Date(a))[0]
   const updatedLabel = !heroShowsDate && updatedSource
     ? formatDate(updatedSource, { month: 'short', year: 'numeric' }, 'en-US')?.toUpperCase() ?? null
     : null
