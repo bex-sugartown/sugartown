@@ -1,10 +1,12 @@
 /**
- * titleSort.js — article-insensitive title comparison, shared by every
- * alphabetical list on the site.
+ * titleSort.js — article-insensitive title comparison for alphabetical lists.
+ * Archives use it (archiveSort.js); the glossary and taxonomy lists do not yet.
  *
  * A leading "The", "A" or "An" is a non-filing word: it is shown, but the
  * title files under the next word ("The Agentic Caucus" sorts under A).
  * Comparison is case- and accent-insensitive and orders numbers naturally.
+ * Known limit: "A" used as a word, not an article, is stripped too ("A to Z of
+ * Headless" files under T).
  */
 
 const LEADING_ARTICLE = /^(the|a|an)\s+/i

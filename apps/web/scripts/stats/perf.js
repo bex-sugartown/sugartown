@@ -84,11 +84,13 @@ function extractRunData(url, result) {
 }
 
 /**
- * Slots Lighthouse results by URL and form factor, keeping the latest file per pair.
+ * Slots Lighthouse results by URL and form factor.
  * A form factor with no result of its own stays missing (#346): it is never filled
  * from the other one, which is how desktop figures used to appear as mobile.
  * Each (url, form factor) pair keeps its median run by performance score; with an even
- * number of runs, the lower of the two middle runs (numberOfRuns is 2 in lighthouserc.cjs).
+ * number of runs, the lower of the two middle runs. numberOfRuns is 2 in lighthouserc.cjs,
+ * so today that is the lower of two. A run with no performance score (a Lighthouse runtime
+ * error) is used only when no scored run exists.
  */
 export function slotRuns(results) {
   const byUrlFormFactor = new Map()  // key: `${url}::${formFactor|''}` → [{ file, result }]
@@ -103,7 +105,8 @@ export function slotRuns(results) {
   const runs = {}
   const hasUnkeyed = new Set()
   for (const [mapKey, entries] of byUrlFormFactor) {
-    const sorted = entries.slice().sort((a, b) =>
+    const scored = entries.filter((e) => e.result.categories?.performance?.score != null)
+    const sorted = (scored.length ? scored : entries).slice().sort((a, b) =>
       (a.result.categories?.performance?.score ?? 0) - (b.result.categories?.performance?.score ?? 0)
       || a.file.localeCompare(b.file))
     const { result } = sorted[Math.floor((sorted.length - 1) / 2)]

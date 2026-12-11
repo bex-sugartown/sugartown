@@ -66,3 +66,12 @@ test('flat fields mirror desktop when both form factors ran', () => {
   ])
   assert.equal(runs['https://sugartown.io/'].performance, 96)
 })
+
+test('a run with no score is skipped when a scored run exists', () => {
+  const errored = { ...lhr('https://sugartown.io/', 'mobile', '2026-12-11T14:54:00Z', 0), categories: { performance: { score: null } } }
+  const runs = slotRuns([
+    { file: 'lhr-1.json', result: lhr('https://sugartown.io/', 'mobile', '2026-12-11T14:53:00Z', 77) },
+    { file: 'lhr-2.json', result: errored },
+  ])
+  assert.equal(runs['https://sugartown.io/'].mobile.performance, 77)
+})
