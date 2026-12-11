@@ -127,6 +127,22 @@ export async function run(outputPath = OUTPUT_PATH, lastGoodPath = LAST_GOOD_PAT
     }
   }
 
+  // ST-347: the monthly §04 snapshot. Derived from this run's perf and fieldVitals; on most
+  // days it returns the previous snapshot unchanged (scripts/stats/perf-snapshot.js).
+  const { buildPerfSnapshot } = await import('./stats/perf-snapshot.js')
+  const previousSnapshot = lastGood.perfSnapshot ?? existing.perfSnapshot
+  const perfSnapshot = buildPerfSnapshot({
+    now: new Date(),
+    previous: previousSnapshot,
+    perf: networkResults.perf,
+    fieldVitals: networkResults.fieldVitals,
+    fresh: { perf: 'perf' in lastGoodUpdates, fieldVitals: 'fieldVitals' in lastGoodUpdates },
+  })
+  if (perfSnapshot && perfSnapshot !== previousSnapshot) {
+    lastGoodUpdates.perfSnapshot = perfSnapshot
+    console.log(`  [stats] perfSnapshot: took ${perfSnapshot.period}${perfSnapshot.partial ? ' (month to date)' : ''}`)
+  }
+
   // Write last-good updates — only successful collectors, never overwrite with stale
   if (Object.keys(lastGoodUpdates).length > 0) {
     const nextLastGood = { ...lastGood, ...lastGoodUpdates, updatedAt: new Date().toISOString() }
@@ -141,6 +157,7 @@ export async function run(outputPath = OUTPUT_PATH, lastGoodPath = LAST_GOOD_PAT
     storybook,
     repo,
     ...networkResults,
+    ...(perfSnapshot ? { perfSnapshot } : {}),
   }
 
   writeFileSync(outputPath, JSON.stringify(stats, null, 2))
