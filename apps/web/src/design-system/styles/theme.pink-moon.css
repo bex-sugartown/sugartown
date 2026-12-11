@@ -163,7 +163,7 @@
   --st-cwv-good-fg:     var(--st-color-seafoam-800);   /* 700 was 3.2:1 on the good track (#271) */
   --st-cwv-warn-arc:    var(--st-color-amber-600);
   --st-cwv-warn-track:  rgba(251, 186, 36, 0.15);
-  --st-cwv-warn-fg:     var(--st-color-amber-700);
+  --st-cwv-warn-fg:     var(--st-color-amber-800);   /* 700 was 4.08:1 on the warn track over the tile surface (ST-347 ship CI) */
   --st-cwv-poor-arc:    var(--st-color-maroon-600);
   --st-cwv-poor-track:  rgba(185, 28, 104, 0.15);
   --st-cwv-poor-fg:     var(--st-color-maroon-700);
