@@ -159,3 +159,35 @@
   line-height: 1.5;
 }
 
+
+/* ── Sample note (ST-347) ────────────────────────────── */
+/* One line under a tile row qualifying figures that are shown. Same type as .unavailableText, no box:
+   the dashed box means "no data", and these figures exist. */
+.sampleNote {
+  margin: var(--st-space-2) 0 0;
+  font-family: var(--st-font-family-mono);
+  font-size: var(--st-font-size-xs);
+  line-height: 1.5;
+  color: var(--st-color-text-muted);
+}
+
+/* ── Out-of-date notice (ST-347) ─────────────────────── */
+/* The snapshot is older than 35 days. Warn colour on the border only; text stays default for contrast
+   (vspec section 4: border 4.13:1 light, text 17.12:1). */
+.staleNotice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--st-space-2);
+  padding: var(--st-space-3) var(--st-space-4);
+  border: 1px solid var(--st-cwv-warn-fg);
+  border-left-width: 4px;
+  font-family: var(--st-font-family-mono);
+  font-size: var(--st-font-size-xs);
+  line-height: 1.5;
+  color: var(--st-color-text-default);
+}
+
+.staleNotice strong {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}

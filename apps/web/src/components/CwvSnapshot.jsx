@@ -1,23 +1,17 @@
 /**
- * CwvSnapshot — CWV Snapshot report block for TrustReportSection (SUG-100).
+ * CwvSnapshot — §04 Site performance on /platform/governance (SUG-100, ST-310, ST-347).
  *
- * Renders 4 Lighthouse score rings (Performance / Accessibility / Best Practices / SEO)
- * and 3 lab vitals tiles (LCP / CLS / TBT) with a mobile/desktop form-factor toggle.
+ * Renders one monthly snapshot (stats.perfSnapshot, built by scripts/stats/perf-snapshot.js):
+ * a Lab row (4 Lighthouse score rings and LCP / CLS / TBT from one simulated run) and a Field row
+ * (LCP / CLS / INP at p75 from real visitors who engaged), with a mobile/desktop toggle.
  *
- * Data source: stats.perf.runs[cwvUrl], Lighthouse lab data from the daily stats run
- * (.github/workflows/stats.yml). perf.js slots the two passes by form factor.
+ * ST-347 (vspec docs/drafts/ST-347, signed off 2026-12-11): both rows use one label line, name on
+ * the left and "{date or period} · {sample}" on the right, and one tile grid. Every figure carries
+ * its date. Field shows its figures at any sample size, keeps its ratings, and adds a note under
+ * 50 visits. A snapshot taken more than 35 days ago is labelled out of date above both rows.
  *
- * #309: no hard-coded fallbacks. A May 2026 snapshot (PERF_BACKUP) and an invented
- * CrUX baseline (CRUX_BACKUP) used to render whenever real data was missing, under a
- * "Live data" label. CrUX has returned no-data for this origin every day since May
- * (too little traffic), so the tiles now show lab vitals. INP needs a real interaction,
- * so TBT stands in for it in the lab. A missing form factor shows DataUnavailable,
- * never the other form factor's numbers.
- *
- * ST-310: a second row shows real-user field vitals (LCP, CLS, INP) from stats.fieldVitals, the
- * site's own consent-gated beacon reduced to p75 over 28 days by scripts/stats/field-vitals.js.
- * Each tile shows its sample size; a metric under the minimum shows how many visits it has, and
- * when all three are under it the row is one notice. Spec: docs/shipped/ST-310 vspec.
+ * #309: no hard-coded fallbacks, and a missing form factor shows DataUnavailable, never the
+ * other form factor's numbers.
  */
 import { useState } from 'react'
 import stats from '../generated/stats.json'
@@ -42,14 +36,38 @@ const CWV_THRESHOLDS = {
 const FIELD_METRICS = ['lcp', 'cls', 'inp']
 const DEVICE_WORD = { mobile: 'phones', desktop: 'computers' }
 const FIELD_MIN_DEFAULT = 50
-const FIELD_WINDOW_DAYS = 28
+const STALE_AFTER_DAYS = 35
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 
-// "11 Nov to 8 Dec 2026"; the first year is dropped when both ends share it.
-function formatRange(from, to) {
+// "November 2026" from "2026-11".
+function monthLabel(period) {
+  const [y, m] = period.split('-').map(Number)
+  return `${MONTHS[m - 1]} ${y}`
+}
+
+// The month after "2026-11", as "December".
+function nextMonthName(period) {
+  const m = Number(period.split('-')[1])
+  return MONTHS[m % 12]
+}
+
+// "10–14 Dec 2026", "30 Nov – 2 Dec 2026", or "10 Dec 2026" for one day.
+function dayRange(from, to) {
   const a = formatMeasuredDate(from)
   const b = formatMeasuredDate(to)
   if (!a || !b) return null
-  return `${a.slice(-4) === b.slice(-4) ? a.slice(0, -5) : a} to ${b}`
+  if (a === b) return b
+  const [da, ma, ya] = a.split(' ')
+  const [db, mb, yb] = b.split(' ')
+  if (ya !== yb) return `${a} – ${b}`
+  return ma === mb ? `${da}–${db} ${mb} ${yb}` : `${da} ${ma} – ${b}`
+}
+
+// What the Field row covers: the month, or for the first partial month its real days.
+function fieldPeriodLabel(snapshot) {
+  if (!snapshot.partial) return monthLabel(snapshot.period)
+  const w = snapshot.field?.window
+  return w ? dayRange(snapshot.field.firstDay ?? w.from, w.to) : monthLabel(snapshot.period)
 }
 
 function cwvRating(key, value) {
@@ -103,76 +121,69 @@ function TileGroupLabel({ name, meta }) {
   )
 }
 
-function DataUnavailable({ reason, children }) {
-  if (children) {
-    return (
-      <div className={styles.unavailable}>
-        <span className={styles.unavailableIcon} aria-hidden="true">◦</span>
-        <span className={styles.unavailableText}>{children}</span>
-      </div>
-    )
-  }
+function DataUnavailable({ children }) {
   return (
     <div className={styles.unavailable}>
       <span className={styles.unavailableIcon} aria-hidden="true">◦</span>
-      <span className={styles.unavailableText}>
-        {reason === 'no-form-factor'
-          ? 'No Lighthouse run for this device in the latest stats collection.'
-          : reason === 'no-lhci'
-          ? 'Lighthouse data not available — run the stats pipeline to populate scores.'
-          : 'Performance data not available.'}
-      </span>
+      <span className={styles.unavailableText}>{children}</span>
     </div>
   )
 }
 
 export default function CwvSnapshot({ section }) {
   const { defaultFormFactor = 'desktop', cwvUrl } = section ?? {}
+  const snapshot = stats.perfSnapshot ?? null
 
-  // ── Lighthouse lab data, real CI runs only ────────────────────────────────
-  const perfRuns = stats.perf?.stale ? {} : (stats.perf?.runs ?? {})
+  // ── Lab: the snapshot's Lighthouse runs ────────────────────────────────────
+  const labRuns = snapshot?.lab?.runs ?? {}
   const runKey = cwvUrl ?? 'https://sugartown.io'
   // Try exact key, then with/without trailing slash
-  const runFlat = perfRuns[runKey]
-    ?? perfRuns[runKey + '/']
-    ?? perfRuns[runKey.replace(/\/$/, '')]
-    ?? null
+  const runFlat = labRuns[runKey] ?? labRuns[runKey + '/'] ?? labRuns[runKey.replace(/\/$/, '')] ?? null
   // Open on a form factor that has data, so a missing pass is not the first thing shown.
   const [formFactor, setFormFactor] = useState(() =>
     runFlat?.[defaultFormFactor] ? defaultFormFactor
       : (Object.keys(FORM_FACTOR_OPTIONS_BY_VALUE).find((ff) => runFlat?.[ff]) ?? defaultFormFactor))
-
-  // Per-form-factor only: the flat fields mirror whichever pass ran, so falling back
-  // to them made Desktop silently show mobile scores (#309).
+  // Per-form-factor only: never the flat fields or the other device (#309, #346).
   const run = runFlat?.[formFactor] ?? null
-  const unavailableReason = !runFlat ? 'no-lhci' : 'no-form-factor'
-  const measured = formatMeasuredDate(run?.fetchTime ?? stats.perf?.fetchedAt)
-  const tileSub = measured ? `lab · ${measured}` : 'lab'
+  const runDate = formatMeasuredDate(run?.fetchTime)
 
-  // ── Real-user field data (ST-310) ──────────────────────────────────────────
-  // Missing or stale with no window means nothing was measured: show no count, since
-  // "0 of 50" would claim a measurement that never ran (ship review 2026-12-10).
-  const field = stats.fieldVitals?.window ? stats.fieldVitals : null
+  // ── Field: engaged real visitors in the snapshot's period ─────────────────
+  const field = snapshot?.field ?? null
   const fieldMin = field?.minSamples ?? FIELD_MIN_DEFAULT
-  const fieldRange = field ? formatRange(field.window.from, field.window.to) : null
+  const periodLabel = snapshot ? fieldPeriodLabel(snapshot) : null
   const fieldFor = (key) => field?.[formFactor]?.[key] ?? { p75: null, n: 0 }
-  const anyField = FIELD_METRICS.some((key) => fieldFor(key).p75 != null)
-  // The notice speaks for all three metrics, so it reports the closest one to the minimum.
-  const fieldMaxN = Math.max(...FIELD_METRICS.map((key) => fieldFor(key).n ?? 0))
+  // Visits: LCP and CLS are measured on every engaged visit, INP only when there was a tap or key.
+  const visits = Math.max(fieldFor('lcp').n ?? 0, fieldFor('cls').n ?? 0)
+
+  // ── Out of date: the monthly update has not run ───────────────────────────
+  // Read in the browser: the site is rebuilt only on a push, so the build date can be weeks old.
+  const [now] = useState(() => Date.now())
+  const ageDays = snapshot?.takenAt ? (now - Date.parse(snapshot.takenAt)) / 86400000 : 0
+  const outOfDate = ageDays > STALE_AFTER_DAYS
 
   return (
     <div className={styles.root}>
       {/* Form-factor toggle — re-enabled SUG-117 (LHCI mobile throttling fixed) */}
       <div className={styles.toggleRow}>
-        <SegmentedControl
-          options={FORM_FACTOR_OPTIONS}
-          value={formFactor}
-          onChange={setFormFactor}
-        />
+        <SegmentedControl options={FORM_FACTOR_OPTIONS} value={formFactor} onChange={setFormFactor} />
       </div>
 
-      {/* Score rings — Lighthouse lab scores */}
+      {outOfDate && (
+        <div className={styles.staleNotice} role="status">
+          <span aria-hidden="true">!</span>
+          <span>
+            <strong>Out of date.</strong>{' '}
+            {snapshot.partial
+              ? `This is the ${monthLabel(snapshot.period)} snapshot so far; the daily stats update has not run since ${formatMeasuredDate(snapshot.takenAt)}.`
+              : `This is the ${monthLabel(snapshot.period)} snapshot; the ${nextMonthName(snapshot.period)} update has not run.`}
+          </span>
+        </div>
+      )}
+
+      {/* Lab: rings and tiles from the same Lighthouse run (#309). Two blocks, so the root's
+          gap separates the rings from the tiles. */}
       <div className={styles.ringsSection}>
+        <TileGroupLabel name="Lab · one simulated Lighthouse run" meta={runDate ? `Run ${runDate}` : null} />
         {run ? (
           <div className={styles.ringGrid}>
             <ScoreRing score={run.performance ?? 0}   label="Performance" />
@@ -181,58 +192,55 @@ export default function CwvSnapshot({ section }) {
             <ScoreRing score={run.seo ?? 0}           label="SEO" />
           </div>
         ) : (
-          <>
-            {/* No run: the Lab row keeps its label, like Field (ST-310, Bex 2026-12-09) */}
-            <TileGroupLabel name="Lab" meta="one Lighthouse run" />
-            <DataUnavailable reason={unavailableReason} />
-          </>
+          <DataUnavailable>
+            {snapshot ? `No Lighthouse run for ${DEVICE_WORD[formFactor]} in this snapshot.` : 'No monthly snapshot has been taken yet.'}
+          </DataUnavailable>
         )}
       </div>
-
-      {/* Lab vitals tiles — same Lighthouse run as the rings (#309) */}
       {run && (
         <div className={styles.cwvSection}>
-          <TileGroupLabel name="Lab" meta={measured ? `one Lighthouse run, ${measured}` : 'one Lighthouse run'} />
           <Grid spacing="0" columns={3} tabletColumns={3} accentTop accentColor="ink">
             {['lcp', 'cls', 'tbt'].map((key) => (
-              <CwvTile key={key} metricKey={key} value={run[key]} sub={tileSub} />
+              <CwvTile key={key} metricKey={key} value={run[key]} sub={runDate ? `lab · ${runDate}` : 'lab'} />
             ))}
           </Grid>
         </div>
       )}
 
-      {/* Field vitals tiles — real visitors, p75 (ST-310) */}
+      {/* Field: real visitors who engaged, p75 (ST-310, ST-347) */}
       <div className={styles.cwvSection}>
         <TileGroupLabel
-          name="Field"
-          meta={`real visitors, p75 · ${fieldRange ?? `last ${FIELD_WINDOW_DAYS} days`}`}
+          name="Field · real visitors who engaged, p75"
+          meta={field ? `${periodLabel} · ${visits} visit${visits === 1 ? '' : 's'}` : null}
         />
-        {anyField ? (
-          <Grid spacing="0" columns={3} tabletColumns={3} accentTop accentColor="ink">
-            {FIELD_METRICS.map((key) => {
-              const { p75, n } = fieldFor(key)
-              return (
-                <CwvTile
-                  key={key}
-                  metricKey={key}
-                  value={p75}
-                  sub={p75 != null ? `p75 · ${n} visits` : `${n} of ${fieldMin} visits`}
-                />
-              )
-            })}
-          </Grid>
-        ) : !field ? (
-          <DataUnavailable>
-            Real-user figures are not measured yet for {DEVICE_WORD[formFactor]}.
-          </DataUnavailable>
+        {!field ? (
+          <DataUnavailable>Real-user figures are not measured yet.</DataUnavailable>
+        ) : visits === 0 ? (
+          <DataUnavailable>No engaged visits on {DEVICE_WORD[formFactor]} in {periodLabel}.</DataUnavailable>
         ) : (
-          <DataUnavailable>
-            Not enough visits yet for real-user figures on {DEVICE_WORD[formFactor]}: {fieldMaxN} of {fieldMin} in the
-            last {FIELD_WINDOW_DAYS} days. They appear once there are {fieldMin}.
-          </DataUnavailable>
+          <>
+            <Grid spacing="0" columns={3} tabletColumns={3} accentTop accentColor="ink">
+              {FIELD_METRICS.map((key) => {
+                const { p75, n } = fieldFor(key)
+                return (
+                  <CwvTile
+                    key={key}
+                    metricKey={key}
+                    value={p75}
+                    sub={p75 == null ? 'no interactions recorded' : `p75 · ${n} visit${n === 1 ? '' : 's'}`}
+                  />
+                )
+              })}
+            </Grid>
+            {visits < fieldMin && (
+              <p className={styles.sampleNote}>
+                Too few visits to be representative: {visits} {snapshot.partial ? 'so far this month' : `in ${MONTHS[Number(snapshot.period.slice(5)) - 1]}`}.
+                Figures settle at {fieldMin} or more.
+              </p>
+            )}
+          </>
         )}
       </div>
-
     </div>
   )
 }

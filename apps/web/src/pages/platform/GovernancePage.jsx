@@ -356,7 +356,7 @@ export default function GovernancePage() {
             number="§04"
             name="SITE PERFORMANCE"
             title="Lab scores and real-user vitals"
-            kicker="Lab and field · measured daily"
+            kicker="Lab and field · measured monthly"
           />
           <CwvSnapshot section={{ cwvUrl: 'https://sugartown.io/' }} />
         </section>
