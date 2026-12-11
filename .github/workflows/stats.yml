@@ -56,7 +56,8 @@ jobs:
 
       - name: Run Lighthouse CI (desktop)
         id: lhci_desktop
-        run: lhci collect --config=lighthouserc.cjs --settings.preset=desktop
+        # --additive: without it, lhci collect deletes the mobile pass's results first (#346).
+        run: lhci collect --config=lighthouserc.cjs --settings.preset=desktop --additive
         env:
           LHCI_ORIGIN: https://sugartown.io
         continue-on-error: true  # Lighthouse flakiness should not block stats commit

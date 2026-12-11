@@ -15,7 +15,7 @@
  *     "https://sugartown.io/": {
  *       // Flat (single-form-factor, backward compat):
  *       url, lcp, cls, inp, tbt, fetchTime, performance, accessibility, seo, rating,
- *       // Per-form-factor (present when both presets ran):
+ *       // Per-form-factor; a form factor with no result of its own is absent (#346):
  *       mobile:  { lcp, cls, inp, performance, accessibility, seo, bestPractices, rating } | null,
  *       desktop: { lcp, cls, inp, performance, accessibility, seo, bestPractices, rating } | null,
  *     },
@@ -83,6 +83,42 @@ function extractRunData(url, result) {
   }
 }
 
+/**
+ * Slots Lighthouse results by URL and form factor, keeping the latest file per pair.
+ * A form factor with no result of its own stays missing (#346): it is never filled
+ * from the other one, which is how desktop figures used to appear as mobile.
+ */
+export function slotRuns(results) {
+  const byUrlFormFactor = new Map()  // key: `${url}::${formFactor|''}` → { file, result }
+  for (const { file, result } of results) {
+    const url = result?.finalUrl || result?.requestedUrl
+    if (!url) continue
+    const mapKey = `${url}::${extractFormFactor(result) ?? ''}`
+    const existing = byUrlFormFactor.get(mapKey)
+    if (!existing || file > existing.file) byUrlFormFactor.set(mapKey, { file, result })
+  }
+
+  const runs = {}
+  for (const [mapKey, { result }] of byUrlFormFactor) {
+    const [url, ff] = mapKey.split('::')
+    const runData = extractRunData(url, result)
+    if (!runs[url]) runs[url] = { url }
+    if (ff === 'mobile') runs[url].mobile = runData
+    else if (ff === 'desktop') runs[url].desktop = runData
+    // No form-factor info: merge flat (backward compat with old single-preset runs)
+    else Object.assign(runs[url], runData)
+  }
+
+  // Flat fields mirror one form factor for older readers. They never feed a form-factor slot.
+  for (const run of Object.values(runs)) {
+    if (run.performance == null) {
+      const source = run.mobile ?? run.desktop
+      if (source) Object.assign(run, source)
+    }
+  }
+  return runs
+}
+
 export function collectPerf() {
   let files = []
   try {
@@ -95,63 +131,13 @@ export function collectPerf() {
     throw new Error(`No JSON files in ${LHCI_DIR}`)
   }
 
-  // Group latest file per (url, formFactor) pair
-  const byUrlFormFactor = new Map()  // key: `${url}::${formFactor|''}` → { file, result }
+  const results = []
   for (const file of files) {
     try {
-      const result = JSON.parse(readFileSync(join(LHCI_DIR, file), 'utf-8'))
-      const url = result.finalUrl || result.requestedUrl
-      if (!url) continue
-      const ff = extractFormFactor(result) ?? ''
-      const mapKey = `${url}::${ff}`
-      const existing = byUrlFormFactor.get(mapKey)
-      if (!existing || file > existing.file) {
-        byUrlFormFactor.set(mapKey, { file, result })
-      }
+      results.push({ file, result: JSON.parse(readFileSync(join(LHCI_DIR, file), 'utf-8')) })
     } catch { /* empty */ }
   }
-
-  const runs = {}
-
-  for (const [mapKey, { result }] of byUrlFormFactor) {
-    const [url, ff] = mapKey.split('::')
-    const runData = extractRunData(url, result)
-
-    if (!runs[url]) runs[url] = { url }
-
-    if (ff === 'mobile') {
-      runs[url].mobile = runData
-    } else if (ff === 'desktop') {
-      runs[url].desktop = runData
-    } else {
-      // No form-factor info — merge flat (backward compat with old single-preset runs)
-      Object.assign(runs[url], runData)
-    }
-  }
-
-  // For each URL: if only one form factor ran, mirror it as the flat fields for compat
-  for (const [url, run] of Object.entries(runs)) {
-    const hasFlat = run.performance != null
-    if (!hasFlat) {
-      const source = run.mobile ?? run.desktop
-      if (source) Object.assign(runs[url], source)
-    }
-
-    // If mobile is missing but flat + desktop both exist, the flat entry is the
-    // unlabeled mobile default run (LHCI didn't emit emulatedFormFactor for it).
-    // Promote flat data to mobile so the form-factor toggle shows distinct values.
-    if (!run.mobile && run.desktop && run.performance != null) {
-      runs[url].mobile = {
-        url: run.url,
-        lcp: run.lcp, cls: run.cls, inp: run.inp, tbt: run.tbt, fetchTime: run.fetchTime,
-        performance:   run.performance,
-        accessibility: run.accessibility,
-        bestPractices: run.bestPractices,
-        seo:           run.seo,
-        rating:        run.rating,
-      }
-    }
-  }
+  const runs = slotRuns(results)
 
   // #309: the measurement date is when Lighthouse ran, not when this collector ran.
   const fetchTimes = Object.values(runs)
