@@ -1,6 +1,8 @@
 // payload.js — ST-310. Validates one real-user Web Vitals beacon (data contract: epic doc
 // docs/backlog/ST-310-real-user-core-web-vitals.md, vspec §10a). Anything outside the contract
-// is rejected whole, so nothing unexpected is ever stored.
+// is rejected whole, so nothing unexpected is ever stored. v2 (ST-347) is the same shape, sent
+// only after the visitor engaged; v1 beacons from pages loaded before it are still accepted, and
+// the aggregator counts v2 only.
 
 export const MAX_BODY_BYTES = 1024
 const KEYS = new Set(['v', 'route', 'ff', 'lcp', 'cls', 'inp'])
@@ -21,11 +23,11 @@ export function parseVitals(bodyText) {
   }
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null
   if (Object.keys(raw).some((k) => !KEYS.has(k))) return null
-  if (raw.v !== 1) return null
+  if (raw.v !== 1 && raw.v !== 2) return null
   if (typeof raw.route !== 'string' || !ROUTE_RE.test(raw.route)) return null
   if (!FORM_FACTORS.has(raw.ff)) return null
 
-  const out = { v: 1, route: raw.route, ff: raw.ff }
+  const out = { v: raw.v, route: raw.route, ff: raw.ff }
   if (raw.lcp !== undefined) {
     if (!inRange(raw.lcp, 60000)) return null
     out.lcp = Math.round(raw.lcp)

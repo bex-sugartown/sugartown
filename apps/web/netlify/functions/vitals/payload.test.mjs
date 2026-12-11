@@ -18,7 +18,7 @@ test('anything outside the contract is rejected whole', () => {
     '',
     'not json',
     '[]',
-    JSON.stringify({ ...ok, v: 2 }),
+    JSON.stringify({ ...ok, v: 3 }),
     JSON.stringify({ ...ok, ff: 'tablet' }),
     JSON.stringify({ ...ok, route: 'articles' }),
     JSON.stringify({ ...ok, route: '/articles/x?q=1' }),
@@ -36,4 +36,8 @@ test('anything outside the contract is rejected whole', () => {
 
 test('blob keys start with the UTC day', () => {
   assert.equal(blobKey(new Date('2026-12-09T23:30:00Z'), 'abc'), '2026-12-09/abc')
+})
+
+test('a v2 (engaged) beacon keeps its version (ST-347)', () => {
+  assert.equal(parseVitals(JSON.stringify({ ...ok, v: 2 })).v, 2)
 })
