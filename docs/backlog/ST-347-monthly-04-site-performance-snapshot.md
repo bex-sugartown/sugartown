@@ -1,0 +1,99 @@
+---
+**Epic:** ST-347 — Monthly §04 site-performance snapshot
+**Issue:** [#347](https://github.com/bex-sugartown/sugartown/issues/347)
+**Status:** Todo
+**Priority:** 🟢 Next (High)
+**Merge strategy:** (a) Merge-as-you-go — one commit per phase, one CHANGELOG line at end
+**Visual:** yes
+**Vspec:** `docs/drafts/ST-347/ST-347-monthly-04-site-performance-snapshot.vspec.html`
+---
+
+# ST-347 — Monthly §04 site-performance snapshot
+
+§04 on /platform/governance shows Lab (Lighthouse) and Field (real-user vitals) from one monthly snapshot, using whatever traffic there is. Every figure states its date, its period and its sample size.
+
+## Background
+
+§04 today mixes two sources with no shared date. The Lab row's figures carry no measurement time: `stats.perf.fetchedAt` and every `fetchTime` are null in the committed `stats.json`, so the row reads only "one Lighthouse run". Bex did not realise the old placeholder CWV figures (removed in #309) were six months old, and an undated figure repeats that problem. The Field row (ST-310) hides every figure below 50 samples, and at current traffic it would show nothing for months. On 2026-12-11 the beacon had 4 phone visits and 2 computer visits in its first window.
+
+Traffic context, read from GA4 on 2026-12-11 (Demographic details: Country, Dec 1–10 vs Nov 21–30): active users went from 51 to 623, but engaged sessions only went from 2 to 35. Singapore was 258 users with 0 engaged sessions. Since ST-293 (2026-12-01), analytics consent is on by default outside opt-in regions. Bots that never clicked a banner are now counted, and the vitals beacon follows the same rule (`getEffectiveConsent()` in `apps/web/src/lib/consent.js`), so bots that run JavaScript can send vitals. At 2–4 visits a month, one bot can be most of the Field figure.
+
+Decided by Bex, 2026-12-11:
+
+1. Lab and Field share **one monthly snapshot**, taken on the 1st and covering the previous calendar month. §04 changes only when the month turns. The daily stats run continues for every other section.
+2. Field **always shows its figures** (p75) with the visit count. Below the 50-visit minimum it is labelled as too few to be representative. INP with no interactions says so.
+3. Field counts **only visits with an interaction or a scroll**, labelled "Real visitors who engaged".
+4. Lab and Field rows use **the same tile layout and date-line format**. Only the key differences are called out: source (one simulated Lighthouse run vs real visitors), third metric (TBT vs INP), and sample size.
+
+## Objective
+
+After this epic, §04 shows one dated monthly report: a Lab row from one Lighthouse run per form factor and a Field row from engaged real visitors in the previous calendar month. Both rows use the same tiles, each carries its date, period and sample size, and a snapshot older than 35 days is labelled out of date. Layers touched: the stats pipeline (`apps/web/scripts/stats/`, `.github/workflows/stats.yml`), the beacon (`apps/web/src/lib/vitals.js`, `apps/web/netlify/functions/vitals/`), and the React render (`apps/web/src/components/CwvSnapshot.jsx` and its CSS module). The Sanity schema, GROQ and content are out of scope, apart from Privacy & Terms copy if the beacon's collection rule changes (Content Write Gate).
+
+## Metadata plan
+
+Not applicable, no content piece.
+
+## Scope
+
+- [ ] **Engagement rule in the beacon:** `vitals.js` sends only after the visitor taps, clicks, presses a key or scrolls. A visit with none of these sends nothing. Layer: frontend.
+- [ ] **Monthly Field window:** `field-vitals.js` aggregates the previous calendar month rather than the trailing 28 days, and reports p75 whenever n ≥ 1, alongside n and `minSamples`. Layer: tooling (stats).
+- [ ] **Monthly snapshot:** a `stats.perfSnapshot` (name TBD at Phase 0) holding Lab per form factor plus Field, with `period` (YYYY-MM) and `takenAt`. The daily run rewrites it only when the month has changed since `takenAt`; otherwise it carries the previous snapshot forward from `stats.last-good.json`. Layer: tooling (stats).
+- [ ] **Lab figures dated:** every Lab run in the snapshot has a non-null `fetchTime`, and a missing form factor stays missing (no fallback copy, depends on #346). Layer: tooling (stats).
+- [ ] **§04 render from the snapshot:** `CwvSnapshot.jsx` reads only the snapshot. Lab and Field rows share one tile layout and one date-line format. Field has low-sample, no-interactions and no-data states, and the section has an out-of-date state (snapshot older than 35 days). Layer: frontend.
+- [ ] **Copy:** the row labels, date lines, low-sample label and out-of-date label are signed off in the vspec. The Privacy & Terms text about what the beacon collects is updated if the engagement rule changes it, through the Content Write Gate. Layer: content.
+
+## Phases
+
+| Phase | Scope bullets | Ships | Gate |
+|---|---|---|---|
+| 0 | Copy | Vspec at the path above: both rows on mobile and desktop, in every state (enough data, low sample, no interactions, no data, out of date). Class naming table and Component choice audit. | Bex signs off the vspec |
+| 1 | Engagement rule, Monthly Field window, Monthly snapshot, Lab figures dated | Pipeline writes a dated monthly snapshot; beacon counts engaged visits only | none |
+| 2 | §04 render, Copy | §04 renders the snapshot to the signed-off vspec; Privacy copy proposal if needed | Visual QA |
+
+## Acceptance Criteria
+
+- [ ] A stats run on any day other than the first daily run of a new month leaves `stats.perfSnapshot` byte-identical to the previous committed copy (unit test with a fixed `now`).
+- [ ] The first run in a new month writes a snapshot whose `period` is the previous month and whose `takenAt` is that run's time.
+- [ ] Every Lab entry in the snapshot has a non-null `fetchTime`, and mobile and desktop `fetchTime` differ on every URL.
+- [ ] With 2 Field samples, §04 shows the p75 figure, the visit count and the low-sample label. With 0 INP samples, the INP tile says no interactions were recorded.
+- [ ] A snapshot with `takenAt` 36 days before the build date renders the out-of-date label, never the figures alone.
+- [ ] A page load with no interaction or scroll sends no beacon (unit test of `vitals.js` with a mocked `navigator.sendBeacon`).
+- [ ] Both rows match the signed-off vspec: tile layout, date line, labels (Visual QA comparison table).
+- [ ] If the Privacy & Terms copy changes: proposal approved before patch, and a human publishes.
+
+## Human QA Walkthrough — example local pages
+
+> Activation audit: read `apps/web/src/App.jsx`, list every page-type whose CSS this epic
+> can reach, and build the Human QA Walkthrough table (one example local URL per page-type,
+> incl. unchanged pages as regression guards) per `docs/epic-template.md` §Human QA
+> Walkthrough. Capture one real published slug per detail page-type and datestamp it.
+
+`CwvSnapshot` renders inside `TrustReportSection`; confirm at activation which pages place a trust report section besides /platform/governance.
+
+## Technical notes
+
+- **Blocked by #346.** `perf.js` copies a desktop-only result into the mobile slot. The snapshot must not be built on that.
+- **Depends on the stats-build fix reaching main** (local commits 0d41399b, b12cd5f6, ship pending as of 2026-12-11). Without it the daily stats run fails at the bundle step and nothing is collected.
+- **Blob retention:** `field-vitals.js` deletes blobs older than 35 days. A run on the 1st still holds all of the previous month (31 days at most). If the run on the 1st fails, every later day in the month must still be able to build the previous month's snapshot, so check retention covers a run as late as the 4th, or raise it to cover the whole following month.
+- **Payload contract:** `apps/web/netlify/functions/vitals/payload.js` rejects unknown keys. If the engagement rule is enforced client-side only, the contract is unchanged. Decide at Phase 1 whether to also send an `eng` flag so the server can reject non-engaged payloads.
+- **Daily data still exists:** Lighthouse keeps running daily for the accessibility assertion (`stats.yml` "Assert Lighthouse accessibility score"). Only §04's display moves to monthly.
+- **Activation audits:** read `collect-stats.js` (the stale and last-good handling) before designing the carry-forward. Read `CwvSnapshot.jsx` and `CwvSnapshot.module.css` before the class naming table.
+- **Model & Mode:** `/model sonnet`, see below.
+
+## Model & Mode [REQUIRED]
+
+`/model sonnet`. The work is pipeline logic with unit tests plus one component render against a signed-off vspec. No architecture decision is open after Phase 0.
+
+## Non-Goals
+
+- **CrUX:** Google's field data has returned no data for this origin since May 2026. It stays out until traffic qualifies.
+- **Per-page field figures:** the snapshot reports the site as a whole, per form factor. Per-route p75 at 2–4 visits says nothing.
+- **Performance fixes:** improving LCP or CLS is ST-213 and other epics. This epic only reports.
+- **Other governance sections:** §05 and the rest keep their daily refresh.
+
+## Related
+
+- **GitHub:** [#347](https://github.com/bex-sugartown/sugartown/issues/347)
+- **Blocked by:** [#346](https://github.com/bex-sugartown/sugartown/issues/346)
+- **Relates to:** [#310](https://github.com/bex-sugartown/sugartown/issues/310) (ST-310 real-user vitals), ST-293 (consent banner only where opt-in applies), ST-213 (homepage mobile CWV remediation)
+- **Epic template:** `docs/epic-template.md` — complete Doc Type Coverage, Query Layer Checklist, Schema Enum Audit, and Files to Modify at activation time
