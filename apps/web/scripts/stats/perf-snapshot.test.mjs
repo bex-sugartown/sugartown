@@ -38,7 +38,6 @@ test('a run on the 1st that falls back to last-good data takes nothing; the 3rd 
   const previous = { period: '2026-12', partial: false, takenAt: '2027-01-01T06:00:00.000Z' }
   const stale = { perf: true, fieldVitals: false }
   assert.equal(buildPerfSnapshot({ now: at('2027-02-01T06:00:00Z'), previous, perf, fieldVitals, fresh: stale }), previous)
-  fieldVitals.months['2027-01'] = month('2027-01')
   const s = buildPerfSnapshot({ now: at('2027-02-03T06:00:00Z'), previous, perf, fieldVitals, fresh })
   assert.equal(s.period, '2027-01')
 })
@@ -63,4 +62,9 @@ test('a month reports p75 from one sample, with its count and first day', () => 
   assert.deepEqual(out.mobile.lcp, { p75: 2600, n: 1 })
   assert.deepEqual(out.mobile.inp, { p75: null, n: 0 })
   assert.equal(out.firstDay, '2026-12-10')
+})
+
+test('a partial previous month is kept, not replaced, when days 1 to 4 all failed (code review)', () => {
+  const previous = { period: '2026-12', partial: true }
+  assert.equal(buildPerfSnapshot({ now: at('2027-01-05T06:00:00Z'), previous, perf, fieldVitals, fresh }), previous)
 })

@@ -20,8 +20,12 @@ import { routeTemplate } from './routeTemplate.js'
 export const VITALS_ENDPOINT = '/api/vitals'
 const MOBILE_QUERY = '(max-width: 768px)'
 
-/** Events that mark a visit as engaged (ST-347). */
-export const ENGAGEMENT_EVENTS = ['pointerdown', 'keydown', 'scroll']
+/**
+ * Events that mark a visit as engaged (ST-347): a tap, click, key press, or a scroll the visitor
+ * made (wheel or touch). Not the `scroll` event: the browser and the app also fire it, on
+ * reload, on a #anchor and from ScrollToTop, with nobody there.
+ */
+export const ENGAGEMENT_EVENTS = ['pointerdown', 'keydown', 'wheel', 'touchmove']
 
 /** The beacon body (data contract v2: sent only after engagement), or null when nothing was measured. */
 export function buildPayload(values, route, ff) {

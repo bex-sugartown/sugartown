@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { buildPayload, createBeacon } from './vitals.js'
+import { buildPayload, createBeacon, ENGAGEMENT_EVENTS } from './vitals.js'
 
 test('payload carries the route, device and rounded values only', () => {
   assert.deepEqual(buildPayload({ lcp: 2140.6, cls: 0.01234, inp: 95.5 }, '/articles/:slug', 'mobile'),
@@ -23,6 +23,11 @@ function beaconWith(consent = 'granted') {
   beacon.values.lcp = 1200
   return { beacon, calls }
 }
+
+test('a scroll the page makes by itself is not engagement (code review)', () => {
+  assert.ok(!ENGAGEMENT_EVENTS.includes('scroll'))
+  assert.ok(ENGAGEMENT_EVENTS.includes('wheel') && ENGAGEMENT_EVENTS.includes('touchmove'))
+})
 
 test('a visit with no interaction or scroll sends nothing (ST-347)', () => {
   const { beacon, calls } = beaconWith()

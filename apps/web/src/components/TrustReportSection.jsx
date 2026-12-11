@@ -8,10 +8,10 @@ import stats from '../generated/stats.json'
 import { formatMeasuredDate } from '../lib/stats'
 import { formatDate } from '../lib/formatDate'
 
-// #309: the kicker states when Lighthouse ran, not when the build ran. generatedAt
-// was the collector's own clock, so every local build read as "measured now".
+// #309: the kicker states when Lighthouse ran, not when the build ran. ST-347: the figures
+// come from the monthly snapshot, so the date is the snapshot's run, not today's daily run.
 function buildKicker() {
-  const measured = formatMeasuredDate(stats.perf?.fetchedAt)
+  const measured = formatMeasuredDate(stats.perfSnapshot?.lab?.fetchedAt)
   return measured ? `Lab · measured ${measured}` : 'Lab'
 }
 import { TRUST_LINKS } from '../lib/routes'

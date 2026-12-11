@@ -145,7 +145,7 @@ export default function CwvSnapshot({ section }) {
       : (Object.keys(FORM_FACTOR_OPTIONS_BY_VALUE).find((ff) => runFlat?.[ff]) ?? defaultFormFactor))
   // Per-form-factor only: never the flat fields or the other device (#309, #346).
   const run = runFlat?.[formFactor] ?? null
-  const runDate = formatMeasuredDate(run?.fetchTime)
+  const runDate = formatMeasuredDate(run?.fetchTime ?? snapshot?.lab?.fetchedAt)
 
   // ── Field: engaged real visitors in the snapshot's period ─────────────────
   const field = snapshot?.field ?? null
@@ -227,7 +227,7 @@ export default function CwvSnapshot({ section }) {
                     key={key}
                     metricKey={key}
                     value={p75}
-                    sub={p75 == null ? 'no interactions recorded' : `p75 · ${n} visit${n === 1 ? '' : 's'}`}
+                    sub={p75 != null ? `p75 · ${n} visit${n === 1 ? '' : 's'}` : key === 'inp' ? 'no interactions recorded' : 'not measured'}
                   />
                 )
               })}

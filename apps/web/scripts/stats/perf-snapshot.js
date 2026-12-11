@@ -10,7 +10,9 @@
  *   1. A full snapshot of the previous month already exists: keep it, byte for byte.
  *   2. Day 1 to FULL_BUILD_LAST_DAY, fresh Lab and Field data: take the full previous month.
  *      (Beacons are kept 35 days, so the whole previous month is still readable up to the 4th.)
- *   3. Any full snapshot exists: keep it. After 35 days §04 labels it out of date.
+ *   3. Any full snapshot exists, or a partial one of the previous month: keep it. After 35 days
+ *      §04 labels it out of date. (A partial previous month is never replaced by a partial of
+ *      this month: that would drop the previous month entirely if days 1 to 4 all failed.)
  *   4. No full snapshot yet: take the current month to date, marked partial, rebuilt daily
  *      (Bex, 2026-12-11: show dated data from the first month, not "no data" until the 1st).
  *
@@ -51,7 +53,7 @@ export function buildPerfSnapshot({ now, previous, perf, fieldVitals, fresh }) {
 
   if (previous && !previous.partial && previous.period === prev) return previous
   if (canTake && now.getUTCDate() <= FULL_BUILD_LAST_DAY && fieldVitals.months[prev]) return take(prev, false, args)
-  if (previous && !previous.partial) return previous
+  if (previous && (!previous.partial || previous.period === prev)) return previous
   if (canTake && fieldVitals.months[current]) return take(current, true, args)
   return previous ?? null
 }

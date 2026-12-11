@@ -2,31 +2,27 @@
  * field-vitals.js — fieldVitals namespace collector (ST-310 Phase 2)
  *
  * Reads the real-user Web Vitals beacons that netlify/functions/vitals stores in the Netlify
- * Blobs store "vitals" (one blob per page load, key {YYYY-MM-DD}/{uuid}) and reduces the last
- * 28 complete days to a p75 per metric and device class. Deletes blobs older than 35 days, which
- * is the retention the Privacy & Terms page states. Reader: src/components/CwvSnapshot.jsx.
+ * Blobs store "vitals" (one blob per page load, key {YYYY-MM-DD}/{uuid}) and reduces each month
+ * to a p75 per metric and device class. Deletes blobs older than 35 days, which is the retention
+ * the Privacy & Terms page states. Reader: scripts/stats/perf-snapshot.js.
  *
  * Needs NETLIFY_SITE_ID and NETLIFY_AUTH_TOKEN (Blobs read from outside Netlify). Without them it
  * throws, and collect-stats.js keeps the last good data.
  *
- * Output shape (data contract, vspec §10a; lives at stats.fieldVitals):
+ * Output shape (lives at stats.fieldVitals):
  * {
- *   fetchedAt, window: { from, to, days }, minSamples,
- *   mobile:  { lcp: { p75, n }, cls: { p75, n }, inp: { p75, n } },
- *   desktop: { ...same },
+ *   fetchedAt, minSamples,
+ *   months: { 'YYYY-MM': { window: { from, to, days }, firstDay,
+ *             mobile: { lcp: { p75, n }, cls: { p75, n }, inp: { p75, n } }, desktop: { ...same } } },
  * }
- * A metric with n < minSamples has p75: null.
- *
- * ST-347 adds `months`: the previous calendar month and the current month to date, keyed
- * 'YYYY-MM', each { window: { from, to, days }, firstDay, mobile, desktop }. There p75 is
- * reported whenever n >= 1, because the snapshot shows low samples with their count
- * (Bex, 2026-12-11). Reader: scripts/stats/perf-snapshot.js.
+ * months holds the previous calendar month and the current month to date. p75 is reported
+ * whenever n >= 1, because the snapshot shows low samples with their count (Bex, 2026-12-11).
+ * ST-347 retired the 28-day aggregate (ST-310): §04 reads the monthly snapshot only.
  *
  * Only v2 beacons count: they are sent after the visitor engaged (ST-347). v1 beacons from
  * before the rule shipped are skipped.
  */
 
-export const WINDOW_DAYS = 28
 export const RETENTION_DAYS = 35
 export const MIN_SAMPLES = 50
 const METRICS = ['lcp', 'cls', 'inp']
@@ -76,25 +72,7 @@ export function p75(values) {
   return sorted[Math.ceil(0.75 * sorted.length) - 1]
 }
 
-/** The window: the 28 complete UTC days before `now`. */
-export function windowFor(now, days = WINDOW_DAYS) {
-  const to = addDays(new Date(`${dayString(now)}T00:00:00Z`), -1)
-  return { from: dayString(addDays(to, -(days - 1))), to: dayString(to), days }
-}
-
-/** Reduces beacon payloads (already inside the window) to the contract shape. */
-export function aggregateField(payloads, { window, minSamples = MIN_SAMPLES, fetchedAt }) {
-  const out = { fetchedAt, window, minSamples }
-  for (const ff of FORM_FACTORS) {
-    out[ff] = {}
-    for (const m of METRICS) {
-      const values = payloads.filter((p) => p.ff === ff && Number.isFinite(p[m])).map((p) => p[m])
-      out[ff][m] = { p75: values.length >= minSamples ? p75(values) : null, n: values.length }
-    }
-  }
-  return out
-}
-
+/** Reads the beacons for the previous and current month, and deletes expired ones. */
 export async function collectFieldVitals() {
   const siteID = process.env.NETLIFY_SITE_ID
   const token = process.env.NETLIFY_AUTH_TOKEN
@@ -103,16 +81,16 @@ export async function collectFieldVitals() {
   const { getStore } = await import('@netlify/blobs')
   const store = getStore({ name: 'vitals', siteID, token })
   const now = new Date()
-  const window = windowFor(now)
   const oldestKept = dayString(addDays(now, -RETENTION_DAYS))
   const monthWindows = Object.fromEntries([previousPeriod(now), periodOf(now)]
     .map((period) => [period, monthWindow(period, now)])
     .filter(([, w]) => w))
-  const readFrom = [window.from, ...Object.values(monthWindows).map((w) => w.from)].sort()[0]
+  const readFrom = Object.values(monthWindows).map((w) => w.from).sort()[0]
 
   const { blobs } = await store.list()
   const keys = blobs.map((b) => b.key)
-  const toRead = keys.filter((k) => k.slice(0, 10) >= readFrom && k.slice(0, 10) <= window.to)
+  const readTo = Object.values(monthWindows).map((w) => w.to).sort().at(-1)
+  const toRead = readFrom ? keys.filter((k) => k.slice(0, 10) >= readFrom && k.slice(0, 10) <= readTo) : []
   const expired = keys.filter((k) => k.slice(0, 10) < oldestKept)
 
   const payloads = []
@@ -126,9 +104,9 @@ export async function collectFieldVitals() {
   }
   if (expired.length) console.log(`  [stats] fieldVitals: deleted ${expired.length} beacons older than ${RETENTION_DAYS} days`)
 
-  const inWindow = payloads.filter((p) => p.day >= window.from && p.day <= window.to)
   return {
-    ...aggregateField(inWindow, { window, fetchedAt: now.toISOString() }),
+    fetchedAt: now.toISOString(),
+    minSamples: MIN_SAMPLES,
     months: Object.fromEntries(Object.entries(monthWindows).map(([period, w]) => [period, aggregateMonth(payloads, w)])),
   }
 }
