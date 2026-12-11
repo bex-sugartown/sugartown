@@ -12,6 +12,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- Archive pages sorted alphabetically ignore a leading The, A or An, so "The Agentic Caucus" files under A (5de93b3e, no issue; archiveSort.test.js).
 - #346: §04 mobile Lighthouse figures now come from the mobile run instead of a copy of desktop, and each page reports its median run. (Stats run 48829732969: mobile and desktop differ on all 8 pages, e.g. /articles 77 vs 94; `pnpm --filter web test:unit` 77 pass.)
 - #344: Page "UPDATED" labels show the last publish date instead of the first, and /privacy-and-terms drops its hand-typed date, so it shows one date. (Local preview: "UPDATED DEC 2026"; page published 2026-12-11.)
 - #340: /platform pages fit a 375px phone instead of laying out 655px wide, and the governance tables reflow to labelled cards below 860px. (Browser pane at 375px: scrollWidth 375 on all eight /platform pages.)
