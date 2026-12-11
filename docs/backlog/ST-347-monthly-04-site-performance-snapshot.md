@@ -25,6 +25,8 @@ Decided by Bex, 2026-12-11:
 3. Field counts **only visits with an interaction or a scroll**, labelled "Real visitors who engaged".
 4. Lab and Field rows use **the same tile layout and date-line format**. Only the key differences are called out: source (one simulated Lighthouse run vs real visitors), third metric (TBT vs INP), and sample size.
 
+Phase 0 signed off by Bex, 2026-12-11 (vspec section 9): Field keeps its good/poor colours and badges at every sample size, with a one-line sample note below 50 visits; the out-of-date notice is a new `.staleNotice` class, not Callout; copy as drawn in vspec section 10.
+
 ## Objective
 
 After this epic, §04 shows one dated monthly report: a Lab row from one Lighthouse run per form factor and a Field row from engaged real visitors in the previous calendar month. Both rows use the same tiles, each carries its date, period and sample size, and a snapshot older than 35 days is labelled out of date. Layers touched: the stats pipeline (`apps/web/scripts/stats/`, `.github/workflows/stats.yml`), the beacon (`apps/web/src/lib/vitals.js`, `apps/web/netlify/functions/vitals/`), and the React render (`apps/web/src/components/CwvSnapshot.jsx` and its CSS module). The Sanity schema, GROQ and content are out of scope, apart from Privacy & Terms copy if the beacon's collection rule changes (Content Write Gate).
@@ -46,7 +48,7 @@ Not applicable, no content piece.
 
 | Phase | Scope bullets | Ships | Gate |
 |---|---|---|---|
-| 0 | Copy | Vspec at the path above: both rows on mobile and desktop, in every state (enough data, low sample, no interactions, no data, out of date). Class naming table and Component choice audit. | Bex signs off the vspec |
+| 0 ✅ | Copy | Vspec at the path above: both rows on mobile and desktop, in every state (enough data, low sample, no interactions, no data, out of date). Class naming table and Component choice audit. | Bex signs off the vspec |
 | 1 | Engagement rule, Monthly Field window, Monthly snapshot, Lab figures dated | Pipeline writes a dated monthly snapshot; beacon counts engaged visits only | none |
 | 2 | §04 render, Copy | §04 renders the snapshot to the signed-off vspec; Privacy copy proposal if needed | Visual QA |
 
