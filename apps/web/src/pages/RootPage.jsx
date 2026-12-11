@@ -77,8 +77,11 @@ export default function RootPage({ slugOverride, hideSidebar = false } = {}) {
   // Eyebrow strip: only shows date (when hero doesn't) and draft badge.
   // Slug-derived label removed — redundant with hero eyebrow field.
   const heroShowsDate = leadHero?.showMetaFinePrint
-  const updatedLabel = !heroShowsDate && page.publishedAt
-    ? formatDate(page.publishedAt, { month: 'short', year: 'numeric' }, 'en-US')?.toUpperCase() ?? null
+  // "UPDATED" shows the last publish (updatedAt, stamped by Studio's autoTimestamps
+  // plugin), falling back to publishedAt for docs never re-published (#344).
+  const updatedSource = page.updatedAt || page.publishedAt
+  const updatedLabel = !heroShowsDate && updatedSource
+    ? formatDate(updatedSource, { month: 'short', year: 'numeric' }, 'en-US')?.toUpperCase() ?? null
     : null
   const hasEyebrow = updatedLabel || hasDraft
 
