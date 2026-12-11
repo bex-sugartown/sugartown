@@ -3,7 +3,9 @@
  *
  * Where analytics consent is in force (getEffectiveConsent() === 'granted', the same rule as
  * Google Analytics in consent.js), measures LCP, CLS and INP with Google's web-vitals library and
- * sends them once per page load, when the page is first hidden, to the collector at
+ * sends them once per page load, when the page is first hidden, if the visitor tapped, clicked,
+ * pressed a key or scrolled (ST-347: §04 counts "real visitors who engaged", so a crawler that
+ * loads the page and leaves sends nothing). The collector is at
  * VITALS_ENDPOINT (/api/vitals, netlify/functions/vitals). The payload is the route pattern, the device class
  * and the three numbers: no cookie, no identifier, no full URL. Without consent the library is
  * never loaded. A visitor who accepts mid-visit is measured from then on (web-vitals reads the
@@ -18,28 +20,56 @@ import { routeTemplate } from './routeTemplate.js'
 export const VITALS_ENDPOINT = '/api/vitals'
 const MOBILE_QUERY = '(max-width: 768px)'
 
-/** The beacon body (data contract v1), or null when nothing was measured. */
+/** Events that mark a visit as engaged (ST-347). */
+export const ENGAGEMENT_EVENTS = ['pointerdown', 'keydown', 'scroll']
+
+/** The beacon body (data contract v2: sent only after engagement), or null when nothing was measured. */
 export function buildPayload(values, route, ff) {
-  const payload = { v: 1, route, ff }
+  const payload = { v: 2, route, ff }
   if (Number.isFinite(values.lcp)) payload.lcp = Math.round(values.lcp)
   if (Number.isFinite(values.cls)) payload.cls = Math.round(values.cls * 1000) / 1000
   if (Number.isFinite(values.inp)) payload.inp = Math.round(values.inp)
   return 'lcp' in payload || 'cls' in payload || 'inp' in payload ? payload : null
 }
 
+/**
+ * One page load's beacon: holds the values and sends them at most once, only with consent and
+ * only after engagement. Pure of the DOM, so the send rule is testable (vitals.test.js).
+ */
+export function createBeacon({ route, getConsent, getFormFactor, sendBeacon }) {
+  const values = {}
+  let engaged = false
+  let sent = false
+  return {
+    values,
+    markEngaged() { engaged = true },
+    send() {
+      if (sent || !engaged || getConsent() !== 'granted') return false
+      const payload = buildPayload(values, route, getFormFactor())
+      if (payload) sent = sendBeacon(VITALS_ENDPOINT, JSON.stringify(payload))
+      return sent
+    },
+  }
+}
+
 export function initVitals() {
   if (typeof window === 'undefined' || typeof navigator.sendBeacon !== 'function') return
-  const route = routeTemplate(window.location.pathname)
-  const values = {}
+  const beacon = createBeacon({
+    route: routeTemplate(window.location.pathname),
+    getConsent: getEffectiveConsent,
+    getFormFactor: () => (window.matchMedia(MOBILE_QUERY).matches ? 'mobile' : 'desktop'),
+    sendBeacon: (url, body) => navigator.sendBeacon(url, body),
+  })
+  const { values } = beacon
   let started = false
-  let sent = false
 
-  const send = () => {
-    if (sent || getEffectiveConsent() !== 'granted') return
-    const ff = window.matchMedia(MOBILE_QUERY).matches ? 'mobile' : 'desktop'
-    const payload = buildPayload(values, route, ff)
-    if (payload) sent = navigator.sendBeacon(VITALS_ENDPOINT, JSON.stringify(payload))
+  const onEngage = () => {
+    beacon.markEngaged()
+    for (const type of ENGAGEMENT_EVENTS) window.removeEventListener(type, onEngage, true)
   }
+  for (const type of ENGAGEMENT_EVENTS) window.addEventListener(type, onEngage, { capture: true, passive: true })
+
+  const send = () => beacon.send()
 
   const start = () => {
     if (started || getEffectiveConsent() !== 'granted') return

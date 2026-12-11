@@ -1,10 +1,11 @@
 ---
 **Epic:** ST-347 — Monthly §04 site-performance snapshot
 **Issue:** [#347](https://github.com/bex-sugartown/sugartown/issues/347)
-**Status:** Todo
+**Status:** In Progress
 **Priority:** 🟢 Next (High)
 **Merge strategy:** (a) Merge-as-you-go — one commit per phase, one CHANGELOG line at end
 **Visual:** yes
+**Aligned:** 2026-12-11
 **Vspec:** `docs/drafts/ST-347/ST-347-monthly-04-site-performance-snapshot.vspec.html`
 ---
 
@@ -71,6 +72,39 @@ Not applicable, no content piece.
 > Walkthrough. Capture one real published slug per detail page-type and datestamp it.
 
 `CwvSnapshot` renders inside `TrustReportSection`; confirm at activation which pages place a trust report section besides /platform/governance.
+
+## Start audit
+
+Start review 2026-12-11. `check-epic-doc.js` exit 0; `--drift`: no rule changes and no dead paths since the doc was filed.
+
+Existing-system claims, each checked:
+
+| Claim | Check | Result |
+|---|---|---|
+| Lab figures are undated on main | `stats.json` on main before #346: `perf.fetchedAt` and every `fetchTime` null | True until #346; runs now carry `fetchTime` (stats run 48829732969) |
+| Mobile Lab figures were a copy of desktop | #346 | Fixed and shipped in e3a81bd7 |
+| Beacon follows GA's consent rule | `apps/web/src/lib/vitals.js` `getEffectiveConsent() === 'granted'` | True |
+| Payload contract rejects unknown keys and any `v` but 1 | `apps/web/netlify/functions/vitals/payload.js` `KEYS`, `raw.v !== 1` | True: the engagement marker must be a contract change |
+| Blob retention 35 days | `field-vitals.js` `RETENTION_DAYS = 35` | True; stated on Privacy & Terms |
+| Privacy & Terms says "each page load also sends" | sugartown.io/privacy-and-terms read 2026-12-11 | True: the engagement rule makes it untrue, so the Content Write Gate fires in Phase 2 |
+| Previous snapshot can be carried forward | `collect-stats.js` `lastGood` / `existing` | True: same fallback the network collectors use |
+
+Decided 2026-12-11 (Bex, start review):
+
+5. **First month:** until the first full-month snapshot exists, §04 shows a snapshot of the current month so far, with its real dates ("10–14 Dec 2026 · 3 visits"), rebuilt daily. On the 1st it becomes the full previous month.
+6. **Old beacons:** only beacons sent with the engagement rule count. The client marks them `v: 2`; `v: 1` beacons are stored but not counted.
+7. **Privacy copy:** "each page load also sends three speed measurements" becomes "each page load where you tap, click, type or scroll also sends three speed measurements". Approved wording; patched to a draft in Phase 2, published by Bex.
+
+Applied without asking (Tier 2):
+
+- **Late runs:** a full-month snapshot is built on the 1st to the 4th, which the 35-day retention covers. If all four daily runs fail, the previous snapshot stays and §04 labels it out of date after 35 days.
+- **Collector shape:** `fieldVitals` keeps its 28-day top level until Phase 2 removes its reader, and gains a per-month aggregate the snapshot reads.
+
+## Post-ship checks
+
+- [ ] The first daily stats run on main after Phase 1 writes `perfSnapshot` with `partial: true`, a December period, and Lab runs with non-null `fetchTime` per device.
+- [ ] After 2027-01-01's run, `perfSnapshot.period` is `2026-12`, `partial` is false, and the 2027-01-02 run leaves it byte-identical.
+- [ ] A beacon from a visit with no interaction or scroll does not reach `/api/vitals` (browser Network panel on sugartown.io).
 
 ## Technical notes
 
