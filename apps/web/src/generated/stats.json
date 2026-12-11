@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T14:59:40.876Z",
+  "generatedAt": "2026-12-11T16:59:15.393Z",
   "release": {
     "current": {
       "version": "0.42.0",
@@ -135,336 +135,336 @@
     "components": 97
   },
   "repo": {
-    "commits": 3689,
+    "commits": 3691,
     "epicsShipped": 121
   },
   "perf": {
     "stale": false,
-    "generatedAt": "2026-12-11T14:58:10.493Z",
-    "fetchedAt": "2026-12-11T14:57:32.869Z",
+    "generatedAt": "2026-12-11T16:57:35.897Z",
+    "fetchedAt": "2026-12-11T16:56:56.175Z",
     "runs": {
       "https://sugartown.io/": {
         "url": "https://sugartown.io/",
+        "mobile": {
+          "url": "https://sugartown.io/",
+          "lcp": 2579,
+          "cls": 0.001,
+          "inp": null,
+          "tbt": 94,
+          "fetchTime": "2026-12-11T16:52:38.474Z",
+          "performance": 95,
+          "accessibility": 100,
+          "bestPractices": 96,
+          "seo": 100,
+          "rating": "needs-improvement"
+        },
         "desktop": {
           "url": "https://sugartown.io/",
-          "lcp": 730,
+          "lcp": 826,
           "cls": 0.112,
           "inp": null,
           "tbt": 0,
-          "fetchTime": "2026-12-11T14:55:40.257Z",
+          "fetchTime": "2026-12-11T16:54:55.674Z",
           "performance": 96,
           "accessibility": 100,
           "bestPractices": 100,
           "seo": 100,
           "rating": "good"
         },
-        "lcp": 730,
-        "cls": 0.112,
+        "lcp": 2579,
+        "cls": 0.001,
         "inp": null,
-        "tbt": 0,
-        "fetchTime": "2026-12-11T14:55:40.257Z",
-        "performance": 96,
+        "tbt": 94,
+        "fetchTime": "2026-12-11T16:52:38.474Z",
+        "performance": 95,
         "accessibility": 100,
-        "bestPractices": 100,
+        "bestPractices": 96,
         "seo": 100,
-        "rating": "good",
-        "mobile": {
-          "url": "https://sugartown.io/",
-          "lcp": 730,
-          "cls": 0.112,
-          "inp": null,
-          "tbt": 0,
-          "fetchTime": "2026-12-11T14:55:40.257Z",
-          "performance": 96,
-          "accessibility": 100,
-          "bestPractices": 100,
-          "seo": 100,
-          "rating": "good"
-        }
+        "rating": "needs-improvement"
       },
       "https://sugartown.io/articles": {
         "url": "https://sugartown.io/articles",
+        "mobile": {
+          "url": "https://sugartown.io/articles",
+          "lcp": 6384,
+          "cls": 0,
+          "inp": null,
+          "tbt": 71,
+          "fetchTime": "2026-12-11T16:52:55.156Z",
+          "performance": 77,
+          "accessibility": 99,
+          "bestPractices": 96,
+          "seo": 100,
+          "rating": "poor"
+        },
         "desktop": {
           "url": "https://sugartown.io/articles",
-          "lcp": 1486,
+          "lcp": 1611,
           "cls": 0,
           "inp": null,
           "tbt": 0,
-          "fetchTime": "2026-12-11T14:55:56.747Z",
-          "performance": 95,
+          "fetchTime": "2026-12-11T16:55:12.315Z",
+          "performance": 94,
           "accessibility": 99,
           "bestPractices": 100,
           "seo": 100,
           "rating": "good"
         },
-        "lcp": 1486,
+        "lcp": 6384,
         "cls": 0,
         "inp": null,
-        "tbt": 0,
-        "fetchTime": "2026-12-11T14:55:56.747Z",
-        "performance": 95,
+        "tbt": 71,
+        "fetchTime": "2026-12-11T16:52:55.156Z",
+        "performance": 77,
         "accessibility": 99,
-        "bestPractices": 100,
+        "bestPractices": 96,
         "seo": 100,
-        "rating": "good",
-        "mobile": {
-          "url": "https://sugartown.io/articles",
-          "lcp": 1486,
-          "cls": 0,
-          "inp": null,
-          "tbt": 0,
-          "fetchTime": "2026-12-11T14:55:56.747Z",
-          "performance": 95,
-          "accessibility": 99,
-          "bestPractices": 100,
-          "seo": 100,
-          "rating": "good"
-        }
+        "rating": "poor"
       },
       "https://sugartown.io/case-studies": {
         "url": "https://sugartown.io/case-studies",
+        "mobile": {
+          "url": "https://sugartown.io/case-studies",
+          "lcp": 6323,
+          "cls": 0,
+          "inp": null,
+          "tbt": 84,
+          "fetchTime": "2026-12-11T16:53:12.226Z",
+          "performance": 77,
+          "accessibility": 99,
+          "bestPractices": 96,
+          "seo": 100,
+          "rating": "poor"
+        },
         "desktop": {
           "url": "https://sugartown.io/case-studies",
-          "lcp": 1186,
+          "lcp": 1606,
           "cls": 0,
           "inp": null,
           "tbt": 0,
-          "fetchTime": "2026-12-11T14:56:13.391Z",
-          "performance": 98,
+          "fetchTime": "2026-12-11T16:55:30.093Z",
+          "performance": 94,
           "accessibility": 99,
           "bestPractices": 100,
           "seo": 100,
           "rating": "good"
         },
-        "lcp": 1186,
+        "lcp": 6323,
         "cls": 0,
         "inp": null,
-        "tbt": 0,
-        "fetchTime": "2026-12-11T14:56:13.391Z",
-        "performance": 98,
+        "tbt": 84,
+        "fetchTime": "2026-12-11T16:53:12.226Z",
+        "performance": 77,
         "accessibility": 99,
-        "bestPractices": 100,
+        "bestPractices": 96,
         "seo": 100,
-        "rating": "good",
-        "mobile": {
-          "url": "https://sugartown.io/case-studies",
-          "lcp": 1186,
-          "cls": 0,
-          "inp": null,
-          "tbt": 0,
-          "fetchTime": "2026-12-11T14:56:13.391Z",
-          "performance": 98,
-          "accessibility": 99,
-          "bestPractices": 100,
-          "seo": 100,
-          "rating": "good"
-        }
+        "rating": "poor"
       },
       "https://sugartown.io/knowledge-graph": {
         "url": "https://sugartown.io/knowledge-graph",
+        "mobile": {
+          "url": "https://sugartown.io/knowledge-graph",
+          "lcp": 6492,
+          "cls": 0,
+          "inp": null,
+          "tbt": 143,
+          "fetchTime": "2026-12-11T16:53:29.195Z",
+          "performance": 76,
+          "accessibility": 95,
+          "bestPractices": 96,
+          "seo": 100,
+          "rating": "poor"
+        },
         "desktop": {
           "url": "https://sugartown.io/knowledge-graph",
-          "lcp": 1419,
+          "lcp": 1286,
           "cls": 0.015,
           "inp": null,
           "tbt": 0,
-          "fetchTime": "2026-12-11T14:56:29.070Z",
-          "performance": 96,
+          "fetchTime": "2026-12-11T16:55:46.830Z",
+          "performance": 97,
           "accessibility": 95,
           "bestPractices": 100,
           "seo": 100,
           "rating": "good"
         },
-        "lcp": 1419,
-        "cls": 0.015,
+        "lcp": 6492,
+        "cls": 0,
         "inp": null,
-        "tbt": 0,
-        "fetchTime": "2026-12-11T14:56:29.070Z",
-        "performance": 96,
+        "tbt": 143,
+        "fetchTime": "2026-12-11T16:53:29.195Z",
+        "performance": 76,
         "accessibility": 95,
-        "bestPractices": 100,
+        "bestPractices": 96,
         "seo": 100,
-        "rating": "good",
-        "mobile": {
-          "url": "https://sugartown.io/knowledge-graph",
-          "lcp": 1419,
-          "cls": 0.015,
-          "inp": null,
-          "tbt": 0,
-          "fetchTime": "2026-12-11T14:56:29.070Z",
-          "performance": 96,
-          "accessibility": 95,
-          "bestPractices": 100,
-          "seo": 100,
-          "rating": "good"
-        }
+        "rating": "poor"
       },
       "https://sugartown.io/platform": {
         "url": "https://sugartown.io/platform",
+        "mobile": {
+          "url": "https://sugartown.io/platform",
+          "lcp": 4935,
+          "cls": 0.003,
+          "inp": null,
+          "tbt": 43,
+          "fetchTime": "2026-12-11T16:53:46.481Z",
+          "performance": 81,
+          "accessibility": 100,
+          "bestPractices": 96,
+          "seo": 100,
+          "rating": "poor"
+        },
         "desktop": {
           "url": "https://sugartown.io/platform",
-          "lcp": 1134,
+          "lcp": 1352,
           "cls": 0.008,
           "inp": null,
           "tbt": 0,
-          "fetchTime": "2026-12-11T14:56:44.696Z",
-          "performance": 98,
+          "fetchTime": "2026-12-11T16:56:03.460Z",
+          "performance": 96,
           "accessibility": 100,
           "bestPractices": 100,
           "seo": 100,
           "rating": "good"
         },
-        "lcp": 1134,
-        "cls": 0.008,
+        "lcp": 4935,
+        "cls": 0.003,
         "inp": null,
-        "tbt": 0,
-        "fetchTime": "2026-12-11T14:56:44.696Z",
-        "performance": 98,
+        "tbt": 43,
+        "fetchTime": "2026-12-11T16:53:46.481Z",
+        "performance": 81,
         "accessibility": 100,
-        "bestPractices": 100,
+        "bestPractices": 96,
         "seo": 100,
-        "rating": "good",
-        "mobile": {
-          "url": "https://sugartown.io/platform",
-          "lcp": 1134,
-          "cls": 0.008,
-          "inp": null,
-          "tbt": 0,
-          "fetchTime": "2026-12-11T14:56:44.696Z",
-          "performance": 98,
-          "accessibility": 100,
-          "bestPractices": 100,
-          "seo": 100,
-          "rating": "good"
-        }
+        "rating": "poor"
       },
       "https://sugartown.io/about": {
         "url": "https://sugartown.io/about",
+        "mobile": {
+          "url": "https://sugartown.io/about",
+          "lcp": 5118,
+          "cls": 0.008,
+          "inp": null,
+          "tbt": 28,
+          "fetchTime": "2026-12-11T16:54:04.009Z",
+          "performance": 80,
+          "accessibility": 100,
+          "bestPractices": 96,
+          "seo": 100,
+          "rating": "poor"
+        },
         "desktop": {
           "url": "https://sugartown.io/about",
-          "lcp": 1179,
-          "cls": 0.082,
+          "lcp": 1370,
+          "cls": 0,
           "inp": null,
           "tbt": 0,
-          "fetchTime": "2026-12-11T14:57:00.264Z",
+          "fetchTime": "2026-12-11T16:56:20.965Z",
           "performance": 96,
           "accessibility": 100,
           "bestPractices": 100,
           "seo": 100,
           "rating": "good"
         },
-        "lcp": 1179,
-        "cls": 0.082,
+        "lcp": 5118,
+        "cls": 0.008,
         "inp": null,
-        "tbt": 0,
-        "fetchTime": "2026-12-11T14:57:00.264Z",
-        "performance": 96,
+        "tbt": 28,
+        "fetchTime": "2026-12-11T16:54:04.009Z",
+        "performance": 80,
         "accessibility": 100,
-        "bestPractices": 100,
+        "bestPractices": 96,
         "seo": 100,
-        "rating": "good",
-        "mobile": {
-          "url": "https://sugartown.io/about",
-          "lcp": 1179,
-          "cls": 0.082,
-          "inp": null,
-          "tbt": 0,
-          "fetchTime": "2026-12-11T14:57:00.264Z",
-          "performance": 96,
-          "accessibility": 100,
-          "bestPractices": 100,
-          "seo": 100,
-          "rating": "good"
-        }
+        "rating": "poor"
       },
       "https://sugartown.io/articles/sanity-table-authoring-ux": {
         "url": "https://sugartown.io/articles/sanity-table-authoring-ux",
+        "mobile": {
+          "url": "https://sugartown.io/articles/sanity-table-authoring-ux",
+          "lcp": 4955,
+          "cls": 0,
+          "inp": null,
+          "tbt": 23,
+          "fetchTime": "2026-12-11T16:54:21.384Z",
+          "performance": 78,
+          "accessibility": 98,
+          "bestPractices": 96,
+          "seo": 100,
+          "rating": "poor"
+        },
         "desktop": {
           "url": "https://sugartown.io/articles/sanity-table-authoring-ux",
-          "lcp": 1143,
-          "cls": 0.06,
+          "lcp": 1267,
+          "cls": 0,
           "inp": null,
           "tbt": 0,
-          "fetchTime": "2026-12-11T14:57:16.171Z",
+          "fetchTime": "2026-12-11T16:56:38.898Z",
           "performance": 97,
           "accessibility": 98,
           "bestPractices": 100,
           "seo": 100,
           "rating": "good"
         },
-        "lcp": 1143,
-        "cls": 0.06,
+        "lcp": 4955,
+        "cls": 0,
         "inp": null,
-        "tbt": 0,
-        "fetchTime": "2026-12-11T14:57:16.171Z",
-        "performance": 97,
+        "tbt": 23,
+        "fetchTime": "2026-12-11T16:54:21.384Z",
+        "performance": 78,
         "accessibility": 98,
-        "bestPractices": 100,
+        "bestPractices": 96,
         "seo": 100,
-        "rating": "good",
-        "mobile": {
-          "url": "https://sugartown.io/articles/sanity-table-authoring-ux",
-          "lcp": 1143,
-          "cls": 0.06,
-          "inp": null,
-          "tbt": 0,
-          "fetchTime": "2026-12-11T14:57:16.171Z",
-          "performance": 97,
-          "accessibility": 98,
-          "bestPractices": 100,
-          "seo": 100,
-          "rating": "good"
-        }
+        "rating": "poor"
       },
       "https://sugartown.io/nodes/post-mortems-as-system-upgrades": {
         "url": "https://sugartown.io/nodes/post-mortems-as-system-upgrades",
+        "mobile": {
+          "url": "https://sugartown.io/nodes/post-mortems-as-system-upgrades",
+          "lcp": 6460,
+          "cls": 0,
+          "inp": null,
+          "tbt": 44,
+          "fetchTime": "2026-12-11T16:54:39.179Z",
+          "performance": 74,
+          "accessibility": 100,
+          "bestPractices": 96,
+          "seo": 100,
+          "rating": "poor"
+        },
         "desktop": {
           "url": "https://sugartown.io/nodes/post-mortems-as-system-upgrades",
-          "lcp": 1438,
-          "cls": 0.001,
+          "lcp": 1632,
+          "cls": 0,
           "inp": null,
           "tbt": 0,
-          "fetchTime": "2026-12-11T14:57:32.869Z",
-          "performance": 95,
+          "fetchTime": "2026-12-11T16:56:56.175Z",
+          "performance": 94,
           "accessibility": 100,
           "bestPractices": 100,
           "seo": 100,
           "rating": "good"
         },
-        "lcp": 1438,
-        "cls": 0.001,
+        "lcp": 6460,
+        "cls": 0,
         "inp": null,
-        "tbt": 0,
-        "fetchTime": "2026-12-11T14:57:32.869Z",
-        "performance": 95,
+        "tbt": 44,
+        "fetchTime": "2026-12-11T16:54:39.179Z",
+        "performance": 74,
         "accessibility": 100,
-        "bestPractices": 100,
+        "bestPractices": 96,
         "seo": 100,
-        "rating": "good",
-        "mobile": {
-          "url": "https://sugartown.io/nodes/post-mortems-as-system-upgrades",
-          "lcp": 1438,
-          "cls": 0.001,
-          "inp": null,
-          "tbt": 0,
-          "fetchTime": "2026-12-11T14:57:32.869Z",
-          "performance": 95,
-          "accessibility": 100,
-          "bestPractices": 100,
-          "seo": 100,
-          "rating": "good"
-        }
+        "rating": "poor"
       }
     }
   },
   "crux": {
-    "fetchedAt": "2026-12-11T14:58:11.060Z",
+    "fetchedAt": "2026-12-11T16:57:36.210Z",
     "origin": "https://sugartown.io",
     "available": false,
     "reason": "no-data"
   },
   "fieldVitals": {
-    "fetchedAt": "2026-12-11T14:58:11.067Z",
+    "fetchedAt": "2026-12-11T16:57:36.217Z",
     "window": {
       "from": "2026-11-13",
       "to": "2026-12-10",
@@ -501,7 +501,7 @@
     }
   },
   "security": {
-    "fetchedAt": "2026-12-11T14:59:34.182Z",
+    "fetchedAt": "2026-12-11T16:59:08.191Z",
     "scope": "apps/web production dependencies",
     "vulnerabilities": {
       "total": 0,
@@ -514,17 +514,17 @@
     "monorepoTotal": 373
   },
   "github": {
-    "fetchedAt": "2026-12-11T14:59:35.198Z",
+    "fetchedAt": "2026-12-11T16:59:09.166Z",
     "repo": "bex-sugartown/sugartown",
     "stars": 1,
     "watchers": 1,
     "forks": 0,
-    "openIssues": 122,
+    "openIssues": 124,
     "contributors": 3,
     "lastCommit": "2026-12-10T22:38:40Z"
   },
   "sanity": {
-    "fetchedAt": "2026-12-11T14:59:35.541Z",
+    "fetchedAt": "2026-12-11T16:59:09.791Z",
     "counts": {
       "article": 19,
       "node": 53,
@@ -538,7 +538,7 @@
     }
   },
   "siteGraph": {
-    "generatedAt": "2026-12-11T14:59:35.691Z",
+    "generatedAt": "2026-12-11T16:59:10.047Z",
     "nodes": [
       {
         "id": "project:sugartown-cms",
@@ -6913,9 +6913,28 @@
     ]
   },
   "githubRoadmap": {
-    "fetchedAt": "2026-12-11T14:59:38.639Z",
-    "inProgress": [],
+    "fetchedAt": "2026-12-11T16:59:13.126Z",
+    "inProgress": [
+      {
+        "identifier": "#346",
+        "title": "Lighthouse stats copy the desktop result into the mobile slot",
+        "url": "https://github.com/bex-sugartown/sugartown/issues/346",
+        "updatedAt": "2026-12-11T16:07:48Z",
+        "priority": "High",
+        "status": "In Progress",
+        "projects": []
+      }
+    ],
     "backlog": [
+      {
+        "identifier": "#347",
+        "title": "Monthly §04 site-performance snapshot: Lab and Field as one honest report",
+        "url": "https://github.com/bex-sugartown/sugartown/issues/347",
+        "updatedAt": "2026-12-11T16:11:17Z",
+        "priority": "High",
+        "status": "Todo",
+        "projects": []
+      },
       {
         "identifier": "#188",
         "title": "Add an issues field to the Sanity releaseNote type so the site can show issue numbers",
@@ -7972,6 +7991,15 @@
     ],
     "completed": [
       {
+        "identifier": "#310",
+        "title": "Real-user Core Web Vitals from sugartown.io's own visitors (web-vitals beacon)",
+        "url": "https://github.com/bex-sugartown/sugartown/issues/310",
+        "updatedAt": "2026-12-11T15:00:52Z",
+        "priority": "High",
+        "status": "Shipped",
+        "projects": []
+      },
+      {
         "identifier": "#344",
         "title": "privacy-and-terms shows two conflicting 'updated' dates; eyebrow chip reads publishedAt",
         "url": "https://github.com/bex-sugartown/sugartown/issues/344",
@@ -8080,15 +8108,6 @@
         "projects": []
       },
       {
-        "identifier": "#310",
-        "title": "Real-user Core Web Vitals from sugartown.io's own visitors (web-vitals beacon)",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/310",
-        "updatedAt": "2026-12-09T15:39:32Z",
-        "priority": "High",
-        "status": "Shipped",
-        "projects": []
-      },
-      {
         "identifier": "#315",
         "title": "Two-weekly code sweep — /simplify and /security-review on one package in rotation",
         "url": "https://github.com/bex-sugartown/sugartown/issues/315",
@@ -8154,11 +8173,11 @@
     ]
   },
   "codeHealth": {
-    "measuredAt": "2026-12-11T14:59:38.649Z",
+    "measuredAt": "2026-12-11T16:59:13.136Z",
     "review": {
-      "codeCommits": 39,
+      "codeCommits": 40,
       "reviewed": 39,
-      "coveragePct": 100,
+      "coveragePct": 98,
       "findings": {
         "found": 66,
         "fixed": 42,
@@ -8173,18 +8192,18 @@
       "high": 0,
       "moderate": 0,
       "low": 0,
-      "fetchedAt": "2026-12-11T14:59:34.182Z",
+      "fetchedAt": "2026-12-11T16:59:08.191Z",
       "scope": "apps/web production dependencies"
     },
     "tests": {
-      "unitFiles": 23,
+      "unitFiles": 24,
       "smokeSpecs": 16,
       "scope": "tracked test files; smoke specs in tests/smoke"
     },
     "bundle": {
-      "value": 181375,
+      "value": 181381,
       "budget": 216272,
-      "measuredAt": "2026-12-11T14:58:08.868Z",
+      "measuredAt": "2026-12-11T16:57:34.079Z",
       "scope": "apps/web entry chunk, gzipped"
     },
     "unused": {
