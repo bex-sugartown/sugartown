@@ -33,6 +33,21 @@ test('title sorts A to Z by default and Z to A with order=desc', () => {
   assert.deepEqual(titles(sortItems(items, desc)), ['Recent', 'Old but rewritten', 'No date', 'Middle'])
 })
 
+test('title sort ignores a leading The, A or An', () => {
+  const list = [
+    { title: 'Three Headless CMSes Walk Into a Bar' },
+    { title: 'The Agentic Caucus' },
+    { title: 'An Index' },
+    { title: 'Platform selection risk' },
+    { title: 'A Zebra' },
+    { title: 'Theory first' },
+  ]
+  const state = parseSort(new URLSearchParams('sort=title'))
+  assert.deepEqual(titles(sortItems(list, state)), [
+    'The Agentic Caucus', 'An Index', 'Platform selection risk', 'Theory first', 'Three Headless CMSes Walk Into a Bar', 'A Zebra',
+  ])
+})
+
 test('unknown params fall back to the default', () => {
   assert.deepEqual(parseSort(new URLSearchParams('sort=bogus&order=sideways')), { key: 'published', dir: 'desc' })
 })

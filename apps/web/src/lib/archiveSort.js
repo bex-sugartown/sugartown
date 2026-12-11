@@ -10,6 +10,8 @@
  * project the fields below.
  */
 
+import { compareTitles, titleSortKey } from './titleSort.js'
+
 /** @typedef {'published'|'updated'|'title'} SortKey */
 /** @typedef {'asc'|'desc'} SortDir */
 
@@ -63,20 +65,21 @@ export function dateFieldFor(key) {
 /**
  * Return a new array ordered by the sort state. Items with no value for the
  * field sort last in either direction. Ties break on title so the order is stable.
+ * Title sorting ignores a leading The, A or An (titleSort.js).
  */
 export function sortItems(items, { key, dir }) {
   const { field } = getSortOption(key)
   const sign = dir === 'asc' ? 1 : -1
   const isTitle = field === 'title'
-  const norm = (v) => (isTitle ? String(v ?? '').toLowerCase() : v ?? '')
+  const norm = (v) => (isTitle ? titleSortKey(v) : v ?? '')
   return [...items].sort((a, b) => {
     const av = norm(a[field])
     const bv = norm(b[field])
     const aMissing = av === ''
     const bMissing = bv === ''
     if (aMissing !== bMissing) return aMissing ? 1 : -1
-    const cmp = isTitle ? av.localeCompare(bv) : av < bv ? -1 : av > bv ? 1 : 0
+    const cmp = isTitle ? compareTitles(a[field], b[field]) : av < bv ? -1 : av > bv ? 1 : 0
     if (cmp !== 0) return cmp * sign
-    return String(a.title ?? '').localeCompare(String(b.title ?? ''), undefined, { sensitivity: 'base' })
+    return compareTitles(a.title, b.title)
   })
 }
