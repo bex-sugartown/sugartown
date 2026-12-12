@@ -12,6 +12,8 @@ import { Link } from 'react-router-dom'
 import { getCanonicalPath } from '../lib/routes'
 import { getLinkProps } from '../lib/linkUtils'
 import { AnchorContext } from '../lib/AnchorContext'
+import { Table, TableWrap } from '../design-system'
+import { citedText } from '../lib/citedText'
 import styles from './portableTextComponents.module.css'
 
 /**
@@ -80,4 +82,43 @@ export function DividerBlock({ value }) {
     .join(' ')
 
   return <hr className={className} />
+}
+
+/**
+ * TableBlock — shared PT `tableBlock` renderer (EPIC-0163, #337).
+ *
+ * The one table renderer for every PortableText context: page sections and
+ * detail pages (Article, GlossaryTerm, PersonProfile, Archive, SiteGraph).
+ * Passes the editor's `tone` to Table and `variant` to both Table and TableWrap.
+ */
+export function TableBlock({ value }) {
+  if (!value?.rows?.length) return null
+  const { variant = 'default', tone = 'accent', hasHeaderRow = true, rows } = value
+  const headerRow = hasHeaderRow ? rows[0] : null
+  const bodyRows = hasHeaderRow ? rows.slice(1) : rows
+  return (
+    <TableWrap variant={variant}>
+      <Table variant={variant} tone={tone}>
+        {headerRow && (
+          <thead>
+            <tr>
+              {headerRow.cells?.map((cell, i) => (
+                <th key={i}>{citedText(cell)}</th>
+              ))}
+            </tr>
+          </thead>
+        )}
+        <tbody>
+          {bodyRows.map((row, ri) => (
+            <tr key={row._key ?? ri}>
+              {row.cells?.map((cell, ci) => (
+                // data-label: column name shown on each card cell by the responsive variant (ST-175); the first cell is the card title
+                <td key={ci} data-label={ci > 0 ? headerRow?.cells?.[ci] || undefined : undefined}>{citedText(cell)}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </Table>
+    </TableWrap>
+  )
 }

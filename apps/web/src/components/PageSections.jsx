@@ -8,7 +8,7 @@ import { trackCtaClick } from '../lib/trackCtaClick'
 import { useReleaseNoteHref } from '../lib/useReleaseNoteHref'
 import { formatDate } from '../lib/formatDate'
 import { PortableText } from '@portabletext/react'
-import { Button, ButtonGroup, Media, Inset, CodeBlock, Table, TableWrap, Callout, CitationMarker, Accordion, Grid, SectionLabel, MediaLabel } from '../design-system'
+import { Button, ButtonGroup, Media, Inset, CodeBlock, Callout, CitationMarker, Accordion, Grid, SectionLabel, MediaLabel } from '../design-system'
 import { getOverlayStyles, parseOverlay, ensureSvgFilter } from '@sugartown/design-system'
 import { mapCtaStyle } from '../lib/ctaVariant'
 import { aiLabelProps, aiMediaProps } from '../lib/provenance'
@@ -20,10 +20,9 @@ import { TRUST_LINKS, getCanonicalPath } from '../lib/routes'
 import RichText from './RichText'
 import CardBuilderSection from './CardBuilderSection'
 import ImageLightbox from './ImageLightbox'
-import { LinkAnnotation, DividerBlock } from './portableTextComponents'
+import { LinkAnnotation, DividerBlock, TableBlock } from './portableTextComponents'
 import GlossaryTermAnnotation from './GlossaryTermAnnotation'
 import { preprocessPortableText, hasStatsTokens } from '../lib/portableTextStatsVars'
-import { citedText } from '../lib/citedText'
 import styles from './PageSections.module.css'
 
 // #317: TrustReportSection imports stats.json statically, so it loads as its own chunk.
@@ -140,38 +139,8 @@ const portableTextComponents = {
     },
     // Divider — horizontal rule between content blocks
     divider: ({ value }) => <DividerBlock value={value} />,
-    // Table blocks (EPIC-0163) — DS Table component with semantic HTML
-    tableBlock: ({ value }) => {
-      if (!value?.rows?.length) return null
-      const { variant = 'default', tone = 'accent', hasHeaderRow = true, rows } = value
-      const headerRow = hasHeaderRow ? rows[0] : null
-      const bodyRows = hasHeaderRow ? rows.slice(1) : rows
-      return (
-        <TableWrap variant={variant}>
-          <Table variant={variant} tone={tone}>
-            {headerRow && (
-              <thead>
-                <tr>
-                  {headerRow.cells?.map((cell, i) => (
-                    <th key={i}>{citedText(cell)}</th>
-                  ))}
-                </tr>
-              </thead>
-            )}
-            <tbody>
-              {bodyRows.map((row, ri) => (
-                <tr key={row._key ?? ri}>
-                  {row.cells?.map((cell, ci) => (
-                    // data-label: column name shown on each card cell by the responsive variant (ST-175); the first cell is the card title
-                    <td key={ci} data-label={ci > 0 ? headerRow?.cells?.[ci] || undefined : undefined}>{citedText(cell)}</td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </Table>
-        </TableWrap>
-      )
-    },
+    // Table blocks (EPIC-0163) — one renderer for page sections and detail pages (#337)
+    tableBlock: TableBlock,
   },
 }
 

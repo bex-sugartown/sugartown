@@ -9,13 +9,12 @@
  * via spread: { ...portableTextComponents, types: { ...portableTextComponents.types, richImage: … } }
  */
 import { Maximize2 } from 'lucide-react'
-import { CodeBlock, Table, TableWrap, CitationMarker, Media } from '../design-system'
+import { CodeBlock, CitationMarker, Media } from '../design-system'
 import { aiMediaProps } from './provenance'
-import { LinkAnnotation, DividerBlock } from '../components/portableTextComponents'
+import { LinkAnnotation, DividerBlock, TableBlock } from '../components/portableTextComponents'
 import ImageLightbox from '../components/ImageLightbox'
 import { urlFor } from './sanity'
 import sectionStyles from '../components/PageSections.module.css'
-import { citedText } from './citedText'
 import GlossaryTermAnnotation from '../components/GlossaryTermAnnotation'
 
 import { useState, Children } from 'react'
@@ -136,38 +135,8 @@ const portableTextComponents = {
         />
       )
     },
-    // Table blocks (EPIC-0163) — DS Table component with semantic HTML
-    tableBlock: ({ value }) => {
-      if (!value?.rows?.length) return null
-      const { variant = 'default', hasHeaderRow = true, rows } = value
-      const headerRow = hasHeaderRow ? rows[0] : null
-      const bodyRows = hasHeaderRow ? rows.slice(1) : rows
-      return (
-        <TableWrap>
-          <Table variant={variant}>
-            {headerRow && (
-              <thead>
-                <tr>
-                  {headerRow.cells?.map((cell, i) => (
-                    <th key={i}>{citedText(cell)}</th>
-                  ))}
-                </tr>
-              </thead>
-            )}
-            <tbody>
-              {bodyRows.map((row, ri) => (
-                <tr key={row._key ?? ri}>
-                  {row.cells?.map((cell, ci) => (
-                    // data-label: column name shown on each card cell by the responsive variant (ST-175); the first cell is the card title
-                    <td key={ci} data-label={ci > 0 ? headerRow?.cells?.[ci] || undefined : undefined}>{citedText(cell)}</td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </Table>
-        </TableWrap>
-      )
-    },
+    // Table blocks (EPIC-0163) — one renderer for page sections and detail pages (#337)
+    tableBlock: TableBlock,
   },
 }
 
