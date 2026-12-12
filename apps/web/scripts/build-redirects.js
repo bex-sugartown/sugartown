@@ -217,6 +217,14 @@ async function main() {
     }
   }
 
+  // A hashed chunk from an earlier deploy no longer exists. Without this rule the
+  // SPA fallback answers it with HTML and a 200, and the browser reports a MIME
+  // error instead of a missing file (#350). Existing files are served first, so
+  // this only fires for assets that are gone.
+  lines.push('')
+  lines.push('# Missing build assets — 404, never the SPA shell (#350)')
+  lines.push('/assets/*  /404  404')
+
   // Always append SPA fallback as final rule
   const SPA_FALLBACK = '/*  /app.html  200'
   lines.push('')
@@ -232,7 +240,7 @@ async function main() {
 
   console.log('\n──────────────────────────────────────────────')
   console.log(`✅  Written: apps/web/public/_redirects`)
-  const ruleCount = lines.filter(l => l && !l.startsWith('#')).length - 1 // subtract SPA fallback
+  const ruleCount = lines.filter(l => l && !l.startsWith('#')).length - 2 // subtract assets 404 + SPA fallback
   console.log(`    ${ruleCount} redirect rule(s) + SPA fallback`)
   console.log('══════════════════════════════════════════════\n')
 }

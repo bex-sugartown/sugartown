@@ -23,6 +23,21 @@ import { initVitals } from './lib/vitals.js'
 initAnalytics()
 initVitals()
 
+// A tab opened before a deploy still asks for the old hashed chunks, which the
+// deploy removed. Reload once to pick up the current build instead of rendering
+// a white screen (#350). The sessionStorage flag stops a reload loop if the
+// chunk is missing for some other reason; it clears after a clean load.
+const CHUNK_RELOAD_KEY = 'st-chunk-reload'
+window.addEventListener('vite:preloadError', (event) => {
+  if (sessionStorage.getItem(CHUNK_RELOAD_KEY)) return
+  sessionStorage.setItem(CHUNK_RELOAD_KEY, '1')
+  event.preventDefault()
+  window.location.reload()
+})
+window.addEventListener('load', () => {
+  setTimeout(() => sessionStorage.removeItem(CHUNK_RELOAD_KEY), 10000)
+})
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
