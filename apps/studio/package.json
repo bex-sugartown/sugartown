@@ -19,20 +19,20 @@
     "sanity"
   ],
   "dependencies": {
-    "@sanity/code-input": "^7.0.8",
-    "@sanity/color-input": "^6.0.3",
-    "@sanity/icons": "^3.7.4",
-    "@sanity/ui": "^3.1.14",
-    "@sanity/vision": "^5.25.0",
-    "react": "^19.1",
-    "react-dom": "^19.1",
-    "sanity": "^5.25.0",
-    "styled-components": "^6.1.18"
+    "@sanity/code-input": "^7.3.18",
+    "@sanity/color-input": "^6.1.11",
+    "@sanity/icons": "^3.8.0",
+    "@sanity/ui": "^3.5.5",
+    "@sanity/vision": "^5.31.2",
+    "react": "^19.3",
+    "react-dom": "^19.3",
+    "sanity": "^5.31.2",
+    "styled-components": "^6.7.0"
   },
   "devDependencies": {
-    "@sanity/blueprints": "0.34.1",
+    "@sanity/blueprints": "0.39.0",
     "@sanity/eslint-config-studio": "^6.0.0",
-    "@types/react": "^19.1",
+    "@types/react": "^19.3",
     "eslint": "^9.28",
     "globals": "^16.5.0",
     "typescript": "^5.8"
