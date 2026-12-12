@@ -12,6 +12,7 @@
  * 3. Composable API: images[], initialIndex, onClose
  */
 import { useEffect, useCallback, useRef, useState } from 'react'
+import { useBodyScrollLock } from '../lib/useBodyScrollLock'
 import { urlFor } from '../lib/sanity'
 import { getLinkProps, resolveImageLink } from '../lib/linkUtils'
 import { stampedCopies, aiLabelProps } from '../lib/provenance'
@@ -64,15 +65,11 @@ export default function ImageLightbox({ images, initialIndex = 0, onClose, onInd
     return () => document.removeEventListener('keydown', handleKey)
   }, [onClose, goNext, goPrev, hasMultiple])
 
-  // Lock body scroll and restore position on close
+  // Lock body scroll (shared, reference-counted, #338) and restore position on close
+  useBodyScrollLock()
   useEffect(() => {
     const scrollY = window.scrollY
-    const prev = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    return () => {
-      document.body.style.overflow = prev
-      window.scrollTo(0, scrollY)
-    }
+    return () => window.scrollTo(0, scrollY)
   }, [])
 
   // Focus the close button on mount; give focus back to whatever opened the lightbox on close (ST-205)

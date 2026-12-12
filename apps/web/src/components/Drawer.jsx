@@ -1,4 +1,5 @@
 import { useEffect, useRef, useCallback } from 'react'
+import { useBodyScrollLock } from '../lib/useBodyScrollLock'
 import styles from './Drawer.module.css'
 
 /**
@@ -14,16 +15,16 @@ export default function Drawer({ children, label, open, onClose }) {
   const closeButtonRef = useRef(null)
   const previousFocusRef = useRef(null)
 
+  // Shared, reference-counted lock: closing the drawer never unlocks a page an open lightbox still holds (#338)
+  useBodyScrollLock(open)
+
   useEffect(() => {
     if (open) {
       previousFocusRef.current = document.activeElement
-      document.body.style.overflow = 'hidden'
       requestAnimationFrame(() => closeButtonRef.current?.focus())
     } else {
-      document.body.style.overflow = ''
       previousFocusRef.current?.focus()
     }
-    return () => { document.body.style.overflow = '' }
   }, [open])
 
   useEffect(() => {
