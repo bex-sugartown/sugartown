@@ -12,6 +12,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #350: A tab opened before a deploy no longer goes white when it asks for code the deploy removed; the page reloads once onto the current build, and missing build files return 404 instead of the app shell. (Local preview with a chunk removed: one reload, no loop; `pnpm test:smoke` 86 pass.)
 - #338: Closing the mobile menu or sidebar drawer no longer unlocks page scroll behind an open image lightbox; both share one reference-counted scroll lock. (Browser pane at 375px: drawer closed over an open lightbox, body overflow stays hidden until the lightbox closes; useBodyScrollLock.test.js 3 pass.)
 - #337: Tables in article, glossary and person body text now take the editor's tone and wide variant, as tables in page sections already did; both use one table renderer. (Browser pane: body-text serializer renders tone=subdued and variant=wide; no published body-text table exists yet, so no live page changes today.)
 - Archive pages sorted alphabetically ignore a leading The, A or An, so "The Agentic Caucus" files under A (5de93b3e, no issue; archiveSort.test.js).
