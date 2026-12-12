@@ -10,12 +10,12 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "react": "^19.2.0"
+    "react": "^19.3.1"
   },
   "devDependencies": {
     "@sugartown/eslint-config": "workspace:*",
     "@sugartown/tsconfig": "workspace:*",
-    "@types/react": "^19.2.5",
+    "@types/react": "^19.3.3",
     "eslint": "^8.56.0",
     "typescript": "^5.3.3"
   }
