@@ -273,7 +273,7 @@ export default function GovernancePage() {
 
         <section id="recent-releases" className={styles.section}>
           <SectionLabel
-            level="h3"
+            level="h2"
             number="§01"
             name="RECENT RELEASES"
             title="Latest shipped versions"
@@ -288,7 +288,7 @@ export default function GovernancePage() {
 
         <section id="roadmap" className={styles.section}>
           <SectionLabel
-            level="h3"
+            level="h2"
             number="§02"
             name="ROADMAP"
             title="GitHub issues, in flight and on deck"
@@ -336,7 +336,7 @@ export default function GovernancePage() {
 
         <section id="release-process" className={styles.section}>
           <SectionLabel
-            level="h3"
+            level="h2"
             number="§03"
             name="RELEASE PROCESS"
             title="How a change reaches production"
@@ -352,7 +352,7 @@ export default function GovernancePage() {
 
         <section id="site-performance" className={styles.section}>
           <SectionLabel
-            level="h3"
+            level="h2"
             number="§04"
             name="SITE PERFORMANCE"
             title="Lab scores and real-user vitals"
@@ -363,7 +363,7 @@ export default function GovernancePage() {
 
         <section id="code-health" className={styles.section}>
           <SectionLabel
-            level="h3"
+            level="h2"
             number="§05"
             name="CODE HEALTH"
             title="Review, tests and upkeep"
@@ -421,7 +421,7 @@ export default function GovernancePage() {
 
         <section id="ai-governance" className={styles.section}>
           <SectionLabel
-            level="h3"
+            level="h2"
             number="§06"
             name="AI GOVERNANCE WORKFLOW"
             title="Epic lifecycle, layer-tagged"
@@ -445,7 +445,7 @@ export default function GovernancePage() {
 
         <section id="governance-artifacts" className={styles.section}>
           <SectionLabel
-            level="h3"
+            level="h2"
             number="§07"
             name="ARTIFACTS"
             title="Briefs, prompts, conventions"
