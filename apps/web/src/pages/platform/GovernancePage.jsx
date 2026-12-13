@@ -145,27 +145,28 @@ const ARTIFACTS = [
   {
     eyebrow: 'Prompt',
     title: 'Release Assistant',
-    body: 'Structured prompt for cutting a release: five gates from the CHANGELOG entry to the version bump, then the tag and a draft release note.',
+    body: 'Structured prompt for cutting a release: the AI drafts the CHANGELOG entry and release notes, one human review approves them, then the commit, the tag and a draft release note.',
     href: 'https://github.com/bex-sugartown/sugartown/blob/main/docs/workflows/release-assistant-prompt.md',
   },
 ]
 
 const RELEASE_DIAGRAM = {
   _key: 'gov-release-process',
-  // Node-for-node mapping verified against docs/workflows/release-assistant-prompt.md's
-  // Step/Gate table — re-check there before editing either side alone (SUG-245).
+  // Node-for-node mapping verified against docs/workflows/release-assistant-prompt.md
+  // Steps 0–3E and its RELEASE REVIEW — re-check there before editing either side alone
+  // (SUG-245). Claim table: docs/diagrams/redpen-governance-release-process.md.
   code: `flowchart LR
-    A["Collect\\nSignals"] -->|"Collect"| B["Source of\\nTruth"]
-    B -->|"Gate 1"| C["Normalize"]
-    C -->|"Gate 2"| D["CHANGELOG\\nEntry"]
-    D -->|"Gate 3"| E["Release\\nNotes"]
-    E -->|"Gate 4"| F["Commit +\\nVersion"]
-    F -->|"Gate 5"| G["Tag\\nRelease"]
+    A["Collect\\nSignals"] --> B["Source of\\nTruth"]
+    B --> C["Normalize"]
+    C --> D["Draft\\nCHANGELOG"]
+    D --> E["Draft Release\\nNotes"]
+    E -->|"Release review"| F["Write, Version\\n+ Commit"]
+    F --> G["Tag\\nRelease"]
     G --> H["Sanity\\nDraft"]`,
   width: 'wide',
-  // #309: 5 gates. Backlog gates 6–7 retired with the backlog file, 2026-08-05.
-  // Tag (Step 3D) and Sanity draft (Step 3E) run after Gate 5 with no gate of their own.
-  caption: 'Release process — 5 gates',
+  // #358: one gate, the release review, replaced Gates 1–5 (2026-12-13).
+  // Tag (Step 3D) and Sanity draft (Step 3E) run after the commit with no gate of their own.
+  caption: 'Release process: one review gate',
 }
 
 // ── Workflow lifecycle diagram (SUG-244) ──────────────────

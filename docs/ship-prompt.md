@@ -1,6 +1,12 @@
 # PROMPT — Sugartown Ship
-**Version:** v5 (2026-11-06)
-**Supersedes:** v4 (2026-11-06); v4 superseded v3 (2026-09-05); v3 superseded v2 (2026-08-19), consolidated from `/eod` and `/mini-release` under SUG-100 Phase 3b
+**Version:** v6 (2026-12-13)
+**Supersedes:** v5 (2026-11-06); v5 superseded v4 (2026-11-06); v4 superseded v3 (2026-09-05); v3 superseded v2 (2026-08-19), consolidated from `/eod` and `/mini-release` under SUG-100 Phase 3b
+
+> **v5 → v6 changes (issue #358):**
+> - Step 7: `/st-release` now has one gate, its RELEASE REVIEW, not five.
+> - Step 8: the GitHub Release publishes without asking once CI concludes `success`. Its body is
+>   the CHANGELOG section approved at the release review, extracted verbatim (Bex, 2026-12-13).
+>   Chromatic (step 2) and push (step 3) are unchanged and stay Tier 1.
 
 > **v4 → v5 changes (issue #191):**
 > - New PHASE 3 step 9 and a Phase 4 line run `pnpm check:release`. A run whose check exits 1 is
@@ -314,14 +320,14 @@ After delivering the briefing, propose actions in this order:
      `.claude/commands/ship.md`), **and** step 5's CI run concluded `success`. A red CI run skips
      this step exactly as it skips step 6 — do not cut a release on code CI hasn't verified. Report
      "`--release` passed but CI blocked it" in Phase 4 rather than proceeding anyway.
-   - Read and follow `docs/workflows/release-assistant-prompt.md` in full — its own 5 gates apply
-     unchanged. This promotes the **entire** `[Unreleased]` buffer into one versioned entry,
+   - Read and follow `docs/workflows/release-assistant-prompt.md` in full — its one gate, the
+     RELEASE REVIEW, applies unchanged (#358). This promotes the **entire** `[Unreleased]` buffer into one versioned entry,
      covering every epic accumulated since the last release, not just what this ship pushed
      (SUG-100 S9, acceptance criterion: proven by cutting a release after 2+ epics accumulate).
    - Without `--release`: skip this step. Code is live; no version is cut. `[Unreleased]` keeps
      accumulating for the next release, whenever that runs.
    - **Do not push `/st-release`'s commit or tag.** Both end local by design
-     (`docs/workflows/release-assistant-prompt.md`, Gate 5 / STEP 3D) and ship with the next
+     (`docs/workflows/release-assistant-prompt.md`, STEP 3C / STEP 3D) and ship with the next
      `/st-ship`. Report them as unpushed in Phase 4; that is a complete `--release` run.
 
 8. **Publish pending release** (milestone + GitHub Release) — only if step 5 concluded `success`
@@ -369,25 +375,19 @@ After delivering the briefing, propose actions in this order:
      ms_number=$(gh api repos/bex-sugartown/sugartown/milestones --jq '.[] | select(.title=="vX.Y.0") | .number')
      gh api repos/bex-sugartown/sugartown/milestones/$ms_number -X PATCH -f state=closed
      ```
-   - **Publish the GitHub Release (stop and ask).** Extract that version's own section from
-     `CHANGELOG.md` — the Release is a rendering of the ledger, never a rewrite of it:
+   - **Publish the GitHub Release (no gate, #358).** This step only runs after step 5's CI run
+     concluded `success` (above). Extract that version's own section from `CHANGELOG.md` — the
+     Release is a rendering of the ledger, never a rewrite of it:
      ```bash
      awk '/^## \[X\.Y\.0\]/{flag=1; print; next} /^## \[/{flag=0} flag' CHANGELOG.md
      ```
-     Print the extracted section to chat, then ask via `AskUserQuestion`:
-     ```
-     Question: "Publish vX.Y.0 as a GitHub Release? Body is the CHANGELOG section shown above."
-     Options:
-       - "Publish it — create the GitHub Release"
-       - "Skip — I'll publish it manually later"
-       - "Stop — let me review the notes first"
-     ```
-     On "Publish it — create the GitHub Release": save the extracted section to a temp file and
-     run `gh release create vX.Y.0 --title vX.Y.0 --notes-file <that file>`. The tag already
-     exists on the remote (checked above), so this attaches the release to it rather than
-     creating a new one.
-     On "Skip": report the milestone as closed and the release as unpublished. The next
-     `/st-ship` finds the same tag and offers it again; choose Skip again to leave it.
+     Save it to a temp file and run `gh release create vX.Y.0 --title vX.Y.0 --notes-file <that file>`.
+     The tag already exists on the remote (checked above), so this attaches the release to it
+     rather than creating a new one. No question: the text is the CHANGELOG entry approved at
+     `/st-release`'s RELEASE REVIEW, verbatim (Bex, 2026-12-13).
+     **Stop instead of publishing** if the extract is empty, or if it differs from the
+     `[X.Y.0]` section in the release commit itself (`git show vX.Y.0:CHANGELOG.md`): something
+     edited the ledger after the review. Report it in Phase 4 and ask what to do.
    - Report milestone state, assigned issue numbers, and release publish state in Phase 4.
 
 9. **Release completeness check** — always, after steps 1 to 8 (#191)
@@ -431,7 +431,7 @@ Post-ship checks: [passed: list / owed to Bex: list per issue / failed, kept at 
 Release: [--release not passed / version vX.Y.0 cut — commit + tag local, ship with next /st-ship / --release passed but CI blocked it]
 Release completeness (step 9): [complete / N steps outstanding: list / not checked, exit 2]
 Cloud refs (step 6b): [deletable, not deleted: list / kept, not in main: list / none]
-Release publish (step 8): [no unpublished release tag / milestone vX.Y.0 — N issues assigned, GitHub Release published / milestone done, release skipped]
+Release publish (step 8): [no unpublished release tag / milestone vX.Y.0 — N issues assigned, GitHub Release published / milestone done, release not published: reason]
 Uncommitted changes: [none / list]
 Stashes: [none / list]
 ```

@@ -39,7 +39,7 @@ A Sugartown MCP server turns the governance documents and live repo state into c
 | Non-Goal | Why excluded |
 |----------|--------------|
 | Write operations to Sanity | The MCP is read-and-validate only. Mutations are Claude Code's job, not the MCP's. |
-| Git operations | Commits, branches, and PRs are out of scope. The five-gate pipeline is a process, not an automation target here. |
+| Git operations | Commits, branches, and PRs are out of scope. The release pipeline is a process, not an automation target here. |
 | Storybook rendering | Component visual state is not callable via MCP; visual QA remains a human-gated deliverable per the visual QA principle. |
 | Netlify deploy orchestration | Build and deploy triggers are handled by GitHub Actions; not in scope for v1. |
 | Resume Factory or commerce adapter tools | Deferred to a v2 scope once the core repo tools are proven. |
@@ -58,7 +58,7 @@ A Sugartown MCP server turns the governance documents and live repo state into c
 | US-006 | Active epic context | As Bex, I want to call `sugartown_get_epic()` at session start so that Claude Code has the current epic scope without me pasting it | Tool returns the content of the active epic from `docs/prompts/` (most recently modified EPIC-*.md file) | P1 |
 | US-007 | Changelog access | As Bex, I want to call `sugartown_get_changelog(5)` so that Claude Code knows what shipped recently before proposing changes | Tool returns the last N release entries from `CHANGELOG.md` with version, date, and summary | P1 |
 | US-008 | Validate field name | As Claude Code, I want to call `sugartown_validate_field("featuredImage", "caseStudy")` so that I catch Single Field Authority violations before committing | Tool returns `valid: false` with the canonical alternative field name when a violation is detected | P1 |
-| US-009 | Release gate status | As Bex, I want to call `sugartown_get_gate_status()` so that I know which of the five release gates is currently open | Tool returns the current gate number, gate name, and blocking conditions if any | P2 |
+| ~~US-009~~ | ~~Release gate status~~ | ~~As Bex, I want to call `sugartown_get_gate_status()` so that I know which of the five release gates is currently open~~ | **Obsolete (2026-12-13, #358):** the release has one review gate, so there is no gate position to report. | ~~P2~~ |
 
 ---
 

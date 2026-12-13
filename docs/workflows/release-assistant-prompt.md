@@ -1,6 +1,13 @@
 # PROMPT — Sugartown Release Assistant
-**Version:** v9 (2026-11-06)
-**Supersedes:** v8 (2026-11-02)
+**Version:** v10 (2026-12-13)
+**Supersedes:** v9 (2026-11-06)
+
+> **v9 → v10 changes (issue #358):**
+> - Five gates become one **RELEASE REVIEW**. Steps 1 and 2 no longer stop: their output goes
+>   into the review. The CHANGELOG entry and Release Notes are drafted to scratch files, linked
+>   in the review, and written and committed only when it is approved. None of the old five
+>   gates was in the Tier 1 register: everything they guarded is local and can be undone.
+> - Nothing is written to the repo, git or Sanity before the review is approved, as before.
 
 > **v8 → v9 changes (issue #191):**
 > - RELEASE COMPLETION CHECKLIST ends with `pnpm check:release`, so the unfinished steps after a
@@ -59,17 +66,15 @@ Reality (epic docs) → Changelog → Release Notes
 
 Paste this entire prompt into Claude Code at the start of a release session.
 
-The release process has **5 gates**. The AI stops at each gate and waits for your response before proceeding. Nothing is written to disk until you explicitly say so.
+**The release process has one gate: the RELEASE REVIEW, after Step 3B.** Steps 0 to 3B run
+without stopping and draft everything to scratch files outside the repo. The review shows the
+version, the Step 1 and Step 2 lists and the commit plan, and links the drafted CHANGELOG entry
+and Release Notes. Nothing is written to the repo, git or Sanity until it is approved. (#358:
+none of the five gates this replaced was Tier 1, and everything they guarded is local.)
 
-Expected human responses at each gate: each gate is presented via the `AskUserQuestion`
-tool (select-list gate per `docs/conventions/human-gate-conventions.md`) — the human
-clicks/selects a labeled option, not a typed word.
-- Gate 1 (Step 1): "Approved — continue to Step 2" / "Needs edits"
-- Gate 2 (Step 2): "Approved — continue to Step 3A" / "Needs edits"
-- Gate 3 (Step 3A): "Write it — save to CHANGELOG.md" / "Needs edits"
-- Gate 4 (Step 3B): "Write it — save Release Notes" / "Needs edits"
-- Gate 5 (Step 3C): "Commit it — create the release commit" / "Stop — let me review again"
-  — the last gate; `/st-release` has no push gate.
+The review is an `AskUserQuestion` select list (`docs/conventions/human-gate-conventions.md`):
+"Reviewed, write and commit it" / "Needs edits, I'll list them" / "Stop". `/st-release` has no
+push gate.
 
 ---
 
@@ -140,18 +145,8 @@ Rules:
 - Bug fixes included with exact symptoms where known.
 - One line per bullet where possible, two sentences the ceiling. Evidence goes in one trailing parenthetical, not a paragraph of rationale.
 
-### ✅ GATE 1 — STOP
-
-AI outputs the Source of Truth bullets to chat, then asks via `AskUserQuestion`:
-
-```
-Question: "Review the Source of Truth bullets above — ready for the CHANGELOG?"
-Options:
-  - "Approved — continue to Step 2"
-  - "Needs edits" (say what to change; AI revises and re-asks)
-```
-
-**AI must not proceed to Step 2 until "Approved — continue to Step 2" is selected.**
+No gate. Keep the bullets for the RELEASE REVIEW and continue to Step 2. Any change found in git
+log but missing from `[Unreleased]` (Step 0) is listed there as a gap, not silently added.
 
 ---
 
@@ -167,18 +162,7 @@ AI takes the human-approved Step 1 bullets and reduces them to:
 
 This is the canonical change input for Step 3.
 
-### ✅ GATE 2 — STOP
-
-AI outputs the normalized list to chat, then asks via `AskUserQuestion`:
-
-```
-Question: "Review the normalized change list above — ready for Step 3A?"
-Options:
-  - "Approved — continue to Step 3A"
-  - "Needs edits"
-```
-
-**AI must not proceed to Step 3A until "Approved — continue to Step 3A" is selected.**
+No gate. Keep the list for the RELEASE REVIEW and continue to Step 3A.
 
 ---
 
@@ -269,25 +253,15 @@ Brief descriptor. Aggregates vX.Y.1–vX.Y.Z (the patch mini-releases since the 
 
 This is the permanent historical record.
 
-### ✅ GATE 3 — STOP
-
-AI outputs the proposed CHANGELOG entry to chat only. **AI must not write to CHANGELOG.md yet.**
-Then asks via `AskUserQuestion`:
-
-```
-Question: "Review the proposed CHANGELOG entry above — write it to CHANGELOG.md?"
-Options:
-  - "Write it — replace [Unreleased] with this entry" (also resets [Unreleased] to empty)
-  - "Needs edits"
-```
-
-**AI must not write to CHANGELOG.md until "Write it — replace [Unreleased] with this entry" is selected.**
+**Draft it, don't write it.** Save the entry to `changelog-vX.(Y+1).0.md` in the session's
+scratchpad (any folder outside the repo). `CHANGELOG.md` is not touched until the RELEASE REVIEW
+is approved. Continue to Step 3B.
 
 ---
 
 ### STEP 3B — Generate Release Notes (Derived Narrative)
 
-**Input:** The approved CHANGELOG entry, for the list of what changed. Where a CHANGELOG line
+**Input:** The drafted CHANGELOG entry from Step 3A, for the list of what changed. Where a CHANGELOG line
 links an epic doc (`SUG-N`/`ST-N`), that doc's close-out review may supply narrative color and
 evidence for the same item — a measured number, an incident ID, what it meant for the reader.
 It may not introduce an item the CHANGELOG line doesn't already name.
@@ -368,7 +342,7 @@ It may not introduce an item the CHANGELOG line doesn't already name.
   `gh api graphql -f query='{ repository(owner:"bex-sugartown", name:"sugartown") { issue(number: N) { relatesTo(first: 50) { nodes { number title state } } } } }'`.
   Take the union, and drop any issue already in the shipped list.
 - One row each: ID, title, state, and the relation in one clause (bug found by #n, follow-up filed by #n, dependency of #n). Take the clause from the related issue's own text where it cites the shipped issue. Otherwise write `related to #n`. Never invent a reason.
-- No related issues: omit the section and say so at Gate 4.
+- No related issues: omit the section and say so in the RELEASE REVIEW.
 - The section is built from GitHub, not from the CHANGELOG, so it adds no change to the release.
 
 **Tone:**
@@ -394,42 +368,18 @@ It may not introduce an item the CHANGELOG line doesn't already name.
 | `Renamed post schema to article` | `Introduced a powerful new publishing model for structured content.` ← adds interpretation |
 | `buildFilterModel() derives facet options at query time` | `A dynamic real-time filter system is now available.` ← overstates scope |
 
-### ✅ GATE 4 — STOP
+**Draft it, don't write it.** Save the notes to `release-notes-vX.(Y+1).0.md` in the same
+scratch folder as the Step 3A draft.
 
-AI outputs the proposed Release Notes to chat only. **AI must not write any files yet.**
-Then asks via `AskUserQuestion`:
+### ✅ RELEASE REVIEW — STOP (the only gate)
 
-```
-Question: "Review the proposed Release Notes above — write the files?"
-Options:
-  - "Write it — archive old notes + write new Release Notes"
-    (archives RELEASE_NOTES.md → docs/release-notes/RELEASE_NOTES_vX.Y.Z.md, writes new
-    RELEASE_NOTES.md and docs/release-notes/RELEASE_NOTES_vX.(Y+1).0.md)
-  - "Needs edits"
-```
+AI prints, in this order:
 
-**AI must not write any files until "Write it — archive old notes + write new Release Notes" is selected.**
-
----
-
-### STEP 3C — Output Artifacts and Version Bump
-
-On "Write it" for Gate 4, AI writes to disk in this order:
-
-1. Archive existing `RELEASE_NOTES.md` → `docs/release-notes/RELEASE_NOTES_vPREV.md` (if not already archived)
-2. Write `RELEASE_NOTES.md` (repo root) — current release only
-3. Write `docs/release-notes/RELEASE_NOTES_vX.(Y+1).0.md` — permanent archive copy
-4. Bump version in `package.json` (root) from `X.Y.Z` → `X.(Y+1).0`
-5. Bump version in `apps/web/package.json` to `X.(Y+1).0`
-
-**Release notes file convention:**
-- `RELEASE_NOTES.md` (repo root) — always reflects the current MINOR release. Replaced on each full release.
-- `docs/release-notes/RELEASE_NOTES_vX.Y.0.md` — permanent per-MINOR-version archive. Never modified after creation.
-- Filename format: `RELEASE_NOTES_vMAJOR.MINOR.0.md` (e.g. `RELEASE_NOTES_v0.24.0.md`).
-
-### ✅ GATE 5 — STOP
-
-AI prints the proposed commit plan:
+1. The version: `vX.Y.Z → vX.(Y+1).0`.
+2. Gaps from Step 0 (git changes missing from `[Unreleased]`), or "none".
+3. The Step 1 bullets and the Step 2 normalized list.
+4. A link to each scratch draft: the CHANGELOG entry (3A) and the Release Notes (3B).
+5. The commit plan:
 
 ```
 Files to commit:
@@ -443,28 +393,53 @@ Proposed commit message:
   docs: release vX.(Y+1).0 — [brief descriptor]
 ```
 
-Then asks via `AskUserQuestion`:
+Then asks via `AskUserQuestion`. The question repeats both draft links:
 
 ```
-Question: "Create the release commit shown above?"
+Question: "Release vX.(Y+1).0: drafts at <changelog link> and <release notes link>. Write and commit it?"
 Options:
-  - "Commit it — create the release commit"
-  - "Stop — let me review again"
+  - "Reviewed, write and commit it"
+  - "Needs edits, I'll list them"   (AI revises the drafts, then asks this again)
+  - "Stop"                          (nothing written; the drafts stay in the scratchpad)
 ```
 
-**AI must not commit until "Commit it — create the release commit" is selected.**
+**AI must not write to the repo, commit, tag or touch Sanity until "Reviewed, write and commit
+it" is selected.** A "Needs edits" that changes the CHANGELOG draft regenerates the Release Notes
+from it before asking again (Artifact Hierarchy Rule).
+
+---
+
+### STEP 3C — Output Artifacts, Version Bump and Commit
+
+On "Reviewed, write and commit it", AI writes to disk in this order, copying the approved drafts
+verbatim:
+
+1. Replace `[Unreleased]` in `CHANGELOG.md` with the approved entry, and restore an empty
+   `[Unreleased]` above it
+2. Archive existing `RELEASE_NOTES.md` → `docs/release-notes/RELEASE_NOTES_vPREV.md` (if not already archived)
+3. Write `RELEASE_NOTES.md` (repo root) — current release only
+4. Write `docs/release-notes/RELEASE_NOTES_vX.(Y+1).0.md` — permanent archive copy
+5. Bump version in `package.json` (root) from `X.Y.Z` → `X.(Y+1).0`
+6. Bump version in `apps/web/package.json` to `X.(Y+1).0`
+7. Commit exactly the files in the commit plan, with the commit message shown in the review.
+   No second confirmation: the review approved this commit.
+
+**Release notes file convention:**
+- `RELEASE_NOTES.md` (repo root) — always reflects the current MINOR release. Replaced on each full release.
+- `docs/release-notes/RELEASE_NOTES_vX.Y.0.md` — permanent per-MINOR-version archive. Never modified after creation.
+- Filename format: `RELEASE_NOTES_vMAJOR.MINOR.0.md` (e.g. `RELEASE_NOTES_v0.24.0.md`).
 
 ---
 
 ### STEP 3D — Tag the Release
 
-Immediately after the Gate 5 commit is created, tag it:
+Immediately after the Step 3C commit is created, tag it:
 
 ```bash
 git tag -a vX.(Y+1).0 -m "Release vX.(Y+1).0"
 ```
 
-No separate gate — tagging the commit that was just approved is the same action, not a new one.
+No separate gate: tagging the commit the RELEASE REVIEW approved is the same action, not a new one.
 The tag is annotated so `/st-ship` PHASE 3 step 3's `git push --follow-tags` picks it up automatically
 alongside the commit it points at.
 
@@ -485,7 +460,7 @@ commit and tag are local-only until a future `/st-ship` pushes them. Both happen
 
 After the tag, create the release's `releaseNote` document in Sanity as a **draft**. This is
 the last write `/st-release` makes. No separate gate: the text written is the Release Notes
-approved at Gate 4, and the document stays a draft until a human publishes it.
+approved at the RELEASE REVIEW, and the document stays a draft until a human publishes it.
 
 Use `create_documents` (project `poalmzla`, dataset `production`) with a `drafts.` ID. Do not
 use `create_version` with an `instruction`, or any other tool that rewrites content. Check
@@ -541,7 +516,7 @@ set — the queue stays the human's.
 
 ## RELEASE COMPLETION CHECKLIST
 
-After all gates are confirmed, AI prints this checklist so the human can track what was produced:
+After the RELEASE REVIEW is approved and Steps 3C to 3E have run, AI prints this checklist so the human can track what was produced:
 
 ```
 ━━━ RELEASE vX.(Y+1).0 COMPLETE ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -575,8 +550,9 @@ Unshipped work logged:
 ## Enforcement Rules (Hard Fail Conditions)
 
 Fail if:
-- AI skips a gate without explicit human approval.
-- A gate is presented as free-form chat text instead of an `AskUserQuestion` call — every gate above must render as a selectable option list, per `docs/conventions/human-gate-conventions.md`.
+- AI writes, commits or tags before the RELEASE REVIEW is approved.
+- The RELEASE REVIEW is presented as free-form chat text instead of an `AskUserQuestion` call, or its question omits the links to the drafts.
+- What is written in Step 3C differs from the drafts approved at the review.
 - Release Notes include a change not present in CHANGELOG.
 - CHANGELOG omits a normalized change from Step 2.
 - Marketing language appears in CHANGELOG.
@@ -584,7 +560,7 @@ Fail if:
 - Breaking changes exist but are not explicitly labeled.
 - Empty surfaces are included in CHANGELOG (e.g. `### apps/storybook` with no bullets).
 - The full release version is a patch number (e.g. `[0.23.27]`) — full releases must always be MINOR (`[0.24.0]`).
-- AI writes to disk before human approval at the relevant gate.
+- AI writes to the repo before the RELEASE REVIEW is approved. (Scratch drafts outside the repo are expected.)
 - `/st-release` publishes the Sanity `releaseNote`, or writes it by any tool that rewrites content. It creates a draft and stops.
 - `/st-release` attempts to create a GitHub milestone or GitHub Release itself. It cannot — the tag
   it just created is local — and must not try. That work belongs to `/st-ship` PHASE 3 step 8.

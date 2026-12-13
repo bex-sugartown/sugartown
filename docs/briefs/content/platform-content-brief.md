@@ -158,7 +158,7 @@ flowchart LR
 | Artifact | One-liner | Link target |
 |----------|-----------|-------------|
 | Design System PRD v2.0 | Three-layer token architecture. Component contracts. Accessibility governance. | Repo link or downloadable PDF |
-| Release Assistant Prompt | A gated, multi-step release process with human approval at every stage. Changelog is infrastructure; release notes are communication. | Repo link |
+| Release Assistant Prompt | A multi-step release process: the AI drafts the CHANGELOG and release notes, and one human review approves them before anything is written (#358). Changelog is infrastructure; release notes are communication. | Repo link |
 | IA Brief | Locked decisions log. Phase-gated delivery. Every section justified. | Repo link |
 | Brand Voice Guide | Anti-AI-generated checklist. CTA conventions. Structural slop detection. | Repo link |
 | Epic Template | Confirmation gates, rollback plans, definition of done. Claude Code prompts with phased execution. | Repo link |
@@ -178,7 +178,7 @@ flowchart LR
 - **Section heading:** "Releases" or "Version history" or "Ships continuously"
 - **Current version badge:** Display the current version number prominently (e.g., "v0.19.x"). This is a concrete, verifiable proof point.
 - **Release stats:** Name the numbers. "X releases since January 2026." "Y epics shipped." These are specific, not vague.
-- **Release process summary:** 1–2 sentences on how releases work. Something in the register of: "Every release follows a gated process: changelog first, then release notes, then backlog reconciliation. The AI drafts. The human approves. Nothing ships without a gate check." Link to the Release Assistant Prompt for the full process.
+- **Release process summary:** 1–2 sentences on how releases work. Something in the register of: "Every release follows the same order: changelog first, then release notes. The AI drafts both. The human approves them in one review, and nothing is written until they do. Pushing to production and visual regression approval stay separate human gates." Link to the Release Assistant Prompt for the full process.
 - **Recent releases:** Consider showing the 3 most recent release note summaries (title, date, one-line scope) as a mini-timeline. This can be static at launch and dynamic later.
 - **CTA:** "Full changelog" → repo CHANGELOG.md link
 
@@ -265,7 +265,7 @@ Three diagrams are specified in this brief. All three use Sugartown Dark colorwa
 | Diagram | ID | Purpose | Section |
 |---------|-----|---------|---------|
 | Architecture Flow | Diagram A | Monorepo workspace boundaries + dependency graph | §2 Architecture Overview |
-| Release Process | Diagram B | Gated release pipeline (5 gates) | §4 Version History |
+| Release Process | Diagram B | Release pipeline (one release review, #358) | §4 Version History |
 | Token Architecture | Diagram C | Three-layer token flow (base → semantic → component → render) | §5 Design System |
 
 **Rendering options:**
