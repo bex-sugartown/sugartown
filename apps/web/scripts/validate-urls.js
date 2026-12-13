@@ -23,11 +23,10 @@ import { createClient } from '@sanity/client'
 import { readFileSync } from 'fs'
 import { resolve, dirname } from 'path'
 import { fileURLToPath } from 'url'
-import { judgeUrls, RESERVED_PAGE_SLUGS } from './lib/urls-rules.cjs'
-// The live site's own nav resolver and route constants, so the validator judges the URL the
-// header actually renders rather than re-implementing the linkType shape (#23).
+import { judgeUrls, RESERVED_PAGE_SLUGS } from './lib/urls-rules.js'
+// The live site's own nav resolver, so the validator judges the URL the header actually renders
+// rather than re-implementing the linkType shape (#23).
 import { resolveNavLink } from '../src/lib/resolveNavUrl.js'
-import { PLATFORM_ROUTES } from '../src/lib/routes.js'
 
 // The nav-item fields resolveNavLink reads; same projection as the header query in src/lib/queries.js.
 const NAV_LINK_FIELDS = `label,
@@ -124,13 +123,9 @@ async function run() {
   }
 
   const { pages, articles, caseStudies, nodes, releaseNotes, archivePages } = data
-  // The judging half lives in lib/urls-rules.cjs so the liveness probe runs the same function.
+  // The judging half lives in lib/urls-rules.js so the liveness probe runs the same function.
   const navItems = (data.navItems ?? []).map((nav) => ({ ...nav, items: (nav.items ?? []).map(resolveNavItem) }))
-  const { totalDocs, duplicates, missingSlug, reservedCollisions, navReport, errors, warnings } = judgeUrls({
-    ...data,
-    navItems,
-    codeRoutes: Object.values(PLATFORM_ROUTES),
-  })
+  const { totalDocs, duplicates, missingSlug, reservedCollisions, navReport, errors, warnings } = judgeUrls({ ...data, navItems })
 
   // ── B) Print URL Coverage Report ──────────────────────────────────────────
 

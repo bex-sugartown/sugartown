@@ -167,6 +167,21 @@ export const TAXONOMY_BASE_PATHS = [
   '/tools',
 ]
 
+// ─── Reserved root segments ──────────────────────────────────────────────────
+
+/**
+ * First URL segments that belong to a namespace, archive or taxonomy route, so a page doc
+ * (/:slug) must never use one as its slug: the route would shadow it. Read by validateNavItem
+ * below and by `pnpm validate:urls` (#354).
+ */
+export const RESERVED_ROOT_SEGMENTS = [
+  ...new Set([
+    ...Object.values(TYPE_NAMESPACES),
+    ...ARCHIVE_PATHS.map((p) => p.replace(/^\//, '')),
+    ...TAXONOMY_BASE_PATHS.map((p) => p.replace(/^\//, '')),
+  ]),
+]
+
 // ─── Slug normalization ───────────────────────────────────────────────────────
 
 /**
@@ -267,7 +282,8 @@ export function isTaxonomyPath(pathname) {
 /**
  * validateNavItem(url) → { valid: boolean, reason?: string }
  *
- * Dev-only check: warns if a nav item URL is not a recognised canonical path.
+ * Warns if a nav item URL is not a recognised canonical path. The one nav check: NavigationItem
+ * runs it in dev, and `pnpm validate:urls` runs it on every nav doc (#354).
  * External URLs (http/https) are always considered valid and skipped.
  */
 export function validateNavItem(rawUrl) {
@@ -298,8 +314,9 @@ export function validateNavItem(rawUrl) {
   // Known archive paths
   if (isArchivePath(url)) return { valid: true }
 
-  // Platform section paths
-  if (url === '/platform' || url.startsWith('/platform/')) return { valid: true }
+  // Code-routed sections: the glossary index and the platform pages (exact paths only)
+  if (url === GLOSSARY_ROUTES.root) return { valid: true }
+  if (Object.values(PLATFORM_ROUTES).includes(url)) return { valid: true }
 
   // Reserved taxonomy paths
   if (isTaxonomyPath(url)) return { valid: true }
@@ -319,15 +336,10 @@ export function validateNavItem(rawUrl) {
   // A bare content slug /my-article (1 segment) resolves as a /:slug root page — this is
   // intentional: the router hands it to RootPage, which 404s if no page doc is found.
   const segments = url.replace(/^\//, '').split('/')
-  const reservedPrefixes = [
-    ...Object.values(TYPE_NAMESPACES),
-    ...ARCHIVE_PATHS.map((p) => p.replace(/^\//, '')),
-    ...TAXONOMY_BASE_PATHS.map((p) => p.replace(/^\//, '')),
-  ]
-  // Single-segment paths that are NOT reserved prefixes are valid root page candidates.
-  // Single-segment paths that ARE reserved prefixes (e.g. /articles, /nodes) are already
+  // Single-segment paths that are NOT reserved segments are valid root page candidates.
+  // Single-segment paths that ARE reserved (e.g. /articles, /nodes) are already
   // caught by isArchivePath() above — so they won't reach this branch.
-  if (segments.length === 1 && !reservedPrefixes.includes(segments[0])) {
+  if (segments.length === 1 && !RESERVED_ROOT_SEGMENTS.includes(segments[0])) {
     return { valid: true }
   }
 

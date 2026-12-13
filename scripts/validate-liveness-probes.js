@@ -336,7 +336,7 @@ function completeCloseOutDoc() {
   return lines.join('\n')
 }
 
-// validate:urls — apps/web/scripts/lib/urls-rules.cjs
+// validate:urls — apps/web/scripts/lib/urls-rules.js (an ES module since #354; loaded below with the filters rules)
 function urlsProbes() {
   const emptyData = {
     pages: [], articles: [], caseStudies: [], nodes: [], releaseNotes: [], archivePages: [],
@@ -344,7 +344,7 @@ function urlsProbes() {
     navItems: [],
   }
   const doc = (_id, slug) => ({ _id, _type: 'page', title: _id, slug })
-  const judge = (data) => requireCjs(resolve(ROOT, 'apps/web/scripts/lib/urls-rules.cjs')).judgeUrls(data)
+  const judge = (data) => loaded(urlsRulesModule).judgeUrls(data)
   const clean = { ...emptyData, pages: [doc('a', 'about'), doc('b', 'contact')] }
   return [
     {
@@ -384,16 +384,15 @@ function urlsProbes() {
     },
     {
       // Nav items reach judgeUrls already resolved by the live resolveNavLink (#23). The clean
-      // side uses a code-routed path, so it also proves codeRoutes are accepted. Warning-level.
+      // side uses a code-routed path, so it also proves routes.js accepts those. Warning-level.
       gate: 'validate:urls (nav link)',
       why: 'a nav item that resolves to no URL must be reported (warning-level, exits 0)',
       run: () => {
         const nav = (url) => [{ title: 'Primary', items: [{ label: 'Item', url, children: [] }] }]
-        const codeRoutes = ['/platform/governance']
         return ruleProbe({
           judge,
-          clean: { ...clean, navItems: nav('/platform/governance'), codeRoutes },
-          broken: { ...clean, navItems: nav(null), codeRoutes },
+          clean: { ...clean, navItems: nav('/platform/governance') },
+          broken: { ...clean, navItems: nav(null) },
           fires: (r) => r.navWarnings.length > 0,
           success: 'reported the nav item with no URL',
         })
@@ -410,6 +409,7 @@ const loadModule = (path) => import(pathToFileURL(resolve(ROOT, path)).href).cat
 const filtersRulesModule = await loadModule('apps/web/scripts/lib/filters-rules.js')
 const appFilterModelModule = await loadModule('apps/web/src/lib/filterModel.js')
 const appQueriesModule = await loadModule('apps/web/src/lib/queries.js')
+const urlsRulesModule = await loadModule('apps/web/scripts/lib/urls-rules.js')
 const loaded = (mod) => {
   if (mod.__loadError) throw mod.__loadError
   return mod
