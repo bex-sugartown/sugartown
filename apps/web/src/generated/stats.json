@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T21:36:14.314Z",
+  "generatedAt": "2026-12-13T20:59:44.825Z",
   "release": {
     "current": {
       "version": "0.42.0",
@@ -135,24 +135,24 @@
     "components": 97
   },
   "repo": {
-    "commits": 3708,
+    "commits": 3709,
     "epicsShipped": 122
   },
   "perf": {
     "stale": false,
-    "generatedAt": "2026-12-12T21:34:41.995Z",
-    "fetchedAt": "2026-12-12T21:34:00.267Z",
+    "generatedAt": "2026-12-13T20:57:39.699Z",
+    "fetchedAt": "2026-12-13T20:56:55.657Z",
     "runs": {
       "https://sugartown.io/": {
         "url": "https://sugartown.io/",
         "mobile": {
           "url": "https://sugartown.io/",
-          "lcp": 2593,
-          "cls": 0,
+          "lcp": 2747,
+          "cls": 0.001,
           "inp": null,
-          "tbt": 188,
-          "fetchTime": "2026-12-12T21:30:01.180Z",
-          "performance": 92,
+          "tbt": 1119,
+          "fetchTime": "2026-12-13T20:51:53.777Z",
+          "performance": 71,
           "accessibility": 100,
           "bestPractices": 96,
           "seo": 100,
@@ -160,22 +160,22 @@
         },
         "desktop": {
           "url": "https://sugartown.io/",
-          "lcp": 714,
+          "lcp": 726,
           "cls": 0.112,
           "inp": null,
           "tbt": 0,
-          "fetchTime": "2026-12-12T21:32:09.944Z",
+          "fetchTime": "2026-12-13T20:54:30.712Z",
           "performance": 96,
           "accessibility": 100,
           "bestPractices": 100,
           "seo": 100,
           "rating": "good"
         },
-        "lcp": 714,
+        "lcp": 726,
         "cls": 0.112,
         "inp": null,
         "tbt": 0,
-        "fetchTime": "2026-12-12T21:32:09.944Z",
+        "fetchTime": "2026-12-13T20:54:30.712Z",
         "performance": 96,
         "accessibility": 100,
         "bestPractices": 100,
@@ -186,12 +186,12 @@
         "url": "https://sugartown.io/articles",
         "mobile": {
           "url": "https://sugartown.io/articles",
-          "lcp": 6103,
+          "lcp": 6250,
           "cls": 0,
           "inp": null,
-          "tbt": 98,
-          "fetchTime": "2026-12-12T21:30:18.275Z",
-          "performance": 77,
+          "tbt": 569,
+          "fetchTime": "2026-12-13T20:52:14.140Z",
+          "performance": 63,
           "accessibility": 99,
           "bestPractices": 96,
           "seo": 100,
@@ -199,23 +199,23 @@
         },
         "desktop": {
           "url": "https://sugartown.io/articles",
-          "lcp": 1417,
+          "lcp": 1495,
           "cls": 0,
           "inp": null,
           "tbt": 0,
-          "fetchTime": "2026-12-12T21:32:25.369Z",
-          "performance": 96,
+          "fetchTime": "2026-12-13T20:54:49.743Z",
+          "performance": 95,
           "accessibility": 99,
           "bestPractices": 100,
           "seo": 100,
           "rating": "good"
         },
-        "lcp": 1417,
+        "lcp": 1495,
         "cls": 0,
         "inp": null,
         "tbt": 0,
-        "fetchTime": "2026-12-12T21:32:25.369Z",
-        "performance": 96,
+        "fetchTime": "2026-12-13T20:54:49.743Z",
+        "performance": 95,
         "accessibility": 99,
         "bestPractices": 100,
         "seo": 100,
@@ -225,12 +225,12 @@
         "url": "https://sugartown.io/case-studies",
         "mobile": {
           "url": "https://sugartown.io/case-studies",
-          "lcp": 6228,
+          "lcp": 6303,
           "cls": 0,
           "inp": null,
-          "tbt": 87,
-          "fetchTime": "2026-12-12T21:30:34.636Z",
-          "performance": 77,
+          "tbt": 239,
+          "fetchTime": "2026-12-13T20:52:34.045Z",
+          "performance": 73,
           "accessibility": 99,
           "bestPractices": 96,
           "seo": 100,
@@ -238,23 +238,23 @@
         },
         "desktop": {
           "url": "https://sugartown.io/case-studies",
-          "lcp": 1447,
+          "lcp": 1509,
           "cls": 0,
           "inp": null,
           "tbt": 0,
-          "fetchTime": "2026-12-12T21:32:41.759Z",
-          "performance": 96,
+          "fetchTime": "2026-12-13T20:55:09.494Z",
+          "performance": 95,
           "accessibility": 99,
           "bestPractices": 100,
           "seo": 100,
           "rating": "good"
         },
-        "lcp": 1447,
+        "lcp": 1509,
         "cls": 0,
         "inp": null,
         "tbt": 0,
-        "fetchTime": "2026-12-12T21:32:41.759Z",
-        "performance": 96,
+        "fetchTime": "2026-12-13T20:55:09.494Z",
+        "performance": 95,
         "accessibility": 99,
         "bestPractices": 100,
         "seo": 100,
@@ -264,12 +264,12 @@
         "url": "https://sugartown.io/knowledge-graph",
         "mobile": {
           "url": "https://sugartown.io/knowledge-graph",
-          "lcp": 6433,
+          "lcp": 6815,
           "cls": 0.088,
           "inp": null,
-          "tbt": 134,
-          "fetchTime": "2026-12-12T21:30:50.407Z",
-          "performance": 74,
+          "tbt": 649,
+          "fetchTime": "2026-12-13T20:52:53.346Z",
+          "performance": 58,
           "accessibility": 95,
           "bestPractices": 96,
           "seo": 100,
@@ -277,23 +277,23 @@
         },
         "desktop": {
           "url": "https://sugartown.io/knowledge-graph",
-          "lcp": 1506,
+          "lcp": 1581,
           "cls": 0.015,
           "inp": null,
           "tbt": 0,
-          "fetchTime": "2026-12-12T21:32:57.553Z",
-          "performance": 95,
+          "fetchTime": "2026-12-13T20:55:28.661Z",
+          "performance": 94,
           "accessibility": 95,
           "bestPractices": 100,
           "seo": 100,
           "rating": "good"
         },
-        "lcp": 1506,
+        "lcp": 1581,
         "cls": 0.015,
         "inp": null,
         "tbt": 0,
-        "fetchTime": "2026-12-12T21:32:57.553Z",
-        "performance": 95,
+        "fetchTime": "2026-12-13T20:55:28.661Z",
+        "performance": 94,
         "accessibility": 95,
         "bestPractices": 100,
         "seo": 100,
@@ -303,12 +303,12 @@
         "url": "https://sugartown.io/platform",
         "mobile": {
           "url": "https://sugartown.io/platform",
-          "lcp": 4985,
+          "lcp": 4913,
           "cls": 0.003,
           "inp": null,
-          "tbt": 34,
-          "fetchTime": "2026-12-12T21:31:06.388Z",
-          "performance": 81,
+          "tbt": 213,
+          "fetchTime": "2026-12-13T20:53:13.593Z",
+          "performance": 77,
           "accessibility": 100,
           "bestPractices": 96,
           "seo": 100,
@@ -316,23 +316,23 @@
         },
         "desktop": {
           "url": "https://sugartown.io/platform",
-          "lcp": 1128,
+          "lcp": 1190,
           "cls": 0.008,
           "inp": null,
           "tbt": 0,
-          "fetchTime": "2026-12-12T21:33:13.065Z",
-          "performance": 98,
+          "fetchTime": "2026-12-13T20:55:57.273Z",
+          "performance": 97,
           "accessibility": 100,
           "bestPractices": 100,
           "seo": 100,
           "rating": "good"
         },
-        "lcp": 1128,
+        "lcp": 1190,
         "cls": 0.008,
         "inp": null,
         "tbt": 0,
-        "fetchTime": "2026-12-12T21:33:13.065Z",
-        "performance": 98,
+        "fetchTime": "2026-12-13T20:55:57.273Z",
+        "performance": 97,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100,
@@ -342,12 +342,12 @@
         "url": "https://sugartown.io/about",
         "mobile": {
           "url": "https://sugartown.io/about",
-          "lcp": 4938,
-          "cls": 0,
+          "lcp": 5088,
+          "cls": 0.015,
           "inp": null,
-          "tbt": 34,
-          "fetchTime": "2026-12-12T21:31:29.821Z",
-          "performance": 79,
+          "tbt": 113,
+          "fetchTime": "2026-12-13T20:53:32.672Z",
+          "performance": 80,
           "accessibility": 100,
           "bestPractices": 96,
           "seo": 100,
@@ -355,23 +355,23 @@
         },
         "desktop": {
           "url": "https://sugartown.io/about",
-          "lcp": 1106,
+          "lcp": 1285,
           "cls": 0.088,
           "inp": null,
           "tbt": 0,
-          "fetchTime": "2026-12-12T21:33:28.489Z",
-          "performance": 96,
+          "fetchTime": "2026-12-13T20:56:06.578Z",
+          "performance": 95,
           "accessibility": 100,
           "bestPractices": 100,
           "seo": 100,
           "rating": "good"
         },
-        "lcp": 1106,
+        "lcp": 1285,
         "cls": 0.088,
         "inp": null,
         "tbt": 0,
-        "fetchTime": "2026-12-12T21:33:28.489Z",
-        "performance": 96,
+        "fetchTime": "2026-12-13T20:56:06.578Z",
+        "performance": 95,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100,
@@ -381,12 +381,12 @@
         "url": "https://sugartown.io/articles/sanity-table-authoring-ux",
         "mobile": {
           "url": "https://sugartown.io/articles/sanity-table-authoring-ux",
-          "lcp": 4826,
+          "lcp": 4959,
           "cls": 0.263,
           "inp": null,
-          "tbt": 27,
-          "fetchTime": "2026-12-12T21:31:37.605Z",
-          "performance": 69,
+          "tbt": 163,
+          "fetchTime": "2026-12-13T20:54:01.343Z",
+          "performance": 66,
           "accessibility": 98,
           "bestPractices": 96,
           "seo": 100,
@@ -394,22 +394,22 @@
         },
         "desktop": {
           "url": "https://sugartown.io/articles/sanity-table-authoring-ux",
-          "lcp": 1140,
+          "lcp": 1193,
           "cls": 0.06,
           "inp": null,
           "tbt": 0,
-          "fetchTime": "2026-12-12T21:33:43.943Z",
+          "fetchTime": "2026-12-13T20:56:25.755Z",
           "performance": 97,
           "accessibility": 98,
           "bestPractices": 100,
           "seo": 100,
           "rating": "good"
         },
-        "lcp": 1140,
+        "lcp": 1193,
         "cls": 0.06,
         "inp": null,
         "tbt": 0,
-        "fetchTime": "2026-12-12T21:33:43.943Z",
+        "fetchTime": "2026-12-13T20:56:25.755Z",
         "performance": 97,
         "accessibility": 98,
         "bestPractices": 100,
@@ -420,11 +420,11 @@
         "url": "https://sugartown.io/nodes/post-mortems-as-system-upgrades",
         "mobile": {
           "url": "https://sugartown.io/nodes/post-mortems-as-system-upgrades",
-          "lcp": 6213,
+          "lcp": 6464,
           "cls": 0.008,
           "inp": null,
-          "tbt": 69,
-          "fetchTime": "2026-12-12T21:31:53.764Z",
+          "tbt": 193,
+          "fetchTime": "2026-12-13T20:54:10.918Z",
           "performance": 74,
           "accessibility": 100,
           "bestPractices": 96,
@@ -433,23 +433,23 @@
         },
         "desktop": {
           "url": "https://sugartown.io/nodes/post-mortems-as-system-upgrades",
-          "lcp": 1426,
-          "cls": 0,
+          "lcp": 1572,
+          "cls": 0.001,
           "inp": null,
           "tbt": 0,
-          "fetchTime": "2026-12-12T21:34:00.267Z",
-          "performance": 96,
+          "fetchTime": "2026-12-13T20:56:55.657Z",
+          "performance": 94,
           "accessibility": 100,
           "bestPractices": 100,
           "seo": 100,
           "rating": "good"
         },
-        "lcp": 1426,
-        "cls": 0,
+        "lcp": 1572,
+        "cls": 0.001,
         "inp": null,
         "tbt": 0,
-        "fetchTime": "2026-12-12T21:34:00.267Z",
-        "performance": 96,
+        "fetchTime": "2026-12-13T20:56:55.657Z",
+        "performance": 94,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100,
@@ -458,22 +458,22 @@
     }
   },
   "crux": {
-    "fetchedAt": "2026-12-12T21:34:42.119Z",
+    "fetchedAt": "2026-12-13T20:57:40.073Z",
     "origin": "https://sugartown.io",
     "available": false,
     "reason": "no-data"
   },
   "fieldVitals": {
-    "fetchedAt": "2026-12-12T21:34:42.127Z",
+    "fetchedAt": "2026-12-13T20:57:40.083Z",
     "minSamples": 50,
     "months": {
       "2026-12": {
         "window": {
           "from": "2026-12-01",
-          "to": "2026-12-11",
-          "days": 11
+          "to": "2026-12-12",
+          "days": 12
         },
-        "firstDay": null,
+        "firstDay": "2026-12-12",
         "mobile": {
           "lcp": {
             "p75": null,
@@ -490,23 +490,23 @@
         },
         "desktop": {
           "lcp": {
-            "p75": null,
-            "n": 0
+            "p75": 1596,
+            "n": 1
           },
           "cls": {
-            "p75": null,
-            "n": 0
+            "p75": 0.09,
+            "n": 1
           },
           "inp": {
-            "p75": null,
-            "n": 0
+            "p75": 48,
+            "n": 1
           }
         }
       }
     }
   },
   "security": {
-    "fetchedAt": "2026-12-12T21:36:08.100Z",
+    "fetchedAt": "2026-12-13T20:59:37.438Z",
     "scope": "apps/web production dependencies",
     "vulnerabilities": {
       "total": 0,
@@ -519,17 +519,17 @@
     "monorepoTotal": 373
   },
   "github": {
-    "fetchedAt": "2026-12-12T21:36:09.126Z",
+    "fetchedAt": "2026-12-13T20:59:38.291Z",
     "repo": "bex-sugartown/sugartown",
     "stars": 1,
     "watchers": 1,
     "forks": 0,
-    "openIssues": 122,
+    "openIssues": 111,
     "contributors": 3,
-    "lastCommit": "2026-12-11T22:56:20Z"
+    "lastCommit": "2026-12-12T21:36:14Z"
   },
   "sanity": {
-    "fetchedAt": "2026-12-12T21:36:09.409Z",
+    "fetchedAt": "2026-12-13T20:59:38.845Z",
     "counts": {
       "article": 19,
       "node": 53,
@@ -543,7 +543,7 @@
     }
   },
   "siteGraph": {
-    "generatedAt": "2026-12-12T21:36:09.596Z",
+    "generatedAt": "2026-12-13T20:59:39.055Z",
     "nodes": [
       {
         "id": "project:sugartown-cms",
@@ -6918,7 +6918,7 @@
     ]
   },
   "githubRoadmap": {
-    "fetchedAt": "2026-12-12T21:36:12.087Z",
+    "fetchedAt": "2026-12-13T20:59:41.757Z",
     "inProgress": [],
     "backlog": [
       {
@@ -6959,9 +6959,9 @@
       },
       {
         "identifier": "#38",
-        "title": "SUG-019 — KPI dashboard card family: stat-card, bar-card, insight-card (BL-03)",
+        "title": "SUG-019 — KPI dashboards: one stat family for /platform, then the benchmark report",
         "url": "https://github.com/bex-sugartown/sugartown/issues/38",
-        "updatedAt": "2026-09-05T14:43:42Z",
+        "updatedAt": "2026-12-13T13:44:49Z",
         "priority": "Low",
         "status": "Backlog",
         "projects": []
@@ -7003,15 +7003,6 @@
         "projects": []
       },
       {
-        "identifier": "#43",
-        "title": "SUG-057 — Pink Moon Phase 5 — Academic layer (marginalia, index, glossary, running headers)",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/43",
-        "updatedAt": "2026-10-12T14:03:09Z",
-        "priority": "No priority",
-        "status": "Backlog",
-        "projects": []
-      },
-      {
         "identifier": "#44",
         "title": "SUG-060 — Video Section — embedded video support (Vimeo, YouTube, uploaded)",
         "url": "https://github.com/bex-sugartown/sugartown/issues/44",
@@ -7022,18 +7013,9 @@
       },
       {
         "identifier": "#45",
-        "title": "SUG-071 — Shopify Stage 2 — standalone Shopify native theme using ST design tokens",
+        "title": "SUG-071 — Shopify track: token-styled native theme (Stage 2), then apps/shop at shop.sugartown.io (Stage 3)",
         "url": "https://github.com/bex-sugartown/sugartown/issues/45",
-        "updatedAt": "2026-09-05T14:43:54Z",
-        "priority": "Low",
-        "status": "Backlog",
-        "projects": []
-      },
-      {
-        "identifier": "#46",
-        "title": "SUG-072 — Shopify MVP — /platform + /services content sections (follow-on)",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/46",
-        "updatedAt": "2026-09-05T14:43:56Z",
+        "updatedAt": "2026-12-13T13:44:51Z",
         "priority": "Low",
         "status": "Backlog",
         "projects": []
@@ -7043,15 +7025,6 @@
         "title": "SUG-107 — Client taxonomy — audit & promote string field to reference doc",
         "url": "https://github.com/bex-sugartown/sugartown/issues/47",
         "updatedAt": "2026-11-06T12:44:28Z",
-        "priority": "Medium",
-        "status": "Backlog",
-        "projects": []
-      },
-      {
-        "identifier": "#48",
-        "title": "SUG-154 — Platform KPI Benchmark Report — Solo PM vs Team Velocity",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/48",
-        "updatedAt": "2026-09-05T14:43:59Z",
         "priority": "Medium",
         "status": "Backlog",
         "projects": []
@@ -7084,33 +7057,6 @@
         "projects": []
       },
       {
-        "identifier": "#54",
-        "title": "SUG-172 — Netlify → Vercel migration — scope, recommendation analysis, and migration plan for sugartown.io",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/54",
-        "updatedAt": "2026-11-22T10:21:04Z",
-        "priority": "No priority",
-        "status": "Backlog",
-        "projects": []
-      },
-      {
-        "identifier": "#55",
-        "title": "SUG-176 — Storybook story coverage for app-level composites",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/55",
-        "updatedAt": "2026-09-05T14:44:13Z",
-        "priority": "Medium",
-        "status": "Backlog",
-        "projects": []
-      },
-      {
-        "identifier": "#58",
-        "title": "SUG-181 — Shopify Stage 3 — rename apps/contentful-poc → apps/shop, add Shopify Storefront API, DNS cutover to shop.sugartown.io",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/58",
-        "updatedAt": "2026-09-05T14:44:18Z",
-        "priority": "Low",
-        "status": "Backlog",
-        "projects": []
-      },
-      {
         "identifier": "#59",
         "title": "SUG-182 — docs/architecture — platform topology page documenting permanent parallel surfaces",
         "url": "https://github.com/bex-sugartown/sugartown/issues/59",
@@ -7138,24 +7084,6 @@
         "projects": []
       },
       {
-        "identifier": "#62",
-        "title": "SUG-194 — Update DS Architecture FigJam Diagram",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/62",
-        "updatedAt": "2026-11-22T10:21:08Z",
-        "priority": "Medium",
-        "status": "Backlog",
-        "projects": []
-      },
-      {
-        "identifier": "#63",
-        "title": "SUG-197 — Docs IA cleanup — epics rename, orphaned prompts audit, CLAUDE.md nav references",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/63",
-        "updatedAt": "2026-11-22T10:21:11Z",
-        "priority": "Low",
-        "status": "Backlog",
-        "projects": []
-      },
-      {
         "identifier": "#64",
         "title": "SUG-200 — Glossary: AI governance vocabulary — 9 Kubicka-layer terms",
         "url": "https://github.com/bex-sugartown/sugartown/issues/64",
@@ -7165,20 +7093,11 @@
         "projects": []
       },
       {
-        "identifier": "#66",
-        "title": "SUG-204 — DS Usage Docs — Deferred Phases (SUG-152 continuation)",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/66",
-        "updatedAt": "2026-09-05T14:44:34Z",
-        "priority": "Low",
-        "status": "Backlog",
-        "projects": []
-      },
-      {
         "identifier": "#67",
-        "title": "SUG-205 — Surface Project ID (PROJ-XXX) on /projects archive and detail pages",
+        "title": "SUG-205 — Show the Project ID (PROJ-XXX) on the /projects archive",
         "url": "https://github.com/bex-sugartown/sugartown/issues/67",
-        "updatedAt": "2026-09-05T14:44:36Z",
-        "priority": "Medium",
+        "updatedAt": "2026-12-13T13:44:53Z",
+        "priority": "Low",
         "status": "Backlog",
         "projects": []
       },
@@ -7229,19 +7148,10 @@
       },
       {
         "identifier": "#77",
-        "title": "SUG-235 — Schema consistency: normalize related-content field names + decide glossaryTerm sources[] shape",
+        "title": "SUG-235 — Content-model consistency: related fields, glossary sources, pages in the graph, person.bio",
         "url": "https://github.com/bex-sugartown/sugartown/issues/77",
-        "updatedAt": "2026-11-06T12:44:26Z",
-        "priority": "Medium",
-        "status": "Backlog",
-        "projects": []
-      },
-      {
-        "identifier": "#78",
-        "title": "SUG-236 — Pages as knowledge-graph nodes: consume page related/relatedTerms + harden person.bio annotations",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/78",
-        "updatedAt": "2026-11-06T12:44:38Z",
-        "priority": "Medium",
+        "updatedAt": "2026-12-13T13:44:52Z",
+        "priority": "Low",
         "status": "Backlog",
         "projects": []
       },
@@ -7255,15 +7165,6 @@
         "projects": []
       },
       {
-        "identifier": "#80",
-        "title": "SUG-249 — Rescope to incorporate /platform dashboards",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/80",
-        "updatedAt": "2026-09-05T14:45:01Z",
-        "priority": "Medium",
-        "status": "Backlog",
-        "projects": []
-      },
-      {
         "identifier": "#81",
         "title": "SUG-250 — Agentic Caucus tool-selection audit & assisted handoff workflow",
         "url": "https://github.com/bex-sugartown/sugartown/issues/81",
@@ -7273,28 +7174,10 @@
         "projects": []
       },
       {
-        "identifier": "#89",
-        "title": "SUG-264 — Wire the banned-word check as validate:banned-words",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/89",
-        "updatedAt": "2026-11-22T10:21:14Z",
-        "priority": "Medium",
-        "status": "Backlog",
-        "projects": []
-      },
-      {
         "identifier": "#88",
         "title": "SUG-263 — Decide Chromatic's gating status — --exit-zero-on-changes never blocks",
         "url": "https://github.com/bex-sugartown/sugartown/issues/88",
         "updatedAt": "2026-11-22T10:21:15Z",
-        "priority": "Low",
-        "status": "Backlog",
-        "projects": []
-      },
-      {
-        "identifier": "#92",
-        "title": "SUG-267 — Rule-file write gate has no artifact between edit and commit",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/92",
-        "updatedAt": "2026-11-22T10:21:17Z",
         "priority": "Low",
         "status": "Backlog",
         "projects": []
@@ -7313,15 +7196,6 @@
         "title": "component-registry.json is generated but never regenerated — stale by 30 components",
         "url": "https://github.com/bex-sugartown/sugartown/issues/105",
         "updatedAt": "2026-11-06T12:45:16Z",
-        "priority": "Medium",
-        "status": "Backlog",
-        "projects": []
-      },
-      {
-        "identifier": "#118",
-        "title": "Article: Meet Becky B00p — red-pen, hero image and disclosure before publish",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/118",
-        "updatedAt": "2026-09-19T09:35:40Z",
         "priority": "Medium",
         "status": "Backlog",
         "projects": []
@@ -7372,28 +7246,10 @@
         "projects": []
       },
       {
-        "identifier": "#131",
-        "title": "main branch ruleset: a platform-side guard on the production branch",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/131",
-        "updatedAt": "2026-09-21T10:26:45Z",
-        "priority": "Medium",
-        "status": "Backlog",
-        "projects": []
-      },
-      {
         "identifier": "#132",
         "title": "Evidence digest cost line: monthly Claude Code tokens and CLAUDE.md word count",
         "url": "https://github.com/bex-sugartown/sugartown/issues/132",
         "updatedAt": "2026-09-21T10:26:47Z",
-        "priority": "Medium",
-        "status": "Backlog",
-        "projects": []
-      },
-      {
-        "identifier": "#138",
-        "title": "Schema deployed from a feature branch turns main's schema-parity CI red until the branch merges",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/138",
-        "updatedAt": "2026-11-06T12:44:36Z",
         "priority": "Medium",
         "status": "Backlog",
         "projects": []
@@ -7519,7 +7375,7 @@
         "identifier": "#148",
         "title": "Design system docs research and PRD",
         "url": "https://github.com/bex-sugartown/sugartown/issues/148",
-        "updatedAt": "2026-10-05T15:18:07Z",
+        "updatedAt": "2026-12-13T13:44:50Z",
         "priority": "Medium",
         "status": "Backlog",
         "projects": []
@@ -7825,45 +7681,9 @@
         "identifier": "#312",
         "title": "Run Chromatic for #271, #272, #307, #292, #309, #314, ST-316 after credits renew; add a wide TableWrap story case",
         "url": "https://github.com/bex-sugartown/sugartown/issues/312",
-        "updatedAt": "2026-12-06T19:06:30Z",
+        "updatedAt": "2026-12-13T11:21:24Z",
         "priority": "No priority",
         "status": "Backlog",
-        "projects": []
-      },
-      {
-        "identifier": "#294",
-        "title": "Run the edge-function tests in test:unit",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/294",
-        "updatedAt": "2026-12-01T11:22:22Z",
-        "priority": "High",
-        "status": "Todo",
-        "projects": []
-      },
-      {
-        "identifier": "#276",
-        "title": "Add /library grid and list views to the axe accessibility gate",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/276",
-        "updatedAt": "2026-11-28T15:37:53Z",
-        "priority": "High",
-        "status": "Todo",
-        "projects": []
-      },
-      {
-        "identifier": "#23",
-        "title": "validate:urls reads the old nav link shape (24 false warnings) + 4 external-to-self nav links",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/23",
-        "updatedAt": "2026-10-12T14:06:58Z",
-        "priority": "High",
-        "status": "Todo",
-        "projects": []
-      },
-      {
-        "identifier": "#156",
-        "title": "Design-reviewer passes vspec elements it never rendered",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/156",
-        "updatedAt": "2026-11-22T10:21:22Z",
-        "priority": "High",
-        "status": "Todo",
         "projects": []
       },
       {
@@ -7912,38 +7732,11 @@
         "projects": []
       },
       {
-        "identifier": "#341",
-        "title": "Slug-change redirect drafter + publish-triggered rebuild — no broken links after a Studio slug rename",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/341",
-        "updatedAt": "2026-12-09T17:30:21Z",
-        "priority": "Medium",
-        "status": "Backlog",
-        "projects": []
-      },
-      {
         "identifier": "#343",
         "title": "Taxonomy pages flash an empty list before loading (useSanityList loading flag)",
         "url": "https://github.com/bex-sugartown/sugartown/issues/343",
         "updatedAt": "2026-12-11T14:20:57Z",
         "priority": "Low",
-        "status": "Backlog",
-        "projects": []
-      },
-      {
-        "identifier": "#345",
-        "title": "updatedAt is only stamped by Studio's Publish button; MCP and script publishes leave it stale",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/345",
-        "updatedAt": "2026-12-11T14:51:00Z",
-        "priority": "No priority",
-        "status": "Backlog",
-        "projects": []
-      },
-      {
-        "identifier": "#349",
-        "title": "validate:contrast never pairs the CWV badge colours with their tracks",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/349",
-        "updatedAt": "2026-12-11T19:00:08Z",
-        "priority": "No priority",
         "status": "Backlog",
         "projects": []
       },
@@ -7964,9 +7757,189 @@
         "priority": "No priority",
         "status": "Backlog",
         "projects": []
+      },
+      {
+        "identifier": "#349",
+        "title": "validate:contrast never pairs the CWV badge colours with their tracks",
+        "url": "https://github.com/bex-sugartown/sugartown/issues/349",
+        "updatedAt": "2026-12-11T19:00:08Z",
+        "priority": "High",
+        "status": "Todo",
+        "projects": []
+      },
+      {
+        "identifier": "#345",
+        "title": "updatedAt is only stamped by Studio's Publish button; MCP and script publishes leave it stale",
+        "url": "https://github.com/bex-sugartown/sugartown/issues/345",
+        "updatedAt": "2026-12-11T14:51:00Z",
+        "priority": "High",
+        "status": "Todo",
+        "projects": []
+      },
+      {
+        "identifier": "#131",
+        "title": "main branch ruleset: a platform-side guard on the production branch",
+        "url": "https://github.com/bex-sugartown/sugartown/issues/131",
+        "updatedAt": "2026-09-21T10:26:45Z",
+        "priority": "High",
+        "status": "Todo",
+        "projects": []
+      },
+      {
+        "identifier": "#138",
+        "title": "Schema deployed from a feature branch turns main's schema-parity CI red until the branch merges",
+        "url": "https://github.com/bex-sugartown/sugartown/issues/138",
+        "updatedAt": "2026-11-06T12:44:36Z",
+        "priority": "High",
+        "status": "Todo",
+        "projects": []
+      },
+      {
+        "identifier": "#89",
+        "title": "SUG-264 — Wire the banned-word check as validate:banned-words",
+        "url": "https://github.com/bex-sugartown/sugartown/issues/89",
+        "updatedAt": "2026-11-22T10:21:14Z",
+        "priority": "High",
+        "status": "Todo",
+        "projects": []
+      },
+      {
+        "identifier": "#341",
+        "title": "Slug-change redirect drafter + publish-triggered rebuild — no broken links after a Studio slug rename",
+        "url": "https://github.com/bex-sugartown/sugartown/issues/341",
+        "updatedAt": "2026-12-09T17:30:21Z",
+        "priority": "High",
+        "status": "Todo",
+        "projects": []
+      },
+      {
+        "identifier": "#353",
+        "title": "Storybook story budget: audit, consolidate stories, and codify the Chromatic snapshot rule",
+        "url": "https://github.com/bex-sugartown/sugartown/issues/353",
+        "updatedAt": "2026-12-13T14:27:31Z",
+        "priority": "High",
+        "status": "Todo",
+        "projects": []
+      },
+      {
+        "identifier": "#355",
+        "title": "Node: The Control Group Kept Taking the Medicine — finish the Sanity draft",
+        "url": "https://github.com/bex-sugartown/sugartown/issues/355",
+        "updatedAt": "2026-12-13T12:38:34Z",
+        "priority": "No priority",
+        "status": "Backlog",
+        "projects": []
+      },
+      {
+        "identifier": "#356",
+        "title": "/releases archive drifts from the #147 vspec: breadcrumb, filter panel, Category header",
+        "url": "https://github.com/bex-sugartown/sugartown/issues/356",
+        "updatedAt": "2026-12-13T13:17:54Z",
+        "priority": "Medium",
+        "status": "Backlog",
+        "projects": []
+      },
+      {
+        "identifier": "#357",
+        "title": "EOY docs/ audit: archive completed and cancelled docs, set an ongoing cadence",
+        "url": "https://github.com/bex-sugartown/sugartown/issues/357",
+        "updatedAt": "2026-12-13T13:53:53Z",
+        "priority": "High",
+        "status": "Todo",
+        "projects": []
+      },
+      {
+        "identifier": "#359",
+        "title": "/st-release MAJOR path — define breaking changes and plan v1.0.0",
+        "url": "https://github.com/bex-sugartown/sugartown/issues/359",
+        "updatedAt": "2026-12-13T14:24:33Z",
+        "priority": "Medium",
+        "status": "Backlog",
+        "projects": []
+      },
+      {
+        "identifier": "#360",
+        "title": "Workflow diagrams: refresh or retire the August SVGs; settle where inline Mermaid sources live",
+        "url": "https://github.com/bex-sugartown/sugartown/issues/360",
+        "updatedAt": "2026-12-13T15:04:46Z",
+        "priority": "Low",
+        "status": "Backlog",
+        "projects": []
       }
     ],
     "completed": [
+      {
+        "identifier": "#358",
+        "title": "/st-release fewer approvals — one release review, auto-publish GitHub Release",
+        "url": "https://github.com/bex-sugartown/sugartown/issues/358",
+        "updatedAt": "2026-12-13T15:05:35Z",
+        "priority": "High",
+        "status": "Done",
+        "projects": []
+      },
+      {
+        "identifier": "#92",
+        "title": "SUG-267 — Rule-file write gate has no artifact between edit and commit",
+        "url": "https://github.com/bex-sugartown/sugartown/issues/92",
+        "updatedAt": "2026-12-13T13:43:39Z",
+        "priority": "Low",
+        "status": "Done",
+        "projects": []
+      },
+      {
+        "identifier": "#156",
+        "title": "Design-reviewer passes vspec elements it never rendered",
+        "url": "https://github.com/bex-sugartown/sugartown/issues/156",
+        "updatedAt": "2026-12-13T13:09:34Z",
+        "priority": "High",
+        "status": "Done",
+        "projects": []
+      },
+      {
+        "identifier": "#118",
+        "title": "Article: Meet Becky B00p — red-pen, hero image and disclosure before publish",
+        "url": "https://github.com/bex-sugartown/sugartown/issues/118",
+        "updatedAt": "2026-12-13T12:26:31Z",
+        "priority": "Medium",
+        "status": "Done",
+        "projects": []
+      },
+      {
+        "identifier": "#354",
+        "title": "Three copies of the nav URL check and archive path list disagree",
+        "url": "https://github.com/bex-sugartown/sugartown/issues/354",
+        "updatedAt": "2026-12-13T12:03:12Z",
+        "priority": "No priority",
+        "status": "Done",
+        "projects": []
+      },
+      {
+        "identifier": "#23",
+        "title": "validate:urls reads the old nav link shape (24 false warnings) + 4 external-to-self nav links",
+        "url": "https://github.com/bex-sugartown/sugartown/issues/23",
+        "updatedAt": "2026-12-13T11:47:41Z",
+        "priority": "High",
+        "status": "Done",
+        "projects": []
+      },
+      {
+        "identifier": "#276",
+        "title": "Add /library grid and list views to the axe accessibility gate",
+        "url": "https://github.com/bex-sugartown/sugartown/issues/276",
+        "updatedAt": "2026-12-13T11:39:45Z",
+        "priority": "High",
+        "status": "Done",
+        "projects": []
+      },
+      {
+        "identifier": "#294",
+        "title": "Run the edge-function tests in test:unit",
+        "url": "https://github.com/bex-sugartown/sugartown/issues/294",
+        "updatedAt": "2026-12-13T11:39:43Z",
+        "priority": "High",
+        "status": "Done",
+        "projects": []
+      },
       {
         "identifier": "#328",
         "title": "Governance page heading order: h3 'Latest shipped versions' skips a level",
@@ -8074,83 +8047,11 @@
         "priority": "High",
         "status": "Shipped",
         "projects": []
-      },
-      {
-        "identifier": "#340",
-        "title": "/platform/governance is 655px wide on a 375px phone",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/340",
-        "updatedAt": "2026-12-10T23:27:41Z",
-        "priority": "High",
-        "status": "Shipped",
-        "projects": []
-      },
-      {
-        "identifier": "#311",
-        "title": "/platform overview cards: correct token count, block-type count and Linear tool chip",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/311",
-        "updatedAt": "2026-12-10T23:27:40Z",
-        "priority": "High",
-        "status": "Shipped",
-        "projects": []
-      },
-      {
-        "identifier": "#274",
-        "title": "PageSections mermaid config requests elk layout, but no elk package is installed",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/274",
-        "updatedAt": "2026-12-10T23:27:39Z",
-        "priority": "High",
-        "status": "Shipped",
-        "projects": []
-      },
-      {
-        "identifier": "#330",
-        "title": "Sugartown MCP server v2 — tools return what their names promise",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/330",
-        "updatedAt": "2026-12-10T23:27:38Z",
-        "priority": "Urgent",
-        "status": "Shipped",
-        "projects": []
-      },
-      {
-        "identifier": "#332",
-        "title": "validate:content false positives (nav check A, SEO check J) + warning triage rule at ship",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/332",
-        "updatedAt": "2026-12-10T23:27:37Z",
-        "priority": "Medium",
-        "status": "Shipped",
-        "projects": []
-      },
-      {
-        "identifier": "#217",
-        "title": "validate:content is provable now but still runs on no schedule (not in CI or pre-commit)",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/217",
-        "updatedAt": "2026-12-10T23:27:35Z",
-        "priority": "High",
-        "status": "Shipped",
-        "projects": []
-      },
-      {
-        "identifier": "#245",
-        "title": "validate:filters — fetch with the app's own archive and facet queries, not copies",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/245",
-        "updatedAt": "2026-12-10T23:27:34Z",
-        "priority": "High",
-        "status": "Shipped",
-        "projects": []
-      },
-      {
-        "identifier": "#320",
-        "title": "Red-pen strictness dial — what counts as a claim, and the bar before a Sanity sync",
-        "url": "https://github.com/bex-sugartown/sugartown/issues/320",
-        "updatedAt": "2026-12-09T16:10:58Z",
-        "priority": "High",
-        "status": "Shipped",
-        "projects": []
       }
     ]
   },
   "codeHealth": {
-    "measuredAt": "2026-12-12T21:36:12.097Z",
+    "measuredAt": "2026-12-13T20:59:41.767Z",
     "review": {
       "codeCommits": 51,
       "reviewed": 51,
@@ -8169,7 +8070,7 @@
       "high": 0,
       "moderate": 0,
       "low": 0,
-      "fetchedAt": "2026-12-12T21:36:08.100Z",
+      "fetchedAt": "2026-12-13T20:59:37.438Z",
       "scope": "apps/web production dependencies"
     },
     "tests": {
@@ -8178,9 +8079,9 @@
       "scope": "tracked test files; smoke specs in tests/smoke"
     },
     "bundle": {
-      "value": 181561,
+      "value": 181560,
       "budget": 216272,
-      "measuredAt": "2026-12-12T21:34:40.415Z",
+      "measuredAt": "2026-12-13T20:57:37.657Z",
       "scope": "apps/web entry chunk, gzipped"
     },
     "unused": {
@@ -8200,20 +8101,20 @@
   "perfSnapshot": {
     "period": "2026-12",
     "partial": true,
-    "takenAt": "2026-12-12T21:36:14.311Z",
+    "takenAt": "2026-12-13T20:59:44.822Z",
     "lab": {
-      "fetchedAt": "2026-12-12T21:34:00.267Z",
+      "fetchedAt": "2026-12-13T20:56:55.657Z",
       "runs": {
         "https://sugartown.io/": {
           "url": "https://sugartown.io/",
           "mobile": {
             "url": "https://sugartown.io/",
-            "lcp": 2593,
-            "cls": 0,
+            "lcp": 2747,
+            "cls": 0.001,
             "inp": null,
-            "tbt": 188,
-            "fetchTime": "2026-12-12T21:30:01.180Z",
-            "performance": 92,
+            "tbt": 1119,
+            "fetchTime": "2026-12-13T20:51:53.777Z",
+            "performance": 71,
             "accessibility": 100,
             "bestPractices": 96,
             "seo": 100,
@@ -8221,22 +8122,22 @@
           },
           "desktop": {
             "url": "https://sugartown.io/",
-            "lcp": 714,
+            "lcp": 726,
             "cls": 0.112,
             "inp": null,
             "tbt": 0,
-            "fetchTime": "2026-12-12T21:32:09.944Z",
+            "fetchTime": "2026-12-13T20:54:30.712Z",
             "performance": 96,
             "accessibility": 100,
             "bestPractices": 100,
             "seo": 100,
             "rating": "good"
           },
-          "lcp": 714,
+          "lcp": 726,
           "cls": 0.112,
           "inp": null,
           "tbt": 0,
-          "fetchTime": "2026-12-12T21:32:09.944Z",
+          "fetchTime": "2026-12-13T20:54:30.712Z",
           "performance": 96,
           "accessibility": 100,
           "bestPractices": 100,
@@ -8247,12 +8148,12 @@
           "url": "https://sugartown.io/articles",
           "mobile": {
             "url": "https://sugartown.io/articles",
-            "lcp": 6103,
+            "lcp": 6250,
             "cls": 0,
             "inp": null,
-            "tbt": 98,
-            "fetchTime": "2026-12-12T21:30:18.275Z",
-            "performance": 77,
+            "tbt": 569,
+            "fetchTime": "2026-12-13T20:52:14.140Z",
+            "performance": 63,
             "accessibility": 99,
             "bestPractices": 96,
             "seo": 100,
@@ -8260,23 +8161,23 @@
           },
           "desktop": {
             "url": "https://sugartown.io/articles",
-            "lcp": 1417,
+            "lcp": 1495,
             "cls": 0,
             "inp": null,
             "tbt": 0,
-            "fetchTime": "2026-12-12T21:32:25.369Z",
-            "performance": 96,
+            "fetchTime": "2026-12-13T20:54:49.743Z",
+            "performance": 95,
             "accessibility": 99,
             "bestPractices": 100,
             "seo": 100,
             "rating": "good"
           },
-          "lcp": 1417,
+          "lcp": 1495,
           "cls": 0,
           "inp": null,
           "tbt": 0,
-          "fetchTime": "2026-12-12T21:32:25.369Z",
-          "performance": 96,
+          "fetchTime": "2026-12-13T20:54:49.743Z",
+          "performance": 95,
           "accessibility": 99,
           "bestPractices": 100,
           "seo": 100,
@@ -8286,12 +8187,12 @@
           "url": "https://sugartown.io/case-studies",
           "mobile": {
             "url": "https://sugartown.io/case-studies",
-            "lcp": 6228,
+            "lcp": 6303,
             "cls": 0,
             "inp": null,
-            "tbt": 87,
-            "fetchTime": "2026-12-12T21:30:34.636Z",
-            "performance": 77,
+            "tbt": 239,
+            "fetchTime": "2026-12-13T20:52:34.045Z",
+            "performance": 73,
             "accessibility": 99,
             "bestPractices": 96,
             "seo": 100,
@@ -8299,23 +8200,23 @@
           },
           "desktop": {
             "url": "https://sugartown.io/case-studies",
-            "lcp": 1447,
+            "lcp": 1509,
             "cls": 0,
             "inp": null,
             "tbt": 0,
-            "fetchTime": "2026-12-12T21:32:41.759Z",
-            "performance": 96,
+            "fetchTime": "2026-12-13T20:55:09.494Z",
+            "performance": 95,
             "accessibility": 99,
             "bestPractices": 100,
             "seo": 100,
             "rating": "good"
           },
-          "lcp": 1447,
+          "lcp": 1509,
           "cls": 0,
           "inp": null,
           "tbt": 0,
-          "fetchTime": "2026-12-12T21:32:41.759Z",
-          "performance": 96,
+          "fetchTime": "2026-12-13T20:55:09.494Z",
+          "performance": 95,
           "accessibility": 99,
           "bestPractices": 100,
           "seo": 100,
@@ -8325,12 +8226,12 @@
           "url": "https://sugartown.io/knowledge-graph",
           "mobile": {
             "url": "https://sugartown.io/knowledge-graph",
-            "lcp": 6433,
+            "lcp": 6815,
             "cls": 0.088,
             "inp": null,
-            "tbt": 134,
-            "fetchTime": "2026-12-12T21:30:50.407Z",
-            "performance": 74,
+            "tbt": 649,
+            "fetchTime": "2026-12-13T20:52:53.346Z",
+            "performance": 58,
             "accessibility": 95,
             "bestPractices": 96,
             "seo": 100,
@@ -8338,23 +8239,23 @@
           },
           "desktop": {
             "url": "https://sugartown.io/knowledge-graph",
-            "lcp": 1506,
+            "lcp": 1581,
             "cls": 0.015,
             "inp": null,
             "tbt": 0,
-            "fetchTime": "2026-12-12T21:32:57.553Z",
-            "performance": 95,
+            "fetchTime": "2026-12-13T20:55:28.661Z",
+            "performance": 94,
             "accessibility": 95,
             "bestPractices": 100,
             "seo": 100,
             "rating": "good"
           },
-          "lcp": 1506,
+          "lcp": 1581,
           "cls": 0.015,
           "inp": null,
           "tbt": 0,
-          "fetchTime": "2026-12-12T21:32:57.553Z",
-          "performance": 95,
+          "fetchTime": "2026-12-13T20:55:28.661Z",
+          "performance": 94,
           "accessibility": 95,
           "bestPractices": 100,
           "seo": 100,
@@ -8364,12 +8265,12 @@
           "url": "https://sugartown.io/platform",
           "mobile": {
             "url": "https://sugartown.io/platform",
-            "lcp": 4985,
+            "lcp": 4913,
             "cls": 0.003,
             "inp": null,
-            "tbt": 34,
-            "fetchTime": "2026-12-12T21:31:06.388Z",
-            "performance": 81,
+            "tbt": 213,
+            "fetchTime": "2026-12-13T20:53:13.593Z",
+            "performance": 77,
             "accessibility": 100,
             "bestPractices": 96,
             "seo": 100,
@@ -8377,23 +8278,23 @@
           },
           "desktop": {
             "url": "https://sugartown.io/platform",
-            "lcp": 1128,
+            "lcp": 1190,
             "cls": 0.008,
             "inp": null,
             "tbt": 0,
-            "fetchTime": "2026-12-12T21:33:13.065Z",
-            "performance": 98,
+            "fetchTime": "2026-12-13T20:55:57.273Z",
+            "performance": 97,
             "accessibility": 100,
             "bestPractices": 100,
             "seo": 100,
             "rating": "good"
           },
-          "lcp": 1128,
+          "lcp": 1190,
           "cls": 0.008,
           "inp": null,
           "tbt": 0,
-          "fetchTime": "2026-12-12T21:33:13.065Z",
-          "performance": 98,
+          "fetchTime": "2026-12-13T20:55:57.273Z",
+          "performance": 97,
           "accessibility": 100,
           "bestPractices": 100,
           "seo": 100,
@@ -8403,12 +8304,12 @@
           "url": "https://sugartown.io/about",
           "mobile": {
             "url": "https://sugartown.io/about",
-            "lcp": 4938,
-            "cls": 0,
+            "lcp": 5088,
+            "cls": 0.015,
             "inp": null,
-            "tbt": 34,
-            "fetchTime": "2026-12-12T21:31:29.821Z",
-            "performance": 79,
+            "tbt": 113,
+            "fetchTime": "2026-12-13T20:53:32.672Z",
+            "performance": 80,
             "accessibility": 100,
             "bestPractices": 96,
             "seo": 100,
@@ -8416,23 +8317,23 @@
           },
           "desktop": {
             "url": "https://sugartown.io/about",
-            "lcp": 1106,
+            "lcp": 1285,
             "cls": 0.088,
             "inp": null,
             "tbt": 0,
-            "fetchTime": "2026-12-12T21:33:28.489Z",
-            "performance": 96,
+            "fetchTime": "2026-12-13T20:56:06.578Z",
+            "performance": 95,
             "accessibility": 100,
             "bestPractices": 100,
             "seo": 100,
             "rating": "good"
           },
-          "lcp": 1106,
+          "lcp": 1285,
           "cls": 0.088,
           "inp": null,
           "tbt": 0,
-          "fetchTime": "2026-12-12T21:33:28.489Z",
-          "performance": 96,
+          "fetchTime": "2026-12-13T20:56:06.578Z",
+          "performance": 95,
           "accessibility": 100,
           "bestPractices": 100,
           "seo": 100,
@@ -8442,12 +8343,12 @@
           "url": "https://sugartown.io/articles/sanity-table-authoring-ux",
           "mobile": {
             "url": "https://sugartown.io/articles/sanity-table-authoring-ux",
-            "lcp": 4826,
+            "lcp": 4959,
             "cls": 0.263,
             "inp": null,
-            "tbt": 27,
-            "fetchTime": "2026-12-12T21:31:37.605Z",
-            "performance": 69,
+            "tbt": 163,
+            "fetchTime": "2026-12-13T20:54:01.343Z",
+            "performance": 66,
             "accessibility": 98,
             "bestPractices": 96,
             "seo": 100,
@@ -8455,22 +8356,22 @@
           },
           "desktop": {
             "url": "https://sugartown.io/articles/sanity-table-authoring-ux",
-            "lcp": 1140,
+            "lcp": 1193,
             "cls": 0.06,
             "inp": null,
             "tbt": 0,
-            "fetchTime": "2026-12-12T21:33:43.943Z",
+            "fetchTime": "2026-12-13T20:56:25.755Z",
             "performance": 97,
             "accessibility": 98,
             "bestPractices": 100,
             "seo": 100,
             "rating": "good"
           },
-          "lcp": 1140,
+          "lcp": 1193,
           "cls": 0.06,
           "inp": null,
           "tbt": 0,
-          "fetchTime": "2026-12-12T21:33:43.943Z",
+          "fetchTime": "2026-12-13T20:56:25.755Z",
           "performance": 97,
           "accessibility": 98,
           "bestPractices": 100,
@@ -8481,11 +8382,11 @@
           "url": "https://sugartown.io/nodes/post-mortems-as-system-upgrades",
           "mobile": {
             "url": "https://sugartown.io/nodes/post-mortems-as-system-upgrades",
-            "lcp": 6213,
+            "lcp": 6464,
             "cls": 0.008,
             "inp": null,
-            "tbt": 69,
-            "fetchTime": "2026-12-12T21:31:53.764Z",
+            "tbt": 193,
+            "fetchTime": "2026-12-13T20:54:10.918Z",
             "performance": 74,
             "accessibility": 100,
             "bestPractices": 96,
@@ -8494,23 +8395,23 @@
           },
           "desktop": {
             "url": "https://sugartown.io/nodes/post-mortems-as-system-upgrades",
-            "lcp": 1426,
-            "cls": 0,
+            "lcp": 1572,
+            "cls": 0.001,
             "inp": null,
             "tbt": 0,
-            "fetchTime": "2026-12-12T21:34:00.267Z",
-            "performance": 96,
+            "fetchTime": "2026-12-13T20:56:55.657Z",
+            "performance": 94,
             "accessibility": 100,
             "bestPractices": 100,
             "seo": 100,
             "rating": "good"
           },
-          "lcp": 1426,
-          "cls": 0,
+          "lcp": 1572,
+          "cls": 0.001,
           "inp": null,
           "tbt": 0,
-          "fetchTime": "2026-12-12T21:34:00.267Z",
-          "performance": 96,
+          "fetchTime": "2026-12-13T20:56:55.657Z",
+          "performance": 94,
           "accessibility": 100,
           "bestPractices": 100,
           "seo": 100,
@@ -8522,10 +8423,10 @@
       "minSamples": 50,
       "window": {
         "from": "2026-12-01",
-        "to": "2026-12-11",
-        "days": 11
+        "to": "2026-12-12",
+        "days": 12
       },
-      "firstDay": null,
+      "firstDay": "2026-12-12",
       "mobile": {
         "lcp": {
           "p75": null,
@@ -8542,16 +8443,16 @@
       },
       "desktop": {
         "lcp": {
-          "p75": null,
-          "n": 0
+          "p75": 1596,
+          "n": 1
         },
         "cls": {
-          "p75": null,
-          "n": 0
+          "p75": 0.09,
+          "n": 1
         },
         "inp": {
-          "p75": null,
-          "n": 0
+          "p75": 48,
+          "n": 1
         }
       }
     }
