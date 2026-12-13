@@ -1,5 +1,6 @@
 ---
 **Epic:** SUG-267 — Rule-file write gate has no artifact between edit and commit
+**Issue:** [#92](https://github.com/bex-sugartown/sugartown/issues/92) (ST-92; GitHub is the tracker, the Linear link below is historical)
 **Linear Issue:** [SUG-267](https://linear.app/sugartown/issue/SUG-267/rule-file-write-gate-has-no-artifact-between-edit-and-commit)
 **Status:** Backlog
 **Priority:** ⚪ Later — investigation; a valid outcome is "cannot be closed"

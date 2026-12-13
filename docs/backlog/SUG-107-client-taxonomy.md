@@ -1,5 +1,6 @@
 # SUG-107 — Client taxonomy: audit & promote string field to reference doc
 
+**Issue:** [#47](https://github.com/bex-sugartown/sugartown/issues/47) (ST-47; GitHub is the tracker, the Linear link below is historical)
 **Linear Issue:** [SUG-107](https://linear.app/sugartown/issue/SUG-107/client-taxonomy-audit-promote-string-field-to-reference-doc)
 **Status:** Backlog
 **Strategy:** TBD at epic open

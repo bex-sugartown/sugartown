@@ -1,5 +1,6 @@
 ---
 **Epic:** SUG-168 — Article: Headless/composable CMS trade-offs — front-end load vs built-in editorial experience
+**Issue:** [#52](https://github.com/bex-sugartown/sugartown/issues/52) (ST-52; GitHub is the tracker, the Linear link below is historical)
 **Linear Issue:** [SUG-168](https://linear.app/sugartown/issue/sug-168)
 **Status:** Backlog
 **Priority:** 🔵 Low

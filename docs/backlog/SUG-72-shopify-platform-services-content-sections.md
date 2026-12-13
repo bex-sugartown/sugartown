@@ -1,5 +1,6 @@
 ---
 **Epic:** SUG-72 — Shopify MVP — /platform + /services content sections (follow-on)
+**Issue:** [#46](https://github.com/bex-sugartown/sugartown/issues/46) (ST-46; GitHub is the tracker, the Linear link below is historical)
 **Linear Issue:** [SUG-72](https://linear.app/sugartown/issue/SUG-72/shopify-mvp-platform-services-content-sections-follow-on)
 **Status:** Backlog
 **Priority:** 🟢 Next

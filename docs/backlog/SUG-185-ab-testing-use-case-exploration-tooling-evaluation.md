@@ -1,5 +1,6 @@
 ---
 **Epic:** SUG-185 — A/B testing — use case exploration and tooling evaluation for sugartown.io
+**Issue:** [#60](https://github.com/bex-sugartown/sugartown/issues/60) (ST-60; GitHub is the tracker, the Linear link below is historical)
 **Linear Issue:** [SUG-185](https://linear.app/sugartown/issue/SUG-185/ab-testing-use-case-exploration-and-tooling-evaluation-for-sugartownio)
 **Status:** Backlog
 **Priority:** 🟣 Soon

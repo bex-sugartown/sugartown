@@ -1,5 +1,6 @@
 ---
 **Epic:** SUG-209 — Appropriation Gate Check
+**Issue:** [#70](https://github.com/bex-sugartown/sugartown/issues/70) (ST-70; GitHub is the tracker, the Linear link below is historical)
 **Linear Issue:** [SUG-209](https://linear.app/sugartown/issue/SUG-209)
 **Status:** Backlog
 **Priority:** ⚪ Later

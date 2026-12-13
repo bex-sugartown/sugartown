@@ -1,5 +1,6 @@
 ---
 **Epic:** SUG-236 — Pages as knowledge-graph nodes: consume page related + harden person.bio annotations
+**Issue:** [#78](https://github.com/bex-sugartown/sugartown/issues/78) (ST-78; GitHub is the tracker, the Linear link below is historical)
 **Linear Issue:** [SUG-236](https://linear.app/sugartown/issue/sug-236)
 **Status:** Backlog
 **Priority:** 🟡 Medium

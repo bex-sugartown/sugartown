@@ -1,5 +1,6 @@
 ---
 **Epic:** SUG-223 — Article: The Spec You Write After the Build — systematizing an exploratory way of working
+**Issue:** [#72](https://github.com/bex-sugartown/sugartown/issues/72) (ST-72; GitHub is the tracker, the Linear link below is historical)
 **Linear Issue:** [SUG-223](https://linear.app/sugartown/issue/SUG-223/article-the-spec-you-write-after-the-build-systematizing-an)
 **Status:** Backlog
 **Priority:** 🟣 Soon

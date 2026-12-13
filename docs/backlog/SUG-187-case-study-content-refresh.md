@@ -1,5 +1,6 @@
 ---
 **Epic:** SUG-187 — Legacy case study rebuild and engagement-fact reconciliation
+**Issue:** [#61](https://github.com/bex-sugartown/sugartown/issues/61) (ST-61; GitHub is the tracker, the Linear link below is historical)
 **Linear Issue:** [SUG-187](https://linear.app/sugartown/issue/SUG-187)
 **Status:** Backlog
 **Priority:** 🟣 Soon

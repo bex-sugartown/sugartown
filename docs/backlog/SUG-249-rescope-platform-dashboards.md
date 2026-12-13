@@ -1,5 +1,6 @@
 ---
 **Epic:** SUG-249 — Rescope to incorporate /platform dashboards
+**Issue:** [#80](https://github.com/bex-sugartown/sugartown/issues/80) (ST-80; GitHub is the tracker, the Linear link below is historical)
 **Linear Issue:** [SUG-249](https://linear.app/sugartown/issue/SUG-249/rescope-to-incorporate-platform-dashboards)
 **Status:** Backlog
 **Priority:** 🟣 Soon

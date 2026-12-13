@@ -1,5 +1,6 @@
 ---
 **Epic:** SUG-237 — Node: The Witness Who Was Never in the Room — context transfer across the agentic caucus
+**Issue:** [#79](https://github.com/bex-sugartown/sugartown/issues/79) (ST-79; GitHub is the tracker, the Linear link below is historical)
 **Linear Issue:** [SUG-237](https://linear.app/sugartown/issue/sug-237)
 **Status:** Backlog
 **Priority:** 🔵 Low

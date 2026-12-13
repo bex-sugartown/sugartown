@@ -1,5 +1,6 @@
 ---
 **Epic:** SUG-60 — Video Section — embedded video support (Vimeo, YouTube, uploaded)
+**Issue:** [#44](https://github.com/bex-sugartown/sugartown/issues/44) (ST-44; GitHub is the tracker, the Linear link below is historical)
 **Linear Issue:** [SUG-60](https://linear.app/sugartown/issue/SUG-60/video-section-embedded-video-support-vimeo-youtube-uploaded)
 **Status:** Backlog
 **Priority:** ⚪ Later

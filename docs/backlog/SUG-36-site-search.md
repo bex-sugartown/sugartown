@@ -1,5 +1,6 @@
 # Site-Wide Content Search
 
+**Issue:** [#39](https://github.com/bex-sugartown/sugartown/issues/39) (ST-39; GitHub is the tracker, the Linear link below is historical)
 **Linear Issue:** [SUG-36](https://linear.app/sugartown/issue/SUG-36/site-wide-content-search)
 **Status:** Backlog
 **Priority:** Low (high user value, no existing infrastructure — design spike needed first)

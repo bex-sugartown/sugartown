@@ -1,5 +1,6 @@
 # SUG-57 — Pink Moon Phase 5: Academic Layer
 
+**Issue:** [#43](https://github.com/bex-sugartown/sugartown/issues/43) (ST-43; GitHub is the tracker, the Linear link below is historical)
 **Linear Issue:** SUG-57
 **Status:** Backlog
 **Priority:** Low

@@ -1,5 +1,6 @@
 ---
 **Epic:** SUG-182 — docs/architecture — platform topology page documenting permanent parallel surfaces
+**Issue:** [#59](https://github.com/bex-sugartown/sugartown/issues/59) (ST-59; GitHub is the tracker, the Linear link below is historical)
 **Linear Issue:** [SUG-182](https://linear.app/sugartown/issue/SUG-182/docsarchitecture-platform-topology-page-documenting-permanent-parallel)
 **Status:** Backlog
 **Priority:** ⚪ Later

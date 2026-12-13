@@ -1,5 +1,6 @@
 ---
 **Epic:** SUG-169 — Article: Architecting flexibility — DS + content model and the "feeling" of freedom for business users
+**Issue:** [#53](https://github.com/bex-sugartown/sugartown/issues/53) (ST-53; GitHub is the tracker, the Linear link below is historical)
 **Linear Issue:** [SUG-169](https://linear.app/sugartown/issue/sug-169)
 **Status:** Backlog
 **Priority:** 🔵 Low

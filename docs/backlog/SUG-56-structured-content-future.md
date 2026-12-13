@@ -1,5 +1,6 @@
 # SUG-56 — Structured Content: Computed Enrichments, Industry, Audience
 
+**Issue:** [#42](https://github.com/bex-sugartown/sugartown/issues/42) (ST-42; GitHub is the tracker, the Linear link below is historical)
 **Linear Issue:** SUG-56
 **Status:** Backlog
 **Priority:** Low

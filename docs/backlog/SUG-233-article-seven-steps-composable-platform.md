@@ -1,5 +1,6 @@
 ---
 **Epic:** SUG-233 — Article: finish + publish "Seven Steps I Run Before Any Composable Platform Decision"
+**Issue:** [#75](https://github.com/bex-sugartown/sugartown/issues/75) (ST-75; GitHub is the tracker, the Linear link below is historical)
 **Linear Issue:** [SUG-233](https://linear.app/sugartown/issue/sug-233)
 **Status:** Backlog
 **Priority:** 🔵 Low

@@ -1,5 +1,6 @@
 # Archive Page — Deferred Fields
 
+**Issue:** [#37](https://github.com/bex-sugartown/sugartown/issues/37) (ST-37; GitHub is the tracker, the Linear link below is historical)
 **Linear Issue:** [SUG-18](https://linear.app/sugartown/issue/SUG-18/archive-page-deferred-fields-wire-display-advanced-tab-configs)
 **Status:** Backlog (post-launch)
 **Schema file:** `apps/studio/schemas/documents/archivePage.ts`

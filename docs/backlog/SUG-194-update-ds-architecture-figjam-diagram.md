@@ -1,5 +1,6 @@
 ---
 **Epic:** SUG-194 — Update DS Architecture FigJam Diagram
+**Issue:** [#62](https://github.com/bex-sugartown/sugartown/issues/62) (ST-62; GitHub is the tracker, the Linear link below is historical)
 **Linear Issue:** [SUG-194](https://linear.app/sugartown/issue/SUG-194/update-ds-architecture-figjam-diagram)
 **Status:** Backlog
 **Priority:** 🟣 Soon

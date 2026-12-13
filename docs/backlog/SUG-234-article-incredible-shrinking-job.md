@@ -1,5 +1,6 @@
 ---
 **Epic:** SUG-234 — Article: draft + publish "The Incredible Shrinking Job" to Sanity
+**Issue:** [#76](https://github.com/bex-sugartown/sugartown/issues/76) (ST-76; GitHub is the tracker, the Linear link below is historical)
 **Linear Issue:** [SUG-234](https://linear.app/sugartown/issue/sug-234)
 **Status:** Backlog
 **Priority:** 🔵 Low

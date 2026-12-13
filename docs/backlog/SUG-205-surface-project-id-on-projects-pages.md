@@ -1,5 +1,6 @@
 ---
 **Epic:** SUG-205 — Surface Project ID (PROJ-XXX) on /projects archive and detail pages
+**Issue:** [#67](https://github.com/bex-sugartown/sugartown/issues/67) (ST-67; GitHub is the tracker, the Linear link below is historical)
 **Linear Issue:** [SUG-205](https://linear.app/sugartown/issue/SUG-205/surface-project-id-proj-xxx-on-projects-archive-and-detail-pages)
 **Status:** Backlog
 **Priority:** 🟢 Next

@@ -1,5 +1,6 @@
 # SUG-51 — Page URL Nesting
 
+**Issue:** [#41](https://github.com/bex-sugartown/sugartown/issues/41) (ST-41; GitHub is the tracker, the Linear link below is historical)
 **Linear Issue:** SUG-51
 
 ---

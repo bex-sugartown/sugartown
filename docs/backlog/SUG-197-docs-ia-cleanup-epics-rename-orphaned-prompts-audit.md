@@ -1,5 +1,6 @@
 ---
 **Epic:** SUG-197 — Docs IA cleanup — epics rename, orphaned prompts audit, CLAUDE.md nav references
+**Issue:** [#63](https://github.com/bex-sugartown/sugartown/issues/63) (ST-63; GitHub is the tracker, the Linear link below is historical)
 **Linear Issue:** [SUG-197](https://linear.app/sugartown/issue/SUG-197/docs-ia-cleanup-epics-rename-orphaned-prompts-audit-claudemd-nav)
 **Status:** Backlog
 **Priority:** ⚪ Later

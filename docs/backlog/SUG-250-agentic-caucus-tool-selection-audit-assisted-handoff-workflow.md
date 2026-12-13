@@ -1,5 +1,6 @@
 ---
 **Epic:** SUG-250 — Agentic Caucus tool-selection audit & assisted handoff workflow
+**Issue:** [#81](https://github.com/bex-sugartown/sugartown/issues/81) (ST-81; GitHub is the tracker, the Linear link below is historical)
 **Linear Issue:** [SUG-250](https://linear.app/sugartown/issue/SUG-250/agentic-caucus-tool-selection-audit-and-assisted-handoff-workflow)
 **Status:** Backlog
 **Priority:** ⚪ Later — pre-launch, no urgency

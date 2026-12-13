@@ -1,5 +1,6 @@
 ---
 **Epic:** SUG-200 — Glossary: AI governance vocabulary
+**Issue:** [#64](https://github.com/bex-sugartown/sugartown/issues/64) (ST-64; GitHub is the tracker, the Linear link below is historical)
 **Linear Issue:** [SUG-200](https://linear.app/sugartown/issue/SUG-200)
 **Status:** Backlog
 **Priority:** ⚪ Later

@@ -1,3 +1,4 @@
+**Issue:** [#48](https://github.com/bex-sugartown/sugartown/issues/48) (ST-48; GitHub is the tracker, the Linear link below is historical)
 **Linear Issue:** [SUG-154](https://linear.app/sugartown/issue/SUG-154/platform-kpi-benchmark-report-solo-pm-vs-team-velocity)
 
 ## EPIC SUG-154: Platform KPI Benchmark Report — Solo PM vs Team Velocity

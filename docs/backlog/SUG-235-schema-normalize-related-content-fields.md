@@ -1,5 +1,6 @@
 ---
 **Epic:** SUG-235 — Schema consistency: normalize related-content field names + decide glossaryTerm sources[] shape
+**Issue:** [#77](https://github.com/bex-sugartown/sugartown/issues/77) (ST-77; GitHub is the tracker, the Linear link below is historical)
 **Linear Issue:** [SUG-235](https://linear.app/sugartown/issue/sug-235)
 **Status:** Backlog
 **Priority:** 🟡 Medium

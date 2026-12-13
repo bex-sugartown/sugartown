@@ -1,5 +1,6 @@
 ---
 **Epic:** SUG-208 — MetadataCard: Max-Density Support + Page-Type Metadata Audit
+**Issue:** [#69](https://github.com/bex-sugartown/sugartown/issues/69) (ST-69; GitHub is the tracker, the Linear link below is historical)
 **Linear Issue:** [SUG-208](https://linear.app/sugartown/issue/SUG-208/metadatacard-max-density-support-page-type-metadata-audit)
 **Status:** Backlog
 **Priority:** 🟣 Soon

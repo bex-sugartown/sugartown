@@ -1,5 +1,6 @@
 ---
 **Epic:** SUG-263 — Decide Chromatic's gating status (`--exit-zero-on-changes` never blocks)
+**Issue:** [#88](https://github.com/bex-sugartown/sugartown/issues/88) (ST-88; GitHub is the tracker, the Linear link below is historical)
 **Linear Issue:** [SUG-263](https://linear.app/sugartown/issue/SUG-263/decide-chromatics-gating-status-exit-zero-on-changes-never-blocks)
 **Status:** Backlog
 **Priority:** ⚪ Later — small, but it is a published claim that is currently wrong

@@ -1,5 +1,6 @@
 ---
 **Epic:** SUG-228 — Taxonomy & Glossary Browsing UX Audit — chip colors, duplicate views, naming collisions
+**Issue:** [#73](https://github.com/bex-sugartown/sugartown/issues/73) (ST-73; GitHub is the tracker, the Linear link below is historical)
 **Linear Issue:** [SUG-228](https://linear.app/sugartown/issue/SUG-228/taxonomy-and-glossary-browsing-ux-audit-chip-colors-duplicate-views)
 **Status:** Backlog
 **Priority:** 🟣 Soon

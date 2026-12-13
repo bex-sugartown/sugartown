@@ -1,5 +1,6 @@
 ---
 **Epic:** SUG-204 — DS Usage Docs — Deferred Phases (SUG-152 continuation)
+**Issue:** [#66](https://github.com/bex-sugartown/sugartown/issues/66) (ST-66; GitHub is the tracker, the Linear link below is historical)
 **Linear Issue:** [SUG-204](https://linear.app/sugartown/issue/SUG-204/ds-usage-docs-deferred-phases-sug-152-continuation)
 **Status:** Backlog
 **Priority:** ⚪ Later

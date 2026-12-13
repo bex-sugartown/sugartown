@@ -1,5 +1,6 @@
 # SUG-50 — Card Image from Hero Section
 
+**Issue:** [#40](https://github.com/bex-sugartown/sugartown/issues/40) (ST-40; GitHub is the tracker, the Linear link below is historical)
 **Linear Issue:** SUG-50
 
 ---

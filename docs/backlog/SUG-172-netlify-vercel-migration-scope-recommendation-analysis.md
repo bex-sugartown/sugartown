@@ -1,5 +1,6 @@
 ---
 **Epic:** SUG-172 — Netlify → Vercel migration — scope, recommendation analysis, and migration plan for sugartown.io
+**Issue:** [#54](https://github.com/bex-sugartown/sugartown/issues/54) (ST-54; GitHub is the tracker, the Linear link below is historical)
 **Linear Issue:** [SUG-172](https://linear.app/sugartown/issue/SUG-172/netlify-vercel-migration-scope-recommendation-analysis-and-migration)
 **Status:** Backlog
 **Priority:** ⚪ Later

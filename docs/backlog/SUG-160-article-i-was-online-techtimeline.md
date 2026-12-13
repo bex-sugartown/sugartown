@@ -1,5 +1,6 @@
 ---
 **Epic:** SUG-160 — Article: I Was Online Before It Was a Thing + TechTimeline component
+**Issue:** [#49](https://github.com/bex-sugartown/sugartown/issues/49) (ST-49; GitHub is the tracker, the Linear link below is historical)
 **Linear Issue:** [SUG-160](https://linear.app/sugartown/issue/SUG-160/article-i-was-online-before-it-was-a-thing-techtimeline-component)
 **Status:** Backlog
 **Priority:** 🟢 Next

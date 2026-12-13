@@ -1,5 +1,6 @@
 # KPI Dashboard Card Family: stat-card, bar-card, insight-card
 
+**Issue:** [#38](https://github.com/bex-sugartown/sugartown/issues/38) (ST-38; GitHub is the tracker, the Linear link below is historical)
 **Linear Issue:** [SUG-19](https://linear.app/sugartown/issue/SUG-19/kpi-dashboard-card-family-stat-card-bar-card-insight-card-bl-03)
 **Status:** Backlog
 **Priority:** Low (high design ambition, post-launch)

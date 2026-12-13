@@ -1,3 +1,4 @@
+**Issue:** [#45](https://github.com/bex-sugartown/sugartown/issues/45) (ST-45). Note 2026-12-13: #45 is titled "Shopify Stage 2, standalone Shopify native theme", which is not this doc's scope; see the backlog audit.
 **Linear Issue:** [SUG-71](https://linear.app/sugartown/issue/SUG-71/shopify-mvp-integration-shop-commerce-adapter-seam-pattern-a)
 **Follow-on:** [SUG-72](https://linear.app/sugartown/issue/SUG-72/shopify-mvp-platform-services-content-sections-follow-on) (Platform + Services content sections)
 **Status:** Draft — pending Gate 0 sign-off + Shopify account creation

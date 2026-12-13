@@ -1,5 +1,6 @@
 ---
 **Epic:** SUG-181 — Shopify Stage 3 — rename apps/contentful-poc → apps/shop, add Shopify Storefront API, DNS cutover to shop.sugartown.io
+**Issue:** [#58](https://github.com/bex-sugartown/sugartown/issues/58) (ST-58; GitHub is the tracker, the Linear link below is historical)
 **Linear Issue:** [SUG-181](https://linear.app/sugartown/issue/SUG-181/shopify-stage-3-rename-appscontentful-poc-appsshop-add-shopify)
 **Status:** Backlog
 **Priority:** ⬛ Deferred (blocked by SUG-179 + SUG-71 + SUG-72)
