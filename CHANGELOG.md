@@ -12,6 +12,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #23: `validate:urls` judges nav links through the site's own resolver, so its 24 false "(no url)" warnings are gone and `/platform/*`, `/glossary` and `/library` links pass; `glossary` and `library` are now reserved page slugs. (`pnpm validate:urls` 24 warnings to 0; new liveness probe live.)
 - #276: The axe accessibility gate now scans /library in grid and list layouts, in light and dark, so the sort toolbar and list layout are checked on every smoke run. (`pnpm test:smoke` 90 pass, 4 new /library scans with no violations.)
 - #294: Confirmed the edge-function tests (routeStatus, consentRegion) run in `pnpm --filter web test:unit`; the glob landed in 548e4917 (ST-310). (A deliberately broken assertion in each file failed the command, exit 1; restored, 93 pass.)
 - #328: /platform/governance section headings are h2 under the page h1, so the outline no longer skips a level and Lighthouse heading-order passes; they look the same. (Lighthouse 13.6.0 desktop on the dev server: heading-order 1, Accessibility 100; axe heading-order 0 violations.)

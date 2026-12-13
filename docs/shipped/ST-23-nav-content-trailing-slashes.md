@@ -54,3 +54,41 @@ backlog nor a content review, and no validator covers Sanity nav data.
 - **GitHub:** [#23](https://github.com/bex-sugartown/sugartown/issues/23)
 - MEMORY.md — `project_nav_content_issues.md`
 - SUG-269 — makes the Sanity-backed validators probeable; relevant if `validate:urls` is extended
+
+---
+
+## Close-out review
+
+| **Collaboration** | 41h 53m active across 16 days, 2026-08-15 to 2026-12-13 · 239 messages from Bex · measured 2026-12-13 by `pnpm collab:time 23` |
+
+Code review: `Reviewed: code-review medium 46a04be0^..HEAD; found 3, fixed 2, declined 1`. Declined: *ARCHIVE_PATHS in `urls-rules.cjs` is a hand-kept copy that drifts.* It cannot point at `routes.js`'s `ARCHIVE_PATHS`, because that list deliberately leaves out `/glossary` (it feeds the `ArchivePage` prerender loop), so the two lists are different facts under one name. Filed as #354 rather than changed here, since unifying them touches prerender.
+
+### Acceptance criteria
+
+- [x] **Teach `validate:urls` the `linkType` shape, reusing `resolveNavUrl.js`.** `validate-urls.js` projects the header query's nav fields and resolves each item with `resolveNavLink` imported from `src/lib/resolveNavUrl.js`; nothing is copied (46a04be0).
+- [x] **Warnings drop to real ones only.** `pnpm validate:urls`, 2026-12-13: 24 nav warnings before, 0 after, "URL authority is clean". The last false warning (`/glossary`) came from the validator's own archive list, which lacked `/glossary` and `/library`. A new liveness probe, `validate:urls (nav link)`, proves a nav item resolving to no URL is still reported (`node scripts/validate-liveness-probes.js`, all urls probes live).
+- [x] **Propose the four Platform link fixes.** Declined, no Sanity write. An `internal` nav item can only reference a page doc, which resolves to `/:slug`; `/platform/governance` and its siblings are code routes in `App.jsx` with no page doc. `linkType: external` with a self URL is the designed path for them: `resolveNavLink` turns it into a relative, same-tab SPA link (`resolveNavUrl.js`, `case 'external'`). The validator now accepts `PLATFORM_ROUTES` from `routes.js` as code routes.
+- [x] `pnpm test:smoke` 90 passed, 2026-12-13.
+
+### What didn't work
+
+- Scope item 3 assumed the Platform links could become internal links; the schema has no way to reference a code route, and the resolver already handles them.
+- The first fix stopped at the linkType shape; a second false warning (`/glossary`) came from a stale archive list in the validator itself.
+- Code review raised two pre-existing gaps, both fixed in b2d0f021: `glossary` and `library` were missing from `RESERVED_PAGE_SLUGS`, and the nav query capped at 10 docs.
+
+### Follow-ups
+
+| Follow-up | Kind | Where it went |
+|---|---|---|
+| Nav URL check and archive path list exist in three copies that disagree (`routes.js` `validateNavItem` for the dev warning, `urls-rules.cjs` for `validate:urls`) | implementation | #354 |
+| Rewrite the four Platform nav links as internal links | implementation | declined: no schema path to a code route; external self-links already resolve to SPA links |
+
+### Friction line
+
+A copy of route facts in the validator had drifted from the app, so a second false warning surfaced after the first fix.
+
+---
+
+## Post-ship checks
+
+none: `validate:urls` also runs in CI (`.github/workflows/ci.yml`), so the next push re-runs it against production data; the site's nav output is unchanged.
