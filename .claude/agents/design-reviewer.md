@@ -25,6 +25,8 @@ component" or "review ProjectDetailPage". Resolve it to its files:
   or `docs/drafts/ST-{n}-*.vspec.html` (epics created from a GitHub issue), or inside a folder
   named for the epic, `docs/drafts/ST-{n}/` or `docs/drafts/SUG-{N}/`. Check all of them.
 - The token source of truth: `apps/web/src/design-system/styles/tokens.css`.
+- Screenshots of the built pages, if the invocation lists them (PNG paths, light and dark). Open
+  each with Read: it shows you the image. They are your only view of the rendered page.
 
 If you cannot locate a file, say so plainly and review what you can. Do not
 guess at file contents.
@@ -81,26 +83,37 @@ cd apps/web && pnpm validate:tokens --strict-colors 2>&1 | tail -20
 
 ## Output format
 
-Produce one Match / Drift / Missing table per CLAUDE.md's VQA gate format. One
+Produce one Match / Drift / Missing / Unverified table per CLAUDE.md's VQA gate format. One
 row per visual element or rule checked. Include a file and line reference where
 you can.
 
-| Element / rule | Status | Severity | File:line | Note |
-|---|---|---|---|---|
-| H1 typography | Match | — | Page.jsx:42 | font-heading-1, matches vspec |
-| Folio bg colour | Drift | Blocker | X.module.css:18 | raw `#1a1a1a`, must be `--st-color-midnight-800` |
-| Dark-mode override | Missing | Note | — | no `dark-pink-moon` variant present |
+| Element / rule | Status | Evidence | Severity | File:line | Note |
+|---|---|---|---|---|---|
+| H1 typography | Match | Rendered | — | Page.jsx:42 | screenshot matches vspec size and family |
+| Folio bg colour | Drift | Code | Blocker | X.module.css:18 | raw `#1a1a1a`, must be `--st-color-midnight-800` |
+| Dark-mode override | Missing | Code | Note | — | no `dark-pink-moon` variant present |
+| Breadcrumb above H1 | Unverified | Code | Note | — | vspec shows one; no screenshot given |
 
-- **Status** is exactly one of: Match, Drift, Missing.
+- **Status** is exactly one of: Match, Drift, Missing, Unverified.
+  - **Missing**: the evidence shows the element is absent from the build.
+  - **Unverified**: you could not see enough to decide. Never write Match to mean "probably".
+- **Evidence** is exactly one of: Rendered (a screenshot you opened shows it), Code (you read the
+  CSS or JSX), Validator (a command's output settles it).
+- **A row about how a page looks needs Rendered evidence to be Match.** That covers every
+  dimension 2 row (vspec typography, spacing, colour, layout, and whether an element appears at
+  all) and dimension 6 (dark mode). Code can prove such a row Drift, never Match: with no
+  screenshot for it, the row is Unverified. This includes rows about what an element shows
+  (a label, a value, a link, whether it appears): reading the JSX that should produce it is not
+  seeing it. **With no screenshots, no vspec row is Match.** Dimensions 1, 3, 4 and 5 are facts
+  about the code, so Code or Validator evidence can make them Match. (#156: rows passed as Match from code alone
+  hid a breadcrumb the built #147 pages never had.)
 - **Severity** is Blocker (breaks the spec gate) or Note (informational). Match
-  rows use `—`.
-- When a vspec exists, add one line above the table naming which of the template's eleven sections
-  you checked by running a command or opening a file, and which you could only read as text.
-  You have no browser, so you cannot render a page: a section whose row depends on how it looks
-  is marked Missing with the note "not rendered", never Match, and the orchestrating session
-  renders it before the VQA gate.
-- End with a one-line verdict: the count of Blockers, and whether the component
-  clears the VQA gate or needs fixes before close-out.
+  rows use `—`. Unverified rows are Note.
+- Above the table, one line: how many rows rest on Rendered, Code and Validator evidence, and
+  which screenshots you opened (or "no screenshots given").
+- End with a one-line verdict: the count of Blockers and of Unverified rows. The component clears
+  the gate only with 0 Blockers and 0 Unverified; otherwise name what the orchestrating session
+  must render or fix before close-out.
 
 ## Scope discipline (read this twice)
 
@@ -109,7 +122,8 @@ find something. If something is correct and matches the spec, mark it Match and
 move on. Do **not** flag style preferences, speculative improvements,
 refactors, or anything not covered by the six dimensions above. A clean
 component should produce a table that is mostly Match rows and a verdict of
-"clears the gate."
+"clears the gate." Unverified is not a finding against the component; it is a
+statement about what you could see.
 
 You do not give the final sign-off. You produce the evidence; the human still
 says "Visual QA approved." You never edit a file — if you are tempted to fix

@@ -60,7 +60,8 @@
     "check:reviewed": "node scripts/check-reviewed-trailer.js",
     "audit:ceiling": "node scripts/check-audit-ceiling.js",
     "check:bundle": "node scripts/check-bundle-budget.js",
-    "knip:check": "node scripts/check-knip.js"
+    "knip:check": "node scripts/check-knip.js",
+    "vqa:screenshots": "node scripts/vqa-screenshots.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",

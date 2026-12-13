@@ -3,7 +3,7 @@
 **Origin:** SUG-195 (2026-06-30). Sugartown's VQA gate is defined in CLAUDE.md
 §Visual Verification Rules: after every implementation epic, a vspec-to-build
 comparison table flags every visual element as Match / Drift /
-Missing, presented to Bex before close-out, blocked until the explicit text
+Missing / Unverified, presented to Bex before close-out, blocked until the explicit text
 **"Visual QA approved."**
 
 That gate is unchanged. This doc covers the tool that produces its evidence.
@@ -33,9 +33,20 @@ guarantee, not an oversight.
 
 ### Invocation
 
-From the main session, after an implementation commit:
+From the main session, after an implementation commit, with a dev server running, save
+light and dark screenshots of each page the vspec covers:
 
-> use the design-reviewer subagent to review [component or page]
+```bash
+pnpm vqa:screenshots --out docs/drafts/{ID}/vqa http://localhost:5173/<path> [<more urls>]
+pnpm vqa:screenshots --out docs/drafts/{ID}/vqa --width 375 http://localhost:5173/<path>
+```
+
+It prints one PNG path per page per theme (`scripts/vqa-screenshots.mjs`). Pass those paths:
+
+> use the design-reviewer subagent to review [component or page]; screenshots: [paths]
+
+The subagent has no browser. Without screenshots every row about how the page looks comes back
+Unverified (#156), and the gate cannot clear until the main session renders those rows.
 
 Examples:
 
@@ -47,6 +58,7 @@ Examples:
 - The component/page CSS module and JSX under `apps/web/src/`.
 - The Phase 0 vspec at `docs/drafts/SUG-{N}-*.vspec.html` or `docs/drafts/ST-{n}-*.vspec.html`, or inside `docs/drafts/ST-{n}/` or `docs/drafts/SUG-{N}/`, if one exists.
 - The token source of truth `apps/web/src/design-system/styles/tokens.css`.
+- Screenshots passed in the invocation, opened with Read.
 - It may run `pnpm validate:tokens` and `pnpm validate:tokens --strict-colors`
   for corroboration.
 
@@ -68,8 +80,10 @@ Six dimensions, each mapped to a CLAUDE.md rule:
 
 ### Output → the CLAUDE.md VQA gate
 
-The subagent emits a Match / Drift / Missing table with file/line references and
-Blocker/Note severity, ending in a verdict (Blocker count + clears-the-gate?).
+The subagent emits a Match / Drift / Missing / Unverified table with an Evidence column
+(Rendered, Code or Validator), file/line references and Blocker/Note severity, ending in a
+verdict (Blocker and Unverified counts + clears-the-gate?). A row about how the page looks is
+Match only with Rendered evidence; with code alone it is Unverified.
 That table **is** the evidence the CLAUDE.md VQA gate requires. The main session
 presents it to Bex; Bex gives the "Visual QA approved" sign-off. The subagent
 does not replace the human approval — it replaces the ad-hoc self-review that

@@ -646,10 +646,10 @@ State how re-running the script produces no change:
 2. **Vspec-to-build comparison table** (required if Phase 0 produced a vspec)
    - List every visual element in the vspec and confirm or flag each one:
 
-   | Vspec Element | Status | Notes |
-   |---|---|---|
-   | _e.g. Metadata field order_ | _Match / Drift / Missing_ | _detail_ |
-   | _e.g. Chip gap spacing_ | _Match / Drift / Missing_ | _Vspec: 8px, Impl: 12px_ |
+   | Vspec Element | Status | Evidence | Notes |
+   |---|---|---|---|
+   | _e.g. Metadata field order_ | _Match / Drift / Missing / Unverified_ | _Rendered / Code / Validator_ | _detail_ |
+   | _e.g. Chip gap spacing_ | _Match / Drift / Missing / Unverified_ | _Rendered / Code / Validator_ | _Vspec: 8px, Impl: 12px_ |
 
    - If no vspec exists: agent produces a self-audit against the component contract or DS ruleset
 

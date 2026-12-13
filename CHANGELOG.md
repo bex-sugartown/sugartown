@@ -12,6 +12,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #156: Visual QA tables gain an Unverified status and an Evidence column, so a row about how a page looks passes only when a screenshot shows it; `pnpm vqa:screenshots` saves light and dark PNGs for the reviewer to open. (Re-run on #147's vspec without screenshots: both breadcrumb rows flagged as Blockers, no vspec row passed from code alone.)
 - #354: Nav URLs are checked in one place, `routes.js`, by both the dev console warning and `validate:urls`; the dev warning no longer flags `/glossary`, and an unknown `/platform/...` path is now reported. (`routes.test.js` 5 pass; `pnpm validate:urls` clean; liveness probes live.)
 - #23: `validate:urls` judges nav links through the site's own resolver, so its 24 false "(no url)" warnings are gone and `/platform/*`, `/glossary` and `/library` links pass; `glossary` and `library` are now reserved page slugs. (`pnpm validate:urls` 24 warnings to 0; new liveness probe live.)
 - #276: The axe accessibility gate now scans /library in grid and list layouts, in light and dark, so the sort toolbar and list layout are checked on every smoke run. (`pnpm test:smoke` 90 pass, 4 new /library scans with no violations.)
