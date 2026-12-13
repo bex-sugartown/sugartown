@@ -550,7 +550,7 @@ Unshipped work logged:
 ## Enforcement Rules (Hard Fail Conditions)
 
 Fail if:
-- AI writes, commits or tags before the RELEASE REVIEW is approved.
+- AI writes to the repo, commits or tags before the RELEASE REVIEW is approved. (Scratch drafts outside the repo are expected.)
 - The RELEASE REVIEW is presented as free-form chat text instead of an `AskUserQuestion` call, or its question omits the links to the drafts.
 - What is written in Step 3C differs from the drafts approved at the review.
 - Release Notes include a change not present in CHANGELOG.
@@ -560,7 +560,6 @@ Fail if:
 - Breaking changes exist but are not explicitly labeled.
 - Empty surfaces are included in CHANGELOG (e.g. `### apps/storybook` with no bullets).
 - The full release version is a patch number (e.g. `[0.23.27]`) — full releases must always be MINOR (`[0.24.0]`).
-- AI writes to the repo before the RELEASE REVIEW is approved. (Scratch drafts outside the repo are expected.)
 - `/st-release` publishes the Sanity `releaseNote`, or writes it by any tool that rewrites content. It creates a draft and stops.
 - `/st-release` attempts to create a GitHub milestone or GitHub Release itself. It cannot — the tag
   it just created is local — and must not try. That work belongs to `/st-ship` PHASE 3 step 8.

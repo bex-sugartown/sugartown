@@ -385,9 +385,14 @@ After delivering the briefing, propose actions in this order:
      The tag already exists on the remote (checked above), so this attaches the release to it
      rather than creating a new one. No question: the text is the CHANGELOG entry approved at
      `/st-release`'s RELEASE REVIEW, verbatim (Bex, 2026-12-13).
-     **Stop instead of publishing** if the extract is empty, or if it differs from the
-     `[X.Y.0]` section in the release commit itself (`git show vX.Y.0:CHANGELOG.md`): something
-     edited the ledger after the review. Report it in Phase 4 and ask what to do.
+     **Stop instead of publishing** if the extract is empty, or if it differs from the same
+     section in the release commit itself: something edited the ledger after the review.
+     Compare the two sections only, never the whole file (later releases add sections above):
+     ```bash
+     git show vX.Y.0:CHANGELOG.md | awk '/^## \[X\.Y\.0\]/{flag=1; print; next} /^## \[/{flag=0} flag' > /tmp/tagged-section
+     diff /tmp/tagged-section <that file> && echo same
+     ```
+     On a difference, report it in Phase 4 and ask what to do.
    - Report milestone state, assigned issue numbers, and release publish state in Phase 4.
 
 9. **Release completeness check** — always, after steps 1 to 8 (#191)
