@@ -1,8 +1,8 @@
 ---
 **Epic:** ST-148 — Design system docs research and PRD
 **Issue:** [#148](https://github.com/bex-sugartown/sugartown/issues/148)
-**Status:** Todo
-**Priority:** 🟢 Next
+**Status:** Backlog
+**Priority:** Medium (set 2026-12-13). Canonical for DS usage docs: SUG-204 [#66](https://github.com/bex-sugartown/sugartown/issues/66) merged in and closed.
 **Merge strategy:** (b) Single close-out — one long-lived branch, one CHANGELOG line at the end
 **Visual:** no
 ---
@@ -25,6 +25,25 @@ After this epic, `docs/briefs/ds-docs-research/` holds the research notes and a 
 - [ ] Collect the research notes as markdown files in that directory (layer: docs)
 - [ ] Draft the PRD in that directory with `sugartown-prd-writer` (layer: docs)
 - [ ] Review the PRD and decide which follow-up epics to file (layer: docs)
+- [ ] Treat the SUG-204 candidate list below as PRD input: the PRD keeps, merges or drops each one with a reason (layer: docs)
+
+## Input from SUG-204 (merged 2026-12-13)
+
+SUG-204 carried eight Storybook usage docs that SUG-152 (shipped) deferred until a docs-framework review. That review is this epic, so the list is input to the PRD, not a pre-approved plan. The original doc is in git at `0351410e:docs/backlog/SUG-204-ds-usage-docs-deferred-phases.md`.
+
+| Candidate usage doc | Format in SUG-204 | Note at merge |
+|---|---|---|
+| Chip / Tag taxonomy | A | Was blocked on the Chip API settling; re-check |
+| Card composition rules | A | |
+| Responsive breakpoints | A | |
+| Semantic vs primitive tokens | A | |
+| Grid usage | B (MDX + stories) | |
+| Component naming decisions | A | Overlaps the semantic-component-names rule (#292) |
+| PageHeader pattern | B (MDX + stories) | |
+| Archive page patterns | A | |
+| Contributing: category-taxonomy section | edit existing story | |
+
+Any doc the PRD keeps that adds stories follows #353's snapshot rule (one story per variant), because Chromatic stays on the free plan.
 
 ## Phases
 

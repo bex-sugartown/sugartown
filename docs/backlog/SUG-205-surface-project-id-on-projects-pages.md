@@ -3,7 +3,8 @@
 **Issue:** [#67](https://github.com/bex-sugartown/sugartown/issues/67) (ST-67; GitHub is the tracker, the Linear link below is historical)
 **Linear Issue:** [SUG-205](https://linear.app/sugartown/issue/SUG-205/surface-project-id-proj-xxx-on-projects-archive-and-detail-pages)
 **Status:** Backlog
-**Priority:** 🟢 Next
+**Priority:** Low (set 2026-12-13; rescoped to the archive half)
+**Visual:** yes. vspec path: `docs/drafts/ST-67/ST-67-project-id-archive.vspec.html`
 **Merge strategy:** (a) Merge-as-you-go — one commit per phase, one mini-release at end
 ---
 
@@ -25,18 +26,27 @@ A pre-existing visual precedent exists: `docs/drafts/` mock files (`SUG-78-ledge
 
 After this epic, `/projects` (archive) and `/projects/:slug` (detail) both visibly render each project's `PROJ-XXX` ID as a distinct label, in the Ledger Tradition call-number style already used elsewhere on the site. The stale/inaccurate code comment on `projectBySlugQuery` is corrected to match what the code actually does post-epic. No schema changes — `projectId` already exists and is already projected; this is render-layer only (React components + possibly a small CSS class per the reuse audit below).
 
+## Rescope, 2026-12-13
+
+The detail half appears done: `ProjectDetailPage.jsx:72` passes `projectId` to `MetadataCard`, which renders it as `.callNumber` (`MetadataCard.jsx:141` and `:225`). This was read from code, not seen rendered; Phase 1 confirms it in the browser. That also makes the `projectBySlugQuery` comment (`queries.js:1438`) true, so the docs item is dropped. `/projects` is `TaxonomyArchivePage` (`App.jsx:155`), which does not read `projectId`.
+
 ## Scope
 
-- [ ] Phase 0 mock: sketch the call-number placement on both the archive list row and the detail page, reusing the existing Ledger Tradition pattern (see Background) rather than inventing a new treatment — layer: design/mock
-- [ ] Frontend: render `projectId` as a visible label on the `/projects` archive list, per the approved Phase 0 mock — layer: frontend
-- [ ] Frontend: render `projectId` as a visible label on `/projects/:slug` detail page, per the approved Phase 0 mock — layer: frontend
-- [ ] Docs: correct or remove the stale comment on `projectBySlugQuery` (`apps/web/src/lib/queries.js` ~line 1447) once the claim it makes is actually true — layer: tooling/docs
+- [ ] Confirm in the browser that `/projects/mini-repo` shows `PROJ-005` as the call number. If it does not, the detail item returns to Scope — layer: QA
+- [ ] Phase 0 mock: call-number placement on the `/projects` archive row, reusing the `.callNumber` treatment `MetadataCard` already uses — layer: design
+- [ ] Frontend: render `projectId` on each `/projects` archive row, per the approved mock (`TaxonomyArchivePage.jsx`) — layer: frontend
+
+## Phases
+
+| Phase | Scope items | Ships | Gate | Done |
+|---|---|---|---|---|
+| 1 Confirm and mock | browser check, Phase 0 mock | Approved vspec | Phase 0 sign-off | [ ] |
+| 2 Build | archive row | IDs on `/projects` | Visual QA approved | [ ] |
 
 ## Acceptance criteria
 
 - [ ] Every one of the 7 live project rows on `/projects` visibly shows its `PROJ-XXX` ID
 - [ ] `/projects/:slug` for at least one real project (e.g. `/projects/mini-repo`) visibly shows `PROJ-005` as a distinct label, not just as a fallback page title
-- [ ] The `projectBySlugQuery` comment accurately describes what the shipped code does
 - [ ] No hardcoded colors or new CSS surfaces introduced without the pre-implementation reuse audit in `CLAUDE.md` §CSS class pre-implementation reuse audit
 
 ## Human QA Walkthrough — example local pages
