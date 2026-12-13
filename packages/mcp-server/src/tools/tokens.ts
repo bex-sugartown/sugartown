@@ -62,7 +62,7 @@ function stripComments(css: string): string {
   return css.replace(/\/\*[\s\S]*?\*\//g, '')
 }
 
-export function parseDeclarations(css: string): Map<string, string> {
+function parseDeclarations(css: string): Map<string, string> {
   const tokens = new Map<string, string>()
   for (const m of stripComments(css).matchAll(VAR_DECLARATION)) tokens.set(m[1], m[2].replace(/\s+/g, ' ').trim())
   return tokens
@@ -84,13 +84,13 @@ export function toCssValue(value: string | number): string {
   return String(value).replace(/\{(st-[\w-]+)\}/g, 'var(--$1)')
 }
 
-export function classifyTier(name: string, value: string): TokenTier {
+function classifyTier(name: string, value: string): TokenTier {
   if (!/var\(--st-/.test(value)) return 'primitive'
   const body = name.replace(/^st-/, '')
   return COMPONENT_PREFIXES.some((p) => body === p || body.startsWith(`${p}-`)) ? 'component' : 'semantic'
 }
 
-export function readSource(): Record<string, SourceToken> {
+function readSource(): Record<string, SourceToken> {
   return JSON.parse(readRepoFile(...SOURCE_PATH)) as Record<string, SourceToken>
 }
 

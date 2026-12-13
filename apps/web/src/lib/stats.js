@@ -7,7 +7,7 @@
  *
  * stats.json is written by scripts/collect-stats.js at buildStart (Vite plugin).
  * #317: it is never imported statically from code the entry chunk reaches.
- * Entry-reachable code calls useStats() / loadStats(), which fetch it as its own
+ * Entry-reachable code calls useStats(), whose loadStats() fetches it as its own
  * chunk only when a page needs it. Lazy route chunks may import it directly.
  *
  * Token syntax: {{namespace.path}} — dot-path into the stats object.
@@ -21,7 +21,7 @@ let loaded = null
 let loading = null
 
 /** Fetch stats.json once (its own chunk); resolves to the stats object. */
-export function loadStats() {
+function loadStats() {
   if (!loading) {
     loading = import('../generated/stats.json').then(
       (m) => (loaded = m.default),

@@ -20,7 +20,7 @@ export interface EpicResult {
   content: string
 }
 
-export interface InProgressItem {
+interface InProgressItem {
   issue: number
   title: string
   url: string
@@ -44,7 +44,7 @@ export type BoardReader = () => Promise<BoardItem[]> | BoardItem[]
 const execFileAsync = promisify(execFile)
 
 // Async, so a slow GitHub response does not hold up other tool calls.
-export const readBoardWithGh: BoardReader = async () => {
+const readBoardWithGh: BoardReader = async () => {
   const { stdout } = await execFileAsync(
     'gh',
     ['project', 'item-list', PROJECT_NUMBER, '--owner', PROJECT_OWNER, '--limit', '1000', '--format', 'json'],

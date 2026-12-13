@@ -7,9 +7,9 @@
 import { urlFor } from './sanity'
 import { stampedCopies } from './shareImage.js'
 
-// ST-178: AI_PROVENANCE_PROJECTION, stampedCopies and shareImageUrl live in shareImage.js, which
+// ST-178: stampedCopies and shareImageUrl live in shareImage.js, which
 // has no imports so the Node prerender can use them too (#239). Re-exported here for existing callers.
-export { AI_PROVENANCE_PROJECTION, stampedCopies, shareImageUrl } from './shareImage.js'
+export { stampedCopies, shareImageUrl } from './shareImage.js'
 
 /** URL for an image at about `width` px: the smallest stamped copy that is wide enough, else the Sanity URL. */
 export function imageUrlFor(image, width) {

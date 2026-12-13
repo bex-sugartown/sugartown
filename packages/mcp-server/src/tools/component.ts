@@ -11,7 +11,7 @@ const LAYERS: { layer: ComponentLayer; dir: string[] }[] = [
 const COMPONENT_FILE = /^([A-Z][A-Za-z0-9]*)\.(jsx|tsx)$/
 const SKIP_DIRS = new Set(['__fixtures__', '__tests__', 'node_modules'])
 
-export type ComponentLayer = 'design-system' | 'web-adapter' | 'app'
+type ComponentLayer = 'design-system' | 'web-adapter' | 'app'
 
 export const getComponentInputSchema = {
   name: z.string().describe('Component name, e.g. "Button" or "SidebarNav" (case and hyphens ignored)'),
@@ -38,7 +38,7 @@ export interface ComponentNotFoundResult {
   suggestions: string[]
 }
 
-export function normalise(name: string): string {
+function normalise(name: string): string {
   return name.toLowerCase().replace(/[^a-z0-9]/g, '')
 }
 
