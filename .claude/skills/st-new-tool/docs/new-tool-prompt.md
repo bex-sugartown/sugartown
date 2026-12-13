@@ -138,12 +138,23 @@ claim a doc makes?**
 
 Do not update a doc because a tool exists. Update it because a tool changed what the doc says.
 
+### Then: acceptance criteria and Visual
+
+Two more parts of the issue body, required alongside the eight. They are what CLAUDE.md's start
+review for a bare issue checks before `In Progress` (§Issue status = workflow stage). (#358 was
+filed without them, and its start review had to add them.)
+
+- **Acceptance criteria:** a checkbox list, each item checkable by a command or a read. It
+  includes the section 4 probe.
+- **Visual:** `yes` or `no`. Does this render anything new? If yes, say whether Chromatic
+  applies (CSS, component JSX or stories) and which gate covers what renders.
+
 ---
 
 ## STEP 2 — CREATE THE ISSUE
 
 ```bash
-gh issue create --title "{tool name} — {what it enforces}" --body "{the eight, filled}" --assignee bex-sugartown
+gh issue create --title "{tool name} — {what it enforces}" --body "{the eight, acceptance criteria and Visual, filled}" --assignee bex-sugartown
 ```
 
 Read back the number. Then add to the board and set `Priority`:
@@ -209,7 +220,8 @@ doc hard stop reads `docs/backlog/ST-{n}-*.md`. A tool has no such file, so that
 fire and this one takes its place.
 
 Before executing a tool issue — "execute {n}", "build it", "start" — read the issue body and
-check that all eight sections are answered. If any is missing, or contains `TODO`:
+check that all eight sections, the acceptance criteria and the Visual line are answered. If any
+is missing, or contains `TODO`:
 
 1. Stop. Write no script, no hook, no config.
 2. Say which sections are unanswered.
