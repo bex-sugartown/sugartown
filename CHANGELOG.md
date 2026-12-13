@@ -12,6 +12,8 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #276: The axe accessibility gate now scans /library in grid and list layouts, in light and dark, so the sort toolbar and list layout are checked on every smoke run. (`pnpm test:smoke` 90 pass, 4 new /library scans with no violations.)
+- #294: Confirmed the edge-function tests (routeStatus, consentRegion) run in `pnpm --filter web test:unit`; the glob landed in 548e4917 (ST-310). (A deliberately broken assertion in each file failed the command, exit 1; restored, 93 pass.)
 - #328: /platform/governance section headings are h2 under the page h1, so the outline no longer skips a level and Lighthouse heading-order passes; they look the same. (Lighthouse 13.6.0 desktop on the dev server: heading-order 1, Accessibility 100; axe heading-order 0 violations.)
 - #350: A tab opened before a deploy no longer goes white when it asks for code the deploy removed; the page reloads once onto the current build, and missing build files return 404 instead of the app shell. (Local preview with a chunk removed: one reload, no loop; `pnpm test:smoke` 86 pass.)
 - #338: Closing the mobile menu or sidebar drawer no longer unlocks page scroll behind an open image lightbox; both share one reference-counted scroll lock. (Browser pane at 375px: drawer closed over an open lightbox, body overflow stays hidden until the lightbox closes; useBodyScrollLock.test.js 3 pass.)

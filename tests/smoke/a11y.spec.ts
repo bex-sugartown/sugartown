@@ -6,12 +6,30 @@ import { applyTheme, assertTheme } from './helpers/theme'
 
 // The five smoke routes (homepage, archive, detail, taxonomy, 404), then one
 // discovered detail page for each of case study, node and glossary term below.
-// Still a sample, not every page type. /about joined in #165; /platform and /platform/governance in #189; the registry in #307.
+// Still a sample, not every page type. /about joined in #165; /platform and /platform/governance in #189; the registry in #307;
+// /library in grid and list layouts in #276 (the sort toolbar and the list layout, which /articles does not show).
 // Each route waits for the same content its smoke spec asserts, so axe scans
 // rendered content and not a loading state.
-const ROUTES: { path: string; ready: (page: import('@playwright/test').Page) => Promise<void> }[] = [
+// `key` names the route in test titles and the allowlist when one path is scanned in two states.
+// `act` runs after load and before `ready`, to put the page in that state.
+type Page = import('@playwright/test').Page
+const ROUTES: { path: string; key?: string; act?: (page: Page) => Promise<void>; ready: (page: Page) => Promise<void> }[] = [
   { path: '/', ready: (p) => p.locator('body').waitFor() },
   { path: '/articles', ready: (p) => p.locator('article').first().waitFor() },
+  {
+    path: '/library',
+    act: (p) => p.getByRole('button', { name: 'Grid view' }).click(),
+    ready: (p) => p.locator('[data-layout="grid"] article').first().waitFor(),
+  },
+  {
+    path: '/library',
+    key: '/library (list)',
+    act: (p) => p.getByRole('button', { name: 'List view' }).click(),
+    ready: async (p) => {
+      await p.locator('[data-layout="grid"]').waitFor({ state: 'detached' })
+      await p.getByRole('main').getByRole('listitem').first().waitFor()
+    },
+  },
   { path: '/tools/vercel', ready: (p) => p.getByRole('heading', { level: 1 }).waitFor() },
   { path: '/categories/governance', ready: (p) => p.getByText(/^\d+ items?$/).waitFor() },
   { path: '/about', ready: (p) => p.getByRole('heading', { level: 1 }).waitFor() },
@@ -27,13 +45,15 @@ const label = (theme: Theme) => (theme === 'light' ? 'axe' : `axe (${theme})`)
 
 for (const theme of THEMES) {
   for (const route of ROUTES) {
-    test(`${label(theme)}: ${route.path} has no WCAG A/AA violations`, async ({ page }) => {
+    const key = route.key ?? route.path
+    test(`${label(theme)}: ${key} has no WCAG A/AA violations`, async ({ page }) => {
       await applyTheme(page, theme)
       await page.goto(route.path)
+      await route.act?.(page)
       await route.ready(page)
       await page.waitForLoadState('networkidle')
       await assertTheme(page, theme)
-      await expectNoAxeViolations(page, route.path, theme)
+      await expectNoAxeViolations(page, key, theme)
     })
   }
 
