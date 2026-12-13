@@ -39,6 +39,8 @@ const RESERVED_PAGE_SLUGS = [
   'knowledge-graph',
   'nodes',
   'releases',
+  'glossary',
+  'library',
   'tags',
   'categories',
   'projects',

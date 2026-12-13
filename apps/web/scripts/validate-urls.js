@@ -99,7 +99,7 @@ const query = `{
   "caseStudiesNoSlug": *[_type == "caseStudy" && !defined(slug.current)] { _id, _type, title },
   "nodesNoSlug": *[_type == "node" && !defined(slug.current)] { _id, _type, title },
   "releaseNotesNoSlug": *[_type == "releaseNote" && !defined(slug.current)] { _id, _type, title },
-  "navItems": *[_type == "navigation"][0...10] {
+  "navItems": *[_type == "navigation"] {
     title,
     items[]{
       ${NAV_LINK_FIELDS},
