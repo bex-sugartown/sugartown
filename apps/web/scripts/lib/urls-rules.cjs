@@ -27,7 +27,8 @@ function getCanonicalPath({ docType, slug }) {
   return `/${prefix}/${s}`
 }
 
-const ARCHIVE_PATHS = ['/articles', '/case-studies', '/knowledge-graph', '/nodes', '/releases']
+// Archive routes in App.jsx backed by an archivePage doc. /glossary and /library added in #23.
+const ARCHIVE_PATHS = ['/articles', '/case-studies', '/glossary', '/knowledge-graph', '/library', '/nodes', '/releases']
 const TAXONOMY_BASE_PATHS = ['/tags', '/categories', '/projects', '/people', '/tools']
 
 // Reserved namespace slugs that page documents must never use.
@@ -45,7 +46,8 @@ const RESERVED_PAGE_SLUGS = [
   'tools',
 ]
 
-function validateNavItemUrl(rawUrl) {
+// `codeRoutes`: paths routed in App.jsx with no Sanity doc behind them (e.g. PLATFORM_ROUTES).
+function validateNavItemUrl(rawUrl, codeRoutes = []) {
   if (!rawUrl) return { valid: false, reason: 'url is empty/null' }
   if (rawUrl.startsWith('http://') || rawUrl.startsWith('https://')) return { valid: true }
 
@@ -55,7 +57,7 @@ function validateNavItemUrl(rawUrl) {
 
   if (url !== rawUrl) {
     // Trailing slash detected — warn about it but still check if the normalised path is valid
-    const inner = validateNavItemUrl(url)
+    const inner = validateNavItemUrl(url, codeRoutes)
     if (inner.valid) {
       return {
         valid: false,
@@ -65,6 +67,7 @@ function validateNavItemUrl(rawUrl) {
   }
 
   if (url === '/') return { valid: true }
+  if (codeRoutes.includes(url)) return { valid: true }
   if (ARCHIVE_PATHS.includes(url)) return { valid: true }
   if (TAXONOMY_BASE_PATHS.some((b) => url === b || url.startsWith(b + '/'))) return { valid: true }
   const namespacePrefixes = Object.values(TYPE_NAMESPACES).map((p) => `/${p}/`)
@@ -80,8 +83,8 @@ function validateNavItemUrl(rawUrl) {
 }
 
 /** One nav link: validity, plus the "archive route with no published archivePage" warning. */
-function judgeNavLink(link, publishedArchiveSlugs) {
-  const { valid, reason } = validateNavItemUrl(link.url)
+function judgeNavLink(link, publishedArchiveSlugs, codeRoutes) {
+  const { valid, reason } = validateNavItemUrl(link.url, codeRoutes)
   let archiveWarning = null
   if (valid && link.url) {
     const stripped = link.url.replace(/^\/|\/$/g, '')
@@ -131,15 +134,17 @@ function judgeUrls(data) {
 
   const reservedCollisions = pages.filter((p) => RESERVED_PAGE_SLUGS.includes(p.slug))
 
+  // Nav items arrive already resolved to { label, url, children } (validate-urls.js runs the live resolver).
+  const codeRoutes = data.codeRoutes ?? []
   const navWarnings = []
   const navReport = []
   for (const nav of data.navItems ?? []) {
     if (!nav.items?.length) continue
     const items = nav.items.map((item) => {
-      const judged = judgeNavLink(item, publishedArchiveSlugs)
+      const judged = judgeNavLink(item, publishedArchiveSlugs, codeRoutes)
       navWarnings.push(...judged.warnings)
       const children = (item.children ?? []).map((child) => {
-        const c = judgeNavLink(child, publishedArchiveSlugs)
+        const c = judgeNavLink(child, publishedArchiveSlugs, codeRoutes)
         navWarnings.push(...c.warnings)
         return c
       })

@@ -382,6 +382,23 @@ function urlsProbes() {
           success: 'reported the missing slug',
         }),
     },
+    {
+      // Nav items reach judgeUrls already resolved by the live resolveNavLink (#23). The clean
+      // side uses a code-routed path, so it also proves codeRoutes are accepted. Warning-level.
+      gate: 'validate:urls (nav link)',
+      why: 'a nav item that resolves to no URL must be reported (warning-level, exits 0)',
+      run: () => {
+        const nav = (url) => [{ title: 'Primary', items: [{ label: 'Item', url, children: [] }] }]
+        const codeRoutes = ['/platform/governance']
+        return ruleProbe({
+          judge,
+          clean: { ...clean, navItems: nav('/platform/governance'), codeRoutes },
+          broken: { ...clean, navItems: nav(null), codeRoutes },
+          fires: (r) => r.navWarnings.length > 0,
+          success: 'reported the nav item with no URL',
+        })
+      },
+    },
   ]
 }
 

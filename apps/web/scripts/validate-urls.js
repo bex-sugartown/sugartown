@@ -24,6 +24,28 @@ import { readFileSync } from 'fs'
 import { resolve, dirname } from 'path'
 import { fileURLToPath } from 'url'
 import { judgeUrls, RESERVED_PAGE_SLUGS } from './lib/urls-rules.cjs'
+// The live site's own nav resolver and route constants, so the validator judges the URL the
+// header actually renders rather than re-implementing the linkType shape (#23).
+import { resolveNavLink } from '../src/lib/resolveNavUrl.js'
+import { PLATFORM_ROUTES } from '../src/lib/routes.js'
+
+// The nav-item fields resolveNavLink reads; same projection as the header query in src/lib/queries.js.
+const NAV_LINK_FIELDS = `label,
+      linkType,
+      "internalPage": internalPage->{ _type, "slug": slug.current },
+      "archiveRef": archiveRef->{ _type, "slug": slug.current },
+      externalUrl,
+      openInNewTab,
+      link{ url, openInNewTab }`
+
+/** Reduce a fetched nav item to { label, url, children } using the live resolver. */
+function resolveNavItem(item) {
+  return {
+    label: item.label,
+    url: resolveNavLink(item).url,
+    children: (item.children ?? []).map((c) => ({ label: c.label, url: resolveNavLink(c).url })),
+  }
+}
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
@@ -80,12 +102,8 @@ const query = `{
   "navItems": *[_type == "navigation"][0...10] {
     title,
     items[]{
-      label,
-      "url": link.url,
-      children[]{
-        label,
-        "url": link.url
-      }
+      ${NAV_LINK_FIELDS},
+      children[]{ ${NAV_LINK_FIELDS} }
     }
   }
 }`
@@ -107,7 +125,12 @@ async function run() {
 
   const { pages, articles, caseStudies, nodes, releaseNotes, archivePages } = data
   // The judging half lives in lib/urls-rules.cjs so the liveness probe runs the same function.
-  const { totalDocs, duplicates, missingSlug, reservedCollisions, navReport, errors, warnings } = judgeUrls(data)
+  const navItems = (data.navItems ?? []).map((nav) => ({ ...nav, items: (nav.items ?? []).map(resolveNavItem) }))
+  const { totalDocs, duplicates, missingSlug, reservedCollisions, navReport, errors, warnings } = judgeUrls({
+    ...data,
+    navItems,
+    codeRoutes: Object.values(PLATFORM_ROUTES),
+  })
 
   // ── B) Print URL Coverage Report ──────────────────────────────────────────
 
