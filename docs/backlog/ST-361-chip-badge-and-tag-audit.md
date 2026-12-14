@@ -27,6 +27,7 @@ Cite both in any documentation update this epic produces (Chip README, Storybook
 | Source | Date | Position |
 |---|---|---|
 | Vitaly Friedman, [Badges vs. Pills vs. Chips vs. Tags](https://www.linkedin.com/pulse/badges-vs-pills-chips-tags-vitaly-friedman-uo8ie/), LinkedIn | 2025-04-01 | Badge = always static (status, counts). Tag = umbrella, static (display-only, data) or interactive (filter, selection). Chip/pill = style name for interactive tags. Static and interactive must look different. Name by job ("status badge", "filter tag"). 48px touch target, 8px between interactive items. |
+| Vitaly Friedman, [LinkedIn post re-sharing the article](https://www.linkedin.com/feed/update/urn:li:activity:7537773264744443904/) | 2026-12-13 (read 2026-12-14) | Same rules as the article, condensed. Changes: names "Filter chips" as the example (the article said "filter tags"); new design-system list (Cedar, eBay, GE, Nordhealth, ServiceNow, Škoda, Twilio, Uber, Visa, Watson; recommended: Cedar, ServiceNow, Twilio, Uber, Visa). A comment (Eduardo Mota) adds the markup rule: a static badge is a `span`, an interactive tag is a `button` or link, and a removable filter tag's remove control is its own button named "Remove {label}", not a clickable × inside the label. |
 | Alex Chung, [UX Drill 01 — Tags, Badges, and Chips](https://medium.com/@alexisyehachung/ux-drill-01-d69a1069945e), Medium | 2024-05-15 | Badge = static, count or status (cites M3: a dot or number). Tags = chips, both interactive; the name differs by company. Filter chips need selected and unselected states. |
 
 **Where they differ** (read 2026-12-14):
@@ -56,7 +57,7 @@ Not applicable, no content piece. Glossary candidates found 2026-12-14 (none of 
 - [ ] Resting-state cue that distinguishes interactive chips from static ones, specified in the vspec — layer: DS CSS
 - [ ] `ChipProps` as a discriminated union so `variant="badge"` cannot take `href` or `onClick` — layer: DS TypeScript
 - [ ] Migrate the 1 remaining `variant="status"` caller to `variant="badge"`; decide whether to remove the alias — layer: frontend
-- [ ] Decide dismissible filter tags for FilterBar (build, or record as a non-goal with reason) — layer: DS component
+- [ ] Decide dismissible filter tags for FilterBar (build, or record as a non-goal with reason). If built, the remove control is its own `<button>` named "Remove {label}" (see Sources, 2026-12-13 post) — layer: DS component
 - [ ] Fix MediaLabel: a toggle marked `role="img"` is announced as an image; make it a button reporting `aria-expanded` — layer: DS component
 - [ ] Check spacing between interactive chips in chip rows (Friedman's 8px) and touch target against WCAG 2.5.8 — layer: DS CSS
 - [ ] Rewrite the Chip README (currently says `label` is required, default pink, 4px radius; omits `variant`, `status`, `tone`, `fluid`) around the four jobs, citing both sources — layer: docs
