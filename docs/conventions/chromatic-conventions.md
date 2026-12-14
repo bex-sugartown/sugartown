@@ -33,7 +33,18 @@ When TurboSnap bails, a full run is correct behaviour — don't fight it.
 
 ## 2. Skip gate
 
-The `scripts/chromatic.sh` runner checks `git diff --name-only HEAD~1` before invoking Chromatic. If all changed files fall into non-visual paths, it exits early with a log message and 0 snapshot cost.
+The `scripts/chromatic.sh` runner diffs the changed files before invoking Chromatic. If all changed files fall into non-visual paths, it exits early with a log message and 0 snapshot cost.
+
+| Where it runs | Compared against |
+|---|---|
+| CI, push to `main` | the push's `before` SHA, passed as `CHROMATIC_DIFF_BASE` (#324) |
+| CI, pull request | `origin/main` |
+| Locally (`/st-ship` pre-flight) | `origin/main`, else `HEAD~1` |
+| `CHROMATIC_DIFF_BASE` set but not a commit | no comparison: VRT runs |
+
+`CHROMATIC_DRY_RUN=1` prints the decision and stops before calling Chromatic.
+
+**Known gap:** if a visual push's Chromatic run fails and the next push is docs-only, the next run skips. The change is snapshotted on the next visual push, when TurboSnap compares against Chromatic's last build.
 
 **Non-visual paths (always skipped):**
 

@@ -12,6 +12,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #324: Chromatic visual checks in CI run again on pushes to main that touch visual files; since 2026-07-28 every main push had skipped them. (Dry runs: replay of run 47827977417 finds 23 changed files and runs VRT; a CHANGELOG-only push still skips.)
 - #362: Pink Moon Storybook docs pages render when opened from a story instead of staying blank until a refresh. (Story to Docs 2 of 2 on dev and a static build, 0 of 2 before; `pnpm test:a11y` 784 pass.)
 - #348: CI on `main` is green again. (Run 48853553431 concluded success.)
 - #118: The "Meet Becky B00p" article now carries its AI disclosure and an SEO title and description, published 2026-12-13. (GROQ query on the published document.)

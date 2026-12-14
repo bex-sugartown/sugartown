@@ -42,9 +42,36 @@ fi
 # exited 0 while 43 changed component/story files went unsnapshotted. Chromatic
 # had to be invoked manually to get build 78.
 #
-# origin/main is the correct baseline: it is what production/Chromatic last saw.
-# Falls back to HEAD~1 only when there is no origin/main to compare against.
-BASE=$(git rev-parse --verify --quiet origin/main || echo "HEAD~1")
+# Locally, origin/main is the correct baseline: it is what production/Chromatic
+# last saw. Falls back to HEAD~1 only when there is no origin/main.
+#
+# In CI on a push to main, origin/main IS HEAD, so that diff is always empty.
+# Every main-push run from 2026-07-28 to 2026-12-07 logged "0 changed file(s)"
+# and skipped (#324). CI therefore passes the push event's `before` SHA as
+# CHROMATIC_DIFF_BASE. If that is set but unusable (all zeros on a new branch,
+# or gone after a force-push), run VRT rather than skip: fail toward checking.
+#
+# CHROMATIC_DRY_RUN=1 prints the decision and stops before calling Chromatic,
+# so the gate can be probed without a token or snapshot quota.
+run_vrt() {
+  if [ "${CHROMATIC_DRY_RUN:-}" = "1" ]; then
+    echo "[chromatic] Dry run — would run VRT with TurboSnap"
+    exit 0
+  fi
+  chromatic --build-script-name=storybook:build --exit-zero-on-changes --only-changed
+  exit $?
+}
+
+if [ -n "${CHROMATIC_DIFF_BASE:-}" ]; then
+  if BASE=$(git rev-parse --verify --quiet "${CHROMATIC_DIFF_BASE}^{commit}"); then
+    :
+  else
+    echo "[chromatic] CHROMATIC_DIFF_BASE=$CHROMATIC_DIFF_BASE is not a commit in this checkout — running VRT without the skip gate"
+    run_vrt
+  fi
+else
+  BASE=$(git rev-parse --verify --quiet origin/main || echo "HEAD~1")
+fi
 CHANGED=$(git diff --name-only "$BASE"...HEAD 2>/dev/null)
 
 echo "[chromatic] Comparing against $BASE ($(printf '%s\n' "$CHANGED" | grep -c . ) changed file(s))"
@@ -64,4 +91,4 @@ if [ -z "$VISUAL" ]; then
 fi
 
 echo "[chromatic] Visual files detected — running VRT with TurboSnap"
-chromatic --build-script-name=storybook:build --exit-zero-on-changes --only-changed
+run_vrt
