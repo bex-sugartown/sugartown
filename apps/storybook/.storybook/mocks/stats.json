@@ -4,7 +4,32 @@
       "version": "0.0.0",
       "date": "2026-01-01T00:00:00Z",
       "tag": "v0.0.0"
-    }
+    },
+    "latestN": [
+      {
+        "version": "0.0.0",
+        "date": "2026-01-01",
+        "descriptor": "Fixture release for Storybook: two lines of descriptor text so the table wraps the way a real release does.",
+        "kind": "MINOR",
+        "issueId": "ST-0"
+      },
+      {
+        "version": "0.0.0-prev",
+        "date": "2025-12-15",
+        "descriptor": "Earlier fixture release.",
+        "kind": "MINOR",
+        "issueId": "ST-00"
+      }
+    ],
+    "latestPatches": [
+      {
+        "version": "0.0.1",
+        "date": "2026-01-02",
+        "descriptor": "Fixture patch release.",
+        "kind": "PATCH",
+        "issueId": "#1"
+      }
+    ]
   },
   "repo": {
     "epicsShipped": 0,
@@ -13,6 +38,93 @@
   "security": {
     "vulnerabilities": {
       "total": 0
+    }
+  },
+  "ds": {
+    "tokens": {
+      "total": 600,
+      "primitives": 300,
+      "semantic": 200,
+      "component": 100
+    },
+    "dsComponents": 40,
+    "webAdapters": 10,
+    "dsComponentsWithStories": 36,
+    "tokenCompliance": 98
+  },
+  "perfSnapshot": {
+    "period": "2026-01",
+    "partial": false,
+    "takenAt": "2026-01-01T00:00:00.000Z",
+    "lab": {
+      "fetchedAt": "2026-01-01T00:00:00.000Z",
+      "runs": {
+        "https://sugartown.io/": {
+          "mobile": {
+            "url": "https://sugartown.io/",
+            "lcp": 2747,
+            "cls": 0.001,
+            "inp": null,
+            "tbt": 1119,
+            "fetchTime": "2026-01-01T00:00:00.000Z",
+            "performance": 71,
+            "accessibility": 100,
+            "bestPractices": 96,
+            "seo": 100,
+            "rating": "needs-improvement"
+          },
+          "desktop": {
+            "url": "https://sugartown.io/",
+            "lcp": 726,
+            "cls": 0.112,
+            "inp": null,
+            "tbt": 0,
+            "fetchTime": "2026-01-01T00:00:00.000Z",
+            "performance": 96,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 100,
+            "rating": "good"
+          }
+        }
+      }
+    },
+    "field": {
+      "minSamples": 50,
+      "window": {
+        "from": "2026-01-01",
+        "to": "2026-01-31",
+        "days": 31
+      },
+      "firstDay": "2026-01-01",
+      "mobile": {
+        "lcp": {
+          "p75": 2400,
+          "n": 12
+        },
+        "cls": {
+          "p75": 0.02,
+          "n": 12
+        },
+        "inp": {
+          "p75": 180,
+          "n": 8
+        }
+      },
+      "desktop": {
+        "lcp": {
+          "p75": 1596,
+          "n": 64
+        },
+        "cls": {
+          "p75": 0.09,
+          "n": 64
+        },
+        "inp": {
+          "p75": 48,
+          "n": 40
+        }
+      }
     }
   }
 }

@@ -1,0 +1,34 @@
+import React from 'react'
+import ContentsStrip from './ContentsStrip'
+import { snapshotStory } from '@sugartown/storybook-docs'
+
+/**
+ * ## ContentsStrip
+ *
+ * Sticky chip that opens the sidebar drawer below the sidebar's breakpoint (PageSidebar,
+ * PlatformSidebar). It is fixed under the header and hidden at and above the breakpoint, so these
+ * stories render at 375px. Each story contains the fixed strip in its own frame (a transformed
+ * box), so the open and closed states can sit in one snapshot.
+ */
+function inFrame(StoryFn) {
+  return React.createElement('div', { style: { transform: 'translateZ(0)', height: 150 } }, React.createElement(StoryFn))
+}
+
+const meta = {
+  title: 'Patterns/ContentsStrip',
+  component: ContentsStrip,
+  tags: ['autodocs'],
+  parameters: { layout: 'fullscreen', viewport: { defaultViewport: 'mobile1' }, chromatic: { viewports: [375] } },
+  args: { label: 'Contents', onOpen: () => {} },
+}
+export default meta
+
+export const Closed = { args: { open: false }, decorators: [inFrame] }
+
+/** Open: the chip shows its active state while the drawer is up. */
+export const Open = { args: { open: true }, decorators: [inFrame] }
+
+/** Edge case: a long label. */
+export const LongLabel = { args: { open: false, label: 'On this page: governance and trust signals' }, decorators: [inFrame] }
+
+export const Snapshot = snapshotStory(meta, { Closed, Open, LongLabel })

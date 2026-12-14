@@ -1,0 +1,32 @@
+import CwvSnapshot from './CwvSnapshot'
+import { snapshotStory } from '@sugartown/storybook-docs'
+
+/**
+ * ## CwvSnapshot
+ *
+ * §04 Site performance on /platform/governance: a Lab row (four Lighthouse score rings and LCP,
+ * CLS, TBT) and a Field row (LCP, CLS, INP at p75 from real visitors), with a mobile/desktop
+ * toggle. Data comes from `stats.perfSnapshot`; in Storybook that is the fixed fixture in
+ * apps/storybook/.storybook/mocks/stats.json, dated 2026-01-01 so the out-of-date label is
+ * always shown and the snapshot never drifts with the calendar.
+ */
+const meta = {
+  title: 'Patterns/CwvSnapshot',
+  component: CwvSnapshot,
+  tags: ['autodocs'],
+  // ScoreRing counts up when it scrolls into view; rings below the fold never do in a
+  // full-page capture. Reduced motion shows the final score at once.
+  parameters: { layout: 'padded', chromatic: { prefersReducedMotion: 'reduce' } },
+}
+export default meta
+
+/** Desktop: field sample above the 50-visit minimum. */
+export const Desktop = { args: { section: { defaultFormFactor: 'desktop', cwvUrl: 'https://sugartown.io' } } }
+
+/** Mobile: field sample under the minimum, so the low-sample note shows. */
+export const Mobile = { args: { section: { defaultFormFactor: 'mobile', cwvUrl: 'https://sugartown.io' } } }
+
+/** Edge case: a URL with no Lighthouse run shows the data-unavailable state. */
+export const NoLabRun = { args: { section: { defaultFormFactor: 'desktop', cwvUrl: 'https://sugartown.io/not-measured' } } }
+
+export const Snapshot = snapshotStory(meta, { Desktop, Mobile, NoLabRun }, { gap: 56 })
