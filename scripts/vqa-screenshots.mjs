@@ -17,6 +17,7 @@
 import { chromium } from '@playwright/test'
 import { mkdirSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { CONSENT_VERSION } from '../apps/web/src/lib/consent.js'
 
 const THEMES = { light: 'light-pink-moon', dark: 'dark-pink-moon' }
 
@@ -31,8 +32,9 @@ function parseArgs(argv) {
 }
 
 function slugFor(url) {
-  const path = new URL(url).pathname.replace(/^\/+|\/+$/g, '')
-  return path ? path.replace(/[^a-z0-9]+/gi, '-').toLowerCase() : 'home'
+  const { pathname, search } = new URL(url)
+  const path = `${pathname.replace(/^\/+|\/+$/g, '')}${search}`
+  return path ? path.replace(/[^a-z0-9]+/gi, '-').replace(/-+$/, '').toLowerCase() : 'home'
 }
 
 const { out, width, urls } = parseArgs(process.argv.slice(2))
@@ -49,11 +51,11 @@ try {
     for (const [theme, value] of Object.entries(THEMES)) {
       const page = await browser.newPage({ viewport: { width, height: 900 } })
       // Theme, plus a stored analytics choice so the cookie banner does not cover the page
-      // (apps/web/src/lib/consent.js; v must match CONSENT_VERSION or the banner returns).
-      await page.addInitScript((v) => {
-        localStorage.setItem('st-theme', v)
-        localStorage.setItem('st-consent', JSON.stringify({ analytics: 'denied', v: 1 }))
-      }, value)
+      // (v is consent.js's CONSENT_VERSION, read from the file so the two cannot drift).
+      await page.addInitScript(({ theme, consentVersion }) => {
+        localStorage.setItem('st-theme', theme)
+        localStorage.setItem('st-consent', JSON.stringify({ analytics: 'denied', v: consentVersion }))
+      }, { theme: value, consentVersion: CONSENT_VERSION })
       try {
         await page.goto(url, { waitUntil: 'networkidle' })
         const applied = await page.evaluate(() => document.documentElement.getAttribute('data-theme'))

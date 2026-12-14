@@ -27,22 +27,26 @@ initVitals()
 // deploy removed. Reload once to pick up the current build instead of rendering
 // a white screen (#350). The sessionStorage flag stops a reload loop if the
 // chunk is missing for some other reason; it clears 10s after load, so a later
-// navigation can retry once. Storage can be blocked, so every access is guarded.
+// navigation can retry once. Storage can be blocked: every access is guarded, and with
+// no storage there is no reload, since nothing would stop a loop.
 const CHUNK_RELOAD_KEY = 'st-chunk-reload'
 const readFlag = () => { try { return sessionStorage.getItem(CHUNK_RELOAD_KEY) } catch { return null } }
+// Returns false when storage is blocked: the flag would not survive the reload.
 const writeFlag = (value) => {
   try {
     if (value) sessionStorage.setItem(CHUNK_RELOAD_KEY, value)
     else sessionStorage.removeItem(CHUNK_RELOAD_KEY)
-  } catch { /* storage blocked: the in-memory reloading flag still stops repeats */ }
+    return true
+  } catch { return false }
 }
 let reloading = false
 window.addEventListener('vite:preloadError', (event) => {
   // Several chunks often fail together; once a reload is under way, silence the rest.
   if (reloading) { event.preventDefault(); return }
   if (readFlag()) return
+  // No storage, no loop guard across reloads: let the error surface rather than reload forever.
+  if (!writeFlag('1')) return
   reloading = true
-  writeFlag('1')
   event.preventDefault()
   window.location.reload()
 })
