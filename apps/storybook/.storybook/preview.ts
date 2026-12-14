@@ -1,6 +1,13 @@
 import type { Preview, Decorator } from '@storybook/react-vite';
 import { createElement } from 'react';
 
+// Load the docs renderer eagerly, not on the first Docs visit (#362).
+// storybook/test's loader swaps HTMLElement.prototype.focus for a getter when the
+// first story loads; the lazily loaded docs chunk then reads that getter at module
+// top level, throws "Illegal invocation", and the Docs page stays blank.
+// Importing it here runs that module before any story does. Remove when Storybook fixes it.
+import { DocsRenderer } from '@storybook/addon-docs';
+
 // Import design system styles
 import '../../../packages/design-system/src/styles/tokens.css';
 import '../../../packages/design-system/src/styles/globals.css';
@@ -85,6 +92,8 @@ const preview: Preview = {
   },
   decorators: [withTheme, withStoryLayout],
   parameters: {
+    // #362: hand Storybook the eagerly imported renderer instead of its lazy import.
+    docs: { renderer: async () => new DocsRenderer() },
     controls: {
       matchers: {
         color: /(background|color)$/i,
