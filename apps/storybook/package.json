@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "clean": "rm -rf storybook-static .turbo",
     "test:a11y": "vitest run",
-    "test:coverage": "vitest run --coverage && node scripts/coverage-summary.mjs"
+    "test:coverage": "vitest run --coverage && node scripts/coverage-summary.mjs",
+    "audit:snapshots": "node scripts/audit-snapshots.mjs"
   },
   "dependencies": {
     "@portabletext/react": "^6.0.0",
