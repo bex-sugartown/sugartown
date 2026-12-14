@@ -38,7 +38,7 @@ for (const file of files) {
   // Comments are blanked first, so a comment that quotes an opt-in token does not count as one.
   const src = fs.readFileSync(path.join(root, file), 'utf8')
     .replace(/\/\*[\s\S]*?\*\//g, '')
-    .replace(/(^|[^:'"`])\/\/.*$/gm, '$1');
+    .replace(/^\s*\/\/.*$/gm, ''); // whole-line comments only: a // inside a string stays
   const storyExports = [...src.matchAll(/^export const (\w+)/gm)].filter((m) => !/^(meta|default)$/.test(m[1]));
   if (!storyExports.length) continue;
   const firstStory = storyExports[0].index;
