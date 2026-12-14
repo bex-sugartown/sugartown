@@ -167,8 +167,8 @@ After delivering the briefing, propose actions in this order:
        - "Needs edits"
      ```
 
-2. **Chromatic VRT pre-flight** (if any pushed commits touched CSS, component JSX, or Storybook stories)
-   - Detect: `git diff --name-only origin/main..HEAD` — if any match `**/*.css`, `**/*.jsx`, `**/*.tsx`, or `apps/storybook/**`, run Chromatic.
+2. **Chromatic VRT pre-flight** (if any unpushed commit changes what a story renders)
+   - Detect: `CHROMATIC_DRY_RUN=1 pnpm --filter storybook chromatic`. It runs the same skip gate as CI (`apps/storybook/scripts/chromatic.sh`) against `origin/main` and calls nothing. "All changed files are non-visual" means skip this step and record `skipped — no visual surfaces`; "would run VRT" means run Chromatic. A changed script file counts only if a story imports it, so a page-only change skips (#353).
    - Run: `pnpm --filter storybook chromatic --exit-zero-on-changes`
    - If Chromatic reports **no changes**: proceed to push.
    - If Chromatic reports **visual changes**: print the Chromatic review URL, then ask via `AskUserQuestion`:
