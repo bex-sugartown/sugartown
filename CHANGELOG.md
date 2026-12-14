@@ -12,6 +12,8 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #353: Chromatic takes one snapshot per Storybook story file instead of one per story, the 11 app-level composites gain stories, and a change no story imports (a page, App.jsx) skips Chromatic. (Snapshots per full build: 380 before, 100 after; `pnpm validate:snapshots` enforces it; Chromatic build 129 approved.)
+- #312: The visual changes owed since 2026-12-03 (#271, #272, #307, #292, #309, #314, ST-316) and a wide TableWrap case are reviewed and approved in Chromatic. (Build 129.)
 - #324: Chromatic visual checks in CI run again on pushes to main that touch visual files; since 2026-07-28 every main push had skipped them. (Dry runs: replay of run 47827977417 finds 23 changed files and runs VRT; a CHANGELOG-only push still skips.)
 - #362: Pink Moon Storybook docs pages render when opened from a story instead of staying blank until a refresh. (Story to Docs 2 of 2 on dev and a static build, 0 of 2 before; `pnpm test:a11y` 784 pass.)
 - #348: CI on `main` is green again. (Run 48853553431 concluded success.)
