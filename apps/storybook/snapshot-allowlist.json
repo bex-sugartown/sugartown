@@ -1,5 +1,10 @@
 {
-  "extra": {},
+  "extra": {
+    "apps/web/src/components/ConsentBanner.stories.tsx": {
+      "count": 2,
+      "reason": "Mobile is captured at 375px (chromatic.viewports); the Snapshot frame renders at desktop width"
+    }
+  },
   "none": {
     "apps/storybook/.storybook/stories/ComponentContracts.stories.tsx": "Docs prose: architecture documentation",
     "apps/storybook/.storybook/stories/Contributing.stories.tsx": "Docs prose",

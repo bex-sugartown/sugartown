@@ -42,8 +42,9 @@ type Story = StoryObj<typeof ConsentBanner>;
 export const FirstVisit: Story = {};
 
 export const Mobile: Story = {
-  parameters: { viewport: { defaultViewport: 'mobile1' }, chromatic: { viewports: [375] } },
+  parameters: { viewport: { defaultViewport: 'mobile1' }, chromatic: { viewports: [375], disableSnapshot: false } },
 };
 
 // #353: the file's one Chromatic snapshot, built from the stories above.
-export const Snapshot = snapshotStory(meta, { FirstVisit, Mobile })
+// Mobile is its own snapshot at 375px (allowlisted); the Snapshot frame renders at desktop width.
+export const Snapshot = snapshotStory(meta, { FirstVisit })

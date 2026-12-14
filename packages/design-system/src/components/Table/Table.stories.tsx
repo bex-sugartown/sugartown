@@ -147,18 +147,31 @@ export const StressTestLongContent: Story = {
 
 // ── Stress test: many columns ─────────────────────────────────────────────────
 
+/** Many columns, plus a table wider than its wrap (#312): TableWrap scrolls sideways, becomes a
+ *  labelled region and takes one Tab stop, which shows the focus ring. */
 export const StressTestManyColumns: Story = {
   name: 'Stress Test / Many Columns',
   render: (args) => (
-    <TableWrap>
-      <Table
-        {...args}
-        columns={Array.from({ length: 8 }, (_, i) => ({ key: `col${i}`, label: `Col ${i + 1}` }))}
-        rows={Array.from({ length: 5 }, (_, row) =>
-          Object.fromEntries(Array.from({ length: 8 }, (_, col) => [`col${col}`, `R${row + 1}C${col + 1}`]))
-        )}
-      />
-    </TableWrap>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
+      <TableWrap>
+        <Table
+          {...args}
+          columns={Array.from({ length: 8 }, (_, i) => ({ key: `col${i}`, label: `Col ${i + 1}` }))}
+          rows={Array.from({ length: 5 }, (_, row) =>
+            Object.fromEntries(Array.from({ length: 8 }, (_, col) => [`col${col}`, `R${row + 1}C${col + 1}`]))
+          )}
+        />
+      </TableWrap>
+      <TableWrap label="Wide table, scrolls sideways">
+        <Table
+          {...args}
+          columns={Array.from({ length: 14 }, (_, i) => ({ key: `w${i}`, label: `Column ${i + 1}`, width: 160 }))}
+          rows={Array.from({ length: 4 }, (_, row) =>
+            Object.fromEntries(Array.from({ length: 14 }, (_, col) => [`w${col}`, `Row ${row + 1}, column ${col + 1}`]))
+          )}
+        />
+      </TableWrap>
+    </div>
   ),
 };
 
