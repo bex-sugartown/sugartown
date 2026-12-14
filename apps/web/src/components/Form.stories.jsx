@@ -51,3 +51,32 @@ export const SingleEmail = {
 
 // #353: the file's one Chromatic snapshot, built from the stories above.
 export const Snapshot = snapshotStory(meta, { ContactForm, SingleEmail })
+
+// Form holds its error and success states internally, so only a play function reaches them, and
+// snapshotStory does not run play. This second snapshot (allowlisted) shows both after submitting.
+export const SubmitStates = {
+  name: 'Submit states (Chromatic)',
+  tags: ['!autodocs'],
+  parameters: { chromatic: { disableSnapshot: false } },
+  render: () => (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
+      <section data-testid="error-state">
+        <Form fields={singleEmailField} submitLabel="Subscribe" onSubmit={async () => {}} />
+      </section>
+      <section data-testid="success-state">
+        {/* Its own field name, so the two forms' input ids do not collide. */}
+        <Form fields={[{ ...singleEmailField[0], name: 'subscribeEmail' }]} submitLabel="Subscribe" onSubmit={async () => {}} />
+      </section>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const errorForm = within(canvasElement.querySelector('[data-testid="error-state"]'))
+    await userEvent.click(errorForm.getByRole('button', { name: 'Subscribe' }))
+    await expect(errorForm.getByRole('alert')).toHaveTextContent('Email address is required')
+
+    const okForm = within(canvasElement.querySelector('[data-testid="success-state"]'))
+    await userEvent.type(okForm.getByLabelText(/Email address/), 'bex@sugartown.io')
+    await userEvent.click(okForm.getByRole('button', { name: 'Subscribe' }))
+    await expect(await okForm.findByRole('status')).toHaveTextContent('Message sent')
+  },
+}

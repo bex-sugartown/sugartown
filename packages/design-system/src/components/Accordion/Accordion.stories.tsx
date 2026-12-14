@@ -123,5 +123,12 @@ export const EmptyItems: Story = {
   },
 };
 
+/** One panel open on load (defaultOpen), so the Snapshot shows the expanded state that Default's
+ *  play function reaches by clicking (#353: snapshotStory does not run play). */
+export const Expanded: Story = {
+  name: 'Expanded',
+  args: { items: CS_QUESTIONS, defaultOpen: ['q2'] },
+};
+
 // #353: the file's one Chromatic snapshot, built from the stories above.
-export const Snapshot = snapshotStory(meta, { Default, Numbered, EmptyItems })
+export const Snapshot = snapshotStory(meta, { Default, Expanded, Numbered, EmptyItems })

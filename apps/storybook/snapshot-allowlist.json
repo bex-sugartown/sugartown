@@ -3,6 +3,10 @@
     "apps/web/src/components/ConsentBanner.stories.tsx": {
       "count": 2,
       "reason": "Mobile is captured at 375px (chromatic.viewports); the Snapshot frame renders at desktop width"
+    },
+    "apps/web/src/components/Form.stories.jsx": {
+      "count": 2,
+      "reason": "Form's error and success states are internal and reached only by a play function, which snapshotStory does not run"
     }
   },
   "none": {

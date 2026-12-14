@@ -59,15 +59,16 @@ The `scripts/chromatic.sh` runner diffs the changed files before invoking Chroma
 | `apps/web/scripts/**` | Build/validate scripts |
 | `*.md` | Any markdown file |
 
-**Visual paths (always trigger Chromatic):**
+**Then the story import trace (#353):** a changed script file (`.js`, `.jsx`, `.ts`, `.tsx`) left after the path filter is visual only if a story imports it, directly or through what it imports (`apps/storybook/scripts/story-reach.mjs`). A page component such as `GovernancePage.jsx` or `App.jsx` is skipped this way. If the trace fails, every changed file counts as visual.
 
-- `apps/web/src/components/**`
-- `apps/web/src/design-system/**`
-- `packages/design-system/src/**`
-- `apps/storybook/.storybook/**`
-- `tokens/**`
-- Any `*.css` file
+**Always visual (trigger Chromatic):**
+
+- Any `*.css` file, including page CSS a story imports
 - Any `*.stories.*` file
+- `apps/storybook/.storybook/**` and any `*.config.*` file
+- `tokens/**`
+- Any other non-script file outside the skipped paths (JSON, images, lockfiles)
+- A script file in `apps/web/src/components/**`, `apps/web/src/design-system/**` or `packages/design-system/src/**` that a story imports
 
 If a push mixes visual and non-visual files, Chromatic runs (TurboSnap then narrows what's snapshotted).
 
