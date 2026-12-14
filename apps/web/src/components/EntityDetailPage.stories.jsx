@@ -29,16 +29,18 @@ import { mockArticles, mockNodes } from './__fixtures__/mockContentCards'
 import pageStyles from '../pages/pages.module.css'
 import sectionStyles from './PageSections.module.css'
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 function withRouter(StoryFn) { return React.createElement(MemoryRouter, null, React.createElement(StoryFn)) }
 
-export default {
+const meta = {
   title: 'Pages/EntityDetailPage',
   tags: ['autodocs'],
   parameters: {
     layout: 'fullscreen',
   },
   decorators: [withRouter],
-}
+};
+export default meta;
 
 // ─── Shared shell ─────────────────────────────────────────────────────────────
 
@@ -157,3 +159,6 @@ export const Guidelines = {
   },
   render: () => <EntityDetailPageDocsPage />,
 }
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { PersonFolio, ToolFolio, ProjectDetail, Guidelines })

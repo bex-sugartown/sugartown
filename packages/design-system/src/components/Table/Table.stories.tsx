@@ -2,6 +2,7 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Table, TableWrap } from './Table';
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 /**
  * ## Table
  *
@@ -17,7 +18,6 @@ const meta: Meta<typeof Table> = {
   component: Table,
   tags: ['autodocs'],
   parameters: {
-    chromatic: { disableSnapshot: false },
     layout: 'padded',
   },
   args: { tone: 'accent' },
@@ -161,3 +161,6 @@ export const StressTestManyColumns: Story = {
     </TableWrap>
   ),
 };
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { Accent, ResponsiveLabels, Subdued, ChildrenFallback, StressTestLongContent, StressTestManyColumns })

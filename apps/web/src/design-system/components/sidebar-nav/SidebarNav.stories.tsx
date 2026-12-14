@@ -9,6 +9,7 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import SidebarNav from './SidebarNav';
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 const ITEMS = [
   { id: 'overview',           label: 'Overview',           href: '#overview' },
   { id: 'architecture',       label: 'Architecture',       href: '#architecture' },
@@ -68,3 +69,6 @@ export const Collapsible: Story = {
     defaultOpen: true,
   },
 };
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { Default, Collapsible })

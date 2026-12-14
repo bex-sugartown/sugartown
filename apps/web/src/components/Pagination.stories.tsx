@@ -8,6 +8,7 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import Pagination from './Pagination';
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 const meta: Meta<typeof Pagination> = {
   title: 'Patterns/Pagination',
   component: Pagination,
@@ -18,7 +19,6 @@ const meta: Meta<typeof Pagination> = {
     onPageChange: { action: 'pageChanged', description: 'Callback with page number' },
   },
   parameters: {
-    chromatic: { disableSnapshot: false },
     layout: 'centered',
   },
 };
@@ -75,3 +75,6 @@ export const SinglePage: Story = {
     onPageChange: (page: number) => console.log('Navigate to page', page),
   },
 };
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { FewPages, ManyPages, FirstPage, LastPage, SinglePage })

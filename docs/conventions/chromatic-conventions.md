@@ -73,37 +73,31 @@ If a push mixes visual and non-visual files, Chromatic runs (TurboSnap then narr
 
 ---
 
-## 3. `disableSnapshot: true` — docs and audit stories
+## 3. Snapshots are opt-in
 
-Stories that render documentation prose, token reference tables, or historical audit output have no visual regression value — they're text that changes when someone edits the story file, not when a component changes. Add `chromatic: { disableSnapshot: true }` to exclude them permanently.
+**Every story is off by default.** `apps/storybook/.storybook/preview.ts` sets `chromatic: { disableSnapshot: true }` (#353, 2026-12-14). Before that, 380 of 392 stories were captured on every build.
+
+**Each story file with visual output turns on exactly one story:** its `Snapshot (Chromatic)` story, which renders every variant and state together. To build it from the file's own stories, use `export const Snapshot = snapshotStory(meta, { Default, Disabled })` from `@sugartown/storybook-docs`; it sets the opt-in.
 
 ```ts
-// In the meta default export:
-const meta: Meta = {
-  title: 'Docs/Welcome',
-  parameters: {
-    chromatic: { disableSnapshot: true },
-  },
+export const Snapshot: Story = {
+  name: 'Snapshot (Chromatic)',
+  parameters: { chromatic: { disableSnapshot: false } },
+  render: () => (/* every variant × state, stacked */),
 }
 ```
 
-**Currently opted out** (as of SUG-191):
-
-| Story file | Reason |
+| Story | Snapshotted? |
 |---|---|
-| `Docs/Welcome` | Pure prose — no DS components rendered |
-| `Docs/Contributing` | Pure prose |
-| `Docs/Story Template` | Boilerplate reference |
-| `Docs/Component Contracts` | Architecture documentation |
-| `Docs/Theme Guide` | Prose + inline swatches (not DS Swatch component) |
-| `Docs/Token Reference` | Token table prose |
-| `Docs/Typography Conventions` | Typography reference prose |
-| `Docs/Section Spacing` | Spacing reference prose |
-| `Patterns/IconButtonAudit` | Historical SUG-174 migration audit |
+| `Snapshot (Chromatic)` | Yes, one per file |
+| Per-variant stories | No; they stay for Controls and docs |
+| Docs, prose and audit stories (`Docs/*`, Guidelines) | No. A story file with no snapshotted story is listed under `"none"` in `apps/storybook/snapshot-allowlist.json` with a reason |
+| Foundations (Colors, Icons, Typefaces) | Yes, through their own `Snapshot (Chromatic)` story, so token changes are still caught |
+| A layout the Snapshot frame cannot show (full-page, a viewport) | Yes, only if listed in `apps/storybook/snapshot-allowlist.json` with a reason |
 
-**Do NOT add `disableSnapshot` to:**
-- Any story that renders actual DS components
-- Foundations stories (Colors, Icons, Typefaces) — these show real visual output that should be VRT'd when token files change
+**Never set `disableSnapshot: false` on a meta.** It turns on every story in the file.
+
+**Check:** `pnpm validate:snapshots` fails when a file turns on more than one story, or turns one on at meta level, unless the allowlist names it. `pnpm --filter storybook audit:snapshots` prints snapshots per file from a built Storybook (run `pnpm --filter storybook storybook:build` first).
 
 ---
 
@@ -113,7 +107,7 @@ const meta: Meta = {
 
 **Dark mode is the theme toolbar, not a story.** Switch to `dark-pink-moon` in the Storybook theme dropdown. Do not add a `DarkMode` story export.
 
-**`+ Snapshot (Chromatic)`** — a single catch-all story that renders all variant × state combinations in one frame, permanently preserved for VRT. This is the only story that needs to show multiple states together. Named `Snapshot (Chromatic)` by convention.
+**`+ Snapshot (Chromatic)`** — a single catch-all story that renders all variant × state combinations in one frame. It is the file's only snapshotted story (§3). Named `Snapshot (Chromatic)` by convention.
 
 | What you need to show | How to show it |
 |---|---|

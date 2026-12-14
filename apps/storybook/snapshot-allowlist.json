@@ -1,0 +1,14 @@
+{
+  "extra": {},
+  "none": {
+    "apps/storybook/.storybook/stories/ComponentContracts.stories.tsx": "Docs prose: architecture documentation",
+    "apps/storybook/.storybook/stories/Contributing.stories.tsx": "Docs prose",
+    "apps/storybook/.storybook/stories/SectionSpacing.stories.tsx": "Docs prose: spacing reference",
+    "apps/storybook/.storybook/stories/StoryTemplate.stories.tsx": "Boilerplate reference",
+    "apps/storybook/.storybook/stories/ThemeGuide.stories.tsx": "Docs prose with inline swatches, not the DS Swatch component",
+    "apps/storybook/.storybook/stories/TokenReference.stories.tsx": "Docs prose: token table",
+    "apps/storybook/.storybook/stories/TypographyConventions.stories.tsx": "Docs prose: typography reference",
+    "apps/storybook/.storybook/stories/Welcome.stories.tsx": "Docs prose",
+    "apps/web/src/components/IconButton.audit.stories.tsx": "Historical SUG-174 migration audit"
+  }
+}

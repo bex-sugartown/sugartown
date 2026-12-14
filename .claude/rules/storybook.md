@@ -78,8 +78,10 @@ When a `define:` entry is added to `apps/web/vite.config.js`, check whether it p
 
 ### Storybook coverage requirement
 
-Every new or modified component that has visual output must have a Storybook story before close-out. The story must cover: default state, all meaningful variants, and at least one edge case (long text, missing fields, empty arrays). Components without stories are invisible to Chromatic VRT.
+Every new or modified component that has visual output must have a Storybook story before close-out. Its `Snapshot (Chromatic)` story must show the default state, all meaningful variants, and at least one edge case (long text, missing fields, empty arrays). A component without one is invisible to Chromatic VRT.
 
-**One story per variant, not one per case.** Each story is one Chromatic snapshot and counts against the test allotment, so show a variant's cases (widths, states, surfaces) together in one story. When you touch a component with many single-case stories, consolidate them and record the before and after counts. (Bex, 2026-10-31; ST-181 cut AiLabel from 17 stories to 4.)
+**Snapshots are off by default; each story file turns on one.** `apps/storybook/.storybook/preview.ts` sets `chromatic: { disableSnapshot: true }` for every story. Each story file with visual output has one `Snapshot (Chromatic)` story with `chromatic: { disableSnapshot: false }` that shows every variant and state in one frame (`snapshotStory(meta, { ...stories })` from `@sugartown/storybook-docs` builds it). Turn on a second story only for what that frame cannot show, such as a full-page layout or a viewport, and list it in `apps/storybook/snapshot-allowlist.json` with the reason. `pnpm validate:snapshots` fails on any other snapshotted story. (#353, 2026-12-14: 380 snapshots per full build before, 88 after.) Count with `pnpm --filter storybook audit:snapshots` after a Storybook build.
+
+**One story per variant, not one per case.** Show a variant's widths, states and surfaces together in one story; the other stories stay for Controls and docs.
 
 **Dark mode is a shipping AC, not a follow-up.** Before close-out, confirm in Storybook — not by assumption — that every story renders correctly on both `default` and `dark-pink-moon`. "Untested" in the registry's dark mode column is a blocking state, and a component entered that way needs an open issue before the epic closes.

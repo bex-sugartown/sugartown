@@ -2,6 +2,7 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { AppShell } from './AppShell';
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 const meta: Meta<typeof AppShell> = {
   title: 'Foundations/Layout/AppShell',
   component: AppShell,
@@ -36,3 +37,6 @@ export const WithoutSidebar: Story = {
     />
   ),
 };
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { WithSidebar, WithoutSidebar })

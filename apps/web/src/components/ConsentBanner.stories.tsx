@@ -12,6 +12,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { MemoryRouter } from 'react-router-dom';
 import ConsentBanner from './ConsentBanner';
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 const firstVisit = (Story: React.ComponentType) => {
   try {
     localStorage.removeItem('st-consent');
@@ -43,3 +44,6 @@ export const FirstVisit: Story = {};
 export const Mobile: Story = {
   parameters: { viewport: { defaultViewport: 'mobile1' }, chromatic: { viewports: [375] } },
 };
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { FirstVisit, Mobile })

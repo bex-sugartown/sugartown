@@ -126,7 +126,8 @@ export const Injected: Story = {
  * Any diff between them means the seam leaked into the rendered output.
  */
 export const Snapshot: Story = {
-  parameters: { layout: 'fullscreen' },
+  name: 'Snapshot (Chromatic)',
+  parameters: { layout: 'fullscreen', chromatic: { disableSnapshot: false } },
   render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '3rem', padding: '2rem' }}>
       <div>

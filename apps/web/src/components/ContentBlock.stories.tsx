@@ -2,11 +2,11 @@ import type { Meta, StoryObj } from '@storybook/react';
 import ContentBlock from './ContentBlock';
 import { simpleParagraph, richContent, contentWithLink } from './__fixtures__/portableText';
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 // @deprecated — use RichText (Patterns/RichText) instead.
 const meta: Meta<typeof ContentBlock> = {
   title: 'Legacy/ContentBlock',
   component: ContentBlock,
-  parameters: { chromatic: { disableSnapshot: false } },
 };
 
 export default meta;
@@ -39,3 +39,6 @@ export const Empty: Story = {
     content: [],
   },
 };
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { SimpleParagraph, RichContent, WithLink, Empty })

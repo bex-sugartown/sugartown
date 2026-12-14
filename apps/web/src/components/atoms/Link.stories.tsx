@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react'
 import { MemoryRouter } from 'react-router-dom'
 import Link from './Link'
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 const meta: Meta<typeof Link> = {
   title: 'Components/Link',
   component: Link,
@@ -37,3 +38,5 @@ export const NoUrl: Story = {
   args: { label: 'Plain text — no link', url: undefined },
 }
 
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { Internal, External, NoUrl })

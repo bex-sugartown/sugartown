@@ -1,10 +1,12 @@
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import Form from './Form'
 
-export default {
+import { snapshotStory } from '@sugartown/storybook-docs'
+const meta = {
   title: 'Patterns/Form',
   component: Form,
-}
+};
+export default meta;
 
 const contactFields = [
   { name: 'name',    label: 'Name',    type: 'text',  required: true,  autoComplete: 'name' },
@@ -46,3 +48,6 @@ export const SingleEmail = {
     await expect(await canvas.findByRole('status')).toHaveTextContent('Message sent')
   },
 }
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { ContactForm, SingleEmail })

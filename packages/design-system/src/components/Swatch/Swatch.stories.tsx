@@ -2,6 +2,7 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Swatch } from './Swatch';
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 const PRIORITY = {
   high:   { color: 'var(--st-pri-high)',  label: 'High' },
   medium: { color: 'var(--st-pri-med)',   label: 'Medium' },
@@ -77,3 +78,6 @@ export const InTable: Story = {
   ),
   parameters: { layout: 'padded' },
 };
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { High, Medium, Low, None, AllPriorityLevels, Sizes, InTable })

@@ -15,15 +15,17 @@ import { Container, Breadcrumb, PageHeader, Avatar } from '../design-system'
 import AlphaFilter from './AlphaFilter'
 import styles from '../pages/TaxonomyArchivePage.module.css'
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 function withRouter(StoryFn) { return React.createElement(MemoryRouter, null, React.createElement(StoryFn)) }
 
-export default {
+const meta = {
   title: 'Pages/TaxonomyArchivePage',
   parameters: {
     layout: 'fullscreen',
   },
   decorators: [withRouter],
-}
+};
+export default meta;
 
 // ─── Fixtures ─────────────────────────────────────────────────────────────────
 
@@ -207,3 +209,6 @@ export const ProjectsLayout = {
     </main>
   ),
 }
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { RowLayout, AlphaBucketLayout, PeopleLayout, ProjectsLayout })

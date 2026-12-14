@@ -11,6 +11,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import ButtonGroup from './ButtonGroup';
 import { Button } from '../Button/Button';
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 const meta: Meta<typeof ButtonGroup> = {
   title: 'Components/ButtonGroup',
   component: ButtonGroup,
@@ -65,3 +66,6 @@ export const CTASectionPattern: Story = {
     </ButtonGroup>
   ),
 };
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { Default, Centered, HeroPattern, CTASectionPattern })

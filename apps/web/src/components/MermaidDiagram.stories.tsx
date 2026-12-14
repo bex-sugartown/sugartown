@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { MemoryRouter } from 'react-router-dom';
 import { MermaidDiagram } from './PageSections';
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 /**
  * ## MermaidDiagram
  *
@@ -22,7 +23,7 @@ const meta: Meta<typeof MermaidDiagram> = {
   tags: ['autodocs'],
   decorators: [(Story) => <MemoryRouter><Story /></MemoryRouter>],
   parameters: {
-    chromatic: { disableSnapshot: false, delay: 2000 },
+    chromatic: { delay: 2000 },
     layout: 'padded',
   },
   argTypes: {
@@ -77,3 +78,6 @@ export const Architecture: Story = {
     _key: 'md-arch',
   },
 };
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { Default, Architecture })

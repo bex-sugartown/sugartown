@@ -2,6 +2,7 @@ import React from 'react'
 import { MemoryRouter } from 'react-router-dom'
 import StatCard from './StatCard'
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 /**
  * ## StatCard
  *
@@ -14,7 +15,7 @@ import StatCard from './StatCard'
  */
 function withRouter(StoryFn) { return React.createElement(MemoryRouter, null, React.createElement(StoryFn)) }
 
-export default {
+const meta = {
   title: 'Patterns/StatCard',
   component: StatCard,
   tags: ['autodocs'],
@@ -34,7 +35,8 @@ export default {
     loading:    { control: 'boolean', description: 'Renders skeleton placeholders instead of label/value.' },
     titleSize:  { control: { type: 'select' }, options: ['display', '2xl', 'xl', 'lg', 'md', 'sm', 'xs'], description: 'Font-size scale for the value.' },
   },
-}
+};
+export default meta;
 
 export const Default = {
   args: {
@@ -51,3 +53,6 @@ export const Default = {
     titleSize: '2xl',
   },
 }
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { Default })

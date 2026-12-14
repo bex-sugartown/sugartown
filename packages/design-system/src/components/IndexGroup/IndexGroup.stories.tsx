@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { IndexGroup } from './IndexGroup';
 import { IndexCell } from '../IndexCell/IndexCell';
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 const ALL_LETTERS = '#ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
 const meta: Meta<typeof IndexGroup> = {
@@ -77,3 +78,6 @@ export const WithSelected: Story = {
     );
   },
 };
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { FullStrip, PartialStrip, WithSelected })

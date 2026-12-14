@@ -2,6 +2,7 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { CitationMarker, CitationNote, CitationZone } from './Citation';
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 const meta: Meta<{ index: number; note: string }> = {
   title: 'Components/Citation',
   args: { index: 1, note: 'Source: Resume Engine v2.0 — deterministic content selection pipeline' },
@@ -10,7 +11,6 @@ const meta: Meta<{ index: number; note: string }> = {
     note: { control: 'text', description: 'Footnote text' },
   },
   parameters: {
-    chromatic: { disableSnapshot: false },
     docs: {
       description: {
         component:
@@ -25,7 +25,6 @@ const meta: Meta<{ index: number; note: string }> = {
 
 export default meta;
 type Story = StoryObj<{ index: number; note: string }>;
-
 
 /* ══════════════════════════════════════════════════════
    ① Default — Single citation in prose context
@@ -228,3 +227,6 @@ export const TokenAudit: Story = {
     </div>
   ),
 };
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { Default, Multiple, InProse, Stress, TokenAudit })

@@ -43,3 +43,5 @@ export {
 } from './docs'
 
 export { ChipGuidelinesPage } from './ChipDocs'
+
+export { snapshotStory } from './snapshot'

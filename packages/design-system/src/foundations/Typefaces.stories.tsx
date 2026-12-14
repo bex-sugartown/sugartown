@@ -9,6 +9,7 @@
 import React from 'react';
 import type { Meta } from '@storybook/react';
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 const meta: Meta = {
   title: 'Foundations/Typefaces',
   parameters: { layout: 'padded' },
@@ -266,3 +267,6 @@ export const LineHeights = {
     </div>
   ),
 };
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { FontFamilies, TypeScale, FontWeights, LineHeights })

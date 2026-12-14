@@ -2,6 +2,7 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { CodeBlock, InlineCode } from './CodeBlock';
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 /**
  * ## CodeBlock
  *
@@ -17,7 +18,6 @@ const meta: Meta<typeof CodeBlock> = {
   component: CodeBlock,
   tags: ['autodocs'],
   parameters: {
-    chromatic: { disableSnapshot: false },
     layout: 'padded',
   },
   argTypes: {
@@ -115,3 +115,6 @@ export const InlineCodeStory: StoryObj<{ sample: string }> = {
     </p>
   ),
 };
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { Default, JavaScript, InlineCodeStory })

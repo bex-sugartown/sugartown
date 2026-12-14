@@ -13,6 +13,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { expect, userEvent, within } from 'storybook/test';
 import { Accordion } from './Accordion';
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 const meta: Meta<typeof Accordion> = {
   title: 'Components/Accordion',
   component: Accordion,
@@ -121,3 +122,6 @@ export const EmptyItems: Story = {
     await expect(within(canvasElement).queryAllByRole('button')).toHaveLength(0);
   },
 };
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { Default, Numbered, EmptyItems })

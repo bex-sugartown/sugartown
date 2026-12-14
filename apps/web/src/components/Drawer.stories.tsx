@@ -23,6 +23,7 @@ import {
   SOCIAL_LINKS,
 } from './__fixtures__/siteSettings';
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 // ─── Shared decorator ─────────────────────────────────────────────────────────
 // transform: translateZ(0) makes this div a containing block for position:fixed
 // children so the overlay and panel stay within the story frame in Docs view.
@@ -58,7 +59,6 @@ const meta: Meta<typeof Drawer> = {
     children: { table: { disable: true }, description: "Panel body content — caller's responsibility" },
   },
   parameters: {
-    chromatic: { disableSnapshot: false },
     layout: 'padded',
     docs: { story: { inline: false, height: '620px' } },
   },
@@ -213,3 +213,6 @@ export const FilterDrawer: Story = {
   decorators: [withFrame()],
   render: () => <FilterDrawerStory />,
 };
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { NavDrawerOpen, NavDrawerClosed, FilterDrawer })

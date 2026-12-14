@@ -19,16 +19,18 @@ import { Inset, Breadcrumb, Chip, DescriptionList, PageHeader } from '../design-
 import pageStyles from '../pages/pages.module.css'
 import styles from '../pages/GlossaryPage.module.css'
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 function withRouter(StoryFn) { return React.createElement(MemoryRouter, null, React.createElement(StoryFn)) }
 
-export default {
+const meta = {
   title: 'Pages/GlossaryTermDetailPage',
   tags: ['autodocs'],
   parameters: {
     layout: 'fullscreen',
   },
   decorators: [withRouter],
-}
+};
+export default meta;
 
 // ─── PT fixtures ──────────────────────────────────────────────────────────────
 
@@ -200,3 +202,6 @@ export const MissingStatus = {
     />
   ),
 }
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { FullMetadata, Minimal, MissingStatus })

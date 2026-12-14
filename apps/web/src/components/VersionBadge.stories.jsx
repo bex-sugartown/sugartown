@@ -1,12 +1,13 @@
 import VersionBadge from './VersionBadge'
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 /**
  * ## VersionBadge
  *
  * Release kind as a tinted mono label, used in the release tables on the
  * governance page and the trust report (ST-228). Toggle the theme to check dark.
  */
-export default {
+const meta = {
   title: 'Components/VersionBadge',
   component: VersionBadge,
   tags: ['autodocs'],
@@ -14,7 +15,8 @@ export default {
   argTypes: {
     kind: { control: { type: 'radio' }, options: ['minor', 'major', 'patch'], description: 'Release kind. Case-insensitive.' },
   },
-}
+};
+export default meta;
 
 /** Every kind, plus an unknown kind, which renders untinted. */
 export const AllKinds = {
@@ -27,3 +29,6 @@ export const AllKinds = {
     </div>
   ),
 }
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { AllKinds })

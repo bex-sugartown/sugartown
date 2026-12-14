@@ -16,15 +16,17 @@ import Pagination from './Pagination'
 import { mockArticles, mockNodes } from './__fixtures__/mockContentCards'
 import pageStyles from '../pages/pages.module.css'
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 function withRouter(StoryFn) { return React.createElement(MemoryRouter, null, React.createElement(StoryFn)) }
 
-export default {
+const meta = {
   title: 'Pages/TaxonomyDetailPage',
   parameters: {
     layout: 'fullscreen',
   },
   decorators: [withRouter],
-}
+};
+export default meta;
 
 function TaxonomyDetailShell({ name, description, breadcrumbs, items, docType }) {
   return (
@@ -71,3 +73,6 @@ export const CategoryDetail = {
     />
   ),
 }
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { TagDetail, CategoryDetail })

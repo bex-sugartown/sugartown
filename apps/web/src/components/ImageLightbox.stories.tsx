@@ -3,13 +3,13 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { MemoryRouter } from 'react-router-dom';
 import ImageLightbox from './ImageLightbox';
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 const meta: Meta<typeof ImageLightbox> = {
   title: 'Patterns/ImageLightbox',
   component: ImageLightbox,
   // ST-205: a linked image renders a router link in the lightbox
   decorators: [(Story) => <MemoryRouter><Story /></MemoryRouter>],
   parameters: {
-    chromatic: { disableSnapshot: false },
     layout: 'fullscreen',
   },
 };
@@ -85,3 +85,6 @@ export const SingleImage: Story = {
 export const StartAtIndex: Story = {
   render: () => <LightboxDemo images={mockImages} initialIndex={1} />,
 };
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { Gallery, SingleImage, StartAtIndex })

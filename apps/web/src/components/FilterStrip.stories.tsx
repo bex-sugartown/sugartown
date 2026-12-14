@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react'
 import { useState } from 'react'
 import FilterStrip from './FilterStrip'
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 const meta: Meta<typeof FilterStrip> = {
   title: 'Patterns/FilterStrip',
   component: FilterStrip,
@@ -65,3 +66,6 @@ export const NoChipTokens: Story = {
   ),
   name: 'No chip tokens — neutral active fallback',
 }
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { Default, ArticleActive, CaseStudyActive, NodeActive, NoChipTokens })

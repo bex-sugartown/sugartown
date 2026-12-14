@@ -15,6 +15,7 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Inset } from './Inset';
 import { Callout } from '../Callout';
+import { snapshotStory } from '@sugartown/storybook-docs';
 
 const meta: Meta<typeof Inset> = {
   title: 'Components/Inset',
@@ -43,7 +44,6 @@ export const Default: Story = {};
 
 /** Quote — plain, with citation, nested, and a long multi-paragraph quote. */
 export const Quote: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column' }}>
       <Inset>
@@ -74,7 +74,6 @@ export const Quote: Story = {
 
 /** Summary — the TL;DR: short, long, and after a danger notice as on a legacy node. */
 export const Summary: Story = {
-  parameters: { chromatic: { disableSnapshot: false } },
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '40px' }}>
       <Inset variant="summary">
@@ -97,3 +96,6 @@ export const Summary: Story = {
     </div>
   ),
 };
+
+// #353: the file's one Chromatic snapshot: quote and summary together.
+export const Snapshot = snapshotStory(meta, { Quote, Summary })

@@ -10,6 +10,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import Breadcrumb from './Breadcrumb';
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 const meta: Meta<typeof Breadcrumb> = {
   title: 'Components/Breadcrumb',
   component: Breadcrumb,
@@ -88,3 +89,6 @@ export const LinkedFinalCrumb: Story = {
     ],
   },
 };
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { SingleLevel, TwoLevel, ThreeLevel, NonLibraryRoot, LongLabels, LinkedFinalCrumb })

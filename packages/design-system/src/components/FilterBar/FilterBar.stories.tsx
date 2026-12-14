@@ -4,6 +4,7 @@ import { expect, userEvent, within } from 'storybook/test';
 import { FilterBar } from './FilterBar';
 import type { FilterModel } from './FilterBar';
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 /**
  * ## FilterBar
  *
@@ -73,7 +74,6 @@ const meta: Meta<typeof FilterBar> = {
     onClearAll: { table: { disable: true } },
   },
   parameters: {
-    chromatic: { disableSnapshot: false },
     layout: 'padded',
   },
   decorators: [
@@ -149,7 +149,6 @@ export const Default: Story = {
  */
 export const InDrawer: Story = {
   name: 'In Drawer (mobile archive)',
-  parameters: { chromatic: { disableSnapshot: false } },
   decorators: [
     (Story) => (
       <div
@@ -210,3 +209,6 @@ export const InDrawer: Story = {
   ],
   render: () => <FilterBarStory />,
 };
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { Default, InDrawer })

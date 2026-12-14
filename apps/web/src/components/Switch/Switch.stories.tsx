@@ -6,7 +6,6 @@ const meta: Meta = {
   title: 'Components/Inputs/Switch',
   parameters: {
     layout: 'padded',
-    chromatic: { disableSnapshot: false },
     docs: {
       description: {
         component: 'Pink Moon toggle switch. Sharp track (34×18px), square knob. Layout: label left, switch right. Optional mono hint line.',
@@ -41,6 +40,7 @@ export const DisabledOn: Story = {
 
 export const Snapshot: Story = {
   name: 'Snapshot (Chromatic)',
+  parameters: { chromatic: { disableSnapshot: false } },
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', maxWidth: '280px' }}>
       <Switch label="Off" />

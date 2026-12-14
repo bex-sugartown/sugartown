@@ -2,6 +2,7 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Skeleton } from './Skeleton';
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 const meta: Meta<typeof Skeleton> = {
   title: 'Components/Skeleton',
   component: Skeleton,
@@ -41,3 +42,6 @@ export const ArticlePreview: Story = {
     </div>
   ),
 };
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { TextLine, Block, Circle, CustomSize, ArticlePreview })

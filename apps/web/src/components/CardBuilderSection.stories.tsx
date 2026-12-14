@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router-dom';
 import CardBuilderSection from './CardBuilderSection';
 import { bodyWithCitation, simpleParagraph } from './__fixtures__/portableText';
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 const withRouter = (Story: React.ComponentType) => (
   <MemoryRouter>
     <Story />
@@ -19,7 +20,6 @@ const meta: Meta<typeof CardBuilderSection> = {
     section: { control: { type: 'object' }, description: 'CardBuilderSection data: cards[], each with title, body, tags, citations, image, overlay' },
   },
   parameters: {
-    chromatic: { disableSnapshot: false },
     layout: 'padded',
   },
 };
@@ -297,3 +297,5 @@ export const ListImages: Story = {
   },
 };
 
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { GridMinimal, GridFull, ListMinimal, ListFull, GridImages, ListImages })

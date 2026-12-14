@@ -2,6 +2,7 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { IndexCell } from './IndexCell';
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 /**
  * IndexCell — a single square cell for index / filter strips (A–Z letter filters,
  * pagination, schema group toggles). Composed by `IndexGroup`.
@@ -84,3 +85,6 @@ export const AllStates: Story = {
     </div>
   ),
 };
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { Active, Selected, Inactive, AsAnchor, AllStates })

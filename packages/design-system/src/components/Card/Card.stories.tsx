@@ -13,6 +13,7 @@
  */
 
 import React from 'react';
+import { snapshotStory } from '@sugartown/storybook-docs';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Card } from './Card';
 
@@ -329,10 +330,9 @@ export const WithExternalHref: Story = {
  * Chromatic snapshot — node, article, case study with folio slots active.
  * Captures the canonical Ledger Tradition card structure for VRT baseline.
  */
-export const Snapshot: Story = {
-  name: 'Snapshot (Chromatic)',
+export const Composite: Story = {
+  name: 'Composite',
   parameters: {
-    chromatic: { disableSnapshot: false },
     layout: 'padded',
   },
   render: () => (
@@ -356,7 +356,7 @@ export const Snapshot: Story = {
 
 /** Footer date label (ST-275): PUB and UPD follow the archive sort, and no label leaves a bare date. */
 export const DateLabels: Story = {
-  parameters: { layout: 'padded', chromatic: { disableSnapshot: false } },
+  parameters: { layout: 'padded' },
   render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1.5rem', maxWidth: '1100px' }}>
       <Card {...ARTICLE_MINIMAL} date="2026-01-01T00:00:00Z" dateLabel="PUB" />
@@ -365,3 +365,6 @@ export const DateLabels: Story = {
     </div>
   ),
 };
+
+// #353: the file's one Chromatic snapshot: the composite plus the date labels.
+export const Snapshot = snapshotStory(meta, { Composite, DateLabels })

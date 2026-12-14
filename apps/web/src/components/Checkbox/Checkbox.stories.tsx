@@ -6,7 +6,6 @@ const meta: Meta = {
   title: 'Components/Inputs/Checkbox',
   parameters: {
     layout: 'padded',
-    chromatic: { disableSnapshot: false },
     docs: {
       description: {
         component: 'Pink Moon checkbox. Matches FilterBar .optionCheckbox contract. Sharp corners, brand-primary fill on checked.',
@@ -47,6 +46,7 @@ export const Group: Story = {
 
 export const Snapshot: Story = {
   name: 'Snapshot (Chromatic)',
+  parameters: { chromatic: { disableSnapshot: false } },
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
       <Checkbox label="Default" />

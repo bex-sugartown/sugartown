@@ -35,14 +35,14 @@ import {
   SiBluesky, SiMastodon,
 } from '@icons-pack/react-simple-icons'
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 // ── Meta ──────────────────────────────────────────────────────────────────────
 
 const meta: Meta = {
   title: 'Foundations/Icons',
   parameters: {
     layout: 'padded',
-    chromatic: { disableSnapshot: false },
-  },
+    },
 }
 
 export default meta
@@ -206,3 +206,6 @@ export const AllIcons = {
     </div>
   ),
 }
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { Lucide, SimpleIconsBrands, AllIcons })

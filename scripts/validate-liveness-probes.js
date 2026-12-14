@@ -873,6 +873,22 @@ const PROBES = [
   },
 
   {
+    gate: 'validate:snapshots',
+    why: 'a second snapshotted story in a file must be caught (#353: snapshots are opt-in, one per story file)',
+    run: () =>
+      gateProbe({
+        cmd: 'node',
+        args: ['scripts/validate-snapshots.js'],
+        success: 'caught the second snapshotted story',
+        breakIt: () =>
+          mutateFile(
+            'packages/design-system/src/components/Meter/Meter.stories.tsx',
+            (src) => `${src}\nexport const LivenessProbe = { parameters: { chromatic: { disableSnapshot: false } } }\n`
+          ),
+      }),
+  },
+
+  {
     gate: 'validate:dead-refs',
     why: 'a styles.X with no matching CSS class must be caught',
     run: () =>

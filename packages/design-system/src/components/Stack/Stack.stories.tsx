@@ -2,6 +2,7 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Stack } from './Stack';
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 const meta: Meta<typeof Stack> = {
   title: 'Foundations/Layout/Stack',
   component: Stack,
@@ -91,3 +92,6 @@ export const CenteredRow: Story = {
     </Stack>
   ),
 };
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { Vertical, Horizontal, Responsive, ResponsiveLgOnly, AllGaps, CenteredRow })

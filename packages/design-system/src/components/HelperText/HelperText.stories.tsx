@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { expect, within } from 'storybook/test';
 import { HelperText } from './HelperText';
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 const meta: Meta<typeof HelperText> = {
   title: 'Components/Form/HelperText',
   component: HelperText,
@@ -20,3 +21,6 @@ export const Default: Story = {
     await expect(text).toHaveAttribute('id', 'email-helper');
   },
 };
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { Default })

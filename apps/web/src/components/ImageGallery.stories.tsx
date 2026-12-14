@@ -2,11 +2,11 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { MemoryRouter } from 'react-router-dom';
 import PageSections from './PageSections';
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 const meta: Meta<typeof PageSections> = {
   title: 'Patterns/ImageGallery',
   component: PageSections,
   decorators: [(Story) => <MemoryRouter><Story /></MemoryRouter>],
-  parameters: { chromatic: { disableSnapshot: false } },
 };
 
 export default meta;
@@ -64,3 +64,6 @@ export const SingleImage: Story = {
     context: 'detail',
   },
 };
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { Grid, Carousel, SingleImage })

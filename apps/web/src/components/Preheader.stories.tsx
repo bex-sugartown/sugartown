@@ -11,6 +11,7 @@ import { MemoryRouter } from 'react-router-dom';
 import Preheader from './Preheader';
 import PreviewBanner from './PreviewBanner';
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 const withRouter = (Story: React.ComponentType) => (
   <MemoryRouter>
     <Story />
@@ -26,7 +27,6 @@ const meta: Meta<typeof Preheader> = {
     preheader: { control: { type: 'object' }, description: 'Banner config: message, url, label, backgroundColor (pink|green), publishAt, unpublishAt, openInNewTab' },
   },
   parameters: {
-    chromatic: { disableSnapshot: false },
     layout: 'fullscreen',
   },
 };
@@ -92,3 +92,6 @@ export const PreviewMode: Story = {
   name: 'Preview Mode Banner',
   render: () => <PreviewBanner />,
 };
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { Pink, Green, MessageOnly, Expired, PreviewMode })

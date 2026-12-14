@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { DescriptionList } from './DescriptionList';
 import { Chip } from '../Chip/Chip';
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 const meta: Meta<typeof DescriptionList> = {
   title: 'Components/DescriptionList',
   component: DescriptionList,
@@ -74,3 +75,6 @@ export const Ledger: Story = {
     />
   ),
 };
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { Default, Ledger })

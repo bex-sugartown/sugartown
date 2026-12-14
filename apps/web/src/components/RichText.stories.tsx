@@ -22,14 +22,14 @@ import {
   contentWithLink,
 } from './__fixtures__/portableText'
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 const meta: Meta<typeof RichText> = {
   title: 'Patterns/RichText',
   component: RichText,
   tags: ['autodocs'],
   parameters: {
     layout: 'padded',
-    chromatic: { disableSnapshot: false },
-  },
+    },
   decorators: [
     (Story) => (
       <MemoryRouter>
@@ -69,3 +69,6 @@ export const WithLink: Story = {
 export const Empty: Story = {
   args: { content: [] },
 }
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { AllTextOptions, SimpleParagraph, WithHeadings, WithLink, Empty })

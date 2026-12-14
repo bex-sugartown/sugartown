@@ -14,16 +14,18 @@ import AlphaFilter from './AlphaFilter'
 import LetterSectionHeader from './LetterSectionHeader'
 import styles from '../pages/GlossaryPage.module.css'
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 function withRouter(StoryFn) { return React.createElement(MemoryRouter, null, React.createElement(StoryFn)) }
 
-export default {
+const meta = {
   title: 'Pages/GlossaryArchivePage',
   tags: ['autodocs'],
   parameters: {
     layout: 'fullscreen',
   },
   decorators: [withRouter],
-}
+};
+export default meta;
 
 const TERMS = [
   {
@@ -117,3 +119,6 @@ export const LetterFiltered = {
   name: 'Letter filtered (C active)',
   render: () => <ArchiveShell filterLetter="C" />,
 }
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { Default, LetterFiltered })

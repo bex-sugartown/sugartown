@@ -24,16 +24,18 @@ import { mockFilterModel, mockActiveFilters } from './__fixtures__/mockFilterMod
 import React from 'react'
 import pageStyles from '../pages/pages.module.css'
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 function withRouter(StoryFn) { return React.createElement(MemoryRouter, null, React.createElement(StoryFn)) }
 
-export default {
+const meta = {
   title: 'Pages/ArchivePage',
   parameters: {
     layout: 'fullscreen',
     viewport: { defaultViewport: 'wide' },
   },
   decorators: [withRouter],
-}
+};
+export default meta;
 
 // ─── SVG icons (inline — no icon library dependency in stories) ───────────────
 
@@ -253,3 +255,6 @@ export const EmptyState = {
     />
   ),
 }
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { ArticlesArchive, ArticlesArchiveList, NodesArchive, CaseStudiesArchive, LibraryArchive, EmptyState })

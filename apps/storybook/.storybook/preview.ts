@@ -95,6 +95,10 @@ const preview: Preview = {
   parameters: {
     // #362: hand Storybook the eagerly imported renderer instead of its lazy import.
     docs: { renderer: async () => new DocsRenderer() },
+    // #353: no story is snapshotted unless it opts in. Each story file turns on one
+    // `Snapshot (Chromatic)` story with `chromatic: { disableSnapshot: false }`;
+    // extras are listed in apps/storybook/snapshot-allowlist.json (pnpm validate:snapshots).
+    chromatic: { disableSnapshot: true },
     controls: {
       matchers: {
         color: /(background|color)$/i,

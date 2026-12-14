@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { Metric } from './Metric';
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 const meta: Meta<typeof Metric> = {
   title: 'Components/Metric',
   component: Metric,
@@ -50,3 +51,6 @@ export const LargeNumber: Story = {
     label: 'Total page views',
   },
 };
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { Default, TrendUp, TrendDown, TrendNeutral, LargeNumber })

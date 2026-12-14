@@ -6,7 +6,6 @@ const meta: Meta = {
   title: 'Components/Inputs/Radio',
   parameters: {
     layout: 'padded',
-    chromatic: { disableSnapshot: false },
     docs: {
       description: {
         component: 'Pink Moon radio button. Circular, focus-ring border + dot on checked. Group via shared `name` prop.',
@@ -42,6 +41,7 @@ export const Group: Story = {
 
 export const Snapshot: Story = {
   name: 'Snapshot (Chromatic)',
+  parameters: { chromatic: { disableSnapshot: false } },
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
       <Radio label="Unchecked" name="snap" />

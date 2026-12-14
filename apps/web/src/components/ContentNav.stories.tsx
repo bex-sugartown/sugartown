@@ -9,6 +9,7 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 const NAV_STYLE: React.CSSProperties = {
   display: 'flex',
   justifyContent: 'space-between',
@@ -80,7 +81,7 @@ const NEXT: NavItemData = { title: 'The Great iCloud Divorce: A Tale of Two AIs'
 const meta: Meta = {
   title: 'Patterns/ContentNav',
   tags: ['autodocs'],
-  parameters: { chromatic: { disableSnapshot: false }, layout: 'padded' },
+  parameters: { layout: 'padded' },
 };
 
 export default meta;
@@ -90,3 +91,6 @@ export const BothPrevAndNext: Story = { render: () => <ContentNavDemo prev={PREV
 export const PrevOnly: Story        = { render: () => <ContentNavDemo prev={PREV} next={null} /> };
 export const NextOnly: Story        = { render: () => <ContentNavDemo prev={null} next={NEXT} /> };
 export const Neither: Story         = { render: () => <ContentNavDemo prev={null} next={null} /> };
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { BothPrevAndNext, PrevOnly, NextOnly, Neither })

@@ -11,6 +11,7 @@
 import React from 'react';
 import type { Meta } from '@storybook/react';
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 const meta: Meta = {
   title: 'Foundations/Colors',
   parameters: { layout: 'padded' },
@@ -416,3 +417,6 @@ export const AllSwatches = {
   ),
   parameters: { layout: 'padded' },
 };
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { BrandPalette, NeutralPalette, StatusColors, AllSwatches })

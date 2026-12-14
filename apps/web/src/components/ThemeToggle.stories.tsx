@@ -6,12 +6,12 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import ThemeToggle from './ThemeToggle';
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 const meta: Meta<typeof ThemeToggle> = {
   title: 'Legacy/ThemeToggle',
   component: ThemeToggle,
   tags: ['autodocs'],
   parameters: {
-    chromatic: { disableSnapshot: false },
     layout: 'centered',
   },
 };
@@ -24,3 +24,6 @@ type Story = StoryObj<typeof ThemeToggle>;
  * Click to toggle between dark and light themes.
  */
 export const Default: Story = {};
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { Default })

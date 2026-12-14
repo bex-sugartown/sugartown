@@ -2,6 +2,7 @@ import type React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Textarea } from './Textarea';
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 // Textarea has no label of its own: in use it sits inside Field, which supplies one. A bare
 // Textarea story would fail the axe 'label' rule (#50), so each story gets a visually hidden
 // label, which changes nothing on screen.
@@ -42,3 +43,6 @@ export const ErrorState: Story = {
 export const Disabled: Story = {
   args: { id: 'message', disabled: true, defaultValue: 'Cannot edit this' },
 };
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { Default, WithValue, ErrorState, Disabled })

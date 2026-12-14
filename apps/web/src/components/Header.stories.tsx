@@ -12,6 +12,7 @@ import { MemoryRouter } from 'react-router-dom';
 import Header from './Header';
 import { SITE_SETTINGS, NAV_ITEMS, HEADER_CTA, MOCK_LOGO } from './__fixtures__/siteSettings';
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 const withRouter = (Story: React.ComponentType) => (
   <MemoryRouter>
     <Story />
@@ -27,7 +28,6 @@ const meta: Meta<typeof Header> = {
     siteSettings: { control: { type: 'object' }, description: 'Site config: siteLogo, siteTitle, primaryNav, headerCta, preheader, footerColumns, socialLinks, copyrightText' },
   },
   parameters: {
-    chromatic: { disableSnapshot: false },
     layout: 'fullscreen',
   },
 };
@@ -75,3 +75,6 @@ export const Minimal: Story = {
     },
   },
 };
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { Full, NoPreheader, NoCta, Minimal })

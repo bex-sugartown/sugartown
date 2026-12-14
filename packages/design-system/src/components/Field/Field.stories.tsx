@@ -5,6 +5,7 @@ import { Field } from './Field';
 import { Input } from '../Input/Input';
 import { Textarea } from '../Textarea/Textarea';
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 const meta: Meta<typeof Field> = {
   title: 'Components/Form/Field',
   component: Field,
@@ -92,3 +93,6 @@ export const DisabledField: Story = {
     </Field>
   ),
 };
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { Default, Required, WithHelper, WithError, WithHelperAndError, TextareaField, DisabledField })

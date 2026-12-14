@@ -2,6 +2,7 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Page } from './Page';
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 const meta: Meta<typeof Page> = {
   title: 'Foundations/Layout/Page',
   component: Page,
@@ -43,3 +44,6 @@ export const DetailWidth: Story = {
     </Page>
   ),
 };
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { ReadingWidth, DetailWidth })

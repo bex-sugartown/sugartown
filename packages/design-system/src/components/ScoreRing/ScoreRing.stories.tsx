@@ -2,6 +2,7 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { ScoreRing } from './ScoreRing';
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 const meta: Meta<typeof ScoreRing> = {
   title: 'Components/ScoreRing',
   component: ScoreRing,
@@ -32,3 +33,6 @@ export const AllThree: Story = {
     </div>
   ),
 };
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { Default, AllThree })

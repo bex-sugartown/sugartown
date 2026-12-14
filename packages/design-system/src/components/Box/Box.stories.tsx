@@ -2,6 +2,7 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Box } from './Box';
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 const meta: Meta<typeof Box> = {
   title: 'Foundations/Layout/Box',
   component: Box,
@@ -66,3 +67,6 @@ export const Nested: Story = {
     </Box>
   ),
 };
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { Default, WithPadding, WithBorder, PaddingAxes, AsSection, Nested })

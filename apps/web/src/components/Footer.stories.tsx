@@ -29,7 +29,6 @@ const meta: Meta<typeof Footer> = {
   tags: ['autodocs'],
   decorators: [withRouter],
   parameters: {
-    chromatic: { disableSnapshot: false },
     layout: 'fullscreen',
   },
 };
@@ -93,7 +92,8 @@ export const Minimal: Story = {
     Router wrap comes from the meta-level `withRouter` decorator; wrapping
     again here would nest Routers and crash the snapshot. */
 export const Snapshot: Story = {
-  name: 'Snapshot (VRT)',
+  name: 'Snapshot (Chromatic)',
+  parameters: { chromatic: { disableSnapshot: false } },
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', background: '#eee' }}>
       <Footer siteSettings={SITE_SETTINGS} />

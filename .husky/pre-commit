@@ -25,6 +25,9 @@ pnpm --filter web validate:tokens || exit 1
 # Catches theme-file drift that validate:tokens cannot (refs resolve ≠ themes match).
 pnpm --filter web validate:style-mirror || exit 1
 
+# Chromatic snapshots are opt-in, one story per story file (#353). Pure file read, no build.
+pnpm validate:snapshots || exit 1
+
 # Raw value lint — no hardcoded hex/rgba in component CSS files
 pnpm --filter web validate:tokens:strict || exit 1
 

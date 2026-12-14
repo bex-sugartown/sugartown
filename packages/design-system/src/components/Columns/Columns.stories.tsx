@@ -2,6 +2,7 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Columns } from './Columns';
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 const meta: Meta<typeof Columns> = {
   title: 'Foundations/Layout/Columns',
   component: Columns,
@@ -56,3 +57,6 @@ export const WithCollapseAtMd: Story = {
     </Columns>
   ),
 };
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { TwoColumn, ThreeColumn, FourColumn, WithCollapseAtMd })

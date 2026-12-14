@@ -14,9 +14,6 @@ const meta: Meta<typeof PageSections> = {
     ),
   ],
   tags: ['autodocs'],
-  parameters: {
-    chromatic: { disableSnapshot: false },
-  },
 };
 
 export default meta;
@@ -236,7 +233,7 @@ export const StatCardSection: Story = {
 
 /** Mermaid section — flowchart diagram rendered client-side. */
 export const MermaidSection: Story = {
-  parameters: { chromatic: { disableSnapshot: false, delay: 2000 } },
+  parameters: { chromatic: { delay: 2000 } },
   args: {
     sections: [MERMAID_SECTION],
     context: 'detail',

@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { Meter } from './Meter';
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 const meta: Meta<typeof Meter> = {
   title: 'Components/Meter',
   component: Meter,
@@ -53,3 +54,6 @@ export const CustomRange: Story = {
     showValue: true,
   },
 };
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { Default, WithValue, Full, Empty, CustomRange })

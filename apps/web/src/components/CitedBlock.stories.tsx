@@ -3,11 +3,11 @@ import { MemoryRouter } from 'react-router-dom';
 import PageSections from './PageSections';
 import { simpleParagraph } from './__fixtures__/portableText';
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 const meta: Meta<typeof PageSections> = {
   title: 'Patterns/CitedBlock',
   component: PageSections,
   decorators: [(Story) => <MemoryRouter><Story /></MemoryRouter>],
-  parameters: { chromatic: { disableSnapshot: false } },
 };
 
 export default meta;
@@ -47,3 +47,6 @@ export const BodyOnly: Story = {
     context: 'detail',
   },
 };
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { WithHeadingAndBody, WithReferences, BodyOnly })

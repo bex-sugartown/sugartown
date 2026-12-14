@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { Media } from '../Media';
 import { Card } from '../Card';
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 const SAMPLE_IMAGE = 'https://cdn.sanity.io/images/poalmzla/production/d25c51b4126def2a72be61213f4fe69a909151fd-6000x4500.jpg?w=1200&h=800&fit=crop';
 
 /**
@@ -104,3 +105,6 @@ export const MediaTreatments: Story = {
     </div>
   ),
 };
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { Widths, ToolStates, OnCards, MediaTreatments })

@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { expect, userEvent, within } from 'storybook/test';
 import { Input } from './Input';
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 // Input has no label of its own: in use it sits inside Field, which supplies one. A bare
 // Input story would fail the axe 'label' rule (#50), so each story gets a visually hidden
 // label, which changes nothing on screen.
@@ -58,3 +59,6 @@ export const Disabled: Story = {
     await expect(input).toHaveValue('Cannot edit this');
   },
 };
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { Default, WithValue, ErrorState, Disabled })

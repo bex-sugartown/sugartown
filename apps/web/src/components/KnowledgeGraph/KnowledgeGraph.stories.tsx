@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import KnowledgeGraph from './KnowledgeGraph'
 
+import { snapshotStory } from '@sugartown/storybook-docs'
 const meta: Meta<typeof KnowledgeGraph> = {
   title: 'Components/KnowledgeGraph',
   component: KnowledgeGraph,
@@ -60,3 +61,6 @@ export const NoLegend: Story = {
   args: { graphData: FIXTURE_GRAPH, colorTokens: COLOR_TOKENS, showLegend: false },
   name: 'No legend',
 }
+
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { Default, WithTagNodes, NoLegend })
