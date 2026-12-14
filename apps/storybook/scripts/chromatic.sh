@@ -15,6 +15,11 @@
 #   apps/web/src/lib/    GROQ queries, hooks, utilities
 #   apps/web/src/generated/  CI-produced stats files
 #   apps/web/scripts/    build scripts
+#
+# Then a script file (.js .jsx .ts .tsx) that no story imports, directly or through what it
+# imports, is non-visual too: scripts/story-reach.mjs traces the story import graph (#353).
+# A page component such as GovernancePage.jsx is skipped that way, while page CSS a story
+# imports is not. If the trace fails, every path-filtered file counts as visual.
 
 # Load local secrets if present. `.env` is gitignored, so it never exists in CI —
 # CHROMATIC_PROJECT_TOKEN comes from the workflow environment there instead.
@@ -83,6 +88,16 @@ fi
 
 VISUAL=$(printf '%s\n' "$CHANGED" | grep -Ev \
   '^apps/studio/|^apps/contentful-poc/|^docs/|^\.claude/|^apps/web/src/lib/|^apps/web/src/generated/|^apps/web/scripts/|\.md$')
+
+if [ -n "$VISUAL" ]; then
+  # Resolve the script next to this file, so the gate works from any working directory.
+  REACH="$(dirname "$0")/story-reach.mjs"
+  if REACHED=$(printf '%s\n' "$VISUAL" | node "$REACH"); then
+    VISUAL=$REACHED
+  else
+    echo "[chromatic] Story import trace failed — treating every changed file as visual"
+  fi
+fi
 
 if [ -z "$VISUAL" ]; then
   echo "[chromatic] All changed files are non-visual — skipping VRT (snapshot budget preserved)"
