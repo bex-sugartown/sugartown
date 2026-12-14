@@ -36,7 +36,7 @@ Cite both in any documentation update this epic produces (Chip README, Storybook
 |---|---|---|---|
 | Can a tag be static? | No, tags = chips = interactive | Yes: display-only and data tags | Yes: `variant="tag"` with no `href`/`onClick` is a `<span>` (follows Friedman) |
 | What is a badge? | Count or status; M3 reduces it to a dot or number | Status, notifications, feedback; text allowed ("draft", "new") | Status text plus a dot (follows Friedman) |
-| Can a badge be interactive? | No | No | Not prevented: `variant="badge"` accepts `href` and `onClick` (0 callers today) |
+| Can a badge be interactive? | No | No | Not prevented, and used: `FilterStrip.jsx` (knowledge graph) renders clickable `variant="badge"` buttons, a choice ST-251 made (corrected 2026-12-14; an earlier one-line grep missed it) |
 | Selected state for filter chips | Required | Implied (selection tags behave like checkboxes) | `isActive` + `aria-pressed` (compliant) |
 | Dismissible filter tags | Mentioned as an interaction | A named type, with remove and clear | Absent: FilterBar has "Clear all" only |
 | Shared citations | Uber Base Tag, Adham Dannaway LinkedIn post | Uber Base Tag, Adham Dannaway image | — |
@@ -47,15 +47,55 @@ Corroborating systems read 2026-12-14: GOV.UK Tag (status only, never a link or 
 
 After this epic, a reader can tell a static chip from an interactive one at rest, on any input device; the type system forbids an interactive badge; the Chip README and Storybook Guidelines name each job (status badge, display tag, link tag, filter chip) with both sources cited. Layers: DS component TypeScript and CSS, Storybook stories and Guidelines docs, README. Not in scope: Sanity schema, GROQ, content.
 
+## ST-251 compared with the guidance
+
+ST-251 (shipped 2026-11-24, [vspec](../shipped/ST-251-ds-interaction-state-contract.vspec.html)) owns how interactive chips behave once touched: hover, selected, pressed and focus. It did not decide which chips may be interactive or how they look at rest (its Non-Goal: "resting appearance stays as shipped"). This epic owns those two questions. Read 2026-12-14 from the shipped doc, the vspec and `FilterStrip.jsx`.
+
+| # | Rule | ST-251 says | Guidance says | Winner | Why |
+|---|---|---|---|---|---|
+| C1 | Knowledge-graph filter items | Badge and Badge — Color Dot, clickable `<button>`s (vspec §6, §10) | A badge is always static (Friedman, Chung, GOV.UK, Atlassian Lozenge) | **Guidance on the name, ST-251 on the look.** The items become filter chips; their uppercase, dot and selected look can stay | ST-251 picked the variant for its look; the guidance is about what the name promises. A dot that carries a type is a filter chip's job |
+| C2 | Resting look, static vs interactive | Same rule-dot chassis for both; rest is a Non-Goal | Interactive must not look like static at rest (Friedman, GOV.UK); Carbon adds a border to interactive tags | **Guidance.** ST-361 adds a resting cue | ST-251 never ruled on rest, so there is nothing to overturn |
+| C3 | Hover | Pink border, soft glow, 1px lift (no lift under reduced motion) | Silent | **ST-251** | Canonical as shipped |
+| C4 | Selected | Solid text-default fill, canvas label, type carried by the dot; no lift on hover | Filter chips need selected and unselected (Chung); keep selected high-contrast (Carbon) | **ST-251** | Already meets both |
+| C5 | Pressed | Hover look, no lift, `--st-state-pressed-shade` inset | Silent | **ST-251** | Canonical as shipped |
+| C6 | Focus | `--st-focus-ring` on every surface | Carbon: Tab to focus, Enter or Space to act | **ST-251** | Canonical as shipped |
+| C7 | Selected state everywhere a chip toggles | Glossary category chips left without one (#253) | Chung: required | **Guidance** | Fold #253 into this epic |
+| C8 | Touch target and spacing | Not covered | Friedman: 48px on mobile, 8px between items; WCAG 2.2 2.5.8 AA: 24px | **WCAG floor now, 8px gap adopted; 48px is a Phase 2 decision** | 28px and 24px chips meet AA; 48px would change every chip row |
+| C9 | Remove control on a dismissible tag | Not covered | Own button named "Remove {label}" (comment on Friedman's 2026-12-13 post) | **Guidance**, if built | Only rule on record |
+
+## Canonical behaviours
+
+The proposed source of truth for every Chip, signed off with the Phase 2 vspec and then copied into the Chip README and Storybook Guidelines (Phase 4). Hover, selected, pressed and focus columns are ST-251's contract unchanged.
+
+| Job | Element | Variant today → proposed | Rest | Hover, pressed, focus | Selected | Semantics |
+|---|---|---|---|---|---|---|
+| Status badge | `<span>` only | `badge` → `badge` | Uppercase bold, status dot plus word | None; not focusable | None | No role; the word carries meaning, the dot is `aria-hidden` |
+| Display tag | `<span>` | `tag` (no `href`) → same | Neutral mono | None; not focusable | None | No role |
+| Data tag (reading time, file size) | `<span>` | none today → `tag` | Neutral mono | None | None | No role |
+| Link tag | `<a>` | `tag` + `href` → same | Neutral mono **plus resting cue (new, vspec)** | ST-251 | n/a | Link |
+| Filter chip (toggle) | `<button>` | `badge` + `onClick` in FilterStrip, default chip in FilterBar → one filter-chip variant (name in Decision 1) | **Resting cue (new)**; may keep uppercase and dot | ST-251 | ST-251: solid fill, dot carries type | `aria-pressed` |
+| Menu chip (opens a drawer) | `<button>` | default + `aria-expanded` (ST-228) → same | **Resting cue (new)** | ST-251 | n/a | `aria-expanded` |
+| Dismissible filter tag | `<span>` label plus `<button>` | none → only if Decision 3 builds it | Display tag plus a × button | ST-251, on the × button only | n/a | Button named "Remove {label}" |
+| Media label (AI image) | `<button>` when it expands, `<span>` when decorative | badge chassis → same look | Inverse tone | ST-251 | n/a | `aria-expanded`, not `role="img"` |
+
+**Open decisions for the Phase 2 vspec** (one batch, recommendation first):
+
+1. **Filter chip name:** a new `variant="filter"` (recommended: names the job, as Friedman advises) or reuse `tag` + `onClick`.
+2. **Resting cue:** a heavier or pink-tinted border on interactive chips (recommended, as Carbon does), a trailing arrow on link tags only, or both.
+3. **Dismissible filter tags:** build for FilterBar's active filters, or record as a Non-Goal.
+4. **Touch target:** keep the 24px WCAG floor (recommended) or raise chip rows to 44 to 48px on touch.
+
 ## Metadata plan
 
-Not applicable, no content piece. Glossary candidates found 2026-12-14 (none of 93 existing terms covers them): Badge, Chip, Tag. `/st-glossy` creates them separately, citing the two sources above.
+Not applicable, no content piece. Glossary terms Badge, Chip and Tag were published 2026-12-14 (`/glossary/badge`, `/glossary/chip`, `/glossary/tag`), citing Friedman and Chung. Phase 4 docs link to them; if this epic renames a variant, update the Tag and Chip terms' Pink Moon sentences to match.
 
 ## Scope
 
 - [ ] Audit table: every `<Chip` caller in `apps/web/src` and `packages/design-system/src` (18 files in apps/web, grep 2026-12-14) classified as status badge / display tag / link tag / filter chip, flagging any whose job and variant disagree — layer: audit
 - [ ] Resting-state cue that distinguishes interactive chips from static ones, specified in the vspec — layer: DS CSS
-- [ ] `ChipProps` as a discriminated union so `variant="badge"` cannot take `href` or `onClick` — layer: DS TypeScript
+- [ ] Move FilterStrip's filter items off `variant="badge"` onto the interactive filter-chip job, keeping ST-251's state looks (Decision C1) — layer: frontend
+- [ ] `ChipProps` as a discriminated union so `variant="badge"` cannot take `href` or `onClick`; lands after the FilterStrip move — layer: DS TypeScript
+- [ ] Selected state on glossary category chips ([#253](https://github.com/bex-sugartown/sugartown/issues/253)), using ST-251's selected look — layer: frontend
 - [ ] Migrate the 1 remaining `variant="status"` caller to `variant="badge"`; decide whether to remove the alias — layer: frontend
 - [ ] Decide dismissible filter tags for FilterBar (build, or record as a non-goal with reason). If built, the remove control is its own `<button>` named "Remove {label}" (see Sources, 2026-12-13 post) — layer: DS component
 - [ ] Fix MediaLabel: a toggle marked `role="img"` is announced as an image; make it a button reporting `aria-expanded` — layer: DS component
@@ -74,7 +114,9 @@ Not applicable, no content piece. Glossary candidates found 2026-12-14 (none of 
 |---|---|
 | Audit table of Chip callers | 1 |
 | Resting-state cue | 2 (spec), 3 (build) |
+| FilterStrip off `variant="badge"` | 2 (decide), 3 (build) |
 | `ChipProps` discriminated union | 3 |
+| Glossary category chips selected state (#253) | 3 |
 | `variant="status"` migration | 3 |
 | Dismissible filter tags decision | 2 |
 | MediaLabel control fix | 2 (spec), 3 (build) |
@@ -106,7 +148,7 @@ Not applicable, no content piece. Glossary candidates found 2026-12-14 (none of 
 - **Content Write Gate:** does not fire; no Sanity content.
 - **Schema changes:** none.
 - **Chromatic:** Tier 1 gate fires (CSS and stories). Free plan resets 2026-12-14; confirm the reset before any run (#353 story audit).
-- **Upstream dependencies:** none blocking. Related, not blocking: ST-269 (List variant badge rows) touches badge usage in lists; read it at activation and keep the two consistent. Builds on SUG-88 (rule-dot variants), ST-150 (neutral chips), ST-181 (MediaLabel), ST-228 (`aria-expanded`), ST-251 (interaction-state contract).
+- **Upstream dependencies:** none blocking. ST-251 is shipped and its state contract is the base this epic amends (§Canonical behaviours). Related, not blocking: ST-269 (List variant badge rows) touches badge usage in lists; read it at activation and keep the two consistent. Builds on SUG-88 (rule-dot variants), ST-150 (neutral chips), ST-181 (MediaLabel), ST-228 (`aria-expanded`), ST-251 (interaction-state contract).
 - **Activation audits:** `grep -rn "<Chip" apps/web/src packages/design-system/src`; read `apps/web/src/components/TaxonomyChips.jsx` and `FilterBar.tsx` before the union type; read ST-251's interaction-state contract before specifying the resting cue so it does not conflict with hover and pressed.
 
 ## Model & Mode [REQUIRED]
@@ -117,9 +159,12 @@ Not applicable, no content piece. Glossary candidates found 2026-12-14 (none of 
 
 - Renaming `Chip` or splitting it into separate `Badge` / `Tag` components. Considered: Friedman and Atlassian separate by name, Carbon does not. Revisit only if the union type proves unworkable.
 - Notification count badges on icons (the M3 sense Chung describes). No current use.
-- Glossary terms; `/st-glossy` owns them.
+- Changing ST-251's hover, selected, pressed or focus looks. This epic amends which chips are interactive and how they rest, not how they respond (§ST-251 compared with the guidance).
+- Writing new glossary terms; Badge, Chip and Tag were published 2026-12-14 by `/st-glossy`.
 
 ## Related
 
 - **GitHub:** [#361](https://github.com/bex-sugartown/sugartown/issues/361)
+- **Amends:** [ST-251](../shipped/ST-251-ds-interaction-state-contract.md), interaction state contract (shipped 2026-11-24)
+- **Absorbs:** [#253](https://github.com/bex-sugartown/sugartown/issues/253), glossary category chips show no selected state
 - **Epic template:** `docs/epic-template.md` — complete Doc Type Coverage, Query Layer Checklist, Schema Enum Audit, and Files to Modify at activation time
