@@ -12,6 +12,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #362: Pink Moon Storybook docs pages render when opened from a story instead of staying blank until a refresh. (Story to Docs 2 of 2 on dev and a static build, 0 of 2 before; `pnpm test:a11y` 784 pass.)
 - #348: CI on `main` is green again. (Run 48853553431 concluded success.)
 - #118: The "Meet Becky B00p" article now carries its AI disclosure and an SEO title and description, published 2026-12-13. (GROQ query on the published document.)
 - #92: The rule-file write gate needs no new mechanism: its diff is now produced from a scratchpad copy, not the file (02599e2c).

@@ -5,7 +5,8 @@ import { createElement } from 'react';
 // storybook/test's loader swaps HTMLElement.prototype.focus for a getter when the
 // first story loads; the lazily loaded docs chunk then reads that getter at module
 // top level, throws "Illegal invocation", and the Docs page stays blank.
-// Importing it here runs that module before any story does. Remove when Storybook fixes it.
+// Importing it here runs that module before any story does. Seen on Storybook 10.5.7;
+// re-test story -> Docs after each Storybook upgrade and remove this when it no longer fails.
 import { DocsRenderer } from '@storybook/addon-docs';
 
 // Import design system styles
