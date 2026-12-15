@@ -58,7 +58,6 @@ const RULES = {
   'credit-too-long': 'credit over the limit',
   'banned-wording': 'says "vintage ad", "original toy" or "historical photo"',
   'ai-no-tool': 'flagged AI-generated, but no AI tool picked',
-  'ai-named-unflagged': 'alt or caption names an AI tool, but AI-Generated is off',
   'flagged-no-stamps': 'flagged AI-generated, but no stamped copies attached',
   'stamps-unflagged': 'stamped copies attached, but AI-Generated is off',
 }
@@ -105,7 +104,6 @@ function judgeImage(kind, img, { limits, tools }) {
   const words = [alt, caption].filter((s) => !blank(s)).join(' \n ')
   if (BANNED_WORDING.some((w) => hasPhrase(words, w))) hits.push('banned-wording')
   if (aiGenerated && !aiTool) hits.push('ai-no-tool')
-  if (!aiGenerated && tools.some((t) => hasPhrase(words, t.title))) hits.push('ai-named-unflagged')
   if (aiGenerated && !(provenanceFiles?.length > 0)) hits.push('flagged-no-stamps')
   if (!aiGenerated && provenanceFiles?.length > 0) hits.push('stamps-unflagged')
   return hits

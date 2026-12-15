@@ -38,7 +38,7 @@ The schema leaves the caption optional; this rule makes it required. Image types
 
 | Group | Check | Who | Rule id |
 |---|---|---|---|
-| Honest | AI-Generated is on when an AI tool made the image | `[review]` | `ai-named-unflagged` warns only when the alt or caption names a tool |
+| Honest | AI-Generated is on when an AI tool made the image | `[review]` | none: the toggle is the only AI signal, so no script reads the alt or caption for it (#370) |
 | Honest | An AI tool is picked | `[script]` | `ai-no-tool` |
 | Honest | Stamped copies are attached | `[script]` | `flagged-no-stamps` |
 | Honest | Each copy carries "AI-GENERATED" in the pixels and IPTC metadata | `[review]` | none yet: #295 |
