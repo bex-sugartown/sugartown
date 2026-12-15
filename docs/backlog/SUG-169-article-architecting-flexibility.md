@@ -15,6 +15,10 @@
 > `validate:epic-docs` was archived by SUG-284. The Background below is the Linear description
 > verbatim; it was already substantive, so it is preserved rather than paraphrased.
 
+> **Folded into SUG-168, 2026-12-15.** SUG-168 was rescoped to one article that carries this
+> argument as its section 3. Do not execute this epic separately; see
+> `SUG-168-article-headless-composable-cms-tradeoffs.md`. Close this issue when SUG-168 ships.
+
 ## Background
 
 Article thesis surfaced during [SUG-166](https://linear.app/sugartown/issue/SUG-166/glossary-completion-gap-fill-eds-vocabulary-import) glossary work (Flexibility extended definition).
