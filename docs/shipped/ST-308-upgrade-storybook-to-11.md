@@ -1,10 +1,11 @@
 ---
 **Epic:** ST-308 — Upgrade Storybook to 11
 **Issue:** [#308](https://github.com/bex-sugartown/sugartown/issues/308)
-**Status:** Backlog
+**Status:** Done
 **Priority:** 🟣 Medium
 **Merge strategy:** (a) Merge-as-you-go — one commit per phase, one CHANGELOG line at end
 **Visual:** no
+**Collaboration:** 9h 56m active across 6 days, 2026-12-03 to 2026-12-15 · 54 messages from Bex · measured 2026-12-15 by `pnpm collab:time 308`
 ---
 
 # ST-308 — Upgrade Storybook to 11
@@ -94,6 +95,50 @@ Not applicable — no shared CSS, token, or multi-page component changes. The re
 - **Moving `apps/storybook` to React 19.** #237 owns that.
 - **Bumping Vite in `apps/web`.** It is already on Vite 7.
 - **Adding `propTypes` or TypeScript types to the `.jsx` web components.** If the docgen check shows a real loss, file it as a follow-up.
+
+## Close-out review
+
+Collaboration: 9h 56m active across 6 days, 2026-12-03 to 2026-12-15 · 54 messages from Bex · measured 2026-12-15 by `pnpm collab:time 308`.
+
+Code review: `Reviewed: code-review medium 6e3335c0^..HEAD; found 4, fixed 2, declined 2` (d5b8c14b). Declined: (1) story-level `globals.viewport` locks the Viewport toolbar on the Table, ArchivePage, ConsentBanner, ContentsStrip and Sidebar width stories. That is intended, since each story exists to show one width; ST-373 S2 revisits it. (2) Three stories render at 320px locally while Chromatic captures 375px. This predates #308 and is ST-373 S2's scope.
+
+Commits: 9ff9c6cf, 53030797, 86a7e96e, 623cd693 (Phase 1); 3c04560d, c397fc68, d5b8c14b (Phase 2); a00f9f7f (changelog).
+
+### Acceptance criteria
+
+- [x] Vite 6.3+, Vitest 4.x and TypeScript 5.9+: `pnpm --filter storybook ls vite vitest typescript` prints vite 7.3.3, vitest 4.0.18, typescript 5.9.3 (2026-12-15).
+- [x] The a11y suite passes on both theme projects with no new allowlist entries: `pnpm test:a11y` 216 files, 996 tests, on four runs after the upgrade. One run in between had 22 files fail to load with no test failing, right after `preview.ts` changed; it did not recur.
+- [x] `storybook:build` succeeds on 10.5.7 at the end of Phase 1 (commit bodies of 9ff9c6cf and 53030797) and on 11.0.6 (2026-12-15, after c397fc68).
+- [x] Every play function still passes: same 996 tests as on 10.5.7 after #353.
+- [x] Route smoke (close-out step 1b): `pnpm test:smoke` 90 passed (2026-12-15, after d5b8c14b).
+- [x] One React version in the preview: the only React module the preview loads is Vite's pre-bundled `sb-vite/deps/react.js`, whose `version` reads 19.2.4 (checked in-browser on `storybook dev`, 6007).
+- [x] Chromatic: build 132, through `chromatic.sh` with CLI 18.13.1, 100 snapshots, 1 visual change, approved by Bex 2026-12-15.
+- [x] Docgen check on `.jsx` components: 17 `.jsx` story files have a Docs page. 13 render a props table that lists every destructured prop (spot-checked against source: DrawerNav 8 of 8, ContentList 6 of 6, StatCard 12, TaxonomyChips 6). The other 4 show no table because there is nothing to list: PreviewBanner takes no props, and 3 page stories set no `component`. No table thinned out, so no follow-up is needed. The tables carry no types and mark every prop without a default as required. That is unchanged from 10.x and covered by the Non-Goal on `propTypes`.
+- [x] Docs separator: it did **not** render correctly on 11. The sidebar is virtualised, so the inserted `<hr>` landed above whichever root was last in view. Fixed in c397fc68 with a `::before` rule on the Docs row. Checked in-browser: computed style is a 1px dotted border, and a screenshot shows it directly above Docs. The screenshot was not committed: `docs/` holds no images for this epic, and the fix commit records the check.
+
+### What didn't work
+
+- `storybook upgrade` wrote Storybook agent skills into `.claude/skills/`, `AGENTS.md`, `.agents/` and a section of `CLAUDE.md`. It also re-resolved unrelated dependencies, `@sanity/client` 7.15 to 7.22 among them. Both were caught in the diff before commit and reverted; the lockfile was regenerated from HEAD.
+- The custom viewport map sat under `viewports`, a key Storybook 11 does not read, so `wide` and `mobile` did not resolve. Found in-browser (ArchivePage at 320px), not by the build or tests.
+- I closed #308 at first without close-out steps 1b, 1c, 5c and 6, treating it as a bare chore issue although it has an epic doc. The miss surfaced while filing ST-373, and all four steps were then run.
+
+### Follow-ups
+
+| Follow-up | Kind | Where it went |
+|---|---|---|
+| Evaluate Storybook's agent skills against `.claude/rules/storybook.md` | workflow-docs | #372 |
+| Controls, viewport source, sidebar test runner, coverage HTML, Visual Tests addon | implementation | #373 (ST-373) |
+| Re-test whether the #362 eager `DocsRenderer` workaround is still needed on 11 | implementation | declined: Docs render with it in place. The `preview.ts` comment already asks for a re-test at each upgrade, and removing it is optional cleanup |
+| The `sidebar` option of `addons.setConfig` was to move to `layout`/`ui` | implementation | declined: `API_SidebarOptions.showRoots` is still in the 11.0.6 types with no deprecation note, and the automigration did not flag it |
+
+### Friction line
+
+`storybook upgrade` writes outside its lane (rule files, an unrelated runtime dependency), and I closed the issue before the epic close-out steps. Both were caught by me before a push, not by Bex.
+
+## Post-ship checks
+
+- [ ] CI Chromatic job on the push to main passes against build 132's baselines (Node 20.19 in CI; the upgrade was only built on Node 25 locally): `gh run list --workflow ci.yml --branch main --limit 1`, then read the Chromatic job.
+- [ ] CI `storybook-a11y` job passes on Storybook 11 under Node 20.19: same run.
 
 ## Related
 
