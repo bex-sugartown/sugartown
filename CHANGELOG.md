@@ -12,7 +12,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
-- #308: Storybook runs on version 11 (11.0.6), and its custom viewports (`wide`, `mobile`) apply again; stories look the same. (`storybook build` passes; `pnpm test:a11y` 996 pass; Chromatic build 132 approved.)
+- #308: Storybook runs on version 11 (11.0.6), and its custom viewports (`wide`, `mobile`) apply again. (`storybook build` passes; `pnpm test:a11y` 996 pass; Chromatic build 132: one visual change, reviewed and approved.)
 - #366: A ship with visual changes should use one Chromatic build, not two: the local check now runs last, on the commit that is pushed, so CI's build can skip it. (ship-prompt v7; the 2026-12-14 ship built twice, builds 129 and 130; the next ship's CI log confirms the skip.)
 - #367: Chromatic runs when a shared helper that components render through changes (routes, dates, labels), instead of always skipping `apps/web/src/lib/`; helpers no story reaches still skip. (Skip-gate probes: `routes.js` and `formatDate.js` run VRT, `filterModel.js` and the mocked `sanity.js` skip.)
 - #369: CI's Chromatic job builds the design-system package before Storybook, so a fresh checkout no longer fails to build Storybook. (Locally, with `dist/` removed: `storybook build` fails without the new step and completes with it.)
