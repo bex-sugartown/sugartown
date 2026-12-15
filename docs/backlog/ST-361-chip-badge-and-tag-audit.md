@@ -18,7 +18,7 @@ Audit the Chip primitive (`variant="badge"`, `variant="tag"`, and the `href` / `
 
 **Why now.** A 2026-12-14 review of Friedman (2025) against GOV.UK Tag, Atlassian Lozenge/Tag and Carbon Tag found the field agrees that static indicators and interactive controls must look different. Chung (2024) was the reference when the Chip variants were set up (SUG-88); the two sources disagree on what a "tag" is (see Sources), and Pink Moon's naming follows Friedman, not Chung.
 
-**Reference surfaces.** Every page rendering Chip: cards (tags, tools), detail-page metadata, FilterBar, glossary chips (SUG-211), MediaLabel (AI image label, ST-181), List badge rows (ST-269).
+**Reference surfaces.** Every page rendering Chip: cards (tags, tools), detail-page metadata, the archive page's mobile "Filters" trigger (FilterBar's options are checkboxes, not chips), glossary chips (SUG-211), MediaLabel (AI image label, ST-181), List badge rows (ST-269).
 
 ## Sources
 
@@ -73,7 +73,7 @@ The proposed source of truth for every Chip, signed off with the Phase 2 vspec a
 | Display tag | `<span>` | `tag` (no `href`) → same | Neutral mono | None; not focusable | None | No role |
 | Data tag (reading time, file size) | `<span>` | none today → `tag` | Neutral mono | None | None | No role |
 | Link tag | `<a>` | `tag` + `href` → same | Neutral mono **plus resting cue (new, vspec)** | ST-251 | n/a | Link |
-| Filter chip (toggle) | `<button>` | `badge` + `onClick` in FilterStrip, default chip in FilterBar → one filter-chip variant (name in Decision 1) | **Resting cue (new)**; may keep uppercase and dot | ST-251 | ST-251: solid fill, dot carries type | `aria-pressed` |
+| Filter chip (toggle) | `<button>` | `badge` + `onClick` in FilterStrip → one filter-chip variant (name in Decision 1). FilterBar is not in this row: its options are native checkboxes, outside the Chip audit (corrected 2026-12-15) | **Resting cue (new)**; may keep uppercase and dot | ST-251 | ST-251: solid fill, dot carries type | `aria-pressed` |
 | Menu chip (opens a drawer) | `<button>` | default + `aria-expanded` (ST-228) → same | **Resting cue (new)** | ST-251 | n/a | `aria-expanded` |
 | Dismissible filter tag | `<span>` label plus `<button>` | none → only if Decision 3 builds it | Display tag plus a × button | ST-251, on the × button only | n/a | Button named "Remove {label}" |
 | Media label (AI image) | `<button>` when it expands, `<span>` when decorative | badge chassis → same look | Inverse tone | ST-251 | n/a | `aria-expanded`, not `role="img"` |
