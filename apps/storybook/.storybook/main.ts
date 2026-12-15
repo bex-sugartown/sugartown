@@ -21,9 +21,9 @@ const config: StorybookConfig = {
     '../../../apps/web/src/components/**/*.stories.@(js|jsx|ts|tsx)',
     './stories/**/*.stories.@(js|jsx|ts|tsx)',
   ],
-  addons: ['@storybook/addon-docs', '@storybook/addon-a11y', '@storybook/addon-vitest'],
+  addons: [getAbsolutePath('@storybook/addon-docs'), getAbsolutePath('@storybook/addon-a11y'), getAbsolutePath('@storybook/addon-vitest')],
   framework: {
-    name: '@storybook/react-vite',
+    name: getAbsolutePath('@storybook/react-vite'),
     options: {},
   },
   viteFinal: async (viteConfig) => {
@@ -90,6 +90,15 @@ const config: StorybookConfig = {
 
     return viteConfig;
   },
+  storySorts: [{ method: 'alphabetical', order: ['Foundations', 'Components', 'Patterns', 'Regions', 'Pages', '*', 'Docs', ['Welcome', 'Introduction', 'Story Template', 'Component Contracts', 'Contributing'], 'Legacy'] }],
 };
 
 export default config;
+
+/**
+ * This function is used to resolve the absolute path of a package.
+ * It is needed in projects that are set up within a monorepo.
+ */
+function getAbsolutePath(value: string): string {
+  return dirname(fileURLToPath(import.meta.resolve(`${value}/package.json`)));
+}

@@ -77,7 +77,7 @@ export const Accent: Story = {
 export const ResponsiveLabels: Story = {
   name: 'Responsive / Cell labels at 375px',
   args: { variant: 'responsive' },
-  parameters: { viewport: { defaultViewport: 'mobile1' } },
+  globals: { viewport: { value: 'mobile1' } },
   render: (args) => (
     <TableWrap>
       <Table columns={COLUMNS} rows={ROWS} {...args} />

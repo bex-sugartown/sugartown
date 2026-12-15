@@ -101,25 +101,25 @@ export const LeftRail: Story = {
 
 export const MobileAppendix: Story = {
   name: 'Mobile — appendix',
-  parameters: { viewport: { defaultViewport: 'mobile' } },
   render: () => (
     <Sidebar label="More from this page" mobileStyle="appendix" aria-label="Page details">
       <Placeholder label="TOC links" />
       <Placeholder label="Related content" />
     </Sidebar>
   ),
+  globals: { viewport: { value: 'mobile' } },
 };
 
 // ── Mobile strip (nav disclosure) ───────────────────────────
 
 export const MobileStrip: Story = {
   name: 'Mobile — strip',
-  parameters: { viewport: { defaultViewport: 'mobile' } },
   render: () => (
     <Sidebar label="Platform" mobileStyle="strip" side="left" breakpoint="md" aria-label="Platform navigation">
       <Placeholder label="Nav sections" />
     </Sidebar>
   ),
+  globals: { viewport: { value: 'mobile' } },
 };
 
 // ── Snapshot (Chromatic) ─────────────────────────────────────

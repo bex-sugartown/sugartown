@@ -31,8 +31,8 @@ const meta = {
   title: 'Pages/ArchivePage',
   parameters: {
     layout: 'fullscreen',
-    viewport: { defaultViewport: 'wide' },
   },
+  globals: { viewport: { value: 'wide' } },
   decorators: [withRouter],
 };
 export default meta;

@@ -8,6 +8,7 @@ import { createElement } from 'react';
 // Importing it here runs that module before any story does. Seen on Storybook 10.5.7;
 // re-test story -> Docs after each Storybook upgrade and remove this when it no longer fails.
 import { DocsRenderer } from '@storybook/addon-docs';
+import { MINIMAL_VIEWPORTS } from 'storybook/viewport';
 
 // Import design system styles
 import '../../../packages/design-system/src/styles/tokens.css';
@@ -79,7 +80,6 @@ const preview: Preview = {
     theme: {
       name: 'Theme',
       description: 'Global theme for all components',
-      defaultValue: DEFAULT_THEME,
       toolbar: {
         icon: 'circlehollow',
         items: [
@@ -91,6 +91,7 @@ const preview: Preview = {
       },
     },
   },
+  initialGlobals: { theme: DEFAULT_THEME },
   decorators: [withTheme, withStoryLayout],
   parameters: {
     // #362: hand Storybook the eagerly imported renderer instead of its lazy import.
@@ -105,14 +106,10 @@ const preview: Preview = {
         date: /Date$/,
       },
     },
-    options: {
-      storySort: {
-        method: 'alphabetical',
-        order: ['Foundations', 'Components', 'Patterns', 'Regions', 'Pages', '*', 'Docs', ['Welcome', 'Introduction', 'Story Template', 'Component Contracts', 'Contributing'], 'Legacy'],
-      },
-    },
+    // Storybook 11 reads `options`, not `viewports` (#308). MINIMAL_VIEWPORTS keeps `mobile1`, which stories use.
     viewport: {
-      viewports: {
+      options: {
+        ...MINIMAL_VIEWPORTS,
         mobile: {
           name: 'Mobile (≤520px)',
           styles: { width: '390px', height: '844px' },

@@ -25,10 +25,10 @@ const meta = {
   tags: ['autodocs'],
   parameters: {
     layout: 'fullscreen',
-    viewport: { defaultViewport: 'mobile1' },
     chromatic: { viewports: [375] },
     docs: { story: { inline: false, iframeHeight: 200 } },
   },
+  globals: { viewport: { value: 'mobile1' } },
   args: { label: 'Contents', onOpen: () => {} },
 }
 export default meta

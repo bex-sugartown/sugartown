@@ -42,7 +42,8 @@ type Story = StoryObj<typeof ConsentBanner>;
 export const FirstVisit: Story = {};
 
 export const Mobile: Story = {
-  parameters: { viewport: { defaultViewport: 'mobile1' }, chromatic: { viewports: [375], disableSnapshot: false } },
+  globals: { viewport: { value: 'mobile1' } },
+  parameters: { chromatic: { viewports: [375], disableSnapshot: false } },
 };
 
 // #353: the file's one Chromatic snapshot, built from the stories above.
