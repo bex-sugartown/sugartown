@@ -92,7 +92,7 @@ Not applicable, no content piece. Glossary terms Badge, Chip and Tag were publis
 ## Scope
 
 - [ ] Audit table: every `<Chip` caller in `apps/web/src` and `packages/design-system/src` (18 files in apps/web, grep 2026-12-14) classified as status badge / display tag / link tag / filter chip, flagging any whose job and variant disagree — layer: audit
-- [ ] Drift components: chip-shaped components that do not use Chip (VersionBadge, Card status badge, CwvSnapshot rating, SchemaERD deprecated badge, Sitemap noindex badge, Archive filter count), Chips restyled or mis-assigned (SchemaERD kind chip, glossary abbreviation, StatCard `chip` prop), and dead badge CSS. Each is rebuilt on Chip or kept with a reason; list in [#361](https://github.com/bex-sugartown/sugartown/issues/361) §Drift (2026-12-15) — layer: audit, frontend
+- [ ] Drift components: chip-shaped components that do not use Chip (VersionBadge, Card status badge, CwvSnapshot rating, SchemaERD deprecated badge, Sitemap noindex badge, Archive filter count), Chips restyled or mis-assigned (SchemaERD kind chip, glossary abbreviation, StatCard `chip` prop, TaxonomyChips), and dead badge CSS. Each is rebuilt on Chip or kept with a reason; list in [#361](https://github.com/bex-sugartown/sugartown/issues/361) §Drift (2026-12-15) — layer: audit, frontend
 - [ ] Resting-state cue that distinguishes interactive chips from static ones, specified in the vspec — layer: DS CSS
 - [ ] Move FilterStrip's filter items off `variant="badge"` onto the interactive filter-chip job, keeping ST-251's state looks (Decision C1) — layer: frontend
 - [ ] `ChipProps` as a discriminated union so `variant="badge"` cannot take `href` or `onClick`; lands after the FilterStrip move — layer: DS TypeScript
