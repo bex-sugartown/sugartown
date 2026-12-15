@@ -33,6 +33,8 @@ Article thesis surfaced during [SUG-166](https://linear.app/sugartown/issue/SUG-
 
 **New trigger (2026-12-15):** a LinkedIn post by Ed Biden argues headless becomes the norm in 2027 because agents, not interfaces, become the front end, and that product value moves to data, business logic and APIs. A comment in that thread (Tommy Yau) adds the counterpoint: business rules often live in the UI, such as validation and required fields, and an agent calling an API skips them. Sugartown's schema validation, Content Write Gate and Human-Publishes Rule are a worked answer to that.
 
+**Design as data (added 2026-12-15).** The same thesis applies to the design system: value moves from the Figma file and the handoff to tokens, component contracts and rules held as data that people and agents can both read. Section 3 carries this as a design-system case beside the content-model case. Sugartown's evidence: `tokens/source/tokens.json` is the single source and `pnpm tokens:build` generates the CSS; `validate:tokens` and `validate:style-mirror` fail on drift; the local MCP server exposes `sugartown_get_tokens` and `sugartown_get_component`. The contrast case is Bex's experience with legacy developers and designers who could not meet in the middle, where the rules lived in people's heads and in a Figma file. **That account is Bex's to supply**; it stays about the handoff, with no named people or employers. SUG-109 (Figma variables and Code Connect) is marked shipped but its own doc says the body records intent, not outcome, so no code-to-Figma pipeline is claimed until the Figma file is checked.
+
 **Working thesis:** The layer agents will call is the layer I have spent my career building, and I am unemployed at the moment it becomes the valuable part.
 
 **Spine (decided 2026-12-15): in.** Bex's own job search, in her voice.
@@ -62,9 +64,11 @@ Chosen at Phase 0 by the taxonomy pre-flight query (`CLAUDE.md` §Taxonomy pre-f
 
 ## Scope
 
-- [ ] Phase 0: Bex confirms the title and reads the published parts 1 to 4 for overlap, once part 3 and report #1 (2026-12-14) are out — layer: content
+- [ ] Phase 0: Bex confirms the title, reads the published parts 1 to 4 for overlap once part 3 and report #1 (2026-12-14) are out, and supplies her account of the legacy developer and designer handoff for section 3 — layer: content
 - [ ] Verify the claims taken from the LinkedIn post against primary sources via `/st-fact-check` — layer: content
-- [ ] Draft the article as an HTML working draft in `docs/drafts/` via `/st-write-blog`, all four sections — layer: content
+- [ ] Plan the diagrams (below), source each in `docs/diagrams/`, and complete the claim table for each before upload — layer: content
+- [ ] Write the Becky B00p hero prompt via `/st-becky-boop`, contextualised to the thesis — layer: content
+- [ ] Draft the article as an HTML working draft in `docs/drafts/` via `/st-write-blog`, all four sections, with the diagrams and hero in place — layer: content
 - [ ] Taxonomy pre-flight, then create the Sanity draft for final review — layer: content
 - [ ] Red-pen pass via `/st-red-pen` before Bex publishes — layer: content
 
@@ -73,9 +77,23 @@ Chosen at Phase 0 by the taxonomy pre-flight query (`CLAUDE.md` §Taxonomy pre-f
 | Phase | What ships at the end | Gate | Done |
 |---|---|---|---|
 | 0 | Title confirmed; series overlap checked against published parts | Bex sign-off | [ ] |
-| 1 | Claims verified, article drafted, Sanity draft created, red-pen done | none | [ ] |
+| 1 | Claims verified, diagrams sourced and red-penned, hero prompt written, article drafted, Sanity draft created, red-pen done | none | [ ] |
 
-Every Scope item above is covered by Phase 0 (item 1) or Phase 1 (items 2 to 5).
+Scope-to-phase mapping: Phase 0 covers item 1. Phase 1 covers items 2 to 7.
+
+## Show, don't tell: diagrams and hero
+
+The article illustrates where Bex has been and where she is going. Aspirational content is allowed. Each diagram labels what is current and what is roadmap; a roadmap element is never drawn as current state (`CLAUDE.md` §Technical diagram red-pen gate).
+
+| Diagram | Shows | Current or roadmap | Evidence to name in the claim table |
+|---|---|---|---|
+| A. Where I've been | The UI-first path: the person clicks through the portal and the application goes in | Current | Career Engineering parts 1 and 2 figures, by their own source |
+| B. Where I'm going | Agents calling a governed content layer instead of a UI: Sanity content model, validation, Content Write Gate, Human-Publishes Rule, read-only cited answers; and the design system as data: `tokens.json` to `tokens.css`, the MCP token and component tools, drift validators | Mixed. Existing gates and token pipeline are `convention` or `enforced-by-code`; cited answers are `roadmap`, drawn dashed and tagged; any Figma-to-code link is `roadmap` until checked | Schema files, the gate sections of `CLAUDE.md`, `tokens/source/tokens.json`, `pnpm tokens:build`, `packages/mcp-server/src/tools/`, `validate:tokens`, `validate:style-mirror`; ST-194, ST-196 and SUG-109 as roadmap |
+| C. The business-rules gap (optional) | Rules that live in the UI and are skipped by an agent calling the API, against the same rules held in the schema | Current | The schema validation that exists, by file |
+
+Each diagram's source is committed to `docs/diagrams/` before upload, and `pnpm validate:diagram-assets` runs after. A diagram with a blank Evidence cell is cut. Every diagram needs alt text and a caption that restate its claims, and those count as claim-table rows (`pnpm validate:content` check M covers alt and captions).
+
+**Hero:** one Becky B00p image. `/st-becky-boop` writes the prompt; Bex generates the image. It follows `docs/conventions/image-naming-convention.md` (`article-` prefix, `.webp`) and the repo's AI-image stamping and labelling rules, so confirm those before upload.
 
 **Dependency:** publishes after ST-242 (part 4, proposed 2027-01-05). If part 4's report #1 numbers are weak, section 4's plan says so rather than skipping them.
 
@@ -86,6 +104,7 @@ Every Scope item above is covered by Phase 0 (item 1) or Phase 1 (items 2 to 5).
 | Salesforce launched "Headless 360" in April | Ed Biden's post | Unverified |
 | Anthropic teams tag Claude in Slack for data analysis and support tickets | Ed Biden's post | Unverified, one person's account |
 | Under 0.5% of European ecommerce is optimised for agent experience | Comment on the post | Unverified, do not use |
+| Design-system tooling is rapidly turning design into data | Bex, industry observation | Needs one or two named, checkable examples (a tool feature or published token spec) before it is written |
 
 ## Non-Goals
 
@@ -101,6 +120,8 @@ Every Scope item above is covered by Phase 0 (item 1) or Phase 1 (items 2 to 5).
 - [ ] Every figure or status claim in the article names the check or source behind it, and none of the three claims above appears without a primary source
 - [ ] The article passes `/st-red-pen` and the anti-slop checks in `docs/brand/brand-voice-guide.md` (no em dashes, no filler transitions, no banned vocabulary)
 - [ ] Section 4 states each theory and its test, and claims no results
+- [ ] Diagrams A and B exist with committed sources and claim tables, and every roadmap element is labelled as roadmap
+- [ ] A Becky B00p hero prompt exists, and the uploaded image follows the naming convention and carries alt text
 - [ ] A Sanity draft exists with taxonomy chosen from existing documents, and `pnpm validate:content` passes
 - [ ] SUG-169 carries a pointer saying it is folded into this epic
 
