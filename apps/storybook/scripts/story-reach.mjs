@@ -43,7 +43,9 @@ const MOCKS = [
 const storybookMocks = {
   name: 'storybook-mocks',
   setup(build) {
-    build.onResolve({ filter: /(lib\/sanity|lib\/contentState|generated\/stats\.json)/ }, (args) => {
+    // Matches bare and relative forms, as main.ts does: './sanity' from inside lib/ resolves to
+    // lib/sanity too (#367). A path that resolves anywhere else falls through.
+    build.onResolve({ filter: /(^|\/)(sanity|contentState)(\.js)?$|stats\.json$/ }, (args) => {
       const abs = args.path.startsWith('.') ? resolve(args.resolveDir, args.path) : args.path
       const hit = MOCKS.find(([re]) => re.test(abs))
       return hit ? { path: resolve(mocks, hit[1]) } : undefined

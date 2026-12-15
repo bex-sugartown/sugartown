@@ -12,12 +12,13 @@
 #   apps/contentful-poc/ Next.js POC app
 #   docs/                markdown documentation
 #   .claude/             Claude Code session files
-#   apps/web/src/lib/    GROQ queries, hooks, utilities
 #   apps/web/src/generated/  CI-produced stats files
 #   apps/web/scripts/    build scripts
 #
 # Then a script file (.js .jsx .ts .tsx) that no story imports, directly or through what it
 # imports, is non-visual too: scripts/story-reach.mjs traces the story import graph (#353).
+# apps/web/src/lib/ goes through the trace like any other folder: components render through
+# its helpers (routes, dates, labels), so a blanket skip missed real changes (#367).
 # A page component such as GovernancePage.jsx is skipped that way, while page CSS a story
 # imports is not. If the trace fails, every path-filtered file counts as visual.
 
@@ -87,7 +88,7 @@ if [ -z "$CHANGED" ]; then
 fi
 
 VISUAL=$(printf '%s\n' "$CHANGED" | grep -Ev \
-  '^apps/studio/|^apps/contentful-poc/|^docs/|^\.claude/|^apps/web/src/lib/|^apps/web/src/generated/|^apps/web/scripts/|\.md$')
+  '^apps/studio/|^apps/contentful-poc/|^docs/|^\.claude/|^apps/web/src/generated/|^apps/web/scripts/|\.md$')
 
 if [ -n "$VISUAL" ]; then
   # Resolve the script next to this file, so the gate works from any working directory.
