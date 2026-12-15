@@ -43,13 +43,14 @@ Not applicable, no content piece.
 - [ ] **S3 Sidebar test runner** — layer: Storybook config. Run tests from the Storybook 11 sidebar (Run tests, with Accessibility and Coverage toggles) on `storybook dev`. Record whether it honours both theme projects. Fix the config if it does not, or document the limit in `.claude/rules/storybook.md` (Rule File Write Gate).
 - [ ] **S4 HTML coverage report** — layer: tooling. Add an `html` reporter alongside `json-summary` in `vitest.config.ts`, keep `scripts/coverage-summary.mjs` working, and gitignore the output.
 - [ ] **S5 Visual Tests addon decision** — layer: Storybook config. Weigh `@chromatic-com/storybook` against the free plan: what one local run costs in snapshots, whether TurboSnap limits it, and what stops accidental runs. Install it with a guard, or decline it with the reason recorded in `docs/conventions/chromatic-conventions.md` (Rule File Write Gate).
+- [ ] **S6 Control types audit** — layer: Storybook stories. Classify every explicit `text` and `object` control (63 and 18 on 2026-12-15, `grep -ohE "control: *(\{ *type: *)?'[a-z-]+'"` across `*.stories.*`), plus the inferred controls on untyped `.jsx` components. Each is kept with a reason, or changed: a fixed value set becomes `select`/`radio`, a flag becomes `boolean`, a colour becomes `color`, a date becomes `date`, and an object with a few settings that matter is split into separate story args mapped in the story's `render`. Known cases: Swatch `color`, MetadataCard `publishedAt`, Preheader `backgroundColor` inside `preheader`, and the object props on Card, MetadataCard, Header, ContentCard, CardBuilderSection and FilterBar. The classification table goes in this doc before any edit (`.claude/rules/epics.md` item 5).
 
 ## Phases
 
 | Phase | Scope | Ships | Gate |
 |---|---|---|---|
 | 1 | S4, S3 | HTML coverage report; sidebar test runner verified or documented | none |
-| 2 | S1 | Controls on every story file that has props | none |
+| 2 | S1, S6 | Controls on every story file that has props, each of the right type | none |
 | 3 | S2 | One viewport source | Chromatic build approved (Tier 1), only if a capture width changes |
 | 4 | S5 | Visual Tests addon installed or declined | Rule File Write Gate if `chromatic-conventions.md` changes |
 
@@ -60,6 +61,7 @@ Not applicable, no content piece.
 - [ ] S3: a Run tests click in `storybook dev` passes on both themes, or the limit is written in `.claude/rules/storybook.md` with the diff approved.
 - [ ] S4: `pnpm --filter storybook test:coverage` writes `apps/storybook/coverage/index.html`, `coverage-summary.mjs` still prints its table, and `git status` stays clean after a run.
 - [ ] S5: either `@chromatic-com/storybook` is in `apps/storybook/package.json` with a guard that a test shows working, or `chromatic-conventions.md` records the decline and why.
+- [ ] S6: a table in this doc lists every `text` and `object` control and each inferred `.jsx` control that was reviewed, marked "kept, with the reason" or "changed to X". A Controls panel check in `storybook dev` on one changed story per kind. `pnpm test:a11y` passes with the same file count.
 - [ ] No snapshotted story changes look unless a Chromatic build is approved by Bex.
 
 ## Human QA Walkthrough — example local pages
@@ -85,7 +87,8 @@ Not applicable — no shared CSS, token, or multi-page component changes. Every 
 ## Non-Goals
 
 - Marking guide items complete or removing the Guide from the sidebar. It is per-browser UI state, not repo state.
-- New stories for components that have none. #353 covered coverage of components; this epic only adds Controls to existing stories.
+- New stories for components that have none. #353 covered coverage of components; this epic only adds or corrects Controls on existing stories.
+- Component prop API changes. S6 changes how a story exposes a prop, never the prop itself; a prop that should be an enum in the component goes to its own issue.
 - Raising the snapshot budget. The 100-per-build ceiling from #353 stands (CLAUDE.md §Building a mechanism, rule 2).
 - Storybook's agent skills. That is #372.
 
