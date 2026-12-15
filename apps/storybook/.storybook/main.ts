@@ -2,10 +2,10 @@ import type { StorybookConfig } from '@storybook/react-vite';
 import { createRequire } from 'module';
 import { dirname, resolve } from 'path';
 import { fileURLToPath } from 'url';
+import { mockFor } from './mockRedirects.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
-const mocks = resolve(__dirname, './mocks');
 
 // Pin React to apps/web's copy so every workspace package in the preview shares one
 // React instance. apps/storybook also depends on React 19 (#237): this alias alone did not stop 18.3.1 being served.
@@ -73,25 +73,8 @@ const config: StorybookConfig = {
       name: 'storybook-mock-sanity',
       enforce: 'pre',
       resolveId(source, importer) {
-        const isSanity = (s: string) =>
-          s.endsWith('/lib/sanity') || s.endsWith('/lib/sanity.js');
-        const isContentState = (s: string) =>
-          s.endsWith('/lib/contentState') || s.endsWith('/lib/contentState.js');
-        const isStats = (s: string) =>
-          s.endsWith('/generated/stats.json');
-
-        if (isSanity(source)) return resolve(mocks, 'sanity.js');
-        if (isContentState(source)) return resolve(mocks, 'contentState.js');
-        if (isStats(source)) return resolve(mocks, 'stats.json');
-
-        // Catch relative imports (e.g. './sanity' from lib/useSanityDoc.js)
-        if (importer) {
-          const abs = resolve(dirname(importer), source);
-          if (isSanity(abs)) return resolve(mocks, 'sanity.js');
-          if (isContentState(abs)) return resolve(mocks, 'contentState.js');
-          if (isStats(abs)) return resolve(mocks, 'stats.json');
-        }
-        return null;
+        // One list, shared with the Chromatic skip gate's trace (scripts/story-reach.mjs, #367).
+        return mockFor(source, importer ? dirname(importer) : undefined);
       },
     });
 

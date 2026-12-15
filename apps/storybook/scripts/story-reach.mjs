@@ -24,6 +24,7 @@ import { execFileSync } from 'node:child_process'
 import { resolve, dirname, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { readFileSync } from 'node:fs'
+import { mockFor } from '../.storybook/mockRedirects.mjs'
 
 const appDir = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const repoRoot = resolve(appDir, '../..')
@@ -32,23 +33,14 @@ const esbuild = createRequire(require.resolve('vite'))('esbuild')
 
 const SCRIPT = /\.(m|c)?(j|t)sx?$/
 
-// The same three redirects .storybook/main.ts makes (storybook-mock-sanity), so the trace follows
-// the modules Storybook actually loads. Keep the two lists in step.
-const mocks = resolve(appDir, '.storybook/mocks')
-const MOCKS = [
-  [/\/lib\/sanity(\.js)?$/, 'sanity.js'],
-  [/\/lib\/contentState(\.js)?$/, 'contentState.js'],
-  [/\/generated\/stats\.json$/, 'stats.json'],
-]
+// The same redirects .storybook/main.ts makes, from the same list, so the trace follows the
+// modules Storybook actually loads (#367).
 const storybookMocks = {
   name: 'storybook-mocks',
   setup(build) {
-    // Matches bare and relative forms, as main.ts does: './sanity' from inside lib/ resolves to
-    // lib/sanity too (#367). A path that resolves anywhere else falls through.
-    build.onResolve({ filter: /(^|\/)(sanity|contentState)(\.js)?$|stats\.json$/ }, (args) => {
-      const abs = args.path.startsWith('.') ? resolve(args.resolveDir, args.path) : args.path
-      const hit = MOCKS.find(([re]) => re.test(abs))
-      return hit ? { path: resolve(mocks, hit[1]) } : undefined
+    build.onResolve({ filter: /.*/ }, (args) => {
+      const path = mockFor(args.path, args.resolveDir || undefined)
+      return path ? { path } : undefined
     })
   },
 }
