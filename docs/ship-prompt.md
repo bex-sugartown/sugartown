@@ -1,12 +1,19 @@
 # PROMPT — Sugartown Ship
-**Version:** v6 (2026-12-13)
-**Supersedes:** v5 (2026-11-06); v5 superseded v4 (2026-11-06); v4 superseded v3 (2026-09-05); v3 superseded v2 (2026-08-19), consolidated from `/eod` and `/mini-release` under SUG-100 Phase 3b
+**Version:** v7 (2026-12-15)
+**Supersedes:** v6 (2026-12-13); v5 (2026-11-06); v5 superseded v4 (2026-11-06); v4 superseded v3 (2026-09-05); v3 superseded v2 (2026-08-19), consolidated from `/eod` and `/mini-release` under SUG-100 Phase 3b
+
+> **v6 → v7 changes (issue #366):**
+> - The Chromatic pre-flight moves from step 2 to step 2d, after the content check and the code
+>   review. Step 2c always adds a commit, so a build made before it was never on the pushed
+>   commit, and CI's Chromatic job built the whole batch a second time.
+> - Step 3 confirms HEAD is still the commit step 2d built. Step 5 reads CI's Chromatic job to
+>   confirm it skipped the rebuild.
 
 > **v5 → v6 changes (issue #358):**
 > - Step 7: `/st-release` now has one gate, its RELEASE REVIEW, not five.
 > - Step 8: the GitHub Release publishes without asking once CI concludes `success`. Its body is
 >   the CHANGELOG section approved at the release review, extracted verbatim (Bex, 2026-12-13).
->   Chromatic (step 2) and push (step 3) are unchanged and stay Tier 1.
+>   Chromatic (step 2, now 2d) and push (step 3) are unchanged and stay Tier 1.
 
 > **v4 → v5 changes (issue #191):**
 > - New PHASE 3 step 9 and a Phase 4 line run `pnpm check:release`. A run whose check exits 1 is
@@ -167,24 +174,6 @@ After delivering the briefing, propose actions in this order:
        - "Needs edits"
      ```
 
-2. **Chromatic VRT pre-flight** (if any unpushed commit changes what a story renders)
-   - Detect: `CHROMATIC_DRY_RUN=1 pnpm --filter storybook chromatic`. It runs the same skip gate as CI (`apps/storybook/scripts/chromatic.sh`) against `origin/main` and calls nothing. "All changed files are non-visual" means skip this step and record `skipped — no visual surfaces`; "would run VRT" means run Chromatic. A changed script file counts only if a story imports it, so a page-only change skips (#353).
-   - Run: `pnpm --filter storybook chromatic --exit-zero-on-changes`
-   - If Chromatic reports **no changes**: proceed to push.
-   - If Chromatic reports **visual changes**: print the Chromatic review URL, then ask via `AskUserQuestion`:
-     ```
-     Question: "Chromatic detected visual diffs — approved?"
-     Options:
-       - "Approved — continue to push"
-       - "Skip Chromatic — push anyway"
-       - "Stop — let me review the diffs first"
-     ```
-     Do NOT push until "Approved — continue to push" or "Skip Chromatic — push anyway" is selected.
-   - If Chromatic fails or is misconfigured: note it, then ask via `AskUserQuestion` (options: "Push anyway" / "Stop — let me investigate").
-   - This catches drift accumulated across everything `Done` since the last ship, regardless of
-     how many epics that covers (CLAUDE.md §Epic close-out sequence step 4, SUG-100 S3). This is
-     the one Chromatic check — there is no separate mid-epic path anymore; `/mini-release` retired.
-
 2b. **Content check** (always, before the push; #284)
    - Run `pnpm validate:content` and read the output.
    - Exit 0: triage the warnings, then proceed to push. Group them by check (the headings in the
@@ -222,7 +211,32 @@ After delivering the briefing, propose actions in this order:
    - Report the counts and any declined findings in Phase 4.
    - Then run `pnpm check:reviewed origin/main..HEAD`. It must exit 0 before the push.
 
+2d. **Chromatic VRT pre-flight** (if any unpushed commit changes what a story renders)
+   - **Runs last before the push**, after 2b and 2c, because both can add commits. Chromatic
+     skips a build of a commit it has already built, so a build on the exact commit that is pushed
+     makes CI's Chromatic job skip instead of building the batch again (#366).
+   - Detect: `CHROMATIC_DRY_RUN=1 pnpm --filter storybook chromatic`. It runs the same skip gate as CI (`apps/storybook/scripts/chromatic.sh`) against `origin/main` and calls nothing. "All changed files are non-visual" means skip this step and record `skipped — no visual surfaces`; "would run VRT" means run Chromatic. A changed script file counts only if a story imports it, so a page-only change skips (#353).
+   - Run: `pnpm --filter storybook chromatic --exit-zero-on-changes`. Record the commit it built:
+     `git rev-parse --short HEAD`.
+   - If Chromatic reports **no changes**: proceed to push.
+   - If Chromatic reports **visual changes**: print the Chromatic review URL, then ask via `AskUserQuestion`:
+     ```
+     Question: "Chromatic detected visual diffs — approved?"
+     Options:
+       - "Approved — continue to push"
+       - "Skip Chromatic — push anyway"
+       - "Stop — let me review the diffs first"
+     ```
+     Do NOT push until "Approved — continue to push" or "Skip Chromatic — push anyway" is selected.
+   - If Chromatic fails or is misconfigured: note it, then ask via `AskUserQuestion` (options: "Push anyway" / "Stop — let me investigate").
+   - This catches drift accumulated across everything `Done` since the last ship, regardless of
+     how many epics that covers (CLAUDE.md §Epic close-out sequence step 4, SUG-100 S3). This is
+     the one Chromatic check — there is no separate mid-epic path anymore; `/mini-release` retired.
+
 3. **Push to origin** (single push for all accumulated commits)
+   - If step 2d ran Chromatic, confirm `git rev-parse --short HEAD` still matches the commit it
+     recorded. If anything was committed since, rerun step 2d first: CI would otherwise build the
+     batch again.
    - Show: "This will push N commits to origin/main, triggering 1 Netlify deploy"
    - List the commits that will be pushed. If any is a `docs: release vX.Y.0` commit from a prior
      `/st-release` run, say so explicitly — its annotated tag rides along with this push too.
@@ -257,6 +271,12 @@ After delivering the briefing, propose actions in this order:
    gh run view <databaseId> --log-failed
    ```
    - Report the run ID and its conclusion in Phase 4.
+   - If step 2d ran Chromatic, read CI's Chromatic job and report which line it shows:
+   ```bash
+   gh run view <databaseId> --log | grep 'Chromatic VRT' | grep -iE 'rebuild|already|Build [0-9]+ initialized'
+   ```
+     A skip means one build for this ship. `Build N initialized` means CI built again: report it
+     in Phase 4 as a second build, and comment the log line on #366.
    - **This is CLAUDE.md close-out step 1b's CI half** (SUG-100 S1) — the local `pnpm test:smoke`
      half already ran when each epic reached `Done`; this is what confirms it on the real pipeline.
 
@@ -426,7 +446,7 @@ Ship complete.
 
 Branch: [current branch]
 Commits pushed: [count or "none"]
-Chromatic: [no changes / N changes (approved | overridden) / skipped — no visual surfaces / not run]
+Chromatic (step 2d): [no changes / N changes (approved | overridden) / skipped — no visual surfaces / not run]; CI: [skipped the rebuild / built again, build N / skipped — no visual surfaces]
 Code review (step 2c): [found N, fixed N, declined N: each declined finding with its reason]
 Content check (step 2b): [N errors, N warnings; per check: fixed N / #N / declined: reason]
 Netlify deploy: [triggered / not needed]
