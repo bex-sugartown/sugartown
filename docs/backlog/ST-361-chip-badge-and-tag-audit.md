@@ -114,6 +114,7 @@ Not applicable, no content piece. Glossary terms Badge, Chip and Tag were publis
 | Scope item | Phase |
 |---|---|
 | Audit table of Chip callers | 1 |
+| Drift components outside Chip | 1 (classify), 3 (rebuild or keep with reason) |
 | Resting-state cue | 2 (spec), 3 (build) |
 | FilterStrip off `variant="badge"` | 2 (decide), 3 (build) |
 | `ChipProps` discriminated union | 3 |
