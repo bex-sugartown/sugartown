@@ -58,24 +58,20 @@ addons.setConfig({
 });
 
 // Dotted separator above the Docs root group.
-// Storybook's Emotion aggressively resets border/position on sidebar nodes,
-// so we insert a real DOM element as a visual separator instead.
-function injectDocsSeparator() {
-  const roots = document.querySelectorAll('[data-nodetype="root"]');
-  if (roots.length < 2) return false;
-  const docsRoot = roots[roots.length - 1];
-  if (docsRoot.previousElementSibling?.classList.contains('st-docs-sep')) return true;
-  const sep = document.createElement('hr');
-  sep.className = 'st-docs-sep';
-  Object.assign(sep.style, {
-    border: 'none',
-    borderTop: '1px dotted rgba(255, 255, 255, 0.15)',
-    margin: '12px 20px 4px',
-  });
-  docsRoot.parentElement?.insertBefore(sep, docsRoot);
-  return true;
-}
-
-// Retry until sidebar renders (Storybook loads sidebar async)
-const iv = setInterval(() => { if (injectDocsSeparator()) clearInterval(iv); }, 500);
-setTimeout(() => clearInterval(iv), 10000);
+// Storybook 11 virtualises the sidebar: only rows in view exist, each absolutely positioned, so
+// inserting a DOM element (the 10.x approach) landed on whichever root was last in view (#308).
+// A stylesheet rule on the Docs row itself follows it wherever it is rendered.
+const docsSeparator = document.createElement('style');
+docsSeparator.textContent = `
+  [data-nodetype="root"][data-item-id="docs"] { position: relative !important; }
+  [data-nodetype="root"][data-item-id="docs"]::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 20px;
+    right: 20px;
+    border-top: 1px dotted rgba(255, 255, 255, 0.15);
+    pointer-events: none;
+  }
+`;
+document.head.appendChild(docsSeparator);
