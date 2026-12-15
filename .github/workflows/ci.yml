@@ -218,6 +218,13 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # Chromatic calls `storybook build` directly, not through Turbo, so the storybook:build
+      # task's ^build dependency never runs. The stories import @sugartown/design-system, whose
+      # entry is its built dist/, and a fresh checkout has none (#369; the a11y job above has
+      # the same constraint). Build it first.
+      - name: Build design system
+        run: pnpm turbo run build --filter=@sugartown/design-system
+
       - name: Run Chromatic
         run: pnpm --filter storybook chromatic --exit-zero-on-changes
         env:
