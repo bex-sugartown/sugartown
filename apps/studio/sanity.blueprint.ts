@@ -1,5 +1,6 @@
 import {defineBlueprint, defineDocumentFunction} from '@sanity/blueprints'
 import {TIMESTAMPED_TYPES} from './plugins/timestampedTypes'
+import routePrefixes from './functions/redirect-drafter/route-prefixes.json'
 
 /**
  * ST-204: Sanity Functions for this project. Deployed with `npx sanity blueprints deploy` from apps/studio
@@ -28,6 +29,15 @@ const STAMP_FILTER = [
 
 // The types that carry updatedAt: one list, shared with plugins/autoTimestamps.ts.
 const UPDATED_AT_FILTER = `_type in [${TIMESTAMPED_TYPES.map((t) => `"${t}"`).join(', ')}]`
+
+// #341: a published, routed document whose slug changed. Types come from the Function's own
+// prefix table, which its test pins to apps/web/src/lib/routes.js. Drafts are excluded: the
+// redirect is owed when the live URL changes, which is when the draft is published.
+const SLUG_CHANGE_FILTER = [
+  `_type in [${Object.keys(routePrefixes).map((t) => `"${t}"`).join(', ')}]`,
+  `!(_id in path("drafts.**"))`,
+  `delta::changedAny(slug.current)`,
+].join(' && ')
 
 export default defineBlueprint({
   resources: [
@@ -59,7 +69,20 @@ export default defineBlueprint({
         resource: {type: 'dataset', id: 'poalmzla.production'},
       },
     }),
+    // #341: draft a 301 redirect when a published document's slug changes. Never publishes.
+    defineDocumentFunction({
+      name: 'redirect-drafter',
+      src: 'functions/redirect-drafter',
+      timeout: 30,
+      memory: 1,
+      event: {
+        on: ['update'],
+        filter: SLUG_CHANGE_FILTER,
+        projection: '{_id, _type, "oldSlug": before().slug.current, "newSlug": after().slug.current}',
+        resource: {type: 'dataset', id: 'poalmzla.production'},
+      },
+    }),
   ],
 })
 
-export {STAMP_FILTER, UPDATED_AT_FILTER}
+export {STAMP_FILTER, UPDATED_AT_FILTER, SLUG_CHANGE_FILTER}

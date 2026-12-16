@@ -11,6 +11,10 @@
  * app.html is the plain SPA shell; index.html carries the homepage's build-time data and is
  * served only at / (build-page-snapshots.mjs, #235).
  *
+ * Rebuild trigger: publishing a redirect document fires a Sanity webhook to a Netlify build hook
+ * (#341), so a new rule goes live without a code deploy. The slug-change Function
+ * (apps/studio/functions/redirect-drafter) drafts the redirect; a human publishes it.
+ *
  * Usage:
  *   pnpm --filter web build:redirects
  *

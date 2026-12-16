@@ -1,0 +1,14 @@
+{
+  "name": "@sugartown/redirect-drafter",
+  "private": true,
+  "type": "module",
+  "description": "#341: Sanity Function that drafts a 301 redirect when a published document's slug changes",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@sanity/client": "^7.14.1",
+    "@sanity/functions": "1.11.1"
+  }
+}
