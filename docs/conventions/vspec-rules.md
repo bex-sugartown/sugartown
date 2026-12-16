@@ -52,6 +52,8 @@ The template has eleven sections, in this order. A section that does not apply k
 
 **Measure every text pair in both themes, and name the command.** Text needs 4.5:1, non-text 3:1. Record the date measured.
 
+**Large text needs 3:1.** Large text is 24px or more, or 18.66px or more at bold (700) weight, the WCAG 2.2 1.4.3 definition. Set `"min": 3` on that pair in the sidecar and say "large text" in the pair's name. Everything smaller needs 4.5:1. (#231: brand-pink h2, 28px bold, is 3.47:1 in light.)
+
 - `pnpm validate:contrast` checks token pairs across the themes. It does not check a pair the vspec composes itself, so it does not replace the browser script below.
 - The dark theme's surfaces are translucent (`--st-color-bg-surface` is a white wash), so a measurement must composite every ancestor background over white before comparing.
 
@@ -78,7 +80,7 @@ Run the script in the browser console on the served vspec (serve the repo root w
 
 **Declare the pairs in a sidecar and let the script measure them.** Write `ST-{N}-{slug}.contrast.json` beside the vspec (fields are in the header of `apps/web/scripts/validate-vspec-contrast.js`) and run `pnpm --filter web validate:vspec-contrast`. It composes backgrounds from the element up to the prototype frame, over the theme canvas, because the frame's own wash is not on the live page (ST-252: a hand measurement on the frame gave 4.45:1 for a link that is 5.13:1 live). It runs on commit when a sidecar is staged.
 
-A text pair under 4.5:1 is fixed before sign-off, not noted. (ST-202: pass and fail words in the signal colours measured 3.54 and 3.20 in light; the words moved to default text colour and the signal colour to a border.)
+A text pair under its minimum is fixed before sign-off, not noted. (ST-202: pass and fail words in the signal colours measured 3.54 and 3.20 in light; the words moved to default text colour and the signal colour to a border.)
 
 ## Decisions answered
 

@@ -12,6 +12,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #231: The vspec contrast rule now allows 3:1 for large text (24px, or 18.66px bold, and up), so brand-pink h2 headings (3.47:1 in light) meet it; everything smaller stays at 4.5:1. (Measured 2026-11-15 with the browser script in `docs/conventions/vspec-rules.md` §Contrast.)
 - #379: Link hover colour in dark mode (and the mobile nav hover) now passes AA contrast; `validate:contrast` checks it. (`pnpm validate:contrast` 154 pairs, 0 below; storybook a11y 996 pass.)
 - #168: The three "GitHub" board links on `/platform/governance` now point at the public open-issues list, because the project board is private and returned 404 to visitors. (`curl` of the new URL returns 200; `gh project view 1` reports `public: false`; `pnpm validate:urls` clean; the live link check re-runs after deploy.)
 - #364, #352: Pink link text in the mobile nav active item, glossary popovers and trust report now uses the link token and passes AA contrast; `/platform/cms`, `/design-system` and `/monorepo` headings go h1 → h2 with no skipped level. (`pnpm validate:contrast` 146 pairs, 0 below; `pnpm --filter storybook test:a11y` 996 pass with the todo flags removed; heading outline read in browser.)
