@@ -1,0 +1,14 @@
+{
+  "name": "@sugartown/stamp-updated-at",
+  "private": true,
+  "type": "module",
+  "description": "#345: Sanity Function that sets updatedAt when a document is published by any route",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@sanity/client": "^7.14.1",
+    "@sanity/functions": "1.11.1"
+  }
+}

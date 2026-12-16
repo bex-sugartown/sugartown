@@ -25,6 +25,9 @@ const STAMP_FILTER = [
   ].join(' || ')})`,
 ].join(' && ')
 
+// The four types that carry updatedAt (the same set as plugins/autoTimestamps.ts).
+const UPDATED_AT_FILTER = `_type in ["node", "article", "caseStudy", "page"]`
+
 export default defineBlueprint({
   resources: [
     defineDocumentFunction({
@@ -41,7 +44,21 @@ export default defineBlueprint({
         resource: {type: 'dataset', id: 'poalmzla.production'},
       },
     }),
+    // #345: updatedAt follows the last publish however it happened. A patch is an update, not a
+    // publish, so the Function's own write does not trigger it again.
+    defineDocumentFunction({
+      name: 'stamp-updated-at',
+      src: 'functions/stamp-updated-at',
+      timeout: 30,
+      memory: 1,
+      event: {
+        on: ['publish'],
+        filter: UPDATED_AT_FILTER,
+        projection: '{_id}',
+        resource: {type: 'dataset', id: 'poalmzla.production'},
+      },
+    }),
   ],
 })
 
-export {STAMP_FILTER}
+export {STAMP_FILTER, UPDATED_AT_FILTER}

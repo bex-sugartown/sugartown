@@ -1,0 +1,29 @@
+/**
+ * #345: set updatedAt on the published document whenever a timestamped type is published, by any
+ * route (Studio, the Sanity MCP publish_documents tool, @sanity/client scripts).
+ *
+ * Trigger (sanity.blueprint.ts): the `publish` event for node, article, caseStudy and page.
+ * It writes only `updatedAt`, and only to the published document. A patch is an update, not a
+ * publish, so it does not re-trigger this Function. It never publishes and never writes a draft.
+ * Studio's own Publish action also stamps updatedAt on the draft (autoTimestamps.ts); this
+ * overwrites it a moment later with the same meaning, so Studio behaviour is unchanged.
+ */
+import {createClient} from '@sanity/client'
+import {documentEventHandler} from '@sanity/functions'
+
+const API_VERSION = '2025-05-01'
+
+export const publishedId = (id) => String(id).replace(/^drafts\./, '')
+
+/** Patch updatedAt onto the published document. `client` needs patch(id).set().commit(). */
+export async function stampUpdatedAt(client, id, now = new Date().toISOString()) {
+  const target = publishedId(id)
+  await client.patch(target).set({updatedAt: now}).commit()
+  return {id: target, updatedAt: now}
+}
+
+export const handler = documentEventHandler(async ({context, event}) => {
+  const client = createClient({...context.clientOptions, apiVersion: API_VERSION})
+  const result = await stampUpdatedAt(client, event.data._id)
+  console.log(`stamped updatedAt ${result.updatedAt} on ${result.id}`)
+})
