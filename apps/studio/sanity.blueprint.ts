@@ -1,6 +1,6 @@
 import {defineBlueprint, defineDocumentFunction} from '@sanity/blueprints'
-import {TIMESTAMPED_TYPES} from './plugins/timestampedTypes'
-import routePrefixes from './functions/redirect-drafter/route-prefixes.json'
+import TIMESTAMPED_TYPES from './plugins/timestamped-types.json' with {type: 'json'}
+import routePrefixes from './functions/redirect-drafter/route-prefixes.json' with {type: 'json'}
 
 /**
  * ST-204: Sanity Functions for this project. Deployed with `npx sanity blueprints deploy` from apps/studio

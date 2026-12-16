@@ -16,7 +16,7 @@
 
 import {definePlugin, useDocumentOperation, type DocumentActionComponent, type DocumentActionProps} from 'sanity'
 
-import {TIMESTAMPED_TYPES as TYPES} from './timestampedTypes'
+import TYPES from './timestamped-types.json' with {type: 'json'}
 
 const TIMESTAMPED_TYPES = new Set<string>(TYPES)
 

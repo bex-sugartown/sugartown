@@ -233,3 +233,31 @@ jobs:
           # base sees no changes and skips every time (#324). Diff against what the push
           # replaced instead. Empty on pull_request, where origin/main is the right base.
           CHROMATIC_DIFF_BASE: ${{ github.event_name == 'push' && github.event.before || '' }}
+
+  # #375: node --test for each Studio Function. Its own job on Node 24, the version Sanity runs
+  # Functions on, because stamp-core.test.js imports sanity.blueprint.ts and Node 20 cannot load
+  # TypeScript. redirect-drafter's test also pins its route table to apps/web/src/lib/routes.js,
+  # so a routed type added there fails here.
+  studio-functions:
+    name: Studio Function tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v3
+        with:
+          version: 9.1.0
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Studio Function tests
+        run: pnpm test:studio-functions
