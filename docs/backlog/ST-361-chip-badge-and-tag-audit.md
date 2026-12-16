@@ -170,3 +170,16 @@ Not applicable, no content piece. Glossary terms Badge, Chip and Tag were publis
 - **Amends:** [ST-251](../shipped/ST-251-ds-interaction-state-contract.md), interaction state contract (shipped 2026-11-24)
 - **Absorbs:** [#253](https://github.com/bex-sugartown/sugartown/issues/253), glossary category chips show no selected state
 - **Epic template:** `docs/epic-template.md` — complete Doc Type Coverage, Query Layer Checklist, Schema Enum Audit, and Files to Modify at activation time
+
+## Folded-in issues (2026-12-16)
+
+Both were chip-only fixes in the same Chip surface this audit covers, so they ship as part of it, not as separate issues.
+
+| Was | Fix to include | Acceptance |
+|---|---|---|
+| #253 Glossary category chips show no selected state | `GlossaryArchivePage.jsx` (about line 115): pass `isActive` to the dot chips and drop `featured`, which has had no effect since ST-150. | The active category chip on /glossary shows the selected look and `aria-pressed="true"`, the others do not. `pnpm exec playwright test tests/smoke/a11y.spec.ts` passes in both themes. Needs a rendered check in both themes, and Chromatic. |
+| #167 Archive filter chips keep the pale border | `.filterChip` in `apps/web/src/pages/pages.module.css` (line 508) uses `--st-color-border-medium` (about 1.6:1), not `--st-chip-border`. Decide: adopt `--st-chip-border`, or review the hairline for meaning. | Archive filter chips match the tag chips beside them at rest, or the pale border is recorded as intended with a reason. |
+
+Related: #51, #160, #251, #252.
+
+**Also folded in from #73 (SUG-228) on 2026-12-16: abbreviation chip color.** The glossary archive's `.termAbbr` badge (e.g. "A11Y" on `/glossary`) renders in the pink/maroon accent. Bex's annotation ("Acronym chip=LIME") suggests the lime treatment used by inline glossary annotations (SUG-211 Option E, `--st-glossary-annotation-*` tokens). Decide: lime, matching inline, or pink as intended for the archive-list context. Read `.termAbbr` in `GlossaryPage.module.css` and the `--st-glossary-annotation-*` block in `theme.pink-moon.css` first, and confirm which lime step the annotation means. Needs a Phase 0 mock if the colour changes. Related to the Glossary abbreviation row in the drift table above (`GlossaryTermPage.jsx` `.headingChip`). #73 keeps its other five items.
