@@ -3,7 +3,7 @@
  * route (Studio, the Sanity MCP publish_documents tool, @sanity/client scripts).
  *
  * Trigger (sanity.blueprint.ts): the `publish` event for node, article, caseStudy and page.
- * It writes only `updatedAt`, and only to the published document. A patch is an update, not a
+ * It writes only `updatedAt` and, if empty, `publishedAt`, and only to the published document. A patch is an update, not a
  * publish, so it does not re-trigger this Function. It never publishes and never writes a draft.
  * Studio's own Publish action also stamps updatedAt on the draft (autoTimestamps.ts); this
  * overwrites it a moment later with the same meaning, so Studio behaviour is unchanged.
@@ -15,10 +15,14 @@ const API_VERSION = '2025-05-01'
 
 export const publishedId = (id) => String(id).replace(/^drafts\./, '')
 
-/** Patch updatedAt onto the published document. `client` needs patch(id).set().commit(). */
+/**
+ * Patch updatedAt onto the published document, and publishedAt when it is empty (#374), the same
+ * rule as Studio's Publish action: never overwrite a date an author chose.
+ * `client` needs patch(id).set().setIfMissing().commit().
+ */
 export async function stampUpdatedAt(client, id, now = new Date().toISOString()) {
   const target = publishedId(id)
-  await client.patch(target).set({updatedAt: now}).commit()
+  await client.patch(target).set({updatedAt: now}).setIfMissing({publishedAt: now}).commit()
   return {id: target, updatedAt: now}
 }
 
