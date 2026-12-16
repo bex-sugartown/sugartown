@@ -200,6 +200,9 @@
 :root[data-theme~="dark-pink-moon"],
 [data-theme~="dark-pink-moon"] {
 
+  /* #379: maroon hover fails AA on midnight (3.03:1); pink-300 lifts it and reads as a hover on dark */
+  --st-color-link-hover:        var(--st-color-pink-300);
+
   /* Surface — subtle separation on dark canvas */
   --st-color-bg-surface:        rgba(255, 255, 255, 0.06);
   --st-color-bg-surface-strong: rgba(255, 255, 255, 0.10);
