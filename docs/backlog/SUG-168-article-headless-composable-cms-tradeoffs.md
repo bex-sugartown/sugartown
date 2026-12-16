@@ -33,7 +33,7 @@ Article thesis surfaced during [SUG-166](https://linear.app/sugartown/issue/SUG-
 
 **New trigger (2026-12-15):** a LinkedIn post by Ed Biden argues headless becomes the norm in 2027 because agents, not interfaces, become the front end, and that product value moves to data, business logic and APIs. A comment in that thread (Tommy Yau) adds the counterpoint: business rules often live in the UI, such as validation and required fields, and an agent calling an API skips them. Sugartown's schema validation, Content Write Gate and Human-Publishes Rule are a worked answer to that.
 
-**Design as data (added 2026-12-15).** The same thesis applies to the design system: value moves from the Figma file and the handoff to tokens, component contracts and rules held as data that people and agents can both read. Section 3 carries this as a design-system case beside the content-model case. Sugartown's evidence: `tokens/source/tokens.json` is the single source and `pnpm tokens:build` generates the CSS; `validate:tokens` and `validate:style-mirror` fail on drift; the local MCP server exposes `sugartown_get_tokens` and `sugartown_get_component`. The contrast case is Bex's experience with legacy developers and designers who could not meet in the middle, where the rules lived in people's heads and in a Figma file. **That account is Bex's to supply**; it stays about the handoff, with no named people or employers. SUG-109 (Figma variables and Code Connect) is marked shipped but its own doc says the body records intent, not outcome, so no code-to-Figma pipeline is claimed until the Figma file is checked.
+**Design as data (added 2026-12-15).** The same thesis applies to the design system: value moves from the Figma file and the handoff to tokens, component contracts and rules held as data that people and agents can both read. Section 3 carries this as a design-system case beside the content-model case. Sugartown's evidence: `tokens/source/tokens.json` is the single source and `pnpm tokens:build` generates the CSS; `validate:tokens` and `validate:style-mirror` fail on drift; the local MCP server exposes `sugartown_get_tokens` and `sugartown_get_component`. The contrast case is Bex's experience with legacy developers and designers who could not meet in the middle, where the rules lived in people's heads and in a Figma file. **That account is Bex's to supply**; it stays about the handoff, with no named people or employers. The published case study `/case-studies/prestige-beauty-pilot-headless-cms-enterprise-design-system` is the "where I've been" evidence for this section and the link target for diagram A; the article names the case study, not the client, and its claims are checked against the case study and Bex's story bank before they are written as fact. SUG-109 (Figma variables and Code Connect) is marked shipped but its own doc says the body records intent, not outcome, so no code-to-Figma pipeline is claimed until the Figma file is checked.
 
 **Working thesis:** The layer agents will call is the layer I have spent my career building, and I am unemployed at the moment it becomes the valuable part.
 
@@ -80,6 +80,21 @@ Chosen at Phase 0 by the taxonomy pre-flight query (`CLAUDE.md` §Taxonomy pre-f
 | 1 | Claims verified, diagrams sourced and red-penned, hero prompt written, article drafted, Sanity draft created, red-pen done | none | [ ] |
 
 Scope-to-phase mapping: Phase 0 covers item 1. Phase 1 covers items 2 to 7.
+
+## Inputs owed by Bex
+
+Placeholders the draft carries until Bex fills them. Each is written in the draft as `[BEX: ...]` so it can be found with a search. Nothing here is filled by the session.
+
+| # | Section | Placeholder | What it needs |
+|---|---|---|---|
+| 1 | 1. The search | `[BEX: one-paragraph account of the search, in my voice]` | Two or three sentences, linking to Career Engineering parts 1 to 4. No retelling of their data. |
+| 2 | 3. Business rules in the UI | `[BEX: legacy developer and designer handoff story]` | What went wrong when the rules lived in people's heads and a Figma file. About the handoff only, no named people or employers. **Seed from Bex, 2026-12-15:** implementing Contentful without a design system was the wake-up call. |
+| 3 | 3. Business rules in the UI | `[BEX: where the handoff story ends and the design-as-data case begins]` | The turn from the old way to tokens and contracts as data. **Seed from Bex, 2026-12-15:** the enterprise design system is what got developers and designers into the same room to learn to work together, and it is why she fell in love with design systems. |
+| 4 | 3. Business rules in the UI | `[BEX: one or two named examples of design tooling turning design into data]` | A tool feature or published token spec Bex can point to, so the claim can be fact-checked. |
+| 5 | 4. The plan | `[BEX: the theories I am trying to prove, one sentence each]` | Each theory with the test that would confirm or kill it. No results. |
+| 6 | 4. The plan | `[BEX: what I will do if report #1 and the later numbers are weak]` | The honest fallback. |
+| 7 | Title | `[BEX: title]` | Confirmed at Phase 0. |
+| 8 | Close | `[BEX: closing line and link to part 4]` | Part 4's close links here as "where this goes next"; the two closes should agree. |
 
 ## Show, don't tell: diagrams and hero
 
