@@ -260,7 +260,7 @@ export default function GovernancePage() {
             so the measured line sits directly under the row. */}
         <div className={styles.statsSection}>
         <Grid spacing="0" accentTop accentColor="ink" columns={4} tabletColumns={2}>
-          <StatCard label="In flight"       value={noData ? '—' : inProgress.length} href="https://github.com/users/bex-sugartown/projects/1" />
+          <StatCard label="In flight"       value={noData ? '—' : inProgress.length} href={TRUST_LINKS.issues} />
           <StatCard label="Current release" value={stats.release?.current?.version ?? '—'} href={currentReleaseHref} />
           <StatCard label="Epics shipped"   value={stats.repo?.epicsShipped ?? '—'} href={TRUST_LINKS.commits} />
           {/* Derived from `pnpm audit` via apps/web/scripts/stats/security.js, not
@@ -299,7 +299,7 @@ export default function GovernancePage() {
           {noData && (
             <Callout>
               Roadmap data pending next CI run. Full backlog on{' '}
-              <a href="https://github.com/users/bex-sugartown/projects/1" target="_blank" rel="noreferrer">GitHub ↗</a>.
+              <a href={TRUST_LINKS.issues} target="_blank" rel="noreferrer">GitHub ↗</a>.
             </Callout>
           )}
 
@@ -308,7 +308,7 @@ export default function GovernancePage() {
               {isStale && (
                 <Callout variant="info">
                   Showing last available data. Full backlog on{' '}
-                  <a href="https://github.com/users/bex-sugartown/projects/1" target="_blank" rel="noreferrer">GitHub ↗</a>.
+                  <a href={TRUST_LINKS.issues} target="_blank" rel="noreferrer">GitHub ↗</a>.
                 </Callout>
               )}
               {/* Focusable so keyboard users can scroll it (#272, axe scrollable-region-focusable). */}

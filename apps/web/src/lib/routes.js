@@ -115,6 +115,8 @@ export const TRUST_LINKS = {
   changelog:  'https://github.com/bex-sugartown/sugartown/blob/main/CHANGELOG.md',
   security:   'https://github.com/bex-sugartown/sugartown/security',
   commits:    'https://github.com/bex-sugartown/sugartown/commits/main',
+  // The project board is private (404 for visitors, #168); open issues are public.
+  issues:     'https://github.com/bex-sugartown/sugartown/issues?q=is%3Aopen',
   storybook:  'https://pinkmoon.sugartown.io/',
 }
 
