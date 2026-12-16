@@ -55,8 +55,8 @@ export default defineBlueprint({
         resource: {type: 'dataset', id: 'poalmzla.production'},
       },
     }),
-    // #345: updatedAt follows the last publish however it happened. A patch is an update, not a
-    // publish, so the Function's own write does not trigger it again.
+    // #345: updatedAt follows the last publish however it happened. Sanity fires `publish` on any
+    // update of the published document, including this Function's own write; the handler skips it (#378).
     defineDocumentFunction({
       name: 'stamp-updated-at',
       src: 'functions/stamp-updated-at',

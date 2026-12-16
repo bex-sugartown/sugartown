@@ -3,8 +3,9 @@
  * route (Studio, the Sanity MCP publish_documents tool, @sanity/client scripts).
  *
  * Trigger (sanity.blueprint.ts): the `publish` event for node, article, caseStudy and page.
- * It writes only `updatedAt` and, if empty, `publishedAt`, and only to the published document. A patch is an update, not a
- * publish, so it does not re-trigger this Function. It never publishes and never writes a draft.
+ * It writes only `updatedAt` and, if empty, `publishedAt`, and only to the published document. Sanity
+ * fires `publish` on any create or update of that document, so its own write re-triggers it; the
+ * handler skips an `updatedAt` set under 30s ago (#378). It never publishes and never writes a draft.
  * Studio's own Publish action also stamps updatedAt on the draft (autoTimestamps.ts); this
  * overwrites it a moment later with the same meaning, so Studio behaviour is unchanged.
  */
