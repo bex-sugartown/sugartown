@@ -332,7 +332,7 @@ It may not introduce an item the CHANGELOG line doesn't already name.
 **Issue-list rules:**
 - Every issue or epic ID cited in the approved CHANGELOG entry appears in the list, as written there (`#n`, `ST-n` or `SUG-n`). Build it from the CHANGELOG entry, never from memory.
 - `#n` and `ST-n` with the same n are one row, written `#n (ST-n)`. `SUG-n` is a separate, legacy ID (Linear is retired) and keeps its own row.
-- Titles: for `#n` and `ST-n` run `gh issue view n --json title,state` (fall back to `gh pr view n`). For `SUG-n` use the first heading of `docs/shipped/SUG-n-*.md`. A title that cannot be found says `(title not found)`; it is not guessed.
+- Titles: for `#n` and `ST-n` run `gh issue view n --json title,state` (fall back to `gh pr view n`). For `SUG-n` use the first heading of `docs/shipped/SUG-n-*.md` or, if it was archived, `docs/archive/*/shipped/SUG-n-*.md`. A title that cannot be found says `(title not found)`; it is not guessed.
 - A section under "What changed" cites its issue number in a trailing parenthetical where the CHANGELOG line carries one. This adds no change.
 - Each item under "Not in this release" cites the open issue that owns it where one exists.
 - No em dashes in titles: replace with a colon.

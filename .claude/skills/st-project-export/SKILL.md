@@ -59,7 +59,7 @@ Ask only what is missing, one question at a time, three at most.
    `docs/drafts/` and ask which belong to the project.
    **Release notes.** For each issue number searched, find the releases that cite it (as `#n`,
    `ST-n` or `SUG-n`). "Searched" means the issues Bex named, not the related ones:
-   `grep -lE "(#n|ST-n)([^0-9]|$)" docs/release-notes/RELEASE_NOTES_v*.md`, then read the
+   `grep -lE "(#n|ST-n)([^0-9]|$)" docs/release-notes/RELEASE_NOTES_v*.md docs/archive/*/release-notes/RELEASE_NOTES_v*.md`, then read the
    matching `CHANGELOG.md` version blocks. Group by version. If an ID appears only under
    `[Unreleased]`, the project has not shipped: copy those CHANGELOG lines to
    `release-notes/CHANGELOG-unreleased.md` under a header saying "Not yet released as of
