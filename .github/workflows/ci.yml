@@ -215,7 +215,7 @@ jobs:
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: pnpm
 
       - name: Install dependencies
@@ -262,9 +262,10 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # stamp-ai-image's tests run scripts/ai-provenance/stamp.py, which imports Pillow.
+      # stamp-ai-image's tests run scripts/ai-provenance/stamp.py, which imports Pillow. Pinned to the
+      # version these tests pass on locally; unpinned, the runner's mark box was 5px off.
       - name: Install Pillow for the stamp tests
-        run: python3 -m pip install pillow
+        run: python3 -m pip install pillow==11.1.0
 
       - name: Studio Function tests
         run: pnpm test:studio-functions
