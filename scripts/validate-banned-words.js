@@ -11,7 +11,7 @@
  * Exit 0:  no hits.   Exit 1: at least one hit, or the word list could not be read.
  */
 
-import { readFileSync, readdirSync, statSync, existsSync } from 'fs'
+import { readFileSync, readdirSync, lstatSync, existsSync } from 'fs'
 import { resolve, dirname, relative, join } from 'path'
 import { fileURLToPath } from 'url'
 
@@ -28,6 +28,10 @@ const SKIP_DIRS = new Set(['evals', 'worktrees', 'node_modules'])
 export function readWordPattern(styleDocText) {
   const m = styleDocText.match(/grep -rnoiE "([^"]+)"/)
   if (!m) throw new Error(`no \`grep -rnoiE "..."\` word list found in ${STYLE_DOC}`)
+  const words = m[1].split('|')
+  if (words.length < 10 || words.some((w) => !w.trim())) {
+    throw new Error(`word list in ${STYLE_DOC} looks wrong: ${words.length} entries, or an empty one`)
+  }
   return new RegExp(m[1], 'gi')
 }
 
@@ -43,7 +47,8 @@ export function findHits(text, pattern) {
 }
 
 function walk(path, out) {
-  const st = statSync(path)
+  const st = lstatSync(path)
+  if (st.isSymbolicLink()) return
   if (st.isDirectory()) {
     for (const name of readdirSync(path)) {
       if (SKIP_DIRS.has(name)) continue
