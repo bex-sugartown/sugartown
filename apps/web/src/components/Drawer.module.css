@@ -110,7 +110,7 @@
 }
 
 .navItem.active {
-  color: var(--st-color-brand-primary);
+  color: var(--st-color-link-default);
 }
 
 /* ── Accordion header (label + toggle) ───────────────────────────────────────── */
@@ -185,7 +185,7 @@
 }
 
 .childItem.active {
-  color: var(--st-color-brand-primary);
+  color: var(--st-color-link-default);
 }
 
 /* ── Drawer footer ───────────────────────────────────────────────────────────── */

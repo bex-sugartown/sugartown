@@ -9,7 +9,8 @@
  *
  * Pairs are derived, never listed (CLAUDE.md §Building a mechanism, rule 3):
  *   text      --st-X-fg on --st-X-bg, for every X that has both       4.5:1
- *   text      --st-color-text-* on --st-color-bg-canvas / -surface    4.5:1
+ *   text      --st-color-text-*, --st-color-link-default on
+ *             --st-color-bg-canvas / -surface                         4.5:1
  *   text      --st-X-fg on --st-X-track, for every X that has both, with the
  *             track (a translucent wash) laid over --st-stat-tile-bg  4.5:1
  *   non-text  NON_TEXT_BORDERS against the fill they enclose and the
@@ -166,7 +167,7 @@ for (const [theme, vars] of Object.entries(THEMES)) {
     }
     check(theme, vars, canvas, 'text', fg, fg.replace(/-fg$/, '-track'), TEXT_MIN, tile)
   }
-  for (const fg of names.filter((n) => /^--st-color-text-[a-z0-9-]+$/.test(n))) {
+  for (const fg of names.filter((n) => /^--st-color-(text-[a-z0-9-]+|link-default)$/.test(n))) {
     for (const surface of SURROUNDS) check(theme, vars, canvas, 'text', fg, surface, TEXT_MIN)
   }
   for (const border of NON_TEXT_BORDERS) {

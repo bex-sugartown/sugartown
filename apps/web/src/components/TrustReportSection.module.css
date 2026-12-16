@@ -52,7 +52,7 @@
   font-family: var(--st-font-family-mono);
   font-size: var(--st-font-size-xs);
   font-weight: var(--st-font-weight-semibold);
-  color: var(--st-color-accent);
+  color: var(--st-color-link-default);
   text-decoration: none;
   letter-spacing: 0.04em;
 }
@@ -68,7 +68,7 @@
 .versionLink {
   font-family: var(--st-font-family-mono);
   font-size: var(--st-font-size-xs);
-  color: var(--st-color-accent);
+  color: var(--st-color-link-default);
   text-decoration: none;
   font-weight: var(--st-font-weight-semibold);
 }

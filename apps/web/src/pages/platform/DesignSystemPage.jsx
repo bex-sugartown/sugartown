@@ -99,12 +99,12 @@ export default function DesignSystemPage() {
         </Grid>
 
         <section id="token-architecture" className={styles.section}>
-          <SectionLabel level="h3" number="§01" name="TOKEN ARCHITECTURE" title="Base → semantic → component" kicker={ds.tokens?.total ? `${ds.tokens.total} tokens` : 'Base → semantic → component'} />
+          <SectionLabel level="h2" number="§01" name="TOKEN ARCHITECTURE" title="Base → semantic → component" kicker={ds.tokens?.total ? `${ds.tokens.total} tokens` : 'Base → semantic → component'} />
           <MermaidDiagram _key={TOKEN_DIAGRAM._key} code={TOKEN_DIAGRAM.code} caption={TOKEN_DIAGRAM.caption} />
         </section>
 
         <section id="component-registry" className={styles.section}>
-          <SectionLabel level="h3" number="§02" name="COMPONENT REGISTRY" title="Primitives and adapters" kicker={ds.dsComponents ? `${REGISTRY_PREVIEW.length} of ${REGISTRY_TOTAL} shown` : 'Primitives and adapters'} />
+          <SectionLabel level="h2" number="§02" name="COMPONENT REGISTRY" title="Primitives and adapters" kicker={ds.dsComponents ? `${REGISTRY_PREVIEW.length} of ${REGISTRY_TOTAL} shown` : 'Primitives and adapters'} />
           <TableWrap><Table tone="subdued" columns={REGISTRY_COLUMNS} rows={REGISTRY_PREVIEW} /></TableWrap>
           <div className={styles.trustLinks}>
             <a href={PLATFORM_ROUTES.dsRegistry} className={styles.trustLink}>
@@ -114,7 +114,7 @@ export default function DesignSystemPage() {
         </section>
 
         <section id="architecture-figjam" className={styles.section}>
-          <SectionLabel level="h3" number="§03" name="ARCHITECTURE" title="Component layer diagram" kicker="FigJam" />
+          <SectionLabel level="h2" number="§03" name="ARCHITECTURE" title="Component layer diagram" kicker="FigJam" />
           <iframe
             className={styles.figJam}
             height="450"
@@ -126,7 +126,7 @@ export default function DesignSystemPage() {
         </section>
 
         <section id="storybook" className={styles.section}>
-          <SectionLabel level="h3" number="§04" name="STORYBOOK" title="Live component catalogue" kicker={ds.stories ? `${ds.stories} stories` : 'Live component catalogue'} />
+          <SectionLabel level="h2" number="§04" name="STORYBOOK" title="Live component catalogue" kicker={ds.stories ? `${ds.stories} stories` : 'Live component catalogue'} />
           <div className={styles.trustLinks}>
             <a href={TRUST_LINKS.storybook} className={styles.trustLink} target="_blank" rel="noreferrer">
               pinkmoon.sugartown.io ↗
@@ -135,7 +135,7 @@ export default function DesignSystemPage() {
         </section>
 
         <section id="ds-artifacts" className={styles.section}>
-          <SectionLabel level="h3" number="§05" name="ARTIFACTS" title="Token pipeline, conventions" kicker={`${ARTIFACTS.length} documents`} className={styles.labelFlush} />
+          <SectionLabel level="h2" number="§05" name="ARTIFACTS" title="Token pipeline, conventions" kicker={`${ARTIFACTS.length} documents`} className={styles.labelFlush} />
           <Grid spacing="0" accentTop accentColor="ink" columns={3}>
             {ARTIFACTS.map((a) => (
               <StatCard key={a.title} label={a.eyebrow} value={a.title} body={a.body} href={a.href} titleSize="xl" />

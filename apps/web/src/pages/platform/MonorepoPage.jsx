@@ -80,7 +80,7 @@ export default function MonorepoPage() {
         </Grid>
 
         <section id="workspace-topology" className={styles.section}>
-          <SectionLabel level="h3" number="§01" name="ARCHITECTURE" title="Workspace topology" kicker="4 packages" />
+          <SectionLabel level="h2" number="§01" name="ARCHITECTURE" title="Workspace topology" kicker="4 packages" />
           <MermaidDiagram
             _key={ARCHITECTURE_DIAGRAM._key}
             code={ARCHITECTURE_DIAGRAM.code}
@@ -90,7 +90,7 @@ export default function MonorepoPage() {
         </section>
 
         <section id="build-pipeline" className={styles.section}>
-          <SectionLabel level="h3" number="§02" name="BUILD PIPELINE" title="How turbo moves work" />
+          <SectionLabel level="h2" number="§02" name="BUILD PIPELINE" title="How turbo moves work" />
           <CodeBlock
             code={`tokens:build  →  validate:tokens  →  type-check\n      ↓\n  storybook (chromatic VRT)\n      ↓\n  web build  →  validate:urls  →  validate:content\n      ↓\n  Netlify deploy  →  LHCI audit  →  CWV snapshot`}
             language="text"
@@ -99,7 +99,7 @@ export default function MonorepoPage() {
         </section>
 
         <section id="monorepo-artifacts" className={styles.section}>
-          <SectionLabel level="h3" number="§03" name="ARTIFACTS" title="Docs and configs" kicker={`${ARTIFACTS.length} documents`} className={styles.labelFlush} />
+          <SectionLabel level="h2" number="§03" name="ARTIFACTS" title="Docs and configs" kicker={`${ARTIFACTS.length} documents`} className={styles.labelFlush} />
           <Grid spacing="0" accentTop accentColor="ink" columns={3}>
             {ARTIFACTS.map((a) => (
               <StatCard key={a.title} label={a.eyebrow} value={a.title} body={a.body} href={a.href} titleSize="xl" />

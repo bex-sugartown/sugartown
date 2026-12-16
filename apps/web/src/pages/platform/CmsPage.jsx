@@ -49,12 +49,12 @@ export default function CmsPage() {
       <div className={styles.hub}>
 
         <section id="schema-erd" className={styles.section}>
-          <SectionLabel level="h3" number="§01" name="SCHEMA ERD" title="Content types and their relations" kicker="Built from Sanity schemas" />
+          <SectionLabel level="h2" number="§01" name="SCHEMA ERD" title="Content types and their relations" kicker="Built from Sanity schemas" />
           <SchemaERD entities={entities} relationships={relationships} />
         </section>
 
         <section id="schema-architecture" className={styles.section}>
-          <SectionLabel level="h3" number="§02" name="SCHEMA ARCHITECTURE" title="Visual architecture overview" kicker="FigJam" />
+          <SectionLabel level="h2" number="§02" name="SCHEMA ARCHITECTURE" title="Visual architecture overview" kicker="FigJam" />
           <iframe
             className={styles.figJam}
             height="450"
@@ -66,7 +66,7 @@ export default function CmsPage() {
         </section>
 
         <section id="relationships" className={styles.section}>
-          <SectionLabel level="h3" number="§03" name="RELATIONSHIPS" title="How documents link to taxonomy" kicker="Document → taxonomy" />
+          <SectionLabel level="h2" number="§03" name="RELATIONSHIPS" title="How documents link to taxonomy" kicker="Document → taxonomy" />
           <CodeBlock
             code={`article   ──── tags[]     ──► tag\narticle   ──── tools[]    ──► tool\narticle   ──── authors[]  ──► person\narticle   ──── projects[] ──► project\ncaseStudy ──── tags[]     ──► tag\ncaseStudy ──── tools[]    ──► tool\ncaseStudy ──── client     ──► person\nnode      ──── tags[]     ──► tag\nnode      ──── tools[]    ──► tool\npage      ──── sections[] ──► section builder objects`}
             language="text"
@@ -82,7 +82,7 @@ export default function CmsPage() {
         </section>
 
         <section id="cms-artifacts" className={styles.section}>
-          <SectionLabel level="h3" number="§04" name="ARTIFACTS" title="PRDs, conventions, decisions" kicker={`${ARTIFACTS.length} documents`} className={styles.labelFlush} />
+          <SectionLabel level="h2" number="§04" name="ARTIFACTS" title="PRDs, conventions, decisions" kicker={`${ARTIFACTS.length} documents`} className={styles.labelFlush} />
           <Grid spacing="0" accentTop accentColor="ink" columns={2}>
             {ARTIFACTS.map((a) => (
               <StatCard key={a.title} label={a.eyebrow} value={a.title} body={a.body} href={a.href} titleSize="xl" />
