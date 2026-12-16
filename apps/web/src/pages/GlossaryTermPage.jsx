@@ -2,7 +2,7 @@
  * GlossaryTermPage — /glossary/:slug
  * Individual glossary term definition with related terms, used-in back-refs, and sources.
  * Layout per SUG-162 design handoff: H1 + neutral abbreviation chip, templated
- * pronunciation, Inset (quote) lead definition, two-column DescriptionList ledger.
+ * pronunciation, Inset (summary, "Definition") lead definition, two-column DescriptionList ledger.
  * JSON-LD: DefinedTerm (schema.org)
  */
 import { useEffect } from 'react'
@@ -222,7 +222,7 @@ export default function GlossaryTermPage() {
 
             {/* ── Definition ────────────────────────────────────────── */}
             {term.definition && (
-              <Inset>
+              <Inset variant="summary" label="Definition">
                 <PortableText
                   value={term.definition}
                   components={{ block: { normal: ({ children }) => <p>{children}</p> } }}

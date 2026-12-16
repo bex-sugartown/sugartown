@@ -8,7 +8,7 @@ import React from 'react'
  *   Breadcrumb (Library / Glossary — no term crumb)
  *   H1 + neutral abbreviation Chip (variant="badge", md, no dot)
  *   Templated pronunciation (/ … / added by template)
- *   Lead definition in DS Inset (quote)
+ *   Lead definition in DS Inset (summary, labelled "Definition")
  *   Extended definition — full Portable Text incl. nested ordered lists
  *   Metadata ledger — DescriptionList columns={2} ledger
  */
@@ -102,7 +102,7 @@ function TermShell({ term, abbreviation, pronunciation, items }) {
         {pronunciation && <p className={styles.pronunciation}>{pronunciation}</p>}
       </PageHeader>
 
-      <Inset>
+      <Inset variant="summary" label="Definition">
         <PortableText
           value={LEAD_DEFINITION}
           components={{ block: { normal: ({ children }) => <p>{children}</p> } }}
