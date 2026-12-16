@@ -32,6 +32,7 @@ path below exists; re-check with `ls` before adding one.
 | Section renderer | `apps/web/src/components/PageSections.jsx` |
 | Token source of truth | `tokens/source/tokens.json` → `pnpm tokens:build` → both `tokens.css` copies |
 | Studio schemas | `apps/studio/schemas/` |
+| Sanity Functions and blueprint | `apps/studio/sanity.blueprint.ts`, `apps/studio/functions/` (stamp-ai-image, stamp-updated-at, redirect-drafter) |
 | Generated stats (CI-committed) | `apps/web/src/generated/stats.json` |
 
 ## Validators

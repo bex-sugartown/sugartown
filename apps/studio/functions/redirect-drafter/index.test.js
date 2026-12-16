@@ -44,12 +44,12 @@ test('redirectDraftId is stable for one fromPath', () => {
   assert.equal(redirectDraftId('/articles/old-one'), redirectDraftId('/articles/old-one'))
 })
 
-const fakeClient = (count) => {
+const fakeClient = (count, reverse = 0) => {
   const created = []
   return {
     created,
-    async fetch() {
-      return count
+    async fetch(_q, params) {
+      return 'from' in params ? count : reverse
     },
     async createIfNotExists(doc) {
       created.push(doc)
@@ -66,4 +66,12 @@ test('draftRedirect creates one draft, and none when a redirect with that fromPa
   const dup = fakeClient(1)
   assert.equal((await draftRedirect(dup, change)).created, false)
   assert.equal(dup.created.length, 0)
+})
+
+test('draftRedirect warns in the notes when a redirect already leaves the new path (rename back)', async () => {
+  const change = {_id: 'a', _type: 'article', oldSlug: 'new', newSlug: 'old'}
+  const c = fakeClient(0, 1)
+  const r = await draftRedirect(c, change)
+  assert.equal(r.loopWarning, true)
+  assert.match(c.created[0].notes, /WARNING: a redirect from \/articles\/old already exists/)
 })

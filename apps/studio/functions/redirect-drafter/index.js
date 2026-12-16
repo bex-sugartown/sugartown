@@ -55,13 +55,17 @@ export async function draftRedirect(client, change, today) {
   if (!plan) return {created: false, reason: 'nothing to redirect'}
   const existing = await client.fetch('count(*[_type == "redirect" && fromPath == $from])', {from: plan.fromPath})
   if (existing > 0) return {created: false, reason: 'redirect exists', fromPath: plan.fromPath}
-  await client.createIfNotExists(plan)
-  return {created: true, fromPath: plan.fromPath, toPath: plan.toPath}
+  // A rename back (a to b, then b to a) leaves /a sending visitors to /b. Publishing both is a loop.
+  const loops = await client.fetch('count(*[_type == "redirect" && fromPath == $to])', {to: plan.toPath})
+  const doc = loops > 0 ? {...plan, notes: `${plan.notes} WARNING: a redirect from ${plan.toPath} already exists. Deactivate it before publishing this one, or the two loop.`} : plan
+  await client.createIfNotExists(doc)
+  return {created: true, fromPath: plan.fromPath, toPath: plan.toPath, loopWarning: loops > 0}
 }
 
 export const handler = documentEventHandler(async ({context, event}) => {
-  // perspective 'raw' so the duplicate check sees drafts as well as published redirects.
-  const client = createClient({...context.clientOptions, apiVersion: API_VERSION, perspective: 'raw'})
+  // perspective 'raw' so the duplicate check sees drafts as well as published redirects; useCdn false
+  // so a redirect drafted a moment ago is not missed by a cached read.
+  const client = createClient({...context.clientOptions, apiVersion: API_VERSION, perspective: 'raw', useCdn: false})
   const result = await draftRedirect(client, event.data)
   console.log(JSON.stringify(result))
 })

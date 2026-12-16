@@ -12,6 +12,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #341: Renaming the slug of a published page, article, case study, node, series, glossary term, release note or taxonomy item now drafts a 301 redirect from the old path to the new one (never published, so a human approves it); the rebuild on redirect publish needs the Sanity webhook and Netlify build hook set up by hand. (Sanity Function `redirect-drafter`; throwaway article renamed through the MCP drafted `/articles/zz-test-341-a` to `/articles/zz-test-341-b`, then deleted; `node --test` 8 pass.)
 - #374: A new article, node, case study or page published through the MCP or a script gets its `publishedAt` filled on first publish, as Studio's Publish button already did, and an author's own date is kept. (Throwaway page published through the MCP: publishedAt and updatedAt both set, page then deleted; `node --test` 2 pass.)
 - #345: `updatedAt` is stamped on every publish of a node, article, case study or page, whether from Studio's Publish button, the Sanity MCP or a script, so UPDATED labels and `dateModified` stop going stale. (Sanity Function `stamp-updated-at`; MCP publish of Contact moved `updatedAt` from 2026-05-05 to 2026-12-16; `node --test` 2 pass.)
 - #349: `pnpm validate:contrast` pairs each Core Web Vitals badge colour with its track over the stat tile, so a failing badge colour is caught before live data renders it. (Reverting `--st-cwv-warn-fg` to amber-700 fails at 4.09:1; all 3 pairs pass in 4 themes; liveness probes 64 gates live.)
