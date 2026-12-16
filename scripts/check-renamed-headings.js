@@ -45,6 +45,7 @@ const ROOT = resolve(new URL('.', import.meta.url).pathname, '..')
 
 const EXCLUDED_PREFIXES = [
   'docs/shipped/',
+  'docs/archive/',
   'docs/release-notes/',
   'docs/reviews/post-mortem/',
   'docs/drafts/',
