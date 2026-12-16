@@ -46,6 +46,7 @@ path below exists; re-check with `ls` before adding one.
 | `pnpm validate:contrast` | `apps/web/scripts/validate-contrast.js` | colour token pairs below WCAG 2.2 AA (4.5:1 text, 3:1 chip border) across five themes; known failures in `contrast-allowlist.json` |
 | `pnpm validate:style-mirror` | `apps/web/scripts/validate-style-mirror.js` | drift between the two copies of the hand-authored style files |
 | `pnpm validate:liveness-probes` | `scripts/validate-liveness-probes.js` | a gate that stays green on known-bad input |
+| `pnpm validate:banned-words` | `scripts/validate-banned-words.js` | a word from the words-to-avoid list in instruction files (`CLAUDE.md`, `.claude/`, `docs/conventions/`, `docs/workflows/`, `docs/ai/`) |
 | `pnpm docs:skills-index --check` | `scripts/build-skills-index.js` | a stale skills index |
 | `pnpm audit:ceiling` | `scripts/check-audit-ceiling.js` | high or critical advisories in apps/web production dependencies above the ceiling in `audit-allowlist.json`; lapsed allowlist entries |
 | `pnpm check:bundle` | `scripts/check-bundle-budget.js` | a gzipped apps/web entry chunk above `bundle-budget.json` (run after `pnpm build`) |

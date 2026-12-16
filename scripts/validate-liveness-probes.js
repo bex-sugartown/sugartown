@@ -1105,6 +1105,18 @@ const PROBES = [
     },
   },
 
+  {
+    gate: 'validate:banned-words',
+    why: 'a banned word in an instruction file must be rejected (#89)',
+    run: () =>
+      gateProbe({
+        cmd: 'pnpm',
+        args: ['validate:banned-words'],
+        success: 'rejected the banned word',
+        breakIt: () => tempFile('docs/conventions/__liveness_probe__.md', 'This rule is load-bearing.\n'),
+      }),
+  },
+
   // Sanity-backed validators (SUG-269, #93). Each judges data fetched at run time, so the
   // probe feeds the validator's own pure rule function a fixture instead of breaking a file.
   ...urlsProbes(),

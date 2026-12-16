@@ -93,6 +93,9 @@ jobs:
       - name: Validate token contrast
         run: pnpm validate:contrast
 
+      - name: Validate banned words
+        run: pnpm validate:banned-words
+
       - name: Validate schema parity
         run: pnpm validate:schema-parity
         env:
