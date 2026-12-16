@@ -160,7 +160,11 @@ for (const [theme, vars] of Object.entries(THEMES)) {
   // A translucent track only has a colour once laid over what sits beneath it: the stat tile.
   const tile = parseColor(vars['--st-stat-tile-bg'], vars, canvas)
   for (const fg of names.filter((n) => /-fg$/.test(n) && vars[n.replace(/-fg$/, '-track')])) {
-    check(theme, vars, canvas, 'text', fg, fg.replace(/-fg$/, '-track'), TEXT_MIN, tile ?? undefined)
+    if (!tile) {
+      unresolved.push(`[${theme}] ${fg} on ${fg.replace(/-fg$/, '-track')} (--st-stat-tile-bg did not resolve)`)
+      continue
+    }
+    check(theme, vars, canvas, 'text', fg, fg.replace(/-fg$/, '-track'), TEXT_MIN, tile)
   }
   for (const fg of names.filter((n) => /^--st-color-text-[a-z0-9-]+$/.test(n))) {
     for (const surface of SURROUNDS) check(theme, vars, canvas, 'text', fg, surface, TEXT_MIN)

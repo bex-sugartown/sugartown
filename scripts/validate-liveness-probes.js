@@ -754,10 +754,7 @@ const PROBES = [
         success: 'rejected the amber-700 warn badge',
         breakIt: () =>
           mutateFile('apps/web/src/design-system/styles/theme.pink-moon.css', (css) =>
-            css.replace(
-              '--st-cwv-warn-fg:     var(--st-color-amber-800);',
-              '--st-cwv-warn-fg:     var(--st-color-amber-700);'
-            )
+            css.replace(/(--st-cwv-warn-fg:\s*)var\(--st-color-amber-800\)/, '$1var(--st-color-amber-700)')
           ),
       }),
   },
