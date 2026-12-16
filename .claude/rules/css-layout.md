@@ -22,7 +22,7 @@ Do not write CSS until this is documented; guessing which container overflows le
 background: var(--st-card-bg); /* covers parent --st-color-rule-accent gap bg */
 ```
 
-Without the annotation the declaration looks like dead code and gets removed, though it is load-bearing. If the pattern is not serving the layout, because every divider can be a `border` on adjacent siblings, replace it with `> * + *` border rules and say so in the commit message.
+Without the annotation the declaration looks like dead code and gets removed, though removing it breaks the layout. If the pattern is not serving the layout, because every divider can be a `border` on adjacent siblings, replace it with `> * + *` border rules and say so in the commit message.
 
 ### CSS layout fix escalation rule
 

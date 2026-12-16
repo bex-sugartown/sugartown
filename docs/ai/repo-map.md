@@ -1,6 +1,6 @@
 # Repo map
 
-What the repo is and where its load-bearing files are. Imported into every session by
+What the repo is and where its key files are. Imported into every session by
 `CLAUDE.md` (`@docs/ai/repo-map.md`), so it travels with the repo rather than living in one
 machine's memory (ST-112). Facts only; rules live in `CLAUDE.md` and `.claude/rules/`. Every
 path below exists; re-check with `ls` before adding one.

@@ -17,7 +17,7 @@ through end to end. Not loaded into a session; read it when the rule below is co
 Use **"user story"** in full. Never bare "story" or "stories" for the agile unit.
 
 Bare "story" and "stories" mean a Storybook component story everywhere in this repo, and
-that meaning is load-bearing: "no Storybook story = not done" is a shipping rule, Chromatic
+that meaning matters: "no Storybook story = not done" is a shipping rule, Chromatic
 runs against Storybook stories, and a dark-mode Storybook story is an acceptance criterion.
 
 | Write this | Not this |

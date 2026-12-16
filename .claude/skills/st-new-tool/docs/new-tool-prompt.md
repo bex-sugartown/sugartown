@@ -90,7 +90,7 @@ one, do not build it.**
 Pre-commit, CI, a `package.json` script, a session skill, or by hand. Name the file that
 invokes it.
 
-> ESLint boundary rules sat inert for 176 days while reporting as configured (INC-011). A tool
+> ESLint boundary rules did nothing for 176 days while reporting as configured (INC-011). A tool
 > wired to nothing is worse than no tool, because it reports success.
 
 ### 3. Blocking or advisory?
@@ -103,7 +103,7 @@ it. If advisory, state who reads the report and when.
 The probe. Describe the deliberate violation that must make it fail. If nothing can be planted
 that it would catch, it cannot be tested and the tool is a claim, not a check.
 
-> ST-95 exists because gates reported green while inert. `pnpm validate:liveness-probes` runs
+> ST-95 exists because gates reported green while doing nothing. `pnpm validate:liveness-probes` runs
 > six gates against a known-bad input each and fails if any stays green.
 
 ### 5. Kill criterion

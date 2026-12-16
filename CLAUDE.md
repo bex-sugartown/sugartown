@@ -18,7 +18,7 @@
 > is being worked on live in `.claude/rules/` and load when such a file is read (§Path-scoped
 > rules).
 >
-> **What the repo is and where its load-bearing files are** is `docs/ai/repo-map.md`, imported
+> **What the repo is and where its key files are** is `docs/ai/repo-map.md`, imported
 > below so it travels with the repo instead of one machine's memory.
 
 @docs/ai/repo-map.md
@@ -448,7 +448,7 @@ The agent — or any subagent it spawns — never edits a rule-defining file (`.
 
 **Produce the diff from a copy, not from the file.** Write the change to a scratchpad copy and diff it against the original.
 
-**Why its own gate:** Sanity content has a draft/published split — an unapproved write does nothing until a human publishes it. Rule files don't have that boundary. A committed change to CLAUDE.md or a skill definition is load-bearing immediately, for every future session.
+**Why its own gate:** Sanity content has a draft/published split — an unapproved write does nothing until a human publishes it. Rule files don't have that boundary. A committed change to CLAUDE.md or a skill definition takes effect immediately, for every future session.
 
 **Scope:** covers the orchestrating session *and* any subagent it spawns. A subagent told to review X has no implicit authority to also edit X's own instructions, however reasonable the addition looks.
 

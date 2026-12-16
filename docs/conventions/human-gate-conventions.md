@@ -20,7 +20,7 @@ there, not because it feels serious.
 
 The rule already states the answer. The agent applies it, then says what it did and why in
 its reply. No click. **This is the default**: every rule in `CLAUDE.md` and the
-`docs/conventions/` corpus is Tier 2 unless the register lists it as Tier 1, or it names a
+`docs/conventions/` files is Tier 2 unless the register lists it as Tier 1, or it names a
 validator or CI step, which makes it Tier 3.
 
 The default is the point. A rule added next year is Tier 2 automatically rather than

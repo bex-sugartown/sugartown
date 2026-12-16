@@ -11,7 +11,7 @@ This is the checklist a fresh session (no memory of prior audit cycles) follows 
 ## Pre-flight (every cycle)
 
 1. **Pull the live MCP tool list at run time** — the session's own tool surface, never a remembered list. This is the staleness sweep's source of truth for step 2.
-2. **Check for in-flight boundary epics** that own a slice of the corpus (e.g. a docs-IA restructure, a prompt-doc consolidation). If one is active, this cycle's housekeeping/contradiction findings note "disposition owned by \<epic\>" instead of acting — see the epic doc's Technical Notes for the current boundary list.
+2. **Check for in-flight boundary epics** that own a slice of the files in scope (e.g. a docs-IA restructure, a prompt-doc consolidation). If one is active, this cycle's housekeeping/contradiction findings note "disposition owned by \<epic\>" instead of acting — see the epic doc's Technical Notes for the current boundary list.
 3. **Credits pre-check (calibration phase only):** Bex checks remaining plan credits in the Claude app (Settings → Usage) before Phase 2's subagent-heavy passes and sizes the run. Not queryable by the agent. Skipping this does not block the run — a conservative default applies (fewer/smaller subagent fan-outs).
 4. **Declare a token budget** for the run before starting (PRD US-008). Runs 2+ must complete within the D-3 baseline; run 1 sets that baseline, so no cap beyond "reasonable" applies to it.
 
@@ -72,14 +72,14 @@ Any disposition that edits a rule file (CLAUDE.md, a skill, a governance doc und
 
 ### 8. KPI capture
 
-Populate the metrics table below from artifacts that already exist — no new logging. Append this cycle's numbers to the corpus-size trend line at the bottom of the disposition report.
+Populate the metrics table below from artifacts that already exist — no new logging. Append this cycle's numbers to the file-size trend line at the bottom of the disposition report.
 
 | KPI | Measures | Source |
 |---|---|---|
 | Approvals requested | Human sign-off burden this cycle | Red-pen archives, epic docs, session summaries |
 | Gate catches | Incidents caught at a gate vs. incidents that got through | Incident log, red-pen Gate 2 logs |
 | Disposition mix | keep / simplify / merge / retire counts | Audit report |
-| Corpus size trend | Total lines of CLAUDE.md + governance docs + skill definitions over time | Git history, line counts |
+| Size trend | Total lines of CLAUDE.md + governance docs + skill definitions over time | Git history, line counts |
 | Staleness findings | Count of stale references found this cycle | Audit report |
 | Token spend / cost per finding | Total tokens ÷ actionable findings | Session usage reporting |
 
@@ -93,13 +93,13 @@ Every judgment-pass subagent brief must include this contract verbatim:
 
 > You are running a read-only audit pass. You may read any file in the repo. **You may not write, edit, or patch any file** — not CLAUDE.md, not a skill file, not a governance doc, not even a "small" fix. If you find something that should change, describe the change as text in your final report: file, current state, proposed state, why. The orchestrating session (not you) decides whether to act on it, and any rule-file change still requires Bex's explicit sign-off under the Instruction & Rule File Write Gate. Do not create, rename, or move any file. Return your findings as structured text only.
 
-Brief must also state: which slice of the corpus this subagent covers (full corpus on calibration run 1; a rotating segment at steady state per D-2), and the specific evidence sources available to it (incident log location, red-pen archive path, git log commands it may run).
+Brief must also state: which slice of the files in scope this subagent covers (all files on calibration run 1; a rotating segment at steady state per D-2), and the specific evidence sources available to it (incident log location, red-pen archive path, git log commands it may run).
 
 ---
 
 ## Cadence (PRD §Cadence contract)
 
-- **Calibration phase (now):** first 2–3 runs, manually triggered at end of month, timed to consume remaining monthly plan credits. Run 1 is full-corpus (this is the baseline); later calibration runs may narrow.
+- **Calibration phase (now):** first 2–3 runs, manually triggered at end of month, timed to consume remaining monthly plan credits. Run 1 covers all files (this is the baseline); later calibration runs may narrow.
 - **Steady state:** cadence (D-2) and trigger mechanism (D-4) are open decisions, resolved after calibration using real cost + finding-rate data. Until resolved, runs stay manually triggered.
 
 ## Open decisions this runbook does not resolve

@@ -132,7 +132,7 @@ skeleton, it is in the wrong place.
 ## Length
 
 The narrative band is 500 to 1,200 words. Under 500 usually means a skeleton of fragments
-rather than a tight case study; check for that before congratulating yourself on brevity.
+rather than a tight case study; check for that before congratulating yourself on being short.
 
 When it runs over, mechanism detail pays first. Stakes, receipts, and candour are never the
 cut.

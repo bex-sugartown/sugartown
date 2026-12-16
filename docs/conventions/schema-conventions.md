@@ -172,7 +172,7 @@ frontend (`apps/web/src/components/PageSections.jsx` `HtmlSection`) deliberately
 oversight** — decided 2026-08-21 after auditing every published use.
 
 **Audit result (2026-08-21):** 6 published documents, 11 `htmlSection` instances, exactly one
-`<script>` tag in the entire corpus (an external `player.vimeo.com` API script). Everything else
+`<script>` tag in any of the files it looks at (an external `player.vimeo.com` API script). Everything else
 is an `<iframe>` embed or static SVG/CSS — neither needs the script re-execution path, since an
 `<iframe>` renders and executes independently of it.
 
