@@ -46,10 +46,10 @@ Not applicable, no content piece.
 
 | Phase | Scope items | Ships | Gate | Done |
 |---|---|---|---|---|
-| 1 Measure | S1, S2 | Inventory script and readers list | none | [ ] |
-| 2 Propose | S3, S4 | Archive rule and audit report | Bex approves the rule and the move list | [ ] |
-| 3 Archive | S5, S6 | Files moved, references and readers updated | Rule-file diff approval for any `.claude/**` or `docs/conventions/**` edit | [ ] |
-| 4 Cadence | S7 | Written cadence and its command | Rule-file diff approval if it lands in a skill or `docs/workflows/` | [ ] |
+| 1 Measure | S1, S2 | Inventory script and readers list | none | [x] |
+| 2 Propose | S3, S4 | Archive rule and audit report | Bex approves the rule and the move list | [x] |
+| 3 Archive | S5, S6 | Files moved, references and readers updated | Rule-file diff approval for any `.claude/**` or `docs/conventions/**` edit | [x] |
+| 4 Cadence | S7 | Written cadence and its command | Rule-file diff approval if it lands in a skill or `docs/workflows/` | [x] |
 
 ## Acceptance Criteria
 
@@ -89,6 +89,46 @@ Not applicable — no shared CSS, token, or multi-page component changes.
 - Changing anything under `docs/drafts/` or other gitignored paths, including tracking them.
 - A size cap or doc budget (retired; CLAUDE.md §Building a mechanism, rule 2).
 - Archiving the Evernote notebook or Sanity content.
+
+## Close-out review
+
+Collaboration: 2h 41m active across 2 days, 2026-12-13 to 2026-12-16 · 12 messages from Bex · measured 2026-12-16 by `pnpm collab:time 357`.
+
+Code review: `Reviewed: code-review medium 8c2d4aea^..HEAD; found 4, fixed 0, declined 4`. Declined, all minor: (1) the inbound count matches full paths only, so a doc cited by bare filename can look unreferenced; the two live hits found (`multi-repo-operations-brief.md`, `release-assistant-prompt.md` example) are a path already stale before the move and an example filename. (2) After a move, `docs-inventory.js` shows an archived file's last commit as the move date, so counts no longer match the report; the report is dated and the cadence runs the script fresh. (3) The move step breaks on filenames with spaces, which cost one missed file here; cadence step 4 (MOVE reads 0) catches it. (4) `check-epic-doc.js` `VSPEC_PATH` ignores `docs/archive/`; it only reads active docs and predates this change.
+
+Commits: 8c2d4aea (Phases 1 and 2); 2bc42ec7, 5970ec02 and 239c9e73 (the move); ab1f8d0e, d25698de (readers); b803bb98 (cadence).
+
+### Acceptance criteria
+
+- [x] The S1 script runs from a committed command and reproduces the audit report's counts: `node scripts/docs-inventory.js` printed 623 files before the move, matching the report table (2026-12-16). It no longer matches after the move, by design.
+- [x] `git check-ignore docs/drafts docs/brand/character-studies` prints both; `git ls-files docs/drafts | wc -l` prints 0.
+- [x] After S5, `git grep -F` of all 214 old paths finds one hit outside the archive: `CHANGELOG.md:2509`, a historical record. Bare-filename references remain in the Linear export CSVs and shipped docs, which keep the old path.
+- [x] Readers: `check-epic-doc.js` on this doc exit 0; `check-release-complete.mjs` exit 0; `check-renamed-headings.js CLAUDE.md` exit 0; `pnpm validate:liveness-probes` passes; `sugartown_get_epic` and `sugartown_get_changelog` return as before; `epicsShipped` is 126 before and after. `pnpm test:smoke` is 86 passed, 4 failed. The same 4 fail with `repo.js` reverted to its pre-#357 version, so they predate this work (#377).
+- [x] `git log --follow` on a moved release note (`RELEASE_NOTES_v0.9.0.md`) shows commit 91f4eb51 from before the move.
+- [x] The cadence names its trigger (first week of each quarter and year end), its command (`node scripts/docs-inventory.js --candidates`) and who approves (Bex), in `docs/workflows/rules-tools-audit-runbook.md` §Docs archive pass.
+
+### What didn't work
+
+- The first move loop took `$1` from the candidates output, so a filename with a space was skipped and `git mv` failed on it. One of 214 files was missed; the second pass found it because the candidates command still listed it.
+- The first smoke run failed 4 specs. I had to revert my only code change and rerun to show they were not mine.
+
+### Follow-ups
+
+| Follow-up | Kind | Where it went |
+|---|---|---|
+| Smoke: Accordion state specs and link crawl time out on `/articles/pink-moon-and-ledger` | implementation | #377 |
+| Inventory counts bare-filename references | workflow-docs | declined: the cadence's step 5 greps full paths and the live hits were historical |
+| Move list printed in a form safe for spaces | workflow-docs | declined: step 4 catches a missed file |
+| Briefs, reviews, diagrams, reports and the smaller folders: 74 stale files | implementation | declined this pass by Bex; flagged again by every quarterly run |
+
+### Friction line
+
+A filename with a space broke the first move loop, and I had to prove four failing smoke specs were not mine; both were caught by me before the commit, not by Bex.
+
+## Post-ship checks
+
+- [ ] CI on the push to main concludes success: `gh run list --workflow ci.yml --branch main --limit 1`.
+- [ ] `/platform` shows 126 epics shipped after the next stats run: `jq .repo.epicsShipped apps/web/src/generated/stats.json`.
 
 ## Related
 
