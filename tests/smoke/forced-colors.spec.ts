@@ -1,4 +1,5 @@
 import { test, expect, type Locator } from '@playwright/test'
+import { settle } from './helpers/settle'
 
 // #262: in forced-colours mode the browser removes box-shadow and replaces colours, so pressed used to
 // match hover and some hover matched rest. Each shaded surface now draws a Highlight outline: 1px on
@@ -22,7 +23,7 @@ for (const s of SURFACES) {
   test(`forced colours: ${s.name} shows hover and pressed`, async ({ page }) => {
     await page.emulateMedia({ forcedColors: 'active' })
     await page.goto(s.path)
-    await page.waitForLoadState('networkidle')
+    await settle(page)
     const el = page.locator(s.selector).locator('visible=true').first()
     const box = s.box ? el.locator(`xpath=ancestor::*[contains(@class,"${s.box}")][1]`) : el
     await el.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }))

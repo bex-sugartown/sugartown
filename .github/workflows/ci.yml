@@ -180,7 +180,7 @@ jobs:
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: pnpm
 
       - name: Install dependencies
@@ -261,6 +261,10 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      # stamp-ai-image's tests run scripts/ai-provenance/stamp.py, which imports Pillow.
+      - name: Install Pillow for the stamp tests
+        run: python3 -m pip install pillow
 
       - name: Studio Function tests
         run: pnpm test:studio-functions

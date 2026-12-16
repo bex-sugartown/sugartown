@@ -1,4 +1,5 @@
 import type { BrowserContext } from '@playwright/test'
+import { settle } from './settle'
 
 // Internal link crawler for ST-159 phase 3. Crawls the running preview, not
 // dist/: only content detail pages are prerendered, so a dist/ parse would miss
@@ -28,7 +29,7 @@ async function collectLinks(context: BrowserContext, origin: string, path: strin
   const page = await context.newPage()
   try {
     await page.goto(path)
-    await page.waitForLoadState('networkidle')
+    await settle(page)
     const hrefs = await page.$$eval('a[href]', (as) => as.map((a) => a.getAttribute('href') || ''))
     return hrefs
       .map((h) => internalTarget(h, origin, new URL(path, origin).href))
@@ -61,7 +62,7 @@ export async function checkInternalLinks(context: BrowserContext, origin: string
       const [path, { hashes, from }] = item
       try {
         await page.goto(path)
-        await page.waitForLoadState('networkidle')
+        await settle(page)
         const h1 =
           (await page
             .getByRole('heading', { level: 1 })

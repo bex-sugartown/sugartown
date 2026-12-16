@@ -1,6 +1,7 @@
 import { test, expect, type Page, type Locator } from '@playwright/test'
 import type { Theme } from './helpers/axe-allowlist'
 import { applyTheme, assertTheme } from './helpers/theme'
+import { settle } from './helpers/settle'
 
 // ST-251: hover, pressed and keyboard focus on the design-system chips, buttons and segmented
 // controls, in both themes. Storybook cannot show these states in a static story, so this spec is
@@ -30,7 +31,7 @@ const style = (el: Locator) =>
 async function open(page: Page, theme: Theme, surface: Surface) {
   await applyTheme(page, theme)
   await page.goto(surface.path)
-  await page.waitForLoadState('networkidle')
+  await settle(page)
   await assertTheme(page, theme)
   const el = page.locator(surface.selector).locator('visible=true').first()
   await el.scrollIntoViewIfNeeded()
@@ -93,7 +94,7 @@ for (const theme of ['light', 'dark'] as Theme[]) {
     test(`states (${theme}): ${s.name} shows pressed and a focus ring`, async ({ page }) => {
       await applyTheme(page, theme)
       await page.goto(s.path)
-      await page.waitForLoadState('networkidle')
+      await settle(page)
       await assertTheme(page, theme)
       const el = page.locator(s.selector).locator('visible=true').first()
       const box = s.box ? el.locator(`xpath=ancestor::*[contains(@class,"${s.box.slice(s.box.indexOf('"') + 1, -2)}")][1]`) : el

@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test'
+import { settle } from './settle'
 
 // Finds a real detail page at run time, so no test hardcodes a slug that can be
 // unpublished (ST-166, R-7). An empty or changed archive throws: a gate that
@@ -20,7 +21,7 @@ export const PAGE_TYPES: PageType[] = [
 export async function discoverFirstDetail(page: Page, archivePath: string, pattern: RegExp): Promise<string> {
   await page.goto(archivePath)
   await page.getByRole('heading', { level: 1 }).first().waitFor()
-  await page.waitForLoadState('networkidle')
+  await settle(page)
   const hrefs = await page.$$eval('a[href]', (as) => as.map((a) => a.getAttribute('href') || ''))
   const first = hrefs.find((h) => pattern.test(h))
   if (!first) {
