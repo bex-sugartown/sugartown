@@ -10,6 +10,8 @@
  * Pairs are derived, never listed (CLAUDE.md §Building a mechanism, rule 3):
  *   text      --st-X-fg on --st-X-bg, for every X that has both       4.5:1
  *   text      --st-color-text-* on --st-color-bg-canvas / -surface    4.5:1
+ *   text      --st-X-fg on --st-X-track, for every X that has both, with the
+ *             track (a translucent wash) laid over --st-stat-tile-bg  4.5:1
  *   non-text  NON_TEXT_BORDERS against the fill they enclose and the
  *             surface they sit on                                     3:1
  * NON_TEXT_BORDERS is the one hand-kept list: decorative hairlines (dividers,
@@ -136,9 +138,9 @@ const hex = (c) => '#' + c.map((v) => Math.round(v).toString(16).padStart(2, '0'
 const results = []
 const unresolved = []
 
-function check(theme, vars, canvas, kind, fgName, bgName, min) {
+function check(theme, vars, canvas, kind, fgName, bgName, min, under) {
   if (!vars[fgName] || !vars[bgName]) return
-  const bg = parseColor(vars[bgName], vars, canvas)
+  const bg = parseColor(vars[bgName], vars, under ?? canvas)
   const fg = bg && parseColor(vars[fgName], vars, bg)
   if (!bg || !fg) {
     unresolved.push(`[${theme}] ${fgName} on ${bgName}`)
@@ -154,6 +156,11 @@ for (const [theme, vars] of Object.entries(THEMES)) {
 
   for (const fg of names.filter((n) => /-fg$/.test(n))) {
     check(theme, vars, canvas, 'text', fg, fg.replace(/-fg$/, '-bg'), TEXT_MIN)
+  }
+  // A translucent track only has a colour once laid over what sits beneath it: the stat tile.
+  const tile = parseColor(vars['--st-stat-tile-bg'], vars, canvas)
+  for (const fg of names.filter((n) => /-fg$/.test(n) && vars[n.replace(/-fg$/, '-track')])) {
+    check(theme, vars, canvas, 'text', fg, fg.replace(/-fg$/, '-track'), TEXT_MIN, tile ?? undefined)
   }
   for (const fg of names.filter((n) => /^--st-color-text-[a-z0-9-]+$/.test(n))) {
     for (const surface of SURROUNDS) check(theme, vars, canvas, 'text', fg, surface, TEXT_MIN)

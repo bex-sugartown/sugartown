@@ -745,6 +745,24 @@ const PROBES = [
   },
 
   {
+    gate: 'validate:contrast (CWV track)',
+    why: 'a CWV badge colour at 4.09:1 on its translucent track over the stat tile must be rejected (#349)',
+    run: () =>
+      gateProbe({
+        cmd: 'pnpm',
+        args: ['--filter', 'web', 'validate:contrast'],
+        success: 'rejected the amber-700 warn badge',
+        breakIt: () =>
+          mutateFile('apps/web/src/design-system/styles/theme.pink-moon.css', (css) =>
+            css.replace(
+              '--st-cwv-warn-fg:     var(--st-color-amber-800);',
+              '--st-cwv-warn-fg:     var(--st-color-amber-700);'
+            )
+          ),
+      }),
+  },
+
+  {
     gate: 'validate:states',
     why: 'a clickable component with a hover rule and no pressed or focus rule must be rejected (ST-252 post-mortem)',
     run: () =>
