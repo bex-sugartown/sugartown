@@ -105,3 +105,16 @@ Brief must also state: which slice of the files in scope this subagent covers (a
 ## Open decisions this runbook does not resolve
 
 D-2 (steady-state cadence), D-4 (trigger mechanism), and D-5 (scripting the staleness sweep) all wait on calibration data from run 1 (and, for D-2, run 2). D-3 (token budget) gets its baseline number from run 1's KPI capture. D-6 (shipped-doc archive threshold) is confirmed with Bex before each cycle's housekeeping pass, until a standing default is set. D-1 (Linear tracking shape) is resolved: no Linear, repo-only, since Linear was retired as the tracker repo-wide (ST-117, 2026-09-05). See the PRD's Open Decisions table for full option lists, owners, and the D-1 resolution note.
+
+## Docs archive pass (#357)
+
+**Run the docs archive pass quarterly (first week of January, April, July, October) and once at year end.** Bex approves every move; a session never moves files unprompted.
+
+1. Run `node scripts/docs-inventory.js --candidates`. It prints the MOVE list (archive rule v1, `docs/reports/docs-audit-2026.md` §Archive rule) and the FLAG list (stale files the rule never moves).
+2. Ask Bex with one `AskUserQuestion`: approve the MOVE list, trim it, or stop. Ask separately which FLAG files, if any, she wants moved.
+3. Move approved files with `git mv` to `docs/archive/{current year}/{folder}/`, one commit per folder.
+4. Run the candidates command again. MOVE must read 0.
+5. Run `git grep -F` for each moved path. Fix any hit outside `docs/archive/`, `docs/shipped/`, `docs/release-notes/` and `CHANGELOG.md` (historical records keep the old path).
+6. Check the `/platform` epic count did not drop: `cd apps/web && node -e "import('./scripts/stats/repo.js').then(m=>console.log(m.collectRepo()))"`. `epicsShipped` must equal its value before the move or rise.
+
+Never archive: `docs/conventions/`, `docs/workflows/`, `docs/ai/`, `docs/brand/`, `docs/epic-template.md`, the `*-prompt.md` files, `docs/backlog/`. Never delete a file. Never touch gitignored paths.
