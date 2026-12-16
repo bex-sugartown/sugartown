@@ -34,7 +34,6 @@ const meta = {
   title: 'Patterns/GlossaryTermAnnotation',
   component: GlossaryTermAnnotation,
   tags: ['autodocs'],
-  // #364: pink link text fails AA contrast; axe reports it as todo until that lands.
   parameters: { layout: 'padded' },
   decorators: [withRouter],
   render: (args) => <Paragraph value={args.value} />,

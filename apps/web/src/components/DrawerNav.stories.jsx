@@ -22,7 +22,6 @@ const meta = {
   title: 'Patterns/DrawerNav',
   component: DrawerNav,
   tags: ['autodocs'],
-  // #364: pink link text fails AA contrast; axe reports it as todo until that lands.
   parameters: { layout: 'padded' },
   decorators: [withRouter],
   args: { onClose: () => {} },

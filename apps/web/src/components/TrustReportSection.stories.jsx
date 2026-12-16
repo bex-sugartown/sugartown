@@ -24,7 +24,6 @@ const meta = {
   tags: ['autodocs'],
   // ScoreRing counts up when it scrolls into view; rings below the fold never do in a
   // full-page capture. Reduced motion shows the final score at once.
-  // #364: pink link text fails AA contrast; axe reports it as todo until that lands.
   parameters: { layout: 'padded', chromatic: { prefersReducedMotion: 'reduce' } },
   decorators: [withRouter],
   beforeEach: () => {
