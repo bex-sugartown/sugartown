@@ -12,6 +12,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #345: `updatedAt` is stamped on every publish of a node, article, case study or page, whether from Studio's Publish button, the Sanity MCP or a script, so UPDATED labels and `dateModified` stop going stale. (Sanity Function `stamp-updated-at`; MCP publish of Contact moved `updatedAt` from 2026-05-05 to 2026-12-16; `node --test` 2 pass.)
 - #349: `pnpm validate:contrast` pairs each Core Web Vitals badge colour with its track over the stat tile, so a failing badge colour is caught before live data renders it. (Reverting `--st-cwv-warn-fg` to amber-700 fails at 4.09:1; all 3 pairs pass in 4 themes; liveness probes 64 gates live.)
 - #370: Image check M no longer guesses that an image is AI-generated from an AI tool's name in its alt or caption; the AI-Generated toggle is the only signal, so a screenshot of a Claude chat stops warning. (`pnpm validate:content`: 1 image warning before, 0 of 146 after; `pnpm validate:liveness-probes` 63 gates live.)
 - #372: The Storybook 11 agent skills and their `CLAUDE.md` section are declined; `.claude/rules/storybook.md` now says to revert them after each `storybook upgrade`. (Upgrade CLI has no skip flag; `write-stories` contradicts the one-Snapshot-per-file rule.)

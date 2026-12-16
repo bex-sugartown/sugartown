@@ -16,7 +16,9 @@
 
 import {definePlugin, useDocumentOperation, type DocumentActionComponent, type DocumentActionProps} from 'sanity'
 
-const TIMESTAMPED_TYPES = new Set(['node', 'article', 'caseStudy', 'page'])
+import {TIMESTAMPED_TYPES as TYPES} from './timestampedTypes'
+
+const TIMESTAMPED_TYPES = new Set<string>(TYPES)
 
 function withAutoTimestamp(OriginalAction: DocumentActionComponent): DocumentActionComponent {
   return function AutoTimestampPublish(props: DocumentActionProps) {

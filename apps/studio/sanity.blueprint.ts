@@ -1,4 +1,5 @@
 import {defineBlueprint, defineDocumentFunction} from '@sanity/blueprints'
+import {TIMESTAMPED_TYPES} from './plugins/timestampedTypes'
 
 /**
  * ST-204: Sanity Functions for this project. Deployed with `npx sanity blueprints deploy` from apps/studio
@@ -25,8 +26,8 @@ const STAMP_FILTER = [
   ].join(' || ')})`,
 ].join(' && ')
 
-// The four types that carry updatedAt (the same set as plugins/autoTimestamps.ts).
-const UPDATED_AT_FILTER = `_type in ["node", "article", "caseStudy", "page"]`
+// The types that carry updatedAt: one list, shared with plugins/autoTimestamps.ts.
+const UPDATED_AT_FILTER = `_type in [${TIMESTAMPED_TYPES.map((t) => `"${t}"`).join(', ')}]`
 
 export default defineBlueprint({
   resources: [
