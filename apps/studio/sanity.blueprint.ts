@@ -65,7 +65,8 @@ export default defineBlueprint({
       event: {
         on: ['publish'],
         filter: UPDATED_AT_FILTER,
-        projection: '{_id}',
+        // updatedAt lets the handler skip the publish event its own write causes (#378).
+        projection: '{_id, updatedAt}',
         resource: {type: 'dataset', id: 'poalmzla.production'},
       },
     }),

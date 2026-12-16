@@ -26,7 +26,20 @@ export async function stampUpdatedAt(client, id, now = new Date().toISOString())
   return {id: target, updatedAt: now}
 }
 
+// #378: Sanity blocked this Function as recursive, so its own write must not run it again.
+// A document stamped within this window was stamped by this Function a moment ago.
+export const RECENT_MS = 30_000
+
+export function stampedRecently(updatedAt, now = Date.now()) {
+  const t = Date.parse(updatedAt)
+  return Number.isFinite(t) && now - t >= 0 && now - t < RECENT_MS
+}
+
 export const handler = documentEventHandler(async ({context, event}) => {
+  if (stampedRecently(event.data.updatedAt)) {
+    console.log(`skipped ${event.data._id}: updatedAt stamped under ${RECENT_MS / 1000}s ago`)
+    return
+  }
   const client = createClient({...context.clientOptions, apiVersion: API_VERSION})
   const result = await stampUpdatedAt(client, event.data._id)
   console.log(`stamped updatedAt ${result.updatedAt} on ${result.id}`)
