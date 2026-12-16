@@ -247,6 +247,8 @@ Four rules make this safe:
 Abandoning execution returns the issue to `Todo`, or `On Hold` if blocked. Never leave it at
 `In Progress`.
 
+**Label every issue you create, from the existing labels first.** Run `gh label list --limit 200`, pick each label that fits (a topic label such as `AI Ethics`, `a11y` or `Design System`, plus a type label such as `bug` or `chore`) and pass them as `--label`. Create a label only when none fits, and say so in the reply with the reason. `/st-new-epic` keeps its own stricter Step 1 rule (never creates labels); `/st-new-tool` and bare issues follow this one. An existing issue found with no labels gets the same treatment. (2026-12-16: 69 issues had no label, and a filter on `AI Ethics` missed 11 AI-image issues.)
+
 **An issue labelled `cloud` may run in a cloud session.** `docs/workflows/cloud-execution.md` is
 the procedure. A cloud session never closes its issue; a local session merges the branch and
 closes it (§Hand-back there).
