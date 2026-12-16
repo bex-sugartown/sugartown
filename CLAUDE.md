@@ -269,6 +269,10 @@ the word is `issue`.
 Full mechanics: `.claude/skills/st-new-epic/docs/new-epic-prompt.md` and `docs/epic-template.md`
 §Epic Lifecycle.
 
+### Schema deployed from a branch
+
+**A mid-epic `sanity schema deploy` from a feature branch obliges one of two things before the session ends: merge that schema change to `main`, or record the drift in the epic doc.** Until then the deployed schema differs from `main`, and the next push to `main` fails "Validate schema parity" in CI. `/st-morning` runs `pnpm validate:schema-parity` on `main` and reports drift. (#138: ST-135 deployed from an unmerged branch on 2026-09-22; CI on `main` was red 2026-09-24.)
+
 ### Merge conflict cleanup
 
 Never end a session with an unresolved merge conflict. Either resolve it and commit the merge, or abort it (`git merge --abort`) and document why. One left overnight blocks the next session's morning housekeeping and leaves the working tree state unclear.

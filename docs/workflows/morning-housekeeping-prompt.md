@@ -138,6 +138,14 @@ ps -axo pid=,etime=,command= | grep -E 'vite\.js|sanity/bin|storybook|next-serve
 - Any process in the second list that is not one of the four servers above is an orphan (found 2026-11-13: Vite on :5174, 7 days old). List it and offer to stop it.
 - Report only. Do not kill anything. The restart offer is in Phase 3.
 
+**Schema drift** — does the deployed Sanity schema match `main`? (#138)
+```bash
+git branch --show-current   # run the check below only when this prints main
+pnpm validate:schema-parity
+```
+- Exit 0: no drift, say nothing. Exit 1: report it under Unfinished Business. A schema deployed from an unmerged branch is the usual cause; the next push to `main` fails CI until that branch merges or `npx sanity schema deploy` is re-run from `main`.
+- On any other branch the result compares that branch, not `main`. Skip the check there and say so.
+
 **Sanity Studio** — are there available package updates?
 Check the installed `sanity` version in `apps/studio/package.json` and note it in the briefing. A full upgrade check can be done manually if needed.
 
@@ -299,6 +307,7 @@ Examples of things to flag:
 - Stashed changes I may have forgotten about
 - Remote branches with no local counterpart that have unmerged work
 - A code sweep that is due or stalled (Phase 1, Code sweep). Name the package. A sweep is advisory: it never blocks other work
+- **Schema drift** (Phase 1, Schema drift): name the branch the schema was deployed from, if the epic doc or `git log` shows one
 
 Do not flag things that are fine. Only flag things that need a decision or action.
 
