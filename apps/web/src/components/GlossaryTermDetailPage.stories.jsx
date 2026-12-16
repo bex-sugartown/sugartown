@@ -102,7 +102,7 @@ function TermShell({ term, abbreviation, pronunciation, items }) {
         {pronunciation && <p className={styles.pronunciation}>{pronunciation}</p>}
       </PageHeader>
 
-      <Inset variant="summary" label="Definition">
+      <Inset variant="summary" label="Definition" className={styles.leadBlock}>
         <PortableText
           value={LEAD_DEFINITION}
           components={{ block: { normal: ({ children }) => <p>{children}</p> } }}

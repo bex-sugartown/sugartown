@@ -12,6 +12,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #304: A glossary term's lead definition now renders as a labelled "Definition" region instead of a quotation, with the same spacing as before. (Rendered gaps measured 56px above and 24px below, identical to the old blockquote; `pnpm --filter storybook test:a11y` 996 pass; contrast 5.47:1 label, 17.12:1 text in light.)
 - #231: The vspec contrast rule now allows 3:1 for large text (24px, or 18.66px bold, and up), so brand-pink h2 headings (3.47:1 in light) meet it; everything smaller stays at 4.5:1. (Measured 2026-11-15 with the browser script in `docs/conventions/vspec-rules.md` §Contrast.)
 - #379: Link hover colour in dark mode (and the mobile nav hover) now passes AA contrast; `validate:contrast` checks it. (`pnpm validate:contrast` 154 pairs, 0 below; storybook a11y 996 pass.)
 - #168: The three "GitHub" board links on `/platform/governance` now point at the public open-issues list, because the project board is private and returned 404 to visitors. (`curl` of the new URL returns 200; `gh project view 1` reports `public: false`; `pnpm validate:urls` clean; the live link check re-runs after deploy.)

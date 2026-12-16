@@ -117,6 +117,11 @@
   text-transform: uppercase;
 }
 
+/* Lead definition (Inset summary): the summary variant has no outer margin, so restore the quote's old vertical rhythm (#304). */
+.leadBlock {
+  margin-block: var(--st-blockquote-margin-block);
+}
+
 /* Used In / Related Content rows inside the metadata ledger:
    type-label chip + linked title per row */
 .refList {

@@ -222,7 +222,7 @@ export default function GlossaryTermPage() {
 
             {/* ── Definition ────────────────────────────────────────── */}
             {term.definition && (
-              <Inset variant="summary" label="Definition">
+              <Inset variant="summary" label="Definition" className={styles.leadBlock}>
                 <PortableText
                   value={term.definition}
                   components={{ block: { normal: ({ children }) => <p>{children}</p> } }}
