@@ -62,6 +62,8 @@ export function useSanityDoc(query, params, initialData) {
   return { data, loading, notFound }
 }
 
+const EMPTY_LIST = []
+
 /**
  * useSanityList(query, params)
  *
@@ -69,42 +71,38 @@ export function useSanityDoc(query, params, initialData) {
  * Returns { data: [], loading }.
  */
 export function useSanityList(query, params) {
-  const [data, setData] = useState([])
-  const [loading, setLoading] = useState(true)
-
+  // #343: `loading` is worked out from whether the current query and params have a finished
+  // fetch, not from a flag only an effect sets. A flag lags one render behind a changed query,
+  // which painted an empty list before "Loading…".
   const paramsKey = JSON.stringify(params ?? {})
+  const requestKey = query ? `${query}\u0000${paramsKey}` : null
+  const [result, setResult] = useState({ key: null, data: [] })
 
   useEffect(() => {
     // A null query means "nothing to fetch": no request, no console error (#315 sweep).
-    // Clear the list so a previous query's results do not linger (e.g. glossary terms
-    // when TaxonomyDetailPage moves from a category to a tag)
-    if (!query) {
-      setData([])
-      setLoading(false)
-      return
-    }
+    if (!requestKey) return
     let cancelled = false
-    setLoading(true)
 
     client
       .fetch(query, JSON.parse(paramsKey))
-      .then((result) => {
+      .then((res) => {
         if (cancelled) return
-        setData(result ?? [])
-        setLoading(false)
+        setResult({ key: requestKey, data: res ?? [] })
       })
       .catch((err) => {
         if (cancelled) return
         console.error('[useSanityList] fetch error:', err)
-        setLoading(false)
+        setResult({ key: requestKey, data: [] })
       })
 
     return () => {
       cancelled = true
     }
-  }, [query, paramsKey])
+  }, [query, paramsKey, requestKey])
 
-  return { data, loading }
+  // Results from another query never show (e.g. glossary terms after moving category to tag)
+  const settled = requestKey !== null && result.key === requestKey
+  return { data: settled ? result.data : EMPTY_LIST, loading: requestKey !== null && !settled }
 }
 
 /**
