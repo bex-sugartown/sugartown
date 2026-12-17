@@ -106,7 +106,7 @@ export const AlphaBucketLayout = {
   render: () => {
     const activeLetters = new Set(Object.keys(mockTools))
     return (
-      <main className={`${styles.archivePage} ${styles.archivePageWide}`}>
+      <main className={styles.archivePage}>
         <PageHeader
           breadcrumb={<Breadcrumb items={[{ label: 'Library', href: '/library' }]} />}
           title="Tools & Platforms"
@@ -179,7 +179,7 @@ export const PeopleLayout = {
 export const ProjectsLayout = {
   name: 'Projects Layout (/projects)',
   render: () => (
-    <main className={`${styles.archivePage} ${styles.archivePageWide}`}>
+    <main className={styles.archivePage}>
       <PageHeader
         breadcrumb={<Breadcrumb items={[{ label: 'Library', href: '/library' }]} />}
         title="Projects"

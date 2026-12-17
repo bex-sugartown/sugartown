@@ -10,14 +10,10 @@
 /* ── Page wrapper ────────────────────────────────────────────────── */
 .archivePage {
   width: 100%;
-  max-width: var(--st-width-detail);
+  max-width: 1164px; /* #394: every archive is 1164px (pages.module.css .archivePage); tags, tools, projects, categories and people no longer differ */
   margin: 0 auto;
   padding: 3rem 1.5rem 5rem;
-}
-
-/* Wide variant for multi-col layouts (tags, future glossary) */
-.archivePageWide {
-  max-width: var(--st-width-detail-wide);
+  box-sizing: border-box;
 }
 
 /* ── Header row ──────────────────────────────────────────────────── */

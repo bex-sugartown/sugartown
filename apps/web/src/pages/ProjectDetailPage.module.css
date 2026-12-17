@@ -10,13 +10,7 @@
  * (with var(--st-color-brand-primary) as CSS fallback).
  */
 
-/* ── Page wrapper ────────────────────────────────────────────────── */
-.projectPage {
-  max-width: var(--st-width-detail-wide);
-  margin: 0 auto;
-  padding: 3rem 1.5rem 5rem;
-  box-sizing: border-box;
-}
+/* #394: the page wrapper is pages.module.css .entityDetailPage, as on Tool and Person; the old .projectPage lacked width:100% and shrank inside the flex parent. */
 
 /* ── Colour accent bar — width + height override for project full-width bar ── */
 /* Structural base is in pages.module.css .accentBar */

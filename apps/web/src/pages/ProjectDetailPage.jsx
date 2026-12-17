@@ -57,7 +57,7 @@ export default function ProjectDetailPage() {
   if (notFound || !project) return <NotFoundPage />
 
   return (
-    <main className={styles.projectPage}>
+    <main className={pageStyles.entityDetailPage}>
       <SeoHead seo={seo} jsonLd={generateJsonLd(project, siteSettings)} />
 
       <PageHeader

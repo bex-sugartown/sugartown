@@ -231,7 +231,7 @@ export default function TaxonomyArchivePage() {
   const list = items ?? []
 
   return (
-    <main className={`${styles.archivePage}${config.layout === 'flat-grid' ? ` ${styles.archivePageWide}` : ''}`}>
+    <main className={styles.archivePage}>
       <PageHeader
         breadcrumb={
           pathSegment !== 'people' ? (
