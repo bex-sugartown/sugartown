@@ -175,6 +175,18 @@ export const Default: Story = {
   render: (args) => <HeroSection section={buildSection(args)} />,
 };
 
+/**
+ * Type eyebrow (#393) — on article, node, case study and release note pages the eyebrow
+ * is the type label and links to its archive. Typed custom text stays plain.
+ */
+export const TypeEyebrow: Story = {
+  name: 'Type eyebrow (linked)',
+  args: { imageWidth: 'full-width' },
+  render: (args) => (
+    <HeroSection section={buildSection(args, { eyebrow: 'Node', _meta: { date: '2024-03-01', docType: 'node' } })} />
+  ),
+};
+
 /** Content-width hero — constrained to reading column width with 35px radius. */
 export const ContentWidth: Story = {
   name: 'Content width',
@@ -234,6 +246,9 @@ export const Snapshot: Story = {
     <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem', padding: '2rem', background: 'var(--st-color-bg-surface)' }}>
       <HeroSection section={buildSection(args, { imageWidth: 'full-width' })} />
       <HeroSection section={buildSection(args, { imageWidth: 'content-width' })} />
+      {/* #393: linked type eyebrow, and a custom eyebrow that stays plain */}
+      <HeroSection section={buildSection(args, { eyebrow: 'Case Study', _meta: { date: '2024-03-01', docType: 'caseStudy' } })} />
+      <HeroSection section={buildSection(args, { eyebrow: 'Design System', _meta: { date: '2024-03-01', docType: 'article' } })} />
     </div>
   ),
 };

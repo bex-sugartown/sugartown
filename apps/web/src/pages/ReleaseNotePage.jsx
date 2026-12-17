@@ -48,7 +48,7 @@ export default function ReleaseNotePage() {
   return (
     <main>
       <SeoHead seo={seo} heroImageUrl={heroImageUrl} jsonLd={generateJsonLd(note, siteSettings, { imageUrl: seoShareImageUrl(seo) })} />
-      {leadHero && <PageSections sections={[leadHero]} docMeta={{ date: note.publishedAt }} />}
+      {leadHero && <PageSections sections={[leadHero]} docMeta={{ docType: 'releaseNote', date: note.publishedAt }} />}
       <div className={styles.detailPage} data-has-margin={showMargin || undefined}>
 
         <MetadataCard

@@ -68,7 +68,7 @@ export default function CaseStudyPage() {
   return (
     <main>
       <SeoHead seo={seo} heroImageUrl={heroImageUrl} jsonLd={generateJsonLd(caseStudy, siteSettings, { imageUrl: seoShareImageUrl(seo) })} />
-      {leadHero && <PageSections sections={[leadHero]} docMeta={{ date: caseStudy.publishedAt, status: caseStudy.status }} />}
+      {leadHero && <PageSections sections={[leadHero]} docMeta={{ docType: 'caseStudy', date: caseStudy.publishedAt, status: caseStudy.status }} />}
       <div className={styles.detailPage} data-has-margin={showMargin || undefined} style={{ '--sidebar-row': sidebarRow }}>
 
         <MetadataCard

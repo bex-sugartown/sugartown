@@ -261,6 +261,34 @@ export function getArchivePath(docType) {
   return map[docType] ?? null
 }
 
+/**
+ * TYPE_LABELS — the singular label each content type shows as its hero eyebrow (#393).
+ * The eyebrow names the type and links to getArchivePath(docType); it is not a breadcrumb.
+ */
+const TYPE_LABELS = {
+  article: 'Article',
+  caseStudy: 'Case Study',
+  releaseNote: 'Release Note',
+  node: 'Node',
+}
+
+/**
+ * getTypeEyebrow(docType, typed) → { label, href } | null
+ *
+ * An empty typed eyebrow, or one that is just the type's own label, is the automatic
+ * case: label plus archive link. Any other typed text is a custom override: no link.
+ */
+export function getTypeEyebrow(docType, typed) {
+  const label = TYPE_LABELS[docType]
+  const href = getArchivePath(docType)
+  if (!label || !href) return null
+  const text = (typed ?? '').trim()
+  // The plural also counts as automatic: release notes carry "Release Notes" today.
+  const norm = (v) => v.toLowerCase().replace(/ies$/, 'y').replace(/s$/, '')
+  if (text && norm(text) !== norm(label)) return null
+  return { label, href }
+}
+
 // ─── Route classification helpers ────────────────────────────────────────────
 
 /**

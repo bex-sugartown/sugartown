@@ -16,7 +16,7 @@ import { heroImageUrl } from '../lib/heroImage'
 import StatCard from './StatCard'
 // #317: stats.json loads on demand (useStats), never in the entry chunk.
 import { formatMeasuredDate, statsMeasuredAt, useStats } from '../lib/stats'
-import { TRUST_LINKS, getCanonicalPath } from '../lib/routes'
+import { TRUST_LINKS, getCanonicalPath, getTypeEyebrow } from '../lib/routes'
 import RichText from './RichText'
 import CardBuilderSection from './CardBuilderSection'
 import ImageLightbox from './ImageLightbox'
@@ -187,6 +187,8 @@ export function HeroSection({ section }) {
   const { heading, subheading, eyebrow, imageTreatment, backgroundImage, ctas, imageWidth, showStatRail, showMetaFinePrint } = section
   const backgroundStyles = {}
   const hasImage = backgroundImage?.asset
+  // #393: on article, node, case study and release note pages the eyebrow is the type label, linked to its archive.
+  const typeEyebrow = section._meta?.docType ? getTypeEyebrow(section._meta.docType, eyebrow) : null
 
   if (hasImage) {
     const x = backgroundImage.hotspot?.x ?? 0.5
@@ -254,7 +256,9 @@ export function HeroSection({ section }) {
   // Hero content elements — shared between panel and non-panel rendering
   const heroElements = (
     <>
-      {eyebrow && <span className={styles.heroEyebrow}>{eyebrow}</span>}
+      {typeEyebrow
+        ? <span className={styles.heroEyebrow}><Link className={styles.eyebrowLink} to={typeEyebrow.href}>{typeEyebrow.label}</Link></span>
+        : eyebrow && <span className={styles.heroEyebrow}>{eyebrow}</span>}
       {heading && <h1 className={styles.heroHeading}>{heading}</h1>}
       {subheading && <p className={styles.heroSubheading}>{subheading}</p>}
       {showMetaFinePrint && section._meta && (() => {
