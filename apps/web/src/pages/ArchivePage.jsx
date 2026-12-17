@@ -236,7 +236,10 @@ function ArchiveListing({ contentType, archiveDoc, archiveSlug }) {
   // Layout toggle: default from Sanity displayStyle, user can override.
   // Persists user choice in sessionStorage keyed to the archive slug.
   const defaultLayout = archiveDoc?.displayStyle === 'list' ? 'list' : 'grid'
+  // ?layout=grid|list (set by the knowledge graph's view toggle) wins over the stored choice.
   const [layout, setLayout] = useState(() => {
+    const fromUrl = new URLSearchParams(window.location.search).get('layout')
+    if (fromUrl === 'grid' || fromUrl === 'list') return fromUrl
     try {
       return sessionStorage.getItem(`archive-layout-${archiveSlug}`) || defaultLayout
     } catch {
@@ -258,14 +261,6 @@ function ArchiveListing({ contentType, archiveDoc, archiveSlug }) {
   const view = searchParams.get('view') === 'graph' ? 'graph' : 'grid'
   // Multi-type archives allow graph view regardless of type; single-type only for nodes
   const isGraphView = view === 'graph' && (isMultiType || contentType === 'node')
-  const setView = useCallback((v) => {
-    setSearchParams(prev => {
-      const next = new URLSearchParams(prev)
-      if (v === 'graph') next.set('view', 'graph')
-      else next.delete('view')
-      return next
-    }, { replace: true })
-  }, [setSearchParams])
 
   // Node-only graph for single-type /nodes archive
   const nodeGraph = useMemo(() => {
@@ -288,6 +283,22 @@ function ArchiveListing({ contentType, archiveDoc, archiveSlug }) {
   const handleNodeClick = useCallback((node) => {
     setSelectedGraphNode(node ?? null)
   }, [])
+
+  // Leaving graph view keeps a selected category or project hub as an active filter (ST-321).
+  // One URL update, so the view change and the filter cannot overwrite each other.
+  const leaveGraphView = () => {
+    const hub = selectedGraphNode
+    setSelectedGraphNode(null)
+    setSearchParams(prev => {
+      const next = new URLSearchParams(prev)
+      next.delete('view')
+      if (hub?.type === 'category' || hub?.type === 'project') {
+        next.set(hub.type, hub.id.slice(hub.type.length + 1))
+        next.delete('page')
+      }
+      return next
+    }, { replace: true })
+  }
 
   // ── Mobile filter drawer ───────────────────────────────────────────────────
   const [filterDrawerOpen, setFilterDrawerOpen] = useState(false)
@@ -333,7 +344,7 @@ function ArchiveListing({ contentType, archiveDoc, archiveSlug }) {
         {/* Release notes carry no taxonomy to connect, and the graph excludes them (stats/graph.js). */}
         <ViewToggle
           value={isGraphView ? 'graph' : layout}
-          onChange={(next) => { if (isGraphView) { setView('grid'); setSelectedGraphNode(null) }; handleLayoutChange(next) }}
+          onChange={(next) => { if (isGraphView) leaveGraphView(); handleLayoutChange(next) }}
           showGraph={contentType !== 'releaseNote'}
           graphHref={graphCtaHref}
           graphLabel="View in knowledge graph"

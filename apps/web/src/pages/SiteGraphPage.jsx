@@ -49,6 +49,21 @@ const COLOR_TOKENS = {
 
 const HUB_TYPE_LABELS = { project: 'Project', category: 'Category' }
 
+/**
+ * Grid and list targets for the view toggle. With a category or project hub selected, both carry
+ * it as the archive's own filter param (useFilterState FACET_IDS) and name the layout, because the
+ * archive otherwise picks its layout from sessionStorage. With nothing selected, both are the bare
+ * archive href, as before. Tags and items carry nothing (ST-321 Non-Goals).
+ */
+function archiveViewHrefs(archiveHref, selectedNode) {
+  if (selectedNode?.type !== 'category' && selectedNode?.type !== 'project') {
+    return { gridHref: archiveHref, listHref: archiveHref }
+  }
+  const slug = selectedNode.id.slice(selectedNode.type.length + 1)
+  const build = layout => `${archiveHref}?${new URLSearchParams({ [selectedNode.type]: slug, layout })}`
+  return { gridHref: build('grid'), listHref: build('list') }
+}
+
 function filterGraph(siteGraph, typeFilter) {
   if (!siteGraph?.nodes) return null
 
@@ -211,7 +226,8 @@ export default function SiteGraphPage() {
         <div className={pageStyles.archiveToolbarLeft}>
           {(() => {
             const archiveHref = typeFilter === 'caseStudy' ? '/case-studies' : typeFilter === 'node' ? '/nodes' : typeFilter === 'article' ? '/articles' : '/library'
-            return <ViewToggle value="graph" onChange={() => {}} gridHref={archiveHref} listHref={archiveHref} />
+            const { gridHref, listHref } = archiveViewHrefs(archiveHref, selectedNode)
+            return <ViewToggle value="graph" onChange={() => {}} gridHref={gridHref} listHref={listHref} />
           })()}
           <span className={pageStyles.archiveToolbarDivider} aria-hidden="true" />
           <FilterStrip

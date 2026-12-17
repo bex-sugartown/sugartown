@@ -1,7 +1,7 @@
 ---
 **Epic:** ST-321 — Knowledge graph linking audit and taxonomy click-path QA
 **Issue:** [#321](https://github.com/bex-sugartown/sugartown/issues/321)
-**Status:** Backlog
+**Status:** In Progress (Phase 1 done 2026-12-17)
 **Priority:** 🟣 Soon
 **Merge strategy:** (a) Merge-as-you-go — one commit per phase, one CHANGELOG line at end
 **Visual:** no
@@ -29,9 +29,9 @@ Not applicable, no content piece.
 
 ## Scope
 
-- [ ] **S1 Audit.** Click through every node type on `/knowledge-graph` and on each archive's `?view=graph` in the browser. Record each link target, state carried, and result in a findings table in this doc — layer: frontend (read only)
-- [ ] **S2 Carry-over fix.** A selected category or project hub node passes its slug to the grid and list toggle targets as the archive's existing filter param. On `ArchivePage` graph view, switching back to grid keeps the selection as an active filter — layer: frontend
-- [ ] **S3 Fix audit findings.** Each broken or dead-end link found in S1 is fixed, or filed as an issue with a reason — layer: frontend
+- [x] **S1 Audit.** Click through every node type on `/knowledge-graph` and on each archive's `?view=graph` in the browser. Record each link target, state carried, and result in a findings table in this doc — layer: frontend (read only)
+- [x] **S2 Carry-over fix.** A selected category or project hub node passes its slug to the grid and list toggle targets as the archive's existing filter param. On `ArchivePage` graph view, switching back to grid keeps the selection as an active filter — layer: frontend
+- [x] **S3 Fix audit findings.** Each broken or dead-end link found in S1 is fixed, or filed as an issue with a reason — layer: frontend
 - [ ] **S4 Click-path specs.** Playwright specs under `tests/` covering: graph node → view toggle → filter held; taxonomy chip on a detail page → archive with filter applied; nav item → expected route; glossary term link → term page; back button restores prior state — layer: tooling
 - [ ] **S5 Link and orphan validator.** A `pnpm validate:*` script that reads the generated site data and fails when a category, tag, project or glossary term page cannot be reached from navigation or content, or when an internal link resolves to no route — layer: tooling
 - [ ] **S6 Graph-to-content agreement check.** A check that every `siteGraph` edge in `stats.json` matches a real reference in content, and every content taxonomy reference appears as an edge — layer: tooling
@@ -46,6 +46,27 @@ Not applicable, no content piece.
 | 2 | S4, S5, S6, S7, S8 | Click-path specs, link and orphan validator, graph-to-content check, manual checklist, all wired to CI |
 
 Merge strategy (a): Phase 1 merges to `main` on completion, so the reader-facing fix does not wait for the tooling.
+
+## S1 Audit findings (Phase 1, 2026-12-17, local dev server, preview mode)
+
+Verified by clicking in the browser pane unless marked. "Unverified" means the link's target was read from code or the rendered `href` but not visited.
+
+| Surface | Node or link kind | Target and state carried | Result |
+|---|---|---|---|
+| `/knowledge-graph` | Category hub node click | Rail shows label and connected-item count; toggle hrefs gain `?category=<slug>&layout=` | Fixed (S2) |
+| `/knowledge-graph` | Project hub node (via `/library?project=sugartown-cms&layout=grid`) | Same code path as category; URL opens grid, 34 items, project box checked | Works (landing verified by URL; node click not repeated) |
+| `/knowledge-graph` | List view toggle, hub selected | `/library?category=ways-of-working&layout=list` lands in list layout, category checked in filter bar, 8 rows | Fixed (S2) |
+| `/knowledge-graph` | Grid view toggle, hub selected | `?layout=grid` overrides a stored list choice | Fixed (S2), landing verified via URL |
+| `/knowledge-graph` | Grid and List toggle, nothing selected | Bare `/library`; layout comes from sessionStorage, so List can land in grid | Filed (#383) |
+| `/knowledge-graph` | Hub rail link "View category →" | `href="/categories/ways-of-working"` | Unverified (destination not visited) |
+| `/knowledge-graph` | Item node click | Rail shows a ContentCard | Unverified (not clicked) |
+| `/knowledge-graph` | Tag node | Hidden in the "All" view; shown only in a type-filtered view | Unverified; tag carry-over stays a Non-Goal |
+| `/library?view=graph` | Category hub node click, then Grid toggle | Lands on `/library?category=content-architecture`, 16 items, category checked | Fixed (S2) |
+| `/library?view=graph` | Grid toggle, nothing selected | Removes `view`, no filter | Works (code path only: hub is null) |
+| Both graph surfaces | Any node click | React error "Cannot update a component while rendering a different component" from `KnowledgeGraph.jsx` `handleNodeClick` (parent callback ran inside a state updater) | Fixed (S3); console clean after the fix |
+| Graph vs content | Category `ways-of-working` | Graph says 7 connected items; archive filter returns 8. The extra one, `/nodes/witness-never-in-the-room-context-transfer`, is missing from `stats.json` `siteGraph` (stats are a build-time snapshot; preview mode also shows drafts) | Carried to S6 |
+
+Layout is carried by URL for graph-to-archive moves: `ArchiveListing` reads `?layout=` once at mount and otherwise falls back to `sessionStorage` `archive-layout-<slug>`.
 
 ## Acceptance Criteria
 
