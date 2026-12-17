@@ -410,9 +410,84 @@ const filtersRulesModule = await loadModule('apps/web/scripts/lib/filters-rules.
 const appFilterModelModule = await loadModule('apps/web/src/lib/filterModel.js')
 const appQueriesModule = await loadModule('apps/web/src/lib/queries.js')
 const urlsRulesModule = await loadModule('apps/web/scripts/lib/urls-rules.js')
+const graphRulesModule = await loadModule('apps/web/scripts/lib/graph-rules.js')
 const loaded = (mod) => {
   if (mod.__loadError) throw mod.__loadError
   return mod
+}
+
+// validate:links and validate:graph-agreement (ST-321 S5, S6) — apps/web/scripts/lib/graph-rules.js
+function graphProbes() {
+  const graph = {
+    generatedAt: '2026-12-01T00:00:00Z',
+    nodes: [
+      { id: 'item:node:a', type: 'item', href: '/nodes/a' },
+      { id: 'category:c', type: 'category', href: '/categories/c' },
+    ],
+    edges: [{ source: 'item:node:a', target: 'category:c', kind: 'membership' }],
+  }
+  const item = (over = {}) => ({ _id: 'a', _type: 'node', slug: 'a', _updatedAt: '2026-11-01T00:00:00Z', projects: [], categories: ['c'], tags: [], ...over })
+  const taxonomy = [{ _id: 'c', _type: 'category', slug: 'c', referencedBy: ['a'] }]
+  const links = (data) => loaded(graphRulesModule).judgeLinks(data)
+  const agree = (data) => loaded(graphRulesModule).judgeAgreement(data)
+  const cleanLinks = { graph, taxonomy, glossary: [{ _id: 't', slug: 'term' }], allowlist: [] }
+  return [
+    {
+      gate: 'validate:links (orphan)',
+      why: 'a taxonomy page that no published content references must be reported (exit 1)',
+      run: () =>
+        ruleProbe({
+          judge: links, clean: cleanLinks,
+          broken: { ...cleanLinks, taxonomy: [{ ...taxonomy[0], referencedBy: [] }] },
+          fires: (r) => r.orphans.length > 0,
+          success: 'reported the orphaned category',
+        }),
+    },
+    {
+      gate: 'validate:links (dead link)',
+      why: 'a graph node linking to a path no route serves must be reported (exit 1)',
+      run: () =>
+        ruleProbe({
+          judge: links, clean: cleanLinks,
+          broken: { ...cleanLinks, graph: { ...graph, nodes: [...graph.nodes, { id: 'item:node:x', type: 'item', href: '/no-such-route/x' }] } },
+          fires: (r) => r.deadLinks.length > 0,
+          success: 'reported the link to a missing route',
+        }),
+    },
+    {
+      gate: 'validate:links (stale allowlist)',
+      why: 'an allowlisted orphan that content now references must be reported, so the baseline only shrinks (exit 1)',
+      run: () =>
+        ruleProbe({
+          judge: links, clean: cleanLinks,
+          broken: { ...cleanLinks, allowlist: [{ kind: 'category', slug: 'c' }] },
+          fires: (r) => r.orphans.some((o) => /no longer an orphan/.test(o.reason)),
+          success: 'reported the stale allowlist entry',
+        }),
+    },
+    {
+      gate: 'validate:graph-agreement (edge with no content reference)',
+      why: 'a graph edge that no published content backs must be reported (exit 1)',
+      run: () =>
+        ruleProbe({
+          judge: agree, clean: { graph, items: [item()] },
+          broken: { graph, items: [item({ categories: [] })] },
+          fires: (r) => r.errors > 0 && r.extraEdges.length > 0,
+          success: 'reported the unbacked edge',
+        }),
+    },
+    {
+      gate: 'validate:graph-agreement (content reference with no edge)',
+      why: 'a taxonomy reference in content that the graph has no edge for must be reported (exit 1)',
+      run: () =>
+        ruleProbe({
+          judge: agree, clean: { graph, items: [item()] },
+          broken: { graph, items: [item({ tags: ['t'] })] },
+          fires: (r) => r.errors > 0 && r.missingEdges.length > 0,
+          success: 'reported the missing edge',
+        }),
+    },
+  ]
 }
 
 function filtersProbes() {
@@ -1120,6 +1195,7 @@ const PROBES = [
   // Sanity-backed validators (SUG-269, #93). Each judges data fetched at run time, so the
   // probe feeds the validator's own pure rule function a fixture instead of breaking a file.
   ...urlsProbes(),
+  ...graphProbes(),
   ...filtersProbes(),
   ...taxonomyProbes(),
   ...contentProbes(),

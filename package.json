@@ -60,6 +60,8 @@
     "validate:tokens": "pnpm --filter web validate:tokens",
     "validate:tokens:strict": "pnpm --filter web validate:tokens:strict",
     "validate:urls": "pnpm --filter web validate:urls",
+    "validate:links": "pnpm --filter web validate:links",
+    "validate:graph-agreement": "pnpm --filter web validate:graph-agreement",
     "check:reviewed": "node scripts/check-reviewed-trailer.js",
     "audit:ceiling": "node scripts/check-audit-ceiling.js",
     "check:bundle": "node scripts/check-bundle-budget.js",

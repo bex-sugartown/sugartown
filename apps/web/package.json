@@ -14,6 +14,8 @@
     "test:unit": "node --test \"src/lib/**/*.test.js\" \"netlify/**/*.test.mjs\" \"scripts/stats/**/*.test.mjs\"",
     "preview": "vite preview",
     "validate:urls": "node scripts/validate-urls.js",
+    "validate:links": "node scripts/validate-graph-links.js",
+    "validate:graph-agreement": "node scripts/validate-graph-agreement.js",
     "validate:filters": "node scripts/validate-filters.js",
     "validate:content": "node scripts/validate-content.js",
     "validate:tokens": "node scripts/validate-tokens.js",

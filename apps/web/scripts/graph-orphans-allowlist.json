@@ -1,0 +1,54 @@
+{
+  "issue": 384,
+  "note": "Known orphan taxonomy pages (no published content references them). Delete an entry when #384 resolves it; the validator fails on an entry that is no longer an orphan.",
+  "entries": [
+    {
+      "kind": "category",
+      "slug": "bextionary"
+    },
+    {
+      "kind": "project",
+      "slug": "sugartown-shopify"
+    },
+    {
+      "kind": "tag",
+      "slug": "ai-slop"
+    },
+    {
+      "kind": "tag",
+      "slug": "monorepo"
+    },
+    {
+      "kind": "tag",
+      "slug": "nextjs"
+    },
+    {
+      "kind": "tool",
+      "slug": "aem"
+    },
+    {
+      "kind": "tool",
+      "slug": "cloudinary"
+    },
+    {
+      "kind": "tool",
+      "slug": "ios"
+    },
+    {
+      "kind": "tool",
+      "slug": "javascript"
+    },
+    {
+      "kind": "tool",
+      "slug": "matplotlib"
+    },
+    {
+      "kind": "tool",
+      "slug": "photoshop"
+    },
+    {
+      "kind": "tool",
+      "slug": "widen"
+    }
+  ]
+}
