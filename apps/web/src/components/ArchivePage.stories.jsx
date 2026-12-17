@@ -14,7 +14,7 @@
  *   /library           → contentType: multi (article + node + caseStudy)
  */
 import { MemoryRouter } from 'react-router-dom'
-import { Container, FilterBar, Breadcrumb, PageHeader } from '../design-system'
+import { FilterBar, Breadcrumb, PageHeader } from '../design-system'
 import ContentCard from './ContentCard'
 import ViewToggle from './ViewToggle'
 import ContentList from './ContentList'
@@ -92,7 +92,7 @@ function ArchiveShell({
   empty = false,
 }) {
   return (
-    <main>
+    <main className={pageStyles.archivePage}>
       <PageHeader
         breadcrumb={breadcrumbs?.length ? <Breadcrumb items={breadcrumbs} /> : undefined}
         title={title}
@@ -100,48 +100,46 @@ function ArchiveShell({
         description={description}
         italic
       />
-      <Container size="archive">
-        <div className={pageStyles.archiveSection}>
-          <div className={pageStyles.archiveToolbar}>
-            <ViewToggle value={layout} onChange={() => {}} graphHref="/knowledge-graph" graphLabel="View in knowledge graph" />
-            <span className={pageStyles.archiveToolbarKicker}>{kicker}</span>
-          </div>
+      <div className={pageStyles.archiveSection}>
+        <div className={pageStyles.archiveToolbar}>
+          <ViewToggle value={layout} onChange={() => {}} graphHref="/knowledge-graph" graphLabel="View in knowledge graph" />
+          <span className={pageStyles.archiveToolbarKicker}>{kicker}</span>
+        </div>
 
-          <div className={pageStyles.archiveSectionContent}>
-            <div className={pageStyles.archiveLayout}>
-              {hasFilterBar && (
-                <FilterBar
-                  filterModel={mockFilterModel}
-                  activeFilters={mockActiveFilters}
-                  onFilterChange={() => {}}
-                  onClearAll={() => {}}
-                />
+        <div className={pageStyles.archiveSectionContent}>
+          <div className={pageStyles.archiveLayout}>
+            {hasFilterBar && (
+              <FilterBar
+                filterModel={mockFilterModel}
+                activeFilters={mockActiveFilters}
+                onFilterChange={() => {}}
+                onClearAll={() => {}}
+              />
+            )}
+            <div className={pageStyles.archiveContent}>
+              {empty ? (
+                <p className={pageStyles.archiveEmpty}>No results found. Try adjusting your filters.</p>
+              ) : layout === 'list' ? (
+                <ContentList items={items} docType={docType} />
+              ) : (
+                <div className={pageStyles.archiveGrid} data-layout={layout}>
+                  {items.map((item) => (
+                    <ContentCard
+                      key={item._id}
+                      item={item}
+                      docType={docType ?? item._type}
+                      variant="default"
+                    />
+                  ))}
+                </div>
               )}
-              <div className={pageStyles.archiveContent}>
-                {empty ? (
-                  <p className={pageStyles.archiveEmpty}>No results found. Try adjusting your filters.</p>
-                ) : layout === 'list' ? (
-                  <ContentList items={items} docType={docType} />
-                ) : (
-                  <div className={pageStyles.archiveGrid} data-layout={layout}>
-                    {items.map((item) => (
-                      <ContentCard
-                        key={item._id}
-                        item={item}
-                        docType={docType ?? item._type}
-                        variant="default"
-                      />
-                    ))}
-                  </div>
-                )}
-                {!empty && totalPages > 1 && (
-                  <Pagination currentPage={1} totalPages={totalPages} onPageChange={() => {}} />
-                )}
-              </div>
+              {!empty && totalPages > 1 && (
+                <Pagination currentPage={1} totalPages={totalPages} onPageChange={() => {}} />
+              )}
             </div>
           </div>
         </div>
-      </Container>
+      </div>
     </main>
   )
 }
@@ -155,7 +153,7 @@ export const ArticlesArchive = {
       title="Articles"
       description="Writing on AI collaboration, design, and building in public."
       kicker={`${mockArticles.length} ARTICLES`}
-      breadcrumbs={[{ label: 'Library', href: '/library' }, { label: 'Articles' }]}
+      breadcrumbs={[{ label: 'Library', href: '/library' }]}
       items={mockArticles}
       docType="article"
       layout="grid"
@@ -174,7 +172,7 @@ export const ArticlesArchiveList = {
       title="Articles"
       description="Writing on AI collaboration, design, and building in public."
       kicker={`${mockArticles.length} ARTICLES`}
-      breadcrumbs={[{ label: 'Library', href: '/library' }, { label: 'Articles' }]}
+      breadcrumbs={[{ label: 'Library', href: '/library' }]}
       items={mockArticles}
       docType="article"
       layout="list"
@@ -193,7 +191,7 @@ export const NodesArchive = {
       title="Knowledge Graph"
       description="A living map of AI collaboration experiments, insights, and patterns."
       kicker={`${mockNodes.length} NODES`}
-      breadcrumbs={[{ label: 'Library', href: '/library' }, { label: 'Nodes' }]}
+      breadcrumbs={[{ label: 'Library', href: '/library' }]}
       items={mockNodes}
       docType="node"
       layout="grid"
@@ -212,7 +210,7 @@ export const CaseStudiesArchive = {
       title="Case Studies"
       description="Work, process, and outcomes from client and personal projects."
       kicker={`${mockCaseStudies.length} CASE STUDIES`}
-      breadcrumbs={[{ label: 'Work', href: '/case-studies' }, { label: 'Case Studies' }]}
+      breadcrumbs={[{ label: 'Library', href: '/library' }]}
       items={mockCaseStudies}
       docType="caseStudy"
       layout="grid"
@@ -231,7 +229,7 @@ export const LibraryArchive = {
       title="Library"
       description="All content across articles, knowledge nodes, and case studies in one view."
       kicker={`${allMockItems.length} ITEMS`}
-      breadcrumbs={[{ label: 'Library' }]}
+      breadcrumbs={[]}
       items={allMockItems}
       layout="grid"
       hasFilterBar
@@ -247,7 +245,7 @@ export const EmptyState = {
   render: () => (
     <ArchiveShell
       kicker="0 ARTICLES"
-      breadcrumbs={[{ label: 'Library', href: '/library' }, { label: 'Articles' }]}
+      breadcrumbs={[{ label: 'Library', href: '/library' }]}
       items={[]}
       docType="article"
       hasFilterBar

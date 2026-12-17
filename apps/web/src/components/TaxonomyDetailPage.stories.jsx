@@ -55,7 +55,7 @@ export const TagDetail = {
     <TaxonomyDetailShell
       name="Design Systems"
       description="Explorations into component libraries, token pipelines, and the organisational challenges of maintaining shared UI at scale."
-      breadcrumbs={[{ label: 'Tags', href: '/tags' }, { label: 'Design Systems' }]}
+      breadcrumbs={[{ label: 'Library', href: '/library' }, { label: 'Tags', href: '/tags' }]}
       items={mockArticles}
       docType="article"
     />
@@ -68,7 +68,7 @@ export const CategoryDetail = {
     <TaxonomyDetailShell
       name="Design Engineering"
       description="Where design decisions meet implementation reality — tokens, CSS architecture, component APIs, and the gap between intent and output."
-      breadcrumbs={[{ label: 'Categories', href: '/categories' }, { label: 'Design Engineering' }]}
+      breadcrumbs={[{ label: 'Library', href: '/library' }, { label: 'Categories', href: '/categories' }]}
       items={[...mockArticles, ...mockNodes]}
     />
   ),

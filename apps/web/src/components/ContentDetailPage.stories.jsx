@@ -16,7 +16,7 @@ import React from 'react'
  *   /case-studies/:slug  → CaseStudyPage.jsx
  */
 import { MemoryRouter } from 'react-router-dom'
-import { PageHeader, Breadcrumb } from '../design-system'
+import { PageHeader } from '../design-system'
 import MetadataCard from './MetadataCard'
 import PageSidebar from './PageSidebar'
 import pageStyles from '../pages/pages.module.css'
@@ -90,7 +90,6 @@ export const ArticleShell = {
   render: () => (
     <main>
       <PageHeader
-        breadcrumb={<Breadcrumb items={[{ label: 'Articles', href: '/articles' }]} />}
         title="What Structured Content Actually Means for Designers"
       />
       <div className={pageStyles.detailPage} data-has-margin>
@@ -118,7 +117,6 @@ export const NodeShell = {
   render: () => (
     <main>
       <PageHeader
-        breadcrumb={<Breadcrumb items={[{ label: 'Knowledge Graph', href: '/knowledge-graph' }]} />}
         title="The Validator Said Zero Errors. It Was Watching the Wrong Door."
       />
       <div className={pageStyles.detailPage} data-has-margin>
@@ -145,7 +143,6 @@ export const CaseStudyShell = {
   render: () => (
     <main>
       <PageHeader
-        breadcrumb={<Breadcrumb items={[{ label: 'Case Studies', href: '/case-studies' }]} />}
         title="Rebuilding the Content Model for a Global Media Brand"
       />
       <div className={pageStyles.detailPage} data-has-margin>

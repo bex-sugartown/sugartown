@@ -65,7 +65,7 @@ function ArchiveShell({ filterLetter: initialLetter = null }) {
   return (
     <main className={styles.archivePage}>
       <PageHeader
-        breadcrumb={<Breadcrumb items={[{ label: 'Library', href: '/library' }, { label: 'Glossary' }]} />}
+        breadcrumb={<Breadcrumb items={[{ label: 'Library', href: '/library' }]} />}
         title="Glossary"
         count={TERMS.length}
         description="Controlled vocabulary for Sugartown Digital. Definitions for the terms, concepts, and patterns that appear across articles, case studies, and the knowledge graph."
