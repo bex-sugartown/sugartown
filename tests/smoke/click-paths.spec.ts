@@ -174,3 +174,13 @@ test('back button restores the filtered archive after opening a result', async (
   await expect(page.locator('input[type="checkbox"][name="category"][value="governance"]').first()).toBeChecked()
   await expect(activeView(page).first()).toHaveAttribute('aria-label', 'List view')
 })
+
+test('choosing a layout drops a stale ?layout= from the address, so a reload keeps the choice', async ({ page }) => {
+  await page.goto('/library?layout=list')
+  await settle(page)
+  await page.getByRole('button', { name: 'Grid view' }).click()
+  await expect(page).not.toHaveURL(/layout=/)
+  await page.reload()
+  await settle(page)
+  await expect(activeView(page).first()).toHaveAttribute('aria-label', 'Grid view')
+})

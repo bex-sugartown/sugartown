@@ -254,6 +254,15 @@ function ArchiveListing({ contentType, archiveDoc, archiveSlug }) {
     } catch {
       // sessionStorage not available
     }
+    // The reader's own choice now outranks a ?layout= that arrived with the link (ST-321 review).
+    // Skipped when absent: two same-tick URL updates overwrite each other (see leaveGraphView).
+    if (new URLSearchParams(window.location.search).has('layout')) {
+      setSearchParams(prev => {
+        const next = new URLSearchParams(prev)
+        next.delete('layout')
+        return next
+      }, { replace: true })
+    }
   }
 
   // Graph ↔ grid view toggle — persisted in ?view=graph URL param
