@@ -12,6 +12,8 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #385: the knowledge graph toolbar's item count is right-aligned and no longer crowds the filter chips, and on a phone it sits on its own row instead of being clipped. (measured at 1024px and 375px in the browser, 2026-12-17.)
+- #386: glossary term chips on a category page open a popover with the definition and a full-definition link, by click or tap, instead of navigating away. (3 click-path specs; contrast 5.01 to 18.35 in both themes.)
 - ST-321: selecting a category or project node on the knowledge graph now carries into the archive's grid and list views as an active filter, and click-path specs plus two CI validators (orphan taxonomy pages, graph edges against content) guard the links. (98 smoke specs pass locally; reverting the fix turns the two graph specs red.)
 
 ---
