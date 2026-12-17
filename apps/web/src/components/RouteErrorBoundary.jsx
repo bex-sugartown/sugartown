@@ -1,6 +1,5 @@
 import { Component } from 'react'
-import { Link } from 'react-router-dom'
-import { Button } from '../design-system'
+import { Button, ButtonGroup } from '../design-system'
 import pageStyles from '../pages/pages.module.css'
 
 /**
@@ -21,13 +20,13 @@ export function RouteErrorFallback() {
           Part of the site failed to download, usually because it was updated while this tab was
           open. Reloading should fix it.
         </p>
-        <Button onClick={() => window.location.reload()}>Reload page</Button>
-        {/* Same link as the 404 page */}
-        <p>
-          <Link to="/" className={pageStyles.placeholderLink}>
-            ← Back to home
-          </Link>
-        </p>
+        <ButtonGroup align="center">
+          <Button onClick={() => window.location.reload()}>Reload page</Button>
+          {/* A different action from Reload (which retries this page), so a tertiary button */}
+          <Button variant="tertiary" href="/">
+            Home
+          </Button>
+        </ButtonGroup>
       </div>
     </main>
   )
