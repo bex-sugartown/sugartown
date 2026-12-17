@@ -10,6 +10,12 @@
   margin: 0 0 var(--st-space-4);
 }
 
+/* #390: --st-color-ink is midnight in both themes, so the baseline vanished on the dark canvas.
+   Use the strong border tone there (white at 35%). Light stays ink. */
+[data-theme~="dark-pink-moon"] .root {
+  border-bottom-color: var(--st-color-border-strong);
+}
+
 .left {
   display: flex;
   align-items: baseline;

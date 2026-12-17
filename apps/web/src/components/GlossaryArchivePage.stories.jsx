@@ -9,7 +9,7 @@ import React, { useState } from 'react'
  * letter groups with dl/dt/dd definition rows + abbreviation badges.
  */
 import { MemoryRouter, Link } from 'react-router-dom'
-import { Breadcrumb, PageHeader, Chip } from '../design-system'
+import { Breadcrumb, PageHeader, Chip, SectionLabel } from '../design-system'
 import AlphaFilter from './AlphaFilter'
 import LetterSectionHeader from './LetterSectionHeader'
 import styles from '../pages/GlossaryPage.module.css'
@@ -72,11 +72,14 @@ function ArchiveShell({ filterLetter: initialLetter = null }) {
         italic
       />
 
-      <div className={styles.filterRow}>
-        <Chip variant="tag" featured onClick={() => {}}>All</Chip>
-        <Chip variant="tag" onClick={() => {}}>Design Engineering</Chip>
-        <Chip variant="tag" onClick={() => {}}>Content</Chip>
-      </div>
+      <section>
+        <SectionLabel name="Categories" />
+        <div className={styles.filterRow}>
+          <Chip variant="tag" featured onClick={() => {}}>All</Chip>
+          <Chip variant="tag" onClick={() => {}}>Design Engineering</Chip>
+          <Chip variant="tag" onClick={() => {}}>Content</Chip>
+        </div>
+      </section>
 
       <div className={styles.alphaFilterRow}>
         <AlphaFilter

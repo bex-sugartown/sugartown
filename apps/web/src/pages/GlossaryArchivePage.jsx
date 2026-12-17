@@ -10,7 +10,7 @@ import { PortableText } from '@portabletext/react'
 import { allGlossaryTermsQuery } from '../lib/queries'
 import { getCanonicalPath } from '../lib/routes'
 import { useSanityList } from '../lib/useSanityDoc'
-import { Breadcrumb, PageHeader, Chip } from '../design-system'
+import { Breadcrumb, PageHeader, Chip, SectionLabel } from '../design-system'
 import AlphaFilter from '../components/AlphaFilter'
 import LetterSectionHeader from '../components/LetterSectionHeader'
 import SeoHead from '../components/SeoHead'
@@ -103,26 +103,30 @@ export default function GlossaryArchivePage() {
 
         {/* Category filter */}
         {categories.length > 0 && (
-          <div className={styles.filterRow}>
-            <Chip
-              variant="tag"
-              featured={!activeCategory}
-              onClick={() => setActiveCategory(null)}
-            >
-              All
-            </Chip>
-            {categories.map((c) => (
+          <section>
+            {/* #390: reuses SectionLabel (component audit: existing DS primitive, same label as TaxonomyDetailPage) */}
+            <SectionLabel name="Categories" />
+            <div className={styles.filterRow}>
               <Chip
-                key={c._id}
                 variant="tag"
-                featured={activeCategory === c._id}
-                dotColor={c.colorHex}
-                onClick={() => setActiveCategory(c._id)}
+                featured={!activeCategory}
+                onClick={() => setActiveCategory(null)}
               >
-                {c.name}
+                All
               </Chip>
-            ))}
-          </div>
+              {categories.map((c) => (
+                <Chip
+                  key={c._id}
+                  variant="tag"
+                  featured={activeCategory === c._id}
+                  dotColor={c.colorHex}
+                  onClick={() => setActiveCategory(c._id)}
+                >
+                  {c.name}
+                </Chip>
+              ))}
+            </div>
+          </section>
         )}
         {activeCategoryDoc?.description && (
           <p className={styles.categoryDescriptor}>{activeCategoryDoc.description}</p>
