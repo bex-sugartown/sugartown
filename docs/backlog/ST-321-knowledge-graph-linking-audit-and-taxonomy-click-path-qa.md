@@ -1,7 +1,7 @@
 ---
 **Epic:** ST-321 — Knowledge graph linking audit and taxonomy click-path QA
 **Issue:** [#321](https://github.com/bex-sugartown/sugartown/issues/321)
-**Status:** In Progress (Phase 1 done 2026-12-17)
+**Status:** In Progress (Phases 1 and 2 done 2026-12-17; close-out pending)
 **Priority:** 🟣 Soon
 **Merge strategy:** (a) Merge-as-you-go — one commit per phase, one CHANGELOG line at end
 **Visual:** no
@@ -32,11 +32,11 @@ Not applicable, no content piece.
 - [x] **S1 Audit.** Click through every node type on `/knowledge-graph` and on each archive's `?view=graph` in the browser. Record each link target, state carried, and result in a findings table in this doc — layer: frontend (read only)
 - [x] **S2 Carry-over fix.** A selected category or project hub node passes its slug to the grid and list toggle targets as the archive's existing filter param. On `ArchivePage` graph view, switching back to grid keeps the selection as an active filter — layer: frontend
 - [x] **S3 Fix audit findings.** Each broken or dead-end link found in S1 is fixed, or filed as an issue with a reason — layer: frontend
-- [ ] **S4 Click-path specs.** Playwright specs under `tests/` covering: graph node → view toggle → filter held; taxonomy chip on a detail page → archive with filter applied; nav item → expected route; glossary term link → term page; back button restores prior state — layer: tooling
-- [ ] **S5 Link and orphan validator.** A `pnpm validate:*` script that reads the generated site data and fails when a category, tag, project or glossary term page cannot be reached from navigation or content, or when an internal link resolves to no route — layer: tooling
-- [ ] **S6 Graph-to-content agreement check.** A check that every `siteGraph` edge in `stats.json` matches a real reference in content, and every content taxonomy reference appears as an edge — layer: tooling
-- [ ] **S7 Manual walkthrough checklist.** A step-by-step click-through list in this doc's Human QA Walkthrough section, written for Bex to follow at Visual QA — layer: docs
-- [ ] **S8 Wiring.** S4 runs in the smoke suite or its own CI step; S5 and S6 run in CI and appear in `docs/ai/repo-map.md` §Validators — layer: tooling
+- [x] **S4 Click-path specs.** Playwright specs under `tests/` covering: graph node → view toggle → filter held; taxonomy chip on a detail page → archive with filter applied; nav item → expected route; glossary term link → term page; back button restores prior state — layer: tooling
+- [x] **S5 Link and orphan validator.** A `pnpm validate:*` script that reads the generated site data and fails when a category, tag, project or glossary term page cannot be reached from navigation or content, or when an internal link resolves to no route — layer: tooling
+- [x] **S6 Graph-to-content agreement check.** A check that every `siteGraph` edge in `stats.json` matches a real reference in content, and every content taxonomy reference appears as an edge — layer: tooling
+- [x] **S7 Manual walkthrough checklist.** A step-by-step click-through list in this doc's Human QA Walkthrough section, written for Bex to follow at Visual QA — layer: docs
+- [x] **S8 Wiring.** S4 runs in the smoke suite or its own CI step; S5 and S6 run in CI and appear in `docs/ai/repo-map.md` §Validators — layer: tooling
 
 ## Phases
 
@@ -64,7 +64,8 @@ Verified by clicking in the browser pane unless marked. "Unverified" means the l
 | `/library?view=graph` | Category hub node click, then Grid toggle | Lands on `/library?category=content-architecture`, 16 items, category checked | Fixed (S2) |
 | `/library?view=graph` | Grid toggle, nothing selected | Removes `view`, no filter | Works (code path only: hub is null) |
 | Both graph surfaces | Any node click | React error "Cannot update a component while rendering a different component" from `KnowledgeGraph.jsx` `handleNodeClick` (parent callback ran inside a state updater) | Fixed (S3); console clean after the fix |
-| Graph vs content | Category `ways-of-working` | Graph says 7 connected items; archive filter returns 8. The extra one, `/nodes/witness-never-in-the-room-context-transfer`, is missing from `stats.json` `siteGraph` (stats are a build-time snapshot; preview mode also shows drafts) | Carried to S6 |
+| Graph vs content | Category `ways-of-working` | Graph said 7 connected items; the archive filter returned 8. The extra one, `/nodes/witness-never-in-the-room-context-transfer`, was not in the `stats.json` snapshot then. `pnpm validate:graph-agreement` against the regenerated snapshot (2026-12-17T09:56Z) reports 80 items, 0 disagreements | Works once the snapshot is current; S6 now catches the lag |
+| Taxonomy pages | 12 pages no published content references (tools, a project, a category, tags) | Open a page from its taxonomy index and it is empty | Filed (#384), baselined in `graph-orphans-allowlist.json` |
 
 Layout is carried by URL for graph-to-archive moves: `ArchiveListing` reads `?layout=` once at mount and otherwise falls back to `sessionStorage` `archive-layout-<slug>`.
 
@@ -82,12 +83,35 @@ Layout is carried by URL for graph-to-archive moves: `ArchiveListing` reads `?la
 
 ## Human QA Walkthrough — example local pages
 
-> Activation audit: read `apps/web/src/App.jsx`, list every page-type whose CSS this epic
-> can reach, and build the Human QA Walkthrough table (one example local URL per page-type,
-> incl. unchanged pages as regression guards) per `docs/epic-template.md` §Human QA
-> Walkthrough. Capture one real published slug per detail page-type and datestamp it.
+Pages checked 2026-12-17 on the local dev server (`http://localhost:5173`). Slugs are real published content on that date and can change; the specs find their own slugs at run time, this list is for you.
 
-The S7 manual click-through checklist is written here in Phase 2. It covers, at minimum: graph → list, graph → grid, archive graph → grid, chip → archive, nav → route, term link → term page, and back-button state.
+| Page type | Example local URL | Why it is here |
+|---|---|---|
+| Graph page | `http://localhost:5173/knowledge-graph` | the surface this epic changed |
+| Archive, graph view | `http://localhost:5173/library?view=graph` | second graph surface |
+| Archive, filtered | `http://localhost:5173/library?category=ways-of-working&layout=list` | where a category hub lands |
+| Taxonomy page | `http://localhost:5173/categories/governance` | chip destination |
+| Detail page | `http://localhost:5173/nodes` then open the first result | chip source |
+| Glossary | `http://localhost:5173/glossary` | term link |
+| Regression guard | `http://localhost:5173/articles` | unchanged archive, no graph |
+
+**Checklist.** Each step has one action and what you should see. Do them in order; stop at the first one that does not match and tell me which step number.
+
+1. Open `/knowledge-graph`. You see the graph, a Grid, List and Graph switch above it, and "Click any node to explore it" in the right-hand panel.
+2. Hover the Grid view and List view buttons. Neither shows a filter in its address (the status bar shows `/library`).
+3. Click a grey (category) dot. The right-hand panel names the category and shows a "View category" link.
+4. Click List view. The address becomes `/library?category=<name>&layout=list`, the page shows rows, the Category filter on the left has that category ticked, and the count is lower than the unfiltered Library count.
+5. Press the browser Back button. You return to the graph page.
+6. Click a pink (project) dot, then Grid view. The address has `project=<name>&layout=grid`, cards show, and that project is ticked.
+7. Open `/library?view=graph`. Click a grey dot, then the Grid button (the first of the three icons). The address becomes `/library?category=<name>`, the graph is gone, cards show and the category is ticked.
+8. Click the same grey dot again on `/knowledge-graph` so it deselects. Grid and List point back to plain `/library`.
+9. Open `/nodes`, open the first result, and click one of its category, tag or project chips. A page for that item opens and is not empty.
+10. In the top menu click Library. `/library` opens.
+11. Open `/glossary` and click any term. The term page opens with its heading.
+12. Open `/library?category=governance&layout=list`, click a result, then press Back. You return to the same filtered list with Governance still ticked.
+13. Open `/articles`. It looks and behaves as before: no graph, no layout in the address.
+
+If a step fails: tell me the step number. I do not need anything else.
 
 ## Technical notes
 

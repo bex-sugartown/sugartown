@@ -253,6 +253,9 @@ export default function KnowledgeGraph({
   const fgCallbackRef = useCallback((instance) => {
     if (!instance) return
     fgRef.current = instance
+    // Test seam (tests/smoke/click-paths.spec.ts): the canvas draws nodes with no DOM of their own,
+    // so a spec reads node positions from here to click a real node. No runtime code reads these.
+    if (containerRef.current) containerRef.current.__forceGraph = instance
     instance.d3Force('charge').strength(-150)
     instance.d3Force('link').distance(50)
   }, [])
@@ -284,6 +287,10 @@ export default function KnowledgeGraph({
       containerRef.current.style.cursor = node ? 'pointer' : 'default'
     )
   }, [])
+
+  useEffect(() => {
+    if (containerRef.current) containerRef.current.__graphData = fgData
+  }, [fgData])
 
   return (
     <div className={`${styles.wrap} ${fillHeight ? styles.wrapFill : ''} ${className}`}>

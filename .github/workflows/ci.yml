@@ -78,6 +78,13 @@ jobs:
       - name: Validate URLs
         run: pnpm validate:urls
 
+      # ST-321 S5, S6: orphan taxonomy pages and dead graph links; graph edges against content.
+      - name: Validate graph links
+        run: pnpm validate:links
+
+      - name: Validate graph agreement
+        run: pnpm validate:graph-agreement
+
       - name: Validate filters
         run: pnpm validate:filters
 

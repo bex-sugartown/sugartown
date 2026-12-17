@@ -40,6 +40,8 @@ path below exists; re-check with `ls` before adding one.
 | Command | Script | Catches |
 |---|---|---|
 | `pnpm validate:urls` | `apps/web/scripts/validate-urls.js` | hard-coded paths outside the route registry |
+| `pnpm validate:links` | `apps/web/scripts/validate-graph-links.js` | a taxonomy page no published content references (known ones in `graph-orphans-allowlist.json`, #384), a glossary term with no slug, a graph node linking to no route |
+| `pnpm validate:graph-agreement` | `apps/web/scripts/validate-graph-agreement.js` | the `stats.json` site graph disagreeing with published content (an edge with no reference, or a reference with no edge) |
 | `pnpm validate:filters` | `apps/web/scripts/validate-filters.js` | filter model drift |
 | `pnpm validate:content` | `apps/web/scripts/validate-content.js` | missing slugs and required fields, orphaned taxonomy refs, duplicate slugs, HTML entities in Portable Text, image alt text and captions (check M; `--doc <slug>` at publish) |
 | `pnpm validate:tokens` | `apps/web/scripts/validate-tokens.js` | `var(--st-*)` references that resolve to nothing; `--strict-colors` adds raw colour values |
