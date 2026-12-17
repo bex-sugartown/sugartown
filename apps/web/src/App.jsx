@@ -9,6 +9,7 @@ import Header from './components/Header'
 import Footer from './components/Footer'
 import ConsentBanner from './components/ConsentBanner'
 import PreviewBanner from './components/PreviewBanner'
+import RouteErrorBoundary from './components/RouteErrorBoundary'
 
 // Pages — the homepage stays in the entry bundle; every other route loads its own
 // chunk on first visit, so the homepage does not download their code (#213).
@@ -60,6 +61,7 @@ function KnowledgeGraphSlugRedirect() {
 }
 
 function App() {
+  const { pathname } = useLocation()
   // #236: start from the build-time snapshot so the header paints with the page instead of
   // pushing it down when the query returns; the fetch below still replaces it with live data.
   const [settingsSnapshot] = useState(() => readBuildSnapshot(SNAPSHOT_ELEMENT_IDS.siteSettings))
@@ -104,6 +106,8 @@ function App() {
       <Header siteSettings={siteSettings} settingsLoading={settingsLoading} />
       <ScrollToTop />
 
+      {/* #351: a failed route chunk or render error shows a fallback here, not a blank root */}
+      <RouteErrorBoundary resetKey={pathname}>
       {/* #236: while a route's code loads, hold the page open so the footer stays below the fold */}
       <Suspense fallback={<div className={pageStyles.loadingPage} />}>
       <Routes>
@@ -194,6 +198,7 @@ function App() {
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
       </Suspense>
+      </RouteErrorBoundary>
 
       <Footer siteSettings={siteSettings} />
       <ConsentBanner />
