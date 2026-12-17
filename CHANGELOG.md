@@ -12,6 +12,8 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #351: a route that fails to load, or throws while rendering, now shows a "This page didn't load" page with Reload and Home buttons inside the normal header and footer, instead of a blank page. (Forced chunk failure in the browser and in new smoke spec `route-error-boundary.spec.ts`, which fails with the boundary removed; `pnpm test:smoke` 102 pass; contrast 4.68 to 7.24 light and dark.)
+
 - #343: a taxonomy page such as /tags/ai-ethics goes from loading straight to its items, with no frame of an empty list. (Browser probe: before = loading, empty page, loading, items; after = loading, items; `pnpm --filter web test:unit` 98 pass, `pnpm test:smoke` 101 pass.)
 
 - #385: the knowledge graph toolbar's item count is right-aligned and no longer crowds the filter chips, and on a phone it sits on its own row instead of being clipped. (measured at 1024px and 375px in the browser, 2026-12-17.)

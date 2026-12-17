@@ -12,8 +12,9 @@ import pageStyles from '../pages/pages.module.css'
  */
 export function RouteErrorFallback() {
   return (
-    <main className={pageStyles.placeholderPage} role="alert">
-      <div className={pageStyles.placeholderContent}>
+    <main className={pageStyles.placeholderPage}>
+      {/* role=alert on the inner block, not <main>, so the main landmark survives */}
+      <div className={pageStyles.placeholderContent} role="alert">
         <p className={pageStyles.placeholderEyebrow}>Error</p>
         <h1 className={pageStyles.placeholderHeading}>This page didn't load</h1>
         <p className={pageStyles.placeholderBody}>
