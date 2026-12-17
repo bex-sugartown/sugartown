@@ -10,56 +10,55 @@ import { isPreviewMode } from './contentState'
  * resolved but returned null (doc doesn't exist or has no matching slug).
  */
 export function useSanityDoc(query, params, initialData) {
-  const [data, setData] = useState(initialData)
-  const [loading, setLoading] = useState(initialData === undefined)
-  const [notFound, setNotFound] = useState(false)
-
+  // #388: like useSanityList (#343), `loading` and `data` are derived from whether the current
+  // query and params have a finished fetch, not from flags only an effect sets. A flag lags one
+  // render behind a changed param and painted the previous document under the new URL.
   const paramsKey = JSON.stringify(params ?? {})
+  const requestKey = query ? `${query}\u0000${paramsKey}` : null
+  const [result, setResult] = useState({ key: null, data: undefined, notFound: false })
+
   // #235: initialData (a build-time snapshot) is shown while the first fetch runs, and kept if
   // that fetch fails. A later params change resets as normal.
   const [initialKey] = useState(() => (initialData === undefined ? null : paramsKey))
+  const showingInitial = initialData !== undefined && paramsKey === initialKey
 
   useEffect(() => {
     // A null query has nothing to fetch: report notFound without a request
     // (TaxonomyDetailPage passes null for an unknown path segment and relies on notFound)
-    if (!query) {
-      setData(undefined)
-      setNotFound(true)
-      setLoading(false)
-      return
-    }
+    if (!requestKey) return
     let cancelled = false
-    const showingInitial = paramsKey === initialKey
-    if (!showingInitial) {
-      setLoading(true)
-      setNotFound(false)
-      setData(undefined)
-    }
 
     client
       .fetch(query, JSON.parse(paramsKey))
-      .then((result) => {
+      .then((res) => {
         if (cancelled) return
-        if (result === null || result === undefined) {
-          setNotFound(true)
+        if (res === null || res === undefined) {
+          setResult({ key: requestKey, data: undefined, notFound: true })
         } else {
-          setData(result)
+          setResult({ key: requestKey, data: res, notFound: false })
         }
-        setLoading(false)
       })
       .catch((err) => {
         if (cancelled) return
         console.error('[useSanityDoc] fetch error:', err)
-        if (!showingInitial) setNotFound(true)
-        setLoading(false)
+        setResult(
+          showingInitial
+            ? { key: requestKey, data: initialData, notFound: false }
+            : { key: requestKey, data: undefined, notFound: true }
+        )
       })
 
     return () => {
       cancelled = true
     }
-  }, [query, paramsKey, initialKey])
+  }, [query, paramsKey, requestKey]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  return { data, loading, notFound }
+  if (!requestKey) return { data: undefined, loading: false, notFound: true }
+  if (result.key === requestKey) {
+    return { data: result.data, loading: false, notFound: result.notFound }
+  }
+  if (showingInitial) return { data: initialData, loading: false, notFound: false }
+  return { data: undefined, loading: true, notFound: false }
 }
 
 const EMPTY_LIST = []
