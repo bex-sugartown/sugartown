@@ -1,10 +1,11 @@
 ---
 **Epic:** ST-321 — Knowledge graph linking audit and taxonomy click-path QA
 **Issue:** [#321](https://github.com/bex-sugartown/sugartown/issues/321)
-**Status:** In Progress (Phases 1 and 2 done 2026-12-17; close-out pending)
+**Status:** Done (2026-12-17)
 **Priority:** 🟣 Soon
 **Merge strategy:** (a) Merge-as-you-go — one commit per phase, one CHANGELOG line at end
 **Visual:** no
+<!-- Chromatic: pending (deferred to /st-ship; no CSS or stories changed) -->
 ---
 
 # ST-321 — Knowledge graph linking audit and taxonomy click-path QA
@@ -142,3 +143,57 @@ If a step fails: tell me the step number. I do not need anything else.
 - **GitHub:** [#321](https://github.com/bex-sugartown/sugartown/issues/321)
 - **Related:** #78 (SUG-236 pages as knowledge-graph nodes), `docs/backlog/SUG-228-taxonomy-glossary-browsing-ux-audit.md`, #21 (original graph renderer epic)
 - **Epic template:** `docs/epic-template.md` — complete Doc Type Coverage, Query Layer Checklist, Schema Enum Audit, and Files to Modify at activation time
+
+---
+
+## Close-out review
+
+| **Collaboration** | 2h 33m active across 3 days, 2026-12-06 to 2026-12-17 · 14 messages from Bex · measured 2026-12-17 by `pnpm collab:time 321` |
+
+**Code review.** `Reviewed: code-review medium a08d7f33^..HEAD; found 6, fixed 1, declined 5` (trailer on the `docs: ship` commit). Declined:
+
+- Leaving graph view replaces an existing category filter with the hub's slug (nit): `/library` filters take one value from a graph hub by design (Non-Goals: no multi-select carry-over), and the hub is the reader's latest explicit choice.
+- `handleNodeClick` reads a stale `selected` and the graph's own selection is not cleared when the parent resets it (pre-existing): not introduced here; the S2 change does not worsen it.
+- Resolving an orphan turns CI red until its allowlist entry is deleted (nit): intended. The baseline only shrinks, so a stale entry must fail (#384 carries the cleanup).
+- Back-button spec hardcodes the `governance` category, and the chip selector can match a nav link (nit): accepted; the spec fails loudly on a rename, and the chip is the first `/categories|/tags|/projects` link inside `main`.
+- The test seam ships in the production bundle and relies on ref order (nit): accepted; two plain property assignments on a wrapper div, commented, and the three graph specs fail with a clear error if it breaks.
+
+Fixed: a `?layout=` that arrived with a link outranked the reader's later choice on reload; choosing a layout now removes it (commit `0c8bb09c`, spec added).
+
+### Acceptance criteria
+
+- [x] Graph category hub, then List: archive opens in list layout with the category ticked and a lower count. Evidence: click-paths spec 1, and a browser check on 2026-12-17.
+- [x] Same for Grid, and for a project hub. Evidence: click-paths spec 2.
+- [x] Archive `?view=graph`, select a category hub, then Grid keeps the category. Evidence: click-paths spec 3.
+- [x] No node selected: toggle hrefs stay bare `/library`. Evidence: click-paths spec 4.
+- [x] S1 findings table lists each node type and link kind as Works, Fixed or Filed. Evidence: the table above, #383 and #384 filed.
+- [x] Specs run in `pnpm test:smoke` (98 passed, 2026-12-17) and the graph specs go red when S2 is reverted (2 failed, restored).
+- [x] S5 exits non-zero on an orphan and on a dead link, and passes on current data. Evidence: `pnpm validate:links`, liveness probes (70 live, 0 inert).
+- [x] S6 exits non-zero on a fixture edge with no content reference, and passes on current `stats.json`. Evidence: `pnpm validate:graph-agreement`, liveness probes.
+- [x] S5 and S6 are in `scripts/validate-liveness-probes.js` (5 probes).
+
+### What didn't work
+
+- An accidental `git stash` of my own edits while comparing against old behaviour; restored at once with `git stash pop`, nothing lost.
+- The pre-commit lint rejected a helper placed above the state it reads, and an unused `setView`.
+- The first S4 specs clicked a node hidden under another node or under the legend, then raced the graph's zoom-to-fit; the helper now picks the most isolated clickable hub and waits for screen positions to stop moving.
+
+### Follow-ups
+
+| Follow-up | Kind | Where it went |
+|---|---|---|
+| No-selection List link lands in the stored layout, not list | implementation | #383 |
+| 12 taxonomy pages no published content references | implementation (content) | #384 |
+| Merge hub slug into an existing filter instead of replacing it | implementation | declined: single-value carry-over is the stated scope |
+| Stale selection in `KnowledgeGraph` after a parent reset | implementation | declined: pre-existing, not in this epic's scope |
+
+### Friction line
+
+An accidental `git stash` of my own edits, and a helper placed above the state it reads, each cost a recovery step; both were caught before they reached a commit.
+
+---
+
+## Post-ship checks
+
+- [ ] CI runs Validate graph links and Validate graph agreement and both pass: `gh run view` on the pushed commit.
+- [ ] Person: on the live site, open `/knowledge-graph`, click a category dot, click List view; the archive opens as a list with that category ticked.

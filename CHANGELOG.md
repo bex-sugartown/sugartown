@@ -12,6 +12,8 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- ST-321: selecting a category or project node on the knowledge graph now carries into the archive's grid and list views as an active filter, and click-path specs plus two CI validators (orphan taxonomy pages, graph edges against content) guard the links. (98 smoke specs pass locally; reverting the fix turns the two graph specs red.)
+
 ---
 
 ## [0.43.0] — 2026-12-16
