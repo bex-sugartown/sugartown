@@ -41,9 +41,9 @@ import {
 } from '../lib/queries'
 import { resolveSeo } from '../lib/seo'
 import { useSiteSettings } from '../lib/SiteSettingsContext'
-import { getCanonicalPath } from '../lib/routes'
 import SeoHead from '../components/SeoHead'
 import ContentList from '../components/ContentList'
+import GlossaryTermChip from '../components/GlossaryTermChip'
 import Pagination from '../components/Pagination'
 import NotFoundPage from './NotFoundPage'
 import { Breadcrumb, PageHeader, Chip, SectionLabel } from '../design-system'
@@ -210,13 +210,7 @@ export default function TaxonomyDetailPage() {
               <SectionLabel name="Glossary Terms" />
               <div className={pageStyles.tagList}>
                 {terms.map((term) => (
-                  <Chip
-                    key={term._id}
-                    variant="tag"
-                    href={getCanonicalPath({ docType: 'glossaryTerm', slug: term.slug })}
-                  >
-                    {term.abbreviation ?? term.term}
-                  </Chip>
+                  <GlossaryTermChip key={term._id} term={term} />
                 ))}
               </div>
             </section>

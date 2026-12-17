@@ -1374,7 +1374,8 @@ export const glossaryTermsByCategoryQuery = `
     _id,
     term,
     abbreviation,
-    "slug": slug.current
+    "slug": slug.current,
+    "definitionPreview": definition[0..0]
   }
 `
 

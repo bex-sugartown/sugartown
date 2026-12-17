@@ -13,6 +13,7 @@ import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { getCanonicalPath } from '../lib/routes'
 import { AnchorContext } from '../lib/AnchorContext'
+import GlossaryTermPopoverBody from './GlossaryTermPopoverBody'
 import styles from '../pages/GlossaryPage.module.css'
 
 export default function GlossaryTermAnnotation({ value, children }) {
@@ -77,9 +78,6 @@ export default function GlossaryTermAnnotation({ value, children }) {
 
   const href = getCanonicalPath({ docType: 'glossaryTerm', slug: termRef.slug })
   const preview = termRef.definitionPreview
-  const plainPreview = preview
-    ? preview.map((b) => b.children?.map((s) => s.text).join('')).join(' ')
-    : null
   const Wrapper = value?._firstOccurrence ? 'dfn' : 'span'
 
   return (
@@ -121,18 +119,12 @@ export default function GlossaryTermAnnotation({ value, children }) {
           onMouseEnter={cancelHide}
           onMouseLeave={scheduleHide}
         >
-          <span className={styles.popoverTerm}>
-            {termRef.term}
-            {termRef.abbreviation && (
-              <span className={styles.popoverAbbr}>{termRef.abbreviation}</span>
-            )}
-          </span>
-          {plainPreview && (
-            <span className={styles.popoverDefinition}>{plainPreview}</span>
-          )}
-          <Link to={href} className={styles.popoverLink}>
-            Read full definition →
-          </Link>
+          <GlossaryTermPopoverBody
+            term={termRef.term}
+            abbreviation={termRef.abbreviation}
+            preview={preview}
+            href={href}
+          />
         </span>,
         document.body
       )}
