@@ -12,6 +12,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #389: the /glossary page lines up with the other archives: its back link reads "← Library" without a pink repeat of the page title, and its column is as wide as /articles, so the heading no longer sits further right. (Browser at 1440px: heading left edge 153px and column 1164px on /glossary, /articles and /releases alike.)
 - #356: the /releases archive no longer shows an Author and Type filter panel, and its list header reads Version instead of Category; the #147 vspec is amended to match the page (back link, list sizes, date format, header row). (Browser: no filter panel, header "VERSION | TITLE | PUBLISHED"; `pnpm --filter web test:unit` 98 pass.)
 - #388: a page that loads one document (a tag, category or article) no longer renders the previous document for a render when its address changes; loading and data now follow the current request, as lists do since #343. (Browser: tag to tag shows loading then the new tag; `pnpm --filter web test:unit` 98 pass, `pnpm test:smoke` 102 pass; the stale frame did not paint at baseline, so this is a structural fix.)
 
