@@ -13,6 +13,9 @@ import { getCanonicalPath } from '../lib/routes'
 import GlossaryTermPopoverBody from './GlossaryTermPopoverBody'
 import styles from '../pages/GlossaryPage.module.css'
 
+const POPOVER_WIDTH = 280 // matches .glossaryPopover in GlossaryPage.module.css
+const EDGE_GAP = 8
+
 export default function GlossaryTermChip({ term }) {
   const [pos, setPos] = useState(null)
   const wrapRef = useRef(null)
@@ -23,8 +26,18 @@ export default function GlossaryTermChip({ term }) {
   const place = useCallback(() => {
     const rect = wrapRef.current?.getBoundingClientRect()
     if (!rect) return null
-    return { left: rect.left + rect.width / 2, top: rect.top }
+    // Keep the 280px popover inside the viewport: a chip near either edge would push it off-screen.
+    const half = POPOVER_WIDTH / 2 + EDGE_GAP
+    const centre = rect.left + rect.width / 2
+    const left = Math.min(Math.max(centre, half), Math.max(half, window.innerWidth - half))
+    return { left, top: rect.top }
   }, [])
+
+  // Move focus into the popover on open so a keyboard user reaches its link next (the popover is
+  // portalled to the end of <body>); Escape returns focus to the chip.
+  useEffect(() => {
+    if (shown) popRef.current?.querySelector('a')?.focus({ preventScroll: true })
+  }, [shown])
 
   useEffect(() => {
     if (!shown) return
@@ -42,10 +55,13 @@ export default function GlossaryTermChip({ term }) {
       if (!rect || rect.bottom < 0 || rect.top > window.innerHeight) setPos(null)
       else setPos(place())
     }
+    const onResize = () => setPos(null)
+    window.addEventListener('resize', onResize)
     window.addEventListener('keydown', onKeyDown)
     document.addEventListener('pointerdown', onPointerDown)
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => {
+      window.removeEventListener('resize', onResize)
       window.removeEventListener('keydown', onKeyDown)
       document.removeEventListener('pointerdown', onPointerDown)
       window.removeEventListener('scroll', onScroll)
@@ -78,6 +94,10 @@ export default function GlossaryTermChip({ term }) {
           }}
           role="dialog"
           aria-label={term.term}
+          onBlur={(e) => {
+            // Tabbing out of the popover closes it, unless focus lands on its own chip.
+            if (!popRef.current?.contains(e.relatedTarget) && !wrapRef.current?.contains(e.relatedTarget)) setPos(null)
+          }}
         >
           <GlossaryTermPopoverBody
             term={term.term}
