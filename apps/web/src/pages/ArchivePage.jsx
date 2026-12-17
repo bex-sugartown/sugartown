@@ -339,7 +339,8 @@ function ArchiveListing({ contentType, archiveDoc, archiveSlug }) {
     PAGE_SIZE
   )
 
-  const hasFilterUI = filterModel.facets.some((f) => f.options.length > 0)
+  // #356: /releases is a static page (vspec ST-147 §1, decided 2026-10-11): no filter UI
+  const hasFilterUI = contentType !== 'releaseNote' && filterModel.facets.some((f) => f.options.length > 0)
   const selectedItem = selectedGraphNode?.type === 'item'
     ? (allItems ?? []).find(i => i.slug === selectedGraphNode.id.replace(/^item:/, '')) ?? null
     : null
@@ -499,7 +500,7 @@ function ArchiveListing({ contentType, archiveDoc, archiveSlug }) {
                 items={pageItems}
                 docType={isMultiType ? undefined : docType}
                 dateField={dateFieldFor(sort.key)}
-                columnHeads={{ tag: 'Category', title: 'Title', date: getSortOption(sort.key).columnHead }}
+                columnHeads={{ tag: contentType === 'releaseNote' ? 'Version' : 'Category', title: 'Title', date: getSortOption(sort.key).columnHead }}
               />
             ) : (
               <div className={styles.archiveGrid} data-layout={layout}>

@@ -1026,9 +1026,11 @@
   .rowLink:hover { background: var(--st-color-surface-hover, rgba(0,0,0,.03)); }
   .row::after { content: ""; position: absolute; left: 2px; right: 2px; bottom: 0; height: 2px; background-image: repeating-linear-gradient(to right, var(--st-color-border-medium) 0 2px, transparent 2px 6px); }
   .list li:last-child .row::after { display: none; }
+  .colHead { display: flex; gap: 16px; padding: 6px 2px; font-family: var(--st-font-family-mono); font-size: 10.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--st-color-text-muted); }
+  .colHead span:nth-child(1) { flex: 0 0 138px; } .colHead span:nth-child(2) { flex: 1 1 auto; }
   .rowTag { flex: 0 0 138px; font-family: var(--st-font-family-mono); font-size: 10.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--st-color-text-muted); white-space: nowrap; }
-  .rowTitle { flex: 1 1 auto; font-family: var(--st-font-narrative); font-size: 18px; }
-  .rowDate { font-family: var(--st-font-family-mono); font-size: 12px; color: var(--st-color-text-muted); white-space: nowrap; }
+  .rowTitle { flex: 1 1 auto; font-family: var(--st-font-narrative); font-size: 20px; }
+  .rowDate { font-family: var(--st-font-family-mono); font-size: 11px; color: var(--st-color-text-muted); white-space: nowrap; }
   @container (max-width: 520px) { .row { flex-wrap: wrap; gap: 4px 12px; } .rowTag { flex-basis: 100%; } }
   .frame.mobile .row { flex-wrap: wrap; gap: 4px 12px; }
   .frame.mobile .rowTag { flex-basis: 100%; }
@@ -1047,17 +1049,19 @@
 <body>
 <h1>ST-147 visual spec: /releases archive and release note detail</h1>
 <p class="note">Phase 0 for #147. Static page: no filtering (decided 2026-10-11), so no JS. Both surfaces reuse shipped patterns; nothing here introduces a new visual format apart from the version in the tag column. Dark mode: toggle below.</p>
+<p class="note">Amended 2026-12-17 (#356) to match the shipped page: list title 20px and date 11px (shared DS List), date format "19 Sept 2026" (shared formatter), and a column header row (Version / Title / Published) from the archive sort feature (ST-275). The "Home / Releases" breadcrumb is replaced by the "&larr; Library" back link every archive shows, since release notes sit in the Library.</p>
 <p><button class="theme" onclick="var r=document.documentElement;r.dataset.theme=r.dataset.theme==='light-pink-moon'?'dark-pink-moon':'light-pink-moon'">Toggle light / dark</button></p>
 
 <h2>1. /releases archive (desktop)</h2>
 <div class="frame">
-  <div class="pageHeader"><div class="crumb">Home / Releases</div><h1>Release notes</h1></div>
+  <div class="pageHeader"><div class="crumb">&larr; Library</div><h1>Release notes</h1></div>
   <div class="listBlock">
     <div class="listHead"><h2 class="listHeadTitle">All releases</h2><span class="listHeadCount">17</span></div>
+    <div class="colHead"><span>Version</span><span>Title</span><span>Published</span></div>
     <ul class="list">
-      <li><a class="row rowLink" href="#"><span class="rowTag">v0.36.0</span><span class="rowTitle">Release Notes: v0.36.0</span><span class="rowDate">19 Sep 2026</span></a></li>
-      <li><a class="row rowLink" href="#"><span class="rowTag">v0.35.0</span><span class="rowTitle">Release Notes: v0.35.0</span><span class="rowDate">12 Sep 2026</span></a></li>
-      <li><a class="row rowLink" href="#"><span class="rowTag">v0.34.0</span><span class="rowTitle">Release Notes: v0.34.0</span><span class="rowDate">5 Sep 2026</span></a></li>
+      <li><a class="row rowLink" href="#"><span class="rowTag">v0.36.0</span><span class="rowTitle">Release Notes: v0.36.0</span><span class="rowDate">19 Sept 2026</span></a></li>
+      <li><a class="row rowLink" href="#"><span class="rowTag">v0.35.0</span><span class="rowTitle">Release Notes: v0.35.0</span><span class="rowDate">12 Sept 2026</span></a></li>
+      <li><a class="row rowLink" href="#"><span class="rowTag">v0.34.0</span><span class="rowTitle">Release Notes: v0.34.0</span><span class="rowDate">5 Sept 2026</span></a></li>
       <li><a class="row rowLink" href="#"><span class="rowTag">v0.33.0</span><span class="rowTitle">Release Notes: v0.33.0</span><span class="rowDate">29 Aug 2026</span></a></li>
     </ul>
   </div>
@@ -1068,12 +1072,12 @@
 
 <h2>2. /releases archive (mobile, 375px)</h2>
 <div class="frame mobile">
-  <div class="pageHeader"><div class="crumb">Home / Releases</div><h1>Release notes</h1></div>
+  <div class="pageHeader"><div class="crumb">&larr; Library</div><h1>Release notes</h1></div>
   <div class="listBlock">
     <div class="listHead"><h2 class="listHeadTitle">All releases</h2><span class="listHeadCount">17</span></div>
     <ul class="list">
-      <li><a class="row rowLink" href="#"><span class="rowTag">v0.36.0</span><span class="rowTitle">Release Notes: v0.36.0</span><span class="rowDate">19 Sep 2026</span></a></li>
-      <li><a class="row rowLink" href="#"><span class="rowTag">v0.35.0</span><span class="rowTitle">Release Notes: v0.35.0</span><span class="rowDate">12 Sep 2026</span></a></li>
+      <li><a class="row rowLink" href="#"><span class="rowTag">v0.36.0</span><span class="rowTitle">Release Notes: v0.36.0</span><span class="rowDate">19 Sept 2026</span></a></li>
+      <li><a class="row rowLink" href="#"><span class="rowTag">v0.35.0</span><span class="rowTitle">Release Notes: v0.35.0</span><span class="rowDate">12 Sept 2026</span></a></li>
     </ul>
   </div>
 </div>
@@ -1086,7 +1090,7 @@
   <dl class="metadataCard">
     <dt>Type</dt><dd>Release note</dd>
     <dt>Version</dt><dd>0.36.0</dd>
-    <dt>Released</dt><dd>19 Sep 2026</dd>
+    <dt>Released</dt><dd>19 Sept 2026</dd>
     <dt>Author</dt><dd>Bex Head</dd>
   </dl>
   <div class="detailContent">
