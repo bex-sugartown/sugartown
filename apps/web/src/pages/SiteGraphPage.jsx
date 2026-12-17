@@ -222,7 +222,7 @@ export default function SiteGraphPage() {
       )}
 
       <div className={styles.graphSection}>
-      <div className={pageStyles.archiveToolbar}>
+      <div className={`${pageStyles.archiveToolbar} ${pageStyles.archiveToolbarSplit}`}>
         <div className={pageStyles.archiveToolbarLeft}>
           {(() => {
             const archiveHref = typeFilter === 'caseStudy' ? '/case-studies' : typeFilter === 'node' ? '/nodes' : typeFilter === 'article' ? '/articles' : '/library'

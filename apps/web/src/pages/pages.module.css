@@ -350,6 +350,12 @@
   background: var(--st-color-bg-surface);
 }
 
+/* Two-column variant (#385) for a toolbar with no Sort group: the left group gets all the room and the
+   count takes the right column, instead of landing in the centre column and crowding the chips. */
+.archiveToolbarSplit {
+  grid-template-columns: 1fr auto;
+}
+
 /* PortableText description fallback — used when archivePage hero.subheading
    is a PortableText array and cannot be passed to PageHeader's description prop */
 .archiveDescription {
@@ -660,6 +666,17 @@
 @media (max-width: 767px) {
   .archiveToolbar {
     grid-template-columns: 1fr auto;
+  }
+  /* The split toolbar has no Sort row to share the width: stack the count under the controls, at the end. */
+  .archiveToolbar.archiveToolbarSplit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .archiveToolbarSplit .archiveToolbarLeft {
+    flex-wrap: wrap;
+    row-gap: var(--st-space-2);
+  }
+  .archiveToolbarSplit .archiveToolbarKicker {
+    justify-self: end;
   }
   .archiveSort {
     grid-column: 1 / -1;
