@@ -23,6 +23,19 @@
   overflow: hidden;
   white-space: nowrap;
   cursor: default;
+
+  /* ST-361: the expanding label is a <button>; clear the browser's button chrome so it looks as the span did. */
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+}
+
+.mediaLabel[aria-expanded] {
+  cursor: pointer;
 }
 
 /* The three text parts share one inline row inside the Chip. */

@@ -293,19 +293,6 @@
   padding: 0;
 }
 
-.tag {
-  display: inline-block;
-  font-family: var(--st-font-family-mono);
-  font-size: 0.7rem;
-  font-weight: 400;
-  letter-spacing: 0.05em;
-  padding: 0.45em 0.75em;
-  border-radius: var(--st-radius-xs);
-  background: color-mix(in srgb, var(--st-color-accent) 8%, transparent);
-  border: 1px solid color-mix(in srgb, var(--st-color-accent) 35%, transparent);
-  color: var(--st-color-accent);
-}
-
 /* ── Archive listing pages ───────────────────────────────────────── */
 /* ── Entity detail page wrapper (Person, Project, Tool) ──────────── */
 /* Full entity-detail width — wide enough for 2-col ContentCard grid. */

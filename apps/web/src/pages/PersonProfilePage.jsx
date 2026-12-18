@@ -196,6 +196,7 @@ export default function PersonProfilePage() {
             {person.expertise.map((item, i) => (
               <Chip
                 key={i}
+                variant="tag"
                 label={item.name ?? item}
                 href={item.slug ? getCanonicalPath({ docType: 'category', slug: item.slug }) : undefined}
               />

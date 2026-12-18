@@ -18,8 +18,8 @@ const meta: Meta<typeof Chip> = {
     tone:     { control: { type: 'select' }, options: [undefined, 'inverse'], description: '`inverse` — dark fill, white text, for chips laid over an image (ST-181).' },
     variant:  {
       control: { type: 'select' },
-      options: ['tag', 'badge'],
-      description: '`tag` — neutral gray chassis, no dot, no active state. Use for taxonomy labels. `badge` — uppercase bold chassis with optional dot. Use for status labels, project tags, and abbreviations.',
+      options: ['tag', 'filter', 'badge'],
+      description: '`tag` — neutral chassis, no dot. A display tag with no `href`, a link tag with one. `filter` — uppercase chassis with an optional dot, a toggle button with `onClick` and `isActive` (ST-361). `badge` — uppercase bold status label, always static: `href` and `onClick` are a type error.',
       table: { order: 1 },
     },
     featured: { table: { disable: true } }, // deprecated no-op since ST-150
@@ -70,6 +70,9 @@ export const Selectable: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const [rest, selected] = canvas.getAllByRole('button', { name: 'Filter' });
+    const filterChip = canvas.getByRole('button', { name: 'AI' });
+    await expect(filterChip).toHaveAttribute('aria-pressed', 'false');
+    await expect(canvas.getByRole('button', { name: 'Region' })).toHaveAttribute('aria-pressed', 'true');
     await expect(rest).toHaveAttribute('aria-pressed', 'false');
     await expect(selected).toHaveAttribute('aria-pressed', 'true');
 
@@ -89,6 +92,11 @@ export const Selectable: Story = {
       <div style={{ display: 'flex', gap: '10px' }}>
         <Chip label="Filter" onClick={onChipClick} />
         <Chip label="Filter" onClick={() => {}} isActive />
+      </div>
+      <div style={{ display: 'flex', gap: '10px' }}>
+        <Chip variant="filter" label="Region" onClick={() => {}} isActive />
+        <Chip variant="filter" label="AI" dotColor="#ff247d" onClick={() => {}} />
+        <Chip variant="filter" label="Governance" dotColor="#2bd4aa" onClick={() => {}} />
       </div>
       <div style={{ display: 'flex', gap: '10px' }}>
         <Chip onClick={() => {}} aria-expanded={false} aria-label="Open Contents"><MenuIcon />Contents</Chip>
@@ -137,7 +145,7 @@ export const Colours: Story = {
 
 /** Badge — label-only, uppercase bold chassis. No dot. */
 export const Badge: Story = {
-  args: { label: 'In Review', variant: 'badge', href: '#' },
+  args: { label: 'In Review', variant: 'badge', status: 'active' },
 };
 
 /** Badge with color dot — named color presets drive dot color. */
@@ -177,9 +185,19 @@ export const Snapshot: Story = {
       <div>
         <h4 style={{ margin: '0 0 0.5rem', fontSize: '0.75rem', color: 'var(--st-color-text-secondary)' }}>Rule-dot — tag</h4>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-          <Chip label="Design Systems" variant="tag" featured />
+          <Chip label="Design Systems" variant="tag" />
           <Chip label="performance" variant="tag" />
           <Chip label="accessibility" variant="tag" />
+        </div>
+      </div>
+      <div>
+        <h4 style={{ margin: '0 0 0.5rem', fontSize: '0.75rem', color: 'var(--st-color-text-secondary)' }}>At rest: static vs interactive (ST-361)</h4>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+          <Chip label="Display tag" variant="tag" />
+          <Chip label="Link tag" variant="tag" href="#" />
+          <Chip label="Filter" variant="filter" onClick={() => {}} />
+          <Chip label="Selected" variant="filter" onClick={() => {}} isActive />
+          <Chip label="Menu" onClick={() => {}} aria-expanded={false} />
         </div>
       </div>
       <div>
