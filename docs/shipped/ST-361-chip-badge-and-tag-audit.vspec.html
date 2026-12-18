@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en" data-theme="light-pink-moon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ST-361 vspec: Chip jobs, resting cue, MediaLabel control</title>
+<link rel="stylesheet" href="../../apps/web/src/design-system/styles/tokens.css">
+<link rel="stylesheet" href="../../apps/web/src/design-system/styles/theme.pink-moon.css">
+<link rel="stylesheet" href="../conventions/doc-base.css">
+<style>
+:root{--doc-max-width:1000px;--doc-line-height:1.5;--doc-h1-gap:var(--st-space-1);--doc-p-gap:var(--st-space-2)}
+h2{font-size:var(--st-font-size-xl);margin:var(--st-space-8) 0 var(--st-space-2);padding-top:var(--st-space-5);border-top:1px solid var(--st-color-rule-accent)}
+.vspecNote{background:var(--st-color-bg-surface);border:1px solid var(--st-color-border-strong);padding:var(--st-space-3) var(--st-space-4);margin:var(--st-space-4) 0;font-size:var(--st-font-size-sm)}
+.vspecTag{display:inline-block;font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs);font-weight:var(--st-font-weight-bold);padding:var(--st-space-half) var(--st-space-2);border:1px solid var(--st-color-border-strong);color:var(--st-color-text-default);background:var(--st-color-bg-surface-strong)}
+.vspecTagAfter{border-color:var(--st-color-brand-primary);color:var(--st-color-text-brand)}
+.vspecPair{display:grid;grid-template-columns:1fr 1fr;gap:var(--st-space-4)}
+@media (max-width:768px){.vspecPair{grid-template-columns:1fr}}
+.vspecFrame{border:1px solid var(--st-color-border-default);background:var(--st-color-bg-surface);padding:var(--st-space-3);font-size:var(--st-font-size-sm)}
+.vspecFrame img{max-width:100%;height:auto}
+.vspecCaption{font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs);color:var(--st-color-text-muted);margin-top:var(--st-space-2)}
+.vspecChecklist{list-style:none;padding:0;margin:var(--st-space-2) 0}
+.vspecChecklist li{padding:var(--st-space-1) 0}
+.vspecRow{display:grid;grid-template-columns:200px 1fr;gap:var(--st-space-3);align-items:center;padding:var(--st-space-2) 0;border-bottom:1px solid var(--st-color-rule-accent)}
+.vspecRow > div:last-child{display:flex;flex-wrap:wrap;gap:var(--st-space-2);align-items:center}
+@media (max-width:768px){.vspecRow{grid-template-columns:1fr}}
+
+/* Chip, as the DS builds it. Class names are the production names (Chip.module.css). Only .interactive's border-color
+   and .variantFilter are new; everything else restates shipped rules so the prototype reads true. */
+.chip{display:inline-flex;align-items:center;gap:var(--st-space-2);min-height:28px;box-sizing:border-box;font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs);font-weight:400;line-height:1;padding:0.45em 0.75em;border-radius:var(--st-radius-tag);background:var(--st-chip-tag-bg);border:1px solid var(--st-chip-border);color:var(--st-chip-fg);text-decoration:none;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;font-family:inherit}
+.chip{font-family:var(--st-font-family-mono)}
+.sm{font-size:0.7rem;padding:0.3em 0.6em;min-height:24px}
+.variantStatus,.variantFilter{font-weight:700;text-transform:uppercase;letter-spacing:0.06em;background:var(--st-chip-bg);gap:5px}
+.variantTag{text-transform:none;letter-spacing:0}
+.dot{display:inline-block;width:var(--st-chip-dot-size);height:var(--st-chip-dot-size);border-radius:50%;flex-shrink:0;background:var(--st-color-pink)}
+.dotDraft{background:transparent;border:1.5px solid var(--st-color-pink);box-sizing:border-box}
+/* NEW (decision 2): the resting cue. Interactive chips rest on a text-colour border; static chips keep the hairline. */
+.interactive{cursor:pointer;border-color:var(--st-color-text-default)}
+@media (hover:hover){.interactive:hover{transform:translateY(-1px);border-color:var(--st-color-pink);box-shadow:var(--st-state-hover-glow)}}
+.interactive:focus-visible{outline:var(--st-focus-ring);outline-offset:var(--st-focus-ring-offset)}
+.active{background:var(--st-color-text-default);border-color:var(--st-color-text-default);color:var(--st-color-bg-canvas)}
+@media (hover:hover){.active.interactive:hover{background:var(--st-color-text-default);transform:none}}
+.toneInverse{background:var(--st-chip-inverse-bg);color:var(--st-chip-inverse-fg);border-color:var(--st-chip-border)}
+button.chip{font-family:var(--st-font-family-mono)}
+.hoverOff .interactive:hover{transform:none;box-shadow:none}
+</style>
+</head>
+<body>
+<main>
+<button class="docThemeToggle" id="themeToggle" aria-pressed="false">Switch to dark view</button>
+<h1>ST-361 · Chip jobs, resting cue, MediaLabel control</h1>
+<p>Issue #361. Phase 0 visual spec for Phase 2 of the epic. Class names are the production names. Values are tokens unless marked.</p>
+<div class="vspecNote"><strong>Status:</strong> signed off 2026-12-18. Nothing in <code>apps/web/src/</code> or <code>packages/design-system/</code> changes until the Phase 0 boxes are ticked. Open decisions are in section 9.</div>
+
+<h2>1. Interactive prototype</h2>
+<p>Every Chip job, at rest, in both themes (use the toggle). Hover and focus are ST-251's and are unchanged; the new thing is what the interactive rows look like <em>before</em> anyone touches them. The filter chips toggle on click.</p>
+<div class="vspecFrame" id="prototype">
+  <div class="vspecRow" data-cell="status-badge"><div>Status badge<br><span class="vspecCaption">span, static</span></div>
+    <div><span class="chip variantStatus sm"><span class="dot" aria-hidden="true"></span>Evergreen</span><span class="chip variantStatus sm"><span class="dot dotDraft" aria-hidden="true"></span>Draft</span></div></div>
+  <div class="vspecRow" data-cell="display-tag"><div>Display tag<br><span class="vspecCaption">span, static. Includes the glossary abbreviation, a data tag, SchemaERD kind</span></div>
+    <div><span class="chip variantTag sm">Design systems</span><span class="chip variantTag sm">A11Y</span><span class="chip variantTag sm">4 min read</span></div></div>
+  <div class="vspecRow" data-cell="link-tag"><div>Link tag<br><span class="vspecCaption">a, resting cue (NEW)</span></div>
+    <div><a class="chip variantTag interactive sm" href="#prototype">Design systems</a><a class="chip variantTag interactive sm" href="#prototype">Figma</a><a class="chip variantTag interactive sm" href="#prototype">Governance</a></div></div>
+  <div class="vspecRow" data-cell="filter-chip"><div>Filter chip<br><span class="vspecCaption">button, aria-pressed, variant="filter" (NEW name)</span></div>
+    <div id="filterRow"><button type="button" class="chip variantFilter interactive active" aria-pressed="true">All</button><button type="button" class="chip variantFilter interactive" aria-pressed="false"><span class="dot" aria-hidden="true"></span>AI</button><button type="button" class="chip variantFilter interactive" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Governance</button><button type="button" class="chip variantFilter interactive" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Design systems</button></div></div>
+  <div class="vspecRow" data-cell="menu-chip"><div>Menu chip<br><span class="vspecCaption">button, aria-expanded</span></div>
+    <div><button type="button" class="chip interactive" aria-expanded="false">Filters</button><button type="button" class="chip interactive active" aria-expanded="true">Contents</button></div></div>
+  <div class="vspecRow" data-cell="media-label"><div>Media label<br><span class="vspecCaption">button when it expands (was role="img")</span></div>
+    <div><button type="button" class="chip variantStatus toneInverse interactive sm" aria-expanded="false"><span class="dot" aria-hidden="true"></span>AI generated</button></div></div>
+</div>
+
+<h2>2. Before and after</h2>
+<div class="vspecPair">
+  <div class="vspecFrame"><span class="vspecTag">BEFORE</span>
+    <figure style="margin:var(--st-space-2) 0 0"><img src="ST-361-before-live-glossary-2026-12-18.webp" alt="The live /glossary page: category chips and an All chip with no selected look, an A to Z letter strip, and a pink A11Y abbreviation chip beside Accessibility."><figcaption class="vspecCaption">Captured 2026-12-18 · /glossary on the local dev server. "All" is the active filter and does not look selected (#253). Category chips and the A–Z strip share one resting look with static chips.</figcaption></figure></div>
+  <div class="vspecFrame"><span class="vspecTag vspecTagAfter">AFTER</span>
+    <p style="margin-top:var(--st-space-2)">Section 1. Filter chips and link tags rest on a text-colour border; status badges, display tags and data tags keep the hairline. The selected filter chip is the solid fill ST-251 already ships.</p><div class="vspecCaption">Source: section 1</div></div>
+</div>
+<div class="vspecFrame" style="margin-top:var(--st-space-4)"><span class="vspecTag">BEFORE</span>
+  <figure style="margin:var(--st-space-2) 0 0"><img src="ST-361-before-live-node-2026-12-18.webp" alt="A live node page with its metadata card of tag chips."><figcaption class="vspecCaption">Captured 2026-12-18 · /nodes/ai-illustration-review-ethics-accessibility-ip-guardrails on the local dev server. Link tags in the metadata card look the same at rest as static tags.</figcaption></figure></div>
+
+<h2>3. Behaviour annotations</h2>
+<p>A chip row is not a nav surface, but the glossary category row is a filter control, so the six rows are filled for it.</p>
+<table>
+<tr><th>Item</th><th>Spec</th></tr>
+<tr><td>Active state</td><td>The selected filter chip is ST-251's solid fill (text-default fill, canvas label), with <code>aria-pressed="true"</code>. "All" is selected when no category is.</td></tr>
+<tr><td>Hash/anchor behaviour</td><td>None. A filter chip changes list state, not the URL.</td></tr>
+<tr><td>Scroll-spy</td><td>None.</td></tr>
+<tr><td>Sticky/fixed</td><td>None. The row scrolls with the page.</td></tr>
+<tr><td>Mobile collapse</td><td>Chips wrap onto further rows. Gap is <code>--st-space-2</code> (8px) both ways. No collapse.</td></tr>
+<tr><td>Click side-effects</td><td>Toggles the selected state and filters the list below; no scroll. A link tag navigates. A menu chip opens its drawer and reports <code>aria-expanded</code>.</td></tr>
+</table>
+
+<h2>4. Contrast, measured</h2>
+<table>
+<tr><th>Pair</th><th>Light ratio</th><th>Dark ratio</th><th>Verdict</th></tr>
+<tr><td>Status badge label</td><td>17.12</td><td>14.43</td><td>Pass</td></tr>
+<tr><td>Display tag label</td><td>18.12</td><td>12.08</td><td>Pass</td></tr>
+<tr><td>Display tag border, static (non-text, 3:1)</td><td>3.2</td><td>5.86</td><td>Pass</td></tr>
+<tr><td>Link tag label</td><td>18.12</td><td>12.08</td><td>Pass</td></tr>
+<tr><td>Link tag border, resting cue (non-text, 3:1)</td><td>17.12</td><td>17.5</td><td>Pass</td></tr>
+<tr><td>Filter chip label, unselected</td><td>17.12</td><td>14.43</td><td>Pass</td></tr>
+<tr><td>Filter chip border, unselected, cue (non-text)</td><td>17.12</td><td>17.5</td><td>Pass</td></tr>
+<tr><td>Filter chip label, selected</td><td>17.12</td><td>17.5</td><td>Pass</td></tr>
+<tr><td>Menu chip label</td><td>18.12</td><td>12.08</td><td>Pass</td></tr>
+<tr><td>Media label, inverse</td><td>19.16</td><td>19.16</td><td>Pass</td></tr>
+</table>
+<p><strong>Command:</strong> <code>node apps/web/scripts/validate-vspec-contrast.js $PWD/docs/shipped/ST-361-chip-badge-and-tag-audit.contrast.json</code> from the repo root, measured 2026-12-18 (the <code>pnpm --filter web</code> form fails on a relative path). The cue border is 17:1 against the static hairline's 3.2:1 in light and 5.9:1 in dark, so the two read as different at rest.</p>
+
+<h2>5. Class naming table</h2>
+<table>
+<tr><th>Class</th><th>Closest existing pattern</th><th>Decision</th></tr>
+<tr><td><code>.interactive</code> (border-color added)</td><td>Existing <code>.interactive</code> in <code>Chip.module.css</code> (cursor and hover only)</td><td>Extend. The resting cue is one declaration on the class that already marks an interactive chip; no new class.</td></tr>
+<tr><td><code>.variantFilter</code></td><td><code>.variantStatus</code> (uppercase, bold, dot)</td><td>New class, same declarations as <code>.variantStatus</code>, named by job (Friedman: name by job). Share the rule with a selector list rather than copying it.</td></tr>
+</table>
+
+<h2>6. Component choice audit</h2>
+<table>
+<tr><th>Question</th><th>Answer</th></tr>
+<tr><td>What exists</td><td><code>Chip</code> (<code>packages/design-system/src/components/Chip/Chip.tsx</code>) already renders every job in section 1 through <code>variant</code>, <code>href</code>, <code>onClick</code> and <code>tone</code>.</td></tr>
+<tr><td>Extend or replace</td><td>Extend. <code>variant</code> gains <code>'filter'</code>; <code>'status'</code> (0 callers, <code>grep -rn 'variant="status"'</code> 2026-12-18) is removed. <code>ChipProps</code> becomes a union so <code>variant="badge"</code> cannot take <code>href</code> or <code>onClick</code>.</td></tr>
+<tr><td>Why not split into Badge and Tag components</td><td>Non-Goal in the epic. Revisit only if the union proves unworkable.</td></tr>
+<tr><td>MediaLabel</td><td>Stays on Chip. Its toggle renders a <code>&lt;button aria-expanded&gt;</code> instead of <code>role="img"</code>.</td></tr>
+</table>
+
+<h2>7. Token list</h2>
+<table>
+<tr><th>Role</th><th>Tokens</th></tr>
+<tr><td>Static chip border</td><td><code>--st-chip-border</code></td></tr>
+<tr><td>Interactive resting border (the cue)</td><td><code>--st-color-text-default</code></td></tr>
+<tr><td>Hover and pressed</td><td><code>--st-color-pink</code>, <code>--st-state-hover-glow</code>, <code>--st-state-pressed-shade</code> (ST-251, unchanged)</td></tr>
+<tr><td>Selected</td><td><code>--st-color-text-default</code>, <code>--st-color-bg-canvas</code> (unchanged)</td></tr>
+<tr><td>Focus</td><td><code>--st-focus-ring</code>, <code>--st-focus-ring-offset</code> (unchanged)</td></tr>
+<tr><td>Chip row gap</td><td><code>--st-space-2</code> (8px)</td></tr>
+</table>
+
+<h2>8. Governance checks</h2>
+<table>
+<tr><th>Check</th><th>Applies</th><th>Evidence</th></tr>
+<tr><td>Phase 0 trigger (unreviewed visual format)</td><td>Yes: a new resting look on every interactive chip</td><td>This file</td></tr>
+<tr><td>Nav annotations (six)</td><td>Filled for the glossary filter row</td><td>Section 3</td></tr>
+<tr><td>Interactive prototype</td><td>Yes: selected state toggles (filtering)</td><td>Section 1, script at the foot of this file</td></tr>
+<tr><td>CSS class reuse audit</td><td>Yes</td><td>Section 5</td></tr>
+<tr><td>Component choice audit</td><td>Yes</td><td>Section 6</td></tr>
+<tr><td>Content Write Gate</td><td>No: no Sanity content</td><td>Epic doc §Technical notes</td></tr>
+<tr><td>Rule-file write gate</td><td>Fires in Phase 4 if the Chip README or a Guidelines doc counts as one; the README does not</td><td>Epic doc Scope</td></tr>
+<tr><td>Diagram red-pen gate</td><td>No diagram</td><td>n/a</td></tr>
+</table>
+
+<h2>9. Decisions answered</h2>
+<p>All seven answered 2026-12-18 by approving the vspec as drawn. The resting cue and the abbreviation colour were also asked by name.</p>
+<ol>
+<li><strong>Filter chip name:</strong> ANSWERED 2026-12-18: as recommended. Recommended: new <code>variant="filter"</code>. Alternative: reuse <code>tag</code> + <code>onClick</code>.</li>
+<li><strong>Resting cue:</strong> ANSWERED 2026-12-18: as recommended. Recommended: interactive chips rest on a text-colour border (drawn). Alternatives: a trailing arrow on link tags only, or both.</li>
+<li><strong>Dismissible filter tags:</strong> ANSWERED 2026-12-18: as recommended. Recommended: record as a Non-Goal. FilterBar's options are native checkboxes and no active-filter chips exist, so building one adds a surface rather than fixing one.</li>
+<li><strong>Touch target:</strong> ANSWERED 2026-12-18: as recommended. Recommended: keep the 24px WCAG 2.5.8 floor and the 8px gap; 48px would change every chip row.</li>
+<li><strong>MediaLabel:</strong> ANSWERED 2026-12-18: as recommended. Recommended: a <code>&lt;button aria-expanded&gt;</code> when it expands, a plain <code>&lt;span&gt;</code> when decorative (drawn).</li>
+<li><strong>Abbreviation chip colour (from #73):</strong> ANSWERED 2026-12-18: as recommended. Recommended: display tag with the neutral look, not lime or pink; an abbreviation is not status or a link. Alternative: lime, matching inline glossary annotations.</li>
+<li><strong>Archive filter chips' pale border (#167):</strong> ANSWERED 2026-12-18: as recommended. Recommended: adopt the section 1 resting look (they are filter chips). Alternative: record the pale border as intended.</li>
+</ol>
+
+<h2>10. Change-specific sections</h2>
+<p>Not applicable</p>
+
+<h2>11. Phase 0 checklist</h2>
+<ul class="vspecChecklist">
+<li>[x] vspec reviewed (2026-12-18)</li>
+<li>[x] class table approved (2026-12-18)</li>
+<li>[x] component choice audit approved (2026-12-18)</li>
+<li>[x] open decisions answered: approved as drawn; cue = text-colour border and abbreviation = neutral display tag confirmed by name (2026-12-18)</li>
+</ul>
+</main>
+<script src="../conventions/doc-theme-toggle.js"></script>
+<script>
+document.getElementById('filterRow').addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b) return;
+  this.querySelectorAll('button').forEach(function (x) { var on = x === b; x.classList.toggle('active', on); x.setAttribute('aria-pressed', String(on)); });
+});
+</script>
+</body>
+</html>
