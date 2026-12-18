@@ -146,7 +146,7 @@ export const Chip: React.FC<ChipProps> = ({
 
   const chipStyle = isDotColor
     ? ({ '--chip-dot': dotColor } as React.CSSProperties)
-    : (colorHex && (!isRuleDot || hasColorDot))
+    : (colorHex && (!isRuleDot || hasColorDot || tagWithColor))
       ? ({ '--chip-color': colorHex } as React.CSSProperties)
       : undefined;
 
