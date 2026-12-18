@@ -54,6 +54,14 @@
   cursor: pointer;
 }
 
+/* ST-361 resting cue: an interactive chip rests on a text-colour border, a static chip keeps the hairline
+   (--st-chip-border), so the two differ with hover off and on touch. Two classes outrank .ruleDot and the
+   :where() neutral rule below; it sits before the hover rules so they still win. Tinted chips keep their
+   hue border; selected chips are already text-colour. Vspec: docs/drafts/ST-361/. */
+.chip.interactive:where(:not(.tinted):not(.toneInverse)) {
+  border-color: var(--st-color-text-default);
+}
+
 @media (hover: hover) {
   .interactive:hover {
     transform: translateY(-1px);
@@ -154,7 +162,7 @@
 
 /* ══════════════════════════════════════════════════════
    RULE-DOT CHIP SYSTEM (SUG-88 Direction B)
-   Activated by variant="status" or variant="tag" props.
+   Activated by variant="badge", "filter" or "tag" props.
    Legacy color-mix chips (no variant) are unaffected.
    ══════════════════════════════════════════════════════ */
 
@@ -173,8 +181,9 @@
   border-color: var(--st-chip-border);
 }
 
-/* Status chips: uppercase mono, bold, with dot */
-.variantStatus {
+/* Status badges and filter chips: uppercase mono, bold, with dot (ST-361: `filter` is the interactive job) */
+.variantStatus,
+.variantFilter {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;

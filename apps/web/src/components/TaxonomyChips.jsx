@@ -66,6 +66,7 @@ export default function TaxonomyChips({ categories, tags, projects, tools, class
         return (
           <li key={chip._id}>
             <Chip
+              variant="tag"
               label={chip.name}
               href={href}
               colorHex={chip.colorHex}
