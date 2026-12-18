@@ -1,7 +1,7 @@
 ---
 **Epic:** ST-361 — Chip badge and tag audit: static vs interactive compliance
 **Issue:** [#361](https://github.com/bex-sugartown/sugartown/issues/361)
-**Status:** Backlog
+**Status:** In Progress
 **Priority:** 🟣 Medium
 **Merge strategy:** (a) Merge-as-you-go — one commit per phase, one CHANGELOG line at end
 **Visual:** yes
@@ -42,6 +42,60 @@ Cite both in any documentation update this epic produces (Chip README, Storybook
 | Shared citations | Uber Base Tag, Adham Dannaway LinkedIn post | Uber Base Tag, Adham Dannaway image | — |
 
 Corroborating systems read 2026-12-14: GOV.UK Tag (status only, never a link or button, must look different from interactive), Atlassian Lozenge vs Tag (status vs metadata), Carbon Tag (read-only, dismissible, selectable, operational; interactive variants get a border). Material 3 and Polaris pages did not load and were not checked.
+
+## Phase 1 audit (2026-12-18)
+
+Measured by `grep -rnE "<Chip\b" apps/web/src packages/design-system/src` (stories and tests excluded): 31 call sites in 18 files, each read in place. Job = what the chip does; Verdict = whether job and props agree.
+
+| Caller | Props | Job | Verdict |
+|---|---|---|---|
+| `Card.tsx:296` | `badge` + `status`, static | Status badge | OK |
+| `Card.tsx:363,382` | `tag` + `href` | Link tag | OK; `featured` on the first tag has no effect (ST-150) |
+| `CardBuilderSection.jsx:209,221` | `tag` + `href`, `.footerChip` | Link tag | OK on variant; hand-built copy of Card's chip groups (drift table); `featured` has no effect |
+| `MediaLabel.tsx:68` | `badge` `tone=inverse` `fluid` | Media label | Disagrees: the toggle is `role="img"` (scope item) |
+| `FilterStrip.jsx:39` | `badge` + `onClick` + `isActive` | Filter chip | **Disagrees (C1):** a badge that is a button |
+| `GlossaryArchivePage.jsx:110,118` | `tag` + `onClick`, `featured` | Filter chip | **Disagrees:** no `isActive`, so no selected look and no `aria-pressed` (#253) |
+| `GlossaryTermChip.jsx:75` | `tag` + `onClick` + `aria-expanded` | Popover trigger (menu chip) | Disagrees: a tag that opens a popover; needs the menu-chip look |
+| `ContentsStrip.jsx:39` | default + `onClick` + `aria-expanded` | Menu chip | OK (ST-228); no variant by design |
+| `ArchivePage.jsx:383` | default + `onClick` + `aria-expanded` | Menu chip | OK; `isActive` means "filters applied" here, "drawer open" in ContentsStrip |
+| `MetadataCard.jsx:261,280,312,331` | `tag` + `href` (href undefined without a slug) | Link tag, or display tag without a slug | Slug-less fallback is a `<span>` that looks like a link at rest; `featured` has no effect |
+| `TaxonomyChips.jsx:68` | no variant, `href`, `colorHex` | Link tag | **Disagrees:** default chassis, not `tag` |
+| `Footer.jsx:134` | no variant, `href` | Link tag | Disagrees: default chassis, not `tag` |
+| `PersonProfilePage.jsx:197` | no variant, optional `href` | Link tag or display tag | Disagrees: default chassis |
+| `GlossaryTermPage.jsx:51` | `tag`, static | Display tag | OK |
+| `GlossaryTermPage.jsx:87` | `tag` + `href` | Link tag | OK |
+| `GlossaryTermPage.jsx:102,117,132` | same pattern as :87 (not individually read) | Link tag | Unverified, same file and pattern |
+| `GlossaryTermPage.jsx:208` | `badge`, static, `.headingChip` | Display tag (abbreviation) | **Disagrees:** an abbreviation is not a status |
+| `DraftBadge.jsx:21` | default, `color="amber"`, static | Status badge | Disagrees: a status word on the colour-mix chassis, not `badge` |
+| `SchemaERD.jsx:237,280` | default, static, `!important` overrides | Display tag (kind) | Disagrees: restyled, and not `tag` |
+| `GovernancePage.jsx:118`, `TablesDevPage.jsx:52` | `dotColor`, static | Display tag (project) | OK; dot-only chassis |
+| `Tile.jsx:77` | `tag`, static | Display tag | OK |
+
+**Counts.** 31 call sites: 12 agree, 16 disagree, 3 unverified (`GlossaryTermPage.jsx:102,117,132`). Of the 16, 4 are interactive (FilterStrip 1, GlossaryArchivePage 2, GlossaryTermChip 1); the rest are variant or semantics drift. Tallied by hand from the table above, not by a command.
+
+**`variant="status"`:** `grep -rn 'variant="status"' apps/web/src packages/design-system/src` finds 0 callers. Three hits remain, all comments (`GlossaryPage.module.css:79`, `Chip.tsx:42`, `Chip.module.css:157`). The Scope item "migrate the 1 remaining caller" is already done; what is left is the alias in the type and the stale comments.
+
+**`featured`:** 5 call sites still pass it (`grep -rn 'featured=' apps/web/src packages/design-system/src`: Card 1, CardBuilder 1, MetadataCard 1, GlossaryArchivePage 2) and it has had no effect since ST-150. Removing the prop is a Phase 3 candidate.
+
+## Phase 3 and 4 record (2026-12-18)
+
+Vspec approved as drawn 2026-12-18 (all seven decisions: `filter` variant, text-colour resting border, dismissible tags a Non-Goal, 24px target and 8px gap kept, MediaLabel button, abbreviation neutral, #167 resolved).
+
+**Built.** `ChipProps` is a union: `variant="badge"` with `href` or `onClick` fails `tsc` (checked with a throwaway file, then removed). `variant="filter"` is new and `variant="status"` is gone (0 callers). `.interactive` carries the resting border. FilterStrip, the glossary category chips (now `isActive`, `aria-pressed`), Footer, PersonProfile and TaxonomyChips moved to the right variant. The glossary abbreviation (term page heading and archive rows) is a neutral `variant="tag"`. MediaLabel's expanding label is a `<button aria-expanded>`; with no detail, or inside a link, it is a `role="img"` span and no longer takes focus. Chip README and the Storybook Guidelines page rewritten around the four jobs with both sources.
+
+**Drift components kept as they are, with reason** (the epic said rebuild or record why not):
+
+| Component | Reason |
+|---|---|
+| DraftBadge (`color="amber"`, default chassis) | The amber tint is the signal; `variant="badge"` would add an uppercase dot chassis and change every draft marker. Revisit with the status-badge unification. |
+| SchemaERD kind chip (`.chipDoc`, `.chipObj`) | Two colours separate document from object types; the `!important` overrides stay until the ERD gets its own vspec. |
+| VersionBadge, Card status badge, CwvSnapshot rating, SchemaERD deprecated, Sitemap noindex, TablesDevPage badge | Each is a status badge on its own CSS. Rebuilding six hand-built badges on Chip is a visual change per surface, so it needs its own vspec and a Chromatic pass. Not done here. |
+| Archive filter count (`.filterChipBadge`) | The M3 count sense, a Non-Goal. Kept. |
+| StatCard `chip` prop, CardBuilder footer chips, MetadataCard chip rows, TaxonomyChips gap | Layout and duplication, not variant drift. Not done here. |
+
+**Resolved by reading the code.** #167: `.filterChip` no longer exists in `pages.module.css`; FilterBar's options are native checkboxes, so there is no archive filter chip with a pale border. Dead CSS removed: `.badgeContent`, `.badgeTaxonomy` (ContentModelsPage), `.priorityBadge` (PlatformHubPage), `.tag` (pages.module.css), each with 0 references (`grep -rn` of the class name in `apps/web/src`).
+
+**Not done.** `featured` (5 call sites, no effect) stays deprecated. The spacing and touch-target measurement from Phase 1 was not run in the browser: chips are 28px (`md`) and 24px (`sm`) by their CSS, both at or above WCAG 2.5.8's 24px, and row gaps are unchanged.
 
 ## Objective
 
@@ -91,23 +145,23 @@ Not applicable, no content piece. Glossary terms Badge, Chip and Tag were publis
 
 ## Scope
 
-- [ ] Audit table: every `<Chip` caller in `apps/web/src` and `packages/design-system/src` (18 files in apps/web, grep 2026-12-14) classified as status badge / display tag / link tag / filter chip, flagging any whose job and variant disagree — layer: audit
+- [x] Audit table: every `<Chip` caller in `apps/web/src` and `packages/design-system/src` (18 files in apps/web, grep 2026-12-14) classified as status badge / display tag / link tag / filter chip, flagging any whose job and variant disagree — layer: audit
 - [ ] Drift components: chip-shaped components that do not use Chip (VersionBadge, Card status badge, CwvSnapshot rating, SchemaERD deprecated badge, Sitemap noindex badge, Archive filter count), Chips restyled or mis-assigned (SchemaERD kind chip, glossary abbreviation, StatCard `chip` prop, TaxonomyChips, MetadataCard chip rows, CardBuilder footer chips, FilterBar's mobile trigger), and dead badge CSS. Each is rebuilt on Chip or kept with a reason; list in [#361](https://github.com/bex-sugartown/sugartown/issues/361) §Drift (2026-12-15) — layer: audit, frontend
-- [ ] Resting-state cue that distinguishes interactive chips from static ones, specified in the vspec — layer: DS CSS
-- [ ] Move FilterStrip's filter items off `variant="badge"` onto the interactive filter-chip job, keeping ST-251's state looks (Decision C1) — layer: frontend
-- [ ] `ChipProps` as a discriminated union so `variant="badge"` cannot take `href` or `onClick`; lands after the FilterStrip move — layer: DS TypeScript
-- [ ] Selected state on glossary category chips ([#253](https://github.com/bex-sugartown/sugartown/issues/253)), using ST-251's selected look — layer: frontend
-- [ ] Migrate the 1 remaining `variant="status"` caller to `variant="badge"`; decide whether to remove the alias — layer: frontend
-- [ ] Decide dismissible filter tags for FilterBar (build, or record as a non-goal with reason). If built, the remove control is its own `<button>` named "Remove {label}" (see Sources, 2026-12-13 post) — layer: DS component
-- [ ] Fix MediaLabel: a toggle marked `role="img"` is announced as an image; make it a button reporting `aria-expanded` — layer: DS component
+- [x] Resting-state cue that distinguishes interactive chips from static ones, specified in the vspec — layer: DS CSS
+- [x] Move FilterStrip's filter items off `variant="badge"` onto the interactive filter-chip job, keeping ST-251's state looks (Decision C1) — layer: frontend
+- [x] `ChipProps` as a discriminated union so `variant="badge"` cannot take `href` or `onClick`; lands after the FilterStrip move — layer: DS TypeScript
+- [x] Selected state on glossary category chips ([#253](https://github.com/bex-sugartown/sugartown/issues/253)), using ST-251's selected look — layer: frontend
+- [x] Migrate the 1 remaining `variant="status"` caller to `variant="badge"`; decide whether to remove the alias — layer: frontend
+- [x] Decide dismissible filter tags for FilterBar (build, or record as a non-goal with reason). If built, the remove control is its own `<button>` named "Remove {label}" (see Sources, 2026-12-13 post) — layer: DS component
+- [x] Fix MediaLabel: a toggle marked `role="img"` is announced as an image; make it a button reporting `aria-expanded` — layer: DS component
 - [ ] Check spacing between interactive chips in chip rows (Friedman's 8px) and touch target against WCAG 2.5.8 — layer: DS CSS
-- [ ] Rewrite the Chip README (currently says `label` is required, default pink, 4px radius; omits `variant`, `status`, `tone`, `fluid`) around the four jobs, citing both sources — layer: docs
-- [ ] Storybook: one multi-case story per job, per the one-story-per-variant rule — layer: Storybook
+- [x] Rewrite the Chip README (currently says `label` is required, default pink, 4px radius; omits `variant`, `status`, `tone`, `fluid`) around the four jobs, citing both sources — layer: docs
+- [x] Storybook: one multi-case story per job, per the one-story-per-variant rule — layer: Storybook
 
 ## Phases
 
-1. **Audit** — caller table and findings; no code. Ships the table in this doc.
-2. **Phase 0 vspec** — resting cue, dismissible decision, MediaLabel control. Sign-off gate.
+1. **Audit** — caller table and findings; no code. Ships the table in this doc. **Done 2026-12-18** (§Phase 1 audit). Still open from this phase: classify the drift components against the live code, and measure chip spacing and touch targets in the browser.
+2. **Phase 0 vspec** — resting cue, dismissible decision, MediaLabel control. Sign-off gate. **Drafted 2026-12-18**, awaiting sign-off: `docs/drafts/ST-361/ST-361-chip-badge-and-tag-audit.vspec.html`.
 3. **Build** — types, CSS, MediaLabel, caller migrations, stories.
 4. **Docs** — README and Storybook Guidelines, both sources cited.
 

@@ -8,38 +8,22 @@ export type ChipColor = 'pink' | 'seafoam' | 'lime' | 'violet' | 'amber' | 'grey
 /** Status values for rule-dot chips */
 export type ChipStatus = 'evergreen' | 'validated' | 'exploring' | 'active' | 'draft' | 'deprecated';
 
-export interface ChipProps {
+/** Props every Chip takes, whatever its job. */
+interface ChipBaseProps {
   /** Text label displayed inside the chip */
   label?: string;
   /** Child content. Takes precedence over `label`. Rule-dot chips use it for their text; any chip can use it for an icon or a count beside the text (ST-228). */
   children?: React.ReactNode;
-  /**
-   * Rule-dot variant (SUG-88). When set, activates the neutral mono box system.
-   * Omit for default color-mix chips (backward-compatible).
-   * "status" is a deprecated alias for "badge".
-   */
-  variant?: 'badge' | 'tag' | 'status';
   /** Status key for the semantic dot color. Only meaningful when variant="badge". */
   status?: ChipStatus;
   /** @deprecated No visual effect since ST-150: the first tag looks like every other tag. Kept so existing callers compile. */
   featured?: boolean;
-  /**
-   * When provided, the chip renders as a link.
-   * Pass a full URL. The element is resolved through the DS link seam:
-   * the app's injected link component, or <a href> when none is injected.
-   */
-  href?: string;
-  /**
-   * When provided (and no href), the chip renders as a <button>.
-   * Useful for filter toggles or any click-to-select interaction.
-   */
-  onClick?: () => void;
   /** Selected state — a solid reversed chip (text colour as fill, canvas as label). With `color` set, the fill is that colour with a white label. */
   isActive?: boolean;
   /**
    * Named color preset from the Sugartown palette (opt-in tint).
    * Chips without `color` are neutral. On default and tag chips: tints the chip surface (border, label, light fill) via --chip-color.
-   * On variant="status": drives dot color instead of chip surface.
+   * On variant="badge": drives dot color instead of chip surface.
    */
   color?: ChipColor;
   /**
@@ -72,6 +56,43 @@ export interface ChipProps {
   'aria-expanded'?: boolean;
 }
 
+/** Interaction props. A status badge never takes them (ST-361; Friedman 2025, GOV.UK Tag: a badge is always static). */
+interface ChipInteractionProps {
+  /**
+   * When provided, the chip renders as a link.
+   * Pass a full URL. The element is resolved through the DS link seam:
+   * the app's injected link component, or <a href> when none is injected.
+   */
+  href?: string;
+  /**
+   * When provided (and no href), the chip renders as a <button>.
+   * Useful for filter toggles or any click-to-select interaction.
+   */
+  onClick?: () => void;
+}
+
+/**
+ * Status badge: static. Uppercase mono, bold, with a status dot. `href` and `onClick` are a type error.
+ */
+interface ChipBadgeProps extends ChipBaseProps {
+  /** Rule-dot status badge (SUG-88). */
+  variant: 'badge';
+  href?: never;
+  onClick?: never;
+}
+
+/**
+ * Tag, filter chip, or default chip.
+ * - `tag`: display tag (no `href`/`onClick`) or link tag (`href`).
+ * - `filter`: a toggle button (`onClick` + `isActive`), the same uppercase mono look as a badge (ST-361).
+ * - omitted: the default color-mix chip, used for menu chips (`onClick` + `aria-expanded`).
+ */
+interface ChipOtherProps extends ChipBaseProps, ChipInteractionProps {
+  variant?: 'tag' | 'filter';
+}
+
+export type ChipProps = ChipBadgeProps | ChipOtherProps;
+
 export const Chip: React.FC<ChipProps> = ({
   variant,
   status,
@@ -90,9 +111,10 @@ export const Chip: React.FC<ChipProps> = ({
   'aria-label': ariaLabel,
   'aria-expanded': ariaExpanded,
 }) => {
-  const isBadge = variant === 'badge' || variant === 'status'; // 'status' is deprecated alias
+  const isBadge = variant === 'badge';
+  const isFilter = variant === 'filter';
   const isInteractive = Boolean(href || onClick);
-  const isRuleDot = isBadge || variant === 'tag';
+  const isRuleDot = isBadge || isFilter || variant === 'tag';
   const isDotColor = Boolean(dotColor);
   // When variant="badge" and color/colorHex is provided, color overrides the status dot token.
   const hasColorDot = isBadge && Boolean(color || colorHex);
@@ -103,6 +125,7 @@ export const Chip: React.FC<ChipProps> = ({
     styles.chip,
     isRuleDot && !tagWithColor && styles.ruleDot,
     isBadge && styles.variantStatus,
+    isFilter && styles.variantFilter,
     variant === 'tag' && styles.variantTag,
     featured && variant === 'tag' && !tagWithColor && styles.featured,
     isDotColor && styles.ruleDot,
