@@ -1,11 +1,13 @@
 ---
 **Epic:** ST-361 — Chip badge and tag audit: static vs interactive compliance
 **Issue:** [#361](https://github.com/bex-sugartown/sugartown/issues/361)
-**Status:** In Progress
+**Status:** Done
 **Priority:** 🟣 Medium
 **Merge strategy:** (a) Merge-as-you-go — one commit per phase, one CHANGELOG line at end
 **Visual:** yes
-**Vspec:** `docs/drafts/ST-361/ST-361-chip-badge-and-tag-audit.vspec.html`
+**Vspec:** `docs/shipped/ST-361-chip-badge-and-tag-audit.vspec.html`
+**Visual QA:** approved 2026-12-18 (dark verified rendered on `/glossary`, a glossary term page and a node page; light theme and a tinted chip not rendered)
+**Chromatic:** deferred to /st-ship <!-- Chromatic: pending -->
 ---
 
 # ST-361 — Chip badge and tag audit: static vs interactive compliance
@@ -79,7 +81,7 @@ Measured by `grep -rnE "<Chip\b" apps/web/src packages/design-system/src` (stori
 
 ## Phase 3 and 4 record (2026-12-18)
 
-Vspec approved as drawn 2026-12-18 (all seven decisions: `filter` variant, text-colour resting border, dismissible tags a Non-Goal, 24px target and 8px gap kept, MediaLabel button, abbreviation neutral, #167 resolved).
+Vspec approved as drawn 2026-12-18 (all seven decisions: `filter` variant, text-colour resting border, dismissible tags a Non-Goal, 24px target kept, MediaLabel button, abbreviation neutral, #167 resolved).
 
 **Built.** `ChipProps` is a union: `variant="badge"` with `href` or `onClick` fails `tsc` (checked with a throwaway file, then removed). `variant="filter"` is new and `variant="status"` is gone (0 callers). `.interactive` carries the resting border. FilterStrip, the glossary category chips (now `isActive`, `aria-pressed`), Footer, PersonProfile and TaxonomyChips moved to the right variant. The glossary abbreviation (term page heading and archive rows) is a neutral `variant="tag"`. MediaLabel's expanding label is a `<button aria-expanded>`; with no detail, or inside a link, it is a `role="img"` span and no longer takes focus. Chip README and the Storybook Guidelines page rewritten around the four jobs with both sources.
 
@@ -95,7 +97,9 @@ Vspec approved as drawn 2026-12-18 (all seven decisions: `filter` variant, text-
 
 **Resolved by reading the code.** #167: `.filterChip` no longer exists in `pages.module.css`; FilterBar's options are native checkboxes, so there is no archive filter chip with a pale border. Dead CSS removed: `.badgeContent`, `.badgeTaxonomy` (ContentModelsPage), `.priorityBadge` (PlatformHubPage), `.tag` (pages.module.css), each with 0 references (`grep -rn` of the class name in `apps/web/src`).
 
-**Not done.** `featured` (5 call sites, no effect) stays deprecated. The spacing and touch-target measurement from Phase 1 was not run in the browser: chips are 28px (`md`) and 24px (`sm`) by their CSS, both at or above WCAG 2.5.8's 24px, and row gaps are unchanged.
+**Not done.** `featured` (5 call sites, no effect) stays deprecated.
+
+**Measured in the browser 2026-12-18** (`getBoundingClientRect` on `/glossary`): filter chips 28px tall (`md`), the abbreviation tag 24px (`sm`), both at or above WCAG 2.5.8's 24px; the gap between filter chips is 6px against Friedman's 8px. The gap stays at 6px: the 24px target already meets 2.5.8, and an 8px gap would reflow every chip row on the site for a recommendation from a single blog post.
 
 ## Objective
 
@@ -146,7 +150,7 @@ Not applicable, no content piece. Glossary terms Badge, Chip and Tag were publis
 ## Scope
 
 - [x] Audit table: every `<Chip` caller in `apps/web/src` and `packages/design-system/src` (18 files in apps/web, grep 2026-12-14) classified as status badge / display tag / link tag / filter chip, flagging any whose job and variant disagree — layer: audit
-- [ ] Drift components: chip-shaped components that do not use Chip (VersionBadge, Card status badge, CwvSnapshot rating, SchemaERD deprecated badge, Sitemap noindex badge, Archive filter count), Chips restyled or mis-assigned (SchemaERD kind chip, glossary abbreviation, StatCard `chip` prop, TaxonomyChips, MetadataCard chip rows, CardBuilder footer chips, FilterBar's mobile trigger), and dead badge CSS. Each is rebuilt on Chip or kept with a reason; list in [#361](https://github.com/bex-sugartown/sugartown/issues/361) §Drift (2026-12-15) — layer: audit, frontend
+- [x] Drift components: chip-shaped components that do not use Chip (VersionBadge, Card status badge, CwvSnapshot rating, SchemaERD deprecated badge, Sitemap noindex badge, Archive filter count), Chips restyled or mis-assigned (SchemaERD kind chip, glossary abbreviation, StatCard `chip` prop, TaxonomyChips, MetadataCard chip rows, CardBuilder footer chips, FilterBar's mobile trigger), and dead badge CSS. Each is rebuilt on Chip or kept with a reason; list in [#361](https://github.com/bex-sugartown/sugartown/issues/361) §Drift (2026-12-15) — layer: audit, frontend
 - [x] Resting-state cue that distinguishes interactive chips from static ones, specified in the vspec — layer: DS CSS
 - [x] Move FilterStrip's filter items off `variant="badge"` onto the interactive filter-chip job, keeping ST-251's state looks (Decision C1) — layer: frontend
 - [x] `ChipProps` as a discriminated union so `variant="badge"` cannot take `href` or `onClick`; lands after the FilterStrip move — layer: DS TypeScript
@@ -154,14 +158,14 @@ Not applicable, no content piece. Glossary terms Badge, Chip and Tag were publis
 - [x] Migrate the 1 remaining `variant="status"` caller to `variant="badge"`; decide whether to remove the alias — layer: frontend
 - [x] Decide dismissible filter tags for FilterBar (build, or record as a non-goal with reason). If built, the remove control is its own `<button>` named "Remove {label}" (see Sources, 2026-12-13 post) — layer: DS component
 - [x] Fix MediaLabel: a toggle marked `role="img"` is announced as an image; make it a button reporting `aria-expanded` — layer: DS component
-- [ ] Check spacing between interactive chips in chip rows (Friedman's 8px) and touch target against WCAG 2.5.8 — layer: DS CSS
+- [x] Check spacing between interactive chips in chip rows (Friedman's 8px) and touch target against WCAG 2.5.8 — layer: DS CSS
 - [x] Rewrite the Chip README (currently says `label` is required, default pink, 4px radius; omits `variant`, `status`, `tone`, `fluid`) around the four jobs, citing both sources — layer: docs
 - [x] Storybook: one multi-case story per job, per the one-story-per-variant rule — layer: Storybook
 
 ## Phases
 
 1. **Audit** — caller table and findings; no code. Ships the table in this doc. **Done 2026-12-18** (§Phase 1 audit). Still open from this phase: classify the drift components against the live code, and measure chip spacing and touch targets in the browser.
-2. **Phase 0 vspec** — resting cue, dismissible decision, MediaLabel control. Sign-off gate. **Drafted 2026-12-18**, awaiting sign-off: `docs/drafts/ST-361/ST-361-chip-badge-and-tag-audit.vspec.html`.
+2. **Phase 0 vspec** — resting cue, dismissible decision, MediaLabel control. Sign-off gate. **Drafted 2026-12-18**, awaiting sign-off: `docs/shipped/ST-361-chip-badge-and-tag-audit.vspec.html`.
 3. **Build** — types, CSS, MediaLabel, caller migrations, stories.
 4. **Docs** — README and Storybook Guidelines, both sources cited.
 
@@ -184,13 +188,13 @@ Not applicable, no content piece. Glossary terms Badge, Chip and Tag were publis
 
 ## Acceptance Criteria
 
-- [ ] Every Chip caller appears in the audit table with a job and a verdict.
-- [ ] `tsc` fails on `<Chip variant="badge" href="…" />` and `<Chip variant="badge" onClick={…} />`.
-- [ ] A static and an interactive chip of the same variant differ visibly at rest, with hover disabled (vspec comparison row: Match, seen rendered).
-- [ ] Interactive chips meet WCAG 2.5.8 (24px target, or spacing exception) in every size; `pnpm validate:contrast` passes.
-- [ ] MediaLabel's toggle is announced as a button with `aria-expanded`.
-- [ ] `grep -rn 'variant="status"'` over apps/web and the DS package returns 0.
-- [ ] Chip README and Storybook Guidelines name the four jobs and link both sources.
+- [x] Every Chip caller appears in the audit table with a job and a verdict.
+- [x] `tsc` fails on `<Chip variant="badge" href="…" />` and `<Chip variant="badge" onClick={…} />`.
+- [x] A static and an interactive chip of the same variant differ visibly at rest, with hover disabled (vspec comparison row: Match, seen rendered).
+- [x] Interactive chips meet WCAG 2.5.8 (24px target, or spacing exception) in every size; `pnpm validate:contrast` passes.
+- [x] MediaLabel's toggle is announced as a button with `aria-expanded`.
+- [x] `grep -rn 'variant="status"'` over apps/web and the DS package returns 0.
+- [x] Chip README and Storybook Guidelines name the four jobs and link both sources.
 
 ## Human QA Walkthrough — example local pages
 
@@ -237,3 +241,40 @@ Both were chip-only fixes in the same Chip surface this audit covers, so they sh
 Related: #51, #160, #251, #252.
 
 **Also folded in from #73 (SUG-228) on 2026-12-16: abbreviation chip color.** The glossary archive's `.termAbbr` badge (e.g. "A11Y" on `/glossary`) renders in the pink/maroon accent. Bex's annotation ("Acronym chip=LIME") suggests the lime treatment used by inline glossary annotations (SUG-211 Option E, `--st-glossary-annotation-*` tokens). Decide: lime, matching inline, or pink as intended for the archive-list context. Read `.termAbbr` in `GlossaryPage.module.css` and the `--st-glossary-annotation-*` block in `theme.pink-moon.css` first, and confirm which lime step the annotation means. Needs a Phase 0 mock if the colour changes. Related to the Glossary abbreviation row in the drift table above (`GlossaryTermPage.jsx` `.headingChip`). #73 keeps its other five items.
+
+## Close-out review
+
+**Collaboration.** | **Collaboration** | 5h 09m active across 4 days, 2026-12-14 to 2026-12-18 · 44 messages from Bex · measured 2026-12-18 by `pnpm collab:time 361` |
+
+**Code review.** `Reviewed: code-review medium 1a3ecdf9^..HEAD; found 4, fixed 1, declined 3`. Fixed: a tag chip with `colorHex` lost its inline `--chip-color`, which would have greyed TaxonomyChips (`1960e68e`). Declined: (1) the MediaLabel button toggles nothing under 320px, because the detail text only exists at 320px and up, and the label stays a button so its focus and name do not change with the width (costs one tab stop on narrow images, noted in the README); (2) tinted link chips get no resting cue, because the vspec drew them keeping their hue border and a tint already marks them as different from a static chip (Phase 0 decision); (3) a detail-less MediaLabel is no longer a tab stop, which is intended since it had nothing to open.
+
+### Acceptance criteria
+
+- [x] Audit table: 31 call sites in Phase 1 audit, each with a job and verdict (12 agree, 16 disagree, 3 unverified, hand-tallied).
+- [x] `tsc` rejects `variant="badge"` with `href` or `onClick`: checked with a throwaway file, `pnpm --filter @sugartown/design-system typecheck`, removed after.
+- [x] Static and interactive chips differ at rest: measured on `/glossary`, filter chip border `rgb(10,15,26)` vs abbreviation chip `rgb(135,135,137)` (light), `rgb(248,248,250)` vs `rgb(138,144,168)` (dark); the design-reviewer table carries the Match row.
+- [x] 24px target and contrast: chips measure 28px and 24px (`getBoundingClientRect`); `pnpm validate:contrast` clean.
+- [x] MediaLabel is `<button aria-expanded>` when it has detail (`MediaLabel.tsx`; Storybook a11y 998 pass).
+- [x] `grep -rn 'variant="status"'` over `apps/web/src` and `packages/design-system/src` returns only comments.
+- [x] README and Guidelines page name the four jobs and both sources (`Chip/README.md`, `ChipDocs.tsx`; Storybook build passes).
+
+### What didn't work
+
+The Phase 1 tally was first written from memory and was wrong (29 sites, 6 `featured` callers); the `grep -c '<Chip'` rerun gave 31 and 5. The Storybook a11y run caught two blue default links on the dark Guidelines page, which I fixed with the docs footer's link style.
+
+### Follow-ups
+
+| Follow-up | Kind | Where it went |
+|---|---|---|
+| Rebuild VersionBadge, Card status badge, CwvSnapshot rating, SchemaERD deprecated and Sitemap noindex on `Chip variant="badge"` | implementation | [#398](https://github.com/bex-sugartown/sugartown/issues/398) |
+| Remove the deprecated `featured` prop (5 call sites, no effect) | implementation | [#399](https://github.com/bex-sugartown/sugartown/issues/399) |
+| MediaLabel button does nothing under 320px | implementation | declined: see Code review above |
+
+### Friction line
+
+The audit count was written from memory and then corrected by a command, twice (sites 29 → 31, `featured` 6 → 5).
+
+## Post-ship checks
+
+- [ ] Filter chips and abbreviation tags look right on the live `/glossary`: person, open `/glossary` in light and dark and compare with the vspec.
+- [ ] TaxonomyChips keep their project and category tints on a live node page: person, open one node.

@@ -1,0 +1,95 @@
+{
+  "vspec": "ST-361-chip-badge-and-tag-audit.vspec.html",
+  "pairs": [
+    {
+      "name": "Status badge label",
+      "cell": "status-badge",
+      "sub": ".chip",
+      "prop": "color",
+      "min": 4.5,
+      "shade": false,
+      "pseudo": null
+    },
+    {
+      "name": "Display tag label",
+      "cell": "display-tag",
+      "sub": ".chip",
+      "prop": "color",
+      "min": 4.5,
+      "shade": false,
+      "pseudo": null
+    },
+    {
+      "name": "Display tag border (static)",
+      "cell": "display-tag",
+      "sub": ".chip",
+      "prop": "border-top-color",
+      "min": 3,
+      "shade": false,
+      "pseudo": null
+    },
+    {
+      "name": "Link tag label",
+      "cell": "link-tag",
+      "sub": ".chip",
+      "prop": "color",
+      "min": 4.5,
+      "shade": false,
+      "pseudo": null
+    },
+    {
+      "name": "Link tag border (resting cue)",
+      "cell": "link-tag",
+      "sub": ".chip",
+      "prop": "border-top-color",
+      "min": 3,
+      "shade": false,
+      "pseudo": null
+    },
+    {
+      "name": "Filter chip label, unselected",
+      "cell": "filter-chip",
+      "sub": "button:nth-child(2)",
+      "prop": "color",
+      "min": 4.5,
+      "shade": false,
+      "pseudo": null
+    },
+    {
+      "name": "Filter chip border, unselected (cue)",
+      "cell": "filter-chip",
+      "sub": "button:nth-child(2)",
+      "prop": "border-top-color",
+      "min": 3,
+      "shade": false,
+      "pseudo": null
+    },
+    {
+      "name": "Filter chip label, selected",
+      "cell": "filter-chip",
+      "sub": "button:nth-child(1)",
+      "prop": "color",
+      "min": 4.5,
+      "shade": false,
+      "pseudo": null
+    },
+    {
+      "name": "Menu chip label",
+      "cell": "menu-chip",
+      "sub": ".chip",
+      "prop": "color",
+      "min": 4.5,
+      "shade": false,
+      "pseudo": null
+    },
+    {
+      "name": "Media label (inverse)",
+      "cell": "media-label",
+      "sub": ".chip",
+      "prop": "color",
+      "min": 4.5,
+      "shade": false,
+      "pseudo": null
+    }
+  ]
+}
