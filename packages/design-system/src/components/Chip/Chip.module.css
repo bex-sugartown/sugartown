@@ -202,6 +202,7 @@
   width: var(--st-chip-dot-size);
   height: var(--st-chip-dot-size);
   border-radius: 50%;
+  background: var(--st-chip-dot-active); /* default; per-status and colour classes below override it */
   flex-shrink: 0;
 }
 
