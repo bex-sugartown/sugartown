@@ -440,8 +440,8 @@ git tag -a vX.(Y+1).0 -m "Release vX.(Y+1).0"
 ```
 
 No separate gate: tagging the commit the RELEASE REVIEW approved is the same action, not a new one.
-The tag is annotated so `/st-ship` PHASE 3 step 3's `git push --follow-tags` picks it up automatically
-alongside the commit it points at.
+The tag is annotated. `/st-ship` PHASE 3 step 3 pushes it with `git push origin <tag>` after the
+ship's pull request merges, so the tag points at a commit already on `main` (#376).
 
 **Stop at the commit and tag. Do not push either, and do not ask whether to.** They stay
 local and ship with whatever `/st-ship` runs next, like any other close-out commit — pushing here
