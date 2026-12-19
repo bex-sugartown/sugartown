@@ -142,7 +142,7 @@ review of the branch first (#144):
 5. Close the issue with the evidence comment CLAUDE.md §Issue status requires, and remove the
    `handback-ready` label.
 6. `/st-ship` deletes the `claude/*` session branch and its `wip/<date>-<session branch>` mirror
-   once `main` carrying the merge is pushed and CI is green. Never delete a `wip/<date>-main`
+   once `main` carrying the merge has been shipped through its pull request and CI is green. Never delete a `wip/<date>-main`
    branch: it is the Mac's mirror of `main`.
 
 ## `## Cloud prep` section
