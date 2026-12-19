@@ -135,7 +135,7 @@ Write a short briefing using this structure:
 
 - How many commits are ahead of `origin/main`?
 - List them (oneline format)
-- Note: pushing will trigger a Netlify deploy (~15 credits — SUG-100 S9b)
+- Note: merging the PR triggers a Netlify production deploy (~15 credits — SUG-100 S9b)
 - Review coverage: paste the summary line of `pnpm check:reviewed origin/main..HEAD`, and list the
   commits it says are not reviewed. Step 2c reviews the whole batch either way (#313).
 
@@ -242,7 +242,7 @@ After delivering the briefing, propose actions in this order:
    - If step 2d ran Chromatic, confirm `git rev-parse --short HEAD` still matches the commit it
      recorded. If anything was committed since, rerun step 2d first: CI would otherwise build the
      batch again.
-   - Show: "This will push N commits to origin/main, triggering 1 Netlify deploy"
+   - Show: "This will open a PR for N commits and merge it to origin/main, triggering 1 Netlify production deploy"
    - List the commits that will be pushed. If any is a `docs: release vX.Y.0` commit from a prior
      `/st-release` run, say so explicitly — its annotated tag rides along with this push too.
    - Ask via `AskUserQuestion`:
@@ -290,7 +290,7 @@ After delivering the briefing, propose actions in this order:
    ```bash
    gh run list --branch main --workflow CI --limit 1 --json databaseId,status,conclusion,headSha
    ```
-   - If still `in_progress`, wait and re-check (a full run is ~5 min). If waiting isn't practical, say so explicitly and record the run ID as unresolved — never report it as green.
+   - If still `in_progress`, wait and re-check (a full run took 14 minutes on 2026-12-19; the PR run and the post-merge run each take that long). If waiting isn't practical, say so explicitly and record the run ID as unresolved — never report it as green.
    - If it concludes `failure`, get the actual failing step before closing:
    ```bash
    gh run view <databaseId> --log-failed
@@ -456,6 +456,15 @@ Execute **one action at a time**. Wait for confirmation before each step.
 **Hard rules:**
 - Never `git push --force`
 - Never push to `main` directly or merge a PR whose required check is red or pending (#376)
+- **Break-glass (a legitimate ship is blocked, for example `ci.yml` itself is broken):** first fix
+  the check in the same PR. If that is not possible, Bex edits the ruleset by hand: GitHub, the
+  repo, Settings, Rules, Rulesets, `main: pull request and green CI…`, set Enforcement to
+  Disabled, ship, then set it back to Active and confirm with
+  `gh api repos/bex-sugartown/sugartown/rules/branches/main --jq '[.[].type]'`.
+  A session never changes the ruleset itself.
+- **Block log (#376 kill criterion: retire the rule if it blocks a legitimate ship twice in 90
+  days):** each time the ruleset blocks a ship that was right to go, comment on #376 with the
+  date, what was blocked and why it was legitimate.
 - Never skip the confirmation step before pushing
 - If there are no commits to push, nothing is `Done`, and no release tag on origin lacks a GitHub Release, say so and exit — nothing to do
 - If the tree is already clean, up to date, nothing is `Done`, and no release tag on origin lacks a GitHub Release, report "Nothing to do" and exit
