@@ -28,6 +28,9 @@ pnpm --filter web validate:style-mirror || exit 1
 # Chromatic snapshots are opt-in, one story per story file (#353). Pure file read, no build.
 pnpm validate:snapshots || exit 1
 
+# Every story title starts with one of the six sidebar categories (#420). Pure file read.
+pnpm validate:story-titles || exit 1
+
 # Raw value lint — no hardcoded hex/rgba in component CSS files
 pnpm --filter web validate:tokens:strict || exit 1
 

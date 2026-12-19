@@ -12,6 +12,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #420: a Storybook story titled outside the six sidebar categories now fails the commit and CI. (`pnpm validate:story-titles`: 107 story files pass here, 3 `Legacy/` titles fail on the pre-#413 tree; liveness probe added.)
 - #413: Storybook has six sidebar categories (Foundations, Components, Patterns, Regions, Pages, Docs) and no Legacy: Drawer, KnowledgeGraph, MermaidDiagram, ThemeToggle and Tile moved to Patterns, Checkbox, Radio and Switch to Components/Form, and the unused ContentBlock was deleted. (`pnpm --filter storybook storybook:build` passes; `test:a11y` 988 pass, was 996 with ContentBlock's 8; `pnpm validate:snapshots` clean; Chromatic deferred to ship.)
 - #411: /st-post-mortem now decides its follow-ups in one popup, files and runs each by route (rule file, tool, epic, bare issue) and does not stop until each row is done, filed or declined; CI rejects a post-mortem doc with an open fix row. (`pnpm validate:postmortem-status`, rejection proved by a liveness probe.)
 - #403: the Storybook site (pinkmoon.sugartown.io) builds again after failing every deploy from 2026-12-16: Node 22.12 in `.nvmrc` and a 4 GB build heap. (Production deploy of `main@2fbc48e` published in 1m 24s.)
