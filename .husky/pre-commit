@@ -28,6 +28,9 @@ pnpm --filter web validate:style-mirror || exit 1
 # Chromatic snapshots are opt-in, one story per story file (#353). Pure file read, no build.
 pnpm validate:snapshots || exit 1
 
+# The registry's story column agrees with the story files (#421). Pure file read.
+pnpm validate:registry-stories || exit 1
+
 # Raw value lint — no hardcoded hex/rgba in component CSS files
 pnpm --filter web validate:tokens:strict || exit 1
 

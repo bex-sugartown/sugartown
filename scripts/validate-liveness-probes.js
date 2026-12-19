@@ -976,6 +976,22 @@ const PROBES = [
   },
 
   {
+    gate: 'validate:registry-stories',
+    why: 'a registry row that lists a story the files do not have must be caught (#421)',
+    run: () =>
+      gateProbe({
+        cmd: 'node',
+        args: ['scripts/validate-registry-stories.js'],
+        success: 'caught the wrong story cell',
+        breakIt: () =>
+          mutateFile(
+            'docs/conventions/component-registry.md',
+            (src) => src.replace('✅ Patterns/AlphaFilter', '⚠️ no story')
+          ),
+      }),
+  },
+
+  {
     gate: 'validate:dead-refs',
     why: 'a styles.X with no matching CSS class must be caught',
     run: () =>
