@@ -106,6 +106,9 @@ jobs:
       - name: Validate post-mortem status
         run: pnpm validate:postmortem-status
 
+      - name: Validate story titles
+        run: pnpm validate:story-titles
+
       - name: Validate schema parity
         run: pnpm validate:schema-parity
         env:
