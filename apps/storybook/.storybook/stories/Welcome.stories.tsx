@@ -23,7 +23,7 @@ function WelcomePage() {
         <tbody>
           <tr><td style={{ padding: '0.5rem 1rem' }}><strong>Foundations</strong></td><td style={{ padding: '0.5rem 1rem' }}>Colour palette, typeface specimens, spacing scale</td></tr>
           <tr><td style={{ padding: '0.5rem 1rem' }}><strong>Primitives</strong></td><td style={{ padding: '0.5rem 1rem' }}>Design system primitives &mdash; Button, Card, Chip, Callout, Accordion, CodeBlock, Media, etc.</td></tr>
-          <tr><td style={{ padding: '0.5rem 1rem' }}><strong>Patterns</strong></td><td style={{ padding: '0.5rem 1rem' }}>Data-aware adapters &mdash; ContentCard, MetadataCard, TaxonomyChips, Pagination, etc.</td></tr>
+          <tr><td style={{ padding: '0.5rem 1rem' }}><strong>Patterns</strong></td><td style={{ padding: '0.5rem 1rem' }}>Data-aware adapters &mdash; ContentCard, MetadataCard, Pagination, etc.</td></tr>
           <tr><td style={{ padding: '0.5rem 1rem' }}><strong>Layout</strong></td><td style={{ padding: '0.5rem 1rem' }}>Page-level components &mdash; Header, Footer, Hero, MobileNav, Preheader, PageSections</td></tr>
         </tbody>
       </table>

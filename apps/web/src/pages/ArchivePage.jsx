@@ -28,7 +28,7 @@
  *   - All items are fetched once; filtering and pagination are client-side.
  *
  * Stage 7: ARCHIVE_QUERIES upgraded with taxonomy projections (categories, tags,
- *   projects). ContentCard renders TaxonomyChips for uniform classification display.
+ *   projects). ContentCard renders taxonomy chips for uniform classification display.
  *
  * Stage 8: URL-driven filter system added.
  *   - useFilterState() manages filter + page state in URL query params
@@ -79,7 +79,7 @@ const PAGE_SIZE = 12
 // Stage 7: taxonomy fields (categories, tags, projects) added to all queries.
 // Stage 8 fix: authors added to TAXONOMY_PROJECTION so applyFilters can match
 // against item.authors[] — previously omitted, causing author filter to never match.
-// Stage 3's minimal projections have been upgraded — TaxonomyChips now renders
+// Stage 3's minimal projections have been upgraded — taxonomy chips now renders
 // classification chips on each archive card.
 
 const TAXONOMY_PROJECTION = `
