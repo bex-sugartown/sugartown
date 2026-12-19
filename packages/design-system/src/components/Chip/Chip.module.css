@@ -154,7 +154,7 @@
 
 /* ══════════════════════════════════════════════════════
    RULE-DOT CHIP SYSTEM (SUG-88 Direction B)
-   Activated by variant="status" or variant="tag" props.
+   Activated by variant="badge" or variant="tag" props.
    Legacy color-mix chips (no variant) are unaffected.
    ══════════════════════════════════════════════════════ */
 

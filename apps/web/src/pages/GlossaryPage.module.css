@@ -76,7 +76,7 @@
 }
 
 /* Abbreviation badge — archive rows + popover only.
-   Detail page uses neutral Chip variant="status" (SUG-162). */
+   Detail page uses neutral Chip variant="badge" (SUG-162). */
 .termAbbr {
   font-family: var(--st-font-family-mono);
   font-size: 0.6rem;

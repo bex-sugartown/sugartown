@@ -16,9 +16,8 @@ export interface ChipProps {
   /**
    * Rule-dot variant (SUG-88). When set, activates the neutral mono box system.
    * Omit for default color-mix chips (backward-compatible).
-   * "status" is a deprecated alias for "badge".
    */
-  variant?: 'badge' | 'tag' | 'status';
+  variant?: 'badge' | 'tag';
   /** Status key for the semantic dot color. Only meaningful when variant="badge". */
   status?: ChipStatus;
   /** @deprecated No visual effect since ST-150: the first tag looks like every other tag. Kept so existing callers compile. */
@@ -39,7 +38,7 @@ export interface ChipProps {
   /**
    * Named color preset from the Sugartown palette (opt-in tint).
    * Chips without `color` are neutral. On default and tag chips: tints the chip surface (border, label, light fill) via --chip-color.
-   * On variant="status": drives dot color instead of chip surface.
+   * On variant="badge": drives dot color instead of chip surface.
    */
   color?: ChipColor;
   /**
@@ -96,7 +95,7 @@ export const Chip: React.FC<ChipProps> = ({
   'aria-label': ariaLabel,
   'aria-expanded': ariaExpanded,
 }) => {
-  const isBadge = variant === 'badge' || variant === 'status'; // 'status' is deprecated alias
+  const isBadge = variant === 'badge';
   const isInteractive = Boolean(href || onClick);
   const isRuleDot = isBadge || variant === 'tag';
   const isDotColor = Boolean(dotColor);
