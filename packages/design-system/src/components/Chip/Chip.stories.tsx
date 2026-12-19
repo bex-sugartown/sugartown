@@ -193,12 +193,24 @@ export const Snapshot: Story = {
         </div>
       </div>
       <div>
-        <h4 style={{ margin: '0 0 0.5rem', fontSize: '0.75rem', color: 'var(--st-color-text-secondary)' }}>dotColor — project chips</h4>
+        <h4 style={{ margin: '0 0 0.5rem', fontSize: '0.75rem', color: 'var(--st-color-text-secondary)' }}>Rule-dot — badge, release kinds and dot colours (#414)</h4>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-          <Chip label="Pink Moon"     dotColor="#ff247d" />
-          <Chip label="Mini-repo"     dotColor="#2bd4aa" />
-          <Chip label="Sugartown CMS" dotColor="#b8e000" />
-          <Chip label="Design System" dotColor="#7C3AED" />
+          <Chip variant="badge" size="sm" status="evergreen">major</Chip>
+          <Chip variant="badge" size="sm" status="validated">minor</Chip>
+          <Chip variant="badge" size="sm" color="grey">patch</Chip>
+          <Chip variant="badge" size="sm">no dot</Chip>
+          <Chip variant="badge" size="sm" color="lime">good</Chip>
+          <Chip variant="badge" size="sm" color="amber">needs improvement</Chip>
+          <Chip variant="badge" size="sm" color="pink">poor</Chip>
+        </div>
+      </div>
+      <div>
+        <h4 style={{ margin: '0 0 0.5rem', fontSize: '0.75rem', color: 'var(--st-color-text-secondary)' }}>Rule-dot — tag with dotColor, linked (project chips)</h4>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+          <Chip variant="tag" size="sm" href="#" label="Pink Moon"     dotColor="#ff247d" />
+          <Chip variant="tag" size="sm" href="#" label="Mini-repo"     dotColor="#2bd4aa" />
+          <Chip variant="tag" size="sm" label="No slug, no link" dotColor="#b8e000" />
+          <Chip variant="tag" size="sm" href="#" label="A deliberately long project name that has to wrap onto the next line" dotColor="#7C3AED" />
         </div>
       </div>
     </div>

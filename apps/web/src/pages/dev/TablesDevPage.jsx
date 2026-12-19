@@ -12,7 +12,7 @@
  */
 import { Table, TableWrap, Swatch, Chip } from '@sugartown/design-system'
 import SeoHead from '../../components/SeoHead'
-import VersionBadge from '../../components/VersionBadge'
+import { releaseKindChipProps } from '../../lib/releaseKindChip'
 import styles from './TablesDevPage.module.css'
 
 const PRIORITY_SWATCH = {
@@ -98,7 +98,7 @@ const BACKLOG = [
 const RELEASE_COLUMNS = [
   { key: 'version', label: 'Version', width: '110px' },
   { key: 'date',    label: 'Date',    width: '110px', render: (v) => <span style={{ whiteSpace: 'nowrap' }}>{v}</span> },
-  { key: 'kind',    label: 'Kind',    width: '80px',  render: (v) => <VersionBadge kind={v} /> },
+  { key: 'kind',    label: 'Kind',    width: '80px',  render: (v) => <Chip variant="badge" size="sm" {...releaseKindChipProps(v)} /> },
   { key: 'desc',    label: 'Description' },
 ]
 

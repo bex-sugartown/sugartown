@@ -22,7 +22,6 @@
  */
 import { Link } from 'react-router-dom'
 import { Chip } from '../design-system'
-import TaxonomyChips from './TaxonomyChips'
 import { getAuthorByline, getPrimaryAuthor } from '../lib/person'
 import { getCanonicalPath, GLOSSARY_ROUTES, TAXONOMY_NAMESPACES } from '../lib/routes'
 import { formatDate } from '../lib/formatDate'
@@ -294,7 +293,19 @@ export default function MetadataCard({
             {showProjectChips && (
               <div className={styles.chipRow}>
                 <p className={styles.chipLabel}>Project</p>
-                <TaxonomyChips projects={projects} size="sm" className={styles.chipList} />
+                <ul className={styles.chipList}>
+                  {projects.map((project) => (
+                    <li key={project._id}>
+                      <Chip
+                        variant="tag"
+                        label={project.name}
+                        dotColor={project.colorHex}
+                        href={project.slug ? getCanonicalPath({ docType: 'project', slug: project.slug }) : undefined}
+                        size="sm"
+                      />
+                    </li>
+                  ))}
+                </ul>
               </div>
             )}
 
