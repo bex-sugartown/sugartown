@@ -10,7 +10,7 @@
 
 Keeps the same Sugartown repo in sync across two machines. It is the mirror of `/st-ship`:
 
-- `/st-ship` **closes** a machine — pushes accumulated commits to `origin/main` (one Netlify deploy).
+- `/st-ship` **closes** a machine — ships accumulated commits to `origin/main` through a pull request that must pass CI (one Netlify deploy; #376).
 - `/st-switch` **opens** the machine you're returning to, or hands off the one you're leaving mid-day.
 
 It reads first, then executes with confirmation at each step. It never force-pushes, never discards uncommitted work, and stops cold on divergence rather than guessing.
