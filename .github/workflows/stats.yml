@@ -24,7 +24,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          # #376: main takes only a merged PR with a green CI check, and GITHUB_TOKEN
+          # cannot open a PR that triggers CI. STATS_PR_TOKEN is a fine-grained token
+          # (contents and pull requests write) so the stats PR runs the required check.
+          token: ${{ secrets.STATS_PR_TOKEN }}
           fetch-depth: 0  # ST-316: codeHealth reads review history; a shallow clone reports stale
 
       - name: Set up pnpm
@@ -129,9 +132,19 @@ jobs:
           if git diff --cached --quiet; then
             echo "No stats changes — nothing to commit."
           else
-            git commit -m "chore(stats): update trust signals [skip ci]"
-            git push
+            # #376: open a PR, let CI run on it, merge when green. No skip marker: the
+            # required check must run on this commit.
+            BR="stats/$(date -u +%F-%H%M)"
+            git switch -c "$BR"
+            git commit -m "chore(stats): update trust signals"
+            git push origin "$BR"
+            gh pr create --base main --head "$BR" \
+              --title "chore(stats): update trust signals" \
+              --body "Daily trust-signal collection. Merges when the required CI check passes."
+            gh pr merge "$BR" --auto --merge --delete-branch
           fi
+        env:
+          GH_TOKEN: ${{ secrets.STATS_PR_TOKEN }}
 
       # ST-159: the accessibility assertion fails the run (a red run in Actions;
       # ci-failure-alert.yml watches only 'CI', so there is no alert). It sits last
