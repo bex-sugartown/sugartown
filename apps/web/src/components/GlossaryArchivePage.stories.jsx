@@ -75,7 +75,7 @@ function ArchiveShell({ filterLetter: initialLetter = null }) {
       <section>
         <SectionLabel name="Categories" />
         <div className={styles.filterRow}>
-          <Chip variant="tag" featured onClick={() => {}}>All</Chip>
+          <Chip variant="tag" onClick={() => {}}>All</Chip>
           <Chip variant="tag" onClick={() => {}}>Design Engineering</Chip>
           <Chip variant="tag" onClick={() => {}}>Content</Chip>
         </div>

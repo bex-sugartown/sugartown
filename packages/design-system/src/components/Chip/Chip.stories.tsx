@@ -22,7 +22,6 @@ const meta: Meta<typeof Chip> = {
       description: '`tag` — neutral gray chassis, no dot, no active state. Use for taxonomy labels. `badge` — uppercase bold chassis with optional dot. Use for status labels, project tags, and abbreviations.',
       table: { order: 1 },
     },
-    featured: { table: { disable: true } }, // deprecated no-op since ST-150
     isActive: {
       control: 'boolean',
       description: 'Selected state: a solid reversed chip. When `color` is set the fill is that colour with a white label.',
@@ -177,7 +176,7 @@ export const Snapshot: Story = {
       <div>
         <h4 style={{ margin: '0 0 0.5rem', fontSize: '0.75rem', color: 'var(--st-color-text-secondary)' }}>Rule-dot — tag</h4>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-          <Chip label="Design Systems" variant="tag" featured />
+          <Chip label="Design Systems" variant="tag" />
           <Chip label="performance" variant="tag" />
           <Chip label="accessibility" variant="tag" />
         </div>

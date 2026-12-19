@@ -109,7 +109,6 @@ export default function GlossaryArchivePage() {
             <div className={styles.filterRow}>
               <Chip
                 variant="tag"
-                featured={!activeCategory}
                 onClick={() => setActiveCategory(null)}
               >
                 All
@@ -118,7 +117,6 @@ export default function GlossaryArchivePage() {
                 <Chip
                   key={c._id}
                   variant="tag"
-                  featured={activeCategory === c._id}
                   dotColor={c.colorHex}
                   onClick={() => setActiveCategory(c._id)}
                 >

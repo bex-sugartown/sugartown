@@ -12,6 +12,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #399: the Chip `featured` prop is removed with its five callers and its CSS; it had no visual effect since ST-150, so no page changes. (`grep featured=` finds no Chip caller; tsc, lint, `test:smoke` 102 and `test:a11y` 1000 pass; the rubric tokens it used aliased the tag tokens.)
 - #398: the release kind label, the Core Web Vitals rating, the schema "deprecated hidden" count, the sitemap noindex label and the card header status are now Chip badges, and their own badge CSS is gone; status dots also show on the live site, where every one had been invisible since the package build camelCased its class names. (Browser at /platform/governance: dots pink, labels 18.35:1 light and 12.08:1 dark; `pnpm test:smoke` 102 pass; `pnpm --filter storybook test:a11y` 1000 pass; Chromatic deferred to ship.)
 - #411: /st-post-mortem now decides its follow-ups in one popup, files and runs each by route (rule file, tool, epic, bare issue) and does not stop until each row is done, filed or declined; CI rejects a post-mortem doc with an open fix row. (`pnpm validate:postmortem-status`, rejection proved by a liveness probe.)
 - #403: the Storybook site (pinkmoon.sugartown.io) builds again after failing every deploy from 2026-12-16: Node 22.12 in `.nvmrc` and a 4 GB build heap. (Production deploy of `main@2fbc48e` published in 1m 24s.)

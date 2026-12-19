@@ -216,9 +216,9 @@ function BuilderCard({ card, variant }) {
             <div className={styles.footerChipGroup}>
               <span className={styles.footerChipGroupLabel}>Tags</span>
               <ul className={styles.footerChipList} aria-label="Tags">
-                {tags.map(({ label, href: chipHref }, i) => (
+                {tags.map(({ label, href: chipHref }) => (
                   <li key={label}>
-                    <Chip variant="tag" featured={i === 0} label={label} href={chipHref} size="sm" className={styles.footerChip} />
+                    <Chip variant="tag" label={label} href={chipHref} size="sm" className={styles.footerChip} />
                   </li>
                 ))}
               </ul>

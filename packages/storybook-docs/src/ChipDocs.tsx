@@ -40,9 +40,7 @@ export function ChipGuidelinesPage() {
           <p style={{ ...s.prose, marginBottom: '0.375rem', fontWeight: 600, fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Deprecation notes</p>
           <ul style={{ ...s.list, marginBottom: 0 }}>
             <NotItem><strong><code style={s.code}>status</code> prop values</strong> (<code style={s.code}>&quot;evergreen&quot;</code>, <code style={s.code}>&quot;draft&quot;</code>, <code style={s.code}>&quot;deprecated&quot;</code>, etc.) are deprecated. Use <code style={s.code}>color</code> (named preset) instead.</NotItem>
-            <NotItem><strong><code style={s.code}>featured</code></strong> has no effect since ST-150: the first tag looks like every other tag. Do not use it in new code.</NotItem>
             <NotItem><strong><code style={s.code}>colorHex</code></strong> is deprecated. Use <code style={s.code}>color</code> for all preset needs.</NotItem>
-            <NotItem><strong><code style={s.code}>variant=&quot;status&quot;</code></strong> is a deprecated alias for <code style={s.code}>variant=&quot;badge&quot;</code> — both work, but new code should use <code style={s.code}>&quot;badge&quot;</code>.</NotItem>
           </ul>
         </div>
       </DocSection>

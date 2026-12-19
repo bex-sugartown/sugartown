@@ -326,11 +326,10 @@ export default function MetadataCard({
                       <Link to={tagsArchivePath} className={styles.chipLabelLink}>Tags</Link>
                     </p>
                     <ul className={styles.chipList}>
-                      {tags.map((tag, i) => (
+                      {tags.map((tag) => (
                         <li key={tag._id}>
                           <Chip
                             variant="tag"
-                            featured={i === 0}
                             label={tag.name}
                             href={tag.slug ? getCanonicalPath({ docType: 'tag', slug: tag.slug }) : undefined}
                             size="sm"
