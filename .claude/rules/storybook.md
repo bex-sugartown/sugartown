@@ -9,6 +9,21 @@ paths:
 
 Loads when a session reads Storybook config, stories, or the DS documentation helpers. Moved verbatim from `CLAUDE.md` on 2026-09-04 (ST-112); rule-file edits go through the Instruction & Rule File Write Gate exactly as `CLAUDE.md` does.
 
+## Sidebar categories
+
+**Every story title starts with one of six categories.** Place a story by its job, not by the package its source lives in.
+
+| Category | Holds |
+|---|---|
+| Foundations | tokens, colours, typography, icons, layout primitives |
+| Components | single-purpose primitives (Chip, Button, Form fields) |
+| Patterns | composites built from components, and app-level pieces (Drawer, KnowledgeGraph, Tile) |
+| Regions | Header, Footer, Hero, Preheader, ConsentBanner |
+| Pages | page templates |
+| Docs | Welcome, Contributing, Contracts, Story Template |
+
+There is no `Legacy/` category. Delete a deprecated component or file it under its job. (#400, #413)
+
 ## DS Documentation Authoring — Pre-Authoring Gates (blocking)
 
 Full rules and rationale: `docs/conventions/usage-doc-style-guide.md`.

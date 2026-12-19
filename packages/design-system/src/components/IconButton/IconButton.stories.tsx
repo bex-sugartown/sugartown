@@ -15,7 +15,7 @@
  * (byte-identical CSS). Retires apps/web/src/components/IconButton.stories.tsx,
  * which collided on this same `Components/IconButton` title. The composite
  * "ThemeToggle (live)" story is dropped here — that live-usage coverage
- * belongs to ThemeToggle's own story (`Legacy/ThemeToggle`), not the DS
+ * belongs to ThemeToggle's own story (`Patterns/ThemeToggle`), not the DS
  * primitive's.
  */
 

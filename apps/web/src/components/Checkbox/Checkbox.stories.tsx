@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react'
 import Checkbox from './Checkbox'
 
 const meta: Meta = {
-  title: 'Components/Inputs/Checkbox',
+  title: 'Components/Form/Checkbox',
   parameters: {
     layout: 'padded',
     docs: {
