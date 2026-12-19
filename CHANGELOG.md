@@ -12,6 +12,8 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #403: the Storybook site (pinkmoon.sugartown.io) builds again after failing every deploy from 2026-12-16: Node 22.12 in `.nvmrc` and a 4 GB build heap. (Production deploy of `main@2fbc48e` published in 1m 24s.)
+- #376: `main` takes only a pull request whose three required CI checks passed; a direct push is rejected, and the stats bot opens its own PR. (Probe push rejected 2026-12-19; PRs 401 to 407 merged through it.)
 - #394: every archive page is 1164px wide (tags, categories, tools, projects and people were 760 or 1080px), and the project page fills its 1080px column instead of shrinking to 791px. Storybook's taxonomy archive stories follow. (Measured on the live site at 1440px; `pnpm --filter storybook test:a11y` 998 pass; audit in the issue.)
 - #393: the eyebrow on article, node, case study and release note heroes now links to its archive (Article to /articles, Node to /nodes, Case Study to /case-studies, Release Note to /releases); custom eyebrows stay plain text. No content changed. (Checked in the browser on a node, article, case study and release note, and both custom cases; hover, focus ring and dark mode measured on the node.)
 - #391: Storybook shows what the site renders: archive, glossary and taxonomy stories carry the same breadcrumb ("Library" on archives, "Library / Categories" and "Library / Tags" on detail pages) and the same 1164px archive column, and the article, case study and node stories no longer show a breadcrumb those pages do not have. (Built Storybook measured against the live pages at 1440px; `pnpm --filter storybook test:a11y` 996 pass; `pnpm validate:snapshots` clean.)

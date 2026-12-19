@@ -35,15 +35,15 @@ G1 and G3: a second system (Netlify) sits outside the repo and no file lists wha
 
 | # | Fix | Where it lives | Priority | Status |
 |---|---|---|---|---|
-| 1 | Find why `stdpinkmoon` fails, then either fix it or unlink the site from this repo in Netlify; record the answer | Netlify dashboard; one line in `docs/` hosting notes | must-have | open |
-| 2 | Add `Storybook a11y` and `Studio Function tests` to the required checks (leave `Chromatic VRT` out: it never blocks, #88) | `.github/rulesets/main.json`, then re-apply | must-have | open |
-| 3 | Stop a deploy preview for PRs and a production deploy for stats-only merges; measure credits before and after | `netlify.toml` `ignore` rules; ship-prompt "1 deploy" wording | must-have | open |
-| 4 | Rewrite the six stale statements (G4) and add one CLAUDE.md rule: `main` takes only PRs, the break-glass is Settings, Rulesets | `ci-failure-alert.yml` header, `docs/ship-prompt.md`, `CLAUDE.md`, `cloud-execution.md`, `st-handback` skill (rule-file gate applies) | must-have | open |
-| 5 | Write the break-glass procedure and a block log: one line in #376's issue each time the rule blocks a ship | `docs/ship-prompt.md` hard rules; #376 | must-have | open |
-| 6 | Walk the stats PR end to end once (manual `workflow_dispatch`), then fix `pull` for dirty stats files in step 3 | `stats.yml` run, `docs/ship-prompt.md` | must-have | open |
-| 7 | Add a "ship a subset" path (branch from `origin/main`, cherry-pick, rebase local `main` afterwards) | `docs/ship-prompt.md` | nice-to-have | open |
-| 8 | Turn on "require branches up to date" only if a post-merge red appears; until then log post-merge conclusions in the ship summary | `docs/ship-prompt.md` step 5 | nice-to-have | open |
-| 9 | Put a renewal date for `STATS_PR_TOKEN` in a calendar and in `stats.yml`'s comment | `stats.yml` | nice-to-have | open |
+| 1 | Find why `stdpinkmoon` fails, then either fix it or unlink the site from this repo in Netlify; record the answer | Netlify dashboard; one line in `docs/` hosting notes | must-have | done: .nvmrc 22.12.0 (PR 404) and 4 GB heap (PR 406), #403; site published 2026-12-19 |
+| 2 | Add `Storybook a11y` and `Studio Function tests` to the required checks (leave `Chromatic VRT` out: it never blocks, #88) | `.github/rulesets/main.json`, then re-apply | must-have | done: PR 405, ruleset re-applied, 3 required contexts |
+| 3 | Stop a deploy preview for PRs and a production deploy for stats-only merges; measure credits before and after | `netlify.toml` `ignore` rules; ship-prompt "1 deploy" wording | must-have | done, partly measured: `skip-netlify` on stats commits (PR 405). PR 407 merge showed no sugartown.io production deploy; its PR preview still built. Credits not measured. Repeat test: 2026-12-20 06:00 UTC run |
+| 4 | Rewrite the six stale statements (G4) and add one CLAUDE.md rule: `main` takes only PRs, the break-glass is Settings, Rulesets | `ci-failure-alert.yml` header, `docs/ship-prompt.md`, `CLAUDE.md`, `cloud-execution.md`, `st-handback` skill (rule-file gate applies) | must-have | done: PR 405 (CLAUDE.md, ship prompt, cloud-execution, ci-failure-alert header). `.claude/skills/st-handback/SKILL.md` not edited: its wording still says merge the branch, open item |
+| 5 | Write the break-glass procedure and a block log: one line in #376's issue each time the rule blocks a ship | `docs/ship-prompt.md` hard rules; #376 | must-have | done: PR 405 (ship prompt hard rules). Break-glass click path unverified in the GitHub UI |
+| 6 | Walk the stats PR end to end once (manual `workflow_dispatch`), then fix `pull` for dirty stats files in step 3 | `stats.yml` run, `docs/ship-prompt.md` | must-have | done: run 50492446979 opened PR 407, auto-merged after required checks. The `git pull --ff-only` with dirty stats files is not reproduced, open |
+| 7 | Add a "ship a subset" path (branch from `origin/main`, cherry-pick, rebase local `main` afterwards) | `docs/ship-prompt.md` | nice-to-have | filed #408 |
+| 8 | Turn on "require branches up to date" only if a post-merge red appears; until then log post-merge conclusions in the ship summary | `docs/ship-prompt.md` step 5 | nice-to-have | declined: ship step 5 already reads the post-merge run (CI on af55128, 4434597, 2fbc48e, e74e4b3 all success) |
+| 9 | Put a renewal date for `STATS_PR_TOKEN` in a calendar and in `stats.yml`'s comment | `stats.yml` | nice-to-have | done: expiry 2027-12-18 recorded in `stats.yml`. Calendar entry is Bex's |
 
 ## 6. The four closing questions
 
@@ -67,3 +67,9 @@ G1 and G3: a second system (Netlify) sits outside the repo and no file lists wha
 | Ship is one deploy | none stated as a rule | `docs/ship-prompt.md` step 3 text, memory file `feedback_git_push.md` |
 | Stats data lands daily without a deploy | `stats.yml` (formerly `[skip ci]`) | `CLAUDE.md` §Generated stats files |
 | CI failure alerts go to `main` only | `.github/workflows/ci-failure-alert.yml` | its header comment contradicts the ruleset |
+
+
+## 7. Added after the fixes (2026-12-19)
+
+- **G11: the Storybook site was stale for 3 days unnoticed.** Its Netlify check was not required and nothing alerted. Cause was `.nvmrc` pinning Node 20.19.0 against Storybook 11 (needs 22.12+), then a 2 GB heap out-of-memory on Node 22. Fixed by #403. Whether to make a Storybook Netlify check required is open: it would block ships on a Netlify outage.
+- **Friction line:** a mechanism (Actions bypass) was offered before checking GitHub allows it on a personal repo; the check cost a round trip.
