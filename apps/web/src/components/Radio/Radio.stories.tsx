@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react'
 import Radio from './Radio'
 
 const meta: Meta = {
-  title: 'Components/Inputs/Radio',
+  title: 'Components/Form/Radio',
   parameters: {
     layout: 'padded',
     docs: {

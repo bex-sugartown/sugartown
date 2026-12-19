@@ -49,7 +49,7 @@ const withFrame = (w = 375, h = 600) =>
 // ─── Meta ─────────────────────────────────────────────────────────────────────
 
 const meta: Meta<typeof Drawer> = {
-  title: 'Components/Drawer',
+  title: 'Patterns/Drawer',
   component: Drawer,
   tags: ['autodocs'],
   argTypes: {
