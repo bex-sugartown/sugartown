@@ -146,15 +146,6 @@
   }
 }
 
-/* Inline badge — same visual as .statusBadge but not absolutely positioned.
-   ST-152: the neutral chip with a pink dot, as Chip variant="badge" (see the shared rules below). */
-.folioStatus {
-  composes: monoLabel from '../../styles/type.module.css';
-  padding: 2px 8px;
-  border-radius: 0;
-  line-height: 1.6;
-}
-
 /* ── Ledger Tradition layout overrides (folio slot active) ──────────────────── */
 /* Scoped via :has(.cardFolio) — activates when showFolio=true.
    Section hairlines replace the dashed footer divider.
@@ -289,60 +280,9 @@
 
 /* ── Status badge ────────────────────────────────────────────────────────── */
 .statusBadge {
-  composes: monoLabel from '../../styles/type.module.css';
   position: absolute;
   top: var(--st-space-5);
   right: var(--st-space-5);
-  padding: 2px 8px;
-  border-radius: var(--st-radius-xs);
-  line-height: 1.6;
-}
-
-/* ST-152: status badges are the neutral chip with a pink dot (draft is a ring); the status word
-   carries the meaning. Replaces the per-status tints, four of which failed AA (draft 2.72, designing
-   3.76, testing 4.14 light; validated 4.12 dark). */
-.statusBadge,
-.folioStatus {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--st-chip-tag-bg);
-  color: var(--st-chip-fg);
-  border: 1px solid var(--st-chip-border);
-}
-
-.statusBadge::before,
-.folioStatus::before {
-  content: "";
-  width: var(--st-chip-dot-size);
-  height: var(--st-chip-dot-size);
-  border-radius: 50%;
-  background: var(--st-chip-dot-active);
-  flex-shrink: 0;
-  box-sizing: border-box;
-}
-
-/* Per-status classes stay so Card.tsx keeps its class map; only draft differs (a ring). */
-.statusActive,
-.statusArchived,
-.statusImplemented,
-.statusEvergreen,
-.statusValidated,
-.statusDeprecated,
-.statusExploring,
-.statusOperationalized,
-.statusDreaming,
-.statusDesigning,
-.statusDeveloping,
-.statusTesting,
-.statusDeploying,
-.statusIterating {
-  color: var(--st-chip-fg);
-}
-
-.statusDraft::before {
-  background: transparent;
-  border: 1.5px solid var(--st-chip-dot-draft);
 }
 
 /* ── Title ───────────────────────────────────────────────────────────────── */

@@ -4,7 +4,7 @@ import { snapshotStory } from '@sugartown/storybook-docs'
 /**
  * ## VersionBadge
  *
- * Release kind as a tinted mono label, used in the release tables on the
+ * Release kind as a Chip badge (#398), used in the release tables on the
  * governance page and the trust report (ST-228). Toggle the theme to check dark.
  */
 const meta = {
@@ -18,7 +18,7 @@ const meta = {
 };
 export default meta;
 
-/** Every kind, plus an unknown kind, which renders untinted. */
+/** Every kind, plus an unknown kind, which renders with no dot colour. */
 export const AllKinds = {
   render: () => (
     <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
