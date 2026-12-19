@@ -273,8 +273,9 @@ After delivering the briefing, propose actions in this order:
    - If a `/st-release` tag is pending, push it after the merge: `git push origin <tag>`. It
      points at a commit that is now on `main`. (`--follow-tags` no longer applies: the push that
      carries the commits goes to the branch, not `main`.)
-   - The stats bot is the one actor that still pushes straight to `main` (ruleset bypass for the
-     GitHub Actions app only, so your credentials and session pushes get no bypass).
+   - The stats bot follows the same path: `stats.yml` opens a PR with `STATS_PR_TOKEN`, CI runs on
+     it, and auto-merge lands it. No actor bypasses the ruleset (GitHub does not allow an Actions
+     bypass on a personal repo).
 
 4. **Verify deploy** (after push)
    - Wait 30 seconds, then check if the site is responding:
