@@ -16,8 +16,6 @@ interface ChipBaseProps {
   children?: React.ReactNode;
   /** Status key for the semantic dot color. Only meaningful when variant="badge". */
   status?: ChipStatus;
-  /** @deprecated No visual effect since ST-150: the first tag looks like every other tag. Kept so existing callers compile. */
-  featured?: boolean;
   /** Selected state — a solid reversed chip (text colour as fill, canvas as label). With `color` set, the fill is that colour with a white label. */
   isActive?: boolean;
   /**
@@ -102,7 +100,6 @@ function dotStatusClass(status: string): string {
 export const Chip: React.FC<ChipProps> = ({
   variant,
   status,
-  featured,
   dotColor,
   label,
   children,
@@ -133,7 +130,6 @@ export const Chip: React.FC<ChipProps> = ({
     isBadge && styles.variantStatus,
     isFilter && styles.variantFilter,
     variant === 'tag' && styles.variantTag,
-    featured && variant === 'tag' && !tagWithColor && styles.featured,
     isDotColor && styles.ruleDot,
     isDotColor && styles.dotColor,
     isInteractive && styles.interactive,

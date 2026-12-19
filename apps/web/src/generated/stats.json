@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T19:38:21.522Z",
+  "generatedAt": "2026-12-19T19:38:36.813Z",
   "release": {
     "current": {
       "version": "0.43.0",
@@ -131,11 +131,11 @@
     "tokenCompliance": 98
   },
   "storybook": {
-    "stories": 494,
+    "stories": 495,
     "components": 107
   },
   "repo": {
-    "commits": 3888,
+    "commits": 3890,
     "epicsShipped": 129
   },
   "perf": {
@@ -458,7 +458,7 @@
     }
   },
   "crux": {
-    "fetchedAt": "2026-12-19T19:38:14.097Z",
+    "fetchedAt": "2026-12-19T19:38:29.671Z",
     "origin": "https://sugartown.io",
     "available": false,
     "reason": "no-api-key"
@@ -529,7 +529,7 @@
     "lastCommit": "2026-12-18T12:02:51Z"
   },
   "sanity": {
-    "fetchedAt": "2026-12-19T19:38:19.705Z",
+    "fetchedAt": "2026-12-19T19:38:35.008Z",
     "counts": {
       "article": 19,
       "node": 53,
@@ -543,7 +543,7 @@
     }
   },
   "siteGraph": {
-    "generatedAt": "2026-12-19T19:38:19.955Z",
+    "generatedAt": "2026-12-19T19:38:35.260Z",
     "nodes": [
       {
         "id": "project:sugartown-cms",
@@ -7997,7 +7997,7 @@
     ]
   },
   "codeHealth": {
-    "measuredAt": "2026-12-19T19:38:19.971Z",
+    "measuredAt": "2026-12-19T19:38:35.275Z",
     "review": {
       "codeCommits": 118,
       "reviewed": 117,

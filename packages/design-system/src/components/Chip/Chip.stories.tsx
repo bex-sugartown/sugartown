@@ -22,7 +22,6 @@ const meta: Meta<typeof Chip> = {
       description: '`tag` — neutral chassis, no dot. A display tag with no `href`, a link tag with one. `filter` — uppercase chassis with an optional dot, a toggle button with `onClick` and `isActive` (ST-361). `badge` — uppercase bold status label, always static: `href` and `onClick` are a type error.',
       table: { order: 1 },
     },
-    featured: { table: { disable: true } }, // deprecated no-op since ST-150
     isActive: {
       control: 'boolean',
       description: 'Selected state: a solid reversed chip. When `color` is set the fill is that colour with a white label.',

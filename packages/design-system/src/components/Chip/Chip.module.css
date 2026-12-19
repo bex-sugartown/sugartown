@@ -154,7 +154,7 @@
    :where() keeps this at the lowest specificity so .interactive:hover
    and .active (declared earlier) still win.
    ──────────────────────────────────────────────────────── */
-.chip:where(:not(.ruleDot):not(.dotColor):not(.featured):not(.active):not(.tinted)) {
+.chip:where(:not(.ruleDot):not(.dotColor):not(.active):not(.tinted)) {
   background: var(--st-chip-tag-bg);
   border-color: var(--st-chip-border);
   color: var(--st-chip-fg);
@@ -195,13 +195,6 @@
   text-transform: none;
   letter-spacing: 0;
   background: var(--st-chip-tag-bg);
-}
-
-/* Featured — first taxonomy chip. ST-150: same neutral look as every tag; the rubric tokens alias the tag tokens. */
-.featured {
-  background: var(--st-chip-rubric-bg);
-  border-color: var(--st-chip-rubric-border);
-  color: var(--st-chip-rubric-fg);
 }
 
 /* ── Status dot ──────────────────────────────────────── */
@@ -284,21 +277,11 @@
   }
 }
 
-/* Featured hover: pink border and glow, same as every chip */
-@media (hover: hover) {
-  .featured.interactive:hover {
-    background: var(--st-chip-rubric-bg);
-    border-color: var(--st-color-pink);
-    box-shadow: var(--st-state-hover-glow);
-  }
-}
-
 /* ── Pressed (ST-251) ─────────────────────────────────────
    Hover look without the lift, plus the pressed shade drawn as an inset shadow so the label colour
    is never touched. Declared last so it wins over every hover rule above at equal specificity. */
 .interactive:active,
 .ruleDot.interactive:active,
-.featured.interactive:active,
 .active.interactive:active,
 .ruleDot.active.interactive:active {
   transform: none;

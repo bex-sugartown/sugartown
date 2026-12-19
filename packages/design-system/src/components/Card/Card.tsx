@@ -353,11 +353,10 @@ export const Card: React.FC<CardProps> = ({
         <div className={styles.chipGroup}>
           <span className={styles.chipGroupLabel}>{tagsLabel}</span>
           <ul className={styles.tagsRow} aria-label={tagsLabel}>
-            {tags.map(({ label, href: chipHref }, i) => (
+            {tags.map(({ label, href: chipHref }) => (
               <li key={label}>
                 <Chip
                   variant="tag"
-                  featured={i === 0}
                   label={label}
                   href={chipHref}
                   size="sm"

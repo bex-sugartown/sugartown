@@ -43,7 +43,6 @@ A menu chip (opens a drawer or menu) is a default chip, no `variant`, with `onCl
 | `tone` | `'inverse'` | none | Dark fill for a chip over an image. |
 | `className` | `string` | none | Layout overrides only. |
 | `aria-label` | `string` | none | Accessible name when the visible text is not enough. |
-| `featured` | `boolean` | none | Deprecated. No effect since ST-150. |
 
 ## Touch targets and spacing
 
