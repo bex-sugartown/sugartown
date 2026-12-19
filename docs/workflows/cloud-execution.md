@@ -137,7 +137,7 @@ review of the branch first (#144):
 
 1. Fetch the branch and read the diff.
 2. Apply any diffs posted under §Gates, after Bex approves them.
-3. Merge the branch into `main`. A run on a `wip/` branch fast-forwards `main`.
+3. Merge the branch into `main` through a pull request: push nothing to `main` directly (ruleset, #376). A run on a `wip/` branch gets its own PR, and `gh pr merge --merge` keeps the SHAs.
 4. Run `pnpm test:smoke` and the issue's own commands.
 5. Close the issue with the evidence comment CLAUDE.md §Issue status requires, and remove the
    `handback-ready` label.
