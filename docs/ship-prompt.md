@@ -1,6 +1,11 @@
 # PROMPT — Sugartown Ship
-**Version:** v7 (2026-12-15)
-**Supersedes:** v6 (2026-12-13); v5 (2026-11-06); v5 superseded v4 (2026-11-06); v4 superseded v3 (2026-09-05); v3 superseded v2 (2026-08-19), consolidated from `/eod` and `/mini-release` under SUG-100 Phase 3b
+**Version:** v8 (2026-12-19)
+**Supersedes:** v7 (2026-12-15); v6 (2026-12-13); v5 (2026-11-06); v5 superseded v4 (2026-11-06); v4 superseded v3 (2026-09-05); v3 superseded v2 (2026-08-19), consolidated from `/eod` and `/mini-release` under SUG-100 Phase 3b
+
+> **v7 → v8 changes (issue #376):**
+> - Step 3 ships through a pull request, because `main` now requires one and a passing
+>   `Lint · Typecheck · Validate · Build` check. Release tags are pushed after the merge.
+> - Step 5 reads the post-merge run on `main`; the gate itself ran on the PR in step 3.
 
 > **v6 → v7 changes (issue #366):**
 > - The Chromatic pre-flight moves from step 2 to step 2d, after the content check and the code
@@ -233,7 +238,7 @@ After delivering the briefing, propose actions in this order:
      how many epics that covers (CLAUDE.md §Epic close-out sequence step 4, SUG-100 S3). This is
      the one Chromatic check — there is no separate mid-epic path anymore; `/mini-release` retired.
 
-3. **Push to origin** (single push for all accumulated commits)
+3. **Ship through a pull request** (one PR for all accumulated commits)
    - If step 2d ran Chromatic, confirm `git rev-parse --short HEAD` still matches the commit it
      recorded. If anything was committed since, rerun step 2d first: CI would otherwise build the
      batch again.
@@ -242,16 +247,34 @@ After delivering the briefing, propose actions in this order:
      `/st-release` run, say so explicitly — its annotated tag rides along with this push too.
    - Ask via `AskUserQuestion`:
      ```
-     Question: "Push N commits to origin/main? This triggers 1 Netlify deploy."
+     Question: "Open a PR for N commits and merge it to main once CI passes? The merge triggers 1 Netlify deploy."
      Options:
-       - "Push it — trigger the deploy"
+       - "Open the PR, merge when CI passes, trigger the deploy"
        - "Stop — let me review again"
      ```
-   - Push with `git push --follow-tags` rather than a bare `git push`. `--follow-tags` sends any
-     annotated tag that points at a commit being pushed and nothing else — it will not push a
-     stray local tag unrelated to this push. This is what carries a `/st-release`-created tag
-     (`docs/workflows/release-assistant-prompt.md` STEP 3D) to GitHub; there is no separate tag
-     push step.
+   - **`main` accepts only a merged pull request whose `Lint · Typecheck · Validate · Build` check
+     passed (#376; ruleset `.github/rulesets/main.json`).** A direct `git push origin main` is
+     rejected. Ship through a branch:
+     ```bash
+     BR="ship/$(date +%F)"
+     git push origin "main:refs/heads/$BR"
+     gh pr create --base main --head "$BR" --title "ship: $(date +%F)" --body "Ship of everything Done. Commits: <N>."
+     gh pr checks "$BR" --watch --required
+     ```
+     If the required check fails, stop: nothing reaches `main`. Read the failure with
+     `gh run view <id> --log-failed`, fix it on local `main`, re-push to the same branch.
+   - When the required check passes, merge with a merge commit (the only method the ruleset
+     allows, which keeps each commit's SHA so `pnpm check:reviewed` trailers and release tags stay valid):
+     ```bash
+     gh pr merge "$BR" --merge
+     git pull --ff-only origin main
+     git push origin --delete "$BR"
+     ```
+   - If a `/st-release` tag is pending, push it after the merge: `git push origin <tag>`. It
+     points at a commit that is now on `main`. (`--follow-tags` no longer applies: the push that
+     carries the commits goes to the branch, not `main`.)
+   - The stats bot is the one actor that still pushes straight to `main` (ruleset bypass for the
+     GitHub Actions app only, so your credentials and session pushes get no bypass).
 
 4. **Verify deploy** (after push)
    - Wait 30 seconds, then check if the site is responding:
@@ -260,8 +283,9 @@ After delivering the briefing, propose actions in this order:
    ```
    - Report the result
 
-5. **Verify the CI run the push just triggered** (after push)
-   - The push starts a CI run. Watch it to a conclusion — do not stop at "the deploy responded":
+5. **Verify the CI run the merge just triggered** (after merge)
+   - The required check already passed on the PR in step 3. The merge starts a second run on
+     `main`; confirm it too. Watch it to a conclusion — do not stop at "the deploy responded":
    ```bash
    gh run list --branch main --workflow CI --limit 1 --json databaseId,status,conclusion,headSha
    ```
@@ -430,6 +454,7 @@ Execute **one action at a time**. Wait for confirmation before each step.
 
 **Hard rules:**
 - Never `git push --force`
+- Never push to `main` directly or merge a PR whose required check is red or pending (#376)
 - Never skip the confirmation step before pushing
 - If there are no commits to push, nothing is `Done`, and no release tag on origin lacks a GitHub Release, say so and exit — nothing to do
 - If the tree is already clean, up to date, nothing is `Done`, and no release tag on origin lacks a GitHub Release, report "Nothing to do" and exit
