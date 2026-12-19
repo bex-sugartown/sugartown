@@ -103,6 +103,9 @@ jobs:
       - name: Validate banned words
         run: pnpm validate:banned-words
 
+      - name: Validate post-mortem status
+        run: pnpm validate:postmortem-status
+
       - name: Validate schema parity
         run: pnpm validate:schema-parity
         env:

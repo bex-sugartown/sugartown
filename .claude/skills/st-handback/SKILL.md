@@ -5,4 +5,4 @@ description: Finish a cloud run locally: review the cloud branch with the cloud-
 
 Base directory for this skill: ./.claude/skills/st-handback
 
-Read and follow all instructions in `docs/handback-prompt.md` (path relative to the base directory above).
+Read `docs/workflows/cloud-execution.md` §Hand-back and follow its steps, starting with the `cloud-handback-reviewer` review. Merge to `main` goes through a pull request (CLAUDE.md §Mid-epic commit checkpoints, #376).

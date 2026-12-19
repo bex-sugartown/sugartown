@@ -38,6 +38,12 @@
         "required_status_checks": [
           {
             "context": "Lint · Typecheck · Validate · Build"
+          },
+          {
+            "context": "Storybook a11y"
+          },
+          {
+            "context": "Studio Function tests"
           }
         ]
       }

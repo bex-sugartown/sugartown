@@ -99,8 +99,8 @@ suppresses its own CI run just as effectively as using it deliberately. Traced t
 during SUG-256; discovered and confirmed live 2026-08-02 during SUG-265's investigation — a commit
 whose body quoted the marker produced no CI run at all.
 
-**When referring to the marker in prose, spell it `skip-ci`** (hyphenated, no brackets). Reserve
-`[skip ci]` for the one place it should trigger — the stats bot's actual commit trailer, below.
+**When referring to a marker in prose, spell it `skip-ci` or `skip-netlify`** (hyphenated, no brackets). Reserve
+`[skip netlify]` for the one place it should trigger — the stats bot's commit and merge messages (`.github/workflows/stats.yml`), which stop a Netlify build for a data-only change and leave GitHub CI running. Never use `[skip ci]` on a commit that goes through a pull request: the required check would not run.
 SUG-100 S7.
 
 ### Verify before citing — don't trust a prior claim
@@ -144,8 +144,7 @@ existed nowhere but one disk for two days — this is what closes that gap.)
 The hook records each attempt in `.git/st-mirror.log` and prints a warning on the *next* commit
 when the last one failed, so a failed mirror surfaces one commit late rather than at the time.
 
-**Pushing `origin/main` itself stays a separate, deliberate act.** It triggers a Netlify deploy (15
-credits) and is the ship step's job, not a mid-epic habit.
+**Merging to `origin/main` stays a separate, deliberate act.** `main` takes only a merged pull request whose required checks passed (ruleset `.github/rulesets/main.json`, #376); a direct push is rejected for everyone, sessions included. The merge triggers a Netlify deploy (15 credits) and is the ship step's job (`docs/ship-prompt.md` step 3), not a mid-epic habit. If a legitimate ship is blocked, the break-glass is in the ship prompt's hard rules.
 
 ### Done vs Shipped
 
@@ -300,7 +299,7 @@ Before asking the user to test anything in their browser:
 
 ### Generated stats files — dirty tree behaviour
 
-`apps/web/src/generated/stats.json` and `stats.last-good.json` are **tracked files** that the CI stats pipeline updates on every build, committed as `chore(stats): update trust signals [skip ci]` rather than by local sessions.
+`apps/web/src/generated/stats.json` and `stats.last-good.json` are **tracked files** that the CI stats pipeline updates on every build, opened as a pull request by `stats.yml` (commit `chore(stats): update trust signals [skip netlify]`) and merged when its required checks pass rather than by local sessions.
 
 **Showing as modified is their normal state: do not commit them manually and do not treat them as a dirty-tree blocker.** Ignore them when checking tree cleanliness before a ship. `.gitignore` blocks `git add <path>` but not `git add -u`, so they can still end up staged — in which case committing them is fine. CI is the authoritative committer.
 
