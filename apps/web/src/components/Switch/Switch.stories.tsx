@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react'
 import Switch from './Switch'
 
 const meta: Meta = {
-  title: 'Components/Inputs/Switch',
+  title: 'Components/Form/Switch',
   parameters: {
     layout: 'padded',
     docs: {

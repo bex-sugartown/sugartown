@@ -1467,7 +1467,7 @@ export const projectBySlugQuery = `
  *   client.fetch(contentByTaxonomyQuery, { taxonomyId: taxDoc._id })
  *
  * Returns items ordered by publishedAt desc with full taxonomy projections
- * so TaxonomyChips can render on each listing card.
+ * so taxonomy chips can render on each listing card.
  */
 export const contentByTaxonomyQuery = `
   *[

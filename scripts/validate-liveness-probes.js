@@ -976,6 +976,38 @@ const PROBES = [
   },
 
   {
+    gate: 'validate:story-titles',
+    why: 'a story titled outside the six sidebar categories must be caught (#420)',
+    run: () =>
+      gateProbe({
+        cmd: 'node',
+        args: ['scripts/validate-story-titles.js'],
+        success: 'caught the Legacy/ title',
+        breakIt: () =>
+          mutateFile(
+            'packages/design-system/src/components/Meter/Meter.stories.tsx',
+            (src) => src.replace("title: 'Components/Meter'", "title: 'Legacy/Meter'")
+          ),
+      }),
+  },
+
+  {
+    gate: 'validate:registry-stories',
+    why: 'a registry row that lists a story the files do not have must be caught (#421)',
+    run: () =>
+      gateProbe({
+        cmd: 'node',
+        args: ['scripts/validate-registry-stories.js'],
+        success: 'caught the wrong story cell',
+        breakIt: () =>
+          mutateFile(
+            'docs/conventions/component-registry.md',
+            (src) => src.replace('✅ Patterns/AlphaFilter', '⚠️ no story')
+          ),
+      }),
+  },
+
+  {
     gate: 'validate:dead-refs',
     why: 'a styles.X with no matching CSS class must be caught',
     run: () =>

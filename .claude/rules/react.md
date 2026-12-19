@@ -33,7 +33,13 @@ A utility link set (e.g. the footer legal row) registers its paths as named cons
 
 ### Component choice gate (blocking — fires before any new JSX surface)
 
-When a new block, container, or layout surface is needed, run this audit **before writing any JSX or CSS**:
+Run this audit **before writing any JSX or CSS** when any of these is true:
+
+- A new block, container, or layout surface is needed.
+- A new component file would render or restyle an existing DS primitive (a badge, chip, pill, or card surface).
+- A new CSS class would set the look a primitive already owns (the background, border, colour or type of a badge, chip or card).
+
+For the last two the answer is usually a prop on the primitive. Write the candidate table in the commit message, one row per candidate. (#398: five hand-built status badges sat beside `Chip variant="badge"`; #414: three components only rendered Chip.)
 
 1. **Name the candidate existing components.** List every DS or app-level component that could plausibly render this content — Card, Callout, StatTile, MetadataCard, blockquote, etc. If the content is prose/text, explicitly check Callout and blockquote before inventing a new container.
 2. **State why each candidate doesn't fit** (or why it does). One sentence per candidate. If a candidate covers 80%+ of the use case, extend it via props — do not fork.

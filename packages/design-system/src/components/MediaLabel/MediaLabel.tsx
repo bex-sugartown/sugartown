@@ -15,7 +15,8 @@ import { Chip } from '../Chip';
  * or pass `frame` to get that container layer for a CSS-background image such as the hero.
  *
  * Width rules (container queries, no JS): under 96px nothing; 96 to 199px `short`; 200px and up
- * `full`; at 320px and up `detail` expands on hover, focus or tap (interactive labels only).
+ * `full`; at 320px and up `detail` expands on hover, focus or tap (interactive labels only, rendered as a
+ * `<button aria-expanded>`, ST-361).
  *
  * Vspec: docs/drafts/ST-181-ai-image-provenance/ST-181-ai-image-provenance-compliance-gaps.vspec.html (builds on ST-178's)
  */
@@ -27,7 +28,7 @@ export interface MediaLabelProps {
   full: string;
   /** Extra text that expands on hover, focus or tap at 320px and up. Interactive labels only. */
   detail?: string;
-  /** Accessible name for the label (`role="img"`). */
+  /** Accessible name for the label. A `role="img"` span, or the name of the toggle button when there is a `detail` to expand. */
   ariaLabel: string;
   /**
    * Default true: focusable, and tap or Enter toggles the detail. Pass false where the image sits
@@ -46,32 +47,35 @@ export function MediaLabel({ short, full, detail, ariaLabel, interactive = true,
   // The label can sit inside a clickable figure (lightbox). Keep its own clicks and keys to itself.
   const stop = (e: React.SyntheticEvent) => e.stopPropagation();
 
-  const labelEl = (
-    <span
-      className={[styles.mediaLabel, className ?? ''].filter(Boolean).join(' ')}
-      role="img"
+  const classes = [styles.mediaLabel, className ?? ''].filter(Boolean).join(' ');
+  const chip = (
+    <Chip variant="badge" tone="inverse" size="fluid">
+      <span className={styles.text}>
+        <span className={styles.short} aria-hidden="true">{short}</span>
+        <span className={styles.full} aria-hidden="true">{full}</span>
+        {shownDetail && <span className={styles.detail} aria-hidden="true">{shownDetail}</span>}
+      </span>
+    </Chip>
+  );
+
+  // ST-361: a label that expands is a button reporting aria-expanded (a toggle marked role="img" is announced as an image).
+  // With no detail to show, or inside a link, it is a static image-labelled span and is not focusable.
+  const labelEl = interactive && shownDetail ? (
+    <button
+      type="button"
+      className={classes}
       aria-label={ariaLabel}
-      tabIndex={interactive ? 0 : undefined}
+      aria-expanded={open}
       data-open={open ? 'true' : undefined}
-      {...(interactive
-        ? {
-            onClick: (e: React.MouseEvent) => { stop(e); setOpen((v) => !v); },
-            onKeyDown: (e: React.KeyboardEvent) => {
-              if (e.key === 'Escape') setOpen(false);
-              if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen((v) => !v); }
-              stop(e);
-            },
-            onBlur: () => setOpen(false),
-          }
-        : {})}
+      onClick={(e) => { stop(e); setOpen((v) => !v); }}
+      onKeyDown={(e) => { if (e.key === 'Escape') setOpen(false); stop(e); }}
+      onBlur={() => setOpen(false)}
     >
-      <Chip variant="badge" tone="inverse" size="fluid">
-        <span className={styles.text}>
-          <span className={styles.short} aria-hidden="true">{short}</span>
-          <span className={styles.full} aria-hidden="true">{full}</span>
-          {shownDetail && <span className={styles.detail} aria-hidden="true">{shownDetail}</span>}
-        </span>
-      </Chip>
+      {chip}
+    </button>
+  ) : (
+    <span className={classes} role="img" aria-label={ariaLabel}>
+      {chip}
     </span>
   );
 

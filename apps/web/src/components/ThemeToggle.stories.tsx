@@ -8,7 +8,7 @@ import ThemeToggle from './ThemeToggle';
 
 import { snapshotStory } from '@sugartown/storybook-docs'
 const meta: Meta<typeof ThemeToggle> = {
-  title: 'Legacy/ThemeToggle',
+  title: 'Patterns/ThemeToggle',
   component: ThemeToggle,
   tags: ['autodocs'],
   parameters: {

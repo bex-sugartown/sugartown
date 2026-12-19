@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { Chip } from '@sugartown/design-system'
 import SeoHead from '../components/SeoHead'
 import { useSanityDoc } from '../lib/useSanityDoc'
 import { sitemapQuery } from '../lib/queries'
@@ -127,7 +128,7 @@ export default function SitemapPage() {
                       </Link>
                       {doc.noIndex && (
                         <span className={styles.noIndexBadge} title="This page is excluded from search engine indexing">
-                          noindex
+                          <Chip variant="badge" color="grey" size="sm">noindex</Chip>
                         </span>
                       )}
                       {date && (

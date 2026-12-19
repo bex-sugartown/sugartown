@@ -87,29 +87,8 @@
 }
 
 .cwvTileBadge {
-  display: inline-block;
+  display: block;
   margin-top: var(--st-space-1);
-  padding: 2px var(--st-space-2);
-  border-radius: var(--st-radius-tag);
-  font-family: var(--st-font-family-mono);
-  font-size: var(--st-font-size-2xs);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  width: fit-content;
-}
-
-.badgeGood {
-  background: var(--st-cwv-good-track);
-  color: var(--st-cwv-good-fg);
-}
-.badgeWarn {
-  background: var(--st-cwv-warn-track);
-  color: var(--st-cwv-warn-fg);
-}
-.badgePoor {
-  background: var(--st-cwv-poor-track);
-  color: var(--st-cwv-poor-fg);
 }
 
 /* ── Tile group label (ST-310) ───────────────────────── */

@@ -14,7 +14,7 @@ import Tile from './Tile';
 import { Grid } from '@sugartown/design-system';
 
 const meta: Meta<typeof Tile> = {
-  title: 'Legacy/Tile',
+  title: 'Patterns/Tile',
   component: Tile,
   tags: ['autodocs'],
   parameters: { layout: 'padded' },

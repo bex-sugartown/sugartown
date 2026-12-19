@@ -144,16 +144,6 @@
   white-space: nowrap;
 }
 
-.priorityBadge {
-  composes: monoLabel from '@sugartown/design-system/styles/type.module.css';
-  display: inline-block;
-  padding: 0.125rem 0.375rem;
-  border-radius: 2px;
-  background: var(--st-color-bg-subtle);
-  color: var(--st-color-text-muted);
-  white-space: nowrap;
-}
-
 .priorityUrgent { background: var(--st-color-pink-100);  color: var(--st-color-pink-700); }
 .priorityHigh   { background: var(--st-color-amber-400); color: var(--st-color-amber-800); }
 .priorityMedium { background: var(--st-color-bg-subtle); color: var(--st-color-text-default); }

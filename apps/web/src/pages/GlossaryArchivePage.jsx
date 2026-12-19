@@ -108,8 +108,8 @@ export default function GlossaryArchivePage() {
             <SectionLabel name="Categories" />
             <div className={styles.filterRow}>
               <Chip
-                variant="tag"
-                featured={!activeCategory}
+                variant="filter"
+                isActive={!activeCategory}
                 onClick={() => setActiveCategory(null)}
               >
                 All
@@ -117,8 +117,8 @@ export default function GlossaryArchivePage() {
               {categories.map((c) => (
                 <Chip
                   key={c._id}
-                  variant="tag"
-                  featured={activeCategory === c._id}
+                  variant="filter"
+                  isActive={activeCategory === c._id}
                   dotColor={c.colorHex}
                   onClick={() => setActiveCategory(c._id)}
                 >
@@ -165,7 +165,7 @@ export default function GlossaryArchivePage() {
                         {term.term}
                       </Link>
                       {term.abbreviation && (
-                        <span className={styles.termAbbr}>{term.abbreviation}</span>
+                        <Chip variant="tag" size="sm" label={term.abbreviation} className={styles.termAbbr} />
                       )}
                     </dt>
                     <dd className={styles.termDd}>

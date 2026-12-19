@@ -366,5 +366,17 @@ export const DateLabels: Story = {
   ),
 };
 
-// #353: the file's one Chromatic snapshot: the composite plus the date labels.
-export const Snapshot = snapshotStory(meta, { Composite, DateLabels })
+/** Header status badge (no folio): a Chip badge with a dot for every status, including the project lifecycle ones (#398). */
+export const HeaderStatus: Story = {
+  parameters: { layout: 'padded' },
+  render: () => (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.5rem', maxWidth: '1100px' }}>
+      {['draft', 'developing', 'archived', 'validated'].map((s) => (
+        <Card key={s} title={`Status ${s}`} status={s as any} />
+      ))}
+    </div>
+  ),
+};
+
+// #353: the file's one Chromatic snapshot: the composite, the date labels and the header status badges.
+export const Snapshot = snapshotStory(meta, { Composite, DateLabels, HeaderStatus })

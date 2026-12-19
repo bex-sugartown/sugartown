@@ -57,6 +57,8 @@
     "validate:schema-parity": "pnpm --filter studio validate:schema-parity",
     "validate:style-mirror": "pnpm --filter web validate:style-mirror",
     "validate:snapshots": "node scripts/validate-snapshots.js",
+    "validate:story-titles": "node scripts/validate-story-titles.js",
+    "validate:registry-stories": "node scripts/validate-registry-stories.js",
     "validate:taxonomy": "pnpm --filter web validate:taxonomy",
     "validate:tokens": "pnpm --filter web validate:tokens",
     "validate:tokens:strict": "pnpm --filter web validate:tokens:strict",

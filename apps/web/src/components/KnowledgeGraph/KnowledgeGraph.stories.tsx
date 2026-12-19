@@ -3,7 +3,7 @@ import KnowledgeGraph from './KnowledgeGraph'
 
 import { snapshotStory } from '@sugartown/storybook-docs'
 const meta: Meta<typeof KnowledgeGraph> = {
-  title: 'Components/KnowledgeGraph',
+  title: 'Patterns/KnowledgeGraph',
   component: KnowledgeGraph,
   parameters: { layout: 'padded' },
 }

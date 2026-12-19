@@ -75,9 +75,9 @@ function ArchiveShell({ filterLetter: initialLetter = null }) {
       <section>
         <SectionLabel name="Categories" />
         <div className={styles.filterRow}>
-          <Chip variant="tag" featured onClick={() => {}}>All</Chip>
-          <Chip variant="tag" onClick={() => {}}>Design Engineering</Chip>
-          <Chip variant="tag" onClick={() => {}}>Content</Chip>
+          <Chip variant="filter" isActive onClick={() => {}}>All</Chip>
+          <Chip variant="filter" onClick={() => {}}>Design Engineering</Chip>
+          <Chip variant="filter" onClick={() => {}}>Content</Chip>
         </div>
       </section>
 
@@ -100,7 +100,7 @@ function ArchiveShell({ filterLetter: initialLetter = null }) {
                     {term.term}
                   </Link>
                   {term.abbreviation && (
-                    <span className={styles.termAbbr}>{term.abbreviation}</span>
+                    <Chip variant="tag" size="sm" label={term.abbreviation} className={styles.termAbbr} />
                   )}
                 </dt>
                 <dd className={styles.termDd}>{term.definition}</dd>
