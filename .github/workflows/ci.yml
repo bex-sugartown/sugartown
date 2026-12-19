@@ -108,6 +108,8 @@ jobs:
 
       - name: Validate story titles
         run: pnpm validate:story-titles
+      - name: Validate registry stories
+        run: pnpm validate:registry-stories
 
       - name: Validate schema parity
         run: pnpm validate:schema-parity

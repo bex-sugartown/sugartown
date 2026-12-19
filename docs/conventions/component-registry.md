@@ -113,7 +113,7 @@ These components own layout and data-binding logic. They consume DS primitives a
 | Component | File | Storybook | Sanity data source | Notes |
 |-----------|------|-----------|-------------------|-------|
 | ContentCard | `web/components/ContentCard.jsx` | ✅ Patterns/ContentCard | article, caseStudy, node archive queries | Thin data adapter over web Card. Binding-only — no container CSS. |
-| ContentList | `web/components/ContentList.jsx` | ⚠️ no story | article / caseStudy / node listing queries | Vertical list layout of ContentCard items. Used in TaxonomyDetailPage related-content section. |
+| ContentList | `web/components/ContentList.jsx` | ✅ Patterns/ContentList | article / caseStudy / node listing queries | Vertical list layout of ContentCard items. Used in TaxonomyDetailPage related-content section. |
 | ContentNav | `web/components/ContentNav.jsx` | ✅ Patterns/ContentNav | Adjacent-item Sanity query | App composite — fetches prev/next items. Story uses plain-`<a>` inline demo. |
 | PageHeader | `web/design-system/components/PageHeader/` | ✅ Patterns/PageHeader | No Sanity data — pure DS pattern | Full-width identity band for archive, entity, taxonomy pages. ReactNode slots: breadcrumb, media, metadataCard, actions. Tint via color-mix at 10%. Web adapter only. SUG-157. |
 | MetadataCard | `web/components/MetadataCard.jsx` | ✅ Patterns/MetadataCard | All detail page queries | Canonical metadata surface — never re-implement inline. Composes Card frame via `<aside className={styles.metadataCard}>`. |
@@ -121,23 +121,23 @@ These components own layout and data-binding logic. They consume DS primitives a
 | RichText | `web/components/RichText.jsx` | ✅ Patterns/RichText | Any `content` PortableText field | Canonical prose renderer. H2–H4, blockquote, bold, italic, inline code, links, lists. No image/table/citation — those are section-level. Replaces ContentBlock. `defaultRichTextComponents` exported for extension. SUG-151. |
 | Form | `web/components/Form.jsx` | ✅ Patterns/Form | — | Generic form pattern. Renders `Field[]` from schema. Netlify `action` or `onSubmit` callback. SUG-150. |
 | CardBuilderSection | `web/components/CardBuilderSection.jsx` | ✅ Patterns/CardBuilderSection | `cardBuilderSection` in `sections[]` | |
-| RecentContentSection | `web/components/RecentContentSection.jsx` | ✅ Patterns/RecentContentSection | Sanity fetch via `useSanityDoc` | Mock infrastructure in `.storybook/stories/` |
+| RecentContentSection | `web/components/RecentContentSection.jsx` | ⚠️ no story | Sanity fetch via `useSanityDoc` | Mock infrastructure in `.storybook/stories/` |
 | Drawer | `web/components/Drawer.jsx` | ✅ Components/Drawer | — | Full-height overlay drawer. Used for mobile nav. SUG-167 (rewritten). |
-| DrawerNav | `web/components/DrawerNav.jsx` | ⚠️ no story | `navigation` document | Drawer-scoped nav list. Consumes Drawer. |
-| ContentsStrip | `web/components/ContentsStrip.jsx` | ⚠️ no story | Derived from page `sections[]` headings | In-page table of contents strip. Used above detail page body on mobile. Its trigger is a DS Chip (ST-228). |
+| DrawerNav | `web/components/DrawerNav.jsx` | ✅ Patterns/DrawerNav | `navigation` document | Drawer-scoped nav list. Consumes Drawer. |
+| ContentsStrip | `web/components/ContentsStrip.jsx` | ✅ Patterns/ContentsStrip | Derived from page `sections[]` headings | In-page table of contents strip. Used above detail page body on mobile. Its trigger is a DS Chip (ST-228). |
 | ConsentBanner | `web/components/ConsentBanner.jsx` | ✅ Regions/ConsentBanner | — (localStorage `st-consent`, via `lib/consent.js`) | Fixed-bottom analytics consent bar. Composes DS Callout banner (`role="region"`), ButtonGroup, Button. Reopened by Footer "Cookie settings". SUG-202. |
 | AlphaFilter | `web/components/AlphaFilter.jsx` | ✅ Patterns/AlphaFilter | — | A–Z letter bucket filter. Used in TaxonomyArchivePage (tools). |
 | FilterStrip | `web/components/FilterStrip.jsx` | ✅ Patterns/FilterStrip | — | Horizontal strip of active filter chips with clear controls. Composes FilterBar. |
 | DraftBadge | `web/components/DraftBadge.jsx` | ⚠️ no story | Drafts via `useDocHasDraft` / `useDraftIds` | Overlays a "Draft" badge (DS `Chip variant="badge" status="draft"`, #414) on unpublished content. Requires `hasDraft` or `draftIds` prop — never use `_id.startsWith('drafts.')`. |
 | ~~TaxonomyChips~~ | `web/components/TaxonomyChips.jsx` | retired #414 | — | Replaced by DS `Chip variant="tag"` with `dotColor` and `href` in MetadataCard. |
-| CwvSnapshot | `web/components/CwvSnapshot.jsx` | ⚠️ no story | `stats.json` (CI-generated) | Core Web Vitals summary strip. Reads from build-time stats pipeline. SUG-100. |
-| TrustReportSection | `web/components/TrustReportSection.jsx` | ⚠️ no story | `stats.json` (CI-generated) | Full trust metrics section: CWV, Lighthouse, uptime. Composes CwvSnapshot + ScoreRing. SUG-100. |
+| CwvSnapshot | `web/components/CwvSnapshot.jsx` | ✅ Patterns/CwvSnapshot | `stats.json` (CI-generated) | Core Web Vitals summary strip. Reads from build-time stats pipeline. SUG-100. |
+| TrustReportSection | `web/components/TrustReportSection.jsx` | ✅ Patterns/TrustReportSection | `stats.json` (CI-generated) | Full trust metrics section: CWV, Lighthouse, uptime. Composes CwvSnapshot + ScoreRing. SUG-100. |
 | ~~VersionBadge~~ | `web/components/VersionBadge.jsx` | retired #414 | — | Replaced by DS `Chip variant="badge"` plus `releaseKindChipProps()` in `lib/releaseKindChip.js`. |
-| GlossaryTermAnnotation | `web/components/GlossaryTermAnnotation.jsx` | ⚠️ no story | `glossaryTerm` documents | Inline PT mark renderer — underlines glossary terms and renders definition tooltip. |
-| PreviewBanner | `web/components/PreviewBanner.jsx` | ⚠️ no story | — | Dev-only banner shown when draft preview mode is active. |
-| SeoHead | `web/components/SeoHead.jsx` | ⚠️ no story | `seo` field on all document types | Injects `<title>`, meta description, og tags. Used by all page templates. |
+| GlossaryTermAnnotation | `web/components/GlossaryTermAnnotation.jsx` | ✅ Patterns/GlossaryTermAnnotation | `glossaryTerm` documents | Inline PT mark renderer — underlines glossary terms and renders definition tooltip. |
+| PreviewBanner | `web/components/PreviewBanner.jsx` | ✅ Patterns/PreviewBanner | — | Dev-only banner shown when draft preview mode is active. |
+| SeoHead | `web/components/SeoHead.jsx` | ✅ Patterns/SeoHead | `seo` field on all document types | Injects `<title>`, meta description, og tags. Used by all page templates. |
 | NodesExample | `web/components/NodesExample.jsx` | ⚠️ no story | `node` documents | Interactive knowledge graph force-graph visualisation. Used on KnowledgeGraphArchivePage. |
-| LetterSectionHeader | `web/components/LetterSectionHeader.jsx` | ⚠️ no story | — | A–Z divider header used between alpha-bucket sections in TaxonomyArchivePage. |
+| LetterSectionHeader | `web/components/LetterSectionHeader.jsx` | ✅ Patterns/LetterSectionHeader | — | A–Z divider header used between alpha-bucket sections in TaxonomyArchivePage. |
 | ImageLightbox | `web/components/ImageLightbox.jsx` | ✅ Patterns/ImageLightbox | image galleries | |
 | PageSidebar | `web/components/PageSidebar.jsx` | ✅ Patterns/PageSidebar | TOC / related / series / AI disclosure | |
 | Pagination | `web/components/Pagination.jsx` | ✅ Patterns/Pagination | archive page query results | |
@@ -174,7 +174,7 @@ Each now has a standalone Storybook story added in SUG-98.
 | Header | `web/components/Header.jsx` | ✅ Layout/Header | `navigation` document |
 | Footer | `web/components/Footer.jsx` | ✅ Layout/Footer | `siteSettings` document |
 | Hero | `web/components/Hero.jsx` | ✅ Layout/Hero | `heroSection` in `sections[]` |
-| MobileNav | `web/components/MobileNav.jsx` | ✅ Layout/MobileNav | `navigation` document |
+| MobileNav | `web/components/MobileNav.jsx` | ⚠️ no story | `navigation` document |
 | PageSections | `web/components/PageSections.jsx` | ✅ Layout/PageSections | All `sections[]` types |
 | Preheader | `web/components/Preheader.jsx` | ✅ Layout/Preheader | category / tag / status metadata |
 

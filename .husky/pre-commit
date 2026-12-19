@@ -30,6 +30,8 @@ pnpm validate:snapshots || exit 1
 
 # Every story title starts with one of the six sidebar categories (#420). Pure file read.
 pnpm validate:story-titles || exit 1
+# The registry's story column agrees with the story files (#421). Pure file read.
+pnpm validate:registry-stories || exit 1
 
 # Raw value lint — no hardcoded hex/rgba in component CSS files
 pnpm --filter web validate:tokens:strict || exit 1
