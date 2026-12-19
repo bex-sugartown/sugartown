@@ -12,6 +12,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #411: /st-post-mortem now decides its follow-ups in one popup, files and runs each by route (rule file, tool, epic, bare issue) and does not stop until each row is done, filed or declined; CI rejects a post-mortem doc with an open fix row. (`pnpm validate:postmortem-status`, rejection proved by a liveness probe.)
 - #403: the Storybook site (pinkmoon.sugartown.io) builds again after failing every deploy from 2026-12-16: Node 22.12 in `.nvmrc` and a 4 GB build heap. (Production deploy of `main@2fbc48e` published in 1m 24s.)
 - #376: `main` takes only a pull request whose three required CI checks passed; a direct push is rejected, and the stats bot opens its own PR. (Probe push rejected 2026-12-19; PRs 401 to 407 merged through it.)
 - #394: every archive page is 1164px wide (tags, categories, tools, projects and people were 760 or 1080px), and the project page fills its 1080px column instead of shrinking to 791px. Storybook's taxonomy archive stories follow. (Measured on the live site at 1440px; `pnpm --filter storybook test:a11y` 998 pass; audit in the issue.)

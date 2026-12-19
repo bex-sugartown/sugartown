@@ -1192,6 +1192,22 @@ const PROBES = [
       }),
   },
 
+  {
+    gate: 'validate:postmortem-status',
+    why: 'a post-mortem fix row left `open` must be rejected (post-mortem 2026-12-19, fix 8)',
+    run: () =>
+      gateProbe({
+        cmd: 'pnpm',
+        args: ['validate:postmortem-status'],
+        success: 'rejected the open row',
+        breakIt: () =>
+          tempFile(
+            'docs/reviews/post-mortem/2099-01-01-liveness-probe.md',
+            '| # | Fix | Where it lives | Priority | Status |\n|---|---|---|---|---|\n| 1 | x | y | z | open |\n',
+          ),
+      }),
+  },
+
   // Sanity-backed validators (SUG-269, #93). Each judges data fetched at run time, so the
   // probe feeds the validator's own pure rule function a fixture instead of breaking a file.
   ...urlsProbes(),
