@@ -128,11 +128,11 @@ These components own layout and data-binding logic. They consume DS primitives a
 | ConsentBanner | `web/components/ConsentBanner.jsx` | ✅ Regions/ConsentBanner | — (localStorage `st-consent`, via `lib/consent.js`) | Fixed-bottom analytics consent bar. Composes DS Callout banner (`role="region"`), ButtonGroup, Button. Reopened by Footer "Cookie settings". SUG-202. |
 | AlphaFilter | `web/components/AlphaFilter.jsx` | ✅ Patterns/AlphaFilter | — | A–Z letter bucket filter. Used in TaxonomyArchivePage (tools). |
 | FilterStrip | `web/components/FilterStrip.jsx` | ✅ Patterns/FilterStrip | — | Horizontal strip of active filter chips with clear controls. Composes FilterBar. |
-| DraftBadge | `web/components/DraftBadge.jsx` | ⚠️ no story | Drafts via `useDocHasDraft` / `useDraftIds` | Overlays a "Draft" badge on unpublished content. Requires `hasDraft` or `draftIds` prop — never use `_id.startsWith('drafts.')`. |
-| TaxonomyChips | `web/components/TaxonomyChips.jsx` | ⚠️ no story | Taxonomy refs on content documents | Row of linked Chip components for tags/categories/projects/people/tools. |
+| DraftBadge | `web/components/DraftBadge.jsx` | ⚠️ no story | Drafts via `useDocHasDraft` / `useDraftIds` | Overlays a "Draft" badge (DS `Chip variant="badge" status="draft"`, #414) on unpublished content. Requires `hasDraft` or `draftIds` prop — never use `_id.startsWith('drafts.')`. |
+| ~~TaxonomyChips~~ | `web/components/TaxonomyChips.jsx` | retired #414 | — | Replaced by DS `Chip variant="tag"` with `dotColor` and `href` in MetadataCard. |
 | CwvSnapshot | `web/components/CwvSnapshot.jsx` | ⚠️ no story | `stats.json` (CI-generated) | Core Web Vitals summary strip. Reads from build-time stats pipeline. SUG-100. |
 | TrustReportSection | `web/components/TrustReportSection.jsx` | ⚠️ no story | `stats.json` (CI-generated) | Full trust metrics section: CWV, Lighthouse, uptime. Composes CwvSnapshot + ScoreRing. SUG-100. |
-| VersionBadge | `web/components/VersionBadge.jsx` | ✅ Components/VersionBadge | Release kind from `stats.json` and the changelog | Tinted mono label for a release kind (minor, major, patch). The one copy for the release tables on GovernancePage, TrustReportSection and the tables dev page. ST-228. |
+| ~~VersionBadge~~ | `web/components/VersionBadge.jsx` | retired #414 | — | Replaced by DS `Chip variant="badge"` plus `releaseKindChipProps()` in `lib/releaseKindChip.js`. |
 | GlossaryTermAnnotation | `web/components/GlossaryTermAnnotation.jsx` | ⚠️ no story | `glossaryTerm` documents | Inline PT mark renderer — underlines glossary terms and renders definition tooltip. |
 | PreviewBanner | `web/components/PreviewBanner.jsx` | ⚠️ no story | — | Dev-only banner shown when draft preview mode is active. |
 | SeoHead | `web/components/SeoHead.jsx` | ⚠️ no story | `seo` field on all document types | Injects `<title>`, meta description, og tags. Used by all page templates. |
