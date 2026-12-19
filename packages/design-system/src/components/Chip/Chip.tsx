@@ -93,6 +93,12 @@ interface ChipOtherProps extends ChipBaseProps, ChipInteractionProps {
 
 export type ChipProps = ChipBadgeProps | ChipOtherProps;
 
+/** Status dot class. The tsup build exports class names camelCased (`dotValidated`), Vite keeps them as written (`dot-validated`); try both so the dot shows in the site and in Storybook. */
+function dotStatusClass(status: string): string {
+  const s = styles as Record<string, string>;
+  return s[`dot-${status}`] ?? s[`dot${status.charAt(0).toUpperCase()}${status.slice(1)}`] ?? '';
+}
+
 export const Chip: React.FC<ChipProps> = ({
   variant,
   status,
@@ -153,7 +159,7 @@ export const Chip: React.FC<ChipProps> = ({
   // Render dot for badge chips: use status token class unless color overrides it.
   const dotEl = (isBadge && (status || hasColorDot))
     ? <span
-        className={`${styles.dot} ${!hasColorDot && status ? (styles as Record<string, string>)[`dot-${status}`] ?? '' : ''}`}
+        className={`${styles.dot} ${!hasColorDot && status ? dotStatusClass(status) : ''}`}
         aria-hidden="true"
       />
     : isDotColor

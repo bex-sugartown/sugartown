@@ -16,7 +16,7 @@
 import { useState } from 'react'
 import stats from '../generated/stats.json'
 import { formatMeasuredDate } from '../lib/stats'
-import { ScoreRing, SegmentedControl, Grid } from '@sugartown/design-system'
+import { Chip, ScoreRing, SegmentedControl, Grid } from '@sugartown/design-system'
 import styles from './CwvSnapshot.module.css'
 
 const FORM_FACTOR_OPTIONS = [
@@ -91,9 +91,8 @@ function ratingClass(rating) {
   return styles[`tile${rating.charAt(0).toUpperCase() + rating.slice(1)}`] ?? ''
 }
 
-function badgeClass(rating) {
-  return `${styles.cwvTileBadge} ${styles[`badge${rating.charAt(0).toUpperCase() + rating.slice(1)}`] ?? ''}`
-}
+// Rating to Chip badge dot colour (#398). Chip has no good/warn/poor status keys.
+const RATING_COLOR = { good: 'lime', warn: 'amber', poor: 'pink' }
 
 function CwvTile({ metricKey, value, sub }) {
   const t = CWV_THRESHOLDS[metricKey]
@@ -107,7 +106,11 @@ function CwvTile({ metricKey, value, sub }) {
         {unit && <span className={styles.cwvTileUnit}>{unit}</span>}
       </div>
       <span className={styles.cwvTileSub}>{sub}</span>
-      {rating && <span className={badgeClass(rating)}>{rating === 'warn' ? 'needs improvement' : rating}</span>}
+      {rating && (
+        <span className={styles.cwvTileBadge}>
+          <Chip variant="badge" size="sm" color={RATING_COLOR[rating]}>{rating === 'warn' ? 'needs improvement' : rating}</Chip>
+        </span>
+      )}
     </div>
   )
 }

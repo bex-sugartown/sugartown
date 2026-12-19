@@ -8,29 +8,6 @@ import { isExternalHref } from '../../link/isExternalHref';
 
 export type CardVariant = 'default' | 'elevated' | 'listing' | 'metadata' | 'accent';
 
-// ─── Status badge colours ───────────────────────────────────────────────────
-const STATUS_BADGE_CLASS: Record<string, string> = {
-  // Legacy / generic
-  draft:            styles.statusDraft,
-  active:           styles.statusActive,
-  archived:         styles.statusArchived,
-  implemented:      styles.statusImplemented,
-  // Shared / evergreen
-  evergreen:        styles.statusEvergreen,
-  validated:        styles.statusValidated,
-  deprecated:       styles.statusDeprecated,
-  // Node evolution (Studio: node.status)
-  exploring:        styles.statusExploring,
-  operationalized:  styles.statusOperationalized,
-  // Project lifecycle (Studio: project.status)
-  dreaming:         styles.statusDreaming,
-  designing:        styles.statusDesigning,
-  developing:       styles.statusDeveloping,
-  testing:          styles.statusTesting,
-  deploying:        styles.statusDeploying,
-  iterating:        styles.statusIterating,
-};
-
 // ─── Variant classes ─────────────────────────────────────────────────────────
 // 'default' and 'elevated' intentionally have no dedicated class (elevated is
 // .card's default appearance) — they resolve to undefined and are filtered out.
@@ -305,11 +282,10 @@ export const Card: React.FC<CardProps> = ({
       {eyebrow && !showFolio && <div className={styles.eyebrow}>{eyebrow}</div>}
       {categoryPosition === 'before' && !showFolio && categoryEl}
       {badgeValue && !showFolio && (
-        <span
-          className={[styles.statusBadge, STATUS_BADGE_CLASS[badgeValue]].filter(Boolean).join(' ')}
-          aria-label={`Status: ${badgeValue}`}
-        >
-          {badgeValue}
+        <span className={styles.statusBadge}>
+          <Chip variant="badge" status={badgeValue as any} size="sm" aria-label={`Status: ${badgeValue}`}>
+            {badgeValue}
+          </Chip>
         </span>
       )}
       <h3 className={styles.title}>{titleNode}</h3>

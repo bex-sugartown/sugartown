@@ -144,7 +144,7 @@ export default function SchemaERD({ entities = [], relationships = [] }) {
         </IndexGroup>
         {deprecatedCount > 0 && (
           <span className={styles.deprecatedBadge}>
-            {deprecatedCount} deprecated hidden
+            <Chip variant="badge" status="deprecated" size="sm">{deprecatedCount} deprecated hidden</Chip>
           </span>
         )}
       </div>
