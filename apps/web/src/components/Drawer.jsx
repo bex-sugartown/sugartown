@@ -1,4 +1,5 @@
 import { useEffect, useRef, useCallback } from 'react'
+import { X } from 'lucide-react'
 import { useBodyScrollLock } from '../lib/useBodyScrollLock'
 import styles from './Drawer.module.css'
 
@@ -76,10 +77,7 @@ export default function Drawer({ children, label, open, onClose }) {
             onClick={onClose}
             aria-label="Close"
           >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-              <line x1="6" y1="6" x2="18" y2="18" />
-              <line x1="6" y1="18" x2="18" y2="6" />
-            </svg>
+            <X size={24} aria-hidden="true" />
           </button>
         </div>
         {children}

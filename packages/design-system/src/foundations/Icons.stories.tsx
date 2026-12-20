@@ -145,8 +145,8 @@ export const Lucide = {
         <IconCell icon={Maximize2} name="Maximize2" deployed />
         <IconCell icon={ArrowRight} name="ArrowRight" />
         <IconCell icon={Search} name="Search" />
-        <IconCell icon={LayoutGrid} name="LayoutGrid" />
-        <IconCell icon={List} name="List" />
+        <IconCell icon={LayoutGrid} name="LayoutGrid" deployed />
+        <IconCell icon={List} name="List" deployed />
         <IconCell icon={Settings} name="Settings" />
         <IconCell icon={Check} name="Check" deployed />
         <IconCell icon={X} name="X" deployed />
