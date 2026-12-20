@@ -29,11 +29,10 @@ const meta: Meta<typeof Chip> = {
     color:    {
       control: { type: 'select' },
       options: [null, 'pink', 'seafoam', 'lime', 'violet', 'amber', 'grey'],
-      description: 'Opt-in colour tint. Chips without `color` are neutral. On `variant="badge"` it colours the dot instead.',
+      description: 'Dot colour, `variant="badge"` only. Every other chip is neutral (#415).',
     },
     status:   { table: { disable: true } },
     children: { table: { disable: true } },
-    colorHex: { table: { disable: true } },
     dotColor: { table: { disable: true } },
     onClick:  { table: { disable: true } },
     className:{ table: { disable: true } },
@@ -122,22 +121,6 @@ export const FluidInverse: Story = {
       ))}
     </div>
   ),
-};
-
-/** Opt-in colour tint via `color`. Inactive on the left, selected on the right. */
-export const Colours: Story = {
-  name: 'Colour presets',
-  render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-      {(['pink', 'violet', 'seafoam', 'lime', 'amber', 'grey'] as const).map((c) => (
-        <div key={c} style={{ display: 'flex', gap: '10px' }}>
-          <Chip label={c} color={c} onClick={() => {}} />
-          <Chip label={c} color={c} onClick={() => {}} isActive />
-        </div>
-      ))}
-    </div>
-  ),
-  parameters: { layout: 'padded' },
 };
 
 // ─── Badge variant ────────────────────────────────────────────────────────────

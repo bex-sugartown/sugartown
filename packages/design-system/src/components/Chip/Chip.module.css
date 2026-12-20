@@ -3,21 +3,17 @@
  *
  * Visual spec: artifacts/style 260118.css → .st-chip
  *
- * Color system:
- *   All chips resolve their accent colour through a single internal variable:
- *     --_chip-color: var(--chip-color, var(--st-color-accent))
- *
- *   To create a colour-aware chip, set --chip-color as an inline style:
- *     style={{ '--chip-color': '#a855f7' }}
- *   The background, border, and text all derive from that one value via color-mix().
- *   Default (no --chip-color) resolves to neutral grey (--st-color-softgrey-500).
+ * Colour:
+ *   Tags, filter chips and menu chips are neutral: surface, border and text come from the chip tokens.
+ *   Only a badge takes colour, as its dot (`color` preset or `status`), and `dotColor` sets a dot from
+ *   a hex. There is no tinted chip surface (#415).
+ *   `--_chip-color` resolves from `--chip-color` (set by the preset classes below) and feeds the badge dot.
  */
 
 /* ── Base ────────────────────────────────────────────── */
 
 .chip {
-  /* Internal colour resolution — callers override via --chip-color inline style.
-     Default (no --chip-color) resolves to neutral grey, not accent pink. */
+  /* Dot colour for badges. The preset classes below set --chip-color; default is neutral grey. */
   --_chip-color: var(--chip-color, var(--st-color-softgrey-500));
 
   display: inline-flex;
@@ -36,7 +32,7 @@
 
   background: var(--st-color-white);
   border: 1px solid var(--_chip-color);
-  color: var(--_chip-text, var(--_chip-color));
+  color: var(--_chip-color);
 
   user-select: none;
   text-decoration: none !important; /* prevent global link underline */
@@ -56,9 +52,9 @@
 
 /* ST-361 resting cue: an interactive chip rests on a text-colour border, a static chip keeps the hairline
    (--st-chip-border), so the two differ with hover off and on touch. Two classes outrank .ruleDot and the
-   :where() neutral rule below; it sits before the hover rules so they still win. Tinted chips keep their
-   hue border; selected chips are already text-colour. Vspec: docs/drafts/ST-361/. */
-.chip.interactive:where(:not(.tinted):not(.toneInverse)) {
+   :where() neutral rule below; it sits before the hover rules so they still win. Selected chips are
+   already text-colour. Vspec: docs/drafts/ST-361/. */
+.chip.interactive:where(:not(.toneInverse)) {
   border-color: var(--st-color-text-default);
 }
 
@@ -120,24 +116,10 @@
   min-height: 0;
 }
 
-/* ST-270: on light, hue text is mixed toward ink so any colorHex (gold #d4a853 was 2.2:1 on white) keeps 4.5:1. Border and dot keep the hue. */
-:global([data-theme="light-pink-moon"]) .chip {
-  --_chip-text: color-mix(in srgb, var(--_chip-color) 50%, var(--st-color-ink));
-}
-:global([data-theme="light-pink-moon"]) .tinted:not(.active) {
-  color: var(--_chip-text);
-}
-
-/* ── Named color presets ────────────────────────────────
-   Each preset sets --chip-color to the corresponding Sugartown palette token.
-   The base .chip rule resolves bg/border/text from --chip-color via color-mix().
-   An inline --chip-color (from colorHex prop) always wins over the class.
-
-   Usage in Card:
-     tags  → default pink (no class needed)
-     tools → .seafoam
-   Usage standalone:
-     <Chip color="lime" label="Evergreen" />
+/* ── Named color presets (badge dot only) ───────────────
+   Each preset sets --chip-color to a Sugartown palette token. `color` is only accepted on
+   variant="badge", where it colours the dot through .colorDot below.
+     <Chip variant="badge" color="lime" label="Good" />
    ──────────────────────────────────────────────────────── */
 
 .pink    { --chip-color: var(--st-color-pink); }
@@ -149,12 +131,11 @@
 
 /* ── Neutral chips (ST-150) ───────────────────────────────
    Pink is the one hot colour. A chip with no `color` is neutral: bg, border
-   and text come from the tag chip tokens. Passing `color` or `colorHex`
-   opts in to a tint (.tinted, below).
+   and text come from the tag chip tokens.
    :where() keeps this at the lowest specificity so .interactive:hover
    and .active (declared earlier) still win.
    ──────────────────────────────────────────────────────── */
-.chip:where(:not(.ruleDot):not(.dotColor):not(.active):not(.tinted)) {
+.chip:where(:not(.ruleDot):not(.dotColor):not(.active)) {
   background: var(--st-chip-tag-bg);
   border-color: var(--st-chip-border);
   color: var(--st-chip-fg);
@@ -163,7 +144,7 @@
 /* ══════════════════════════════════════════════════════
    RULE-DOT CHIP SYSTEM (SUG-88 Direction B)
    Activated by variant="badge", "filter" or "tag" props.
-   Legacy color-mix chips (no variant) are unaffected.
+   A chip with no variant (the menu chip) uses the neutral rule above.
    ══════════════════════════════════════════════════════ */
 
 .ruleDot {
@@ -208,54 +189,6 @@
   flex-shrink: 0;
 }
 
-/* ── Opt-in colour tint (color / colorHex props) ───────────
-   AA on light: each preset steps to a darker shade (ST-150).
-   ──────────────────────────────────────────────────────── */
-:global([data-theme="light-pink-moon"]) .tinted.pink    { --chip-color: var(--st-color-maroon); }
-:global([data-theme="light-pink-moon"]) .tinted.violet  { --chip-color: var(--st-color-violet-600); }
-:global([data-theme="light-pink-moon"]) .tinted.seafoam { --chip-color: var(--st-color-seafoam-800); }
-:global([data-theme="light-pink-moon"]) .tinted.lime    { --chip-color: var(--st-color-lime-800); }
-:global([data-theme="light-pink-moon"]) .tinted.amber   { --chip-color: var(--st-color-amber-800); }
-:global([data-theme="light-pink-moon"]) .tinted.grey    { --chip-color: var(--st-color-neutral-600); }
-:global([data-theme="dark-pink-moon"]) .tinted.grey     { --chip-color: var(--st-color-softgrey-300); }
-
-:global([data-theme="light-pink-moon"]) .tinted:not(.active) {
-  border-color: color-mix(in srgb, var(--_chip-color) 60%, var(--st-color-canvas));
-}
-:global([data-theme="dark-pink-moon"]) .tinted:not(.active) {
-  background: color-mix(in srgb, var(--_chip-color) 5%, color-mix(in srgb, white 5%, var(--st-color-canvas)));
-  border-color: var(--_chip-color);
-  color: color-mix(in srgb, var(--_chip-color) 75%, var(--st-color-text-primary)); /* ST-270: pink was 4.07:1 on the tinted fill */
-}
-@media (hover: hover) {
-  .tinted.interactive:hover {
-    background: color-mix(in srgb, var(--_chip-color) 25%, var(--st-color-canvas));
-    border-color: var(--_chip-color);
-    box-shadow: 0 2px 5px color-mix(in srgb, var(--_chip-color) 15%, transparent);
-  }
-}
-.tinted.active {
-  background: var(--_chip-color);
-  border-color: var(--_chip-color);
-  color: var(--st-color-white);
-}
-@media (hover: hover) {
-  .tinted.active.interactive:hover {
-    background: color-mix(in srgb, var(--_chip-color) 85%, var(--st-color-black));
-    border-color: color-mix(in srgb, var(--_chip-color) 85%, var(--st-color-black));
-    transform: none;
-  }
-}
-/* Dark: bright fills take an ink label (white on lime is ~1.1:1). Pink uses pink-600 with white (4.80:1; pink-500 was 3.62:1). */
-:global([data-theme="dark-pink-moon"]) .tinted.active {
-  color: var(--st-color-ink);
-}
-:global([data-theme="dark-pink-moon"]) .tinted.pink.active {
-  background: var(--st-color-pink-600);
-  border-color: var(--st-color-pink-600);
-  color: var(--st-color-white);
-}
-
 /* Selected tag or badge: same reversed look as the default selected chip */
 .ruleDot.active {
   background: var(--st-color-text-default);
@@ -286,12 +219,6 @@
 .ruleDot.active.interactive:active {
   transform: none;
   border-color: var(--st-color-pink);
-  box-shadow: inset 0 0 0 100px var(--st-state-pressed-shade);
-}
-.tinted.interactive:active,
-.tinted.active.interactive:active {
-  transform: none;
-  border-color: var(--_chip-color);
   box-shadow: inset 0 0 0 100px var(--st-state-pressed-shade);
 }
 

@@ -16,19 +16,8 @@ interface ChipBaseProps {
   children?: React.ReactNode;
   /** Status key for the semantic dot color. Only meaningful when variant="badge". */
   status?: ChipStatus;
-  /** Selected state — a solid reversed chip (text colour as fill, canvas as label). With `color` set, the fill is that colour with a white label. */
+  /** Selected state — a solid reversed chip (text colour as fill, canvas as label). */
   isActive?: boolean;
-  /**
-   * Named color preset from the Sugartown palette (opt-in tint).
-   * Chips without `color` are neutral. On default and tag chips: tints the chip surface (border, label, light fill) via --chip-color.
-   * On variant="badge": drives dot color instead of chip surface.
-   */
-  color?: ChipColor;
-  /**
-   * Optional hex colour to override the default pink accent.
-   * Takes precedence over the `color` preset prop.
-   */
-  colorHex?: string;
   /**
    * Project dot-color mode (SUG-118). When provided, renders the rule-dot
    * chassis with a 6px circular dot at this hex color (from Sanity project.colorHex).
@@ -75,6 +64,8 @@ interface ChipInteractionProps {
 interface ChipBadgeProps extends ChipBaseProps {
   /** Rule-dot status badge (SUG-88). */
   variant: 'badge';
+  /** Named dot colour from the Sugartown palette. Badge only: every other chip is neutral (#415). */
+  color?: ChipColor;
   href?: never;
   onClick?: never;
 }
@@ -87,6 +78,8 @@ interface ChipBadgeProps extends ChipBaseProps {
  */
 interface ChipOtherProps extends ChipBaseProps, ChipInteractionProps {
   variant?: 'tag' | 'filter';
+  /** Only a badge takes colour. Passing it here is a type error (#415). */
+  color?: never;
 }
 
 export type ChipProps = ChipBadgeProps | ChipOtherProps;
@@ -107,7 +100,6 @@ export const Chip: React.FC<ChipProps> = ({
   onClick,
   isActive = false,
   color,
-  colorHex,
   size = 'md',
   tone,
   className,
@@ -119,14 +111,12 @@ export const Chip: React.FC<ChipProps> = ({
   const isInteractive = Boolean(href || onClick);
   const isRuleDot = isBadge || isFilter || variant === 'tag';
   const isDotColor = Boolean(dotColor);
-  // When variant="badge" and color/colorHex is provided, color overrides the status dot token.
-  const hasColorDot = isBadge && Boolean(color || colorHex);
-  // tag + color: use the color-mix system instead of neutral ruleDot chassis
-  const tagWithColor = variant === 'tag' && Boolean(color || colorHex);
+  // When variant="badge" and color is provided, color overrides the status dot token.
+  const hasColorDot = isBadge && Boolean(color);
 
   const classNames = [
     styles.chip,
-    isRuleDot && !tagWithColor && styles.ruleDot,
+    isRuleDot && styles.ruleDot,
     isBadge && styles.variantStatus,
     isFilter && styles.variantFilter,
     variant === 'tag' && styles.variantTag,
@@ -134,12 +124,11 @@ export const Chip: React.FC<ChipProps> = ({
     isDotColor && styles.dotColor,
     isInteractive && styles.interactive,
     isActive && styles.active,
-    (((!isRuleDot && !isDotColor) || tagWithColor) && (color || colorHex)) && styles.tinted,
     size === 'sm' && styles.sm,
     size === 'fluid' && styles.sizeFluid,
     tone === 'inverse' && styles.toneInverse,
-    // Color class: default chips, OR status chips where color overrides the dot, OR tag+color
-    (!isRuleDot && !isDotColor || hasColorDot || tagWithColor) && color && styles[color as string],
+    // Colour preset class: a badge whose `color` overrides the status dot
+    hasColorDot && color && styles[color as string],
     hasColorDot && styles.colorDot,
     className,
   ]
@@ -148,9 +137,7 @@ export const Chip: React.FC<ChipProps> = ({
 
   const chipStyle = isDotColor
     ? ({ '--chip-dot': dotColor } as React.CSSProperties)
-    : (colorHex && (!isRuleDot || hasColorDot || tagWithColor))
-      ? ({ '--chip-color': colorHex } as React.CSSProperties)
-      : undefined;
+    : undefined;
 
   // Render dot for badge chips: use status token class unless color overrides it.
   const dotEl = (isBadge && (status || hasColorDot))

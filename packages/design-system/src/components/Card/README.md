@@ -172,13 +172,11 @@ to produce:
 - `border-left: 3px solid color-mix(in srgb, var(--accent) 80%, transparent)`
 - `background: color-mix(in srgb, var(--accent) 6%, transparent)` on header
 - `color: var(--accent)` on eyebrow
-- Tag chips inherit the accent color (bg/border/text via `color-mix()`)
 
 Absent prop = no style attribute = no rules fire = default appearance.
 
-The chip cascade means project-tinted cards get project-colored tag chips by
-default. Individual chip `colorHex` overrides (via inline `--chip-color`) still
-win when the unified Chip primitive is integrated.
+Chips inside an accent card stay neutral. The old accent cascade onto tag chips
+had no effect and was removed with the tinted Chip surface (#415).
 
 ---
 
