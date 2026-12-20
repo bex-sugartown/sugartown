@@ -1,7 +1,7 @@
 ---
 **Epic:** ST-400 — Storybook organization audit: categories, merges and variants
 **Issue:** [#400](https://github.com/bex-sugartown/sugartown/issues/400)
-**Status:** Todo
+**Status:** Done
 **Priority:** 🟢 Next
 **Merge strategy:** (a) Merge-as-you-go — one commit per phase, one CHANGELOG line at end
 **Visual:** no
@@ -84,3 +84,37 @@ Not applicable — no shared CSS, token, or multi-page component changes.
 
 - **GitHub:** [#400](https://github.com/bex-sugartown/sugartown/issues/400)
 - **Epic template:** `docs/epic-template.md` — complete Doc Type Coverage, Query Layer Checklist, Schema Enum Audit, and Files to Modify at activation time
+
+## Close-out review
+
+**Collaboration time.** 10h 51m active across 3 days, 2026-12-18 to 2026-12-20 · 70 messages from Bex · measured 2026-12-20 by `pnpm collab:time 400`.
+
+**Code review.** Not run: this epic's closing work was an audit and decisions, no code (the issue comment of 2026-12-19 says no stories were moved here). The moves and merges shipped under #413 and later issues.
+
+### Acceptance criteria
+
+- Audit table and the six-category rule: measured and decided in the issue comment of 2026-12-19 (108 files, seven top-level categories, six kept); the rule is in `.claude/rules/storybook.md` §Sidebar categories (#413).
+- Chip neighbourhood decisions: recorded in the same comment; SegmentedControl stays separate from Chip, and its rebuild on Chip and IconButton shipped as #425.
+- Moves, merges, docs, registry and the link checks: not done in this epic. They moved to #413 ("Restructure filed as #413").
+- Rendered output unchanged: nothing was changed here.
+
+### What didn't work
+
+The epic's phases 2 and 3 were never run here; the audit surfaced a restructure large enough to file as #413, so this epic closed at Phase 1.
+
+### Follow-ups
+
+| Follow-up | Kind | Where it went |
+|---|---|---|
+| Restructure the sidebar and apply the moves | implementation | #413 |
+| Rebuild SegmentedControl on Chip and IconButton | implementation | #425 |
+
+### Friction line
+
+none
+
+---
+
+## Post-ship checks
+
+none

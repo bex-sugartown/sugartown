@@ -12,6 +12,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #429: the ST-400 Storybook audit epic doc moves from the backlog to the shipped folder with its close-out review. (`check-epic-doc.js --stage close-out` passes.)
 - #425: SegmentedControl is rebuilt on Chip and IconButton, so its options match a selectable Chip and an IconButton in every state; the `pill` variant is now `chip`, and the control sits under Patterns in Storybook with Controls like Chip's. (`validate:variant-css`, `test:a11y` 208 files, `test:smoke` 102 passed; hover and dark theme to be seen at ship.)
 - #416: a component that only renders one DS primitive with fixed props gets no story file; its case is a row in the primitive's Snapshot, and a wrapper keeps a story only for gating or data shaping. (Rule in `.claude/rules/storybook.md` §The variant test, pointer in `react.md`; `validate:banned-words` 0 hits.)
 - #373: the Storybook sidebar Run tests works and `test:coverage` writes an HTML report; 15 more components have Controls, the viewport list and Chromatic capture widths share one source, and the Chromatic Visual Tests addon is declined with the reason on record. (`test:a11y` 208 files, 986 tests; `audit:snapshots` 96 per build; 12 Snapshots gained a Default row, Chromatic at ship.)
