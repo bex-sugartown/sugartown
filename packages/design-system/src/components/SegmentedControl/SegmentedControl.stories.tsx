@@ -57,13 +57,17 @@ type ControlledProps = Omit<React.ComponentProps<typeof SegmentedControl>, 'valu
   label1?: string; label2?: string; label3?: string;
   icon1?: React.ReactNode; icon2?: React.ReactNode; icon3?: React.ReactNode;
 };
+// Default's args hold icon names; Controls map them to nodes, but the Snapshot story renders Default's raw args,
+// so the wrapper resolves a name itself.
+const asIcon = (i: React.ReactNode) => (typeof i === 'string' ? ICONS[i] : i);
+
 function Controlled({ options, defaultValue, label1, label2, label3, icon1, icon2, icon3, ...rest }: ControlledProps) {
   const built =
     options ??
     [
-      { label: label1, icon: icon1, value: 'one' },
-      { label: label2, icon: icon2, value: 'two' },
-      { label: label3, icon: icon3, value: 'three' },
+      { label: label1, icon: asIcon(icon1), value: 'one' },
+      { label: label2, icon: asIcon(icon2), value: 'two' },
+      { label: label3, icon: asIcon(icon3), value: 'three' },
     ]
       .filter((o) => o.label)
       .map((o) => ({ ...o, ariaLabel: o.label }));
