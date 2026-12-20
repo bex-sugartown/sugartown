@@ -122,7 +122,7 @@ export default function GlossaryArchivePage() {
                   key={c._id}
                   variant="tag"
                   isActive={activeCategory === c._id}
-                  color={c.colorHex ?? NO_CATEGORY_COLOR}
+                  color={c.colorHex || NO_CATEGORY_COLOR}
                   onClick={() => setActiveCategory(c._id)}
                 >
                   {c.name}

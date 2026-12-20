@@ -67,7 +67,7 @@ interface ChipInteractionProps {
 }
 
 /**
-* Badge: static. Uppercase mono, bold, with an optional colour dot. `href` and `onClick` are a type error.
+ * Badge: static. Uppercase mono, bold, with an optional colour dot. `href` and `onClick` are a type error.
  */
 interface ChipBadgeProps extends ChipBaseProps {
   /** Badge (SUG-88): static, uppercase, an outline with an optional colour dot. */
