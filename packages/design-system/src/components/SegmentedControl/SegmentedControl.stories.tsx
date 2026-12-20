@@ -41,6 +41,8 @@ const meta: Meta<typeof Controlled> = {
     icon2: iconControl(2),
     icon3: iconControl(3),
     options: { table: { disable: true } },
+    value: { table: { disable: true } },
+    onChange: { table: { disable: true } },
   },
 };
 

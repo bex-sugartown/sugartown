@@ -30,7 +30,6 @@ export interface SegmentedControlProps {
   variant?: 'chip' | 'icon';
   /** Accessible label for the control group */
   'aria-label'?: string;
-  className?: string;
   /**
    * Sort direction of the active option ("chip" only). Shows an arrow in the active
    * segment and adds the direction to its accessible name. The parent flips it when the
@@ -47,7 +46,6 @@ export const SegmentedControl: React.FC<SegmentedControlProps> = ({
   onChange,
   variant = 'chip',
   'aria-label': ariaLabel = 'View options',
-  className,
   activeDirection,
   iconPosition = 'start',
 }) => {
@@ -66,12 +64,7 @@ export const SegmentedControl: React.FC<SegmentedControlProps> = ({
     [options, value, onChange]
   );
 
-  const groupClass = [
-    variant === 'chip' ? styles.group : styles.iconGroup,
-    className,
-  ]
-    .filter(Boolean)
-    .join(' ');
+  const groupClass = variant === 'chip' ? styles.group : styles.iconGroup;
 
   return (
     <div
