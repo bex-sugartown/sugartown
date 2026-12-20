@@ -12,6 +12,8 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #416: a component that only renders one DS primitive with fixed props gets no story file; its case is a row in the primitive's Snapshot, and a wrapper keeps a story only for gating or data shaping. (Rule in `.claude/rules/storybook.md` §The variant test, pointer in `react.md`; `validate:banned-words` 0 hits.)
+- #373: the Storybook sidebar Run tests button works (it crashed on two projects sharing one name) and `test:coverage` also writes an HTML report; Controls, viewport and Visual Tests items stay open. (Sidebar run passes on a fresh dev server; `test:a11y` still runs both themes; `coverage/index.html` written.)
 - #417: a new class named badge, pill or chip in a module stylesheet outside Chip now fails the commit and CI unless it is on an allowlist with a reason; the one real duplicate, the DEV marker on the tables test bench, is now a Chip badge. (`pnpm validate:variant-css`: 97 stylesheets, 31 allowlisted classes, pass; liveness probe catches a planted `.statusPill`, 74 gates live.)
 - #426: the seven unused Chip status dot tokens (`--st-chip-dot-evergreen` and six more) are removed. (`git grep 'st-chip-dot-'` finds only `--st-chip-dot-size`; `validate:tokens`, `--strict-colors` and `validate:style-mirror` pass.)
 - #427: the nav drawer's close and expand icons, the knowledge graph's fullscreen button and the archive grid and list toggle use lucide icons, and Foundations/Icons marks all 15 icons used in production as deployed; the graph toggle, LinkedIn marks and ScoreRing stay custom. (Rendered on `/articles` at 16, 20 and 24px; tsc, lint and the Storybook build pass; Chromatic deferred to ship.)

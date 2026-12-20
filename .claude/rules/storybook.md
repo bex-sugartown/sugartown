@@ -58,6 +58,18 @@ There is no `Legacy/` category. Delete a deprecated component or file it under i
 
 A component with no variants still has Default, and Default is then its only story before Snapshot and Guidelines.
 
+### The variant test: when a component gets no story file
+
+**A component whose output is one DS primitive with fixed props gets no story file.** Add its case to the primitive's existing `Snapshot (Chromatic)` story as a labelled row, and to the primitive's variant story if it is a new look. (#414: DraftBadge, VersionBadge and TaxonomyChips each had a story and a Chromatic frame while rendering only Chip.)
+
+| The component is | Story file? |
+|---|---|
+| One primitive with fixed props (a name for `Chip variant="badge" color="pink"`) | No. The case is a row in the primitive's Snapshot. Prefer deleting it for a call site with the props. |
+| A web wrapper with logic the primitive's story cannot show: gating (preview mode), data shaping (a kind-to-props map), a data fetch | Yes, only for that logic. The story names the logic in its subtitle. |
+| Two or more primitives composed, with their own layout | Yes. |
+
+State which row applies in the commit message that adds or removes the component.
+
 ### Story subtitles
 
 **A story's subtitle, the doc comment above its export, is one sentence that starts with the variant or state it shows.** Write "Badge, static and selectable: ..." and not "Used for the project chips". It names props and looks, never a page or a consumer. Check the subtitle against the story after any rename.
@@ -69,7 +81,7 @@ A component with no variants still has Default, and Default is then its only sto
 ### Adding a component or variant
 
 1. List the component's variants (props that change what it is) and the states each has. Write them in the epic doc or the commit message before any story file changes.
-2. Create the `Default` story first, then one story per variant. Put each state or modifier in it as a labelled section.
+2. Apply the variant test (above): a component that only renders one primitive gets no story file. Otherwise create the `Default` story first, then one story per variant. Put each state or modifier in it as a labelled section.
 3. Write each story's subtitle.
 4. Add the Snapshot (Chromatic) story with one row per case, in the same order as the stories.
 5. Update the registry row (`docs/conventions/component-registry.md`) and run `pnpm validate:snapshots`, `pnpm validate:story-titles` and `pnpm validate:registry-stories`.
