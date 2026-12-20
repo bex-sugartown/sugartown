@@ -89,7 +89,6 @@ Phases 1 to 3 start in the same turn as the previous phase, unless a Gate is nam
 ## Related
 
 - **Execution order:** #415, then this epic, then #417 (`validate:variant-css`, whose allowlist triage is cleaner after both).
-- **Related, not combined:** #73 / SUG-228 (glossary browsing UX audit). Its chip-colour item moved to #361; the rest is page layout, naming collisions and `ContentList`. It edits the same `/glossary` page, so check its backlog doc for in-flight changes before Phase 1 touches `GlossaryArchivePage.jsx`.
 
 - **GitHub:** [#424](https://github.com/bex-sugartown/sugartown/issues/424)
 - **Prior work:** #400 (closed), #361 (Chip audit, shipped), #353 (Chromatic story allotment), #414, #398
