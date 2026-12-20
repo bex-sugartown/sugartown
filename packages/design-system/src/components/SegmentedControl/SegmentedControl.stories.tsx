@@ -135,9 +135,12 @@ export const ChipThreeOptions: Story = {
     d90.focus();
     await userEvent.keyboard('{ArrowRight}');
     await expect(d7).toHaveAttribute('aria-checked', 'true');
+    // Focus follows the checked radio (#430).
+    await expect(d7).toHaveFocus();
     // ArrowLeft wraps back.
     await userEvent.keyboard('{ArrowLeft}');
     await expect(d90).toHaveAttribute('aria-checked', 'true');
+    await expect(d90).toHaveFocus();
   },
   render: (args) => (
     <Controlled
@@ -213,6 +216,12 @@ export const IconThreeOptions: Story = {
     await userEvent.click(graph);
     await expect(graph).toHaveAttribute('aria-checked', 'true');
     await expect(grid).toHaveAttribute('aria-checked', 'false');
+
+    // Arrow keys move focus with the selection (#430): ArrowDown from graph wraps to grid.
+    graph.focus();
+    await userEvent.keyboard('{ArrowDown}');
+    await expect(grid).toHaveAttribute('aria-checked', 'true');
+    await expect(grid).toHaveFocus();
   },
   render: (args) => (
     <Controlled

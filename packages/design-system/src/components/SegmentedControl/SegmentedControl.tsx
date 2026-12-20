@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useRef } from 'react';
 import styles from './SegmentedControl.module.css';
 import { Chip } from '../Chip/Chip';
 import { IconButton } from '../IconButton/IconButton';
@@ -50,16 +50,18 @@ export const SegmentedControl: React.FC<SegmentedControlProps> = ({
   iconPosition = 'start',
 }) => {
   const hasLinks = options.some((o) => o.href);
+  const groupRef = useRef<HTMLDivElement>(null);
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent<HTMLDivElement>) => {
       const idx = options.findIndex((o) => o.value === value);
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-        e.preventDefault();
-        onChange(options[(idx + 1) % options.length].value);
-      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-        e.preventDefault();
-        onChange(options[(idx - 1 + options.length) % options.length].value);
-      }
+      let next = -1;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (idx + 1) % options.length;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (idx - 1 + options.length) % options.length;
+      if (next < 0) return;
+      e.preventDefault();
+      onChange(options[next].value);
+      // Selection follows focus: move focus to the newly checked radio (#430). A tabindex of -1 still takes focus from script.
+      groupRef.current?.querySelectorAll<HTMLElement>('[role="radio"]')[next]?.focus();
     },
     [options, value, onChange]
   );
@@ -68,6 +70,7 @@ export const SegmentedControl: React.FC<SegmentedControlProps> = ({
 
   return (
     <div
+      ref={groupRef}
       role={hasLinks ? 'group' : 'radiogroup'}
       aria-label={ariaLabel}
       className={groupClass}
