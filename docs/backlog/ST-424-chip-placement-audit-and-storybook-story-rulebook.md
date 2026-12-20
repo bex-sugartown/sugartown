@@ -69,7 +69,7 @@ Phases 1 to 3 start in the same turn as the previous phase, unless a Gate is nam
 
 - **Content Write Gate:** does not fire unless the audit finds a category with no `colorHex`; that fix is a Studio content edit and gets its own proposal.
 - **Schema changes:** none expected. If a colour fallback needs a field, stop and propose it.
-- **Upstream dependencies:** none blocking. #400 is closed; read its decisions (`docs/drafts/400-storybook-audit/400-audit.md`: SegmentedControl stays separate) before the vspec. That draft is stale on two points: #414 (`378d1c1d`) later folded DraftBadge, VersionBadge and TaxonomyChips into Chip (registry row retired), so no neighbour component remains to audit. Check `docs/backlog/` for in-flight epics touching `Chip.stories.tsx`, `Chip.module.css` or `GlossaryArchivePage.jsx` and record why each is or is not blocking.
+- **Upstream dependencies:** blocked on #415 (removes `.tinted`, per-colour surface classes, `colorHex` and `color` on non-badge Chips). Start Phase 0 after it merges so the vspec and the `Colour presets` story fold describe the remaining API. #400 is closed; read its decisions (`docs/drafts/400-storybook-audit/400-audit.md`: SegmentedControl stays separate) before the vspec. That draft is stale on two points: #414 (`378d1c1d`) later folded DraftBadge, VersionBadge and TaxonomyChips into Chip (registry row retired), so no neighbour component remains to audit. Check `docs/backlog/` for in-flight epics touching `Chip.stories.tsx`, `Chip.module.css` or `GlossaryArchivePage.jsx` and record why each is or is not blocking.
 - **Activation audits:** (1) `grep -rn "<Chip" apps packages --include=*.jsx --include=*.tsx` plus adapter use and the callers that replaced the folded components (`MetadataCard`, `FilterStrip`, `Card`, status badges from #398/#414), to build the placement table. (2) Read `packages/design-system/src/components/Chip/Chip.tsx` and `Chip.module.css` for why two glossary chips render a larger face (check `variant`, `size`, the `fluid` size and text length) and what colours the dot (`--chip-dot`). (3) Query the glossary categories: `*[_type == "category" && count(*[_type=="glossaryTerm" && references(^._id)]) > 0]{name, "hex": colorHex.hex}` and list which have no hex or a near-background hex. Do not assume the cause of the three defects before these reads.
 - **Rule-file gate:** `.claude/rules/storybook.md` is a rule-defining file; show the diff before editing.
 - **Visual claims:** record each element as Match, Drift or Unverified; a row read from code alone is Unverified.
@@ -87,6 +87,9 @@ Phases 1 to 3 start in the same turn as the previous phase, unless a Gate is nam
 - Sanity content edits, unless the audit finds a colourless category (then a separate proposal).
 
 ## Related
+
+- **Execution order:** #415, then this epic, then #417 (`validate:variant-css`, whose allowlist triage is cleaner after both).
+- **Related, not combined:** #73 / SUG-228 (glossary browsing UX audit). Its chip-colour item moved to #361; the rest is page layout, naming collisions and `ContentList`. It edits the same `/glossary` page, so check its backlog doc for in-flight changes before Phase 1 touches `GlossaryArchivePage.jsx`.
 
 - **GitHub:** [#424](https://github.com/bex-sugartown/sugartown/issues/424)
 - **Prior work:** #400 (closed), #361 (Chip audit, shipped), #353 (Chromatic story allotment), #414, #398
