@@ -12,6 +12,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #428: the Storybook rulebook now requires every component to have a `Default` story, first in the file, driven by Controls, and a `Default` row in each Snapshot; Chip's `Default` is the worked example. (Rule diff approved 2026-12-20; followability walkthrough in the commit body of `09bfd46f`.)
 - #430: arrow keys in a SegmentedControl radio group now move focus to the newly checked option, chip and icon variants. (Play-function `toHaveFocus` assertions fail without the fix; `test:a11y` 986 tests pass.)
 - #429: the ST-400 Storybook audit epic doc moves from the backlog to the shipped folder with its close-out review. (`check-epic-doc.js --stage close-out` passes.)
 - #425: SegmentedControl is rebuilt on Chip and IconButton, so its options match a selectable Chip and an IconButton in every state; the `pill` variant is now `chip`, and the control sits under Patterns in Storybook with Controls like Chip's. (`validate:variant-css`, `test:a11y` 208 files, `test:smoke` 102 passed; hover and dark theme to be seen at ship.)
