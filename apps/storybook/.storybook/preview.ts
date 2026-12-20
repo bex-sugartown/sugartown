@@ -9,6 +9,7 @@ import { createElement } from 'react';
 // re-test story -> Docs after each Storybook upgrade and remove this when it no longer fails.
 import { DocsRenderer } from '@storybook/addon-docs';
 import { MINIMAL_VIEWPORTS } from 'storybook/viewport';
+import { VIEWPORTS } from '@sugartown/storybook-docs';
 
 // Import design system styles
 import '../../../packages/design-system/src/styles/tokens.css';
@@ -108,29 +109,8 @@ const preview: Preview = {
     },
     // Storybook 11 reads `options`, not `viewports` (#308). MINIMAL_VIEWPORTS keeps `mobile1`, which stories use.
     viewport: {
-      options: {
-        ...MINIMAL_VIEWPORTS,
-        mobile: {
-          name: 'Mobile (≤520px)',
-          styles: { width: '390px', height: '844px' },
-          type: 'mobile',
-        },
-        tablet: {
-          name: 'Tablet (≤768px)',
-          styles: { width: '768px', height: '1024px' },
-          type: 'tablet',
-        },
-        desktop: {
-          name: 'Desktop (≤1024px)',
-          styles: { width: '1024px', height: '768px' },
-          type: 'desktop',
-        },
-        wide: {
-          name: 'Wide (1280px)',
-          styles: { width: '1280px', height: '900px' },
-          type: 'desktop',
-        },
-      },
+      // One list, shared with the Chromatic capture widths (#373 S2): packages/storybook-docs/src/viewports.ts.
+      options: { ...MINIMAL_VIEWPORTS, ...VIEWPORTS },
     },
     // Disable the built-in backgrounds addon overlay.
     // Canvas background is owned entirely by the withTheme decorator

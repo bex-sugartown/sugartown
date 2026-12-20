@@ -10,6 +10,7 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { MemoryRouter } from 'react-router-dom';
+import { captureWidth } from '@sugartown/storybook-docs';
 import ConsentBanner from './ConsentBanner';
 
 import { snapshotStory } from '@sugartown/storybook-docs'
@@ -42,8 +43,8 @@ type Story = StoryObj<typeof ConsentBanner>;
 export const FirstVisit: Story = {};
 
 export const Mobile: Story = {
-  globals: { viewport: { value: 'mobile1' } },
-  parameters: { chromatic: { viewports: [375], disableSnapshot: false } },
+  globals: { viewport: { value: 'mobile375' } },
+  parameters: { chromatic: { viewports: [captureWidth('mobile375')], disableSnapshot: false } },
 };
 
 // #353: the file's one Chromatic snapshot, built from the stories above.

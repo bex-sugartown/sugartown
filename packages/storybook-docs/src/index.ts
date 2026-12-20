@@ -45,3 +45,6 @@ export {
 export { ChipGuidelinesPage } from './ChipDocs'
 
 export { snapshotStory } from './snapshot'
+
+export { VIEWPORTS, captureWidth } from './viewports'
+export type { ViewportKey } from './viewports'
