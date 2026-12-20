@@ -68,6 +68,12 @@ const stack: React.CSSProperties = { display: 'flex', flexDirection: 'column', g
 
 const onChipClick = fn();
 
+const DefaultSection: React.FC = () => (
+  <Section title="Default">
+    <Chip variant="tag" label="Chip" />
+  </Section>
+);
+
 const TagSections: React.FC = () => (
   <>
     <Section title="Sizes">
@@ -134,6 +140,18 @@ const BadgeSections: React.FC = () => (
   </>
 );
 
+// ─── Default ──────────────────────────────────────────────────────────────────
+
+/**
+ * Default, one chip driven by the Controls: pick a variant, then set `color`, `dotStyle`, `icon`,
+ * `isActive` and the rest to see any Tag or Badge. The Tag and Badge stories show the same chip in
+ * every state it has.
+ */
+export const Default: Story = {
+  args: { label: 'Chip', variant: 'tag', size: 'md' },
+  parameters: { layout: 'centered' },
+};
+
 // ─── Tag ──────────────────────────────────────────────────────────────────────
 
 /**
@@ -181,7 +199,7 @@ export const Badge: Story = {
 // SNAPSHOT — Chromatic composite: every section of Tag, then every section of Badge
 // ═══════════════════════════════════════════════════════════════════
 
-/** Snapshot: one row per section of the Tag and Badge stories, in their order, under the same labels. */
+/** Snapshot: one row for the Default chip, then one per section of the Tag and Badge stories, in their order, under the same labels. */
 export const Snapshot: Story = {
   name: 'Snapshot (Chromatic)',
   parameters: {
@@ -190,6 +208,7 @@ export const Snapshot: Story = {
   },
   render: () => (
     <div style={stack}>
+      <DefaultSection />
       <TagSections />
       <BadgeSections />
     </div>
