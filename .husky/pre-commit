@@ -30,6 +30,8 @@ pnpm validate:snapshots || exit 1
 
 # Every story title starts with one of the six sidebar categories (#420). Pure file read.
 pnpm validate:story-titles || exit 1
+# No new badge, pill or chip class outside Chip (#417). Pure file read.
+pnpm validate:variant-css || exit 1
 # The registry's story column agrees with the story files (#421). Pure file read.
 pnpm validate:registry-stories || exit 1
 

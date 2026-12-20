@@ -28,10 +28,14 @@ export default defineConfig({
         path.resolve(dirname, '../web/src/components/**/*.{js,jsx,ts,tsx}'),
       ],
       exclude: ['**/*.stories.*', '**/*.d.ts', '**/index.ts'],
-      reporter: ['json-summary'],
+      reporter: ['json-summary', 'html'],
       reportsDirectory: 'coverage',
     },
-    projects: THEMES.map((theme) => ({
+    // The Storybook sidebar's Run tests button (#373 S3) starts Vitest with VITEST_STORYBOOK=true,
+    // and the addon then names every project `storybook:<configDir>`. Two projects share that name
+    // and Vitest refuses to start ("Project name ... is not unique"). The sidebar therefore runs
+    // the light theme only; `pnpm test:a11y` and CI keep both themes.
+    projects: (process.env.VITEST_STORYBOOK ? THEMES.slice(0, 1) : THEMES).map((theme) => ({
       extends: true,
       plugins: [storybookTest({ configDir: path.join(dirname, '.storybook') })],
       test: {

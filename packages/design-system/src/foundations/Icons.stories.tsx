@@ -21,6 +21,7 @@ import {
   Sun, Moon, ChevronDown,
   Globe, Mail, Rss, ExternalLink,
   Bot, MessageSquare, Sparkles, Shuffle,
+  AlignLeft, ListFilter, Menu, Maximize2,
   // sample of available-but-unused icons for context
   ArrowRight, Check, X, Search,
   LayoutGrid, List, Settings, Info,
@@ -138,13 +139,17 @@ export const Lucide = {
         <IconCell icon={Mail} name="Mail" deployed />
         <IconCell icon={Rss} name="Rss" deployed />
         <IconCell icon={ExternalLink} name="ExternalLink" deployed />
+        <IconCell icon={Menu} name="Menu" deployed />
+        <IconCell icon={AlignLeft} name="AlignLeft" deployed />
+        <IconCell icon={ListFilter} name="ListFilter" deployed />
+        <IconCell icon={Maximize2} name="Maximize2" deployed />
         <IconCell icon={ArrowRight} name="ArrowRight" />
         <IconCell icon={Search} name="Search" />
-        <IconCell icon={LayoutGrid} name="LayoutGrid" />
-        <IconCell icon={List} name="List" />
+        <IconCell icon={LayoutGrid} name="LayoutGrid" deployed />
+        <IconCell icon={List} name="List" deployed />
         <IconCell icon={Settings} name="Settings" />
-        <IconCell icon={Check} name="Check" />
-        <IconCell icon={X} name="X" />
+        <IconCell icon={Check} name="Check" deployed />
+        <IconCell icon={X} name="X" deployed />
         <IconCell icon={Plus} name="Plus" />
         <IconCell icon={Minus} name="Minus" />
         <IconCell icon={Edit2} name="Edit2" />
@@ -158,10 +163,10 @@ export const Lucide = {
 
       <p style={sectionLabel}>AI / knowledge graph</p>
       <div style={grid}>
-        <IconCell icon={Bot} name="Bot" deployed />
-        <IconCell icon={MessageSquare} name="MessageSquare" deployed />
-        <IconCell icon={Sparkles} name="Sparkles" deployed />
-        <IconCell icon={Shuffle} name="Shuffle" deployed />
+        <IconCell icon={Bot} name="Bot" />
+        <IconCell icon={MessageSquare} name="MessageSquare" />
+        <IconCell icon={Sparkles} name="Sparkles" />
+        <IconCell icon={Shuffle} name="Shuffle" />
       </div>
     </div>
   ),

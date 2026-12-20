@@ -172,7 +172,6 @@ export default function ContentCard({
       tagChips.push({
         label: p.name,
         href: getCanonicalPath({ docType: 'project', slug: p.slug }),
-        colorHex: p.colorHex || undefined,
       })
     }
   }

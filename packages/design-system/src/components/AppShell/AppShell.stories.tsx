@@ -7,6 +7,14 @@ const meta: Meta<typeof AppShell> = {
   title: 'Foundations/Layout/AppShell',
   component: AppShell,
   parameters: { layout: 'fullscreen' },
+  argTypes: {
+    sidebarWidth: { control: 'inline-radio', options: ['sm', 'md', 'lg'], description: 'Sidebar width token key. Only applies when a sidebar is present.' },
+    header: { table: { disable: true } },
+    sidebar: { table: { disable: true } },
+    main: { table: { disable: true } },
+    footer: { table: { disable: true } },
+    className: { table: { disable: true } },
+  },
 };
 export default meta;
 type Story = StoryObj<typeof AppShell>;
@@ -16,6 +24,17 @@ const Strip = ({ children, bg, h }: { children: React.ReactNode; bg?: string; h?
     {children}
   </div>
 );
+
+/** Default, one app shell driven by the Controls: try `sidebarWidth`. The stories below show it with and without a sidebar. */
+export const Default: Story = {
+  args: {
+    sidebarWidth: 'sm',
+    header: <Strip>header</Strip>,
+    sidebar: <Strip bg="var(--st-color-ink)" h="400px">sidebar</Strip>,
+    main: <Strip bg="var(--st-color-bg-surface)" h="400px"><span style={{ color: 'var(--st-color-text-default)' }}>main</span></Strip>,
+    footer: <Strip bg="var(--st-color-ink)">footer</Strip>,
+  },
+};
 
 export const WithSidebar: Story = {
   render: () => (
@@ -39,4 +58,4 @@ export const WithoutSidebar: Story = {
 };
 
 // #353: the file's one Chromatic snapshot, built from the stories above.
-export const Snapshot = snapshotStory(meta, { WithSidebar, WithoutSidebar })
+export const Snapshot = snapshotStory(meta, { Default, WithSidebar, WithoutSidebar })

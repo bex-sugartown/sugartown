@@ -1,181 +1,45 @@
 /*
- * SegmentedControl — two visual variants:
- *   "pill"  — connected pill track, text labels (CWV mobile/desktop toggle)
- *   "icon"  — spaced individual icon buttons (archive grid/list/graph toggle)
- *
- * Both variants follow the ST-251 state contract, shared with Tag, Badge and IconButton:
- *   rest     own 1px --st-chip-border, muted label
- *   hover    pink border and --st-state-hover-glow (icon variant also lifts 1px; the pill does not,
- *            so its joined bar stays aligned)
- *   selected solid --st-color-text-default fill, --st-color-bg-canvas label; stays in place on hover
- *   pressed  pink border plus --st-state-pressed-shade, label in text-default
- *   focus    --st-focus-ring
- * Tokens: --st-segmented-* (tokens.css) with light-theme overrides in theme.pink-moon.css
+ * SegmentedControl — group layout only (ST-425). Each option is a Chip (variant "chip") or an IconButton
+ * (variant "icon"), which own border, fill, radius, type and every state (ST-251 contract, #262 forced colours).
+ *   chip  joined: options overlap by 1px so the group reads as one bar; the hovered or selected option rises
+ *         above its neighbours so its border is not covered
+ *   icon  spaced: a 4px gap between IconButtons
  */
 
-/* ── Pill variant ────────────────────────────────────── */
-
-.pill {
+.group {
   display: inline-flex;
   align-items: center;
-  gap: 0;
-  padding: 0;
-  background: transparent;
 }
 
-.pillSegment {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--st-space-1);
-  padding: var(--st-space-1) var(--st-space-3);
-  border: 1px solid var(--st-chip-border);
-  border-radius: var(--st-radius-xs);
-  background: transparent;
-  color: var(--st-color-text-muted);
-  font-family: var(--st-font-family-mono);
-  font-size: var(--st-font-size-xs);
-  font-weight: 500;
-  line-height: 1;
-  cursor: pointer;
-  transition: color 0.12s, border-color 0.15s, box-shadow 0.2s ease;
-  white-space: nowrap;
-  position: relative;
-  text-decoration: none;
-}
-
-/* Segments overlap by 1px so the group reads as one bar */
-.pillSegment + .pillSegment {
+/* Options overlap by 1px so the group reads as one bar */
+.group > * + * {
   margin-left: -1px;
 }
 
-@media (hover: hover) {
-  .pillSegment:hover {
-    border-color: var(--st-color-brand-primary);
-    box-shadow: var(--st-state-hover-glow);
-    z-index: 1;
-  }
-}
-
-/* Selected: solid fill, same as Tag and Badge. Stays in place on hover. */
-.pillSegment.pillActive {
-  background: var(--st-color-text-default);
-  border-color: var(--st-color-text-default);
-  color: var(--st-color-bg-canvas);
+.group > *[aria-checked="true"],
+.group > *[aria-current="page"],
+.group > *[aria-pressed="true"] {
+  position: relative;
   z-index: 1;
 }
 
 @media (hover: hover) {
-  .pillSegment.pillActive:hover {
-    border-color: var(--st-color-pink);
+  .group > *:hover {
+    position: relative;
+    z-index: 1;
   }
 }
 
-.pillSegment:active {
-  color: var(--st-color-text-default);
-  border-color: var(--st-color-pink);
-  box-shadow: inset 0 0 0 100px var(--st-state-pressed-shade);
+.group > *:active {
+  position: relative;
   z-index: 2;
 }
 
-.pillSegment.pillActive:active {
-  color: var(--st-color-bg-canvas);
-}
-
-.pillSegment:focus-visible {
-  outline: var(--st-focus-ring);
-  outline-offset: var(--st-focus-ring-offset);
+.group > *:focus-visible {
   z-index: 3;
 }
-
-/* ── Icon variant ────────────────────────────────────── */
 
 .iconGroup {
   display: flex;
   gap: var(--st-space-1);
-}
-
-.iconBtn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: 1px solid var(--st-chip-border);
-  border-radius: var(--st-radius-xs);
-  background: transparent;
-  color: var(--st-color-text-muted);
-  cursor: pointer;
-  text-decoration: none;
-  transition: color 0.15s, border-color 0.15s, transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-@media (hover: hover) {
-  .iconBtn:hover {
-    color: var(--st-color-brand-primary);
-    border-color: var(--st-color-brand-primary);
-    transform: translateY(-1px);
-    box-shadow: var(--st-state-hover-glow);
-  }
-}
-
-/* No motion on hover for visitors who ask for less */
-@media (prefers-reduced-motion: reduce) {
-  @media (hover: hover) {
-    .iconBtn:hover {
-      transform: none;
-    }
-  }
-}
-
-.iconBtn.iconBtnActive {
-  background: var(--st-color-text-default);
-  border-color: var(--st-color-text-default);
-  color: var(--st-color-bg-canvas);
-}
-
-@media (hover: hover) {
-  .iconBtn.iconBtnActive:hover {
-    border-color: var(--st-color-pink);
-    transform: none;
-  }
-}
-
-.iconBtn:active {
-  color: var(--st-color-text-default);
-  border-color: var(--st-color-pink);
-  transform: none;
-  box-shadow: inset 0 0 0 100px var(--st-state-pressed-shade);
-}
-
-.iconBtn.iconBtnActive:active {
-  color: var(--st-color-bg-canvas);
-}
-
-.iconBtn:focus-visible {
-  outline: var(--st-focus-ring);
-  outline-offset: var(--st-focus-ring-offset);
-}
-
-/* Forced colours (#262): the browser removes box-shadow and replaces colours, so pressed matched hover and
-   some hover matched rest. Outlines in the Highlight system colour survive: 1px hover, 3px pressed. */
-@media (forced-colors: active) {
-  @media (hover: hover) {
-    .pillSegment:hover,
-    .iconBtn:hover {
-      outline: 1px solid Highlight;
-      outline-offset: -1px;
-    }
-  }
-  .pillSegment:active,
-  .iconBtn:active {
-    outline: 3px solid Highlight;
-    outline-offset: -3px;
-  }
-  .pillSegment:focus-visible,
-  .iconBtn:focus-visible {
-    outline: var(--st-focus-ring);
-    outline-offset: var(--st-focus-ring-offset);
-  }
 }

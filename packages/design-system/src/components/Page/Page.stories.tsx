@@ -7,6 +7,13 @@ const meta: Meta<typeof Page> = {
   title: 'Foundations/Layout/Page',
   component: Page,
   parameters: { layout: 'fullscreen' },
+  argTypes: {
+    size: { control: 'select', options: ['reading', 'detail', 'archive', 'site', 'bleed'], description: 'Container size for the main content region.' },
+    header: { table: { disable: true } },
+    footer: { table: { disable: true } },
+    children: { table: { disable: true } },
+    className: { table: { disable: true } },
+  },
 };
 export default meta;
 type Story = StoryObj<typeof Page>;
@@ -16,6 +23,20 @@ const Strip = ({ children, bg }: { children: React.ReactNode; bg?: string }) => 
     {children}
   </div>
 );
+
+/** Default, one page driven by the Controls: try `size` to change the width of the main content region. */
+export const Default: Story = {
+  args: {
+    size: 'reading',
+    header: <Strip>header slot</Strip>,
+    footer: <Strip bg="var(--st-color-ink)">footer slot</Strip>,
+    children: (
+      <Strip bg="var(--st-color-bg-surface)">
+        <span style={{ color: 'var(--st-color-text-default)' }}>main content</span>
+      </Strip>
+    ),
+  },
+};
 
 export const ReadingWidth: Story = {
   render: () => (
@@ -46,4 +67,4 @@ export const DetailWidth: Story = {
 };
 
 // #353: the file's one Chromatic snapshot, built from the stories above.
-export const Snapshot = snapshotStory(meta, { ReadingWidth, DetailWidth })
+export const Snapshot = snapshotStory(meta, { Default, ReadingWidth, DetailWidth })

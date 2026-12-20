@@ -299,7 +299,7 @@ export default function MetadataCard({
                       <Chip
                         variant="tag"
                         label={project.name}
-                        dotColor={project.colorHex}
+                        color={project.colorHex}
                         href={project.slug ? getCanonicalPath({ docType: 'project', slug: project.slug }) : undefined}
                         size="sm"
                       />

@@ -7,6 +7,12 @@ const meta: Meta<typeof Surface> = {
   title: 'Foundations/Layout/Surface',
   component: Surface,
   parameters: { layout: 'padded' },
+  argTypes: {
+    elevation: { control: 'inline-radio', options: [0, 1, 2, 3], description: 'Shadow depth. 0 flat, 1 subtle, 2 raised, 3 floating.' },
+    as: { control: 'select', options: ['div', 'section', 'article', 'aside'], description: 'Element the surface renders as.' },
+    children: { table: { disable: true } },
+    className: { table: { disable: true } },
+  },
 };
 export default meta;
 type Story = StoryObj<typeof Surface>;
@@ -16,6 +22,12 @@ const Content = ({ label }: { label: string }) => (
     {label}
   </div>
 );
+
+/** Default, one surface driven by the Controls: try `elevation` from 0 to 3 and `as`. */
+export const Default: Story = {
+  args: { elevation: 1, children: <Content label="Surface" /> },
+  parameters: { layout: 'centered' },
+};
 
 export const Elevation0: Story = {
   render: () => <Surface elevation={0}><Content label="elevation=0 — flat, no shadow" /></Surface>,
@@ -46,4 +58,4 @@ export const AllElevations: Story = {
 };
 
 // #353: the file's one Chromatic snapshot, built from the stories above.
-export const Snapshot = snapshotStory(meta, { Elevation0, Elevation1, Elevation2, Elevation3, AllElevations })
+export const Snapshot = snapshotStory(meta, { Default, Elevation0, Elevation1, Elevation2, Elevation3, AllElevations })

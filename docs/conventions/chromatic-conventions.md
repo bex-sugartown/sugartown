@@ -167,6 +167,18 @@ Chromatic VRT was not re-run to confirm these reductions produce clean diffs (cr
 
 ---
 
+## 5. Visual Tests addon: do not install
+
+**Do not install `@chromatic-com/storybook`.** (#373, 2026-12-20)
+
+- The addon starts Chromatic builds from the Storybook sidebar. Each build spends snapshots from the free plan, which has no overage (Budget context above).
+- Those builds run outside `apps/storybook/scripts/chromatic.sh`, so they skip the skip gate (section 2) and the human approval step.
+- TurboSnap limits a build to changed stories, but a first build or a config change snapshots everything (96 per full build, `pnpm --filter storybook audit:snapshots`).
+- To see a visual diff, run `/st-chromatic`. It goes through the script.
+- Revisit if the plan moves off the free tier. The Storybook Guide items "Install Visual Tests addon" and "Run visual tests" stay unchecked by design.
+
+---
+
 ## Push cadence
 
 Chromatic runs once per `git push` to `main`. The EOD-only push convention (established in session rules) is the single most effective budget lever — 3 pushes/day at 450 snapshots each burns the monthly budget in 4 days.

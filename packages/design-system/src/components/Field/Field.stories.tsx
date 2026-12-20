@@ -11,16 +11,26 @@ const meta: Meta<typeof Field> = {
   component: Field,
   tags: ['autodocs'],
   parameters: { layout: 'padded' },
+  argTypes: {
+    label: { control: 'text', description: 'Label text.' },
+    htmlFor: { control: 'text', description: "Must match the control's id." },
+    helperText: { control: 'text', description: 'Guidance text below the control.' },
+    errorMessage: { control: 'text', description: 'Validation error, shown below the helper text.' },
+    required: { control: 'boolean' },
+    children: { table: { disable: true } },
+    className: { table: { disable: true } },
+  },
 };
 export default meta;
 type Story = StoryObj<typeof Field>;
 
+/** Default, one field driven by the Controls: try `label`, `helperText`, `errorMessage` and `required`. */
 export const Default: Story = {
-  render: () => (
-    <Field label="Email address" htmlFor="email">
-      <Input id="email" type="email" placeholder="bex@sugartown.io" />
-    </Field>
-  ),
+  args: {
+    label: 'Email address',
+    htmlFor: 'email',
+    children: <Input id="email" type="email" placeholder="bex@sugartown.io" />,
+  },
 };
 
 export const Required: Story = {

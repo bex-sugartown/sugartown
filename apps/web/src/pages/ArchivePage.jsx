@@ -61,7 +61,7 @@ import DraftBadge from '../components/DraftBadge'
 import { PortableText } from '@portabletext/react'
 import portableTextComponents from '../lib/portableTextComponents'
 import NotFoundPage from './NotFoundPage'
-import { X, Check } from 'lucide-react'
+import { X, Check, ListFilter } from 'lucide-react'
 import KnowledgeGraph from '../components/KnowledgeGraph/KnowledgeGraph'
 import statsJson from '../generated/stats.json'
 import { Breadcrumb, PageHeader } from '../design-system'
@@ -381,16 +381,13 @@ function ArchiveListing({ contentType, archiveDoc, archiveSlug }) {
       {hasFilterUI && (
         <div className={styles.filterStrip}>
           <Chip
+            variant="tag"
+            icon={<ListFilter />}
             isActive={filterDrawerOpen || activeFilterCount > 0}
             onClick={() => setFilterDrawerOpen(true)}
             aria-expanded={filterDrawerOpen}
             aria-label={`Open ${filterDrawerLabel}`}
           >
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-              <line x1="4" y1="6" x2="20" y2="6" />
-              <line x1="8" y1="12" x2="20" y2="12" />
-              <line x1="12" y1="18" x2="20" y2="18" />
-            </svg>
             Filters
             {activeFilterCount > 0 && (
               <span className={styles.filterChipBadge} aria-label={`${activeFilterCount} active`}>

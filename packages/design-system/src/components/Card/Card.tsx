@@ -264,13 +264,15 @@ export const Card: React.FC<CardProps> = ({
   // ── Header ────────────────────────────────────────────────────────────────
   // evolution takes priority; status is the fallback. Never both simultaneously.
   const badgeValue = evolution ?? status;
+  // Every status dot is pink; a draft is a hollow ring (ST-424: the dot is `color` + `dotStyle`).
+  const badgeDotStyle = badgeValue === 'draft' ? 'outline' : 'solid';
 
   // When showFolio is true, eyebrow + badge move to the folio row above.
   const folioEl = showFolio ? (
     <div className={styles.cardFolio}>
       {eyebrow && <div className={styles.folioLabel}>{eyebrow}</div>}
       {badgeValue && (
-        <Chip variant="badge" status={badgeValue as any} size="sm" aria-label={`Status: ${badgeValue}`}>
+        <Chip variant="badge" color="pink" dotStyle={badgeDotStyle} size="sm" aria-label={`Status: ${badgeValue}`}>
           {badgeValue}
         </Chip>
       )}
@@ -283,7 +285,7 @@ export const Card: React.FC<CardProps> = ({
       {categoryPosition === 'before' && !showFolio && categoryEl}
       {badgeValue && !showFolio && (
         <span className={styles.statusBadge}>
-          <Chip variant="badge" status={badgeValue as any} size="sm" aria-label={`Status: ${badgeValue}`}>
+          <Chip variant="badge" color="pink" dotStyle={badgeDotStyle} size="sm" aria-label={`Status: ${badgeValue}`}>
             {badgeValue}
           </Chip>
         </span>

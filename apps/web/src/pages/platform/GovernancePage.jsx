@@ -115,7 +115,7 @@ function toRoadmapRow(row, issueIdClass, statusCellClass, labelChipsClass) {
     projects: (
       <div className={labelChipsClass}>
         {(row.projects ?? []).map((p) => (
-          <Chip key={p.name} dotColor={p.colorHex} label={p.name} size="sm" />
+          <Chip key={p.name} variant="tag" color={p.colorHex} label={p.name} size="sm" />
         ))}
       </div>
     ),

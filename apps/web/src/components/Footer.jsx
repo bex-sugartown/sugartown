@@ -136,7 +136,6 @@ export default function Footer({ siteSettings }) {
                       variant="tag"
                       label={tool.name}
                       href={getCanonicalPath({ docType: 'tool', slug: tool.slug })}
-                      className={styles.toolChip}
                     />
                   ))}
                 </div>

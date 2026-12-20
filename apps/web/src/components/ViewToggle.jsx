@@ -5,24 +5,13 @@
  * by ArchivePage and SiteGraphPage so neither hand-builds its selected state (ST-251).
  * An option with an href is a link to another page; one without is a button that calls onChange.
  */
+import { LayoutGrid, List } from 'lucide-react'
 import { SegmentedControl } from '../design-system'
 
 const ICONS = {
-  grid: (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <rect x="1" y="1" width="6" height="6" rx="1" fill="currentColor" />
-      <rect x="9" y="1" width="6" height="6" rx="1" fill="currentColor" />
-      <rect x="1" y="9" width="6" height="6" rx="1" fill="currentColor" />
-      <rect x="9" y="9" width="6" height="6" rx="1" fill="currentColor" />
-    </svg>
-  ),
-  list: (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <rect x="1" y="2" width="14" height="2.5" rx="1" fill="currentColor" />
-      <rect x="1" y="6.75" width="14" height="2.5" rx="1" fill="currentColor" />
-      <rect x="1" y="11.5" width="14" height="2.5" rx="1" fill="currentColor" />
-    </svg>
-  ),
+  grid: <LayoutGrid size={16} aria-hidden="true" />,
+  list: <List size={16} aria-hidden="true" />,
+  // Custom: a node diagram with no lucide equivalent (ST-424 follow-up, #427).
   graph: (
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
       <line x1="8" y1="8" x2="2.5" y2="3.5" stroke="currentColor" strokeWidth="1" strokeOpacity="0.7" />

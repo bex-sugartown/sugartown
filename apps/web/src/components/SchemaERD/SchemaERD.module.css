@@ -108,19 +108,6 @@
   color: var(--st-color-text-default);
 }
 
-/* Chip overrides — document gets brand tint, object stays neutral */
-.chipDoc {
-  background: var(--st-color-brand-primary-tint-10) !important;
-  color: var(--st-color-brand-primary) !important;
-  border-color: transparent !important;
-}
-
-.chipObj {
-  background: var(--st-color-bg-subtle) !important;
-  color: var(--st-color-text-muted) !important;
-  border-color: transparent !important;
-}
-
 .fieldList {
   list-style: none;
   padding: 0;

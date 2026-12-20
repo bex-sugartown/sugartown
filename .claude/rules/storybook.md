@@ -24,6 +24,68 @@ Loads when a session reads Storybook config, stories, or the DS documentation he
 
 There is no `Legacy/` category. Delete a deprecated component or file it under its job. (#400, #413)
 
+## Story pages: what each one shows
+
+**A story page shows one variant of a component, or one state of it. It never shows an implementation.** An implementation is a place the component is used: the project chips on MetadataCard, the category filter on `/glossary`. Those are shown by the consuming component's own stories. (ST-424: Chip's entries followed the file's history and mixed variants, modifiers and a project-chip row.)
+
+**The sidebar entries under a component are, in this order:**
+
+| Entry | Shows |
+|---|---|
+| Docs | the autodocs page: props table and Controls, with the Default story as its one live example |
+| Default | the component's single implementation, driven by Controls so any prop combination can be tried (Chip: `Default`) |
+| one entry per variant | that variant in every state it has (for Chip: `Tag`, `Badge`) |
+| Snapshot (Chromatic) | the Default instance, then every variant and state once, one row per story case |
+| Guidelines | the usage doc |
+
+**A variant changes what the component is** (Chip `tag` and `badge`). **A state or modifier changes how one variant looks** (static or selectable, selected, inverse, colour dot). A state or modifier is a labelled section inside its variant's story, never its own sidebar entry.
+
+**A new variant gets a new story. A new state or modifier gets a new section in an existing story.** Add the section to the variant's story, then to the Snapshot (below).
+
+### The Default story
+
+**Every component has a `Default` story: one instance of the component whose props are all set from Controls.** It is the example autodocs shows on the Docs page, so a reader can change any prop and see the result. It is not a variant (below). Source: `docs/conventions/storybook-section-rules.md` section 02 (Live Preview: the first story in the file is the one shown). Without a Default first, the Docs page opens on whatever story comes first, such as a lineup that the Controls cannot change (Chip, ST-424).
+
+| Rule | Detail |
+|---|---|
+| Position | The first story export in the file. Autodocs takes the first story as its primary story. |
+| Content | `args` only, with no `render` function and no sections. The component renders from `args`, so the Controls act on it. |
+| Starting args | The smallest working instance: the label or children, the most common variant, the default size. Chip: `{ label: 'Chip', variant: 'tag', size: 'md' }`. |
+| Controls | `argTypes` gives every prop a control. A prop that takes a node, such as `icon`, uses a `select` of a short named list with `mapping` to the nodes: the icons already in production code (Chip: AlignLeft, ListFilter, Check, X, ChevronDown). A prop with a closed set of values lists them all in `options`. |
+| Subtitle | "Default, one {component} driven by the Controls: ..." naming the props to try. |
+| Snapshot | One row labelled "Default", before the variant rows. |
+| Layout | `layout: 'centered'`. |
+
+A component with no variants still has Default, and Default is then its only story before Snapshot and Guidelines.
+
+### The variant test: when a component gets no story file
+
+**A component whose output is one DS primitive with fixed props gets no story file.** Add its case to the primitive's existing `Snapshot (Chromatic)` story as a labelled row, and to the primitive's variant story if it is a new look. (#414: DraftBadge, VersionBadge and TaxonomyChips each had a story and a Chromatic frame while rendering only Chip.)
+
+| The component is | Story file? |
+|---|---|
+| One primitive with fixed props (a name for `Chip variant="badge" color="pink"`) | No. The case is a row in the primitive's Snapshot. Prefer deleting it for a call site with the props. |
+| A web wrapper with logic the primitive's story cannot show: gating (preview mode), data shaping (a kind-to-props map), a data fetch | Yes, only for that logic. The story names the logic in its subtitle. |
+| Two or more primitives composed, with their own layout | Yes. |
+
+State which row applies in the commit message that adds or removes the component.
+
+### Story subtitles
+
+**A story's subtitle, the doc comment above its export, is one sentence that starts with the variant or state it shows.** Write "Badge, static and selectable: ..." and not "Used for the project chips". It names props and looks, never a page or a consumer. Check the subtitle against the story after any rename.
+
+### Snapshot parity
+
+**The Snapshot (Chromatic) story has one row per story case, labelled with the story's own words, and no case appears twice under two labels.** Add the row in the same commit as the case. A row with no story, or a story with no row, is a defect. Before closing a story change, list the row labels and the story sections side by side and confirm they match.
+
+### Adding a component or variant
+
+1. List the component's variants (props that change what it is) and the states each has. Write them in the epic doc or the commit message before any story file changes.
+2. Apply the variant test (above): a component that only renders one primitive gets no story file. Otherwise create the `Default` story first, then one story per variant. Put each state or modifier in it as a labelled section.
+3. Write each story's subtitle.
+4. Add the Snapshot (Chromatic) story with one row per case, in the same order as the stories.
+5. Update the registry row (`docs/conventions/component-registry.md`) and run `pnpm validate:snapshots`, `pnpm validate:story-titles` and `pnpm validate:registry-stories`.
+
 ## DS Documentation Authoring — Pre-Authoring Gates (blocking)
 
 Full rules and rationale: `docs/conventions/usage-doc-style-guide.md`.

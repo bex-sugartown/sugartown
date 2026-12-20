@@ -49,7 +49,7 @@ function toRoadmapRow(row) {
     projects: (
       <div className={styles.chipsCell}>
         {(row.projects ?? []).map((p) => (
-          <Chip key={p.name} dotColor={p.colorHex} label={p.name} size="sm" />
+          <Chip key={p.name} variant="tag" color={p.colorHex} label={p.name} size="sm" />
         ))}
       </div>
     ),
@@ -154,7 +154,7 @@ export default function TablesDevPage() {
       />
 
       <header className={styles.header}>
-        <p className={styles.badge}>DEV</p>
+        <Chip variant="badge" color="pink" size="sm" label="DEV" />
         <h1 className={styles.title}>Table component test bench</h1>
         <p className={styles.subtitle}>Real DS components · Real tokens · Real CSS. Not linked in nav.</p>
       </header>

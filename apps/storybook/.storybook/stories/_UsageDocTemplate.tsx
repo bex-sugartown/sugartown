@@ -7,7 +7,7 @@
  *             Mark detail sections <!-- PENDING: API not frozen --> until stable.
  *   Gate 2 — Template lock: present the section table below, wait for sign-off.
  *   Gate 3 — Framework-agnostic: no Sanity field names, no CMS lifecycle vocab.
- *             Use prop names (dotColor), not data-source names (project.colorHex).
+ *             Use prop names (color), not data-source names (project.colorHex).
  *
  * TEMPLATE LOCK TABLE (fill in, present to user before writing content):
  *   | Section          | Applicable? | Scope (one sentence) |

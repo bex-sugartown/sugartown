@@ -2,7 +2,7 @@
  * IconButton (SUG-174)
  *
  * Icon-only square (4px radius) or circle (full radius) button.
- * Token contract shared with SegmentedControl .iconBtn and ThemeToggle.
+ * Token contract shared with ThemeToggle; SegmentedControl's icon variant renders this component.
  */
 
 .iconButton {

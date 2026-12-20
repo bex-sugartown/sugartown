@@ -111,7 +111,7 @@ const meta: Meta<typeof MetadataCard> = {
   tags: ['autodocs'],
   decorators: [withRouter],
   argTypes: {
-    contentType: { control: 'text', description: 'Display label: Node, Article, Case Study, Project' },
+    contentType: { control: 'select', options: ['Article', 'Node', 'Case Study', 'Release Note'], description: 'Display label of the document type, as ContentCard\'s CONTENT_TYPE_LABELS spells it' },
     contentTypeHref: { control: 'text' },
     // Options synced with schemas/documents/node.ts → status + schemas/documents/project.ts → status (SUG-47)
     status: { control: { type: 'select' }, options: [
@@ -130,7 +130,9 @@ const meta: Meta<typeof MetadataCard> = {
     categories: { control: { type: 'object' } },
     tags: { control: { type: 'object' } },
     projects: { control: { type: 'object' } },
-    kpis: { control: { type: 'object' } },
+    contractType: { control: 'select', options: [undefined, 'full-time', 'contract', 'freelance', 'advisory'], description: 'Engagement type (CONTRACT_TYPE_LABELS in MetadataCard.jsx)' },
+    companySize: { control: 'select', options: [undefined, 'startup', 'smb', 'enterprise', 'agency', 'internal'], description: 'Client company size (COMPANY_SIZE_LABELS in MetadataCard.jsx)' },
+    readingTime: { control: 'number', description: 'Minutes' },
     draftBadge: { table: { disable: true } },
   },
   parameters: {

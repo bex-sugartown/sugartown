@@ -49,6 +49,8 @@ For the last two the answer is usually a prop on the primitive. Write the candid
 
 **Variant-first rule (hard stop):** A visual variation of an existing DS primitive is ALWAYS a prop on that primitive — never a new component. "Same component, different header color" is `tone="subdued"`, not `<RoadmapTable>`. "Same component, different label position" is `captionSide="bottom"`, not `<LabeledTable>`. If you find yourself writing a new component that renders an `<table>` (or any other primitive's root element), stop. Define the prop on the DS primitive, then compose from it. A component that wraps or reimplements a primitive without extending it is a fork.
 
+**A wrapper that only renders one primitive with fixed props is a fork too.** It needs no component file and no story: the call site passes the props, and the case is a row in the primitive's `Snapshot`. A wrapper stays only for logic the primitive cannot show (gating, data shaping). Test and story rule: `.claude/rules/storybook.md` §The variant test.
+
 Example audit (correct):
 ```
 New block: challenge summary

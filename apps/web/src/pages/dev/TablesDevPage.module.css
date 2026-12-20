@@ -9,18 +9,6 @@
   border-bottom: 1px solid var(--st-color-rule-accent);
 }
 
-.badge {
-  font-family: var(--st-font-family-mono);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--st-color-white);
-  background: var(--st-color-pink);
-  display: inline-block;
-  padding: 2px 8px;
-  margin-bottom: 12px;
-}
-
 .title {
   font-family: var(--st-font-family-narrative);
   font-size: 32px;

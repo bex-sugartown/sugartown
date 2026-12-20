@@ -992,6 +992,22 @@ const PROBES = [
   },
 
   {
+    gate: 'validate:variant-css',
+    why: 'a new badge, pill or chip class outside Chip must be caught (#417)',
+    run: () =>
+      gateProbe({
+        cmd: 'node',
+        args: ['scripts/validate-variant-css.js'],
+        success: 'caught the new .statusPill class',
+        breakIt: () =>
+          mutateFile(
+            'packages/design-system/src/components/Meter/Meter.module.css',
+            (src) => src + '\n.statusPill { color: red; }\n'
+          ),
+      }),
+  },
+
+  {
     gate: 'validate:registry-stories',
     why: 'a registry row that lists a story the files do not have must be caught (#421)',
     run: () =>
