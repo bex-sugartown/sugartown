@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en" data-theme="light-pink-moon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ST-424 vspec: Chip placements and the Storybook story rulebook</title>
+<link rel="stylesheet" href="../../apps/web/src/design-system/styles/tokens.css">
+<link rel="stylesheet" href="../../apps/web/src/design-system/styles/theme.pink-moon.css">
+<link rel="stylesheet" href="../conventions/doc-base.css">
+<style>
+:root{--doc-max-width:1000px;--doc-line-height:1.5;--doc-h1-gap:var(--st-space-1);--doc-p-gap:var(--st-space-2)}
+h2{font-size:var(--st-font-size-xl);margin:var(--st-space-8) 0 var(--st-space-2);padding-top:var(--st-space-5);border-top:1px solid var(--st-color-rule-accent)}
+.vspecNote{background:var(--st-color-bg-surface);border:1px solid var(--st-color-border-strong);padding:var(--st-space-3) var(--st-space-4);margin:var(--st-space-4) 0;font-size:var(--st-font-size-sm)}
+.vspecTag{display:inline-block;font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs);font-weight:var(--st-font-weight-bold);padding:var(--st-space-half) var(--st-space-2);border:1px solid var(--st-color-border-strong)}
+.vspecTagAfter{border-color:var(--st-color-brand-primary);color:var(--st-color-text-brand)}
+.vspecPair{display:grid;grid-template-columns:1fr;gap:var(--st-space-4)}
+.vspecFrame{border:1px solid var(--st-color-border-default);background:var(--st-color-bg-surface);padding:var(--st-space-3);font-size:var(--st-font-size-sm)}
+.vspecFrame img{max-width:100%;height:auto}
+.vspecCaption{font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs);color:var(--st-color-text-muted);margin-top:var(--st-space-2)}
+.vspecPass,.vspecFail{font-weight:var(--st-font-weight-bold);padding:0 var(--st-space-2);border:2px solid var(--st-color-border-strong)}.vspecPass{border-color:var(--st-posture-strong)}.vspecFail{border-color:var(--st-color-error)}
+.vspecChecklist{list-style:none;padding:0;margin:var(--st-space-2) 0}
+.vspecChecklist li{padding:var(--st-space-1) 0}
+.vspecRow{display:grid;grid-template-columns:200px 1fr;gap:var(--st-space-3);align-items:center;padding:var(--st-space-2) 0;border-bottom:1px solid var(--st-color-rule-accent)}
+.vspecRow > div:last-child{display:flex;flex-wrap:wrap;gap:var(--st-space-2);align-items:center}
+@media (max-width:768px){.vspecRow{grid-template-columns:1fr}}
+pre{overflow:auto;font-size:var(--st-font-size-xs);border:1px solid var(--st-color-border-default);padding:var(--st-space-3);background:var(--st-color-bg-surface)}
+/* Chip as the DS builds it (Chip.module.css). Only the lines marked NEW differ from the shipped file. */
+.chip{display:inline-flex;align-items:center;gap:5px;min-height:28px;box-sizing:border-box;font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs);font-weight:400;line-height:1;padding:0.45em 0.75em;border-radius:var(--st-radius-tag);background:var(--st-chip-bg);border:1px solid var(--st-chip-border);color:var(--st-chip-fg);text-decoration:none}
+.variantStatus{font-weight:700;text-transform:uppercase;letter-spacing:0.06em}
+.variantTag{font-weight:400;text-transform:none;letter-spacing:0;background:var(--st-chip-tag-bg)}
+.interactive{cursor:pointer;border-color:var(--st-color-text-default)}
+.active{background:var(--st-color-text-default);border-color:var(--st-color-text-default);color:var(--st-color-bg-canvas)}
+.dot{display:inline-block;width:var(--st-chip-dot-size);height:var(--st-chip-dot-size);border-radius:50%;flex-shrink:0;background:var(--chip-dot,var(--st-color-accent))}
+/* BEFORE rule: .dotColor forced font-size 10.5px, weight 600, spacing 0.08em, which is why dotted chips read smaller than undotted ones.
+   NEW: those three lines are deleted. NEW: a one-pixel ring on a colour dot, so a charcoal dot shows on a dark chip. */
+.colorDot .dot{box-shadow:0 0 0 1px var(--st-color-border-strong)}
+</style>
+</head>
+<body>
+<main>
+<button class="docThemeToggle" id="themeToggle" aria-pressed="false">Switch to dark view</button>
+<h1>ST-424 · Chip placements and the Storybook story rulebook</h1>
+<p>Issue #424. Phase 0 visual spec. Class names are the production names; no new class is added. Values are tokens unless marked.</p>
+<div class="vspecNote"><strong>Status:</strong> awaiting Bex sign-off. Nothing in <code>apps/web/src/</code>, <code>packages/design-system/</code> or <code>.claude/rules/</code> changes until the Phase 0 boxes are ticked. Open decisions are in section 9.</div>
+
+<h2>1. Interactive prototype</h2>
+<p>The <code>/glossary</code> Categories filter as it would look after the fix, in both themes (use the toggle). The chips toggle on click. Row 1: the categories as selectable Tags, each with a colour dot (a neutral dot where the category has no colour). Row 2: project tags, the same Tag with a dot.</p>
+<div class="vspecFrame" id="prototype">
+  <div class="vspecRow" data-cell="glossary-filter"><div>Categories filter<br><span class="vspecCaption">tag, button, aria-pressed, color</span></div>
+    <div id="filterRow">
+      <button type="button" class="chip variantTag interactive active" aria-pressed="true">All</button>
+      <button type="button" class="chip variantTag interactive colorDot" aria-pressed="false" style="--chip-dot:#b91c68"><span class="dot" aria-hidden="true"></span>AI</button>
+      <button type="button" class="chip variantTag interactive colorDot" aria-pressed="false" style="--chip-dot:#D1FF1D"><span class="dot" aria-hidden="true"></span>Bextionary</button>
+      <button type="button" class="chip variantTag interactive colorDot" aria-pressed="false" style="--chip-dot:var(--st-color-text-muted)"><span class="dot" aria-hidden="true"></span>Career Engineering</button>
+      <button type="button" class="chip variantTag interactive colorDot" aria-pressed="false" style="--chip-dot:#0066CC"><span class="dot" aria-hidden="true"></span>Content Architecture</button>
+      <button type="button" class="chip variantTag interactive colorDot" aria-pressed="false" style="--chip-dot:#1e1e1e"><span class="dot" aria-hidden="true"></span>Governance</button>
+      <button type="button" class="chip variantTag interactive colorDot" aria-pressed="false" style="--chip-dot:var(--st-color-text-muted)"><span class="dot" aria-hidden="true"></span>Product &amp; Platform Strategy</button>
+      <button type="button" class="chip variantTag interactive colorDot" aria-pressed="false" style="--chip-dot:#2BD4AA"><span class="dot" aria-hidden="true"></span>Project Management</button>
+    </div></div>
+  <div class="vspecRow" data-cell="project-tag"><div>Project tag, with dot<br><span class="vspecCaption">tag, link, color (section 9, decision 4)</span></div>
+    <div><a class="chip variantTag interactive colorDot" href="#prototype" style="--chip-dot:#ff247d"><span class="dot" aria-hidden="true"></span>Pink Moon</a><a class="chip variantTag interactive colorDot" href="#prototype" style="--chip-dot:#1e1e1e"><span class="dot" aria-hidden="true"></span>Mini-repo</a></div></div>
+  <div class="vspecRow" data-cell="badge"><div>Badge<br><span class="vspecCaption">badge, static: color, dotStyle solid (default), dotStyle outline, no color</span></div>
+    <div><span class="chip variantStatus colorDot" style="--chip-dot:var(--st-color-pink)"><span class="dot" aria-hidden="true"></span>Pink</span><span class="chip variantStatus colorDot" style="--chip-dot:var(--st-color-pink)"><span class="dot" style="background:transparent;box-shadow:none;width:5px;height:5px;box-sizing:content-box;border:1.5px solid var(--st-color-pink)" aria-hidden="true"></span>Pink, outline</span><span class="chip variantStatus colorDot" style="--chip-dot:var(--st-color-seafoam)"><span class="dot" aria-hidden="true"></span>Seafoam</span><span class="chip variantStatus">No color</span></div></div>
+  <div class="vspecRow" data-cell="icon-tag"><div>Tag with icon<br><span class="vspecCaption">tag, button, <code>icon</code> with <code>iconPosition</code> start or end</span></div>
+    <div><button type="button" class="chip variantTag interactive" aria-expanded="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="11" y2="18"/></svg>Contents</button><button type="button" class="chip variantTag interactive" aria-expanded="false"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="20" y2="12"/><line x1="12" y1="18" x2="20" y2="18"/></svg>Filters</button></div></div>
+</div>
+
+<h2>2. Before and after</h2>
+<div class="vspecPair">
+  <div class="vspecFrame"><span class="vspecTag">BEFORE</span> light
+    <figure style="margin:var(--st-space-2) 0 0"><img src="ST-424-before-live-2026-12-20-glossary-light.webp" alt="Live glossary Categories filter in light mode: Career Engineering and Product and Platform Strategy render larger and without a dot"><figcaption class="vspecCaption">Captured 2026-12-20 · https://sugartown.io/glossary</figcaption></figure></div>
+  <div class="vspecFrame"><span class="vspecTag">BEFORE</span> dark
+    <figure style="margin:var(--st-space-2) 0 0"><img src="ST-424-before-live-2026-12-20-glossary-dark.webp" alt="Live glossary Categories filter in dark mode: the Governance dot is not visible"><figcaption class="vspecCaption">Captured 2026-12-20 · https://sugartown.io/glossary, theme set to dark-pink-moon</figcaption></figure></div>
+  <div class="vspecFrame"><span class="vspecTag vspecTagAfter">AFTER</span><p style="margin-top:var(--st-space-2)">Section 1, row 1, in both themes.</p><div class="vspecCaption">Source: section 1</div></div>
+</div>
+
+<h2>3. Behaviour annotations</h2>
+<p>Not applicable: the change touches chips, which are not a nav surface, sidebar or anchor-bearing surface. Chip behaviour (hover, focus, selected) is unchanged and belongs to ST-251 and ST-361.</p>
+
+<h2>4. Contrast, measured</h2>
+<p>Measured 2026-12-20 with the script in <code>docs/conventions/vspec-rules.md</code> §Contrast, run in the browser on this served file. Dark chip surface composited over white, as the rules require.</p>
+<table>
+<tr><th>Pair (non-text, needs 3:1)</th><th>Light ratio</th><th>Dark ratio</th><th>Verdict</th></tr>
+<tr><td>Governance dot <code>#1e1e1e</code> against chip surface, no ring (today)</td><td>15.97</td><td>1.04</td><td><span class="vspecFail">Fail in dark</span></td></tr>
+<tr><td>Ring (<code>--st-color-border-strong</code>) against chip surface</td><td>7.49</td><td>3.18</td><td><span class="vspecPass">Pass</span></td></tr>
+<tr><td>Fallback dot (<code>--st-color-text-muted</code>) against chip surface</td><td>5.01</td><td>6.28</td><td><span class="vspecPass">Pass</span></td></tr>
+</table>
+<p><strong>Command:</strong> the §Contrast script in the browser console, with <code>pairs</code> set to the three rows. Measured values are typed into the table.</p>
+
+<h2>5. Class naming table</h2>
+<table>
+<tr><th>Class</th><th>Closest existing pattern</th><th>Decision</th></tr>
+<tr><td>No new class; one class retires</td><td><code>.dotColor</code>, <code>.variantFilter</code>, <code>.variantTag</code> in <code>Chip.module.css</code></td><td>Delete <code>.variantFilter</code> and the <code>filter</code> variant. Rename <code>.dotColor</code> to <code>.colorDot</code> (the existing Badge class) and merge the two. Delete <code>font-size</code>, <code>font-weight</code>, <code>letter-spacing</code> and <code>text-transform</code> (the face comes from the variant). Edit <code>.dotColor .dot</code>: add the one-pixel ring. Nothing renamed.</td></tr>
+</table>
+
+<h2>6. Component choice audit</h2>
+<table>
+<tr><th>Candidate</th><th>Fit</th></tr>
+<tr><td><code>Chip</code></td><td>Covers all 39 production placements and every fix here. Extend by correcting its CSS, retiring the <code>filter</code> variant, and passing <code>variant</code> where a call site omits it.</td></tr>
+<tr><td><code>SegmentedControl</code></td><td>Not a fit: it is one control with exclusive options. Its rebuild on Chip is #425.</td></tr>
+<tr><td><code>IconButton</code></td><td>Not a fit: icon-only.</td></tr>
+</table>
+<p>No new component. DS API changes: <code>icon</code> and <code>iconPosition</code> are added, the <code>filter</code> variant is removed (two call sites), <code>dotColor</code> and <code>status</code> are folded into <code>color</code>, which Tag now accepts, and <code>dotStyle</code> is added (about twelve call sites plus stories: the eight <code>dotColor</code> ones, <code>DraftBadge:21</code>, <code>SchemaERD:147</code>, and both <code>Card.tsx</code> badges).</p>
+
+<h2>7. Token list</h2>
+<table>
+<tr><th>Role</th><th>Tokens</th></tr>
+<tr><td>Dot ring</td><td><code>--st-color-border-strong</code></td></tr>
+<tr><td>Fallback dot for a category with no colour</td><td><code>--st-color-text-muted</code></td></tr>
+<tr><td>Chip surface, border, text</td><td><code>--st-chip-bg</code>, <code>--st-chip-tag-bg</code>, <code>--st-chip-border</code>, <code>--st-chip-fg</code></td></tr>
+<tr><td>Dot size</td><td><code>--st-chip-dot-size</code> (6px, unchanged)</td></tr>
+</table>
+
+<h2>8. Governance checks</h2>
+<table>
+<tr><th>Check</th><th>Applies</th><th>Evidence</th></tr>
+<tr><td>Phase 0 trigger (unreviewed visual format)</td><td>Yes: filter and dot chips change face, a dot gains a ring</td><td>Sections 1, 2</td></tr>
+<tr><td>Nav annotations (six)</td><td>No</td><td>Section 3</td></tr>
+<tr><td>Interactive prototype</td><td>Yes: filter toggles</td><td>Section 1, script at the foot</td></tr>
+<tr><td>CSS class reuse audit</td><td>Yes, no new class</td><td>Section 5</td></tr>
+<tr><td>Component choice audit</td><td>Yes</td><td>Section 6</td></tr>
+<tr><td>Content Write Gate</td><td>No Sanity write is in scope. Setting <code>colorHex</code> on the two categories is a follow-up (decision 5)</td><td>n/a</td></tr>
+<tr><td>Rule-file write gate</td><td>Yes: <code>.claude/rules/storybook.md</code></td><td>Section 10 shows the exact diff, made from a scratchpad copy</td></tr>
+<tr><td>Diagram red-pen gate</td><td>No diagram</td><td>n/a</td></tr>
+</table>
+
+<h2>9. Decisions answered</h2>
+<ol>
+
+<li><strong>Badge is static only; Tag is anything selectable (2026-12-20, Bex):</strong> answered. A Badge is a chip outline with capitals, with or without a dot: status, colour, media label. A link or button, with or without a dot or icon, is a Tag.</li>
+<li><strong>Colour dot is a Tag modifier (2026-12-20, Bex):</strong> answered. Any selectable Tag that needs colour differentiation takes a dot: project tags, <code>FilterStrip</code> filters, glossary categories. <code>variant="filter"</code> retires; its two call sites become <code>variant="tag"</code>. Cost: filter chips lose the uppercase bold face and read as Tags.</li>
+<li><strong>One <code>color</code> prop, rendered as a dot, and a dot style (2026-12-20, Bex):</strong> answered. <code>color</code> takes a real colour (the presets <code>pink</code>, <code>seafoam</code>, <code>lime</code>, <code>violet</code>, <code>amber</code>, <code>grey</code>, or a CSS colour), works on Tag and Badge, and a dot renders whenever it is set. A second prop, <code>dotStyle</code>, takes <code>solid</code> (the default, so an omitted value gives the expected dot) or <code>outline</code> (the hollow ring), and applies to any colour. Both styles have an 8px outer diameter: the solid dot is 6px plus its 1px ring, the outline dot is 5px plus a 1.5px border on each side, with no extra ring. <code>dotColor</code>, <code>status</code> and the <code>filter</code> variant retire. The six status words are not colours and go: today all six map to the same pink (<code>tokens.css:582-588</code>), and only <code>draft</code> differs, as a ring. Cost: a DS API change, three props removed, <code>color</code> widened from Badge-only, <code>dotStyle</code> added. The <code>Card</code> status badges pick the colour and style in <code>Card.tsx</code>, so the word-to-dot mapping lives with the caller.</li>
+<li><strong>Dot-tag face:</strong> answered by the two above. Project, filter and category dot tags all use the Tag face, because <code>.dotColor</code> stops overriding it. <code>FilterStrip</code> keeps its dots (2026-12-20, Bex).</li>
+<li><strong>Category with no colour (Career Engineering, Product &amp; Platform Strategy):</strong> OPEN, drawn. A neutral colour (<code>--st-color-text-muted</code>) passed as <code>color</code> when the category has none, so every category chip has a dot. With no colour passed there is no dot. Alternative: no dot. Setting a real colour in Sanity is a content write and a separate follow-up.</li>
+<li><strong>An icon is a Tag modifier, leading or trailing (2026-12-20, Bex):</strong> answered. There is no separate menu chip. The two drawer triggers (Contents, Filters) are selectable Tags with a leading icon.  They show in the Tag story as a worked example.</li>
+<li><strong>SchemaERD kind chips:</strong> OPEN. Drawn: <code>variant="badge"</code>, static, with the <code>className</code> colouring removed. Needs a read of its two CSS classes in Phase 1; if they carry something Chip cannot, the item returns here.</li>
+<li><strong>DraftBadge is a Badge with a pink dot, not a component (2026-12-20, Bex):</strong> answered. Its call becomes <code>color="pink" dotStyle="outline"</code>. The wrapper keeps only its preview-mode condition. <code>draft</code> is not a colour and is not a name.</li>
+<li><strong>Icon is a prop with a position (2026-12-20, Bex):</strong> answered, add them. <code>icon</code> takes a React node, and <code>iconPosition</code> takes <code>start</code> (default) or <code>end</code>. The chip sizes the icon to its text and sets the gap, so call sites stop hand-writing an <code>svg</code> child. <code>ContentsStrip</code> and the archive Filters trigger pass their icons through it. Children keep working for a count or other content. The design-system package already depends on <code>lucide-react</code> (<code>package.json</code>, used by <code>Accordion</code>), so the prop takes any node and the stories use lucide icons.</li>
+<li><strong>Story ids change</strong> (<code>Selectable</code>, <code>FluidInverse</code>, <code>BadgeWithDot</code> retire), so Chromatic shows the Chip stories as new. Accepted: one story per variant, #353. Chromatic runs at <code>/st-ship</code>.</li>
+</ol>
+
+<h2>10. Change-specific sections</h2>
+<h3>10a. The three glossary defects, and why</h3>
+<table>
+<tr><th>What Bex saw</th><th>Cause</th><th>Evidence</th></tr>
+<tr><td>Two chips are larger</td><td><code>.dotColor</code> in <code>Chip.module.css</code> sets 10.5px, weight 600, spacing 0.08em. A chip with no <code>dotColor</code> uses the variant face, 12px, 700, 0.06em.</td><td>Computed styles on https://sugartown.io/glossary, 2026-12-20: dotted 10.5px/600, undotted 12px/700; same classes otherwise</td></tr>
+<tr><td>Two chips have no dot</td><td>Their categories have no <code>colorHex</code>, so the page passes no <code>dotColor</code>.</td><td>GROQ on <code>category</code>, 2026-12-20: Career Engineering, Product &amp; Platform Strategy, Sugartown Notes, Visualization, Ways of Working have a null hex; only the first two have terms</td></tr>
+<tr><td>Charcoal dot invisible in dark</td><td>Governance's hex is <code>#1e1e1e</code>, painted on a dark chip.</td><td>Same GROQ; dot computed colour <code>rgb(30, 30, 30)</code> in dark-pink-moon</td></tr>
+</table>
+
+<h3>10b. Placement audit: 39 production placements in 20 files</h3>
+<p>Generated by a scan of every <code>&lt;Chip</code> in <code>apps/*</code> and <code>packages/*</code> (58 more are in stories), 2026-12-20. The last column is what Phase 1 does to that placement. Types follow the target tree: Tag or Badge, then Static or Selectable.</p>
+<table>
+<tr><th>Where (file:line, under apps/web/src unless marked DS)</th><th>Today</th><th>Type</th><th>Verdict</th><th>Change in Phase 1</th></tr>
+<tr><td>CardBuilderSection:209, 221</td><td>tag, link</td><td>Tag · Selectable</td><td>Match</td><td>None</td></tr>
+<tr><td>Card.tsx:339, 358 (DS)</td><td>tag, link</td><td>Tag · Selectable</td><td>Match</td><td>None</td></tr>
+<tr><td>Footer:134</td><td>tag, link</td><td>Tag · Selectable</td><td>Match</td><td>None</td></tr>
+<tr><td>MetadataCard:260, 279, 323, 342</td><td>tag, link</td><td>Tag · Selectable</td><td>Match</td><td>None</td></tr>
+<tr><td>MetadataCard:299 (projects)</td><td>tag, link, <code>dotColor</code></td><td>Tag · Selectable, with dot</td><td>Drift: dot face is 10.5px uppercase, not the tag face</td><td>Face becomes the Tag face (normal case, regular); dot gains the ring</td></tr>
+<tr><td>GlossaryTermPage:87, 102, 117, 132 · PersonProfilePage:197</td><td>tag, link</td><td>Tag · Selectable</td><td>Match</td><td>None</td></tr>
+<tr><td>GlossaryTermChip:75</td><td>tag, button</td><td>Tag · Selectable</td><td>Match</td><td>None</td></tr>
+<tr><td>ContentsStrip:39 · ArchivePage:383</td><td>no variant, button, icon as a child</td><td>Tag · Selectable, with icon</td><td>Drift: no <code>variant</code></td><td>Add <code>variant="tag"</code>; the <code>svg</code> child becomes <code>icon</code>, <code>iconPosition="start"</code></td></tr>
+<tr><td>Tile:77 · GlossaryArchivePage:168 · GlossaryTermPage:51, 208</td><td>tag, static</td><td>Tag · Static</td><td>Match</td><td>None</td></tr>
+<tr><td>TablesDevPage:52 · GovernancePage:118 (projects)</td><td>no variant, static, <code>dotColor</code></td><td>Tag · Static, with dot</td><td>Drift: no <code>variant</code>, dot face as above</td><td>Add <code>variant="tag"</code>; face becomes the Tag face; dot gains the ring</td></tr>
+<tr><td>SchemaERD:237, 280 (entity kind)</td><td>no variant, static, <code>className</code> sets the colour</td><td>Badge · Static</td><td>Drift: restyles the primitive through <code>className</code></td><td><code>variant="badge"</code>, remove the <code>className</code> colouring (decision 7)</td></tr>
+<tr><td>DraftBadge:21</td><td>badge, <code>status="draft"</code>, in a wrapper that only decides when to show it</td><td>Badge · Static, hollow pink dot</td><td>Drift: <code>status</code> retires</td><td><code>color="pink" dotStyle="outline"</code>. The wrapper is a call site, not a component: it keeps its preview-mode condition and nothing else (decision 8)</td></tr>
+<tr><td>SchemaERD:147 · Card.tsx:273, 286 (DS)</td><td>badge, <code>status</code></td><td>Badge · Static, status dot</td><td>Drift: <code>status</code> retires</td><td><code>status="x"</code> becomes <code>color="pink"</code>, with <code>dotStyle="outline"</code> when x is <code>draft</code></td></tr>
+<tr><td>CwvSnapshot:111 · SitemapPage:131 · TablesDevPage:101 · GovernancePage:38 · TrustReportSection:51</td><td>badge, <code>color</code> or spread props</td><td>Badge · Static, colour dot</td><td>Match</td><td>None</td></tr>
+<tr><td>MediaLabel:52 (DS)</td><td>badge, <code>tone="inverse"</code>, <code>size="fluid"</code></td><td>Badge · Inverse, fluid</td><td>Match</td><td>None</td></tr>
+<tr><td>FilterStrip:39</td><td>filter, button, optional dot</td><td>Tag · Selectable, with dot</td><td>Drift: <code>variant="filter"</code> retires, becomes <code>variant="tag"</code></td><td><code>variant="filter"</code> becomes <code>variant="tag"</code>; keeps its dot; face becomes the Tag face; dot gains the ring</td></tr>
+<tr><td>GlossaryArchivePage:110, 118 (categories)</td><td>filter, button, <code>dotColor</code> when the category has a hex</td><td>Tag · Selectable, with dot</td><td>Drift: <code>variant="filter"</code> retires; three defects, section 10a</td><td><code>variant="filter"</code> becomes <code>variant="tag"</code>; face becomes the Tag face; every category gets a dot, neutral where there is no colour (decision 5); dot gains the ring</td></tr>
+</table>
+<p>Totals: 13 Drift placements in 9 files, plus 3 project dot tags whose face changes (decision 4). The other 23 are Match.</p>
+
+<h3>10c. Story tree, target</h3>
+<table>
+<tr><th>Sidebar entry</th><th>Sections inside it</th><th>Today</th></tr>
+<tr><td>Docs</td><td>Props table, Controls</td><td>Docs</td></tr>
+<tr><td>Tag</td><td>Static · Selectable (link, button, selected) · With colour dot · With icon, leading or trailing. The drawer triggers (Contents, Filters) appear as visuals in the icon section</td><td>Tag, Selectable</td></tr>
+<tr><td>Badge</td><td>Static only: colour dot (every colour) · outline dot · no dot · Inverse, fluid (media label)</td><td>Badge, BadgeWithDot, FluidInverse</td></tr>
+<tr><td>Snapshot (Chromatic)</td><td>One row per section above, no duplicates; sizes first</td><td>Snapshot</td></tr>
+<tr><td>Guidelines</td><td>Usage doc</td><td>Guidelines</td></tr>
+</table>
+<p>Snapshot rows today: Sizes · Rule-dot tag · At rest · Rule-dot badge · Release kinds and dot colours · Project chips. Target rows: Sizes · Tag static · Tag selectable · Tag with icon · Tag with colour dot, all colours plus the neutral fallback · Badge colour dots, every colour, solid and outline, and no dot · Badge inverse, fluid. The project-chip row goes; its case is the Tag with colour dot row.</p>
+
+<h3>10c-2. Icons in Storybook</h3>
+<p>The Contents and Filters triggers draw their icons by hand as inline <code>svg</code> (<code>ContentsStrip.jsx:42-46</code>, <code>ArchivePage.jsx:390-394</code>), so they are in no icon list. The change: both become lucide icons passed through the Chip <code>icon</code> prop, and <code>Foundations/Icons</code> lists every icon production code uses.</p>
+<table>
+<tr><th>Item</th><th>Drawn</th></tr>
+<tr><td>Contents icon</td><td><code>AlignLeft</code> (three left-aligned lines of decreasing length, the nearest lucide match to today's drawing)</td></tr>
+<tr><td>Filters icon</td><td><code>ListFilter</code> (the standard filter glyph). Today's right-aligned lines have no lucide equivalent, so this one changes shape slightly.</td></tr>
+<tr><td>Icons story</td><td>Add both, marked ★ deployed. Re-check the deployed list against production imports: a grep of <code>from 'lucide-react'</code> in <code>apps/web/src</code> and <code>packages/design-system/src</code> (2026-12-20) finds <code>Menu</code>, <code>Maximize2</code>, <code>Check</code>, <code>X</code>, <code>Plus</code>, <code>ArrowRight</code> among the imports; the story's deployed list does not mark all of them. Phase 2 corrects it from that grep.</td></tr>
+<tr><td>Other inline <code>svg</code> icons</td><td>Seven more files draw an <code>svg</code> by hand (<code>ViewToggle</code>, <code>DrawerNav</code>, <code>Drawer</code>, <code>SocialLink</code>, <code>KnowledgeGraph</code>, <code>PersonProfilePage</code>, <code>ScoreRing</code>). Out of scope for #424; some are data graphics, not icons. Listed so the follow-up is not lost.</td></tr>
+</table>
+<p>OPEN, drawn: the two lucide choices above. Alternative: keep today's hand-drawn shapes as two named custom icons in the Icons story.</p>
+
+<h3>10d. Rule diff, <code>.claude/rules/storybook.md</code></h3>
+<p>Exact diff, made from a scratchpad copy (also at <code>docs/drafts/ST-424/ST-424-storybook-rulebook.diff</code>). Applied in Phase 3 only, after this sign-off and a second approval of the diff itself.</p>
+<pre>--- .claude/rules/storybook.md	2026-12-19 11:37:54
++++ .claude/rules/storybook.md (proposed)	2026-12-20 04:22:50
+@@ -24,6 +24,39 @@
+ 
+ There is no `Legacy/` category. Delete a deprecated component or file it under its job. (#400, #413)
+ 
++## Story pages: what each one shows
++
++**A story page shows one variant of a component, or one state of it. It never shows an implementation.** An implementation is a place the component is used: the project chips on MetadataCard, the category filter on `/glossary`. Those are shown by the consuming component&#x27;s own stories. (ST-424: Chip&#x27;s entries followed the file&#x27;s history and mixed variants, modifiers and a project-chip row.)
++
++**The sidebar entries under a component are, in this order:**
++
++| Entry | Shows |
++|---|---|
++| Docs | the autodocs page: props table and Controls |
++| one entry per variant | that variant in every state it has (for Chip: `Tag`, `Badge`) |
++| Snapshot (Chromatic) | every variant and state once, one row per story case |
++| Guidelines | the usage doc |
++
++**A variant changes what the component is** (Chip `tag` and `badge`). **A state or modifier changes how one variant looks** (static or selectable, selected, inverse, colour dot). A state or modifier is a labelled section inside its variant&#x27;s story, never its own sidebar entry.
++
++**A new variant gets a new story. A new state or modifier gets a new section in an existing story.** Add the section to the variant&#x27;s story, then to the Snapshot (below).
++
++### Story subtitles
++
++**A story&#x27;s subtitle, the doc comment above its export, is one sentence that starts with the variant or state it shows.** Write &quot;Badge, static and selectable: ...&quot; and not &quot;Used for the project chips&quot;. It names props and looks, never a page or a consumer. Check the subtitle against the story after any rename.
++
++### Snapshot parity
++
++**The Snapshot (Chromatic) story has one row per story case, labelled with the story&#x27;s own words, and no case appears twice under two labels.** Add the row in the same commit as the case. A row with no story, or a story with no row, is a defect. Before closing a story change, list the row labels and the story sections side by side and confirm they match.
++
++### Adding a component or variant
++
++1. List the component&#x27;s variants (props that change what it is) and the states each has. Write them in the epic doc or the commit message before any story file changes.
++2. Create one story per variant. Put each state or modifier in it as a labelled section.
++3. Write each story&#x27;s subtitle.
++4. Add the Snapshot (Chromatic) story with one row per case, in the same order as the stories.
++5. Update the registry row (`docs/conventions/component-registry.md`) and run `pnpm validate:snapshots`, `pnpm validate:story-titles` and `pnpm validate:registry-stories`.
++
+ ## DS Documentation Authoring — Pre-Authoring Gates (blocking)
+ 
+ Full rules and rationale: `docs/conventions/usage-doc-style-guide.md`.
+</pre>
+
+<h2>11. Phase 0 checklist</h2>
+<ul class="vspecChecklist">
+<li>[x] vspec reviewed</li>
+<li>[x] class table approved</li>
+<li>[x] component choice audit approved</li>
+<li>[x] open decisions answered</li>
+</ul>
+</main>
+<script src="../conventions/doc-theme-toggle.js"></script>
+<script>
+document.querySelectorAll('#filterRow button').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('#filterRow button').forEach(function(o){var on=o===b;o.classList.toggle('active',on);o.setAttribute('aria-pressed',on)});
+})});
+</script>
+</body>
+</html>
