@@ -1,6 +1,6 @@
 # Chip
 
-One component, four jobs. A chip's job decides its `variant`, its element and how it rests, so a reader can tell a static label from a control without hovering.
+One component, two variants. A chip's job decides its `variant`, its element and how it rests, so a reader can tell a static label from a control without hovering.
 
 Rules follow two sources, both read 2026-12-14. Where they disagree, Pink Moon follows Friedman. Decisions and the full comparison are in `docs/shipped/ST-361-chip-badge-and-tag-audit.md`.
 
@@ -9,18 +9,20 @@ Rules follow two sources, both read 2026-12-14. Where they disagree, Pink Moon f
 
 Glossary: [Badge](/glossary/badge), [Chip](/glossary/chip), [Tag](/glossary/tag).
 
-## The four jobs
+## Tag and Badge
+
+A **Tag** is anything selectable, or a plain label. A **Badge** is always static. Static and interactive look different at rest.
 
 | Job | `variant` | Element | At rest | Selected | Semantics |
 |---|---|---|---|---|---|
-| Status badge | `badge` | `<span>` | Uppercase bold, status dot plus word, hairline border | none | No role. The word carries the meaning; the dot is `aria-hidden`. |
-| Display tag (a label, an abbreviation, a data value) | `tag`, no `href` | `<span>` | Neutral mono, hairline border | none | No role. |
-| Link tag | `tag` + `href` | `<a>` | Neutral mono, **text-colour border** (the resting cue) | n/a | Link. |
-| Filter chip | `filter` + `onClick` | `<button>` | Uppercase mono, optional dot, **text-colour border** | solid fill (`isActive`) | `aria-pressed`. |
+| Badge | `badge` | `<span>` | Uppercase bold, hairline border, optional colour dot | none | No role. The word carries the meaning; the dot is `aria-hidden`. |
+| Tag, static | `tag`, no `href` or `onClick` | `<span>` | Neutral mono, hairline border | none | No role. |
+| Tag, link | `tag` + `href` | `<a>` | Neutral mono, **text-colour border** (the resting cue) | n/a | Link. |
+| Tag, button | `tag` + `onClick` | `<button>` | Neutral mono, **text-colour border** | solid fill (`isActive`) | `aria-pressed`, or `aria-expanded` for a drawer trigger. |
 
-A menu chip (opens a drawer or menu) is a default chip, no `variant`, with `onClick` and `aria-expanded`. It carries the same resting cue.
+Modifiers on a Tag or Badge: a colour dot (`color`, `dotStyle`) and an icon (`icon`, `iconPosition`).
 
-**A badge cannot be interactive.** `href` and `onClick` on `variant="badge"` are a TypeScript error. A control that carries a status dot is a filter chip.
+**A badge cannot be interactive.** `href` and `onClick` on `variant="badge"` are a TypeScript error. A control that needs a dot is a Tag with `color`.
 
 **The resting cue is the one thing that tells an interactive chip from a static one.** Hover, pressed, selected and focus are the ST-251 interaction contract (`docs/shipped/ST-251-ds-interaction-state-contract.md`) and do not change.
 
@@ -28,20 +30,23 @@ A menu chip (opens a drawer or menu) is a default chip, no `variant`, with `onCl
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `variant` | `'badge' \| 'tag' \| 'filter'` | none | The job. Omit for the default chip (menu chips). |
+| `variant` | `'badge' \| 'tag'` | none | The job. Omit for the plain neutral chip; pass `tag` for a new one. |
 | `label` | `string` | none | Visible text. `children` wins when both are set. |
-| `children` | `ReactNode` | none | Takes precedence over `label`. Use for an icon or a count beside the text (ST-228). |
+| `children` | `ReactNode` | none | Takes precedence over `label`. |
 | `href` | `string` | none | Renders `<a>` through the DS link seam. Not allowed on `variant="badge"`. |
 | `onClick` | `() => void` | none | Renders `<button>`. Not allowed on `variant="badge"`. |
 | `isActive` | `boolean` | `false` | Selected: solid fill, canvas-coloured label. Sets `aria-pressed` on a button. |
 | `aria-expanded` | `boolean` | none | For a chip that opens a drawer or menu. Reported in place of `aria-pressed`. |
-| `status` | `ChipStatus` | none | Dot colour for `variant="badge"`. |
-| `color` | `'pink' \| 'seafoam' \| 'lime' \| 'violet' \| 'amber' \| 'grey'` | none | Dot colour. `variant="badge"` only; any other chip is neutral and a type error if it passes `color`. |
-| `dotColor` | `string` | none | Hex for the leading dot (a project colour). |
+| `color` | preset name or CSS colour | none | Renders a dot in this colour. Presets: `pink`, `seafoam`, `lime`, `violet`, `amber`, `grey`. No `color`, no dot. |
+| `dotStyle` | `'solid' \| 'outline'` | `'solid'` | `outline` draws the dot as a hollow ring. Both are 8px across. |
+| `icon` | `ReactNode` | none | An icon beside the label, sized to the text. Pass a lucide icon. |
+| `iconPosition` | `'start' \| 'end'` | `'start'` | Which side of the label the icon sits on. |
 | `size` | `'sm' \| 'md' \| 'fluid'` | `'md'` | `fluid` sizes type from the container (ST-181, MediaLabel). |
 | `tone` | `'inverse'` | none | Dark fill for a chip over an image. |
 | `className` | `string` | none | Layout overrides only. |
 | `aria-label` | `string` | none | Accessible name when the visible text is not enough. |
+
+Removed in ST-424: `variant="filter"`, `status`, `dotColor`.
 
 ## Touch targets and spacing
 
@@ -67,25 +72,29 @@ Not built. FilterBar's options are native checkboxes and no active-filter chips 
 | `--st-focus-ring`, `--st-focus-ring-offset` | Focus ring |
 | `--st-chip-tag-bg`, `--st-chip-fg`, `--st-chip-bg` | Chassis |
 | `--st-chip-inverse-bg`, `--st-chip-inverse-fg` | `tone="inverse"` |
-| `--st-chip-dot-size`, `--st-chip-dot-*` | Status dot |
+| `--st-chip-dot-size` | Dot size |
+| `--st-color-border-strong` | Ring around a solid colour dot |
 
 ## Examples
 
 ```tsx
-// Status badge (static)
-<Chip variant="badge" status="evergreen" label="Evergreen" />
+// Badge, static, with a colour dot
+<Chip variant="badge" color="pink" label="Evergreen" />
 
-// Display tag
+// Badge, hollow dot
+<Chip variant="badge" color="pink" dotStyle="outline" label="Draft" />
+
+// Static tag
 <Chip variant="tag" label="A11Y" />
 
 // Link tag
 <Chip variant="tag" label="Design systems" href="/tags/design-systems" />
 
-// Filter chip (toggle)
-<Chip variant="filter" label="Governance" dotColor="#2bd4aa" onClick={toggle} isActive={selected} />
+// Toggle tag with a colour dot
+<Chip variant="tag" label="Governance" color="#2bd4aa" onClick={toggle} isActive={selected} />
 
-// Menu chip
-<Chip onClick={open} aria-expanded={isOpen} aria-label="Open filters">Filters</Chip>
+// Drawer trigger: a tag with an icon
+<Chip variant="tag" icon={<ListFilter />} onClick={open} aria-expanded={isOpen}>Filters</Chip>
 
 // Type error: a badge is never a control
 <Chip variant="badge" href="/x" label="Nope" />

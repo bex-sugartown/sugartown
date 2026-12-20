@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, fn, userEvent, within } from 'storybook/test';
+import { AlignLeft, ListFilter } from 'lucide-react';
 import { Chip } from './Chip';
 import { ChipGuidelinesPage } from '@sugartown/storybook-docs';
 
@@ -24,7 +25,7 @@ const meta: Meta<typeof Chip> = {
     },
     isActive: {
       control: 'boolean',
-      description: 'Selected state: a solid reversed chip. When `color` is set the fill is that colour with a white label.',
+      description: 'Selected state: a solid reversed chip (text colour as fill, canvas colour as label).',
     },
     color:    {
       control: { type: 'select' },
@@ -36,6 +37,8 @@ const meta: Meta<typeof Chip> = {
       options: ['solid', 'outline'],
       description: 'How the dot is drawn: a filled dot (default) or a hollow ring.',
     },
+    icon:     { table: { disable: true }, description: 'An icon beside the label, sized to the text. Pass a node, such as a lucide icon.' },
+    iconPosition: { control: { type: 'inline-radio' }, options: ['start', 'end'], description: 'Which side of the label the icon sits on. Defaults to `start`.' },
     children: { table: { disable: true } },
     
     onClick:  { table: { disable: true } },
@@ -47,34 +50,104 @@ const meta: Meta<typeof Chip> = {
 export default meta;
 type Story = StoryObj<typeof Chip>;
 
-// ─── Tag variant ──────────────────────────────────────────────────────────────
+// ─── Shared sections ──────────────────────────────────────────────────────────
+// Each section is written once and used by its variant's story and by the Snapshot, so a story case and its
+// Snapshot row cannot drift apart (ST-424). The title is the label in both places.
 
-/** Tag chip — neutral chassis, no dot, no active state. Use for taxonomy labels. */
-export const Tag: Story = {
-  args: { label: 'Design Systems', variant: 'tag', href: '#' },
-};
+const sectionTitle: React.CSSProperties = { margin: '0 0 0.5rem', fontSize: '0.75rem', color: 'var(--st-color-text-secondary)' };
+const row: React.CSSProperties = { display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' };
 
-// ─── Selectable and coloured chips ───────────────────────────────────────────
+const Section: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
+  <div>
+    <h4 style={sectionTitle}>{title}</h4>
+    <div style={row}>{children}</div>
+  </div>
+);
+
+const stack: React.CSSProperties = { display: 'flex', flexDirection: 'column', gap: '1.5rem', maxWidth: '720px' };
+
+const onChipClick = fn();
+
+const TagSections: React.FC = () => (
+  <>
+    <Section title="Sizes">
+      <Chip variant="tag" size="sm" href="#" label="Small" />
+      <Chip variant="tag" size="md" href="#" label="Medium (default)" />
+    </Section>
+    <Section title="Static">
+      <Chip variant="tag" label="Design Systems" />
+      <Chip variant="tag" label="performance" />
+      <Chip variant="tag" label="accessibility" />
+    </Section>
+    <Section title="Selectable, link">
+      <Chip variant="tag" label="Link tag" href="#" />
+    </Section>
+    <Section title="Selectable, button">
+      <Chip variant="tag" label="Filter" onClick={onChipClick} />
+      <Chip variant="tag" label="Filter" onClick={() => {}} isActive />
+    </Section>
+    <Section title="With colour dot">
+      <Chip variant="tag" size="sm" href="#" label="Pink Moon" color="#ff247d" />
+      <Chip variant="tag" size="sm" href="#" label="Mini-repo" color="#2bd4aa" />
+      <Chip variant="tag" size="sm" label="Static, no link" color="#b8e000" />
+      <Chip variant="tag" size="sm" onClick={() => {}} label="Selectable" color="#0066cc" />
+      <Chip variant="tag" size="sm" onClick={() => {}} isActive label="Selected" color="#0066cc" />
+      <Chip variant="tag" size="sm" href="#" label="A deliberately long project name that has to wrap onto the next line" color="#7C3AED" />
+    </Section>
+    <Section title="With icon">
+      <Chip variant="tag" icon={<AlignLeft />} label="Leading icon" onClick={() => {}} />
+      <Chip variant="tag" icon={<ListFilter />} iconPosition="end" label="Trailing icon" onClick={() => {}} />
+      <Chip variant="tag" icon={<AlignLeft />} onClick={() => {}} aria-expanded={false} aria-label="Open Contents">Contents</Chip>
+      <Chip variant="tag" icon={<AlignLeft />} onClick={() => {}} aria-expanded isActive aria-label="Open Contents">Contents</Chip>
+      <Chip variant="tag" icon={<ListFilter />} onClick={() => {}} aria-expanded={false} aria-label="Open Filters">Filters</Chip>
+    </Section>
+  </>
+);
+
+const BadgeSections: React.FC = () => (
+  <>
+    <Section title="Colour dot">
+      <Chip variant="badge" color="pink" label="Pink" />
+      <Chip variant="badge" color="seafoam" label="Seafoam" />
+      <Chip variant="badge" color="lime" label="Lime" />
+      <Chip variant="badge" color="violet" label="Violet" />
+      <Chip variant="badge" color="amber" label="Amber" />
+      <Chip variant="badge" color="grey" label="Grey" />
+    </Section>
+    <Section title="Outline dot">
+      <Chip variant="badge" color="pink" dotStyle="outline" label="Pink" />
+      <Chip variant="badge" color="seafoam" dotStyle="outline" label="Seafoam" />
+      <Chip variant="badge" color="grey" dotStyle="outline" label="Grey" />
+    </Section>
+    <Section title="No dot">
+      <Chip variant="badge" label="No dot" />
+      <Chip variant="badge" size="sm" label="No dot, small" />
+    </Section>
+    <Section title="Inverse, fluid">
+      {[480, 320, 160, 96].map((w) => (
+        <div key={w} style={{ width: w, containerType: 'inline-size', padding: 12, background: 'var(--st-color-softgrey-200)' }}>
+          <Chip variant="badge" tone="inverse" size="fluid" color="pink" label={w < 200 ? 'AI' : 'AI-generated'} />
+          <small style={{ display: 'block', marginTop: 8, fontFamily: 'var(--st-font-family-mono)', fontSize: 11, color: 'var(--st-color-ink)' }}>{w} px frame</small>
+        </div>
+      ))}
+    </Section>
+  </>
+);
+
+// ─── Tag ──────────────────────────────────────────────────────────────────────
 
 /**
- * Selectable chip: rest and selected, then a drawer trigger (ST-228) with an icon and a count as
- * children and `aria-expanded` in place of `aria-pressed`, closed and open.
+ * Tag, static and selectable: anything you can click, or a plain label. Sizes, a static tag, a link, a
+ * toggle button (rest and selected), then the colour dot and the icon, each as a section. Selected is
+ * a reversed chip; a link takes `href`, a button takes `onClick`.
  */
-const MenuIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-    <line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="15" y2="12" /><line x1="3" y1="18" x2="11" y2="18" />
-  </svg>
-);
-const onChipClick = fn();
-// #50 Phase 1: the rest chip is a button that fires onClick from mouse and keyboard; the selected
-// chip reports aria-pressed; the drawer trigger reports aria-expanded.
-export const Selectable: Story = {
+export const Tag: Story = {
+  parameters: { layout: 'padded' },
+  // #50 Phase 1: the rest chip is a button that fires onClick from mouse and keyboard; the selected chip
+  // reports aria-pressed; a drawer trigger reports aria-expanded.
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const [rest, selected] = canvas.getAllByRole('button', { name: 'Filter' });
-    const filterChip = canvas.getByRole('button', { name: 'AI' });
-    await expect(filterChip).toHaveAttribute('aria-pressed', 'false');
-    await expect(canvas.getByRole('button', { name: 'Region' })).toHaveAttribute('aria-pressed', 'true');
     await expect(rest).toHaveAttribute('aria-pressed', 'false');
     await expect(selected).toHaveAttribute('aria-pressed', 'true');
 
@@ -89,70 +162,26 @@ export const Selectable: Story = {
     await expect(closed).toHaveAttribute('aria-expanded', 'false');
     await expect(open).toHaveAttribute('aria-expanded', 'true');
   },
-  render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', alignItems: 'flex-start' }}>
-      <div style={{ display: 'flex', gap: '10px' }}>
-        <Chip label="Filter" onClick={onChipClick} />
-        <Chip label="Filter" onClick={() => {}} isActive />
-      </div>
-      <div style={{ display: 'flex', gap: '10px' }}>
-        <Chip variant="tag" label="Region" onClick={() => {}} isActive />
-        <Chip variant="tag" label="AI" color="#ff247d" onClick={() => {}} />
-        <Chip variant="tag" label="Governance" color="#2bd4aa" onClick={() => {}} />
-      </div>
-      <div style={{ display: 'flex', gap: '10px' }}>
-        <Chip onClick={() => {}} aria-expanded={false} aria-label="Open Contents"><MenuIcon />Contents</Chip>
-        <Chip onClick={() => {}} aria-expanded isActive aria-label="Open Contents"><MenuIcon />Contents</Chip>
-      </div>
-    </div>
-  ),
+  render: () => <div style={stack}><TagSections /></div>,
 };
+
+// ─── Badge ────────────────────────────────────────────────────────────────────
 
 /**
- * ST-181: `tone="inverse"` with `size="fluid"`, the MediaLabel chassis. The type follows the width of the
- * frame it sits in (3.2% of it, held between 9px and 14px), so one frame per width shows the whole range.
- * Needs a container-type: inline-size ancestor.
+ * Badge, static only: an outlined label in capitals, with an optional colour dot. It is never selectable:
+ * `href` and `onClick` are a type error. Colour dots, outline dots, no dot, and the inverse fluid chip
+ * used over images, each as a section.
  */
-export const FluidInverse: Story = {
-  parameters: { layout: 'padded' },
-  render: () => (
-    <div style={{ display: 'flex', gap: 24, alignItems: 'flex-end', flexWrap: 'wrap' }}>
-      {[480, 320, 160, 96].map((w) => (
-        <div key={w} style={{ width: w, containerType: 'inline-size', padding: 12, background: 'var(--st-color-softgrey-200)' }}>
-          <Chip variant="badge" tone="inverse" size="fluid" label={w < 200 ? 'AI' : 'AI-generated'} />
-          <small style={{ display: 'block', marginTop: 8, fontFamily: 'var(--st-font-family-mono)', fontSize: 11, color: 'var(--st-color-ink)' }}>{w} px frame</small>
-        </div>
-      ))}
-    </div>
-  ),
-};
-
-// ─── Badge variant ────────────────────────────────────────────────────────────
-
-/** Badge — label-only, uppercase bold chassis. No dot. */
 export const Badge: Story = {
-  args: { label: 'In Review', variant: 'badge', color: 'pink' },
-};
-
-/** Badge with color dot — named color presets drive dot color. */
-export const BadgeWithDot: Story = {
-  name: 'Badge — Color Dot',
-  render: () => (
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
-      <Chip label="Seafoam"  variant="badge" color="seafoam" />
-      <Chip label="Violet"   variant="badge" color="violet" />
-      <Chip label="Lime"     variant="badge" color="lime" />
-      <Chip label="Amber"    variant="badge" color="amber" />
-      <Chip label="Grey"     variant="badge" color="grey" />
-    </div>
-  ),
   parameters: { layout: 'padded' },
+  render: () => <div style={stack}><BadgeSections /></div>,
 };
 
 // ═══════════════════════════════════════════════════════════════════
-// SNAPSHOT — Chromatic composite (all variants in one screenshot)
+// SNAPSHOT — Chromatic composite: every section of Tag, then every section of Badge
 // ═══════════════════════════════════════════════════════════════════
 
+/** Snapshot: one row per section of the Tag and Badge stories, in their order, under the same labels. */
 export const Snapshot: Story = {
   name: 'Snapshot (Chromatic)',
   parameters: {
@@ -160,64 +189,9 @@ export const Snapshot: Story = {
     layout: 'padded',
   },
   render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', maxWidth: '720px' }}>
-      <div>
-        <h4 style={{ margin: '0 0 0.5rem', fontSize: '0.75rem', color: 'var(--st-color-text-secondary)' }}>Sizes</h4>
-        <div style={{ display: 'flex', gap: '8px', alignItems: 'baseline' }}>
-          <Chip label="Small" href="#" size="sm" variant="tag" />
-          <Chip label="Medium (default)" href="#" size="md" variant="tag" />
-        </div>
-      </div>
-      <div>
-        <h4 style={{ margin: '0 0 0.5rem', fontSize: '0.75rem', color: 'var(--st-color-text-secondary)' }}>Rule-dot — tag</h4>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-          <Chip label="Design Systems" variant="tag" />
-          <Chip label="performance" variant="tag" />
-          <Chip label="accessibility" variant="tag" />
-        </div>
-      </div>
-      <div>
-        <h4 style={{ margin: '0 0 0.5rem', fontSize: '0.75rem', color: 'var(--st-color-text-secondary)' }}>At rest: static vs interactive (ST-361)</h4>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-          <Chip label="Display tag" variant="tag" />
-          <Chip label="Link tag" variant="tag" href="#" />
-          <Chip label="Filter" variant="tag" onClick={() => {}} />
-          <Chip label="Selected" variant="tag" onClick={() => {}} isActive />
-          <Chip label="Menu" onClick={() => {}} aria-expanded={false} />
-        </div>
-      </div>
-      <div>
-        <h4 style={{ margin: '0 0 0.5rem', fontSize: '0.75rem', color: 'var(--st-color-text-secondary)' }}>Rule-dot — badge</h4>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-          <Chip label="Evergreen"   variant="badge" color="pink" />
-          <Chip label="Validated"   variant="badge" color="pink" />
-          <Chip label="Exploring"   variant="badge" color="pink" />
-          <Chip label="Active"      variant="badge" color="pink" />
-          <Chip label="Draft"       variant="badge" color="pink" dotStyle="outline" />
-          <Chip label="Deprecated"  variant="badge" color="pink" />
-        </div>
-      </div>
-      <div>
-        <h4 style={{ margin: '0 0 0.5rem', fontSize: '0.75rem', color: 'var(--st-color-text-secondary)' }}>Rule-dot — badge, release kinds and dot colours (#414)</h4>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-          <Chip variant="badge" size="sm" color="pink">major</Chip>
-          <Chip variant="badge" size="sm" color="pink">minor</Chip>
-          <Chip variant="badge" size="sm" color="grey">patch</Chip>
-          <Chip variant="badge" size="sm">no dot</Chip>
-          <Chip variant="badge" size="sm" color="lime">good</Chip>
-          <Chip variant="badge" size="sm" color="amber">needs improvement</Chip>
-          <Chip variant="badge" size="sm" color="pink">poor</Chip>
-        </div>
-      </div>
-      <div>
-        <h4 style={{ margin: '0 0 0.5rem', fontSize: '0.75rem', color: 'var(--st-color-text-secondary)' }}>Rule-dot — tag with dotColor, linked (project chips)</h4>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-          <Chip variant="tag" size="sm" href="#" label="Pink Moon"     color="#ff247d" />
-          <Chip variant="tag" size="sm" href="#" label="Mini-repo"     color="#2bd4aa" />
-          <Chip variant="tag" size="sm" label="No slug, no link" color="#b8e000" />
-          <Chip variant="tag" size="sm" href="#" label="A deliberately long project name that has to wrap onto the next line" color="#7C3AED" />
-        </div>
-      </div>
+    <div style={stack}>
+      <TagSections />
+      <BadgeSections />
     </div>
   ),
 };
