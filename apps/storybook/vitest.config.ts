@@ -28,7 +28,7 @@ export default defineConfig({
         path.resolve(dirname, '../web/src/components/**/*.{js,jsx,ts,tsx}'),
       ],
       exclude: ['**/*.stories.*', '**/*.d.ts', '**/index.ts'],
-      reporter: ['json-summary'],
+      reporter: ['json-summary', 'html'],
       reportsDirectory: 'coverage',
     },
     projects: THEMES.map((theme) => ({
