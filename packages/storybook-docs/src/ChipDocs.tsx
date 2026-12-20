@@ -38,7 +38,7 @@ export function ChipGuidelinesPage() {
         <p style={s.prose}>Opens a drawer or menu. Same resting border.</p>
 
         <p style={s.prose}>
-          Hover, pressed, selected and focus are the ST-251 interaction contract. <code style={s.code}>color</code> is an opt-in tint from a named preset (<code style={s.code}>&quot;pink&quot;</code> <code style={s.code}>&quot;violet&quot;</code> <code style={s.code}>&quot;seafoam&quot;</code> <code style={s.code}>&quot;lime&quot;</code> <code style={s.code}>&quot;amber&quot;</code> <code style={s.code}>&quot;grey&quot;</code>); chips without it stay neutral.
+          Hover, pressed, selected and focus are the ST-251 interaction contract. <code style={s.code}>color</code> sets a badge&apos;s dot from a named preset (<code style={s.code}>&quot;pink&quot;</code> <code style={s.code}>&quot;violet&quot;</code> <code style={s.code}>&quot;seafoam&quot;</code> <code style={s.code}>&quot;lime&quot;</code> <code style={s.code}>&quot;amber&quot;</code> <code style={s.code}>&quot;grey&quot;</code>); every other chip is neutral.
         </p>
 
         <h3 style={s.h3}>Sources</h3>
@@ -52,7 +52,7 @@ export function ChipGuidelinesPage() {
           <ul style={{ ...s.list, marginBottom: 0 }}>
             <NotItem><strong><code style={s.code}>variant=&quot;status&quot;</code></strong> is removed (ST-361). Use <code style={s.code}>&quot;badge&quot;</code>.</NotItem>
             <NotItem><strong><code style={s.code}>status</code> prop values</strong> (<code style={s.code}>&quot;evergreen&quot;</code>, <code style={s.code}>&quot;draft&quot;</code>, <code style={s.code}>&quot;deprecated&quot;</code>, etc.) are deprecated. Use <code style={s.code}>color</code> (named preset) instead.</NotItem>
-            <NotItem><strong><code style={s.code}>colorHex</code></strong> is deprecated. Use <code style={s.code}>color</code> for all preset needs.</NotItem>
+            <NotItem><strong><code style={s.code}>colorHex</code></strong> and <code style={s.code}>color</code> on tags, filter chips and menu chips are removed (#415). Only a badge takes <code style={s.code}>color</code>, for its dot.</NotItem>
           </ul>
         </div>
       </DocSection>

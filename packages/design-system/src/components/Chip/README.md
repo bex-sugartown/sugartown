@@ -36,8 +36,7 @@ A menu chip (opens a drawer or menu) is a default chip, no `variant`, with `onCl
 | `isActive` | `boolean` | `false` | Selected: solid fill, canvas-coloured label. Sets `aria-pressed` on a button. |
 | `aria-expanded` | `boolean` | none | For a chip that opens a drawer or menu. Reported in place of `aria-pressed`. |
 | `status` | `ChipStatus` | none | Dot colour for `variant="badge"`. |
-| `color` | `'pink' \| 'seafoam' \| 'lime' \| 'violet' \| 'amber' \| 'grey'` | none | Opt-in tint. Chips without it are neutral. |
-| `colorHex` | `string` | none | Hex tint; wins over `color`. |
+| `color` | `'pink' \| 'seafoam' \| 'lime' \| 'violet' \| 'amber' \| 'grey'` | none | Dot colour. `variant="badge"` only; any other chip is neutral and a type error if it passes `color`. |
 | `dotColor` | `string` | none | Hex for the leading dot (a project colour). |
 | `size` | `'sm' \| 'md' \| 'fluid'` | `'md'` | `fluid` sizes type from the container (ST-181, MediaLabel). |
 | `tone` | `'inverse'` | none | Dark fill for a chip over an image. |
