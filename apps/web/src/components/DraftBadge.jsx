@@ -18,5 +18,5 @@ export default function DraftBadge({ docId, hasDraft }) {
   if (!isPreviewMode()) return null
   if (!docId?.startsWith('drafts.') && !hasDraft) return null
 
-  return <Chip variant="badge" status="draft" size="sm" aria-label="Draft document">Draft</Chip>
+  return <Chip variant="badge" color="pink" dotStyle="outline" size="sm" aria-label="Draft document">Draft</Chip>
 }

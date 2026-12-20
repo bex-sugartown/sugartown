@@ -1,10 +1,11 @@
 ---
 **Epic:** ST-424 — Chip placement audit and Storybook story rulebook
 **Issue:** [#424](https://github.com/bex-sugartown/sugartown/issues/424)
-**Status:** Todo
+**Status:** In Progress
 **Priority:** 🟢 Next
 **Merge strategy:** (a) Merge-as-you-go — one commit per phase, one CHANGELOG line at end
 **Visual:** yes
+**Aligned:** 2026-12-20
 **Vspec:** `docs/drafts/ST-424/ST-424-chip-placement-audit-and-storybook-story-rulebook.vspec.html`
 ---
 
@@ -34,6 +35,7 @@ Not applicable, no content piece.
 - [ ] **Snapshot matches stories.** One row per story case, no duplicate dot rows: show the badge with every dot colour and the no-dot badge once, plus fluid inverse and the Tag cases; drop the project-chip row that repeats Badge — Color Dot — layer: Storybook stories
 - [ ] **Accurate story subtitles.** Each story's description states what it shows (a variant or state), not an implementation such as a linked project doc — layer: Storybook stories, docs
 - [ ] **Story-setup rulebook.** Proposed diff to `.claude/rules/storybook.md`: variants/states vs implementations, subtitle rule, naming, snapshot parity, and the steps to add a component or variant. Shown as a diff from a scratchpad copy before any edit — layer: rule file
+- [ ] **Icons in Storybook.** The Contents and Filters triggers use lucide icons through the Chip `icon` prop, and `Foundations/Icons` marks every icon production code imports as deployed, corrected from a grep of `lucide-react` imports — layer: frontend, Storybook
 - [ ] **Registry and links.** Update `docs/conventions/component-registry.md` and fix every doc link to a renamed story — layer: docs
 
 ## Phases
@@ -42,7 +44,7 @@ Not applicable, no content piece.
 |---|---|---|
 | 0 Vspec | Placement audit table, Tag vs Badge calls, glossary filter design, proposed story tree, proposed rule diff | Bex signs off the vspec (Tier 1) |
 | 1 Code fixes | Glossary filter and any Drift placements | None |
-| 2 Stories | Restructured Chip stories, Snapshot parity, subtitles | None |
+| 2 Stories | Restructured Chip stories, Snapshot parity, subtitles, Icons story corrected | None |
 | 3 Rulebook | `.claude/rules/storybook.md` edit, registry, links | Rule diff approved (Tier 1) before the edit |
 
 Phases 1 to 3 start in the same turn as the previous phase, unless a Gate is named.

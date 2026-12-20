@@ -38,7 +38,7 @@ export const Ledger: Story = {
       items={[
         {
           label: 'Status',
-          value: <Chip variant="badge" status="evergreen" label="Evergreen" />,
+          value: <Chip variant="badge" color="pink" label="Evergreen" />,
         },
         {
           label: 'Related Terms',

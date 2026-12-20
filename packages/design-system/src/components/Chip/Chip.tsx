@@ -5,8 +5,13 @@ import { Link } from '../../link/Link';
 /** Named color presets for the Chip component. */
 export type ChipColor = 'pink' | 'seafoam' | 'lime' | 'violet' | 'amber' | 'grey';
 
-/** Status values for rule-dot chips */
-export type ChipStatus = 'evergreen' | 'validated' | 'exploring' | 'active' | 'draft' | 'deprecated';
+/** How a colour dot is drawn: a filled dot (default) or a hollow ring. */
+export type ChipDotStyle = 'solid' | 'outline';
+
+/** Where an icon sits beside the label. */
+export type ChipIconPosition = 'start' | 'end';
+
+const COLOR_PRESETS: readonly string[] = ['pink', 'seafoam', 'lime', 'violet', 'amber', 'grey'];
 
 /** Props every Chip takes, whatever its job. */
 interface ChipBaseProps {
@@ -14,16 +19,19 @@ interface ChipBaseProps {
   label?: string;
   /** Child content. Takes precedence over `label`. Rule-dot chips use it for their text; any chip can use it for an icon or a count beside the text (ST-228). */
   children?: React.ReactNode;
-  /** Status key for the semantic dot color. Only meaningful when variant="badge". */
-  status?: ChipStatus;
+  /**
+   * A colour for the chip's dot. Takes a preset name (`pink`, `seafoam`, `lime`, `violet`, `amber`, `grey`)
+   * or any CSS colour. A dot renders whenever `color` is set; omit it for no dot (ST-424).
+   */
+  color?: ChipColor | string;
+  /** How the dot is drawn: `solid` (default) or `outline`, a hollow ring. Only meaningful with `color`. */
+  dotStyle?: ChipDotStyle;
+  /** An icon beside the label, sized to the text. Pass a node, such as a lucide icon (ST-424). */
+  icon?: React.ReactNode;
+  /** Which side of the label the icon sits on. Defaults to `start`. */
+  iconPosition?: ChipIconPosition;
   /** Selected state — a solid reversed chip (text colour as fill, canvas as label). */
   isActive?: boolean;
-  /**
-   * Project dot-color mode (SUG-118). When provided, renders the rule-dot
-   * chassis with a 6px circular dot at this hex color (from Sanity project.colorHex).
-   * No token needed — color is injected inline via --chip-dot CSS custom property.
-   */
-  dotColor?: string;
   /**
    * Size variant. Defaults to 'md'. 'fluid' (ST-181) sizes the type from the nearest
    * container (`clamp(9px, 3.2cqw, 14px)`), has no minimum height, and is meant for labels laid
@@ -43,7 +51,7 @@ interface ChipBaseProps {
   'aria-expanded'?: boolean;
 }
 
-/** Interaction props. A status badge never takes them (ST-361; Friedman 2025, GOV.UK Tag: a badge is always static). */
+/** Interaction props. A badge never takes them (ST-361; Friedman 2025, GOV.UK Tag: a badge is always static). */
 interface ChipInteractionProps {
   /**
    * When provided, the chip renders as a link.
@@ -59,47 +67,38 @@ interface ChipInteractionProps {
 }
 
 /**
- * Status badge: static. Uppercase mono, bold, with a status dot. `href` and `onClick` are a type error.
+* Badge: static. Uppercase mono, bold, with an optional colour dot. `href` and `onClick` are a type error.
  */
 interface ChipBadgeProps extends ChipBaseProps {
-  /** Rule-dot status badge (SUG-88). */
+  /** Badge (SUG-88): static, uppercase, an outline with an optional colour dot. */
   variant: 'badge';
-  /** Named dot colour from the Sugartown palette. Badge only: every other chip is neutral (#415). */
-  color?: ChipColor;
   href?: never;
   onClick?: never;
 }
 
 /**
- * Tag, filter chip, or default chip.
- * - `tag`: display tag (no `href`/`onClick`) or link tag (`href`).
- * - `filter`: a toggle button (`onClick` + `isActive`), the same uppercase mono look as a badge (ST-361).
- * - omitted: the default color-mix chip, used for menu chips (`onClick` + `aria-expanded`).
+ * Tag: anything selectable, or a static label.
+ * - static: no `href` or `onClick`.
+ * - selectable: `href` makes a link, `onClick` makes a toggle button (`isActive` marks it selected).
+ * - omitted `variant`: the plain neutral chip; pass `variant="tag"` instead (ST-424).
  */
 interface ChipOtherProps extends ChipBaseProps, ChipInteractionProps {
-  variant?: 'tag' | 'filter';
-  /** Only a badge takes colour. Passing it here is a type error (#415). */
-  color?: never;
+  variant?: 'tag';
 }
 
 export type ChipProps = ChipBadgeProps | ChipOtherProps;
 
-/** Status dot class. The tsup build exports class names camelCased (`dotValidated`), Vite keeps them as written (`dot-validated`); try both so the dot shows in the site and in Storybook. */
-function dotStatusClass(status: string): string {
-  const s = styles as Record<string, string>;
-  return s[`dot-${status}`] ?? s[`dot${status.charAt(0).toUpperCase()}${status.slice(1)}`] ?? '';
-}
-
 export const Chip: React.FC<ChipProps> = ({
   variant,
-  status,
-  dotColor,
   label,
   children,
   href,
   onClick,
   isActive = false,
   color,
+  dotStyle = 'solid',
+  icon,
+  iconPosition = 'start',
   size = 'md',
   tone,
   className,
@@ -107,51 +106,45 @@ export const Chip: React.FC<ChipProps> = ({
   'aria-expanded': ariaExpanded,
 }) => {
   const isBadge = variant === 'badge';
-  const isFilter = variant === 'filter';
   const isInteractive = Boolean(href || onClick);
-  const isRuleDot = isBadge || isFilter || variant === 'tag';
-  const isDotColor = Boolean(dotColor);
-  // When variant="badge" and color is provided, color overrides the status dot token.
-  const hasColorDot = isBadge && Boolean(color);
+  const isRuleDot = isBadge || variant === 'tag';
+  const hasColorDot = Boolean(color);
+  const isPreset = hasColorDot && COLOR_PRESETS.includes(color as string);
 
   const classNames = [
     styles.chip,
     isRuleDot && styles.ruleDot,
     isBadge && styles.variantStatus,
-    isFilter && styles.variantFilter,
     variant === 'tag' && styles.variantTag,
-    isDotColor && styles.ruleDot,
-    isDotColor && styles.dotColor,
     isInteractive && styles.interactive,
     isActive && styles.active,
     size === 'sm' && styles.sm,
     size === 'fluid' && styles.sizeFluid,
     tone === 'inverse' && styles.toneInverse,
-    // Colour preset class: a badge whose `color` overrides the status dot
-    hasColorDot && color && styles[color as string],
+    // A preset sets --chip-color through its class; any other colour goes inline as --chip-dot.
+    isPreset && styles[color as string],
     hasColorDot && styles.colorDot,
+    hasColorDot && dotStyle === 'outline' && styles.dotOutline,
     className,
   ]
     .filter(Boolean)
     .join(' ');
 
-  const chipStyle = isDotColor
-    ? ({ '--chip-dot': dotColor } as React.CSSProperties)
+  const chipStyle = hasColorDot && !isPreset
+    ? ({ '--chip-dot': color } as React.CSSProperties)
     : undefined;
 
-  // Render dot for badge chips: use status token class unless color overrides it.
-  const dotEl = (isBadge && (status || hasColorDot))
-    ? <span
-        className={`${styles.dot} ${!hasColorDot && status ? dotStatusClass(status) : ''}`}
-        aria-hidden="true"
-      />
-    : isDotColor
-      ? <span className={styles.dot} aria-hidden="true" />
-      : null;
+  const dotEl = hasColorDot ? <span className={styles.dot} aria-hidden="true" /> : null;
+  const iconEl = icon ? <span className={styles.icon} aria-hidden="true">{icon}</span> : null;
 
-  const content = (isRuleDot || isDotColor)
-    ? <>{dotEl}{children ?? label}</>
-    : (children ?? label);
+  const content = (
+    <>
+      {dotEl}
+      {iconPosition === 'start' && iconEl}
+      {children ?? label}
+      {iconPosition === 'end' && iconEl}
+    </>
+  );
 
   if (href) {
     return (

@@ -144,7 +144,7 @@ export default function SchemaERD({ entities = [], relationships = [] }) {
         </IndexGroup>
         {deprecatedCount > 0 && (
           <span className={styles.deprecatedBadge}>
-            <Chip variant="badge" status="deprecated" size="sm">{deprecatedCount} deprecated hidden</Chip>
+            <Chip variant="badge" color="pink" size="sm">{deprecatedCount} deprecated hidden</Chip>
           </span>
         )}
       </div>
@@ -235,9 +235,10 @@ function EntityCard({ entity, selected, dimmed, onClick }) {
       <div className={styles.entityHeader}>
         <div className={styles.entityName}>{entity.label}</div>
         <Chip
+          variant="badge"
           label={entity.kind}
           size="sm"
-          className={entity.kind === 'document' ? styles.chipDoc : styles.chipObj}
+          color={entity.kind === 'document' ? 'pink' : 'grey'}
         />
       </div>
       {entity.fields && entity.fields.length > 0 && (
@@ -278,9 +279,10 @@ function DetailPanel({ entity, rels, entities, onRelClick, onClear }) {
       <div className={styles.sidebarHeader}>
         <span className={styles.sidebarTitle}>{entity.label}</span>
         <Chip
+          variant="badge"
           label={entity.kind}
           size="sm"
-          className={entity.kind === 'document' ? styles.chipDoc : styles.chipObj}
+          color={entity.kind === 'document' ? 'pink' : 'grey'}
         />
       </div>
       {renderedBy && (

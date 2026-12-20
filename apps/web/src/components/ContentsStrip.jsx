@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { AlignLeft } from 'lucide-react'
 import { Chip } from '../design-system'
 import styles from './ContentsStrip.module.css'
 
@@ -37,16 +38,13 @@ export default function ContentsStrip({ label, open, onOpen, breakpoint = 'lg' }
   return (
     <div ref={ref} className={`${styles.strip} ${breakpoint === 'md' ? styles.bpMd : styles.bpLg}`}>
       <Chip
+        variant="tag"
+        icon={<AlignLeft />}
         isActive={open}
         onClick={onOpen}
         aria-expanded={open}
         aria-label={`Open ${label}`}
       >
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-          <line x1="3" y1="6" x2="21" y2="6" />
-          <line x1="3" y1="12" x2="15" y2="12" />
-          <line x1="3" y1="18" x2="11" y2="18" />
-        </svg>
         {label}
       </Chip>
     </div>

@@ -16,6 +16,9 @@ import LetterSectionHeader from '../components/LetterSectionHeader'
 import SeoHead from '../components/SeoHead'
 import styles from './GlossaryPage.module.css'
 
+// A category with no colour gets a neutral dot, so every category chip has one (ST-424).
+const NO_CATEGORY_COLOR = 'var(--st-color-text-muted)'
+
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')
 
 function plainText(blocks) {
@@ -108,7 +111,7 @@ export default function GlossaryArchivePage() {
             <SectionLabel name="Categories" />
             <div className={styles.filterRow}>
               <Chip
-                variant="filter"
+                variant="tag"
                 isActive={!activeCategory}
                 onClick={() => setActiveCategory(null)}
               >
@@ -117,9 +120,9 @@ export default function GlossaryArchivePage() {
               {categories.map((c) => (
                 <Chip
                   key={c._id}
-                  variant="filter"
+                  variant="tag"
                   isActive={activeCategory === c._id}
-                  dotColor={c.colorHex}
+                  color={c.colorHex ?? NO_CATEGORY_COLOR}
                   onClick={() => setActiveCategory(c._id)}
                 >
                   {c.name}

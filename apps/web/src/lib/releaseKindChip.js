@@ -1,8 +1,8 @@
-// Release kind to Chip badge props (#414, from VersionBadge): major and minor use a status dot,
+// Release kind to Chip badge props (#414, from VersionBadge): major and minor use a pink dot,
 // patch a grey one. An unknown kind gets no dot. Spread onto <Chip variant="badge" size="sm">.
 const KIND_PROPS = {
-  major: { status: 'evergreen' },
-  minor: { status: 'validated' },
+  major: { color: 'pink' },
+  minor: { color: 'pink' },
   patch: { color: 'grey' },
 }
 

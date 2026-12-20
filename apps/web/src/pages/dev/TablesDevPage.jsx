@@ -49,7 +49,7 @@ function toRoadmapRow(row) {
     projects: (
       <div className={styles.chipsCell}>
         {(row.projects ?? []).map((p) => (
-          <Chip key={p.name} dotColor={p.colorHex} label={p.name} size="sm" />
+          <Chip key={p.name} variant="tag" color={p.colorHex} label={p.name} size="sm" />
         ))}
       </div>
     ),
