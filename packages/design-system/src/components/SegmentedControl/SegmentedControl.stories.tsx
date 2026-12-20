@@ -1,9 +1,27 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, userEvent, within } from 'storybook/test';
-import { LayoutGrid, List } from 'lucide-react';
+import { AlignLeft, Check, ChevronDown, LayoutGrid, List, ListFilter, X } from 'lucide-react';
 import { snapshotStory } from '@sugartown/storybook-docs';
 import { SegmentedControl } from './SegmentedControl';
+
+const ICONS: Record<string, React.ReactNode> = {
+  none: undefined,
+  LayoutGrid: <LayoutGrid size={14} aria-hidden="true" />,
+  List: <List size={14} aria-hidden="true" />,
+  AlignLeft: <AlignLeft size={14} aria-hidden="true" />,
+  ListFilter: <ListFilter size={14} aria-hidden="true" />,
+  Check: <Check size={14} aria-hidden="true" />,
+  X: <X size={14} aria-hidden="true" />,
+  ChevronDown: <ChevronDown size={14} aria-hidden="true" />,
+};
+const ICON_NAMES = Object.keys(ICONS);
+const iconControl = (n: number) => ({
+  control: 'select' as const,
+  options: ICON_NAMES,
+  mapping: ICONS,
+  description: `Icon on option ${n}. The icon variant needs one on every option. The list holds the icons in production use.`,
+});
 
 const meta: Meta<typeof Controlled> = {
   title: 'Patterns/SegmentedControl',
@@ -11,11 +29,18 @@ const meta: Meta<typeof Controlled> = {
   tags: ['autodocs'],
   parameters: { layout: 'centered' },
   argTypes: {
-    variant: { control: 'select', options: ['chip', 'icon'], description: 'chip: joined Chips with labels. icon: spaced IconButtons.' },
+    variant: { control: 'inline-radio', options: ['chip', 'icon'], description: 'chip: joined Chips with labels. icon: spaced IconButtons that show only the icon.' },
     'aria-label': { control: 'text', description: 'Accessible name for the group' },
-    defaultValue: { control: 'text', description: 'Which option starts selected (the option `value`)' },
-    activeDirection: { control: 'select', options: [undefined, 'asc', 'desc'], description: 'Sort arrow on the active option (chip variant only)' },
-    options: { control: 'object', description: 'Options: { label, icon, value, ariaLabel, href }' },
+    defaultValue: { control: 'inline-radio', options: ['one', 'two', 'three'], description: 'Which option starts selected: the first, second or third.' },
+    activeDirection: { control: 'inline-radio', options: [undefined, 'asc', 'desc'], description: 'Sort arrow on the active option (chip variant only)' },
+    iconPosition: { control: 'inline-radio', options: ['start', 'end'], description: 'Which side of the label an icon sits on (chip variant only). Same as Chip.' },
+    label1: { control: 'text', description: 'Label of option 1 (chip variant; the icon variant uses it as the accessible name)' },
+    label2: { control: 'text', description: 'Label of option 2' },
+    label3: { control: 'text', description: 'Label of option 3. Leave empty for a two-option group.' },
+    icon1: iconControl(1),
+    icon2: iconControl(2),
+    icon3: iconControl(3),
+    options: { table: { disable: true } },
   },
 };
 
@@ -23,24 +48,44 @@ export default meta;
 type Story = StoryObj<typeof Controlled>;
 
 // ── Controlled wrapper ────────────────────────────────────────────────────────
-function Controlled(props: Omit<React.ComponentProps<typeof SegmentedControl>, 'value' | 'onChange'> & { defaultValue?: string }) {
-  const [value, setValue] = useState(props.defaultValue ?? props.options[0]?.value ?? '');
-  return <SegmentedControl {...props} value={value} onChange={setValue} />;
+// Stories pass `options`, or the flat label1..3 / icon1..3 props the Default story's Controls drive.
+type ControlledProps = Omit<React.ComponentProps<typeof SegmentedControl>, 'value' | 'onChange' | 'options'> & {
+  options?: React.ComponentProps<typeof SegmentedControl>['options'];
+  defaultValue?: string;
+  label1?: string; label2?: string; label3?: string;
+  icon1?: React.ReactNode; icon2?: React.ReactNode; icon3?: React.ReactNode;
+};
+function Controlled({ options, defaultValue, label1, label2, label3, icon1, icon2, icon3, ...rest }: ControlledProps) {
+  const built =
+    options ??
+    [
+      { label: label1, icon: icon1, value: 'one' },
+      { label: label2, icon: icon2, value: 'two' },
+      { label: label3, icon: icon3, value: 'three' },
+    ]
+      .filter((o) => o.label)
+      .map((o) => ({ ...o, ariaLabel: o.label }));
+  const [value, setValue] = useState(defaultValue ?? built[0]?.value ?? '');
+  return <SegmentedControl {...rest} options={built} value={value} onChange={setValue} />;
 }
 
 /**
- * Default, one SegmentedControl driven by the Controls: try `variant` (chip or icon), `aria-label`, `defaultValue`,
- * `activeDirection` and the `options` list.
+ * Default, one SegmentedControl driven by the Controls: try `variant` (chip or icon), the three labels and icons,
+ * `iconPosition`, `activeDirection` and `defaultValue`.
  */
 export const Default: Story = {
   args: {
     variant: 'chip',
     'aria-label': 'View',
-    defaultValue: 'grid',
-    options: [
-      { label: 'Grid', icon: <LayoutGrid size={14} aria-hidden="true" />, value: 'grid', ariaLabel: 'Grid view' },
-      { label: 'List', icon: <List size={14} aria-hidden="true" />, value: 'list', ariaLabel: 'List view' },
-    ],
+    defaultValue: 'one',
+    iconPosition: 'start',
+    label1: 'Grid',
+    label2: 'List',
+    label3: '',
+    // Names, not nodes: the Controls' `mapping` turns them into icons.
+    icon1: 'LayoutGrid' as unknown as React.ReactNode,
+    icon2: 'List' as unknown as React.ReactNode,
+    icon3: 'none' as unknown as React.ReactNode,
   },
 };
 
