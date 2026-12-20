@@ -4,19 +4,6 @@ import { MemoryRouter } from 'react-router-dom';
 import ImageLightbox from './ImageLightbox';
 
 import { snapshotStory } from '@sugartown/storybook-docs'
-const meta: Meta<typeof ImageLightbox> = {
-  title: 'Patterns/ImageLightbox',
-  component: ImageLightbox,
-  // ST-205: a linked image renders a router link in the lightbox
-  decorators: [(Story) => <MemoryRouter><Story /></MemoryRouter>],
-  parameters: {
-    layout: 'fullscreen',
-  },
-};
-
-export default meta;
-type Story = StoryObj<typeof ImageLightbox>;
-
 /**
  * Mock images — use placeholder URLs since urlFor() isn't available in stories.
  * The component calls urlFor(image.asset) internally, but for stories we
@@ -46,6 +33,12 @@ const mockImages = [
 /** Lightbox wrapper — provides onClose and open/close toggle for interactive demo. */
 function LightboxDemo({ images, initialIndex }: { images: typeof mockImages; initialIndex?: number }) {
   const [open, setOpen] = useState(true);
+  // Reopen when a Control changes the images or the starting index.
+  const [seen, setSeen] = useState({ images, initialIndex });
+  if (seen.images !== images || seen.initialIndex !== initialIndex) {
+    setSeen({ images, initialIndex });
+    setOpen(true);
+  }
   if (!open) {
     return (
       <div style={{ padding: '2rem', textAlign: 'center' }}>
@@ -68,8 +61,30 @@ function LightboxDemo({ images, initialIndex }: { images: typeof mockImages; ini
       </div>
     );
   }
-  return <ImageLightbox images={images} initialIndex={initialIndex ?? 0} onClose={() => setOpen(false)} />;
+  return <ImageLightbox key={initialIndex ?? 0} images={images} initialIndex={initialIndex ?? 0} onClose={() => setOpen(false)} />;
 }
+
+const meta: Meta<typeof LightboxDemo> = {
+  title: 'Patterns/ImageLightbox',
+  component: LightboxDemo,
+  // ST-205: a linked image renders a router link in the lightbox
+  decorators: [(Story) => <MemoryRouter><Story /></MemoryRouter>],
+  parameters: {
+    layout: 'fullscreen',
+  },
+  argTypes: {
+    images: { control: 'object', description: 'Images: asset, alt, caption, and an optional link (url, label, openInNewTab).' },
+    initialIndex: { control: { type: 'number', min: 0, step: 1 }, description: 'The image shown first (zero-based).' },
+  },
+};
+
+export default meta;
+type Story = StoryObj<typeof LightboxDemo>;
+
+/** Default, one ImageLightbox driven by the Controls: try the images list and the starting index, then use prev and next. */
+export const Default: Story = {
+  args: { images: mockImages, initialIndex: 0 },
+};
 
 /** Gallery lightbox — multiple images with prev/next navigation. */
 export const Gallery: Story = {
@@ -87,4 +102,4 @@ export const StartAtIndex: Story = {
 };
 
 // #353: the file's one Chromatic snapshot, built from the stories above.
-export const Snapshot = snapshotStory(meta, { Gallery, SingleImage, StartAtIndex })
+export const Snapshot = snapshotStory(meta, { Default, Gallery, SingleImage, StartAtIndex })

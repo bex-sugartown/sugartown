@@ -23,6 +23,7 @@ const meta: Meta<typeof ContentCard> = {
   decorators: [withRouter],
   argTypes: {
     variant: { control: { type: 'select' }, options: ['default', 'listing'] },
+    density: { control: 'inline-radio', options: ['default', 'compact'], description: 'Passed to Card (Card.tsx density)' },
     showExcerpt: { control: 'boolean' },
     showHeroImage: { control: 'boolean' },
     categoryPosition: { control: { type: 'select' }, options: ['before', 'after'] },

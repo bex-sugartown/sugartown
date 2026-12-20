@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T13:30:02.493Z",
+  "generatedAt": "2026-12-20T18:27:12.725Z",
   "release": {
     "current": {
       "version": "0.43.0",
@@ -112,16 +112,16 @@
   },
   "ds": {
     "tokens": {
-      "total": 644,
+      "total": 632,
       "primitives": 131,
       "semantic": 29,
-      "component": 484,
+      "component": 472,
       "byCategory": {
         "color": 193,
         "space": 20,
         "font": 26,
         "shadow": 31,
-        "other": 374
+        "other": 362
       }
     },
     "dsComponents": 43,
@@ -131,12 +131,12 @@
     "tokenCompliance": 98
   },
   "storybook": {
-    "stories": 499,
-    "components": 108
+    "stories": 484,
+    "components": 104
   },
   "repo": {
-    "commits": 3872,
-    "epicsShipped": 128
+    "commits": 3939,
+    "epicsShipped": 131
   },
   "perf": {
     "stale": false,
@@ -458,10 +458,10 @@
     }
   },
   "crux": {
-    "fetchedAt": "2026-12-19T13:27:52.685Z",
+    "fetchedAt": "2026-12-20T18:27:05.230Z",
     "origin": "https://sugartown.io",
     "available": false,
-    "reason": "no-data"
+    "reason": "no-api-key"
   },
   "fieldVitals": {
     "fetchedAt": "2026-12-19T13:27:52.695Z",
@@ -529,7 +529,7 @@
     "lastCommit": "2026-12-19T13:21:06Z"
   },
   "sanity": {
-    "fetchedAt": "2026-12-19T13:29:56.212Z",
+    "fetchedAt": "2026-12-20T18:27:10.669Z",
     "counts": {
       "article": 19,
       "node": 53,
@@ -543,7 +543,7 @@
     }
   },
   "siteGraph": {
-    "generatedAt": "2026-12-19T13:29:56.370Z",
+    "generatedAt": "2026-12-20T18:27:10.925Z",
     "nodes": [
       {
         "id": "project:sugartown-cms",
@@ -7988,15 +7988,15 @@
     ]
   },
   "codeHealth": {
-    "measuredAt": "2026-12-19T13:29:59.416Z",
+    "measuredAt": "2026-12-20T18:27:10.940Z",
     "review": {
-      "codeCommits": 116,
-      "reviewed": 102,
-      "coveragePct": 88,
+      "codeCommits": 126,
+      "reviewed": 125,
+      "coveragePct": 99,
       "findings": {
-        "found": 181,
-        "fixed": 100,
-        "declined": 80,
+        "found": 196,
+        "fixed": 106,
+        "declined": 89,
         "uncountedTrailers": 0
       },
       "since": "2026-12-04",
@@ -8016,17 +8016,17 @@
       "scope": "tracked test files; smoke specs in tests/smoke"
     },
     "bundle": {
-      "value": 182532,
+      "value": 181043,
       "budget": 216272,
-      "measuredAt": "2026-12-19T13:27:50.224Z",
+      "measuredAt": "2026-12-20T18:18:57.279Z",
       "scope": "apps/web entry chunk, gzipped"
     },
     "unused": {
-      "value": 87,
+      "value": 89,
       "byType": {
-        "files": 1,
+        "files": 2,
         "exports": 65,
-        "types": 21
+        "types": 22
       },
       "advisoryUntil": "2027-01-04",
       "scope": "knip: unused files, exports, types and dependencies"

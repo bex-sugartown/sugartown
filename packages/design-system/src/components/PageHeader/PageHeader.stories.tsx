@@ -96,8 +96,8 @@ export const Default = {
     },
     count: {
       name: 'Count badge',
-      description: 'Number shown next to the title. Leave empty to hide.',
-      control: { type: 'text' },
+      description: 'Number shown next to the title. Clear it to hide.',
+      control: { type: 'number', min: 0 },
     },
     showDescriptionList: {
       name: 'Show DescriptionList',
@@ -109,7 +109,7 @@ export const Default = {
     titleStyle: 'Italic',
     tint: 'Seafoam',
     avatarSize: 'xl',
-    count: '',
+    count: undefined,
     showDescriptionList: false,
   },
   render: ({ titleStyle, tint, avatarSize, count, showDescriptionList }) => {
@@ -121,7 +121,7 @@ export const Default = {
       Maroon:   'var(--st-color-maroon-300)',
       Lime:     'var(--st-color-lime-300)',
     }
-    const parsedCount = count ? Number(count) : undefined
+    const parsedCount = count
     const media = avatarSize !== 'None'
       ? <Avatar name="Bex Walton" size={avatarSize} />
       : undefined

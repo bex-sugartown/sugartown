@@ -17,11 +17,17 @@ const meta = {
   // ScoreRing counts up when it scrolls into view; rings below the fold never do in a
   // full-page capture. Reduced motion shows the final score at once.
   parameters: { layout: 'padded', chromatic: { prefersReducedMotion: 'reduce' } },
+  argTypes: {
+    section: {
+      control: 'object',
+      description: 'The section block: defaultFormFactor ("mobile" or "desktop") and cwvUrl, the page the figures belong to.',
+    },
+  },
 }
 export default meta
 
-/** Desktop: field sample above the 50-visit minimum. */
-export const Desktop = { args: { section: { defaultFormFactor: 'desktop', cwvUrl: 'https://sugartown.io' } } }
+/** Default, one CwvSnapshot driven by the Controls: try defaultFormFactor and cwvUrl in the section object. */
+export const Default = { args: { section: { defaultFormFactor: 'desktop', cwvUrl: 'https://sugartown.io' } } }
 
 /** Mobile: field sample under the minimum, so the low-sample note shows. */
 export const Mobile = { args: { section: { defaultFormFactor: 'mobile', cwvUrl: 'https://sugartown.io' } } }
@@ -29,4 +35,4 @@ export const Mobile = { args: { section: { defaultFormFactor: 'mobile', cwvUrl: 
 /** Edge case: a URL with no Lighthouse run shows the data-unavailable state. */
 export const NoLabRun = { args: { section: { defaultFormFactor: 'desktop', cwvUrl: 'https://sugartown.io/not-measured' } } }
 
-export const Snapshot = snapshotStory(meta, { Desktop, Mobile, NoLabRun }, { gap: 56 })
+export const Snapshot = snapshotStory(meta, { Default, Mobile, NoLabRun }, { gap: 56 })

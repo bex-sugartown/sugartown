@@ -16,7 +16,7 @@ const meta: Meta<typeof Swatch> = {
   tags: ['autodocs'],
   parameters: { layout: 'centered' },
   argTypes: {
-    color: { control: 'text' },
+    color: { control: 'color', description: 'A CSS colour, or null for an outlined empty square (set it in a story arg; the picker cannot produce null)' },
     label: { control: 'text' },
     size:  { control: { type: 'number', min: 4, max: 24 } },
   },

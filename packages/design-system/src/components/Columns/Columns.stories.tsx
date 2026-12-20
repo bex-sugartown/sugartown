@@ -7,6 +7,13 @@ const meta: Meta<typeof Columns> = {
   title: 'Foundations/Layout/Columns',
   component: Columns,
   parameters: { layout: 'padded' },
+  argTypes: {
+    count: { control: 'inline-radio', options: [2, 3, 4], description: 'Number of columns.' },
+    gap: { control: 'select', options: ['0', '1', '2', '3', '4', '5', '6'], description: 'Gap between columns, `--st-space-{n}`.' },
+    collapse: { control: 'inline-radio', options: ['sm', 'md', 'lg'], description: 'Breakpoint below which the columns stack to one.' },
+    children: { table: { disable: true } },
+    className: { table: { disable: true } },
+  },
 };
 export default meta;
 type Story = StoryObj<typeof Columns>;
@@ -16,6 +23,16 @@ const Cell = ({ children }: { children: React.ReactNode }) => (
     {children}
   </div>
 );
+
+/** Default, one set of columns driven by the Controls: try `count`, `gap` and `collapse`. */
+export const Default: Story = {
+  args: {
+    count: 2,
+    gap: '5',
+    collapse: 'md',
+    children: [<Cell key="1">Column 1</Cell>, <Cell key="2">Column 2</Cell>, <Cell key="3">Column 3</Cell>, <Cell key="4">Column 4</Cell>],
+  },
+};
 
 export const TwoColumn: Story = {
   render: () => (
@@ -59,4 +76,4 @@ export const WithCollapseAtMd: Story = {
 };
 
 // #353: the file's one Chromatic snapshot, built from the stories above.
-export const Snapshot = snapshotStory(meta, { TwoColumn, ThreeColumn, FourColumn, WithCollapseAtMd })
+export const Snapshot = snapshotStory(meta, { Default, TwoColumn, ThreeColumn, FourColumn, WithCollapseAtMd })

@@ -3,13 +3,7 @@ import { useState } from 'react'
 import FilterStrip from './FilterStrip'
 
 import { snapshotStory } from '@sugartown/storybook-docs'
-const meta: Meta<typeof FilterStrip> = {
-  title: 'Patterns/FilterStrip',
-  component: FilterStrip,
-  parameters: { layout: 'padded' },
-}
-export default meta
-type Story = StoryObj<typeof FilterStrip>
+type Story = StoryObj<typeof Controlled>
 
 const GRAPH_FILTERS = [
   { key: 'all', label: 'All' },
@@ -27,15 +21,34 @@ const GRAPH_FILTERS = [
   },
 ]
 
-function Controlled({ filters = GRAPH_FILTERS, defaultKey = 'all', count }: { filters?: typeof GRAPH_FILTERS, defaultKey?: string, count?: string }) {
+// Holds the active key so a click works. It forwards `filters`, `label`, `count` and `className`,
+// and takes the starting key as `defaultKey`, so the Controls act on the props the component takes.
+function Controlled({ filters = GRAPH_FILTERS, defaultKey = 'all', count, label, className }: { filters?: typeof GRAPH_FILTERS, defaultKey?: string, count?: string, label?: string, className?: string }) {
   const [active, setActive] = useState(defaultKey)
+  // A Control change to defaultKey resets the active chip (adjusting state during render, no effect).
+  const [seenKey, setSeenKey] = useState(defaultKey)
+  if (seenKey !== defaultKey) { setSeenKey(defaultKey); setActive(defaultKey) }
   const liveCount = count ?? (active === 'all' ? '45 items visible' : `18 ${filters.find(f => f.key === active)?.label?.toLowerCase() ?? active} visible`)
-  return <FilterStrip filters={filters} activeKey={active} onChange={setActive} count={liveCount} />
+  return <FilterStrip filters={filters} activeKey={active} onChange={setActive} count={liveCount} label={label} className={className} />
 }
 
+const meta: Meta<typeof Controlled> = {
+  title: 'Patterns/FilterStrip',
+  component: Controlled,
+  parameters: { layout: 'padded' },
+  argTypes: {
+    filters: { control: 'object', description: 'Chips: key, label, and an optional dotToken (a CSS custom property name) for the colour dot.' },
+    defaultKey: { control: 'select', options: ['all', 'article', 'caseStudy', 'node'], description: 'The active chip key at the start.' },
+    count: { control: 'text', description: 'The count string after the chips. Empty shows a live count.' },
+    label: { control: 'text', description: 'The SHOW label, also the group\'s aria-label.' },
+    className: { control: 'text' },
+  },
+}
+export default meta
+
+/** Default, one FilterStrip driven by the Controls: try the filters, the active chip, the label and the count, then click a chip. */
 export const Default: Story = {
-  render: () => <Controlled />,
-  name: 'All active — default state',
+  args: { filters: GRAPH_FILTERS, defaultKey: 'all' },
 }
 
 export const ArticleActive: Story = {
