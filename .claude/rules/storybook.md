@@ -32,14 +32,31 @@ There is no `Legacy/` category. Delete a deprecated component or file it under i
 
 | Entry | Shows |
 |---|---|
-| Docs | the autodocs page: props table and Controls |
+| Docs | the autodocs page: props table and Controls, with the Default story as its one live example |
+| Default | the component's single implementation, driven by Controls so any prop combination can be tried (Chip: `Default`) |
 | one entry per variant | that variant in every state it has (for Chip: `Tag`, `Badge`) |
-| Snapshot (Chromatic) | every variant and state once, one row per story case |
+| Snapshot (Chromatic) | the Default instance, then every variant and state once, one row per story case |
 | Guidelines | the usage doc |
 
 **A variant changes what the component is** (Chip `tag` and `badge`). **A state or modifier changes how one variant looks** (static or selectable, selected, inverse, colour dot). A state or modifier is a labelled section inside its variant's story, never its own sidebar entry.
 
 **A new variant gets a new story. A new state or modifier gets a new section in an existing story.** Add the section to the variant's story, then to the Snapshot (below).
+
+### The Default story
+
+**Every component has a `Default` story: one instance of the component whose props are all set from Controls.** It is the example autodocs shows on the Docs page, so a reader can change any prop and see the result. It is not a variant (below). Source: `docs/conventions/storybook-section-rules.md` section 02 (Live Preview: the first story in the file is the one shown). Without a Default first, the Docs page opens on whatever story comes first, such as a lineup that the Controls cannot change (Chip, ST-424).
+
+| Rule | Detail |
+|---|---|
+| Position | The first story export in the file. Autodocs takes the first story as its primary story. |
+| Content | `args` only, with no `render` function and no sections. The component renders from `args`, so the Controls act on it. |
+| Starting args | The smallest working instance: the label or children, the most common variant, the default size. Chip: `{ label: 'Chip', variant: 'tag', size: 'md' }`. |
+| Controls | `argTypes` gives every prop a control. A prop that takes a node, such as `icon`, uses a `select` of a short named list with `mapping` to the nodes: the icons already in production code (Chip: AlignLeft, ListFilter, Check, X, ChevronDown). A prop with a closed set of values lists them all in `options`. |
+| Subtitle | "Default, one {component} driven by the Controls: ..." naming the props to try. |
+| Snapshot | One row labelled "Default", before the variant rows. |
+| Layout | `layout: 'centered'`. |
+
+A component with no variants still has Default, and Default is then its only story before Snapshot and Guidelines.
 
 ### Story subtitles
 
@@ -52,7 +69,7 @@ There is no `Legacy/` category. Delete a deprecated component or file it under i
 ### Adding a component or variant
 
 1. List the component's variants (props that change what it is) and the states each has. Write them in the epic doc or the commit message before any story file changes.
-2. Create one story per variant. Put each state or modifier in it as a labelled section.
+2. Create the `Default` story first, then one story per variant. Put each state or modifier in it as a labelled section.
 3. Write each story's subtitle.
 4. Add the Snapshot (Chromatic) story with one row per case, in the same order as the stories.
 5. Update the registry row (`docs/conventions/component-registry.md`) and run `pnpm validate:snapshots`, `pnpm validate:story-titles` and `pnpm validate:registry-stories`.
