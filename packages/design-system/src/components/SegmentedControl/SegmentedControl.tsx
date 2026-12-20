@@ -106,6 +106,7 @@ export const SegmentedControl: React.FC<SegmentedControlProps> = ({
             size="sm"
             lift={false}
             href={opt.href}
+            aria-current={opt.href && isActive ? 'page' : undefined}
             isActive={isActive}
             icon={opt.icon}
             iconPosition={iconPosition}

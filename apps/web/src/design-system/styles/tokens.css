@@ -540,9 +540,6 @@
   --st-cwv-warn-fg: var(--st-color-amber-400);
   --st-cwv-poor-arc: var(--st-color-maroon-400);
   --st-cwv-poor-fg: var(--st-color-maroon-300);
-  --st-segmented-bg: var(--st-color-midnight-700);
-  --st-segmented-active-bg: var(--st-color-midnight-800);
-  --st-segmented-border: var(--st-color-border-subtle);
   --st-pri-med: var(--st-color-amber-450);
   --st-pri-low: var(--st-color-softgrey-400);
   --st-posture-strong: var(--st-color-seafoam-700);
@@ -620,8 +617,6 @@
   --st-kg-node-project: var(--st-color-pink);
   --st-pink: var(--st-color-pink);
   --st-green: var(--st-color-seafoam);
-  --st-segmented-fg: var(--st-color-text-muted);
-  --st-segmented-active-fg: var(--st-color-text-default);
   --st-pri-high: var(--st-color-pink);
   --st-breadcrumb-link-color: var(--st-color-text-muted);
   --st-breadcrumb-current-color: var(--st-color-text-brand);

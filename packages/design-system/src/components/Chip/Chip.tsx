@@ -77,6 +77,8 @@ interface ChipInteractionProps {
   'aria-checked'?: boolean;
   /** Roving tabindex for a radio group: 0 for the checked option, -1 for the rest. */
   tabIndex?: number;
+  /** Marks a link chip as the current item in its group (SegmentedControl passes "page", ST-425). Omit for other links. */
+  'aria-current'?: 'page';
 }
 
 /**
@@ -90,6 +92,7 @@ interface ChipBadgeProps extends ChipBaseProps {
   role?: never;
   'aria-checked'?: never;
   tabIndex?: never;
+  'aria-current'?: never;
 }
 
 /**
@@ -113,6 +116,7 @@ export const Chip: React.FC<ChipProps> = ({
   role,
   'aria-checked': ariaChecked,
   tabIndex,
+  'aria-current': ariaCurrent,
   lift = true,
   isActive = false,
   color,
@@ -169,7 +173,7 @@ export const Chip: React.FC<ChipProps> = ({
 
   if (href) {
     return (
-      <Link href={href} className={classNames} style={chipStyle} aria-label={ariaLabel} aria-current={isActive ? 'page' : undefined}>
+      <Link href={href} className={classNames} style={chipStyle} aria-label={ariaLabel} aria-current={ariaCurrent}>
         {content}
       </Link>
     );
