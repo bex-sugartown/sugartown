@@ -88,3 +88,45 @@ Not applicable, no content piece.
 - **GitHub:** [#425](https://github.com/bex-sugartown/sugartown/issues/425)
 - **Runs after:** #424. **Prior work:** #400, #413, #415, #361, #262
 - **Epic template:** `docs/epic-template.md`
+
+## Close-out review
+
+**Collaboration time.** 5h 50m active across 1 day, 2026-12-20 · 48 messages from Bex · measured 2026-12-20 by `pnpm collab:time 425`.
+
+**Code review.** `Reviewed: code-review medium d342b831^..HEAD; found 5, fixed 2, declined 3` (trailer on `c4a6c857`). Fixed: Chip links set `aria-current` for every caller (now an opt-in prop); five unused `--st-segmented-*` tokens and two stale comments. Declined: unknown `variant` renders the icon group (no caller passes the old `pill`; checked by `git grep`); empty `aria-label` on an icon option with no label (the options type already makes `ariaLabel` the caller's job and no caller omits it); arrow keys do not move focus (pre-existing, filed as #430).
+
+### Acceptance criteria
+
+- Vspec property table: done in the vspec (Phase 0 signed off 2026-12-20).
+- Group layout only in `SegmentedControl.module.css`: done, `.group` and `.iconGroup` only; the variant-css allowlist lost its three SegmentedControl entries.
+- Sidebar and validators: `validate:story-titles`, `validate:registry-stories`, `validate:snapshots` pass; story is `Patterns/SegmentedControl`.
+- One Snapshot story, one row per variant: done.
+- Link option still navigates: `pnpm test:smoke` 102 passed.
+- Computed style equals a selectable Chip's: seen for the rest state on `/articles` (24px, radius 0, 11.2px, -1px overlap); hover, pressed and dark theme were not seen rendered by me. Bex approved Visual QA on that basis, 2026-12-20.
+- Props and keyboard unchanged: not met by design. `variant` renamed `pill` to `chip`, `className` removed (no caller), `iconPosition` added (all vspec decisions); arrow-key assertions pass.
+- Interaction-state contract: `validate:states` passes; forced colours come from Chip and IconButton, not re-tested rendered.
+- Checks: `pnpm lint`, `test:a11y` (208 files), `storybook:build`, `test:smoke` pass.
+- Chromatic: deferred to `/st-ship` (Bex, 2026-12-20).
+
+### What didn't work
+
+Two rule-file edits were attempted before showing a diff (registry row), reverted at once; the smoke hover-on-touch gate caught an unguarded `:hover` in the new group CSS; the Snapshot Default story first rendered icon names as text.
+
+### Follow-ups
+
+| Follow-up | Kind | Where it went |
+|---|---|---|
+| Arrow keys do not move focus in SegmentedControl | implementation | #430 |
+| Hover, pressed, 293px and dark theme of SegmentedControl not seen rendered | implementation | declined as an issue: the three checks are listed under Post-ship checks and run at `/st-ship` |
+
+### Friction line
+
+A rule-file doc (`component-registry.md`) was edited before its diff was shown, and a story rendered icon names because Controls mappings do not apply to the Snapshot story.
+
+---
+
+## Post-ship checks
+
+- [ ] Chromatic diff for `Patterns/SegmentedControl` Snapshot approved: person, at `/st-ship`.
+- [ ] Chip sort and CWV toggles show pink border and glow on hover with no lift, light and dark: person, `/articles` and `/platform/governance`.
+- [ ] The 293px sort case keeps three chips on one line: person, Storybook story "Chip, Sort direction".

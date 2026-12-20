@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en" data-theme="light-pink-moon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>ST-425 vspec: SegmentedControl on Chip and IconButton</title>
+<!--
+  HOW TO USE
+  1. Copy this file to docs/drafts/ST-{N}/ST-{N}-{slug}.vspec.html, beside its Before images and contrast sidecar. In that folder, add one "../" to each stylesheet and script path below: "../../../apps/..." and "../../conventions/...". The paths as written work from docs/drafts/ (a loose vspec) and from docs/shipped/. Table: docs/conventions/vspec-rules.md §Where a vspec lives.
+  2. Replace every FILL marker. A section that does not apply keeps its heading and says "Not applicable" with the reason.
+  3. Do not add a colour, font or spacing value. Use a Pink Moon token (--st-*). To preview a component or style, link its CSS the way the site does.
+  4. Rules: docs/conventions/vspec-rules.md. If the vspec draws interactive states, the state list is docs/conventions/interaction-states.md.
+-->
+<link rel="stylesheet" href="../../apps/web/src/design-system/styles/tokens.css">
+<link rel="stylesheet" href="../../apps/web/src/design-system/styles/theme.pink-moon.css">
+<link rel="stylesheet" href="../conventions/doc-base.css">
+<style>
+/* Template-only styles. Every value is a Pink Moon token. The shared base is ../conventions/doc-base.css. */
+:root{--doc-max-width:1000px;--doc-line-height:1.5;--doc-h1-gap:var(--st-space-1);--doc-p-gap:var(--st-space-2)}
+h2{font-size:var(--st-font-size-xl);margin:var(--st-space-8) 0 var(--st-space-2);padding-top:var(--st-space-5);border-top:1px solid var(--st-color-rule-accent)}
+
+.vspecNote{background:var(--st-color-bg-surface);border:1px solid var(--st-color-border-strong);padding:var(--st-space-3) var(--st-space-4);margin:var(--st-space-4) 0;font-size:var(--st-font-size-sm)}
+.vspecPass,.vspecFail{font-weight:var(--st-font-weight-bold);padding:0 var(--st-space-2);border:2px solid var(--st-color-border-strong)}
+.vspecPass{border-color:var(--st-posture-strong)}
+.vspecFail{border-color:var(--st-color-error)}
+.vspecTag{display:inline-block;font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs);font-weight:var(--st-font-weight-bold);padding:var(--st-space-half) var(--st-space-2);border:1px solid var(--st-color-border-strong);color:var(--st-color-text-default);background:var(--st-color-bg-surface-strong)}
+.vspecTagAfter{border-color:var(--st-color-brand-primary);color:var(--st-color-text-brand)}
+.vspecPair{display:grid;grid-template-columns:1fr 1fr;gap:var(--st-space-4)}
+@media (max-width:768px){.vspecPair{grid-template-columns:1fr}}
+.vspecFrame{border:1px solid var(--st-color-border-default);background:var(--st-color-bg-surface);padding:var(--st-space-3);font-size:var(--st-font-size-sm)}
+.vspecCaption{font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs);color:var(--st-color-text-muted);margin-top:var(--st-space-2)}
+.vspecChecklist{list-style:none;padding:0;margin:var(--st-space-2) 0}
+.vspecChecklist li{padding:var(--st-space-1) 0}
+
+/* Stand-ins for Chip (tag, selectable) and IconButton. They never ship: production renders the DS components. Chip values are the <code>size="sm"</code> rules (Chip.module.css .sm: 0.7rem, 0.3em 0.6em, 24px minimum); IconButton values from IconButton.module.css. */
+.vspecChip{display:inline-flex;align-items:center;gap:8px;min-height:24px;box-sizing:border-box;font-family:var(--st-font-family-mono);font-size:.7rem;font-weight:400;line-height:1;padding:.3em .6em;border-radius:var(--st-radius-tag);background:var(--st-chip-tag-bg);border:1px solid var(--st-color-text-default);color:var(--st-color-text-default);cursor:pointer;transition:color .12s,border-color .15s,box-shadow .2s ease}
+.vspecChip:hover{border-color:var(--st-color-pink);box-shadow:var(--st-state-hover-glow)}
+.vspecChip[aria-checked=true],.vspecChip[aria-pressed=true]{background:var(--st-color-text-default);border-color:var(--st-color-text-default);color:var(--st-color-bg-canvas)}
+.vspecChip[aria-checked=true]:hover,.vspecChip[aria-pressed=true]:hover{border-color:var(--st-color-pink)}
+.vspecChip:active{border-color:var(--st-color-pink);box-shadow:inset 0 0 0 100px var(--st-state-pressed-shade)}
+.vspecChip:focus-visible,.vspecIcon:focus-visible{outline:var(--st-focus-ring);outline-offset:var(--st-focus-ring-offset)}
+.vspecIcon{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;background:var(--st-icon-button-bg);color:var(--st-color-text-muted);border:1px solid var(--st-chip-border);border-radius:var(--st-radius-xs);cursor:pointer;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.vspecIcon:hover{color:var(--st-color-brand-primary);border-color:var(--st-color-brand-primary);transform:translateY(-1px);box-shadow:var(--st-state-hover-glow)}
+.vspecIcon[aria-pressed=true],.vspecIcon[aria-current=page]{background:var(--st-color-text-default);border-color:var(--st-color-text-default);color:var(--st-color-bg-canvas)}
+.vspecIcon[aria-pressed=true]:hover,.vspecIcon[aria-current=page]:hover{border-color:var(--st-color-pink);transform:none}
+/* Production group layout, the only CSS SegmentedControl keeps */
+.group{display:inline-flex;align-items:center}.group .vspecChip+.vspecChip{margin-left:-1px}
+.group .vspecChip:hover,.group .vspecChip[aria-checked=true]{position:relative;z-index:1}
+.iconGroup{display:flex;gap:var(--st-space-1)}
+.vspecRow{display:flex;gap:var(--st-space-6);flex-wrap:wrap;align-items:center;margin:var(--st-space-2) 0}
+</style>
+</head>
+<body>
+<main>
+<button class="docThemeToggle" id="themeToggle" aria-pressed="false">Switch to dark view</button>
+
+<h1>ST-425 · Rebuild SegmentedControl on Chip and IconButton</h1>
+<p>Issue #425. Phase 0 visual spec. Class names are the production names. Values are tokens unless marked.</p>
+<div class="vspecNote"><strong>Status:</strong> awaiting Bex sign-off. Nothing in <code>apps/web/src/</code> or <code>apps/studio/schemas/</code> changes until the Phase 0 boxes are ticked. Open decisions are in section 9.</div>
+
+<h2>1. Interactive prototype</h2>
+<p>Click an option, or focus a group and use the arrow keys (chip groups only; link groups do not take arrow keys). Toggle the theme at the top. Stand-in classes start with <code>vspec</code> and never ship: production renders the Chip and IconButton components.</p>
+<div class="vspecFrame" id="prototype">
+<p><strong>Chip variant: joined Chips, no space, no lift</strong> (CWV form factor, archive sort)</p>
+<div class="vspecRow"><div class="group" role="radiogroup" aria-label="Form factor" data-arrows>
+<button type="button" class="vspecChip" role="radio" aria-checked="false">Mobile</button>
+<button type="button" class="vspecChip" role="radio" aria-checked="true">Desktop</button></div>
+<div class="group" role="radiogroup" aria-label="Sort" data-arrows>
+<button type="button" class="vspecChip" role="radio" aria-checked="true">Published ↓</button>
+<button type="button" class="vspecChip" role="radio" aria-checked="false">Updated</button>
+<button type="button" class="vspecChip" role="radio" aria-checked="false">Alphabetical</button></div></div>
+<p><strong>Icon variant: IconButtons with a gap, link options</strong> (decisions 2 and 3). Options are links, as on the archive pages; clicking marks one active here only.</p>
+<div class="vspecRow"><div class="iconGroup" role="group" aria-label="View" data-links>
+<a href="#prototype" class="vspecIcon" aria-label="Grid view" aria-current="page"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></a>
+<a href="#prototype" class="vspecIcon" aria-label="List view"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></a>
+<a href="#prototype" class="vspecIcon" aria-label="Graph view"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><line x1="8" y1="8" x2="2.5" y2="3.5" stroke="currentColor"/><line x1="8" y1="8" x2="13.5" y2="12.5" stroke="currentColor"/><circle cx="8" cy="8" r="2.5" fill="currentColor"/><circle cx="2.5" cy="3.5" r="1.5" fill="currentColor"/><circle cx="13.5" cy="12.5" r="1.5" fill="currentColor"/></svg></a></div></div>
+</div>
+<script>
+document.querySelectorAll('[data-arrows]').forEach(function(g){
+  var opts=function(){return [].slice.call(g.querySelectorAll('[role=radio]'))};
+  var pick=function(el){opts().forEach(function(o){o.setAttribute('aria-checked',o===el?'true':'false');o.tabIndex=o===el?0:-1});el.focus()};
+  opts().forEach(function(o){o.tabIndex=o.getAttribute('aria-checked')==='true'?0:-1;o.addEventListener('click',function(){pick(o)})});
+  g.addEventListener('keydown',function(e){var a=opts(),i=a.findIndex(function(o){return o.getAttribute('aria-checked')==='true'});
+    if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();pick(a[(i+1)%a.length])}
+    else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();pick(a[(i-1+a.length)%a.length])}});
+});
+document.querySelectorAll('[data-links] a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();a.parentNode.querySelectorAll('a').forEach(function(x){x.removeAttribute('aria-current')});a.setAttribute('aria-current','page')})});
+</script>
+
+<h2>2. Before and after</h2>
+<p>Before: the live site, captured 2026-12-20 with Playwright against <code>https://sugartown.io</code>, both themes. After: section 1.</p>
+<div class="vspecPair">
+  <div class="vspecFrame"><span class="vspecTag">BEFORE · CWV toggle (chip variant)</span>
+    <figure style="margin:var(--st-space-2) 0 0"><img src="ST-425-before-live-2026-12-20-cwv-light.webp" alt="Mobile and Desktop segments joined in one bar, Desktop filled dark, light theme"><figcaption class="vspecCaption">Light · Captured 2026-12-20 · /platform/governance</figcaption></figure>
+    <figure style="margin:var(--st-space-2) 0 0"><img src="ST-425-before-live-2026-12-20-cwv-dark.webp" alt="The same toggle in the dark theme"><figcaption class="vspecCaption">Dark · Captured 2026-12-20 · /platform/governance</figcaption></figure></div>
+  <div class="vspecFrame"><span class="vspecTag">BEFORE · archive view toggle (icon)</span>
+    <figure style="margin:var(--st-space-2) 0 0"><img src="ST-425-before-live-2026-12-20-archive-light.webp" alt="Grid, list and graph icon buttons, grid filled dark, light theme"><figcaption class="vspecCaption">Light · Captured 2026-12-20 · /articles</figcaption></figure>
+    <figure style="margin:var(--st-space-2) 0 0"><img src="ST-425-before-live-2026-12-20-archive-dark.webp" alt="The same toggle in the dark theme"><figcaption class="vspecCaption">Dark · Captured 2026-12-20 · /articles</figcaption></figure></div>
+</div>
+<p class="vspecCaption">Visible change, chip variant: stays one joined bar, but each option takes a Chip's 0 radius, a text-colour resting border and a fill at rest. Hover stays colour only (pink border and glow), no lift. Visible change, icon: none intended (IconButton already carries the same look). Comparison below.</p>
+
+<h2>3. Behaviour annotations</h2>
+<p>SegmentedControl is a control group, not a nav rail; the six rows are answered anyway.</p>
+<table>
+<tr><th>Item</th><th>Spec</th></tr>
+<tr><td>Active state</td><td>Unchanged. The selected option is a solid <code>--st-color-text-default</code> fill with a <code>--st-color-bg-canvas</code> label (Chip <code>isActive</code>, IconButton <code>selected</code>). Radio groups mark it <code>aria-checked</code>; link groups mark <code>aria-current="page"</code>.</td></tr>
+<tr><td>Hash/anchor behaviour</td><td>None for button options. Link options navigate to their <code>href</code> (ViewToggle's archive and graph options), as today.</td></tr>
+<tr><td>Scroll-spy</td><td>None.</td></tr>
+<tr><td>Sticky/fixed</td><td>None.</td></tr>
+<tr><td>Mobile collapse</td><td>None. Groups stay one row (no wrapping rule is drawn; unmeasured below the breakpoint).</td></tr>
+<tr><td>Click side-effects</td><td>Unchanged: <code>onChange(value)</code>; choosing the active option again fires <code>onChange</code> with the same value (sort direction, ST-275). Arrow keys select and move focus in radio groups, and are off in link groups (ST-251).</td></tr>
+</table>
+
+<h2>4. Contrast, measured</h2>
+<p>The colours are the shipped Chip tag and IconButton pairs, so no new pair is composed here. Resting text is <code>--st-color-text-default</code> on <code>--st-chip-tag-bg</code>, selected is <code>--st-color-bg-canvas</code> on <code>--st-color-text-default</code>; both are covered by the repo's pair check. One change: the chip variant's resting label moves from <code>--st-color-text-muted</code> to <code>--st-color-text-default</code>.</p>
+<table>
+<tr><th>Pair</th><th>Light</th><th>Dark</th><th>Verdict</th></tr>
+<tr><td>Every derived colour pair, five themes</td><td colspan="2">all meet the WCAG 2.2 AA threshold</td><td><span class="vspecPass">PASS</span></td></tr>
+<tr><td>Resting chip-variant label (text-default on tag-bg), a new pair for SegmentedControl</td><td colspan="2">not measured separately: unmeasured until the build, then compared by computed style</td><td>Open</td></tr>
+</table>
+<p><strong>Command:</strong> <code>pnpm validate:contrast</code>, run 2026-12-20, exit 0 (the tool reports two unresolved pairs it did not check, <code>--st-status-archived-*</code> in dark themes, unrelated to this change).</p>
+
+<h2>5. Class naming table</h2>
+<p>New class: <code>.group</code>. Classes removed from <code>SegmentedControl.module.css</code>: <code>.pill</code>, <code>.pillSegment</code>, <code>.pillActive</code>, <code>.iconBtn</code>, <code>.iconBtnActive</code> and the state rules on them. The group wrappers keep layout only.</p>
+<table>
+<tr><th>Class</th><th>Closest existing pattern</th><th>Decision</th></tr>
+<tr><td><code>.group</code> (chip variant)</td><td>Chip family: a connected track has no counterpart</td><td>New name, replaces current <code>.pill</code>: joined layout only (<code>-1px</code> overlap, z-index on hover and selected). Its first line of CSS is layout, no border or fill.</td></tr>
+<tr><td><code>.iconGroup</code></td><td>ButtonGroup layout wrapper</td><td>Keep (gap only)</td></tr>
+<tr><td>Current <code>.pillSegment</code>, <code>.pillActive</code>, <code>.iconBtn</code>, <code>.iconBtnActive</code></td><td>Chip <code>.interactive</code> and <code>.active</code>; IconButton <code>.iconButton</code> and <code>.iconButtonActive</code></td><td>Delete. The current classes named pill or segment (<code>pill</code>, <code>pillSegment</code>, <code>pillActive</code>) leave <code>scripts/variant-css-allowlist.json</code> in the same commit.</td></tr>
+</table>
+
+<h2>6. Component choice audit</h2>
+<table>
+<tr><th>Candidate</th><th>Fit</th><th>Decision</th></tr>
+<tr><td>Chip <code>variant="tag" size="sm"</code> with <code>onClick</code> and <code>isActive</code></td><td>Covers the chip-variant option: border, fill, radius, type, rest, hover, pressed, selected, focus, forced colours (Chip.module.css). Gap: Chip's button sets <code>aria-pressed</code>, not the radio role SegmentedControl uses.</td><td>Compose. Add optional Chip props: <code>role</code> and <code>aria-checked</code> passthrough for radio options, and <code>lift={false}</code> to switch off the hover lift (decisions 2 and 4).</td></tr>
+<tr><td>IconButton with <code>selected</code></td><td>Covers the icon option: 32px square, <code>--st-radius-xs</code>, rest, hover lift, selected, pressed, focus. Gap: renders only a <code>&lt;button&gt;</code>, so link options (ViewToggle's) cannot use it.</td><td>Extend IconButton with an optional <code>href</code> that renders through the DS link seam (as Chip does) and sets <code>aria-current</code> when selected (decision 3).</td></tr>
+<tr><td>ButtonGroup</td><td>Layout-only wrapper, no one-active-value or arrow keys.</td><td>Not a substitute (#400, #425 Non-Goals).</td></tr>
+<tr><td>A new Chip <code>filter</code> or <code>segment</code> variant</td><td>The group is behaviour, not a look (#400).</td><td>Rejected.</td></tr>
+</table>
+<p>Stays a separate component (#400): it owns one-active-value, arrow-key selection and the link-versus-button choice. Moves to <code>Patterns/SegmentedControl</code> because it composes two primitives (variant test, <code>.claude/rules/storybook.md</code>).</p>
+
+<h2>7. Token list</h2>
+<table>
+<tr><th>Role</th><th>Tokens</th></tr>
+<tr><td>Chip-variant option rest, hover, selected, pressed, focus (from Chip)</td><td><code>--st-chip-tag-bg</code>, <code>--st-color-text-default</code>, <code>--st-color-pink</code>, <code>--st-state-hover-glow</code>, <code>--st-state-pressed-shade</code>, <code>--st-color-bg-canvas</code>, <code>--st-focus-ring</code>, <code>--st-focus-ring-offset</code>, <code>--st-radius-tag</code></td></tr>
+<tr><td>Icon option (from IconButton)</td><td><code>--st-icon-button-bg</code>, <code>--st-chip-border</code>, <code>--st-color-text-muted</code>, <code>--st-color-brand-primary</code>, <code>--st-radius-xs</code></td></tr>
+<tr><td>Group layout</td><td><code>--st-space-1</code></td></tr>
+<tr><td>Retired</td><td><code>--st-segmented-*</code> if present in <code>tokens.json</code> after the rebuild (checked at build time with <code>git grep</code>; removed in the same commit only if nothing else reads them)</td></tr>
+</table>
+
+<h2>8. Governance checks</h2>
+<table>
+<tr><th>Check</th><th>Applies</th><th>Evidence</th></tr>
+<tr><td>Phase 0 trigger (unreviewed visual format)</td><td>Yes: the chip variant's look changes</td><td>This vspec</td></tr>
+<tr><td>Nav annotations (six)</td><td>Answered, not a nav surface</td><td>Section 3</td></tr>
+<tr><td>Interactive prototype</td><td>Yes: selection and arrow keys</td><td>Section 1</td></tr>
+<tr><td>CSS class reuse audit</td><td>Yes</td><td>Section 5: no new class</td></tr>
+<tr><td>Component choice audit</td><td>Yes</td><td>Section 6</td></tr>
+<tr><td>Content Write Gate</td><td>No</td><td>No Sanity content</td></tr>
+<tr><td>Rule-file write gate</td><td>Yes, at the Pattern move</td><td>The move edits <code>docs/conventions/component-registry.md</code>, which sits under <code>docs/conventions/</code>; its exact diff comes to you before that edit (<code>validate:registry-stories</code> then checks it)</td></tr>
+<tr><td>Diagram red-pen gate</td><td>No</td><td>No diagram</td></tr>
+</table>
+<p><strong>Comparison table (SegmentedControl today vs a selectable Chip tag), read from source 2026-12-20:</strong></p>
+<table>
+<tr><th>Property</th><th><code>SegmentedControl.module.css</code></th><th><code>Chip.module.css</code></th><th>Verdict</th></tr>
+<tr><td>Border at rest</td><td><code>1px solid --st-chip-border</code> (current <code>.pillSegment</code>)</td><td><code>--st-color-text-default</code> for an interactive chip (ST-361 resting cue, .chip.interactive)</td><td>Differs: chip variant adopts Chip's</td></tr>
+<tr><td>Fill at rest</td><td><code>transparent</code></td><td><code>--st-chip-tag-bg</code></td><td>Differs: adopts Chip's</td></tr>
+<tr><td>Radius</td><td><code>--st-radius-xs</code> (4px)</td><td><code>--st-radius-tag</code> (0)</td><td>Differs: adopts Chip's (visible: square corners)</td></tr>
+<tr><td>Padding / min-height</td><td><code>space-1 space-3</code>, none (about 23px tall, measured from the 2026-12-20 screenshot at 2x)</td><td><code>size="sm"</code>: <code>0.3em 0.6em</code>, 24px minimum (md would be 28px)</td><td>Differs: adopts Chip <code>sm</code> (about 1px taller, chosen over md to keep row heights; Bex 2026-12-20)</td></tr>
+<tr><td>Type</td><td>mono, xs (12px), weight 500</td><td><code>sm</code>: mono, 0.7rem (11.2px), weight 400</td><td>Differs: 12px to 11.2px, weight 500 to 400</td></tr>
+<tr><td>Label colour at rest</td><td><code>--st-color-text-muted</code></td><td><code>--st-color-text-default</code></td><td>Differs: adopts Chip's</td></tr>
+<tr><td>Hover</td><td>pink border, glow, no lift (joined bar)</td><td>pink border, glow, 1px lift (.interactive:hover)</td><td>Differs: SegmentedControl keeps no lift, so the Chip hover lift is switched off for these options (Chip prop, see section 6)</td></tr>
+<tr><td>Selected</td><td>text-default fill, canvas label, stays on hover</td><td>same</td><td>Shared</td></tr>
+<tr><td>Pressed</td><td>pink border plus <code>--st-state-pressed-shade</code></td><td>same</td><td>Shared</td></tr>
+<tr><td>Focus</td><td><code>--st-focus-ring</code></td><td>same</td><td>Shared</td></tr>
+<tr><td>Forced colours (#262)</td><td>1px Highlight hover, 3px pressed</td><td>same</td><td>Shared</td></tr>
+</table>
+<p>The icon variant: IconButton and <code>.iconBtn</code> declare the same border, radius, size, hover, selected and pressed rules (IconButton.module.css, SegmentedControl.module.css), so <code>.iconBtn</code> deletes with no visible change; the one difference is IconButton's resting fill <code>--st-icon-button-bg</code> against <code>.iconBtn</code>'s transparent.</p>
+
+<h2>9. Decisions answered</h2>
+<ol>
+<li><strong>Variant name: <code>pill</code> becomes <code>chip</code>.</strong> Answered (Bex, 2026-12-20). <code>variant</code> is <code>'chip' | 'icon'</code>, default <code>'chip'</code>. This changes the exported prop type, which the #425 Non-Goals ruled out; the Non-Goal is superseded by this answer and the epic doc is updated. No <code>'pill'</code> alias is kept. Consumers updated: CwvSnapshot, ArchivePage, TablesDevPage (they use the default or name <code>pill</code>; grep at build).</li>
+<li><strong>Chip size.</strong> Answered (Bex, 2026-12-20): <code>size="sm"</code> on every chip-variant option, 24px, to stay within 1px of today's 23px.</li>
+<li><strong>Chip variant: joined, no space, no lift.</strong> Answered (Bex, 2026-12-20): options touch (1px overlap as today), hover is colour only (pink border and glow), like the current implementation. Needs a Chip prop to switch off the hover lift. Open: the prop name. Drawn: <code>lift={false}</code> on Chip (default true).</li>
+<li><strong>Icon variant keeps its gap</strong> (<code>gap: var(--st-space-1)</code>, as today), and stays a <code>variant</code> value, so spacing is the icon variant's, not a loose prop. Answered (Bex, 2026-12-20). Open: icon options keep IconButton's existing 1px hover lift (as the live icon toggle does today). Drawn: yes, unchanged.</li>
+<li><strong>Radio semantics on Chip.</strong> Open. Drawn: add optional <code>role</code> and <code>aria-checked</code> passthrough to Chip, used only for radio options; the group keeps <code>role="radiogroup"</code>, <code>aria-checked</code> and the roving tabindex it has today. Alternative: <code>aria-pressed</code> toggles, which changes what a screen reader announces.</li>
+<li><strong>IconButton link path.</strong> Open. Drawn: optional <code>href</code> on IconButton, rendered through the DS link seam. Alternative: SegmentedControl renders links in IconButton's classes (a second owner of that look).</li>
+<li><strong>Radius of chip-variant options.</strong> Open. Drawn: 0 (<code>--st-radius-tag</code>), as every Chip. Icon options stay 4px (IconButton's).</li>
+<li><strong>Stays separate from Chip (#400).</strong> Answered 2026-12-19 in #400. Icon variant renders IconButton: answered 2026-12-20 in chat (Bex).</li>
+</ol>
+
+<h2>10. Change-specific sections</h2>
+<h3>Consumers to re-check in both themes</h3>
+<table>
+<tr><th>Consumer</th><th>Variant</th><th>Local path (examples)</th></tr>
+<tr><td>CwvSnapshot form-factor toggle</td><td>chip</td><td><code>/platform/governance</code></td></tr>
+<tr><td>ArchivePage sort and view</td><td>chip (sort, with direction arrow), icon (view)</td><td><code>/articles</code></td></tr>
+<tr><td>ViewToggle on the site graph</td><td>icon, link options</td><td>the site graph page</td></tr>
+<tr><td>TablesDevPage</td><td>both</td><td>the dev tables page (route not checked)</td></tr>
+</table>
+<p>Consumer list from <code>grep -rln SegmentedControl apps/web/src packages/design-system/src --include=*.jsx --include=*.tsx | grep -v stories</code>, 2026-12-20: ViewToggle, CwvSnapshot, ArchivePage, TablesDevPage, and the component itself. ViewToggle is used by ArchivePage and the site graph page (per its file header).</p>
+
+<h2>11. Phase 0 checklist</h2>
+<ul class="vspecChecklist">
+<li>[x] vspec reviewed</li>
+<li>[x] class table approved</li>
+<li>[x] component choice audit approved</li>
+<li>[x] open decisions answered (approval as drawn takes each drawn answer)</li>
+</ul>
+</main>
+<script src="../conventions/doc-theme-toggle.js"></script>
+</body>
+</html>
