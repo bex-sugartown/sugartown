@@ -154,7 +154,7 @@ export default function TablesDevPage() {
       />
 
       <header className={styles.header}>
-        <p className={styles.badge}>DEV</p>
+        <Chip variant="badge" color="pink" size="sm" label="DEV" />
         <h1 className={styles.title}>Table component test bench</h1>
         <p className={styles.subtitle}>Real DS components · Real tokens · Real CSS. Not linked in nav.</p>
       </header>
