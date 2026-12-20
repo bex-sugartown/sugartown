@@ -1,18 +1,21 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, userEvent, within } from 'storybook/test';
+import { LayoutGrid, List } from 'lucide-react';
+import { snapshotStory } from '@sugartown/storybook-docs';
 import { SegmentedControl } from './SegmentedControl';
 
 const meta: Meta<typeof Controlled> = {
-  title: 'Components/SegmentedControl',
+  title: 'Patterns/SegmentedControl',
   component: Controlled,
   tags: ['autodocs'],
   parameters: { layout: 'centered' },
   argTypes: {
+    variant: { control: 'select', options: ['chip', 'icon'], description: 'chip: joined Chips with labels. icon: spaced IconButtons.' },
     'aria-label': { control: 'text', description: 'Accessible name for the group' },
     defaultValue: { control: 'text', description: 'Which option starts selected (the option `value`)' },
-    variant: { table: { disable: true } },
-    options: { table: { disable: true } },
+    activeDirection: { control: 'select', options: [undefined, 'asc', 'desc'], description: 'Sort arrow on the active option (chip variant only)' },
+    options: { control: 'object', description: 'Options: { label, icon, value, ariaLabel, href }' },
   },
 };
 
@@ -25,14 +28,30 @@ function Controlled(props: Omit<React.ComponentProps<typeof SegmentedControl>, '
   return <SegmentedControl {...props} value={value} onChange={setValue} />;
 }
 
-// ── Pill variant (text labels) — CWV mobile/desktop toggle ───────────────────
-export const PillMobileDesktop: Story = {
-  name: 'Pill — Mobile / Desktop',
+/**
+ * Default, one SegmentedControl driven by the Controls: try `variant` (chip or icon), `aria-label`, `defaultValue`,
+ * `activeDirection` and the `options` list.
+ */
+export const Default: Story = {
+  args: {
+    variant: 'chip',
+    'aria-label': 'View',
+    defaultValue: 'grid',
+    options: [
+      { label: 'Grid', icon: <LayoutGrid size={14} aria-hidden="true" />, value: 'grid', ariaLabel: 'Grid view' },
+      { label: 'List', icon: <List size={14} aria-hidden="true" />, value: 'list', ariaLabel: 'List view' },
+    ],
+  },
+};
+
+/** Chip variant, two options: joined Chips with labels, as the CWV Mobile and Desktop toggle. */
+export const ChipMobileDesktop: Story = {
+  name: 'Chip, Mobile / Desktop',
   args: { 'aria-label': 'Form factor', defaultValue: 'mobile' },
   render: (args) => (
     <Controlled
       {...args}
-      variant="pill"
+      variant="chip"
       options={[
         { label: 'Mobile', value: 'mobile' },
         { label: 'Desktop', value: 'desktop' },
@@ -42,8 +61,9 @@ export const PillMobileDesktop: Story = {
 };
 
 // #50 Phase 1: click selects, arrow keys move selection and wrap, roving tabindex follows it.
-export const PillThreeOptions: Story = {
-  name: 'Pill — Three options',
+/** Chip variant, three options: click selects, arrow keys move the selection and wrap, the tab stop follows it. */
+export const ChipThreeOptions: Story = {
+  name: 'Chip, Three options',
   args: { 'aria-label': 'Time range', defaultValue: '28d' },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -71,7 +91,7 @@ export const PillThreeOptions: Story = {
   render: (args) => (
     <Controlled
       {...args}
-      variant="pill"
+      variant="chip"
       options={[
         { label: '7d', value: '7d' },
         { label: '28d', value: '28d' },
@@ -113,8 +133,9 @@ const GraphIcon = () => (
   </svg>
 );
 
+/** Icon variant, two options: spaced IconButtons, as the archive Grid and List toggle. */
 export const IconGridList: Story = {
-  name: 'Icon — Grid / List',
+  name: 'Icon, Grid / List',
   args: { 'aria-label': 'Layout', defaultValue: 'grid' },
   render: (args) => (
     <Controlled
@@ -128,8 +149,9 @@ export const IconGridList: Story = {
   ),
 };
 
+/** Icon variant, three options: the archive toggle with the Graph view added. */
 export const IconThreeOptions: Story = {
-  name: 'Icon — Grid / List / Graph',
+  name: 'Icon, Grid / List / Graph',
   args: { 'aria-label': 'View', defaultValue: 'grid' },
   play: async ({ canvasElement }) => {
     const group = within(canvasElement).getByRole('radiogroup', { name: 'View' });
@@ -154,14 +176,14 @@ export const IconThreeOptions: Story = {
   ),
 };
 
-// ── Pill with a sort direction (ST-275) ───────────────────────────────────────
+// ── Chip variant with a sort direction (ST-275) ───────────────────────────────────────
 // The active option shows an arrow and its accessible name carries the direction. Choosing the
 // active option again calls onChange with the same value, and the parent flips the direction.
 function SortDemo({ start }: { start: { value: string; dir: 'asc' | 'desc' } }) {
   const [state, setState] = useState(start);
   return (
     <SegmentedControl
-      variant="pill"
+      variant="chip"
       aria-label="Sort by"
       value={state.value}
       activeDirection={state.dir}
@@ -177,9 +199,10 @@ function SortDemo({ start }: { start: { value: string; dir: 'asc' | 'desc' } }) 
   );
 }
 
-export const PillSortDirection: Story = {
-  name: 'Pill — Sort direction',
-  parameters: { layout: 'padded', chromatic: { disableSnapshot: false } },
+/** Chip variant, sort direction: the active option shows an arrow and its accessible name carries the direction. */
+export const ChipSortDirection: Story = {
+  name: 'Chip, Sort direction',
+  parameters: { layout: 'padded' },
   render: () => (
     <div style={{ display: 'grid', gap: '1rem' }}>
       <SortDemo start={{ value: 'published', dir: 'desc' }} />
@@ -200,3 +223,6 @@ export const PillSortDirection: Story = {
     await expect(within(group).getByRole('radio', { name: 'Alphabetical, ascending' })).toBeInTheDocument();
   },
 };
+
+// #353: the file's one Chromatic snapshot, one row per variant (ST-425).
+export const Snapshot = snapshotStory(meta, { Default, ChipMobileDesktop, ChipThreeOptions, IconGridList, IconThreeOptions, ChipSortDirection });

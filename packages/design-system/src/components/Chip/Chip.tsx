@@ -40,6 +40,11 @@ interface ChipBaseProps {
   size?: 'sm' | 'md' | 'fluid';
   /** Dark fill with white text, for chips laid over an image (ST-181). Omit for the default light chassis. */
   tone?: 'inverse';
+  /**
+   * Whether hover lifts the chip 1px. Defaults to true. SegmentedControl passes false so a joined bar stays
+   * aligned (ST-425). The pink border and glow on hover stay either way.
+   */
+  lift?: boolean;
   /** Extra class names (for external layout overrides) */
   className?: string;
   /** Accessible label when the visible text alone is insufficient */
@@ -64,6 +69,14 @@ interface ChipInteractionProps {
    * Useful for filter toggles or any click-to-select interaction.
    */
   onClick?: () => void;
+  /**
+   * Radio semantics for a chip inside a radio group (SegmentedControl, ST-425). With `role="radio"` and
+   * `aria-checked`, the button reports `aria-checked` instead of `aria-pressed`. Only meaningful with `onClick`.
+   */
+  role?: 'radio';
+  'aria-checked'?: boolean;
+  /** Roving tabindex for a radio group: 0 for the checked option, -1 for the rest. */
+  tabIndex?: number;
 }
 
 /**
@@ -74,6 +87,9 @@ interface ChipBadgeProps extends ChipBaseProps {
   variant: 'badge';
   href?: never;
   onClick?: never;
+  role?: never;
+  'aria-checked'?: never;
+  tabIndex?: never;
 }
 
 /**
@@ -94,6 +110,10 @@ export const Chip: React.FC<ChipProps> = ({
   children,
   href,
   onClick,
+  role,
+  'aria-checked': ariaChecked,
+  tabIndex,
+  lift = true,
   isActive = false,
   color,
   dotStyle = 'solid',
@@ -117,6 +137,7 @@ export const Chip: React.FC<ChipProps> = ({
     isBadge && styles.variantStatus,
     variant === 'tag' && styles.variantTag,
     isInteractive && styles.interactive,
+    !lift && styles.noLift,
     isActive && styles.active,
     size === 'sm' && styles.sm,
     size === 'fluid' && styles.sizeFluid,
@@ -148,7 +169,7 @@ export const Chip: React.FC<ChipProps> = ({
 
   if (href) {
     return (
-      <Link href={href} className={classNames} style={chipStyle} aria-label={ariaLabel}>
+      <Link href={href} className={classNames} style={chipStyle} aria-label={ariaLabel} aria-current={isActive ? 'page' : undefined}>
         {content}
       </Link>
     );
@@ -162,7 +183,10 @@ export const Chip: React.FC<ChipProps> = ({
         className={classNames}
         style={chipStyle}
         aria-label={ariaLabel}
-        aria-pressed={ariaExpanded === undefined ? isActive : undefined}
+        role={role}
+        tabIndex={tabIndex}
+        aria-checked={ariaChecked}
+        aria-pressed={ariaExpanded === undefined && ariaChecked === undefined ? isActive : undefined}
         aria-expanded={ariaExpanded}
       >
         {content}

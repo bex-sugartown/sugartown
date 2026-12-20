@@ -67,6 +67,14 @@
   }
 }
 
+/* ST-425: lift={false} keeps the pink border and glow on hover but not the 1px lift. */
+@media (hover: hover) {
+  .interactive.noLift:hover,
+  .active.interactive.noLift:hover {
+    transform: none;
+  }
+}
+
 /* ST-150: no motion on hover for visitors who ask for less */
 @media (prefers-reduced-motion: reduce) {
   @media (hover: hover) {

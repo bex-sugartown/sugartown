@@ -1,9 +1,10 @@
 import React, { useCallback } from 'react';
 import styles from './SegmentedControl.module.css';
-import { Link } from '../../link/Link';
+import { Chip } from '../Chip/Chip';
+import { IconButton } from '../IconButton/IconButton';
 
 export interface SegmentOption {
-  /** Text label — required for "pill" variant, optional for "icon" variant */
+  /** Text label — required for the "chip" variant, optional for the "icon" variant */
   label?: string;
   /** Icon element — rendered instead of / alongside label */
   icon?: React.ReactNode;
@@ -23,15 +24,15 @@ export interface SegmentedControlProps {
   value: string;
   onChange: (value: string) => void;
   /**
-   * "pill" — connected pill track with text labels (default; CWV mobile/desktop toggle)
-   * "icon" — spaced individual icon buttons (archive grid/list/graph toggle)
+   * "chip" — joined Chips with text labels (default; CWV mobile/desktop toggle, archive sort)
+   * "icon" — spaced IconButtons (archive grid/list/graph toggle)
    */
-  variant?: 'pill' | 'icon';
+  variant?: 'chip' | 'icon';
   /** Accessible label for the control group */
   'aria-label'?: string;
   className?: string;
   /**
-   * Sort direction of the active option ("pill" only). Shows an arrow in the active
+   * Sort direction of the active option ("chip" only). Shows an arrow in the active
    * segment and adds the direction to its accessible name. The parent flips it when the
    * active option is chosen again, since onChange fires with the same value (ST-275).
    */
@@ -42,7 +43,7 @@ export const SegmentedControl: React.FC<SegmentedControlProps> = ({
   options,
   value,
   onChange,
-  variant = 'pill',
+  variant = 'chip',
   'aria-label': ariaLabel = 'View options',
   className,
   activeDirection,
@@ -63,7 +64,7 @@ export const SegmentedControl: React.FC<SegmentedControlProps> = ({
   );
 
   const groupClass = [
-    variant === 'pill' ? styles.pill : styles.iconGroup,
+    variant === 'chip' ? styles.group : styles.iconGroup,
     className,
   ]
     .filter(Boolean)
@@ -78,53 +79,46 @@ export const SegmentedControl: React.FC<SegmentedControlProps> = ({
     >
       {options.map((opt) => {
         const isActive = opt.value === value;
-        const btnClass = [
-          variant === 'pill' ? styles.pillSegment : styles.iconBtn,
-          isActive && (variant === 'pill' ? styles.pillActive : styles.iconBtnActive),
-        ]
-          .filter(Boolean)
-          .join(' ');
-
-        const showDirection = isActive && variant === 'pill' && activeDirection;
+        const showDirection = isActive && variant === 'chip' && activeDirection;
         const directionName = activeDirection === 'asc' ? 'ascending' : 'descending';
-        const content = (
-          <>
-            {opt.icon}
-            {opt.label && <span>{opt.label}</span>}
-            {showDirection && <span aria-hidden="true">{activeDirection === 'asc' ? '↑' : '↓'}</span>}
-          </>
-        );
         const accessibleName = showDirection
           ? `${opt.ariaLabel ?? opt.label}, ${directionName}`
           : opt.ariaLabel ?? opt.label;
+        // Radio groups: a radio per option with a roving tabindex. Link groups: links (aria-current) and
+        // buttons (aria-pressed); Chip and IconButton set those themselves.
+        const radio = !hasLinks && !opt.href;
 
-        if (opt.href) {
+        if (variant === 'icon') {
           return (
-            <Link
+            <IconButton
               key={opt.value}
               href={opt.href}
-              className={btnClass}
-              aria-label={accessibleName}
-              aria-current={isActive ? 'page' : undefined}
+              selected={isActive}
+              aria-label={accessibleName ?? ''}
+              onClick={() => onChange(opt.value)}
+              {...(radio ? { role: 'radio', 'aria-checked': isActive, 'aria-pressed': undefined, tabIndex: isActive ? 0 : -1 } : {})}
             >
-              {content}
-            </Link>
+              {opt.icon}
+            </IconButton>
           );
         }
 
         return (
-          <button
+          <Chip
             key={opt.value}
-            type="button"
-            {...(hasLinks
-              ? { 'aria-pressed': isActive }
-              : { role: 'radio', 'aria-checked': isActive, tabIndex: isActive ? 0 : -1 })}
+            variant="tag"
+            size="sm"
+            lift={false}
+            href={opt.href}
+            isActive={isActive}
+            icon={opt.icon}
             aria-label={accessibleName}
-            className={btnClass}
             onClick={() => onChange(opt.value)}
+            {...(radio ? { role: 'radio' as const, 'aria-checked': isActive, tabIndex: isActive ? 0 : -1 } : {})}
           >
-            {content}
-          </button>
+            {opt.label}
+            {showDirection && <span aria-hidden="true">{activeDirection === 'asc' ? '↑' : '↓'}</span>}
+          </Chip>
         );
       })}
     </div>

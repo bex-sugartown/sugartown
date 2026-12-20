@@ -137,21 +137,6 @@
       "reason": "absolute position of the status Chip badge; sets no chip look"
     },
     {
-      "file": "packages/design-system/src/components/SegmentedControl/SegmentedControl.module.css",
-      "class": "pill",
-      "reason": "SegmentedControl's own pill-shaped control, not a Chip look; its rebuild on Chip and IconButton is #425"
-    },
-    {
-      "file": "packages/design-system/src/components/SegmentedControl/SegmentedControl.module.css",
-      "class": "pillSegment",
-      "reason": "SegmentedControl's own pill-shaped control, not a Chip look; its rebuild on Chip and IconButton is #425"
-    },
-    {
-      "file": "packages/design-system/src/components/SegmentedControl/SegmentedControl.module.css",
-      "class": "pillActive",
-      "reason": "SegmentedControl's own pill-shaped control, not a Chip look; its rebuild on Chip and IconButton is #425"
-    },
-    {
       "file": "apps/web/src/components/MetadataCard.module.css",
       "class": "noChipsBelow",
       "reason": "modifier that removes a row's bottom rule when no Chip section follows; sets no chip look"
