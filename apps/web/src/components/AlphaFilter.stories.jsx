@@ -8,7 +8,9 @@ const LETTER_OPTIONS = ['All', ...'#ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')]
 
 // Holds the selection so a click works. It forwards `activeLetters` (a list or a Set) and the
 // starting `filterLetter`, so the Controls act on the same props the component takes.
-function AlphaFilterDemo({ activeLetters = SAMPLE_LETTERS, filterLetter = null }) {
+function AlphaFilterDemo({ activeLetters = SAMPLE_LETTERS, filterLetter: rawLetter = null }) {
+  // The Controls map "All" to null, but the Snapshot story passes raw args, so map it here too.
+  const filterLetter = rawLetter === 'All' ? null : rawLetter
   const [filter, setFilter] = useState(filterLetter)
   // A Control change to filterLetter resets the selection (adjusting state during render, no effect).
   const [seen, setSeen] = useState(filterLetter)

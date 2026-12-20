@@ -96,7 +96,7 @@ export const Default = {
     },
     count: {
       name: 'Count badge',
-      description: 'Number shown next to the title. Clear it to hide.',
+      description: 'Number shown next to the title. Use Reset to hide it.',
       control: { type: 'number', min: 0 },
     },
     showDescriptionList: {
