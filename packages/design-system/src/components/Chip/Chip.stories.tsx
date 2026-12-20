@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, fn, userEvent, within } from 'storybook/test';
-import { AlignLeft, ListFilter } from 'lucide-react';
+import { AlignLeft, Check, ChevronDown, ListFilter, X } from 'lucide-react';
 import { Chip } from './Chip';
 import { ChipGuidelinesPage } from '@sugartown/storybook-docs';
 
@@ -37,7 +37,19 @@ const meta: Meta<typeof Chip> = {
       options: ['solid', 'outline'],
       description: 'How the dot is drawn: a filled dot (default) or a hollow ring.',
     },
-    icon:     { table: { disable: true }, description: 'An icon beside the label, sized to the text. Pass a node, such as a lucide icon.' },
+    icon:     {
+      control: { type: 'select' },
+      options: ['none', 'AlignLeft', 'ListFilter', 'Check', 'X', 'ChevronDown'],
+      mapping: {
+        none: undefined,
+        AlignLeft: <AlignLeft />,
+        ListFilter: <ListFilter />,
+        Check: <Check />,
+        X: <X />,
+        ChevronDown: <ChevronDown />,
+      },
+      description: 'An icon beside the label, sized to the text. Pass a node, such as a lucide icon. The dropdown lists the five chip icons in use: the Contents and Filters triggers (AlignLeft, ListFilter), Check, X and ChevronDown.',
+    },
     iconPosition: { control: { type: 'inline-radio' }, options: ['start', 'end'], description: 'Which side of the label the icon sits on. Defaults to `start`.' },
     children: { table: { disable: true } },
     
@@ -148,7 +160,7 @@ const BadgeSections: React.FC = () => (
  * every state it has.
  */
 export const Default: Story = {
-  args: { label: 'Chip', variant: 'tag', size: 'md' },
+  args: { label: 'Chip', variant: 'tag', size: 'md', icon: 'none' as never },
   parameters: { layout: 'centered' },
 };
 
