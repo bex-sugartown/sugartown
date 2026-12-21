@@ -102,7 +102,7 @@ Hover, pressed, selected and focus follow the ST-251 interaction contract (`docs
 ## Call sites
 
 <!-- generated:calls -->
-93 render sites in 28 files, counted by `pnpm ds:usage Chip`.
+99 render sites in 29 files, counted by `pnpm ds:usage Chip`.
 <!-- /generated:calls -->
 
 ## Sources
