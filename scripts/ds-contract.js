@@ -141,6 +141,9 @@ export function check(name) {
   if (!props) problems.push('no generated:props block');
   else if (propsText !== null && props[2].trim() !== propsText.trim()) problems.push(`generated:props block is out of date (run: pnpm validate:contracts -- --write ${name})`);
   if (!block('calls').exec(text)) problems.push('no generated:calls block');
+  // storybook.md: a component with a contract file has a Contract story that reads it.
+  const stories = fs.readdirSync(dir(name)).filter((n) => /\.stories\.(t|j)sx?$/.test(n));
+  if (!stories.some((n) => fs.readFileSync(path.join(dir(name), n), 'utf8').includes(`${name}.contract.md?raw`))) problems.push(`no story imports ${name}.contract.md?raw: add a Contract story`);
   return { name, missing: false, problems };
 }
 

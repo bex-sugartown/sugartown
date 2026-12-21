@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { expect, fn, userEvent, within } from 'storybook/test';
 import { AlignLeft, Check, ChevronDown, ListFilter, X } from 'lucide-react';
 import { Chip } from './Chip';
-import { ChipGuidelinesPage } from '@sugartown/storybook-docs';
+import { ContractPage, ChipDeprecationNotes } from '@sugartown/storybook-docs';
 import chipContract from './Chip.contract.md?raw';
 
 const meta: Meta<typeof Chip> = {
@@ -228,11 +228,10 @@ export const Snapshot: Story = {
   ),
 };
 
-// ─── Guidelines ───────────────────────────────────────────────────────────────
+// ─── Contract ─────────────────────────────────────────────────────────────────
 
-export const Guidelines: Story = {
-  name: 'Guidelines',
+export const Contract: Story = {
+  name: 'Contract',
   parameters: { layout: 'padded', controls: { disable: true }, actions: { disable: true } },
-  render: () => <ChipGuidelinesPage contract={chipContract} />,
+  render: () => <ContractPage title="Chip / Tag" contract={chipContract}><ChipDeprecationNotes /></ContractPage>,
 };
-
