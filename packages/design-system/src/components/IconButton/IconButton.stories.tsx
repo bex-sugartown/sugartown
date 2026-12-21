@@ -23,6 +23,8 @@ import React from 'react'
 import type { Meta, StoryObj } from '@storybook/react'
 import { Sun, Moon, ExternalLink, X } from 'lucide-react'
 import { IconButton } from './IconButton'
+import iconButtonContract from './IconButton.contract.md?raw'
+import { ContractPage } from '@sugartown/storybook-docs'
 
 /* ── Custom (non-Lucide) SVGs sourced from apps/web/src/pages/ArchivePage.jsx ── */
 const GridIcon = () => (
@@ -199,4 +201,12 @@ export const Snapshot: Story = {
       </div>
     </div>
   ),
+}
+
+// ─── Contract ─────────────────────────────────────────────────────────────────
+
+export const Contract: Story = {
+  name: 'Contract',
+  parameters: { layout: 'padded', controls: { disable: true }, actions: { disable: true } },
+  render: () => <ContractPage title="IconButton" contract={iconButtonContract}></ContractPage>,
 }

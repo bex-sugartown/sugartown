@@ -24,6 +24,8 @@ export interface ComponentMatch {
   storyCount: number
   hasStories: boolean
   hasCssModule: boolean
+  /** Text of `<Name>.contract.md` beside the component, when it has one (#432). Absent when it has none. */
+  contract?: string
 }
 
 export interface ComponentResult {
@@ -70,6 +72,7 @@ export function listComponents(): ComponentMatch[] {
         storyCount,
         hasStories: storyFiles.length > 0,
         hasCssModule: names.has(`${base}.module.css`),
+        ...(names.has(`${base}.contract.md`) ? { contract: readRepoFile(...dir, `${base}.contract.md`) } : {}),
       })
     }
   }

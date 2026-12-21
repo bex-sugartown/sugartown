@@ -1,6 +1,6 @@
 {
   "name": "sugartown-monorepo",
-  "version": "0.43.0",
+  "version": "0.44.0",
   "private": true,
   "type": "module",
   "description": "Sugartown.io mini-monorepo: composable MACH reference architecture",
@@ -59,6 +59,10 @@
     "validate:snapshots": "node scripts/validate-snapshots.js",
     "validate:story-titles": "node scripts/validate-story-titles.js",
     "validate:variant-css": "node scripts/validate-variant-css.js",
+    "ds:usage": "node scripts/ds-usage.js",
+    "test:ds-usage": "node --test scripts/ds-usage.test.mjs",
+    "test:ds-contract": "node --test scripts/ds-contract.test.mjs",
+    "validate:contracts": "node scripts/ds-contract.js",
     "validate:registry-stories": "node scripts/validate-registry-stories.js",
     "validate:taxonomy": "pnpm --filter web validate:taxonomy",
     "validate:tokens": "pnpm --filter web validate:tokens",

@@ -112,6 +112,12 @@ jobs:
         run: pnpm validate:registry-stories
       - name: Validate variant CSS
         run: pnpm validate:variant-css
+      - name: Test ds:usage parser
+        run: pnpm test:ds-usage
+      - name: Test contract validator
+        run: pnpm test:ds-contract
+      - name: Validate contracts
+        run: pnpm validate:contracts
 
       - name: Validate schema parity
         run: pnpm validate:schema-parity

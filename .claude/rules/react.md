@@ -60,3 +60,15 @@ Candidates checked:
 Decision: Extend Callout with a label prop, or use it as-is and add label via SectionLabel above.
 Vspec: not required — extending existing component.
 ```
+
+### DS change protocol (blocking: before changing a DS primitive's props, variants or meaning)
+
+**Before the first edit, run `pnpm ds:usage <Component>` and write the whole target API in the issue.** One list holds every prop, variant or default that is added, renamed or removed. (Chip's API changed six times in five days: #398, #399, #415, #361, #425, #424, each fixing the call sites of the one before.)
+
+1. Run `pnpm ds:usage <Component>` and paste the render-site count and prop table into the issue.
+2. Write the target API: the props and variants after the change, each removal and rename on the same list. A change that alters what a visitor sees also needs the Phase 0 vspec (`CLAUDE.md` §Phase 0 visual spec gate).
+3. Make an illegal combination a type error, not a sentence in a doc (#361: a status badge given `href` fails `tsc`).
+4. Change every call site in the same PR. The PR body lists before and after computed styles for each distinct call site: one per variant, size and surface the component appears in (#415 measured 41 chips across the Chip and Card stories, in both themes).
+5. If a second API change turns up midway, stop, amend the list in the issue, then continue. Do not ship it as a follow-up commit.
+
+A deprecation names its removal issue (`@deprecated #N`).
