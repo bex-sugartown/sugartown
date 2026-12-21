@@ -42,6 +42,8 @@ There is no `Legacy/` category. Delete a deprecated component or file it under i
 
 **A new variant gets a new story. A new state or modifier gets a new section in an existing story.** Add the section to the variant's story, then to the Snapshot (below).
 
+**The content of the `Guidelines` story** (its 14 sections, column rules and Do/Don't format) is specified in `docs/conventions/storybook-section-rules.md`. This file decides which entries a component has and how they are named and ordered, and wins where the two disagree. (#433)
+
 ### The Default story
 
 **Every component has a `Default` story: one instance of the component whose props are all set from Controls.** It is the example autodocs shows on the Docs page, so a reader can change any prop and see the result. It is not a variant (below). Source: `docs/conventions/storybook-section-rules.md` section 02 (Live Preview: the first story in the file is the one shown). Without a Default first, the Docs page opens on whatever story comes first, such as a lineup that the Controls cannot change (Chip, ST-424).

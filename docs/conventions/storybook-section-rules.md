@@ -2,6 +2,7 @@
 
 **Version:** 2026-06 · Sugartown DS  
 **Applies to:** All story files in `packages/design-system/` and `apps/web/`
+**Scope:** the content of the `Guidelines` story. Which story entries a component has, their order, names and the Snapshot are set by `.claude/rules/storybook.md`, which wins on any conflict. (#433)
 
 This document defines the canonical rules for each of the 14 doc sections.  
 The visual reference is `Storybook Docs Template.html` in this package.
@@ -99,18 +100,10 @@ Three mandatory sub-sections:
 
 ### 05 · Composition Patterns — MUST HAVE
 
-**What goes here:** All named story exports — one per distinct usage context.
-
-**Naming convention:** `"[Category] — [Descriptor]"`
-- "Archive — Articles"
-- "Entity — Person Folio"
-- "With Actions"
+**What goes here:** The `Default` story and one story per variant. Entries, order, names, subtitles and Snapshot rows follow `.claude/rules/storybook.md` §Story pages, §The Default story and §Snapshot parity. A story shows a variant or a state, never a place the component is used.
 
 **Rules:**
-- Order: simplest → most complex. Snapshot story always last.
-- Show ALL named exports — do not cherry-pick for the docs view.
-- Each story has a JSDoc `/** */` comment: one sentence describing what it demonstrates.
-- The Controls panel in section 02 covers individual prop exploration — stories here show usage context.
+- The Controls panel in section 02 covers individual prop exploration — variant stories show each variant in every state it has.
 - Mock subcomponents (passed as slot props in stories) must be clearly labelled `Mock*` and carry a comment: `// replace with real import in apps/web`.
 
 **Snapshot story (required):**
@@ -262,14 +255,14 @@ export const Snapshot: Story = {
 meta (export default)
   └─ title, component, tags: ['autodocs'], parameters, argTypes
 
-Named story exports (section 05)
-  ├─ Default (simplest)
+Story exports (section 05), in the order of .claude/rules/storybook.md §Story pages
+  ├─ Default (first, driven by Controls)
   ├─ [Variant A]
   ├─ [Variant B]
   ├─ ...
-  └─ Snapshot (Chromatic VRT — always last)
+  └─ Snapshot (Chromatic VRT)
 
-Guidelines story (sections 01, 06–14)
+Guidelines story (sections 01, 06–14), after the Snapshot
   └─ export const Guidelines: Story = { ... }
 ```
 
@@ -279,8 +272,8 @@ Guidelines story (sections 01, 06–14)
 |---------|-----------|---------|
 | Story file | `ComponentName.stories.tsx` | `PageHeader.stories.tsx` |
 | Meta title | `"[Category]/[ComponentName]"` | `"Patterns/PageHeader"` |
-| Story export | `PascalCase` | `ArchiveDefault`, `EntityPersonFolio` |
-| Story display name | `"[Category] — [Descriptor]"` | `"Archive — Articles"` |
+| Story export | `PascalCase`, the variant's name | `Default`, `Tag`, `Badge` |
+| Story display name | the variant or state shown (see `.claude/rules/storybook.md`) | `"Badge"` |
 | Guidelines story | always `Guidelines` | `export const Guidelines` |
 | Snapshot story | always `Snapshot` | `export const Snapshot` |
 | Mock subcomponent | `Mock[ComponentName]` | `MockBreadcrumb`, `MockAvatar` |
