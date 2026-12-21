@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { judgeContract } from './ds-contract.js';
+import { judgeContract, summarise } from './ds-contract.js';
 
 const good = `# X contract
 ## Meaning
@@ -38,4 +38,11 @@ test('a forbidden row with no enforcement is reported', () => {
 
 test('a tsc row must cite a file that exists', () => {
   assert.ok(judgeContract('Chip', good.replace('Chip.typetest.tsx', 'Nope.tsx')).some((p) => p.includes('does not exist')));
+});
+
+test('summarise reads the Meaning sentence and variant names from a table or from headings', () => {
+  const table = '## Meaning\n\nX is the a.\n\n## Variants\n\n| Variant | Job |\n|---|---|\n| `primary` (default) | a |\n| `secondary` | b |\n\n## States\n';
+  assert.deepEqual(summarise(table), { meaning: 'X is the a.', variants: 'primary, secondary' });
+  const heads = '## Meaning\n\nX is the a.\n\n## Variants\n\n### Tag: `variant="tag"`\n\n| Job | El |\n|---|---|\n| Static | span |\n\n### Modifiers on both\n\n## States\n';
+  assert.equal(summarise(heads).variants, 'Tag');
 });

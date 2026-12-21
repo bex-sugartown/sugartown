@@ -59,6 +59,8 @@
     "validate:snapshots": "node scripts/validate-snapshots.js",
     "validate:story-titles": "node scripts/validate-story-titles.js",
     "validate:variant-css": "node scripts/validate-variant-css.js",
+    "validate:story-structure": "node scripts/validate-story-structure.js",
+    "test:story-structure": "node --test scripts/validate-story-structure.test.mjs",
     "ds:usage": "node scripts/ds-usage.js",
     "test:ds-usage": "node --test scripts/ds-usage.test.mjs",
     "test:ds-contract": "node --test scripts/ds-contract.test.mjs",
