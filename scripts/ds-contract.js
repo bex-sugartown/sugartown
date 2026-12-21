@@ -19,7 +19,7 @@ import { collectUsages } from './ds-usage.js';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const ROLLOUT = ['Chip', 'Button', 'IconButton', 'Card', 'SegmentedControl'];
 // Components whose contract has landed: a missing file is a finding for these, `pending` for the rest.
-export const STARTED = ['Chip'];
+export const STARTED = ['Chip', 'Button', 'IconButton', 'Card', 'SegmentedControl'];
 export const BLOCK_FROM = '2027-01-20';
 export const REQUIRED = ['Meaning', 'Use for', 'Not for', 'Variants', 'States', 'Forbidden combinations'];
 const dir = (name) => path.join(root, 'packages/design-system/src/components', name);
