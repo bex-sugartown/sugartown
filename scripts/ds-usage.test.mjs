@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { findUsages } from './ds-usage.js';
+import { findUsages, importsFromSanityUi } from './ds-usage.js';
 
 test('single-line props', () => {
   const [s] = findUsages('<Chip variant="tag" size="md" />', 'Chip');
@@ -32,4 +32,10 @@ test('a brace inside a string does not end the expression early', () => {
 test('ignores a site inside a comment', () => {
   const src = '<Chip a="1">{/* <Chip z="1" /> */}</Chip>\n// <Chip y="1" />\n';
   assert.equal(findUsages(src, 'Chip').length, 1);
+});
+
+test('a file that imports the name from @sanity/ui is not ours', () => {
+  assert.equal(importsFromSanityUi("import { Box, Button, Card } from '@sanity/ui'", 'Button'), true);
+  assert.equal(importsFromSanityUi("import { Button } from '@sugartown/design-system'", 'Button'), false);
+  assert.equal(importsFromSanityUi("import { Buttons } from '@sanity/ui'", 'Button'), false);
 });

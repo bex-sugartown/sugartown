@@ -19,7 +19,7 @@ import { collectUsages } from './ds-usage.js';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const ROLLOUT = ['Chip', 'Button', 'IconButton', 'Card', 'SegmentedControl'];
 // Components whose contract has landed: a missing file is a finding for these, `pending` for the rest.
-export const STARTED = ['Chip'];
+export const STARTED = ['Chip', 'Button', 'IconButton', 'Card', 'SegmentedControl'];
 export const BLOCK_FROM = '2027-01-20';
 export const REQUIRED = ['Meaning', 'Use for', 'Not for', 'Variants', 'States', 'Forbidden combinations'];
 const dir = (name) => path.join(root, 'packages/design-system/src/components', name);
@@ -141,6 +141,9 @@ export function check(name) {
   if (!props) problems.push('no generated:props block');
   else if (propsText !== null && props[2].trim() !== propsText.trim()) problems.push(`generated:props block is out of date (run: pnpm validate:contracts -- --write ${name})`);
   if (!block('calls').exec(text)) problems.push('no generated:calls block');
+  // storybook.md: a component with a contract file has a Contract story that reads it.
+  const stories = fs.readdirSync(dir(name)).filter((n) => /\.stories\.(t|j)sx?$/.test(n));
+  if (!stories.some((n) => { const s = fs.readFileSync(path.join(dir(name), n), 'utf8'); return s.includes(`${name}.contract.md?raw`) && s.includes("name: 'Contract'"); })) problems.push(`no Contract story reads ${name}.contract.md?raw: add one`);
   return { name, missing: false, problems };
 }
 
