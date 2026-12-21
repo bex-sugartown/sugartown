@@ -23,3 +23,13 @@ test('records spread props', () => {
   assert.ok(s.props.includes('...spread'));
   assert.ok(s.props.includes('label'));
 });
+
+test('a brace inside a string does not end the expression early', () => {
+  const [s] = findUsages(`<Chip onClick={() => go('}')} variant="tag" label={\`a}\`} />`, 'Chip');
+  assert.deepEqual(s.props, ['onClick', 'variant', 'label']);
+});
+
+test('ignores a site inside a comment', () => {
+  const src = '<Chip a="1">{/* <Chip z="1" /> */}</Chip>\n// <Chip y="1" />\n';
+  assert.equal(findUsages(src, 'Chip').length, 1);
+});

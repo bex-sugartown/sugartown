@@ -6,6 +6,9 @@
 // Pre-Execution gate. A session runs it before changing a primitive's props or variants.
 // Kill criterion: retire it on 2027-03-19 if no issue or commit message cites its output by then.
 //
+// Counts `<Name ...>` only: `<Name.Member>` is not a site, and a name used in the DS, the web
+// adapter and the app is one count (the file path shows the layer). Comments are ignored.
+//
 // Usage: pnpm ds:usage Chip          (exit 0 even with no sites; exit 1 on a missing name)
 //        pnpm ds:usage Chip --props  (only the prop frequency table)
 import fs from 'node:fs';
@@ -14,7 +17,10 @@ import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 /** Pure: render sites of `<Name ...>` in one source string. Returns [{ line, props }]. */
-export function findUsages(src, name) {
+export function findUsages(rawSrc, name) {
+  // Blank out comments so `{/* <Chip z="1" /> */}` is not a render site; newlines stay for line numbers.
+  const blank = (s) => s.replace(/[^\n]/g, ' ');
+  const src = rawSrc.replace(/\/\*[\s\S]*?\*\//g, blank).replace(/^([ \t]*)\/\/.*$/gm, (m) => blank(m));
   const sites = [];
   const open = new RegExp(`<${name}(?![A-Za-z0-9_.])`, 'g');
   let m;
@@ -28,7 +34,7 @@ export function findUsages(src, name) {
     for (; i < src.length; i++) {
       const c = src[i];
       if (quote) { if (c === quote && src[i - 1] !== '\\') quote = null; continue; }
-      if (depth === 0 && (c === '"' || c === "'")) { quote = c; continue; }
+      if (c === '"' || c === "'" || c === '`') { quote = c; continue; }
       if (c === '{') { depth++; continue; }
       if (c === '}') { depth--; continue; }
       if (depth > 0) continue;

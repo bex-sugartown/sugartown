@@ -5,7 +5,7 @@
 **Author:** Bex Head
 **Domain:** Design System
 **Last updated:** 2026-12-21
-**Related epics:** #432 (this PRD), #433 and #435 and #436 (done on branch `chore/432-436-ds-backbone`), #434, #437, #438 (Backlog)
+**Related epics:** #432 (this PRD), #433, #435 and #436 (done, branch `chore/432-436-ds-backbone`, merge pending), #434, #437, #438 (Backlog)
 **Source:** `docs/reviews/post-mortem/2026-12-21-ds-backbone-rulebook.md`
 
 Assumptions (default stack, stated per the PRD standard): React 19 and Sanity monorepo (pnpm and Turborepo), Storybook 11, Netlify, Sugartown Pink Moon design system (`st-*` namespace, CSS Modules, tokens only). Contrast with `PROJ-003-design-system-prd.md`, which defines the visual identity: this PRD defines how a component is specified, changed and documented.
