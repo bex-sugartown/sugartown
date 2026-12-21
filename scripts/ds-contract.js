@@ -176,7 +176,8 @@ export function summarise(text) {
 export function renderRegistry(counts) {
   const rows = ROLLOUT.filter((n) => fs.existsSync(contractPath(n))).map((n) => {
     const s = summarise(fs.readFileSync(contractPath(n), 'utf8'));
-    return `| ${n} | ${s.meaning} | ${s.variants} | ${counts[n] ?? '?'} | \`packages/ds/${n}/${n}.contract.md\` |`;
+    const cell = (x) => x.replace(/\|/g, '/'); // a pipe would split the table cell
+    return `| ${n} | ${cell(s.meaning)} | ${cell(s.variants)} | ${counts[n] ?? '?'} | \`packages/ds/${n}/${n}.contract.md\` |`;
   });
   return ['| Component | Meaning | Variants | Call sites | Contract |', '|---|---|---|---|---|', ...rows].join('\n');
 }
