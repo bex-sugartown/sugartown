@@ -33,3 +33,8 @@ test('ignores a site inside a comment', () => {
   const src = '<Chip a="1">{/* <Chip z="1" /> */}</Chip>\n// <Chip y="1" />\n';
   assert.equal(findUsages(src, 'Chip').length, 1);
 });
+
+test('a name with regex metacharacters is matched literally', () => {
+  assert.deepEqual(findUsages('<Chip a="1" />', 'Ch.p'), []);
+  assert.equal(findUsages('<Chip a="1" />', 'Chip').length, 1);
+});

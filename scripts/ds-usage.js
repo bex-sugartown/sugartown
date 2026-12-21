@@ -22,7 +22,7 @@ export function findUsages(rawSrc, name) {
   const blank = (s) => s.replace(/[^\n]/g, ' ');
   const src = rawSrc.replace(/\/\*[\s\S]*?\*\//g, blank).replace(/^([ \t]*)\/\/.*$/gm, (m) => blank(m));
   const sites = [];
-  const open = new RegExp(`<${name}(?![A-Za-z0-9_.])`, 'g');
+  const open = new RegExp(`<${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![A-Za-z0-9_.])`, 'g');
   let m;
   while ((m = open.exec(src))) {
     let i = m.index + m[0].length;
