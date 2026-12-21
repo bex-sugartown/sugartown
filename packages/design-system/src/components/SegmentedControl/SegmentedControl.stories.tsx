@@ -2,8 +2,9 @@ import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, userEvent, within } from 'storybook/test';
 import { AlignLeft, Check, ChevronDown, LayoutGrid, List, ListFilter, X } from 'lucide-react';
-import { snapshotStory } from '@sugartown/storybook-docs';
+import { snapshotStory, ContractPage } from '@sugartown/storybook-docs';
 import { SegmentedControl } from './SegmentedControl';
+import segmentedControlContract from './SegmentedControl.contract.md?raw';
 
 const ICONS: Record<string, React.ReactNode> = {
   none: undefined,
@@ -286,3 +287,11 @@ export const ChipSortDirection: Story = {
 
 // #353: the file's one Chromatic snapshot, one row per variant (ST-425).
 export const Snapshot = snapshotStory(meta, { Default, ChipMobileDesktop, ChipThreeOptions, IconGridList, IconThreeOptions, ChipSortDirection });
+
+// ─── Contract ─────────────────────────────────────────────────────────────────
+
+export const Contract: Story = {
+  name: 'Contract',
+  parameters: { layout: 'padded', controls: { disable: true }, actions: { disable: true } },
+  render: () => <ContractPage title="SegmentedControl" contract={segmentedControlContract}></ContractPage>,
+};

@@ -36,7 +36,8 @@ There is no `Legacy/` category. Delete a deprecated component or file it under i
 | Default | the component's single implementation, driven by Controls so any prop combination can be tried (Chip: `Default`) |
 | one entry per variant | that variant in every state it has (for Chip: `Tag`, `Badge`) |
 | Snapshot (Chromatic) | the Default instance, then every variant and state once, one row per story case |
-| Guidelines | the usage doc |
+| Contract | the component's `<Name>.contract.md` rendered by `ContractPage` (`@sugartown/storybook-docs`): meaning, use for, not for, variants, states, forbidden combinations, props. Edit the contract file, never the story. Every component with a contract file has this entry (#432) |
+| Guidelines | the usage doc, for what the contract does not hold |
 
 **A variant changes what the component is** (Chip `tag` and `badge`). **A state or modifier changes how one variant looks** (static or selectable, selected, inverse, colour dot). A state or modifier is a labelled section inside its variant's story, never its own sidebar entry.
 

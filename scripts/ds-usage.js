@@ -56,6 +56,11 @@ export function findUsages(rawSrc, name) {
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
+/** True when the file imports `name` from @sanity/ui, so its `<name>` is not ours (Studio's Button and Card). */
+export function importsFromSanityUi(src, name) {
+  return new RegExp(`import\\s*\\{[^}]*\\b${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b[^}]*\\}\\s*from\\s*['"]@sanity/ui['"]`).test(src);
+}
+
 /** Every render site of `name` in tracked source: { total, files, lines, freq }. Shared with ds-contract.js. */
 export function collectUsages(name) {
   const files = execSync("git ls-files '*.jsx' '*.tsx' '*.js' '*.ts' '*.mdx'", { cwd: root, encoding: 'utf8' })
@@ -66,7 +71,7 @@ export function collectUsages(name) {
   let total = 0;
   for (const file of files) {
     const src = fs.readFileSync(path.join(root, file), 'utf8');
-    if (!src.includes(`<${name}`)) continue;
+    if (!src.includes(`<${name}`) || importsFromSanityUi(src, name)) continue;
     for (const s of findUsages(src, name)) {
       total++;
       hit.add(file);

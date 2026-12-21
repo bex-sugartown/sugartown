@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { findUsages } from './ds-usage.js';
+import { findUsages, importsFromSanityUi } from './ds-usage.js';
 
 test('single-line props', () => {
   const [s] = findUsages('<Chip variant="tag" size="md" />', 'Chip');
@@ -37,4 +37,10 @@ test('ignores a site inside a comment', () => {
 test('a name with regex metacharacters is matched literally', () => {
   assert.deepEqual(findUsages('<Chip a="1" />', 'Ch.p'), []);
   assert.equal(findUsages('<Chip a="1" />', 'Chip').length, 1);
+});
+
+test('a file that imports the name from @sanity/ui is not ours', () => {
+  assert.equal(importsFromSanityUi("import { Box, Button, Card } from '@sanity/ui'", 'Button'), true);
+  assert.equal(importsFromSanityUi("import { Button } from '@sugartown/design-system'", 'Button'), false);
+  assert.equal(importsFromSanityUi("import { Buttons } from '@sanity/ui'", 'Button'), false);
 });

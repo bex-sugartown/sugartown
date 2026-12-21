@@ -118,7 +118,7 @@ Not applicable: no Sanity schema changes.
 | D2 | Can Variants be generated from the props type | A: parse the TypeScript union. B: hand-written, checked by a test against the type | session, then Bex | Phase 1, Chip |
 | D3 | Does `validate:contracts` block commits or only report | A: block for the rollout set. B: report-only for 30 days | Bex | decided 2026-12-21: A for 30 days report-only, then block for the rollout set |
 | D4 | Where the brief template lives | A: section in `docs/epic-template.md`. B: new `docs/conventions/ds-change-brief.md` | Bex | with #437 |
-| D5 | Does the registry stay once contracts exist | A: keep, generate its columns. B: retire it into the contracts | Bex | after Phase 2, with the count of registry rows contracts cover |
+| D5 | Does the registry stay once contracts exist | A: keep, generate its columns. B: retire it into the contracts | Bex | decided 2026-12-21: A. The registry stays and its columns are generated from contracts; rows with no contract stay hand-kept until they get one |
 
 ## 8. Dependencies and Risks
 
