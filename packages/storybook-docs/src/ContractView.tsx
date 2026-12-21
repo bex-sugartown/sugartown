@@ -15,17 +15,16 @@ type Block =
 
 interface Section { title: string; blocks: Block[] }
 
-export function parseContract(md: string): { intro: string; sections: Section[] } {
+export function parseContract(md: string): { sections: Section[] } {
   const sections: Section[] = [];
   let cur: Section | null = null;
-  let intro = '';
   const lines = md.split('\n');
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
     if (/^<!--.*-->$/.test(line.trim())) continue;
     const h2 = /^## (.+)$/.exec(line);
     if (h2) { cur = { title: h2[1], blocks: [] }; sections.push(cur); continue; }
-    if (!cur) { if (line.trim() && !line.startsWith('# ') && !line.startsWith('Last verified')) intro = intro || line; continue; }
+    if (!cur) continue;
     const h3 = /^### (.+)$/.exec(line);
     if (h3) { cur.blocks.push({ kind: 'h3', text: h3[1] }); continue; }
     if (line.startsWith('|')) {
@@ -47,7 +46,7 @@ export function parseContract(md: string): { intro: string; sections: Section[] 
     }
     if (line.trim()) cur.blocks.push({ kind: 'p', text: line.trim() });
   }
-  return { intro, sections };
+  return { sections };
 }
 
 function Inline({ text }: { text: string }) {
@@ -81,12 +80,11 @@ function BlockView({ block }: { block: Block }) {
   );
 }
 
-export function ContractView({ contract, only }: { contract: string; only?: string[] }) {
+export function ContractView({ contract }: { contract: string }) {
   const { sections } = parseContract(contract);
-  const shown = sections.filter((sec) => !only || only.includes(sec.title));
   return (
     <>
-      {shown.map((sec, i) => (
+      {sections.map((sec, i) => (
         <DocSection key={sec.title} n={String(i + 1).padStart(2, '0')} title={sec.title} priority="must">
           {sec.blocks.map((b, j) => <BlockView key={j} block={b} />)}
         </DocSection>

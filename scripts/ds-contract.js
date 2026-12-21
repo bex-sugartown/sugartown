@@ -18,6 +18,8 @@ import { collectUsages } from './ds-usage.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const ROLLOUT = ['Chip', 'Button', 'IconButton', 'Card', 'SegmentedControl'];
+// Components whose contract has landed: a missing file is a finding for these, `pending` for the rest.
+export const STARTED = ['Chip'];
 export const BLOCK_FROM = '2027-01-20';
 export const REQUIRED = ['Meaning', 'Use for', 'Not for', 'Variants', 'States', 'Forbidden combinations'];
 const dir = (name) => path.join(root, 'packages/design-system/src/components', name);
@@ -49,7 +51,9 @@ export function judgeContract(name, text) {
       problems.push(`forbidden row "${cells[0]}" needs "tsc: <file>" or "unenforced: <reason>"`);
     } else if (cells[1].replace(/`/g, '').startsWith('tsc: ')) {
       const rel = cells[1].replace(/`/g, '').slice(5).trim();
-      if (!fs.existsSync(path.join(dir(name), rel))) problems.push(`forbidden row "${cells[0]}" cites ${rel}, which does not exist`);
+      const cited = path.join(dir(name), rel);
+      if (!fs.existsSync(cited)) problems.push(`forbidden row "${cells[0]}" cites ${rel}, which does not exist`);
+      else if (!fs.readFileSync(cited, 'utf8').includes('@ts-expect-error')) problems.push(`forbidden row "${cells[0]}" cites ${rel}, which has no @ts-expect-error`);
     }
   }
   return problems;
@@ -126,14 +130,16 @@ const block = (id) => new RegExp(`(<!-- generated:${id} -->\\n)([\\s\\S]*?)(\\n<
 
 export function check(name) {
   const file = contractPath(name);
-  if (!fs.existsSync(file)) return { name, missing: true, problems: [] };
+  if (!fs.existsSync(file)) return STARTED.includes(name) ? { name, missing: false, problems: [`${name}.contract.md is missing`] } : { name, missing: true, problems: [] };
   const text = fs.readFileSync(file, 'utf8');
   const problems = judgeContract(name, text);
+  let propsText = null;
+  try { propsText = renderProps(readProps(name)); } catch (e) { problems.push(`cannot read props: ${e.message}`); }
   // Props must match the code. Call sites must exist but are not compared: the count moves with every
   // new use of the component, so a mismatch would block unrelated pull requests.
   const props = block('props').exec(text);
   if (!props) problems.push('no generated:props block');
-  else if (props[2].trim() !== renderProps(readProps(name)).trim()) problems.push(`generated:props block is out of date (run: pnpm validate:contracts -- --write ${name})`);
+  else if (propsText !== null && props[2].trim() !== propsText.trim()) problems.push(`generated:props block is out of date (run: pnpm validate:contracts -- --write ${name})`);
   if (!block('calls').exec(text)) problems.push('no generated:calls block');
   return { name, missing: false, problems };
 }

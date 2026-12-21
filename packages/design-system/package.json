@@ -22,7 +22,7 @@
     "build": "node build.mjs && tsc -p tsconfig.json --emitDeclarationOnly",
     "dev": "node build.mjs --watch",
     "lint": "eslint . --ext .ts,.tsx",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.typetest.json",
     "clean": "rm -rf dist .turbo"
   },
   "peerDependencies": {

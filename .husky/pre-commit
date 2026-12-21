@@ -37,8 +37,10 @@ pnpm validate:registry-stories || exit 1
 # The ds:usage parser (#436). Pure node --test, no build.
 pnpm test:ds-usage || exit 1
 # Component contracts (#432): report-only until 2027-01-20, then blocking. Reads TypeScript, no build.
-pnpm test:ds-contract || exit 1
-pnpm validate:contracts || exit 1
+if git diff --cached --name-only | grep -qE 'contract\.md$|components/.*\.tsx$|scripts/ds-(contract|usage)'; then
+  pnpm test:ds-contract || exit 1
+  pnpm validate:contracts || exit 1
+fi
 
 # Raw value lint — no hardcoded hex/rgba in component CSS files
 pnpm --filter web validate:tokens:strict || exit 1
