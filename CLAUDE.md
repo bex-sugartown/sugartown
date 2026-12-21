@@ -567,6 +567,8 @@ Before creating any new **schema object** or **shared utility** (`lib/` function
 
 **New CSS classes and new JSX components or blocks have their own, more specific gates** — `.claude/rules/css-layout.md` §CSS class pre-implementation reuse audit and `.claude/rules/react.md` §Component choice gate, which load when those files are read. Do not re-run this generic checklist for those; their gates supersede it.
 
+**A change to a DS primitive's props, variants or meaning has its own protocol:** `.claude/rules/react.md` §DS change protocol. Run `pnpm ds:usage <Component>` first.
+
 ### Taxonomy pre-flight (blocking)
 
 Before creating **any** new taxonomy document (`tag`, `category`, `person`, `tool`, `project`), run a pre-flight query:
