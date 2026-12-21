@@ -14,31 +14,31 @@
     "audit:snapshots": "node scripts/audit-snapshots.mjs"
   },
   "dependencies": {
-    "@portabletext/react": "^6.0.0",
+    "@portabletext/react": "^6.2.0",
     "@sugartown/design-system": "workspace:*",
     "@sugartown/storybook-docs": "workspace:*",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "react-router-dom": "^7.0.0"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8"
   },
   "devDependencies": {
-    "@storybook/addon-a11y": "^11.0.6",
-    "@storybook/addon-docs": "^11.0.6",
-    "@storybook/addon-vitest": "~11.0.6",
-    "@storybook/react-vite": "^11.0.6",
+    "@storybook/addon-a11y": "^11.0.7",
+    "@storybook/addon-docs": "^11.0.7",
+    "@storybook/addon-vitest": "~11.0.7",
+    "@storybook/react-vite": "^11.0.7",
     "@sugartown/eslint-config": "workspace:*",
     "@sugartown/tsconfig": "workspace:*",
-    "@types/react": "^19.2.5",
-    "@types/react-dom": "^19.2.3",
-    "@vitest/browser": "~4.0.18",
-    "@vitest/browser-playwright": "~4.0.18",
-    "@vitest/coverage-v8": "~4.0.18",
-    "chromatic": "^18.13.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitest/browser": "~4.1.12",
+    "@vitest/browser-playwright": "~4.1.12",
+    "@vitest/coverage-v8": "~4.1.12",
+    "chromatic": "^18.19.1",
     "eslint": "^8.56.0",
-    "playwright": "~1.62.0",
+    "playwright": "~1.66.1",
     "storybook": "^11.0.6",
     "typescript": "^5.9.3",
-    "vite": "^7.3.3",
-    "vitest": "~4.0.18"
+    "vite": "^7.3.8",
+    "vitest": "~4.1.12"
   }
 }
