@@ -1,0 +1,369 @@
+{
+  "entries": [
+    {
+      "file": "apps/web/src/components/CardBuilderSection.stories.tsx",
+      "rule": "default-missing",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "apps/web/src/components/Checkbox/Checkbox.stories.tsx",
+      "rule": "no-guidelines-or-contract",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "apps/web/src/components/CitedBlock.stories.tsx",
+      "rule": "default-missing",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "apps/web/src/components/ConsentBanner.stories.tsx",
+      "rule": "default-missing",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "apps/web/src/components/ContentCard.stories.tsx",
+      "rule": "default-missing",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "apps/web/src/components/ContentNav.stories.tsx",
+      "rule": "default-missing",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "apps/web/src/components/ContentsStrip.stories.jsx",
+      "rule": "default-missing",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "apps/web/src/components/Divider.stories.tsx",
+      "rule": "no-guidelines-or-contract",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "apps/web/src/components/Drawer.stories.tsx",
+      "rule": "default-missing",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "apps/web/src/components/DrawerNav.stories.jsx",
+      "rule": "default-missing",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "apps/web/src/components/Footer.stories.tsx",
+      "rule": "default-missing",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "apps/web/src/components/Form.stories.jsx",
+      "rule": "default-missing",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "apps/web/src/components/GlossaryTermAnnotation.stories.jsx",
+      "rule": "default-missing",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "apps/web/src/components/Header.stories.tsx",
+      "rule": "default-missing",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "apps/web/src/components/IconButton.audit.stories.tsx",
+      "rule": "default-missing",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "apps/web/src/components/IconButton.audit.stories.tsx",
+      "rule": "no-snapshot",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "apps/web/src/components/ImageGallery.stories.tsx",
+      "rule": "default-missing",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "apps/web/src/components/MetadataCard.stories.tsx",
+      "rule": "default-missing",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "apps/web/src/components/PageSections.stories.tsx",
+      "rule": "default-missing",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "apps/web/src/components/Pagination.stories.tsx",
+      "rule": "default-missing",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "apps/web/src/components/Preheader.stories.tsx",
+      "rule": "default-missing",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "apps/web/src/components/Radio/Radio.stories.tsx",
+      "rule": "no-guidelines-or-contract",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "apps/web/src/components/RichText.stories.tsx",
+      "rule": "default-missing",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "apps/web/src/components/SeoHead.stories.jsx",
+      "rule": "no-snapshot",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "apps/web/src/components/Switch/Switch.stories.tsx",
+      "rule": "no-guidelines-or-contract",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "apps/web/src/components/TrustReportSection.stories.jsx",
+      "rule": "default-missing",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "apps/web/src/components/atoms/Link.stories.tsx",
+      "rule": "default-missing",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "apps/web/src/components/atoms/Link.stories.tsx",
+      "rule": "no-guidelines-or-contract",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "apps/web/src/design-system/components/tile/Tile.stories.tsx",
+      "rule": "default-missing",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "packages/design-system/src/components/Accordion/Accordion.stories.tsx",
+      "rule": "no-guidelines-or-contract",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "packages/design-system/src/components/Avatar/Avatar.stories.tsx",
+      "rule": "default-missing",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "packages/design-system/src/components/Avatar/Avatar.stories.tsx",
+      "rule": "no-guidelines-or-contract",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "packages/design-system/src/components/Breadcrumb/Breadcrumb.stories.tsx",
+      "rule": "default-missing",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "packages/design-system/src/components/Breadcrumb/Breadcrumb.stories.tsx",
+      "rule": "no-guidelines-or-contract",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "packages/design-system/src/components/Button/Button.stories.tsx",
+      "rule": "default-missing",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "packages/design-system/src/components/ButtonGroup/ButtonGroup.stories.tsx",
+      "rule": "no-guidelines-or-contract",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "packages/design-system/src/components/Callout/Callout.stories.tsx",
+      "rule": "no-guidelines-or-contract",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "packages/design-system/src/components/Card/Card.listing.stories.tsx",
+      "rule": "default-missing",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "packages/design-system/src/components/Card/Card.listing.stories.tsx",
+      "rule": "no-guidelines-or-contract",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "packages/design-system/src/components/Card/Card.stories.tsx",
+      "rule": "default-missing",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "packages/design-system/src/components/Citation/Citation.stories.tsx",
+      "rule": "no-guidelines-or-contract",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "packages/design-system/src/components/CodeBlock/CodeBlock.stories.tsx",
+      "rule": "no-guidelines-or-contract",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "packages/design-system/src/components/DescriptionList/DescriptionList.stories.tsx",
+      "rule": "no-guidelines-or-contract",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "packages/design-system/src/components/ErrorMessage/ErrorMessage.stories.tsx",
+      "rule": "no-guidelines-or-contract",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "packages/design-system/src/components/Field/Field.stories.tsx",
+      "rule": "no-guidelines-or-contract",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "packages/design-system/src/components/HelperText/HelperText.stories.tsx",
+      "rule": "no-guidelines-or-contract",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "packages/design-system/src/components/IconButton/IconButton.stories.tsx",
+      "rule": "default-missing",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "packages/design-system/src/components/IndexCell/IndexCell.stories.tsx",
+      "rule": "default-missing",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "packages/design-system/src/components/IndexCell/IndexCell.stories.tsx",
+      "rule": "no-guidelines-or-contract",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "packages/design-system/src/components/IndexGroup/IndexGroup.stories.tsx",
+      "rule": "default-missing",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "packages/design-system/src/components/IndexGroup/IndexGroup.stories.tsx",
+      "rule": "no-guidelines-or-contract",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "packages/design-system/src/components/Input/Input.stories.tsx",
+      "rule": "no-guidelines-or-contract",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "packages/design-system/src/components/Inset/Inset.stories.tsx",
+      "rule": "no-guidelines-or-contract",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "packages/design-system/src/components/Label/Label.stories.tsx",
+      "rule": "no-guidelines-or-contract",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "packages/design-system/src/components/List/List.stories.tsx",
+      "rule": "default-missing",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "packages/design-system/src/components/List/List.stories.tsx",
+      "rule": "no-snapshot",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "packages/design-system/src/components/List/List.stories.tsx",
+      "rule": "no-guidelines-or-contract",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "packages/design-system/src/components/Media/Media.stories.tsx",
+      "rule": "no-guidelines-or-contract",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "packages/design-system/src/components/MediaLabel/MediaLabel.stories.tsx",
+      "rule": "default-missing",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "packages/design-system/src/components/MediaLabel/MediaLabel.stories.tsx",
+      "rule": "no-guidelines-or-contract",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "packages/design-system/src/components/Meter/Meter.stories.tsx",
+      "rule": "no-guidelines-or-contract",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "packages/design-system/src/components/Metric/Metric.stories.tsx",
+      "rule": "no-guidelines-or-contract",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "packages/design-system/src/components/ScoreRing/ScoreRing.stories.tsx",
+      "rule": "no-guidelines-or-contract",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "packages/design-system/src/components/SectionLabel/SectionLabel.stories.tsx",
+      "rule": "no-guidelines-or-contract",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "packages/design-system/src/components/Sidebar/Sidebar.stories.tsx",
+      "rule": "default-missing",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "packages/design-system/src/components/Sidebar/Sidebar.stories.tsx",
+      "rule": "no-guidelines-or-contract",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "packages/design-system/src/components/Skeleton/Skeleton.stories.tsx",
+      "rule": "default-missing",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "packages/design-system/src/components/Skeleton/Skeleton.stories.tsx",
+      "rule": "no-guidelines-or-contract",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "packages/design-system/src/components/Swatch/Swatch.stories.tsx",
+      "rule": "default-missing",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "packages/design-system/src/components/Swatch/Swatch.stories.tsx",
+      "rule": "no-guidelines-or-contract",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "packages/design-system/src/components/Table/Table.stories.tsx",
+      "rule": "default-missing",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "packages/design-system/src/components/Table/Table.stories.tsx",
+      "rule": "no-guidelines-or-contract",
+      "reason": "predates #434; clear when the file is next edited"
+    },
+    {
+      "file": "packages/design-system/src/components/Textarea/Textarea.stories.tsx",
+      "rule": "no-guidelines-or-contract",
+      "reason": "predates #434; clear when the file is next edited"
+    }
+  ]
+}

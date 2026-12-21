@@ -1008,6 +1008,22 @@ const PROBES = [
   },
 
   {
+    gate: 'validate:story-structure',
+    why: 'a component story file with no Default must be caught (#434)',
+    run: () =>
+      gateProbe({
+        cmd: 'node',
+        args: ['scripts/validate-story-structure.js'],
+        success: 'caught the missing Default story',
+        breakIt: () =>
+          mutateFile(
+            'packages/design-system/src/components/Chip/Chip.stories.tsx',
+            (src) => src.replace('export const Default', 'export const Defaulted')
+          ),
+      }),
+  },
+
+  {
     gate: 'validate:registry-stories',
     why: 'a registry row that lists a story the files do not have must be caught (#421)',
     run: () =>
