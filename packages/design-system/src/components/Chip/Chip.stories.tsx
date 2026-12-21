@@ -233,5 +233,5 @@ export const Snapshot: Story = {
 export const Contract: Story = {
   name: 'Contract',
   parameters: { layout: 'padded', controls: { disable: true }, actions: { disable: true } },
-  render: () => <ContractPage title="Chip / Tag" contract={chipContract}><ChipDeprecationNotes /></ContractPage>,
+  render: () => <ContractPage title="Chip / Tag" contract={chipContract}>{(n) => <ChipDeprecationNotes n={n} />}</ContractPage>,
 };

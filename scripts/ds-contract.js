@@ -143,7 +143,7 @@ export function check(name) {
   if (!block('calls').exec(text)) problems.push('no generated:calls block');
   // storybook.md: a component with a contract file has a Contract story that reads it.
   const stories = fs.readdirSync(dir(name)).filter((n) => /\.stories\.(t|j)sx?$/.test(n));
-  if (!stories.some((n) => fs.readFileSync(path.join(dir(name), n), 'utf8').includes(`${name}.contract.md?raw`))) problems.push(`no story imports ${name}.contract.md?raw: add a Contract story`);
+  if (!stories.some((n) => { const s = fs.readFileSync(path.join(dir(name), n), 'utf8'); return s.includes(`${name}.contract.md?raw`) && s.includes("name: 'Contract'"); })) problems.push(`no Contract story reads ${name}.contract.md?raw: add one`);
   return { name, missing: false, problems };
 }
 

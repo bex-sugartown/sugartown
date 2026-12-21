@@ -2,8 +2,8 @@ import React from 'react';
 import { DocSection, OverviewItem, AiGeneratedFooter, docStyles as s } from './docs';
 
 /**
- * Renders a component contract (`<Name>.contract.md`, #432) as a Guidelines page, so the contract is the
- * one source for what the component is and is not. Handles the subset the contract format uses:
+ * Renders a component contract (`<Name>.contract.md`, #432) as doc sections, so the contract is the
+ * one source for what the component is and is not. ContractPage wraps it for the Contract story. Handles the subset the contract format uses:
  * `## ` sections, `### ` headings, bullets, tables, paragraphs, `code` and [links](url).
  */
 
@@ -94,7 +94,8 @@ export function ContractView({ contract }: { contract: string }) {
 }
 
 /** The Contract story page: the contract rendered under a title, plus any extra sections the component keeps outside it. */
-export function ContractPage({ title, contract, children }: { title: string; contract: string; children?: React.ReactNode }) {
+export function ContractPage({ title, contract, children }: { title: string; contract: string; children?: (nextSection: string) => React.ReactNode }) {
+  const next = String(parseContract(contract).sections.length + 1).padStart(2, '0');
   return (
     <div style={s.page}>
       <h1 style={{ fontFamily: 'var(--st-font-family-narrative)', fontSize: '2.25rem', fontWeight: 600, marginBottom: '0.25rem' }}>
@@ -102,7 +103,7 @@ export function ContractPage({ title, contract, children }: { title: string; con
       </h1>
       <p style={s.prose}>Read from the component&apos;s <code style={s.code}>.contract.md</code> file, the one source for what it is and is not. Edit the contract, not this page.</p>
       <ContractView contract={contract} />
-      {children}
+      {children?.(next)}
       <AiGeneratedFooter />
     </div>
   );
