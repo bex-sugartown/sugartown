@@ -237,6 +237,7 @@ section with "Not applicable — no shared CSS, token, or multi-page component c
 {- **Content Write Gate**: if this is an editorial/content epic, state it fires and name the affected surfaces}
 {- **Schema changes**: if schema tag or description mentions new fields, name the fields and whether a deploy is required}
 {- **Upstream dependencies**: any epics this depends on (e.g. schema change must land before content edit)}
+{- **DS change**: if Scope changes a DS component's props, variants or meaning, the epic attaches the brief from `docs/conventions/ds-change-brief.md`.}
 {- **Activation audits**: specific GROQ queries or file reads needed before execution begins — write them out, not "check the schema"}
 {- **Model & Mode [REQUIRED]:** state which model and mode to use at session start. Options:}
 {  - `/model sonnet` — default for most epics: DS components, section wiring, schema-driven CRUD, migrations, content/copy. Sonnet 5 executes directly, no plan-mode handoff.}

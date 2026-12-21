@@ -15,6 +15,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 ### Other
 
 #### Added
+- #437: a ten-line DS change brief (`docs/conventions/ds-change-brief.md`) that Bex pastes to direct component work, linked from `/st-new-epic`; it names `ds:usage`, the contract path and the evidence expected.
 - #445: the component registry has a generated Contracted components table (meaning, variants, call sites) read from the five contracts; `pnpm validate:contracts` fails when its meaning or variants disagree with a contract, and `-- --write-registry` regenerates it.
 - #434: `pnpm validate:story-structure` fails a commit when a component story file has no `Default`, `Default` is not first, there is no Snapshot, or a Components entry has no Guidelines or Contract story; 73 breaks that predate it sit in an allowlist that only shrinks. (36 files lack `Default`, 34 lack Guidelines or Contract, 3 lack a Snapshot, measured with the validator on 2026-12-21.)
 - #436: `pnpm ds:usage <Component>` lists every render site of a component and the props passed, including props split over several lines. (Chip: 94 render sites in 29 files, equal to a plain grep count of 94; `pnpm test:ds-usage` 4 pass.)
