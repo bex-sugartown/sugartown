@@ -13,9 +13,10 @@
  */
 
 import React from 'react';
-import { snapshotStory } from '@sugartown/storybook-docs';
+import { snapshotStory, ContractPage } from '@sugartown/storybook-docs';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Card } from './Card';
+import cardContract from './Card.contract.md?raw';
 
 // ─── Placeholder image URLs (never featuredImage) ─────────────────────────────
 const THUMB_16_9  = 'https://cdn.sanity.io/images/poalmzla/production/d25c51b4126def2a72be61213f4fe69a909151fd-6000x4500.jpg?w=480&h=270&fit=crop';
@@ -380,3 +381,11 @@ export const HeaderStatus: Story = {
 
 // #353: the file's one Chromatic snapshot: the composite, the date labels and the header status badges.
 export const Snapshot = snapshotStory(meta, { Composite, DateLabels, HeaderStatus })
+
+// ─── Contract ─────────────────────────────────────────────────────────────────
+
+export const Contract: Story = {
+  name: 'Contract',
+  parameters: { layout: 'padded', controls: { disable: true }, actions: { disable: true } },
+  render: () => <ContractPage title="Card" contract={cardContract}></ContractPage>,
+};

@@ -55,28 +55,41 @@ export function findUsages(rawSrc, name) {
 }
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+/** True when the file imports `name` from @sanity/ui, so its `<name>` is not ours (Studio's Button and Card). */
+export function importsFromSanityUi(src, name) {
+  return new RegExp(`import\\s*\\{[^}]*\\b${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b[^}]*\\}\\s*from\\s*['"]@sanity/ui['"]`).test(src);
+}
+
+/** Every render site of `name` in tracked source: { total, files, lines, freq }. Shared with ds-contract.js. */
+export function collectUsages(name) {
+  const files = execSync("git ls-files '*.jsx' '*.tsx' '*.js' '*.ts' '*.mdx'", { cwd: root, encoding: 'utf8' })
+    .split('\n').filter(Boolean).filter((f) => fs.existsSync(path.join(root, f)));
+  const freq = new Map();
+  const lines = [];
+  const hit = new Set();
+  let total = 0;
+  for (const file of files) {
+    const src = fs.readFileSync(path.join(root, file), 'utf8');
+    if (!src.includes(`<${name}`) || importsFromSanityUi(src, name)) continue;
+    for (const s of findUsages(src, name)) {
+      total++;
+      hit.add(file);
+      for (const p of s.props) freq.set(p, (freq.get(p) || 0) + 1);
+      lines.push(`${file}:${s.line}  ${s.props.join(' ') || '(no props)'}`);
+    }
+  }
+  return { total, files: hit.size, lines, freq };
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const name = process.argv[2];
   if (!name || name.startsWith('--')) {
     console.error('usage: pnpm ds:usage <ComponentName> [--props]');
     process.exit(1);
   }
-  const propsOnly = process.argv.includes('--props');
-  const files = execSync("git ls-files '*.jsx' '*.tsx' '*.js' '*.ts' '*.mdx'", { cwd: root, encoding: 'utf8' })
-    .split('\n').filter(Boolean).filter((f) => fs.existsSync(path.join(root, f)));
-  const freq = new Map();
-  let total = 0;
-  const lines = [];
-  for (const file of files) {
-    const src = fs.readFileSync(path.join(root, file), 'utf8');
-    if (!src.includes(`<${name}`)) continue;
-    for (const s of findUsages(src, name)) {
-      total++;
-      for (const p of s.props) freq.set(p, (freq.get(p) || 0) + 1);
-      lines.push(`${file}:${s.line}  ${s.props.join(' ') || '(no props)'}`);
-    }
-  }
-  if (!propsOnly) console.log(lines.join('\n'));
-  console.log(`\n${name}: ${total} render sites in ${new Set(lines.map((l) => l.split(':')[0])).size} files`);
+  const { total, files, lines, freq } = collectUsages(name);
+  if (!process.argv.includes('--props')) console.log(lines.join('\n'));
+  console.log(`\n${name}: ${total} render sites in ${files} files`);
   console.log([...freq].sort((a, b) => b[1] - a[1]).map(([p, n]) => `  ${p}: ${n}`).join('\n'));
 }

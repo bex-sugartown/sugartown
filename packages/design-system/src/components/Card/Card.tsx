@@ -49,7 +49,7 @@ export interface CardProps {
   categoryPosition?: 'before' | 'after';
   /**
    * Status badge for project lifecycle (and legacy generic values).
-   * Project lifecycle (Studio: project.status):
+   * Project lifecycle:
    *   dreaming | designing | developing | testing | deploying | iterating
    * Legacy / generic:
    *   draft | active | archived | implemented | evergreen | deprecated
@@ -63,7 +63,7 @@ export interface CardProps {
     | 'dreaming' | 'designing' | 'developing'                     // project lifecycle
     | 'testing' | 'deploying' | 'iterating';
   /**
-   * Evolution badge for knowledge graph nodes (Studio: node.status).
+   * Evolution badge for knowledge graph nodes.
    * Values: exploring | validated | operationalized | deprecated | evergreen
    *
    * For project lifecycle use the `status` prop instead.
@@ -131,7 +131,7 @@ export interface CardProps {
 
   // Project colorway
   /**
-   * Hex value from project.colorHex.
+   * A hex colour for the card's colorway.
    * Applied via CSS custom property --accent.
    * Produces: left border strip, header wash, eyebrow tint via color-mix().
    * Absent prop = no style = default appearance.

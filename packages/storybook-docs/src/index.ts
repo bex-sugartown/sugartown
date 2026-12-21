@@ -42,7 +42,8 @@ export {
   docStyles,
 } from './docs'
 
-export { ChipGuidelinesPage } from './ChipDocs'
+export { ChipDeprecationNotes } from './ChipDocs'
+export { ContractPage } from './ContractView'
 
 export { snapshotStory } from './snapshot'
 

@@ -62,7 +62,7 @@ server.registerTool(
   'sugartown_get_component',
   {
     title: 'Get design system component',
-    description: 'Finds a component in every layer: packages/design-system, the web adapter (apps/web/src/design-system) and app components (apps/web/src/components). Returns each match with its layer, path and Storybook story count, or not_found with nearest-name suggestions.',
+    description: 'Finds a component in every layer: packages/design-system, the web adapter (apps/web/src/design-system) and app components (apps/web/src/components). Returns each match with its layer, path and Storybook story count, plus the text of its contract (`<Name>.contract.md`: meaning, use for, not for, variants, forbidden combinations) when it has one, or not_found with nearest-name suggestions.',
     inputSchema: getComponentInputSchema,
     annotations: READ_ONLY,
   },
