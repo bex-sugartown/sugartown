@@ -37,3 +37,16 @@ test('an unknown name suggests near names', () => {
   if (result.status !== 'not_found') return
   assert.ok(result.suggestions.includes('Card'))
 })
+
+test('#432: a component with a contract file returns its text; one without has no contract field', () => {
+  const chip = getComponent('Chip')
+  assert.equal(chip.status, 'found')
+  if (chip.status !== 'found') return
+  const ds = chip.matches.find((m) => m.layer === 'design-system')
+  assert.ok(ds?.contract?.includes('## Meaning'), 'Chip contract is returned')
+  assert.ok(ds?.contract?.includes('## Forbidden combinations'))
+  const card = getComponent('Card')
+  assert.equal(card.status, 'found')
+  if (card.status !== 'found') return
+  assert.equal(card.matches.find((m) => m.layer === 'design-system')?.contract, undefined)
+})
