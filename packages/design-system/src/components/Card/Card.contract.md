@@ -18,7 +18,6 @@ Card is the content surface that summarises one item with a title, optional meta
 ## Not for
 
 - A label or a count: use Chip.
-- A page region such as a hero or a footer: use the region components.
 - Several links inside one card standing for the card: the card has one link, the whole-card `href`; other links are tags or footer links.
 
 ## Variants
@@ -45,7 +44,7 @@ Modifiers: `density="compact"` reduces padding and type; `accentColor` sets the 
 |---|---|
 | `status` and `evolution` on one card | unenforced: both render, and the design allows one |
 | `categoryPosition` | unenforced: deprecated, has no effect |
-| `thumbnailUrl` with a variant other than `default` or `listing` | unenforced: the image is not drawn |
+| `thumbnailUrl` with `elevated`, `metadata` or `accent` | unenforced: the image is drawn only for `default` and `listing`, so `elevated` (the canonical name for `default`) shows none |
 | A wrapping link around a Card | unenforced: breaks the single whole-card link |
 
 ## Props

@@ -10,7 +10,7 @@ Button is the control that starts an action or goes to a place, drawn as a solid
 
 ## Use for
 
-- A primary action on a surface: `variant="primary"`, one per surface.
+- The main action on a surface: `variant="primary"`.
 - A supporting, high-visibility action beside a primary: `variant="secondary"`.
 - A low-emphasis action, or one over a dark surface: `variant="tertiary"`.
 - A call to action that goes to a URL: pass `href`. Internal paths go through the DS link seam; external URLs and `openInNewTab` open in a new tab with `rel="noopener noreferrer"`.
@@ -21,7 +21,6 @@ Button is the control that starts an action or goes to a place, drawn as a solid
 - A label, filter, toggle or status: use Chip.
 - An icon-only control: use IconButton.
 - A choice among a small set of views: use SegmentedControl.
-- Two primary buttons on one surface: demote one to `secondary` or `tertiary`.
 
 ## Variants
 
@@ -51,7 +50,6 @@ Per-variant token values are in `packages/design-system/src/components/Button/BU
 | `disabled` with `href` | unenforced: a link has no disabled state and the prop is ignored |
 | `onClick` with `href` | unenforced: the click handler is not attached to a link |
 | `type` with `href` | unenforced: `type` applies to a button only |
-| Two `primary` buttons on one surface | unenforced: a design rule, no check |
 
 ## Props
 

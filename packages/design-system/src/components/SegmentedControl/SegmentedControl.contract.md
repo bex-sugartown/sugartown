@@ -18,7 +18,6 @@ SegmentedControl is the joined group of options that switches one value or one v
 ## Not for
 
 - A filter where several options can be on at once: use selectable Chips.
-- A choice of more than about five options: use a menu or a field.
 - A single action: use Button.
 
 ## Variants
