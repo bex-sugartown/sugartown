@@ -114,9 +114,9 @@ Not applicable: no Sanity schema changes.
 
 | ID | Decision | Options | Owner | Target resolution |
 |----|----------|---------|-------|-------------------|
-| D1 | Where the contract lives | A: `<Name>.contract.md` beside the component. B: extend the registry row in `component-registry.md`. C: a section in the `Guidelines` story | Bex | before Phase 1 starts; recommended A, because the MCP tool already walks the component folder |
+| D1 | Where the contract lives | A: `<Name>.contract.md` beside the component. B: extend the registry row in `component-registry.md`. C: a section in the `Guidelines` story | Bex | decided 2026-12-21: A, a contract file beside each component, because the MCP tool already walks the component folder |
 | D2 | Can Variants be generated from the props type | A: parse the TypeScript union. B: hand-written, checked by a test against the type | session, then Bex | Phase 1, Chip |
-| D3 | Does `validate:contracts` block commits or only report | A: block for the rollout set. B: report-only for 30 days | Bex | before the validator ships |
+| D3 | Does `validate:contracts` block commits or only report | A: block for the rollout set. B: report-only for 30 days | Bex | decided 2026-12-21: A for 30 days report-only, then block for the rollout set |
 | D4 | Where the brief template lives | A: section in `docs/epic-template.md`. B: new `docs/conventions/ds-change-brief.md` | Bex | with #437 |
 | D5 | Does the registry stay once contracts exist | A: keep, generate its columns. B: retire it into the contracts | Bex | after Phase 2, with the count of registry rows contracts cover |
 
@@ -169,4 +169,4 @@ Not applicable: no Sanity schema changes.
 - [x] Published counts carry a date (2026-12-21) and a command
 - [x] `featuredImage` does not appear
 - [x] No em dashes in body copy
-- [ ] Bex has answered D1 to D3
+- [x] Bex has answered D1 and D3 (2026-12-21); D2 is decided in Phase 1 on Chip
