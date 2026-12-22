@@ -16,6 +16,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 #### Added
 - #457: a PR into `next` or `main` whose body names no issue (`Refs #N`, `Part of #N`) gets a red, non-required `PR names an issue` check; bot, stats and ship PRs are exempt.
+- #148: the design-system docs research is in `docs/briefs/ds-docs-research/` (guardrails audit, leaders on governance, and a keep/merge/drop table for the nine SUG-204 usage-doc candidates). (docs-only, no site change)
 - #437: a ten-line DS change brief (`docs/conventions/ds-change-brief.md`) that Bex pastes to direct component work, linked from `/st-new-epic`; it names `ds:usage`, the contract path and the evidence expected.
 - #445: the component registry has a generated Contracted components table (meaning, variants, call sites) read from the five contracts; `pnpm validate:contracts` fails when its meaning or variants disagree with a contract, and `-- --write-registry` regenerates it.
 - #434: `pnpm validate:story-structure` fails a commit when a component story file has no `Default`, `Default` is not first, there is no Snapshot, or a Components entry has no Guidelines or Contract story; 73 breaks that predate it sit in an allowlist that only shrinks. (36 files lack `Default`, 34 lack Guidelines or Contract, 3 lack a Snapshot, measured with the validator on 2026-12-21.)
