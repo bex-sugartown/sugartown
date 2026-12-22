@@ -10,7 +10,7 @@ Deliverable: the ship and close-out guide, drafted locally at `docs/drafts/455-s
 
 - Each PR names the issue it serves, and a finished issue closes when its PR merges.
 - An issue's record (CHANGELOG line, epic or PRD close-out) reaches `main` with its code.
-- A written rule says when a merge to `main` happens, given that each merge is a deploy.
+- Several issues reach `main` in one ship, so 15-credit deploys happen once per ship, not once per issue (the design since SUG-100).
 - `/st-ship` sees exactly what is not on `main` yet.
 - A session ends with every branch merged, in an open PR, or explained.
 
@@ -26,9 +26,10 @@ Deliverable: the ship and close-out guide, drafted locally at `docs/drafts/455-s
 - Local `main` is 7 commits behind `origin/main`. `/st-ship` Phase 1 compares branches to local
   `main`, so today it would report `chore/432-closeout` as 8 ahead (really 1) and `fix/322-actions`
   and `fix/449-deps` as stranded (both merged).
-- Every PR merged to `main` was a production deploy: root `netlify.toml` has no `ignore` rule.
-  On 2026-12-21 and 2026-12-22, #441, #451, #449 and #322 each deployed; none went through
-  `/st-ship`.
+- **The one-ship-one-deploy design was bypassed.** Every PR merged to `main` was a production
+  deploy (root `netlify.toml` has no `ignore` rule). On 2026-12-21 and 2026-12-22, #441, #451, #449
+  and #322 each deployed, none through `/st-ship`: four deploys where the design allows one or two.
+  Each PR into `main` also built two deploy previews (commit statuses on #441, #451).
 - The session moved Bex from `docs/148-guardrails-audit` to `chore/432-closeout` and stashed the
   stats files (`stash@{0}`) on the way.
 
@@ -40,7 +41,7 @@ Deliverable: the ship and close-out guide, drafted locally at `docs/drafts/455-s
 | L2 | Stacked PRs are allowed by nothing and forbidden by nothing | #442, #444, #446 base branches (`gh pr list --json baseRefName`) | Process gap |
 | L3 | `Done` = "committed locally" predates PR-only `main` | `CLAUDE.md` §Done vs Shipped (SUG-100, 2026-08-19); #376 on 2026-12-19. #432 and #148 are `Done` with commits on no PR | Tooling / config drift (rule outlived its context) |
 | L4 | The close-out commit is written after the last code PR merges | `72a185dc` (#432) and `83dbbbe1` (#148) both committed on new branches after their code merged | Process gap |
-| L5 | No rule for when to merge, now that every merge is a deploy | `docs/ship-prompt.md` assumes work collects on local `main` and ships once; sessions merged 4 PRs straight to `main` in two days | Process gap |
+| L5 | PR-only `main` gave feature work no place to collect before a ship, so sessions opened feature PRs straight into `main` and each merge deployed | `docs/ship-prompt.md` assumes work collects on local `main`; 4 feature and bot PRs merged into `main` in two days. PRs into other branches build nothing on Netlify (statuses on #442, #444, #446) | Process gap |
 | L6 | `/st-ship` Phase 1 measures against stale local `main` and never fetches | `docs/ship-prompt.md` lines 72-82 use `main..$b`; measured counts above | Tooling / config drift |
 | L7 | No end-of-session branch hand-off | Branch switch plus stash reported after the fact; `CLAUDE.md` §Mid-epic checkpoints covers commits, not which branch is checked out | Process gap |
 
@@ -48,29 +49,30 @@ Deliverable: the ship and close-out guide, drafted locally at `docs/drafts/455-s
 
 - L1, L2, L4, L5, L7: **the PR-only change (#376) changed how work reaches `main`, and only the
   ship prompt was rewritten for it.** Feature work started going through its own PRs the same
-  day, and nothing describes that path.
+  day, with nowhere to collect except `main`, so each merge became its own deploy.
 - L3, L6: **two rules still assume local `main` is where work collects.**
 
 ## 5. System improvements
 
 | # | Fix | Where it lives | Priority | Status |
 |---|---|---|---|---|
-| 1 | Write the ship and close-out guide: one PR per issue to `main`, `Closes`/`Part of` line, no stacked PRs, close-out in the last PR, when to merge, multi-PR workstreams, end-of-session branches; edit `CLAUDE.md` §Done vs Shipped to point at it | new `docs/workflows/ship-and-close-out.md`; `CLAUDE.md` §Done vs Shipped | must-have | filed #455 (Backlog, Bex 2026-12-22) |
+| 1 | Ship and close-out guide on the `next` model (Bex chose 2026-12-22): feature PRs into `next` with `Refs #N`, no stacked PRs, close-out in the last PR, `/st-ship` opens one `next` → `main` PR, then merges `main` back into `next`; Dependabot targets `next`; `CLAUDE.md` §Done vs Shipped reads `Done` = merged into `next` | new `docs/workflows/ship-and-close-out.md`; `CLAUDE.md`; `docs/ship-prompt.md`; `.github/dependabot.yml`; a ruleset on `next` | must-have | filed #455 (Backlog, Bex 2026-12-22) |
 | 2 | PR template with the issue line and a close-out checklist | new `.github/pull_request_template.md` | must-have | open |
-| 3 | `/st-ship` Phase 1 fetches, fast-forwards local `main`, compares branches to `origin/main`, and lists closed issues whose commits are not on `origin/main` | `docs/ship-prompt.md` Phase 1 | must-have | open |
-| 4 | CI check: a PR to `main` from a non-bot author names an issue (`Closes #N` or `Part of #N`) | `.github/workflows/ci.yml`, new step | nice-to-have | open |
+| 3 | `/st-ship` Phase 1 fetches, compares branches to `origin/next`, and lists closed issues whose commits are not on `origin/next` | `docs/ship-prompt.md` Phase 1 | must-have | open |
+| 4 | CI check: a non-bot PR into `next` names an issue (`Refs #N` or `Part of #N`) | `.github/workflows/ci.yml`, new step | nice-to-have | open |
 | 5 | Merge `chore/432-closeout` and `docs/148-guardrails-audit` | `/st-ship` | must-have | declined: Bex chose on 2026-12-22 to leave them for the next `/st-ship` |
 
 ## 6. Closing questions
 
 **How should it have happened?**
 
-1. Issue at `In Progress` → branch from `origin/main`.
+1. Issue at `In Progress` → branch from `origin/next`.
 2. Code, review trailer, CHANGELOG line, doc moves, all on that branch.
-3. PR to `main`, body `Closes #N` (or `Part of #N` for a phase).
-4. Required checks green, Visual QA and Chromatic gates cleared → merge (1 deploy).
-5. Keyword closes the issue → `Done`; `/st-ship` sweep sees CI green → `Shipped`, runs post-ship
-   checks.
+3. PR into `next`, body `Refs #N` (or `Part of #N` for a phase). No Netlify build.
+4. Required checks green, Visual QA and Chromatic gates cleared → merge into `next` → close the
+   issue with evidence → `Done`.
+5. Two or more issues `Done` → `/st-ship` opens one `next` → `main` PR → 1 deploy → CI green →
+   `Shipped`, post-ship checks, `main` merged back into `next`.
 6. Session ends naming the checked-out branch and any branch still waiting.
 
 **What will each new check find today?** Fix 3, run by hand now: 2 closed issues (#432, #148)
@@ -87,10 +89,11 @@ related to fix 3 but does not cover it.
 |---|---|---|
 | `main` takes only a PR | `.github/rulesets/main.json` | `CLAUDE.md` §Mid-epic checkpoints, `docs/ship-prompt.md` |
 | Done / Shipped meaning | `CLAUDE.md` §Done vs Shipped | `docs/ship-prompt.md` Phase 3 step 6, the new guide §4 |
-| PR names its issue | the new guide §1 (fix 1) | the PR template (fix 2), the CI check (fix 4) |
-| When to merge | the new guide §3 (fix 1) | `docs/ship-prompt.md` "When to use" |
+| PR names its issue | the new guide §2 (fix 1) | the PR template (fix 2), the CI check (fix 4) |
+| When to ship | the new guide §4 (fix 1) | `docs/ship-prompt.md` "When to use" |
 
 ## Friction line
 
-The PR-only switch changed how work reaches `main`, and only the ship prompt was rewritten,
-so issues closed with their close-out still on a branch.
+The PR-only switch gave feature work no branch to collect on, so sessions merged straight to
+`main`, each merge deployed, and issues closed with their close-out still on a branch. The first
+draft of the fix repeated the mistake (one PR per issue into `main`); Bex caught it.
