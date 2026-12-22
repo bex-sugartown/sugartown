@@ -33,7 +33,7 @@ Read `docs/workflows/cloud-execution.md`, and the backlog doc the issue links, i
 | 5 | Stories (`*.stories.*`) | | a change to args, JSX or styles rather than imports or types |
 | 6 | Dependencies: `package.json` changed | `pnpm-lock.yaml` did not change with it | a new dependency; name it |
 | 7 | Commits name the issue (`(#{n})`) | | any commit does not |
-| 8 | Branch is current: `git merge-base --is-ancestor origin/main origin/<branch>` | | it is not; say how far behind |
+| 8 | Branch is current: `git merge-base --is-ancestor origin/next origin/<branch>` (#455) | | it is not; say how far behind |
 | 9 | Evidence comment has the branch, what changed, command output and "Cloud procedure notes" | the command output is missing | any other part is missing |
 | 10 | The issue is still open and was not closed by the session | the issue is closed | |
 

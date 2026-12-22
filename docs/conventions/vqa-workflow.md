@@ -3,10 +3,11 @@
 **Origin:** SUG-195 (2026-06-30). Sugartown's VQA gate is defined in CLAUDE.md
 §Visual Verification Rules: after every implementation epic, a vspec-to-build
 comparison table flags every visual element as Match / Drift /
-Missing / Unverified, presented to Bex before close-out, blocked until the explicit text
-**"Visual QA approved."**
+Missing / Unverified, produced at close-out and presented to Bex at the ship (`/st-ship` step
+2e), where an issue stays `Done` until the explicit text **"Visual QA approved."** (#455: the
+gate moved from close-out to the ship; its evidence did not change.)
 
-That gate is unchanged. This doc covers the tool that produces its evidence.
+This doc covers the tool that produces that evidence.
 
 ---
 

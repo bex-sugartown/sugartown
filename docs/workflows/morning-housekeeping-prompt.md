@@ -54,7 +54,7 @@ git log <branch>..main --oneline
 
 Then check for **local-only branches** (committed but never pushed):
 ```bash
-git branch -vv --no-merged main | grep -v '\[origin/'
+git branch -vv --no-merged origin/next | grep -v '\[origin/'
 ```
 Any branches listed here have commits that exist ONLY on this machine — flag them in the briefing as **critical unfinished business** and recommend pushing immediately.
 
