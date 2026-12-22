@@ -1,6 +1,13 @@
 # PROMPT — Sugartown Ship
-**Version:** v8 (2026-12-19)
-**Supersedes:** v7 (2026-12-15); v6 (2026-12-13); v5 (2026-11-06); v5 superseded v4 (2026-11-06); v4 superseded v3 (2026-09-05); v3 superseded v2 (2026-08-19), consolidated from `/eod` and `/mini-release` under SUG-100 Phase 3b
+**Version:** v9 (2026-12-22)
+**Supersedes:** v8 (2026-12-19); v7 (2026-12-15); v6 (2026-12-13); v5 (2026-11-06); v5 superseded v4 (2026-11-06); v4 superseded v3 (2026-09-05); v3 superseded v2 (2026-08-19), consolidated from `/eod` and `/mini-release` under SUG-100 Phase 3b
+
+> **v8 → v9 changes (issue #455):**
+> - Feature PRs merge into `next`; the ship takes `next` to `main` in one PR, one deploy. Phase 1
+>   fetches and measures against `origin/next` and `origin/main`, never local `main`.
+> - Step 0 cuts `ship/<date>` from `origin/next`; steps 2b to 2d commit there.
+> - New step 2e: the banked Visual QA for every `Done` issue marked `Visual QA: pending ship`.
+> - New step 3b: `next` is brought level with `main` after the merge.
 
 > **v7 → v8 changes (issue #376):**
 > - Step 3 ships through a pull request, because `main` now requires one and a passing
@@ -44,16 +51,16 @@
 > - PHASE 4 closing status gained a Release publish line.
 
 **Run with:** Claude Code (project context required)
-**When to use:** Whenever you want everything currently `Done` to go live. Observed cadence is
-1–14 days, not daily — there is no "end of day" obligation. Run it when you want to ship, not on
-a schedule.
+**When to use:** At the end of a working day when two or more issues are `Done` on `next`, or
+right after a visitor-facing fix that should not wait. Only docs or rule changes on `next`: wait
+for the next code ship. Full table: `docs/workflows/ship-and-close-out.md` §4.
 
 ---
 
 ## What this prompt does
 
-Takes everything currently `Done` — one epic or two weeks of them — and pushes it live: one
-Netlify deploy, CI verified to a conclusion, every shipped issue transitioned from `Done` to
+Takes everything currently `Done` on `next` — one issue or two weeks of them — and takes it live
+in one `next` → `main` pull request: one Netlify deploy, CI verified to a conclusion, every shipped issue transitioned from `Done` to
 `Shipped` on the board. With `--release`, also cuts a version by invoking `/st-release` afterward.
 
 It reads first, then executes with confirmation at each step. Nothing here is on a clock;
@@ -70,14 +77,17 @@ everything here operates on the full accumulated backlog of `Done` work, never j
 Run the following and collect all output before doing anything else:
 
 ```bash
+git fetch origin --prune
 git status
 git log --oneline -10
-git rev-list --count origin/main..main 2>/dev/null || echo 0
+# What this ship takes live: on next, not on main
+git rev-list --count origin/main..origin/next
+git log --oneline origin/main..origin/next
 git stash list
-# Branches ahead of main (stranded feature work):
-for b in $(git for-each-ref --format='%(refname:short)' refs/heads/ | grep -v '^main$'); do
-  ahead=$(git rev-list --count main..$b 2>/dev/null || echo 0)
-  if [ "$ahead" != "0" ]; then echo "$b: $ahead commits ahead of main"; git log --oneline main..$b | head -5; fi
+# Feature branches not yet merged into next (stranded work). Always origin/next, never local main:
+for b in $(git for-each-ref --format='%(refname:short)' refs/heads/ | grep -vE '^(main|next)$'); do
+  ahead=$(git rev-list --count origin/next..$b 2>/dev/null || echo 0)
+  if [ "$ahead" != "0" ]; then echo "$b: $ahead commits ahead of origin/next"; git log --oneline origin/next..$b | head -5; fi
 done
 ```
 
@@ -88,14 +98,16 @@ gh project item-list 1 --owner bex-sugartown --limit 1000 --format json \
   | jq -r '.items[] | select(.status=="Done") | "\(.content.number) \(.id) \(.title)"'
 ```
 
-Cross-check this list against the unpushed commit count from above. They should roughly agree —
-every `Done` issue implies committed work, and CLAUDE.md's close-out sequence forbids carrying
+Cross-check this list against the `origin/main..origin/next` commits above. They should roughly agree —
+every `Done` issue implies work merged into `next`, and CLAUDE.md's close-out sequence forbids carrying
 uncommitted changes across epic boundaries. Flag, don't silently resolve, either mismatch:
 
-- A `Done` issue with no corresponding commits ahead of `origin/main` (its work may have been
-  pushed by an earlier, incomplete ship attempt — check before assuming it's already live)
-- Unpushed commits with no `Done` issue behind them (a session may have broken close-out
+- A `Done` issue with no commits in `origin/main..origin/next` (its work may be on a feature
+  branch with no PR, or already live from an earlier ship — check before assuming either)
+- Commits on `next` with no `Done` issue behind them (a session may have broken close-out
   discipline — commits without a completed epic record)
+- A `Done` issue whose `Done` comment or shipped doc says `Visual QA: pending ship` or
+  `Chromatic: pending ship`: list it for step 2e or 2d
 
 Do not take any action yet. Collect everything first.
 
@@ -131,12 +143,12 @@ Write a short briefing using this structure:
 
 ---
 
-#### Unpushed Commits
+#### Commits on next, not on main
 
-- How many commits are ahead of `origin/main`?
+- How many commits are in `origin/main..origin/next`?
 - List them (oneline format)
 - Note: merging the PR triggers a Netlify production deploy (~15 credits — SUG-100 S9b)
-- Review coverage: paste the summary line of `pnpm check:reviewed origin/main..HEAD`, and list the
+- Review coverage: paste the summary line of `pnpm check:reviewed origin/main..origin/next`, and list the
   commits it says are not reviewed. Step 2c reviews the whole batch either way (#313).
 
 ---
@@ -148,19 +160,19 @@ Write a short briefing using this structure:
 
 ---
 
-#### Branches Ahead of main (stranded work)
+#### Branches Ahead of next (stranded work)
 
-- List any feature branch with commits not on `main`
+- List any feature branch with commits not on `origin/next`
 - For each: issue number, commit count, last commit date, last commit subject
 - For each, ask via `AskUserQuestion`:
   ```
   Question: "Branch [name] (#N, M commits, last: [date] [subject]) — what should happen to it?"
   Options:
-    - "Merge now"
+    - "Open a PR into next now" (it rides this ship once its checks pass and it merges)
     - "Hold" (human states why; AI notes the reason)
     - "Abandon"
   ```
-- A branch pushed to `origin/<branch>` but never merged to `main` is NOT shipped. Do not close
+- A branch pushed to `origin/<branch>` but never merged into `next` is NOT shipped. Do not close
   with stranded branches unaccounted for.
 
 ---
@@ -169,7 +181,14 @@ Write a short briefing using this structure:
 
 After delivering the briefing, propose actions in this order:
 
-1. **Commit** any uncommitted changes (if any)
+0. **Cut the ship branch** from `origin/next`. Steps 2b to 2d and a `/st-release` commit land here:
+   ```bash
+   BR="ship/$(date +%F)"
+   git switch -c "$BR" origin/next
+   ```
+
+1. **Commit** any uncommitted changes (if any) on their own feature branch, with a PR into
+   `next`, never on the ship branch
    - Draft a commit message and show it
    - Ask via `AskUserQuestion`:
      ```
@@ -238,11 +257,30 @@ After delivering the briefing, propose actions in this order:
      how many epics that covers (CLAUDE.md §Epic close-out sequence step 4, SUG-100 S3). This is
      the one Chromatic check — there is no separate mid-epic path anymore; `/mini-release` retired.
 
+2e. **Banked Visual QA (Tier 1 — stop and ask)** — for every `Done` issue Phase 1 listed as
+   `Visual QA: pending ship` (CLAUDE.md close-out step 3)
+   - Show each issue with what its comment says to look at, and where: the Chromatic build from
+     step 2d, or the ship PR's deploy preview (step 3 opens the PR and waits for this answer before merging).
+   - An issue with a vspec gets its comparison table from the design-reviewer subagent first.
+   - Ask via `AskUserQuestion`, `multiSelect: true`, one option per issue: selected means
+     "Visual QA approved" for that issue. An issue left unselected does not deploy (#461):
+     ```bash
+     # every PR into next for that issue, and each one's merge commit
+     gh pr list --base next --state merged --search "#<N> in:body" --json number,body,mergeCommit
+     git revert -m 1 --no-edit <mergeCommit-sha>   # on $BR, once per PR, before step 3 merges
+     ```
+     Keep only PRs whose body says `Refs #<N>` or `Part of #<N>` (the search also returns PRs
+     that only mention the number), and revert every one of them: an issue split across PRs has
+     a merge for each.
+     It stays `Done` and is removed from this ship's `Shipped` list in step 6. Step 3b carries
+     the revert onto `next`, so its fix PR into `next` starts with `git revert <revert-sha>`.
+     If the ship PR is already open, push the revert to `$BR` and wait for its checks again.
+
 3. **Ship through a pull request** (one PR for all accumulated commits)
    - If step 2d ran Chromatic, confirm `git rev-parse --short HEAD` still matches the commit it
      recorded. If anything was committed since, rerun step 2d first: CI would otherwise build the
      batch again.
-   - Show: "This will open a PR for N commits and merge it to origin/main, triggering 1 Netlify production deploy"
+   - Show: "This will open a PR from `$BR` (everything on `next`, N commits) and merge it to origin/main, triggering 1 Netlify production deploy"
    - List the commits that will be pushed. If any is a `docs: release vX.Y.0` commit from a prior
      `/st-release` run, say so explicitly — its annotated tag rides along with this push too.
    - Ask via `AskUserQuestion`:
@@ -256,20 +294,29 @@ After delivering the briefing, propose actions in this order:
      passed (#376; ruleset `.github/rulesets/main.json`).** A direct `git push origin main` is
      rejected. Ship through a branch:
      ```bash
-     BR="ship/$(date +%F)"
-     git push origin "main:refs/heads/$BR"
-     gh pr create --base main --head "$BR" --title "ship: $(date +%F)" --body "Ship of everything Done. Commits: <N>."
+     git push origin "$BR"
+     gh pr create --base main --head "$BR" --title "ship: $(date +%F)" --body "Ship of everything Done on next. Commits: <N>. Refs #a, #b, ..."
      gh pr checks "$BR" --watch --required
      ```
      If the required check fails, stop: nothing reaches `main`. Read the failure with
-     `gh run view <id> --log-failed`, fix it on local `main`, re-push to the same branch.
+     `gh run view <id> --log-failed`, fix it on `$BR`, re-push to the same branch.
+   - Do not merge until step 2e is answered. If 2e is waiting on the deploy preview, ask it now.
    - When the required check passes, merge with a merge commit (the only method the ruleset
      allows, which keeps each commit's SHA so `pnpm check:reviewed` trailers and release tags stay valid):
      ```bash
      gh pr merge "$BR" --merge
-     git pull --ff-only origin main
+     git switch main && git pull --ff-only origin main
      git push origin --delete "$BR"
      ```
+
+3b. **Bring `next` level with `main`** (after the merge)
+   - `main` now holds the ship merge commit and any stats commits that `next` lacks:
+     ```bash
+     git fetch origin
+     git push origin origin/main:refs/heads/next   # fast-forward only; no --force
+     ```
+   - If the push is rejected because a PR merged into `next` during the ship, open a PR from
+     `main` into `next` instead, and report it in Phase 4. Never force-push `next`.
    - If a `/st-release` tag is pending, push it after the merge: `git push origin <tag>`. It
      points at a commit that is now on `main`. (`--follow-tags` no longer applies: the push that
      carries the commits goes to the branch, not `main`.)
@@ -296,9 +343,11 @@ After delivering the briefing, propose actions in this order:
    gh run view <databaseId> --log-failed
    ```
    - Report the run ID and its conclusion in Phase 4.
-   - If step 2d ran Chromatic, read CI's Chromatic job and report which line it shows:
+   - If step 2d ran Chromatic, read the Chromatic job of the ship PR's CI run (the push to
+     `main` runs no Chromatic job, #461) and report which line it shows:
    ```bash
-   gh run view <databaseId> --log | grep 'Chromatic VRT' | grep -iE 'rebuild|already|Build [0-9]+ initialized'
+   gh run list --branch "$BR" --workflow CI --event pull_request --limit 1 --json databaseId
+   gh run view <prDatabaseId> --log | grep 'Chromatic VRT' | grep -iE 'rebuild|already|Build [0-9]+ initialized'
    ```
      A skip means one build for this ship. `Build N initialized` means CI built again: report it
      in Phase 4 as a second build, and comment the log line on #366.
@@ -481,6 +530,8 @@ Ship complete.
 
 Branch: [current branch]
 Commits pushed: [count or "none"]
+Visual QA (step 2e): [approved: list / held at Done: list / none pending]
+next synced (step 3b): [fast-forwarded / PR #N opened / not run]
 Chromatic (step 2d): [no changes / N changes (approved | overridden) / skipped — no visual surfaces / not run]; CI: [skipped the rebuild / built again, build N / skipped — no visual surfaces]
 Code review (step 2c): [found N, fixed N, declined N: each declined finding with its reason]
 Content check (step 2b): [N errors, N warnings; per check: fixed N / #N / declined: reason]

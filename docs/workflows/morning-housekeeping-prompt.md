@@ -46,15 +46,16 @@ git stash list
 git diff --stat HEAD
 ```
 
-Then for every local branch that is NOT `main`, run:
+Then for every local branch that is NOT `main` or `next`, run (against `origin/next`, where
+finished work collects; local `main` never holds unshipped work, #461):
 ```bash
-git log main..<branch> --oneline
-git log <branch>..main --oneline
+git log origin/next..<branch> --oneline
+git log <branch>..origin/next --oneline
 ```
 
 Then check for **local-only branches** (committed but never pushed):
 ```bash
-git branch -vv --no-merged main | grep -v '\[origin/'
+git branch -vv --no-merged origin/next | grep -v '\[origin/'
 ```
 Any branches listed here have commits that exist ONLY on this machine — flag them in the briefing as **critical unfinished business** and recommend pushing immediately.
 

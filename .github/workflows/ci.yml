@@ -4,7 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
+    # #455: feature PRs merge into next; the ship PR merges next into main.
+    branches: [main, next]
 
 jobs:
   ci:
@@ -227,11 +228,19 @@ jobs:
 
   chromatic:
     name: Chromatic VRT
+    # #455, #461: Chromatic is banked for the ship and runs once: on the ship PR into main.
+    # PRs into next skip it, and so does the push to main. It checks out the PR head, not
+    # GitHub's merge ref, so a build /st-ship step 2d already made on that commit is reused
+    # (#366), and the head is a parent of the merge commit, so the baseline carries forward.
+    # #463: CHROMATIC_PAUSED (repository variable) stops every Chromatic run while the free-plan
+    # allowance is spent. Turn it off in GitHub Settings > Secrets and variables > Actions.
+    if: github.event_name == 'pull_request' && github.base_ref == 'main' && vars.CHROMATIC_PAUSED != 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v7
         with:
+          ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
 
       - name: Set up pnpm

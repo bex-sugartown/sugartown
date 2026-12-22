@@ -14,6 +14,7 @@
 #   .claude/             Claude Code session files
 #   apps/web/src/generated/  CI-produced stats files
 #   apps/web/scripts/    build scripts
+#   .github/             CI workflows, Dependabot, rulesets, PR template (#463)
 #
 # Then a script file (.js .jsx .ts .tsx) that no story imports, directly or through what it
 # imports, is non-visual too: scripts/story-reach.mjs traces the story import graph (#353).
@@ -57,6 +58,18 @@ fi
 # CHROMATIC_DIFF_BASE. If that is set but unusable (all zeros on a new branch,
 # or gone after a force-push), run VRT rather than skip: fail toward checking.
 #
+# Pause switch (#463). The repository variable CHROMATIC_PAUSED=true stops every run, in CI
+# (ci.yml also skips the job) and locally (read with gh; a machine without gh can set the same
+# name in its environment). It exits 0 so nothing goes red while the free-plan allowance is spent.
+PAUSED="${CHROMATIC_PAUSED:-}"
+if [ -z "$PAUSED" ] && command -v gh >/dev/null 2>&1; then
+  PAUSED=$(gh variable get CHROMATIC_PAUSED 2>/dev/null || true)
+fi
+if [ "$PAUSED" = "true" ]; then
+  echo "[chromatic] Paused (CHROMATIC_PAUSED=true) — no build, no snapshots spent. Record visual changes as 'Chromatic: deferred'."
+  exit 0
+fi
+
 # CHROMATIC_DRY_RUN=1 prints the decision and stops before calling Chromatic,
 # so the gate can be probed without a token or snapshot quota.
 run_vrt() {
@@ -88,7 +101,7 @@ if [ -z "$CHANGED" ]; then
 fi
 
 VISUAL=$(printf '%s\n' "$CHANGED" | grep -Ev \
-  '^apps/studio/|^apps/contentful-poc/|^docs/|^\.claude/|^apps/web/src/generated/|^apps/web/scripts/|\.md$')
+  '^apps/studio/|^apps/contentful-poc/|^docs/|^\.claude/|^\.github/|^apps/web/src/generated/|^apps/web/scripts/|\.md$')
 
 if [ -n "$VISUAL" ]; then
   # Resolve the script next to this file, so the gate works from any working directory.

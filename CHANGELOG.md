@@ -15,6 +15,8 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 ### Other
 
 #### Added
+- #457: a PR into `next` or `main` whose body names no issue (`Refs #N`, `Part of #N`) gets a red, non-required `PR names an issue` check; bot, stats and ship PRs are exempt.
+- #148: the design-system docs research is in `docs/briefs/ds-docs-research/` (guardrails audit, leaders on governance, and a keep/merge/drop table for the nine SUG-204 usage-doc candidates). (docs-only, no site change)
 - #437: a ten-line DS change brief (`docs/conventions/ds-change-brief.md`) that Bex pastes to direct component work, linked from `/st-new-epic`; it names `ds:usage`, the contract path and the evidence expected.
 - #445: the component registry has a generated Contracted components table (meaning, variants, call sites) read from the five contracts; `pnpm validate:contracts` fails when its meaning or variants disagree with a contract, and `-- --write-registry` regenerates it.
 - #434: `pnpm validate:story-structure` fails a commit when a component story file has no `Default`, `Default` is not first, there is no Snapshot, or a Components entry has no Guidelines or Contract story; 73 breaks that predate it sit in an allowlist that only shrinks. (36 files lack `Default`, 34 lack Guidelines or Contract, 3 lack a Snapshot, measured with the validator on 2026-12-21.)
@@ -22,6 +24,10 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - #432: a PRD for the design-system backbone (contract per component, change protocol, story set, brief) with rollout order and five open decisions, from the 2026-12-21 post-mortem. (docs/briefs/design-system/ds-backbone-prd.md; Phase 0 claims checked against the MCP tool source and the registry.)
 
 #### Changed
+- #455: feature PRs merge into a new `next` branch, and `/st-ship` takes `next` to `main` in one PR, so n issues cost one Netlify deploy; Visual QA and Chromatic run once per ship, and a PR template asks for `Refs #N`. (`docs/workflows/ship-and-close-out.md`)
+- #456: the epic template, VQA workflow, epics rule, cloud hand-back, `/st-switch` and `/st-morning` follow the `next` model.
+- #461: the `next` ship model runs Chromatic once per ship, keeps an issue that fails Visual QA off the deploy, starts cloud sessions from `next`, measures `/st-morning` against `origin/next`, and says that Dependabot security PRs open against `main`. (Found by `/code-review high` on the first `next` ship.)
+- #463: a repository setting, `CHROMATIC_PAUSED`, stops every Chromatic build (CI and local) while the free-plan allowance is spent, and `.github/` changes no longer count as visual. (Allowance spent by 2026-12-22; reset 2027-01-14.)
 - #435: changing a design-system component's props, variants or meaning now starts with `pnpm ds:usage` and one written target API, makes illegal combinations type errors and changes every call site in one PR. (Rule in `.claude/rules/react.md` §DS change protocol, diff approved 2026-12-21; `validate:banned-words` 0 hits.)
 - #433: the old Storybook section-rules file no longer names stories by place of use or says to show every export, and defers to `.claude/rules/storybook.md` on entries, names and order; the story template and boilerplate stop teaching the old names. (Diff approved 2026-12-21; `validate:story-titles` and `validate:snapshots` pass; #440 files the stories that still use old names.)
 

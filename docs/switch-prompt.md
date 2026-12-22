@@ -10,7 +10,7 @@
 
 Keeps the same Sugartown repo in sync across two machines. It is the mirror of `/st-ship`:
 
-- `/st-ship` **closes** a machine — ships accumulated commits to `origin/main` through a pull request that must pass CI (one Netlify deploy; #376).
+- `/st-ship` **closes** a machine — ships everything on `next` to `origin/main` through one pull request that must pass CI (one Netlify deploy; #376, #455).
 - `/st-switch` **opens** the machine you're returning to, or hands off the one you're leaving mid-day.
 
 It reads first, then executes with confirmation at each step. It never force-pushes, never discards uncommitted work, and stops cold on divergence rather than guessing.
@@ -98,7 +98,7 @@ Then classify the situation into exactly one of these and state which it is:
 | ⚠️ **Uncommitted local changes** | working tree dirty | No — stash or commit first, then pull |
 | 🚨 **Divergence** | M>0 **and** N>0 (both machines committed to `main`) | No — STOP, ask the user |
 | 🟡 **Local-only ahead** | M>0, N=0 | No pull needed; flag that these commits were never pushed (last session here skipped `/st-ship`) |
-| 🟢 **Handoff branch present** | an `origin/handoff/*` branch is ahead of `main` | Offer to merge it in (see Phase 3) |
+| 🟢 **Handoff branch present** | an `origin/handoff/*` branch is ahead of `origin/next` | Offer to check it out (see Phase 3) |
 
 ---
 
@@ -150,19 +150,13 @@ After pulling, report what arrived in plain English: `git diff --stat HEAD@{1} H
 - No pull needed. Flag it: "This machine has [M] commits that never reached origin — the last session here didn't run `/st-ship`." Recommend running `/st-ship`, or just noting it.
 
 **🟢 Handoff branch present:**
-- This is how a mid-day handoff is picked up. To bring a `handoff/*` branch's commits onto your local `main`:
+- This is how a mid-day handoff is picked up. Check the `handoff/*` branch out as the working
+  branch; local `main` never takes unshipped work (#455):
   ```bash
-  git checkout main
-  git merge --ff-only origin/handoff/<name>
+  git switch -c handoff/<name> --track origin/handoff/<name>
   ```
-  `--ff-only` here confirms the handoff branch is simply `main` plus new commits (the expected shape). If it refuses, the branch has diverged — fall back to the 🚨 divergence handling.
-- After a successful merge, ask via `AskUserQuestion` whether to delete the consumed handoff branch (free, no deploy):
-  ```
-  Question: "Merged. Delete the consumed branch handoff/<name>?"
-  Options:
-    - "Yes — delete it" (git push origin --delete handoff/<name>)
-    - "Keep it for now"
-  ```
+- Keep working there. Its work reaches `next` through a PR from this branch (`--base next`, body
+  `Refs #N`); delete the handoff branch after that PR merges.
 
 **Hard rules for ARRIVE:**
 - Default pull is `--ff-only` — never a silent merge or rebase.
@@ -218,7 +212,7 @@ Environment guard: same as ARRIVE — if `pwd` is not under `/Users/`, warn and 
 State plainly:
 - Current branch and how many commits are unpushed.
 - Any uncommitted/untracked files (these need to be committed to travel — a branch only carries commits, not working-tree changes).
-- The plan: "I'll commit your in-progress work, then push it to a free `handoff/*` branch. No Netlify deploy. On the other machine, `/st-switch` will find it and merge it onto `main`."
+- The plan: "I'll commit your in-progress work, then push it to a free `handoff/*` branch. No Netlify deploy. On the other machine, `/st-switch` will find it and check it out as your working branch; it reaches `next` through its own PR."
 - Proposed branch name: `handoff/<this-machine>-<YYYY-MM-DD-HHMM>` (e.g. `handoff/desktop-2026-06-12-1530`). If the machine name isn't obvious, ask which machine this is (desktop / laptop) — free text, it's a short factual answer, not a decision. Then ask via `AskUserQuestion`:
   ```
   Question: "Use branch name handoff/<name>?"
@@ -251,8 +245,8 @@ State plainly:
    Commits carried: [count]
    Netlify deploy: none (feature branch)
 
-   On the other machine: run /st-switch — it'll find this branch and merge it onto main.
-   Remember: this is a parking branch, not a release. Real shipping still happens via /st-ship → main.
+   On the other machine: run /st-switch — it'll find this branch and check it out.
+   Remember: this is a parking branch, not a release. Its work goes into next by PR; shipping happens via /st-ship (next → main).
    ```
 
 **Hard rules for LEAVE:**
@@ -267,11 +261,11 @@ State plainly:
 The push-once-at-`/st-ship` model (one Netlify deploy per ship, whenever that runs — the observed interval is 1–14 days, not daily) is great for credits but means a machine's work is invisible to its sibling until that push happens. `/st-switch` closes that gap from both sides:
 
 - **Handoff:** `/st-ship` on machine A → `/st-switch` on machine B. Clean fast-forward.
-- **Mid-day handoff:** `/st-switch out` on machine A pushes a free `handoff/*` branch → `/st-switch` on machine B merges it. No credits spent, no work stranded.
+- **Mid-day handoff:** `/st-switch out` on machine A pushes a free `handoff/*` branch → `/st-switch` on machine B checks it out. No credits spent, no work stranded.
 
 **The full cross-machine loop:**
 - `/st-switch` (in) — arrive at a machine, pull the latest pushed work
 - `/st-morning` — check health, start the day
 - Work — commit freely, never push
 - `/st-switch out` *(only if moving machines before you've shipped)* — park WIP on a free branch
-- `/st-ship` — push to `main` once, deploy
+- `/st-ship` — one PR from `next` into `main`, one deploy

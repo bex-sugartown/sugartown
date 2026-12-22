@@ -74,8 +74,8 @@ step whose trigger did not fire is recorded as N/A with the reason, never silent
 1b. **Route smoke tests, local half** — `pnpm test:smoke` passes locally before the epic reaches `Done`. Five Playwright specs prove the app renders end-to-end, not just builds: homepage, one archive, one detail, one taxonomy route, a 404. A red suite blocks the epic from closing (SUG-240). If CI is known-red for reasons outside the epic, say so and name the tracking issue. **The CI-conclusion half moves to the ship step** — watching the pushed commit's CI run to a `success` conclusion, not stopping at "the deploy responded". That step is `/st-ship` Phase 3 step 5 (SUG-100 S1, consolidated 2026-08-19 — Phase 3b).
 1c. **Code review** — run `/code-review medium <first-epic-commit>^..HEAD`, where the first epic commit is the first line of `git log --reverse --format='%h %s' | grep -iE '(st-|#){n}([^0-9]|$)' | head -1` (subjects only, so a commit that merely mentions the issue in its body does not count). Fix each finding or decline it with a reason. Put the trailer `Reviewed: code-review medium <first-epic-commit>^..HEAD; found N, fixed N, declined N` on the next commit of the epic (the fix commit, or the step 6 `docs: ship` commit), and list declined findings with their reasons under Close-out review. `pnpm check:reviewed <range>` lists code commits no trailer covers. (Nothing else reads a diff for correctness; the reviewers before this checked visuals and procedure only. #313.)
 2. **Deploy schema** (if epic touched `apps/studio/schemas/`) — run `npx sanity schema deploy` from `apps/studio/`. Schema changes are not live until deployed. MCP tools, the Content Lake API, and embedded Studios all validate against the deployed schema, not local code. Skipping this step causes silent write failures.
-3. **Visual QA gate (Tier 1 — stop and ask)** — wait for the literal text **"Visual QA approved"** before proceeding. The `docs/shipped/` move is blocked until it arrives. If the epic has a vspec, produce the vspec-to-build comparison table (typography, spacing, colours, layout, each flagged Match / Drift / Missing / Unverified) via the design-reviewer subagent (`.claude/agents/design-reviewer.md`, `docs/conventions/vqa-workflow.md`), which runs in a fresh context with no view of the session that wrote the code. **With no vspec, and only if every visual element was verified in-browser during implementation, cite that evidence per element instead of building a table** — rows all reading "Match", assembled afterwards from checks already run, give false confidence that a fresh review happened. The gate still fires and still blocks whenever a vspec exists or *any* element went unverified at implementation time; list those elements rather than padding the table with the ones that were. **If the epic shipped a detail, archive, or entity page**, open a sibling page of the same kind (e.g. new entity page vs `/tools/vercel`) and compare shell, folio, section labels, grids, chips. Unjustified structural divergence is a Drift row.
-4. **Chromatic (Tier 1 — stop and ask)** — a push to `origin/main` touching CSS, component JSX, or Storybook stories needs one human-approved Chromatic VRT pass before it lands. Run it now, at close-out, or defer to the ship step — either is fine. If deferred, annotate the shipped doc with `<!-- Chromatic: pending -->` and a note. Deferral is a checklist deferral only — it does not unblock the shipped/ move. **"Defer Chromatic" is not the same as "epic is closed."** This is the one place the run-now-or-defer rule is defined; `/st-ship` executes it and may still
+3. **Visual QA gate (Tier 1 — stop and ask)** — banked: it runs at the ship, once for every `Done` issue in the batch, not per epic (`docs/workflows/ship-and-close-out.md` §4). At close-out, write `Visual QA: pending ship` in the shipped doc or `Done` comment, with what to look at. At the ship, wait for the literal text **"Visual QA approved"** before the ship PR merges; an issue that fails has its merge into `next` reverted on the ship branch, so it does not deploy, and stays `Done` (`docs/ship-prompt.md` step 2e). If the epic has a vspec, produce the vspec-to-build comparison table (typography, spacing, colours, layout, each flagged Match / Drift / Missing / Unverified) via the design-reviewer subagent (`.claude/agents/design-reviewer.md`, `docs/conventions/vqa-workflow.md`), which runs in a fresh context with no view of the session that wrote the code. **With no vspec, and only if every visual element was verified in-browser during implementation, cite that evidence per element instead of building a table** — rows all reading "Match", assembled afterwards from checks already run, give false confidence that a fresh review happened. The gate still fires and still blocks whenever a vspec exists or *any* element went unverified at implementation time; list those elements rather than padding the table with the ones that were. **If the epic shipped a detail, archive, or entity page**, open a sibling page of the same kind (e.g. new entity page vs `/tools/vercel`) and compare shell, folio, section labels, grids, chips. Unjustified structural divergence is a Drift row.
+4. **Chromatic (Tier 1 — stop and ask)** — a push to `origin/main` touching CSS, component JSX, or Storybook stories needs one human-approved Chromatic VRT pass before it lands. Default: banked for the ship step, one run on `next` for the whole batch; running it at close-out is also fine. If banked, annotate the shipped doc (or the `Done` comment) with `<!-- Chromatic: pending -->` and a note. This is the one place the run-now-or-defer rule is defined; `/st-ship` executes it and may still
 note its own edge cases (a misconfigured or failing Chromatic install is advisory there, not
 blocking) — but the defer decision itself is not restated (SUG-100 S3). `/mini-release` retired
 2026-08-19, absorbed into `/st-ship` (SUG-100 S9, S16).
@@ -144,7 +144,7 @@ existed nowhere but one disk for two days — this is what closes that gap.)
 The hook records each attempt in `.git/st-mirror.log` and prints a warning on the *next* commit
 when the last one failed, so a failed mirror surfaces one commit late rather than at the time.
 
-**Merging to `origin/main` stays a separate, deliberate act.** `main` takes only a merged pull request whose required checks passed (ruleset `.github/rulesets/main.json`, #376); a direct push is rejected for everyone, sessions included. The merge triggers a Netlify deploy (15 credits) and is the ship step's job (`docs/ship-prompt.md` step 3), not a mid-epic habit. If a legitimate ship is blocked, the break-glass is in the ship prompt's hard rules.
+**Feature work merges into `next`, never into `main`.** Each issue gets its own branch from `origin/next` and its own PR into `next`, body `Refs #N`; a PR into `next` builds nothing on Netlify (#455). `main` takes only a merged pull request whose required checks passed (ruleset `.github/rulesets/main.json`, #376), and the only PR into `main` is the ship PR from `next`: n issues, 1 ship, 1 Netlify deploy (15 credits), opened by `docs/ship-prompt.md` step 3. Never open a feature PR into `main`, and never base a PR on another feature branch. The stats bot is the one exception: its PR goes into `main` and skips the deploy. Full procedure: `docs/workflows/ship-and-close-out.md`. If a legitimate ship is blocked, the break-glass is in the ship prompt's hard rules.
 
 ### Done vs Shipped
 
@@ -152,8 +152,9 @@ when the last one failed, so a failed mirror surfaces one commit late rather tha
 `origin/main` before `Done`; that boundary moves to `Shipped` below, because it made two real
 epics (#98, #99) close with their own close-out commits stranded on one disk pending a later push.
 
-**`Done`** — work complete, committed locally, local smoke green (close-out step 1b). Not merged.
-Transition the issue and move the epic doc to `docs/shipped/` at this point; nothing about `Done`
+**`Done`** — work complete, its PR merged into `next` with required checks green, local smoke
+green (close-out step 1b). Not on `main`. Visual QA and Chromatic may still be pending: they run
+at the ship. Transition the issue and move the epic doc to `docs/shipped/` at this point; nothing about `Done`
 requires a push. **A deployed re-run, a live-site check or a CI result is never a condition of
 `Done`: it goes to Post-ship checks.** Answer "what moves X to Done?" from this section.
 
@@ -202,7 +203,7 @@ executed, committed and evidenced, still reading `Todo`.
 | Stage | Trigger | Status |
 |---|---|---|
 | Execution accepted | Issue read, first action planned, before the first `Edit`/`Write` | `In Progress` |
-| Work committed, local checks green | Committed, and whatever verifies it has passed | `Done` |
+| Work merged into `next` | Its PR into `next` merged, required checks green | `Done` |
 | Live and verified | `/st-ship` pushes it and CI concludes `success` | `Shipped` |
 
 Set `In Progress` by editing the project item's `Status`. Set `Done` with `gh issue close {n}`
@@ -227,18 +228,18 @@ Four rules make this safe:
 
 1. **Set `In Progress` before the first `Edit`/`Write`.** Same reason as an epic: work in
    flight on a `Todo` issue is invisible to anyone reading the board.
-2. **Do not set `Done` until the work is committed.** `/st-ship` step 6 sweeps *everything*
-   currently `Done` into `Shipped` on a green CI run, so a `Done` issue whose work is
-   uncommitted gets marked shipped by the next ship regardless of what it contains.
+2. **Do not set `Done` until the work's PR has merged into `next`.** `/st-ship` step 6 sweeps
+   *everything* currently `Done` into `Shipped` on a green CI run, so a `Done` issue whose work
+   is not on `next` gets marked shipped by the next ship regardless of what it contains.
 3. **Comment the evidence on the issue when setting `Done`** — what changed, and what verified
    it. `Done` with no evidence is a status nobody can check. The same comment carries the
    close-out review: what didn't work, follow-ups filed (#N) or declined, the friction line, and
    any post-ship checks, which `/st-ship` reads. Add the issue's line to `CHANGELOG.md`'s
    `[Unreleased]` buffer in the same step, in close-out step 7's format.
-4. **If the diff touches CSS, component JSX or stories, ask the Chromatic question before
-   setting `Done`** (close-out step 4: run now, or defer). Record a deferral in the `Done`
-   comment, since a bare issue has no shipped doc to annotate. (#185 and #84 both reached `Done`
-   without it.)
+4. **If the diff touches CSS, component JSX or stories, write `Chromatic: pending ship` in the
+   `Done` comment** (close-out step 4: banked for the ship by default), since a bare issue has no
+   shipped doc to annotate. Run it at close-out instead only if Bex asks. (#185 and #84 both
+   reached `Done` without a Chromatic record.)
 5. **Before setting `Done` on a `feat`, `fix` or `refactor` issue, run close-out step 1c**
    on the issue's commits. The trailer goes on the commit that adds the `CHANGELOG.md` line,
    and the `Done` comment carries the same counts and the declined reasons. (#313)
