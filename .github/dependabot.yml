@@ -1,12 +1,13 @@
 # #314: one grouped PR a month for minor and patch updates across the workspace.
 # Security updates open as they appear (GitHub's Dependabot security updates,
 # grouped separately so they are not held for the monthly run).
-# Reviewed and merged in the next /st-ship.
+# #455: PRs target next, so a merge costs no deploy; the next /st-ship takes them live.
 # Kill criterion: three monthly PRs in a row unmerged past the next ship → turn it off.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
+    target-branch: next
     schedule:
       interval: monthly
     open-pull-requests-limit: 3
@@ -26,6 +27,7 @@ updates:
 
   - package-ecosystem: github-actions
     directory: /
+    target-branch: next
     schedule:
       interval: monthly
     commit-message:

@@ -4,7 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
+    # #455: feature PRs merge into next; the ship PR merges next into main.
+    branches: [main, next]
 
 jobs:
   ci:
@@ -227,6 +228,9 @@ jobs:
 
   chromatic:
     name: Chromatic VRT
+    # #455: Chromatic is banked for the ship. PRs into next skip it; the ship PR into main and
+    # the push to main run it.
+    if: github.event_name == 'push' || github.base_ref == 'main'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
