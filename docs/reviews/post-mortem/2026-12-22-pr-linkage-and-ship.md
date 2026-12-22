@@ -56,11 +56,12 @@ Deliverable: the ship and close-out guide, drafted locally at `docs/drafts/455-s
 
 | # | Fix | Where it lives | Priority | Status |
 |---|---|---|---|---|
-| 1 | Ship and close-out guide on the `next` model (Bex chose 2026-12-22): feature PRs into `next` with `Refs #N`, no stacked PRs, close-out in the last PR, `/st-ship` opens one `next` → `main` PR, then merges `main` back into `next`; Dependabot targets `next`; `CLAUDE.md` §Done vs Shipped reads `Done` = merged into `next` | new `docs/workflows/ship-and-close-out.md`; `CLAUDE.md`; `docs/ship-prompt.md`; `.github/dependabot.yml`; a ruleset on `next` | must-have | filed #455 (Backlog, Bex 2026-12-22) |
-| 2 | PR template with the issue line and a close-out checklist | new `.github/pull_request_template.md` | must-have | open |
-| 3 | `/st-ship` Phase 1 fetches, compares branches to `origin/next`, and lists closed issues whose commits are not on `origin/next` | `docs/ship-prompt.md` Phase 1 | must-have | open |
-| 4 | CI check: a non-bot PR into `next` names an issue (`Refs #N` or `Part of #N`) | `.github/workflows/ci.yml`, new step | nice-to-have | open |
+| 1 | Ship and close-out guide on the `next` model (Bex chose 2026-12-22): feature PRs into `next` with `Refs #N`, no stacked PRs, close-out in the last PR, `/st-ship` opens one `next` → `main` PR, then merges `main` back into `next`; Dependabot targets `next`; `CLAUDE.md` §Done vs Shipped reads `Done` = merged into `next` | new `docs/workflows/ship-and-close-out.md`; `CLAUDE.md`; `docs/ship-prompt.md`; `.github/dependabot.yml`; a ruleset on `next` | must-have | done: #455, `fb340765` (`next` created, ruleset applied, guide, CLAUDE.md, ship prompt v9, CI, Dependabot) |
+| 2 | PR template with the issue line and a close-out checklist | new `.github/pull_request_template.md` | must-have | done: #455, `fb340765` |
+| 3 | `/st-ship` Phase 1 fetches, compares branches to `origin/next`, and lists closed issues whose commits are not on `origin/next` | `docs/ship-prompt.md` Phase 1 | must-have | done: #455, `fb340765` (ship prompt v9 Phase 1) |
+| 4 | CI check: a non-bot PR into `next` names an issue (`Refs #N` or `Part of #N`) | `.github/workflows/ci.yml`, new step | nice-to-have | done: #457, `0f09a54e` (`.github/workflows/pr-issue-link.yml`) |
 | 5 | Merge `chore/432-closeout` and `docs/148-guardrails-audit` | `/st-ship` | must-have | declined: Bex chose on 2026-12-22 to leave them for the next `/st-ship` |
+| 6 | Seven consumer files still sent work to `main` or asked Visual QA at close-out (found by #455's walkthrough) | `docs/epic-template.md`, `docs/conventions/vqa-workflow.md`, `.claude/rules/epics.md`, `docs/workflows/cloud-execution.md`, `.claude/agents/cloud-handback-reviewer.md`, `docs/switch-prompt.md`, `docs/workflows/morning-housekeeping-prompt.md` | must-have | done: #456, `09c3a577` |
 
 ## 6. Closing questions
 
@@ -81,7 +82,7 @@ with commits not on `origin/main`; owner is the next `/st-ship` (fix 5). Fix 4 a
 PRs: 15 non-bot PRs to `main` or feature branches, 2 with a closing line; it applies only to new
 PRs, so nothing needs clearing.
 
-**Is each hand-off in scope?** No fix routes to an existing issue. #408 ("ship a subset") is
+**Is each hand-off in scope?** Fixes route to #455, #456 and #457, each filed from this post-mortem with the scope above. #408 ("ship a subset") is
 related to fix 3 but does not cover it.
 
 **Where does each rule live?**
