@@ -36,8 +36,7 @@ started from a `wip/` branch it does nothing (#142).
 
 | Situation | Start from | Session pushes to |
 |---|---|---|
-| `main` on origin matches local `main` | `main` | its own `claude/*` branch |
-| Local `main` has unpushed commits (ships are being batched) | the newest `wip/<date>-main`, after checking it matches local `HEAD` | that same `wip/<date>-main` |
+| Always (#455, #461) | `next` | its own `claude/*` branch |
 
 **While a cloud run is open on a `wip/` branch, commit nothing locally in this repo.** The session
 and the Mac's post-commit mirror both push to that branch, and a local commit in between makes

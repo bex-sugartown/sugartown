@@ -25,8 +25,10 @@ by Bex the same day. `CLAUDE.md` §Done vs Shipped stays the source for the boar
 | `next` | everything `Done` and waiting for the next ship | no |
 | `<type>/<issue>-<slug>` | one issue's work in progress | no |
 
-Bots: the stats PR keeps targeting `main` (it carries `skip-netlify`). Dependabot targets `next`
-(`target-branch: next` in `.github/dependabot.yml`).
+Bots: the stats PR keeps targeting `main` (it carries `skip-netlify`). Dependabot version updates
+target `next` (`target-branch: next` in `.github/dependabot.yml`). Dependabot security updates
+always open against `main`, whatever that setting says: retarget one with
+`gh pr edit <n> --base next` before merging it (#461).
 
 ## 2. One issue: branch, PR into `next`, close
 
@@ -73,11 +75,12 @@ Only when a single issue is too big for one PR, as #432 was. Unrelated issues ne
 
 | Gate | How it runs |
 |---|---|
-| Chromatic | one run on `next` for the whole batch (`/st-ship` step 2d) |
+| Chromatic | one run for the whole batch: `/st-ship` step 2d, or the ship PR's CI (#461) |
 | Visual QA | Bex reviews every issue whose `Done` comment says `Visual QA: pending ship`: in Chromatic, in the deploy preview of the ship PR, or by hand. A vspec issue still gets its comparison table |
 
-An issue that fails either gate: fix it with a new PR into `next` before shipping, or ship the
-rest and keep that issue at `Done` (it does not move to `Shipped`).
+An issue that fails either gate: fix it with a new PR into `next` before shipping, or revert
+its merge on the ship branch and ship the rest. The reverted issue stays `Done`, does not
+deploy, and does not move to `Shipped` (`docs/ship-prompt.md` step 2e).
 
 The ship PR body lists every `Done` issue as `Refs #N`. After CI on `main` concludes `success`,
 `/st-ship` sets each to `Shipped`, runs the post-ship checks, then brings `next` level with
@@ -96,8 +99,8 @@ The ship PR body lists every `Done` issue as `Refs #N`. After CI on `main` concl
 |---|---|
 | `next` branch rules: no force-push, no deletion | `.github/rulesets/next.json` (applied 2026-12-22) |
 | `main` branch rules: PR and green checks only | `.github/rulesets/main.json` |
-| CI on PRs into `next`, Chromatic skipped there | `.github/workflows/ci.yml` |
-| Dependabot targets `next` | `.github/dependabot.yml` |
+| CI on PRs into `next`; Chromatic only on the ship PR | `.github/workflows/ci.yml` |
+| Dependabot version updates target `next`; security updates open against `main` | `.github/dependabot.yml` |
 | The ship procedure | `docs/ship-prompt.md` |
 | `Done` and `Shipped` | `CLAUDE.md` §Done vs Shipped |
 | The PR body prompt | `.github/pull_request_template.md` |

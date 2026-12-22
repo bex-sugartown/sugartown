@@ -4,7 +4,8 @@
 §Visual Verification Rules: after every implementation epic, a vspec-to-build
 comparison table flags every visual element as Match / Drift /
 Missing / Unverified, produced at close-out and presented to Bex at the ship (`/st-ship` step
-2e), where an issue stays `Done` until the explicit text **"Visual QA approved."** (#455: the
+2e), where an issue stays `Done`, its merge reverted on the ship branch so it does not deploy,
+until the explicit text **"Visual QA approved."** (#455: the
 gate moved from close-out to the ship; its evidence did not change.)
 
 This doc covers the tool that produces that evidence.
