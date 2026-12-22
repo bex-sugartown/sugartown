@@ -4,8 +4,8 @@
 **Status:** Draft
 **Author:** Bex Head
 **Domain:** Design System
-**Last updated:** 2026-12-21
-**Related epics:** #432 (this PRD), #433, #435 and #436 (done, branch `chore/432-436-ds-backbone`, merge pending), #434, #437, #438 (Backlog)
+**Last updated:** 2026-12-22
+**Related epics:** #432 (this PRD), #433, #434, #435, #436 and #437 (shipped; merged to `main` 2026-12-21 in PRs #441, #442, #444, #446 and #451), #438 (Todo, carries Phase 3's Guidelines entries)
 **Source:** `docs/reviews/post-mortem/2026-12-21-ds-backbone-rulebook.md`
 
 Assumptions (default stack, stated per the PRD standard): React 19 and Sanity monorepo (pnpm and Turborepo), Storybook 11, Netlify, Sugartown Pink Moon design system (`st-*` namespace, CSS Modules, tokens only). Contrast with `PROJ-003-design-system-prd.md`, which defines the visual identity: this PRD defines how a component is specified, changed and documented.
@@ -115,7 +115,7 @@ Not applicable: no Sanity schema changes.
 | ID | Decision | Options | Owner | Target resolution |
 |----|----------|---------|-------|-------------------|
 | D1 | Where the contract lives | A: `<Name>.contract.md` beside the component. B: extend the registry row in `component-registry.md`. C: a section in the `Guidelines` story | Bex | decided 2026-12-21: A, a contract file beside each component, because the MCP tool already walks the component folder |
-| D2 | Can Variants be generated from the props type | A: parse the TypeScript union. B: hand-written, checked by a test against the type | session, then Bex | Phase 1, Chip |
+| D2 | Can Variants be generated from the props type | A: parse the TypeScript union. B: hand-written, checked by a test against the type | session, then Bex | decided in Phase 1 on Chip: both, split. `scripts/ds-contract.js` parses the props type, union included, and generates the Props table, marking each prop that is a type error on a variant. The Variants section stays hand-written prose, and no test checks it against the type |
 | D3 | Does `validate:contracts` block commits or only report | A: block for the rollout set. B: report-only for 30 days | Bex | decided 2026-12-21: A for 30 days report-only, then block for the rollout set |
 | D4 | Where the brief template lives | A: section in `docs/epic-template.md`. B: new `docs/conventions/ds-change-brief.md` | Bex | decided 2026-12-21: B. The brief is `docs/conventions/ds-change-brief.md`, linked from `/st-new-epic` Technical notes (#437) |
 | D5 | Does the registry stay once contracts exist | A: keep, generate its columns. B: retire it into the contracts | Bex | decided 2026-12-21: A. The registry stays and its columns are generated from contracts; rows with no contract stay hand-kept until they get one |
