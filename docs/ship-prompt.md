@@ -263,8 +263,18 @@ After delivering the briefing, propose actions in this order:
      step 2d, or the ship PR's deploy preview (step 3 opens the PR and waits for this answer before merging).
    - An issue with a vspec gets its comparison table from the design-reviewer subagent first.
    - Ask via `AskUserQuestion`, `multiSelect: true`, one option per issue: selected means
-     "Visual QA approved" for that issue. An issue left unselected is removed from this ship's
-     `Shipped` list in step 6 and stays `Done`; its fix goes in a new PR into `next`.
+     "Visual QA approved" for that issue. An issue left unselected does not deploy (#461):
+     ```bash
+     # every PR into next for that issue, and each one's merge commit
+     gh pr list --base next --state merged --search "#<N> in:body" --json number,body,mergeCommit
+     git revert -m 1 --no-edit <mergeCommit-sha>   # on $BR, once per PR, before step 3 merges
+     ```
+     Keep only PRs whose body says `Refs #<N>` or `Part of #<N>` (the search also returns PRs
+     that only mention the number), and revert every one of them: an issue split across PRs has
+     a merge for each.
+     It stays `Done` and is removed from this ship's `Shipped` list in step 6. Step 3b carries
+     the revert onto `next`, so its fix PR into `next` starts with `git revert <revert-sha>`.
+     If the ship PR is already open, push the revert to `$BR` and wait for its checks again.
 
 3. **Ship through a pull request** (one PR for all accumulated commits)
    - If step 2d ran Chromatic, confirm `git rev-parse --short HEAD` still matches the commit it
@@ -333,9 +343,11 @@ After delivering the briefing, propose actions in this order:
    gh run view <databaseId> --log-failed
    ```
    - Report the run ID and its conclusion in Phase 4.
-   - If step 2d ran Chromatic, read CI's Chromatic job and report which line it shows:
+   - If step 2d ran Chromatic, read the Chromatic job of the ship PR's CI run (the push to
+     `main` runs no Chromatic job, #461) and report which line it shows:
    ```bash
-   gh run view <databaseId> --log | grep 'Chromatic VRT' | grep -iE 'rebuild|already|Build [0-9]+ initialized'
+   gh run list --branch "$BR" --workflow CI --event pull_request --limit 1 --json databaseId
+   gh run view <prDatabaseId> --log | grep 'Chromatic VRT' | grep -iE 'rebuild|already|Build [0-9]+ initialized'
    ```
      A skip means one build for this ship. `Build N initialized` means CI built again: report it
      in Phase 4 as a second build, and comment the log line on #366.

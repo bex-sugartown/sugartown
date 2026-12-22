@@ -1,7 +1,9 @@
 # #314: one grouped PR a month for minor and patch updates across the workspace.
 # Security updates open as they appear (GitHub's Dependabot security updates,
 # grouped separately so they are not held for the monthly run).
-# #455: PRs target next, so a merge costs no deploy; the next /st-ship takes them live.
+# #455: version-update PRs target next, so a merge costs no deploy; the next /st-ship takes
+# them live. Security-update PRs ignore target-branch and always open against main (GitHub
+# docs, target-branch). Retarget each before merging: gh pr edit <n> --base next (#461).
 # Kill criterion: three monthly PRs in a row unmerged past the next ship → turn it off.
 version: 2
 updates:

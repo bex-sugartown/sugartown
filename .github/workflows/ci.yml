@@ -228,14 +228,17 @@ jobs:
 
   chromatic:
     name: Chromatic VRT
-    # #455: Chromatic is banked for the ship. PRs into next skip it; the ship PR into main and
-    # the push to main run it.
-    if: github.event_name == 'push' || github.base_ref == 'main'
+    # #455, #461: Chromatic is banked for the ship and runs once: on the ship PR into main.
+    # PRs into next skip it, and so does the push to main. It checks out the PR head, not
+    # GitHub's merge ref, so a build /st-ship step 2d already made on that commit is reused
+    # (#366), and the head is a parent of the merge commit, so the baseline carries forward.
+    if: github.event_name == 'pull_request' && github.base_ref == 'main'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v7
         with:
+          ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
 
       - name: Set up pnpm

@@ -20,16 +20,8 @@ Takes an issue number. Without one, list open issues labelled `cloud` and not la
 
 ## Step 2: starting branch
 
-```bash
-git fetch -q origin
-git rev-list --count origin/main..main
-```
-
-- `0`: start from `main`.
-- More than `0`: start from the newest `wip/<date>-main` whose tip equals local `HEAD`
-  (`git ls-remote --heads origin 'wip/*-main'`). No match: stop and say the mirror is behind.
-  Tell Bex nothing may be committed locally in this repo until the hand-back
-  (`cloud-execution.md` §Starting branch).
+`{branch}` is `next` (#455, #461). Finished work collects there, and the hand-back reviewer checks
+the session branch against `origin/next` (`cloud-execution.md` §Starting branch).
 
 ## Step 3: fill the template
 
