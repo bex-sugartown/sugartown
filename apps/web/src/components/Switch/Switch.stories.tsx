@@ -1,9 +1,10 @@
-import React from 'react'
+import React, { Fragment } from 'react'
 import type { Meta, StoryObj } from '@storybook/react'
 import Switch from './Switch'
 
 const meta: Meta = {
-  title: 'Components/Inputs/Switch',
+  title: 'Components/Form/Switch',
+  component: Switch,
   parameters: {
     layout: 'padded',
     docs: {
@@ -12,12 +13,22 @@ const meta: Meta = {
       },
     },
   },
+  // defaultChecked only applies on mount, so remount when the Control changes it.
+  decorators: [(Story, ctx) => <Fragment key={String(ctx.args.defaultChecked)}><Story /></Fragment>],
+  argTypes: {
+    label: { control: 'text', description: 'Text on the left.' },
+    hint: { control: 'text', description: 'Optional mono hint line under the label.' },
+    className: { control: 'text' },
+    disabled: { control: 'boolean' },
+    defaultChecked: { control: 'boolean', description: 'On at the start (uncontrolled).' },
+  },
 }
 export default meta
 type Story = StoryObj
 
+/** Default, one Switch driven by the Controls: try the label, hint, disabled and defaultChecked. */
 export const Default: Story = {
-  render: () => <Switch label="Dark mode" />,
+  args: { label: 'Dark mode' },
 }
 
 export const On: Story = {

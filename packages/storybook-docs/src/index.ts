@@ -42,6 +42,10 @@ export {
   docStyles,
 } from './docs'
 
-export { ChipGuidelinesPage } from './ChipDocs'
+export { ChipDeprecationNotes } from './ChipDocs'
+export { ContractPage } from './ContractView'
 
 export { snapshotStory } from './snapshot'
+
+export { VIEWPORTS, captureWidth } from './viewports'
+export type { ViewportKey } from './viewports'

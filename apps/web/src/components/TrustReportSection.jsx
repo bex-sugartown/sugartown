@@ -3,7 +3,7 @@ import { useSanityDoc, useSanityList } from '../lib/useSanityDoc'
 import { latestArticleQuery, latestNodeQuery, releaseNoteSlugsQuery } from '../lib/queries'
 import { getCanonicalPath } from '../lib/routes'
 import { useReleaseNoteHref } from '../lib/useReleaseNoteHref'
-import { Grid } from '../design-system'
+import { Grid, Chip } from '../design-system'
 import stats from '../generated/stats.json'
 import { formatMeasuredDate } from '../lib/stats'
 import { formatDate } from '../lib/formatDate'
@@ -18,7 +18,7 @@ import { TRUST_LINKS } from '../lib/routes'
 import Tile from '../design-system/components/tile/Tile'
 import { Table, TableWrap, SectionLabel } from '@sugartown/design-system'
 import CwvSnapshot from './CwvSnapshot'
-import VersionBadge from './VersionBadge'
+import { releaseKindChipProps } from '../lib/releaseKindChip'
 import styles from './TrustReportSection.module.css'
 
 // ── Recent Releases Report ──────────────────────────────────────────────────
@@ -48,7 +48,7 @@ const releaseColumns = (slugByVersion) => [
     key:    'kind',
     label:  'Kind',
     width:  '80px',
-    render: (val) => <VersionBadge kind={val} />,
+    render: (val) => <Chip variant="badge" size="sm" {...releaseKindChipProps(val)} />,
   },
   { key: 'descriptor', label: 'Description' },
 ]

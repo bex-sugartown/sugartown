@@ -7,6 +7,13 @@ const meta: Meta<typeof Container> = {
   title: 'Foundations/Layout/Container',
   component: Container,
   parameters: { layout: 'fullscreen' },
+  argTypes: {
+    size: { control: 'select', options: ['reading', 'detail', 'archive', 'site', 'bleed'], description: 'Max-width constraint. reading 760px, detail 1080px, archive 960px, bleed unconstrained.' },
+    as: { control: 'select', options: ['div', 'section', 'article', 'main'], description: 'Element the container renders as.' },
+    children: { table: { disable: true } },
+    className: { table: { disable: true } },
+    style: { table: { disable: true } },
+  },
 };
 export default meta;
 type Story = StoryObj<typeof Container>;
@@ -16,6 +23,11 @@ const DemoBlock = ({ label }: { label: string }) => (
     {label}
   </div>
 );
+
+/** Default, one container driven by the Controls: try `size` and `as`. */
+export const Default: Story = {
+  args: { size: 'reading', children: <DemoBlock label="Container" /> },
+};
 
 export const Reading: Story = {
   render: () => (
@@ -83,4 +95,4 @@ export const AllSizes: Story = {
 };
 
 // #353: the file's one Chromatic snapshot, built from the stories above.
-export const Snapshot = snapshotStory(meta, { Reading, Detail, Archive, Bleed, StylePassthrough, AllSizes })
+export const Snapshot = snapshotStory(meta, { Default, Reading, Detail, Archive, Bleed, StylePassthrough, AllSizes })

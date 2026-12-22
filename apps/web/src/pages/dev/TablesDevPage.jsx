@@ -12,7 +12,7 @@
  */
 import { Table, TableWrap, Swatch, Chip } from '@sugartown/design-system'
 import SeoHead from '../../components/SeoHead'
-import VersionBadge from '../../components/VersionBadge'
+import { releaseKindChipProps } from '../../lib/releaseKindChip'
 import styles from './TablesDevPage.module.css'
 
 const PRIORITY_SWATCH = {
@@ -49,7 +49,7 @@ function toRoadmapRow(row) {
     projects: (
       <div className={styles.chipsCell}>
         {(row.projects ?? []).map((p) => (
-          <Chip key={p.name} dotColor={p.colorHex} label={p.name} size="sm" />
+          <Chip key={p.name} variant="tag" color={p.colorHex} label={p.name} size="sm" />
         ))}
       </div>
     ),
@@ -98,7 +98,7 @@ const BACKLOG = [
 const RELEASE_COLUMNS = [
   { key: 'version', label: 'Version', width: '110px' },
   { key: 'date',    label: 'Date',    width: '110px', render: (v) => <span style={{ whiteSpace: 'nowrap' }}>{v}</span> },
-  { key: 'kind',    label: 'Kind',    width: '80px',  render: (v) => <VersionBadge kind={v} /> },
+  { key: 'kind',    label: 'Kind',    width: '80px',  render: (v) => <Chip variant="badge" size="sm" {...releaseKindChipProps(v)} /> },
   { key: 'desc',    label: 'Description' },
 ]
 
@@ -154,7 +154,7 @@ export default function TablesDevPage() {
       />
 
       <header className={styles.header}>
-        <p className={styles.badge}>DEV</p>
+        <Chip variant="badge" color="pink" size="sm" label="DEV" />
         <h1 className={styles.title}>Table component test bench</h1>
         <p className={styles.subtitle}>Real DS components · Real tokens · Real CSS. Not linked in nav.</p>
       </header>

@@ -6,7 +6,7 @@ import StatCard from '../../components/StatCard'
 import { Table, TableWrap, Swatch, Chip, Callout, Grid, SectionLabel } from '@sugartown/design-system'
 import { MermaidDiagram } from '../../components/PageSections'
 import CwvSnapshot from '../../components/CwvSnapshot'
-import VersionBadge from '../../components/VersionBadge'
+import { releaseKindChipProps } from '../../lib/releaseKindChip'
 import { PLATFORM_ROUTES, TRUST_LINKS, getCanonicalPath } from '../../lib/routes'
 import { useSanityList } from '../../lib/useSanityDoc'
 import { releaseNoteSlugsQuery } from '../../lib/queries'
@@ -35,7 +35,7 @@ const releaseColumns = (slugByVersion) => [
     },
   },
   { key: 'date',       label: 'Date',        width: '110px', render: (val) => <span style={{ whiteSpace: 'nowrap' }}>{val}</span> },
-  { key: 'kind',       label: 'Kind',        width: '80px',  render: (val) => <VersionBadge kind={val} /> },
+  { key: 'kind',       label: 'Kind',        width: '80px',  render: (val) => <Chip variant="badge" size="sm" {...releaseKindChipProps(val)} /> },
   { key: 'descriptor', label: 'Description' },
 ]
 
@@ -115,7 +115,7 @@ function toRoadmapRow(row, issueIdClass, statusCellClass, labelChipsClass) {
     projects: (
       <div className={labelChipsClass}>
         {(row.projects ?? []).map((p) => (
-          <Chip key={p.name} dotColor={p.colorHex} label={p.name} size="sm" />
+          <Chip key={p.name} variant="tag" color={p.colorHex} label={p.name} size="sm" />
         ))}
       </div>
     ),

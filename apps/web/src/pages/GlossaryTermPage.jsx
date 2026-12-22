@@ -206,7 +206,7 @@ export default function GlossaryTermPage() {
                   <dfn className={styles.headingTerm}>{term.term}</dfn>
                   {term.abbreviation && (
                     <Chip
-                      variant="badge"
+                      variant="tag"
                       label={term.abbreviation}
                       className={styles.headingChip}
                       aria-label={`Abbreviation: ${term.abbreviation}`}

@@ -1,65 +1,67 @@
-# Release Notes — v0.43.0
+# Release Notes — v0.44.0
 
-**Date:** 2026-12-16
-**Scope:** Sugartown monorepo (apps/web, apps/studio, apps/storybook, CI and repo tooling)
+**Date:** 2026-12-20
+**Scope:** Sugartown monorepo (apps/web, packages/design-system, apps/storybook, repo tooling and rules)
 
 ---
 
 ## What this release is
 
-The changes since v0.42.0 (2026-12-06): Storybook moves to version 11, two Sanity Functions keep `updatedAt` and redirects current, link and heading colours meet AA contrast on every surface the validator checks, and the Chromatic visual check runs less often and costs fewer snapshots. The release also adds real-user Core Web Vitals to `/platform/governance`.
+Chip, the badge and tag primitive, absorbs the one-off badge, filter and status looks that had grown around it, and SegmentedControl is rebuilt on top of it. The archive and glossary pages line up, a failed route now shows a page instead of a blank screen, and `main` takes changes only through a pull request with a passing check.
 
 ---
 
 ## What changed
 
-### Contrast and headings (#304, #231, #364, #352, #379, #328, #349)
+### One Chip, fewer look-alikes (#415, #424, #399, #414, #398, #361, #426)
 
-Link text in the mobile nav, glossary popovers and trust report uses the link token and passes AA contrast; link hover in dark mode now passes too (#364, #352, #379). A glossary term's lead definition renders as a labelled "Definition" region with the spacing it had as a quotation (#304). `/platform/cms`, `/design-system` and `/monorepo` headings go h1 to h2 so no level is skipped, and `/platform/governance` section headings are h2 (#364, #328). `validate:contrast` now checks link colours and each Core Web Vitals badge against its track, 154 pairs in total (#379, #349). The vspec contrast rule allows 3:1 for large text (#231).
+A Chip is now a Tag (anything selectable, or a label) or a Badge (static), and `color` on either draws a dot: solid, or a hollow ring through `dotStyle`. A Chip can also take an `icon`. The tinted surface, `colorHex`, `featured`, `variant="filter"`, `status` and `dotColor` are gone, along with seven unused status dot tokens. The release kind label, Core Web Vitals rating, schema "deprecated hidden" count, sitemap noindex label and card header status are now Chip badges, and their status dots show on the live site, where they had been invisible. The glossary category filters match the other chips and keep a visible dot in dark mode. Chips that do something are outlined darker than chips that only label.
 
-### Studio Functions (#345, #374, #378, #341, #375)
+### SegmentedControl on Chip and IconButton (#425, #430)
 
-`updatedAt` is stamped on every publish of a node, article, case study or page, from Studio, the Sanity MCP or a script (#345), and an empty `publishedAt` is filled on first publish (#374). The stamping Function no longer triggers itself, which Sanity had blocked (#378). Renaming the slug of a published routed document drafts a 301 redirect from the old path, never published; the rebuild on redirect publish needs the Sanity webhook and Netlify build hook set up by hand (#341). The Function tests run as their own CI job (#375).
+SegmentedControl renders Chip for text options and IconButton for icon options, so its options match those in every state. The `pill` variant is now `chip`, the unused `className` prop is gone, and the control sits under Patterns in Storybook. Arrow keys in a radio group now move focus to the newly checked option.
 
-### Platform pages and performance (#311, #327, #336, #339, #340, #346, #350, #168, #317, #318, ST-310, ST-347)
+### Pages that line up (#389, #390, #393, #394, #356)
 
-`/platform/governance` §04 shows real-user Core Web Vitals from the site's own consent-gated beacon and one dated monthly report of lab and visitor figures (ST-310, ST-347, #346), and the collector refuses more than 10 beacons a minute per client (#339). Platform pages no longer jump when the hero loads, fit a 375px phone, and the overview cards show live counts (#327, #340, #311, #336). A tab opened before a deploy reloads once instead of going white (#350). Pages load build-time stats only when they show them, and react-router's production build is bundled (#317, #318). The governance board links point at the public open-issues list (#168).
+The /glossary page has the same back link and column width as the other archives, and its category chips sit under a "Categories" label that shows in dark mode. Every archive is 1164px wide, and the project page fills its column. The hero eyebrow on articles, nodes, case studies and release notes links to its archive. The /releases archive drops its filter panel and its list header reads Version.
 
-### Storybook 11 and the Chromatic budget (#308, #237, #353, #312, #324, #367, #369, #366, #362)
+### Loading, errors and the graph (#343, #388, #351, #385, #386, ST-321)
 
-Storybook runs on 11.0.6 and React 19, matching the site (#308, #237). Chromatic takes one snapshot per story file (380 before, 100 after), skips changes no story imports, runs on pushes to `main` again, and builds once per ship (#353, #324, #367, #366). The design-system package builds before Storybook in CI (#369). The visual changes owed since 2026-12-03 are approved (#312). Pink Moon docs pages render when opened from a story (#362).
+A taxonomy page goes from loading to its items with no empty frame, and a page that loads one document no longer shows the previous document for a render. A route that fails to load shows a "This page didn't load" page with Reload and Home buttons. Glossary term chips on a category page open a popover with the definition. The knowledge graph toolbar's count no longer crowds the chips, and selecting a category or project node carries into the archive as an active filter.
 
-### Content validation and images (#370, #333, #332, #118, #334, #217, #23, #245, #298)
+### Icons (#427)
 
-Check M no longer infers AI generation from a tool's name in alt text (#370). CI runs the content validator on every push (#217), and `validate:urls`, `validate:filters` and the draft sync check judge what the site actually uses (#23, #245, #298). On the content side, 44 documents were published with AI labels, alt text and tags (#333), the Becky B00p article carries its disclosure (#118), and the knowledge-graph image labels read correctly (#334, #332).
+The nav drawer's close and expand icons, the graph fullscreen button and the grid and list toggle use lucide icons. The graph toggle, LinkedIn marks and ScoreRing stay custom.
 
-### Repository guardrails and process (#89, #131, #138, #357, #358, #156, #320, #315, #297, #330, #92, #372, #348, #377)
+### Storybook (#413, #391, #373, #403)
 
-`validate:banned-words` runs in CI (#89), a ruleset on `main` blocks force-push and deletion (#131), and schema drift is reported at `/st-morning` (#138). 214 finished docs moved to `docs/archive/2026/` (#357). `/st-release` asks once, at a single review (#358). Visual QA tables gain an Unverified status (#156), `/st-red-pen` runs at a strictness level (#320), and a two-weekly code sweep runs (#315, #297, #330). Four smoke specs stop timing out on the Figma embed, and the Chromatic and Storybook a11y CI jobs move to Node 22 (#377).
+Storybook has six sidebar categories and no Legacy. Archive, glossary and taxonomy stories carry the same breadcrumb and 1164px column as the site. The sidebar Run tests works, `test:coverage` writes an HTML report, 15 more components have Controls, and the viewport list and Chromatic capture widths share one source. The Storybook site builds again after failing every deploy from 2026-12-16.
 
-### Smaller site fixes (#238, #274, #337, #338, #344, #354, #23)
+### Rules and guards (#376, #417, #419, #420, #421, #411, #416, #428, #429)
 
-Dates show the stored calendar day for every visitor (#238), diagrams draw right-angle arrows (#274), tables in body text take the editor's tone and width (#337), closing the drawer no longer unlocks scroll behind a lightbox (#338), page "UPDATED" labels show the last publish (#344), nav URLs are checked in one place (#354, #23), and archive pages sort ignoring a leading The, A or An.
+`main` takes only a merged pull request whose required check passed, and the stats bot opens its own pull request. A new badge, pill or chip class outside Chip, a story titled outside the six categories, or a registry story column that disagrees with the story files now fails the commit and CI. The Component choice gate also fires on restyling a primitive, a component that only renders one primitive gets no story file, every component has a first `Default` story, and /st-post-mortem decides its follow-ups in one popup.
 
 ---
 
 ## Not in this release
 
-- The stamp-ai-image Function's four mark-box tests fail on Linux, so CI's Studio Function tests job runs only `stamp-updated-at` and `redirect-drafter` (#382).
-- The redirect drafter's rebuild-on-publish needs the Sanity webhook and Netlify build hook created by hand (#341).
-- `/releases` drifts from the #147 vspec (#356), and failed lazy-route chunks have no error boundary (#351).
-- PR-only merges to `main` are not enforced (#376).
+- Taxonomy pages that no content references remain on an allowlist: #384.
+- The graph view toggle's list link with no node selected is unchanged: #383.
+- A validator that requires every `@deprecated` to name a removal issue: #418.
+- The taxonomy and glossary browsing audit (chip colours, duplicate views, naming collisions) stays open: #73.
+- CI's Chromatic job still built again after the local build on this ship, so a ship still pays for two builds: #366.
 
 ---
 
 ## Validator state at release
 
-Run 2026-12-16 on `1aafd51c`:
+Run on 2026-12-20 at the release commit's parent:
 
-- CI run 49858578569 concluded success: Lint · Typecheck · Validate · Build, Storybook a11y, Studio Function tests, Chromatic VRT.
-- `pnpm validate:content`: 0 errors, 4 draft-only documents warned (146 of 146 images pass).
-- `pnpm check:reviewed origin/main..HEAD`: 23 of 23 feat, fix and refactor commits covered by a `Reviewed:` trailer.
-- `pnpm validate:contrast`: 154 pairs, 0 below minimum (figure from #379's entry).
+- `pnpm validate:content`: 0 errors, 4 warnings (four draft-only documents, unpublished).
+- `pnpm validate:tokens`, `validate:tokens:strict`, `validate:style-mirror`, `validate:snapshots` (96 snapshotted stories), `validate:story-titles` (104 story files), `validate:variant-css` (97 stylesheets, 28 allowlisted classes) and `validate:registry-stories` (40 story files): pass.
+- `pnpm lint`: 0 errors, 19 warnings across studio, design-system, storybook-docs and contentful-poc.
+- `pnpm check:reviewed origin/main..HEAD`: 9 of 9 commits reviewed; `/code-review high` found 4 nits, 0 fixed, 4 declined.
+- CI on `main` after the merge (run 50669725695): success.
 
 ---
 
@@ -67,82 +69,40 @@ Run 2026-12-16 on `1aafd51c`:
 
 | ID | Title | State |
 |---|---|---|
-| #23 | validate:urls reads the old nav link shape (24 false warnings) + 4 external-to-self nav links | Closed |
-| #89 | SUG-264: Wire the banned-word check as validate:banned-words | Closed |
-| #92 | SUG-267: Rule-file write gate has no artifact between edit and commit | Closed |
-| #116 | Node: AI Illustration Review: red-pen pass and image metadata before publish | Closed |
-| #118 | Article: Meet Becky B00p: red-pen, hero image and disclosure before publish | Closed |
-| #131 | main branch ruleset: a platform-side guard on the production branch | Closed |
-| #138 | Schema deployed from a feature branch turns main's schema-parity CI red until the branch merges | Closed |
-| #147 | Release Note content type and /releases archive | Closed |
-| #156 | Design-reviewer passes vspec elements it never rendered | Closed |
-| #168 | External links: broken outbound links on sugartown.io | Closed |
-| #217 | validate:content is provable now but still runs on no schedule (not in CI or pre-commit) | Closed |
-| #231 | Brand-pink h2 is 3.47:1 in light: below the 4.5:1 vspec rule, above WCAG large-text 3:1 | Closed |
-| #237 | Storybook renders web components under React 18 while the site runs React 19 | Closed |
-| #238 | Card dates show one day early west of UTC; Chromatic and local Storybook disagree on Card folio row | Closed |
-| #245 | validate:filters: fetch with the app's own archive and facet queries, not copies | Closed |
-| #271 | a11y: /platform/governance fails colour contrast in both themes | Closed |
-| #272 | a11y: governance roadmap scroll region has no keyboard access | Closed |
-| #274 | PageSections mermaid config requests elk layout, but no elk package is installed | Closed |
-| #276 | Add /library grid and list views to the axe accessibility gate | Closed |
-| #287 | Content status claims (Pass, approved) must cite the check that produced them | Closed |
-| #292 | TL;DR and intro content: industry audit and unified pattern | Closed |
-| #294 | Run the edge-function tests in test:unit | Closed |
-| #297 | Write pipeline: read the last post-mortem's Status column before a new round | Closed |
-| #298 | export:draft check compares the hero title, subtitle and eyebrow | Closed |
-| #304 | Glossary term lead definition renders as a quotation | Closed |
-| #307 | a11y: design-system registry fails contrast on retired rows and has a keyboard-inaccessible scroll region | Closed |
-| #308 | Upgrade Storybook to 11 | Closed |
-| #309 | Platform pages: stat accuracy audit and fixes (vulns, Lighthouse desktop, CWV tiles, gate count) | Closed |
-| ST-310 | Real-user Core Web Vitals from sugartown.io's own visitors (web-vitals beacon) | Closed |
-| #311 | /platform overview cards: correct token count, block-type count and Linear tool chip | Closed |
-| #312 | Run Chromatic for #271, #272, #307, #292, #309, #314, ST-316 after credits renew; add a wide TableWrap story case | Closed |
-| #314 | CI budgets: bundle size, unused code, a high-vulnerability ceiling, monthly grouped upgrades | Closed |
-| #315 | Two-weekly code sweep: /simplify and /security-review on one package in rotation | Closed |
-| ST-316 | Code health on /platform/governance | Closed |
-| #317 | Load stats.json only on the pages that read it | Closed |
-| #318 | Bundle react-router's production build, not its development build | Closed |
-| #320 | Red-pen strictness dial: what counts as a claim, and the bar before a Sanity sync | Closed |
-| ST-321 | Knowledge graph linking audit and taxonomy click-path QA | Open |
-| #324 | Chromatic VRT skip gate: compare main pushes against the push's before SHA | Closed |
-| #327 | Governance page layout shift (CLS 0.159, main container shifts after load) | Closed |
-| #328 | Governance page heading order: h3 'Latest shipped versions' skips a level | Closed |
-| #330 | Sugartown MCP server v2: tools return what their names promise | Closed |
-| #332 | validate:content false positives (nav check A, SEO check J) + warning triage rule at ship | Closed |
-| #333 | Content clean-up: validate:content warnings (image alt/captions, taxonomy, draft-only docs) | Closed |
-| #334 | Content: duplicate gallery poster on Pink Moon & Ledger; &amp; in the knowledge-graph image labels | Closed |
-| #336 | PlatformHero fallback band renders unstyled (class names do not exist) | Closed |
-| #337 | Table tone is ignored on detail pages (lib serializer drops it) | Closed |
-| #338 | Drawer scroll-lock cleanup can unlock the page under an open lightbox | Closed |
-| #339 | Vitals collector accepts unlimited beacons from anyone | Closed |
-| #340 | /platform/governance is 655px wide on a 375px phone | Closed |
-| #341 | Slug-change redirect drafter + publish-triggered rebuild: no broken links after a Studio slug rename | Closed |
-| #344 | privacy-and-terms shows two conflicting 'updated' dates; eyebrow chip reads publishedAt | Closed |
-| #345 | updatedAt is only stamped by Studio's Publish button; MCP and script publishes leave it stale | Closed |
-| #346 | Lighthouse stats copy the desktop result into the mobile slot | Closed |
-| ST-347 | Monthly §04 site-performance snapshot: Lab and Field as one honest report | Closed |
-| #348 | CI is red on main | Closed |
-| #349 | validate:contrast never pairs the CWV badge colours with their tracks | Closed |
-| #350 | White screen on load after a deploy: stale chunks served as HTML | Closed |
-| #352 | Platform CMS, design system and monorepo pages skip h1 to h3 in the heading outline | Closed |
-| #353 | Storybook story budget: audit, consolidate stories, and codify the Chromatic snapshot rule | Closed |
-| #354 | Three copies of the nav URL check and archive path list disagree | Closed |
-| #357 | EOY docs/ audit: archive completed and cancelled docs, set an ongoing cadence | Closed |
-| #358 | /st-release fewer approvals: one release review, auto-publish GitHub Release | Closed |
-| #362 | Storybook docs pages go blank when opened from a story | Closed |
-| #364 | Pink link text fails AA contrast in DrawerNav, glossary popover and trust report | Closed |
-| #366 | Ship runs two full Chromatic builds per visual change: local pre-flight and CI | Closed |
-| #367 | Chromatic skip gate always skips apps/web/src/lib/, though stories render lib code | Closed |
-| #369 | CI Chromatic job fails: Storybook builds before the design-system package has a dist/ | Closed |
-| #370 | Image check M: the AI-Generated toggle is the only AI signal, not alt or caption text | Closed |
-| #372 | Evaluate the Storybook 11 agent skills against .claude/rules/storybook.md | Closed |
-| #374 | publishedAt stays empty when a first publish does not go through Studio's button | Closed |
-| #375 | Studio Function tests (stamp-updated-at, redirect-drafter, stamp-ai-image) run in no root script or CI job | Closed |
-| #377 | Smoke: Accordion state specs and link crawl time out on /articles/pink-moon-and-ledger (4 failures) | Open |
-| #378 | stamp-updated-at Function blocked by Sanity for recursive execution | Closed |
-| #379 | Dark-mode link-hover token fails AA contrast (3.03:1 on canvas, 2.63:1 on surface) | Closed |
-| #382 | stamp-ai-image mark-box tests fail on the Linux CI runner (4 of 23) | Open |
+| #321 (ST-321) | Knowledge graph linking audit and taxonomy click-path QA | Closed |
+| #343 | Taxonomy pages flash an empty list before loading (useSanityList loading flag) | Closed |
+| #351 | Error boundary around lazy routes: a failed chunk renders a blank page | Closed |
+| #356 | /releases archive drifts from the #147 vspec: breadcrumb, filter panel, Category header | Closed |
+| #361 | Chip badge and tag audit: static vs interactive compliance | Closed |
+| #373 | Close the real gaps in the Storybook guide checklist | Closed |
+| #376 | PR-only merges to main: stop a red commit reaching production | Closed |
+| #385 | Knowledge graph toolbar: item count crowds the filter chips; right-align it | Closed |
+| #386 | Graph category node: glossary terms link to the term page; should they filter content by term or open the term modal? | Closed |
+| #388 | useSanityDoc flashes the previous document for one frame when params change | Closed |
+| #389 | Glossary archive breadcrumb differs from the other archives and its content column is indented | Closed |
+| #390 | Glossary archive category chips have no label saying what they are | Closed |
+| #391 | Storybook is out of step with the breadcrumb and archive container changes (#356, #389) | Closed |
+| #393 | Hero eyebrow on article, node, case study and release note pages links to the parent archive | Closed |
+| #394 | Archive pages share one width; project page fills its column (hierarchy audit of all pages and stories) | Closed |
+| #398 | Rebuild the five hand-built status badges on Chip variant="badge" | Closed |
+| #399 | Remove the deprecated Chip featured prop | Closed |
+| #403 | Storybook site (pinkmoon.sugartown.io) fails every build: .nvmrc pins Node 20.19.0, Storybook 11 needs 22.12+ | Closed |
+| #411 | Post-mortem process: decide in a popup, execute through the issue routes, validate Status | Closed |
+| #413 | Restructure Storybook categories and placement per #400 audit | Closed |
+| #414 | Fold DraftBadge, VersionBadge and TaxonomyChips into Chip | Closed |
+| #415 | Remove tinted Chip surfaces and the colorHex prop | Closed |
+| #416 | Variant test: a primitive-only component gets no story file | Closed |
+| #417 | validate:variant-css: fail on a new badge, pill or chip class outside Chip | Closed |
+| #419 | Widen the Component choice gate to restyling a primitive | Closed |
+| #420 | validate:story-titles: every story title starts with one of the six categories | Closed |
+| #421 | Derive or check the component registry's story column | Closed |
+| #424 | Chip placement audit and Storybook story rulebook: Tag, Badge, dots | Closed |
+| #425 | Rebuild SegmentedControl on Chip and IconButton, as a Pattern | Closed |
+| #426 | Retire the unused --st-chip-dot-* status tokens | Closed |
+| #427 | Replace hand-drawn svg icons with lucide in 7 files | Closed |
+| #428 | Add a Default entry to the Storybook rulebook | Closed |
+| #429 | Move the ST-400 epic doc to docs/shipped | Closed |
+| #430 | SegmentedControl: arrow keys change the value but do not move focus | Closed |
 
 ---
 
@@ -150,33 +110,14 @@ Run 2026-12-16 on `1aafd51c`:
 
 | ID | Title | State | Relation |
 |---|---|---|---|
-| #55 | SUG-176: Storybook story coverage for app-level composites | Closed | related to #353 |
 | #73 | SUG-228: Taxonomy & Glossary Browsing UX Audit: chip colors, duplicate views, naming collisions | Open | related to #321 |
-| #119 | Article: Seven Steps I Run Before Choosing a Composable Platform: red-pen, diagram, hero image before publish | Closed | related to #320 |
-| #189 | Axe and link coverage for platform pages and /about | Closed | related to #271, #272 |
-| #209 | design-reviewer only finds vspecs named docs/drafts/SUG-{N}-*, so ST-{N} vspecs are skipped | Closed | related to #156 |
-| #216 | validate:filters judges a copy of src/lib/filterModel.js, so the gate can pass while the app's filter code is broken | Closed | related to #245 |
-| #225 | Content: AI image with brand names in its pixels is live on two articles, unlabelled | Closed | related to #116 |
-| #226 | Docs: Principle 13 still says no image is flagged or stamped | Closed | related to #116 |
-| #227 | Heading, label and focus-ring bundles: one definition each (SUG-206 follow-up) | Closed | related to #231 |
-| #275 | Sort control for archive pages | Closed | related to #276 |
-| #284 | validate:content image check: no published image without alt text or with an unflagged AI tool | Closed | related to #116 |
-| #285 | AI image re-audit script: re-check live images when an image rule changes | Closed | related to #116 |
-| #286 | Write pipeline: ask whether the process a piece announces exists before drafting it | Open | related to #116 |
-| #288 | /st-red-pen: add a Cold open row to the structure score | Closed | related to #116 |
-| #289 | Live captions on the showcase page and the iCloud article do not name the AI tool | Open | related to #116 |
-| #290 | /ai-ethics page: decide whether Principle 13 states the caption rule | Open | related to #116 |
-| #291 | Followability walkthrough scope omits docs/write-pipeline-prompt.md and docs/ai/ai-generated-images.md | Open | related to #116 |
-| #293 | Recover campaign tracking under cookie consent | Closed | related to #294 |
-| #296 | Mini brief: one issue body for a rule rollout (frame, rule, check, audit) | Open | related to #116 |
-| #303 | validate:content crashes: image rules read the AI tool list from the wrong file | Closed | related to #292 |
-| #319 | knip cleanup: config gaps, dead files and package declarations | Closed | related to #314 |
-| #331 | Governance release process diagram rendered blank once in dark mode (not reproduced) | Open | related to #274 |
-| #335 | Code sweep findings not fixed in the sweep: apps/web/src/lib and apps/web/src/components (#315 trials) | Open | related to #315, #336, #337, #338 |
-| #343 | Taxonomy pages flash an empty list before loading (useSanityList loading flag) | Open | related to #315 |
-| #351 | Error boundary around lazy routes: a failed chunk renders a blank page | Open | related to #350 |
-| #356 | /releases archive drifts from the #147 vspec: breadcrumb, filter panel, Category header | Open | related to #147, #156 |
-| #360 | Workflow diagrams: refresh or retire the August SVGs; settle where inline Mermaid sources live | Open | related to #358 |
-| #365 | validate:content check M flags an image whose subject is an AI tool as unlabelled AI output | Closed | related to #332 |
-| #373 | Close the real gaps in the Storybook guide checklist | Open | related to #308 |
-| #376 | PR-only merges to main: stop a red commit reaching production | Open | related to #131 |
+| #131 | main branch ruleset: a platform-side guard on the production branch | Closed | related to #376 |
+| #147 | Release Note content type and /releases archive | Closed | related to #356 |
+| #156 | Design-reviewer passes vspec elements it never rendered | Closed | related to #356 |
+| #308 | Upgrade Storybook to 11 | Closed | related to #373 |
+| #315 | Two-weekly code sweep: /simplify and /security-review on one package in rotation | Closed | related to #343 |
+| #350 | White screen on load after a deploy: stale chunks served as HTML | Closed | related to #351 |
+| #383 | Graph view toggle: list link with no node selected lands in the stored layout, not list | Open | related to #321 |
+| #384 | Taxonomy pages no content references: 12 dead-end click paths found by validate:links | Open | related to #321 |
+| #400 | Storybook organization audit: categories, merges and variants | Closed | related to #361, #398, #424 |
+| #418 | Every @deprecated names a removal issue, checked by a validator | Open | related to #414 |

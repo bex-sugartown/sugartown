@@ -157,11 +157,11 @@ function StoryTemplatePage() {
 │   ├── parameters.docs.description.component   ← one-sentence lead
 │   └── argTypes                     ← override controls for complex props
 │
-├── Named story exports              ← section 05
-│   ├── Default  (required props only — shown first in autodocs)
+├── Story exports                    ← section 05 (order: .claude/rules/storybook.md)
+│   ├── Default  (args only, driven by Controls — first in the file)
 │   ├── [VariantA]
 │   ├── [VariantB]
-│   └── Snapshot (Chromatic VRT — always last)
+│   └── Snapshot (Chromatic VRT)
 │
 └── Guidelines                       ← sections 01, 06–14
     └── export const Guidelines: Story = {

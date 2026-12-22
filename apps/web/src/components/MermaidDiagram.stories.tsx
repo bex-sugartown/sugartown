@@ -18,7 +18,7 @@ import { snapshotStory } from '@sugartown/storybook-docs'
  * Use the Controls panel to try different `code`, `width`, and `caption` values.
  */
 const meta: Meta<typeof MermaidDiagram> = {
-  title: 'Components/MermaidDiagram',
+  title: 'Patterns/MermaidDiagram',
   component: MermaidDiagram,
   tags: ['autodocs'],
   decorators: [(Story) => <MemoryRouter><Story /></MemoryRouter>],

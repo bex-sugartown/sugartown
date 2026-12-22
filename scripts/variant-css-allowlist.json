@@ -1,0 +1,145 @@
+{
+  "_note": "Classes named badge, pill or chip outside Chip. Each is a layout or position rule, or a different primitive, with the reason. #417",
+  "entries": [
+    {
+      "file": "apps/web/src/components/CardBuilderSection.module.css",
+      "class": "footerChipGroup",
+      "reason": "layout wrapper for Chip elements (gap, wrap); sets no chip look"
+    },
+    {
+      "file": "apps/web/src/components/CardBuilderSection.module.css",
+      "class": "footerChipGroupLabel",
+      "reason": "layout wrapper for Chip elements (gap, wrap); sets no chip look"
+    },
+    {
+      "file": "apps/web/src/components/CardBuilderSection.module.css",
+      "class": "footerChipList",
+      "reason": "layout wrapper for Chip elements (gap, wrap); sets no chip look"
+    },
+    {
+      "file": "apps/web/src/components/CardBuilderSection.module.css",
+      "class": "footerChip",
+      "reason": "stacking order of a Chip inside the card footer; sets no chip look"
+    },
+    {
+      "file": "apps/web/src/components/CwvSnapshot.module.css",
+      "class": "cwvTileBadge",
+      "reason": "block spacing around a Chip badge in a tile; sets no chip look"
+    },
+    {
+      "file": "apps/web/src/components/FilterStrip.module.css",
+      "class": "chips",
+      "reason": "layout wrapper for Chip elements (gap, wrap); sets no chip look"
+    },
+    {
+      "file": "apps/web/src/components/Footer.module.css",
+      "class": "chips",
+      "reason": "layout wrapper for Chip elements (gap, wrap); sets no chip look"
+    },
+    {
+      "file": "apps/web/src/components/MetadataCard.module.css",
+      "class": "chipColumns",
+      "reason": "MetadataCard layout and labels around Chip rows; sets no chip look"
+    },
+    {
+      "file": "apps/web/src/components/MetadataCard.module.css",
+      "class": "chipLabel",
+      "reason": "MetadataCard layout and labels around Chip rows; sets no chip look"
+    },
+    {
+      "file": "apps/web/src/components/MetadataCard.module.css",
+      "class": "chipLabelLink",
+      "reason": "MetadataCard layout and labels around Chip rows; sets no chip look"
+    },
+    {
+      "file": "apps/web/src/components/MetadataCard.module.css",
+      "class": "chipList",
+      "reason": "MetadataCard layout and labels around Chip rows; sets no chip look"
+    },
+    {
+      "file": "apps/web/src/components/MetadataCard.module.css",
+      "class": "chipRow",
+      "reason": "MetadataCard layout and labels around Chip rows; sets no chip look"
+    },
+    {
+      "file": "apps/web/src/components/MetadataCard.module.css",
+      "class": "chipRowPair",
+      "reason": "MetadataCard layout and labels around Chip rows; sets no chip look"
+    },
+    {
+      "file": "apps/web/src/components/MetadataCard.module.css",
+      "class": "draftBadgeSlot",
+      "reason": "absolute position of the draft Chip badge; sets no chip look"
+    },
+    {
+      "file": "apps/web/src/components/SchemaERD/SchemaERD.module.css",
+      "class": "deprecatedBadge",
+      "reason": "margin around a Chip badge; sets no chip look"
+    },
+    {
+      "file": "apps/web/src/components/StatCard.module.css",
+      "class": "chip",
+      "reason": "a mono text line under a stat, named chip by history; not a Chip look. Rename when StatCard is next edited"
+    },
+    {
+      "file": "apps/web/src/design-system/components/tile/Tile.module.css",
+      "class": "chip",
+      "reason": "alignment of a Chip inside Tile; sets no chip look"
+    },
+    {
+      "file": "apps/web/src/pages/GlossaryPage.module.css",
+      "class": "chipRow",
+      "reason": "layout wrapper for Chip elements (gap, wrap); sets no chip look"
+    },
+    {
+      "file": "apps/web/src/pages/GlossaryPage.module.css",
+      "class": "headingChip",
+      "reason": "spacing of a Chip beside a heading; sets no chip look"
+    },
+    {
+      "file": "apps/web/src/pages/PersonProfilePage.module.css",
+      "class": "expertiseChips",
+      "reason": "layout wrapper for Chip elements (gap, wrap); sets no chip look"
+    },
+    {
+      "file": "apps/web/src/pages/SitemapPage.module.css",
+      "class": "noIndexBadge",
+      "reason": "flex-shrink of a Chip badge in a row; sets no chip look"
+    },
+    {
+      "file": "apps/web/src/pages/dev/TablesDevPage.module.css",
+      "class": "chipsCell",
+      "reason": "layout wrapper for Chip elements (gap, wrap); sets no chip look"
+    },
+    {
+      "file": "apps/web/src/pages/pages.module.css",
+      "class": "filterChipBadge",
+      "reason": "a count bubble inside the active Filters Chip: a different primitive (a number, round), not a badge look. A Chip prop would not fit; revisit if a second count bubble appears"
+    },
+    {
+      "file": "apps/web/src/pages/platform/PlatformHubPage.module.css",
+      "class": "labelChips",
+      "reason": "layout wrapper for Chip elements (gap, wrap); sets no chip look"
+    },
+    {
+      "file": "packages/design-system/src/components/Card/Card.module.css",
+      "class": "chipGroup",
+      "reason": "layout wrapper for Chip elements (gap, wrap); sets no chip look"
+    },
+    {
+      "file": "packages/design-system/src/components/Card/Card.module.css",
+      "class": "chipGroupLabel",
+      "reason": "label above a group of Chips; sets no chip look"
+    },
+    {
+      "file": "packages/design-system/src/components/Card/Card.module.css",
+      "class": "statusBadge",
+      "reason": "absolute position of the status Chip badge; sets no chip look"
+    },
+    {
+      "file": "apps/web/src/components/MetadataCard.module.css",
+      "class": "noChipsBelow",
+      "reason": "modifier that removes a row's bottom rule when no Chip section follows; sets no chip look"
+    }
+  ]
+}

@@ -137,12 +137,12 @@ review of the branch first (#144):
 
 1. Fetch the branch and read the diff.
 2. Apply any diffs posted under §Gates, after Bex approves them.
-3. Merge the branch into `main`. A run on a `wip/` branch fast-forwards `main`.
+3. Merge the branch into `main` through a pull request: push nothing to `main` directly (ruleset, #376). A run on a `wip/` branch gets its own PR, and `gh pr merge --merge` keeps the SHAs.
 4. Run `pnpm test:smoke` and the issue's own commands.
 5. Close the issue with the evidence comment CLAUDE.md §Issue status requires, and remove the
    `handback-ready` label.
 6. `/st-ship` deletes the `claude/*` session branch and its `wip/<date>-<session branch>` mirror
-   once `main` carrying the merge is pushed and CI is green. Never delete a `wip/<date>-main`
+   once `main` carrying the merge has been shipped through its pull request and CI is green. Never delete a `wip/<date>-main`
    branch: it is the Mac's mirror of `main`.
 
 ## `## Cloud prep` section

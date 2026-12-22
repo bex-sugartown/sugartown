@@ -1,9 +1,10 @@
-import React from 'react'
+import React, { Fragment } from 'react'
 import type { Meta, StoryObj } from '@storybook/react'
 import Radio from './Radio'
 
 const meta: Meta = {
-  title: 'Components/Inputs/Radio',
+  title: 'Components/Form/Radio',
+  component: Radio,
   parameters: {
     layout: 'padded',
     docs: {
@@ -12,12 +13,23 @@ const meta: Meta = {
       },
     },
   },
+  // defaultChecked only applies on mount, so remount when the Control changes it.
+  decorators: [(Story, ctx) => <Fragment key={String(ctx.args.defaultChecked)}><Story /></Fragment>],
+  argTypes: {
+    label: { control: 'text', description: 'Text beside the radio.' },
+    id: { control: 'text' },
+    name: { control: 'text', description: 'Radios sharing a name form a group.' },
+    className: { control: 'text' },
+    disabled: { control: 'boolean' },
+    defaultChecked: { control: 'boolean', description: 'Checked at the start (uncontrolled).' },
+  },
 }
 export default meta
 type Story = StoryObj
 
+/** Default, one Radio driven by the Controls: try the label, name, disabled and defaultChecked. */
 export const Default: Story = {
-  render: () => <Radio label="Option A" name="demo" />,
+  args: { label: 'Option A', name: 'demo' },
 }
 
 export const Checked: Story = {

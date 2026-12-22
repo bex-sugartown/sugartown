@@ -25,6 +25,9 @@
 [build.environment]
   NODE_VERSION = "22"
   PNPM_VERSION = "9.1.0"
+  # #403: Storybook 11 bundles 7,638 modules; on Node 22 the default heap (about 2 GB)
+  # ran out while rendering chunks (production deploy main@e74e4b3, 2026-12-19).
+  NODE_OPTIONS = "--max-old-space-size=4096"
 
 # SPA fallback — Storybook uses client-side routing
 [[redirects]]

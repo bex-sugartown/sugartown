@@ -28,6 +28,23 @@ pnpm --filter web validate:style-mirror || exit 1
 # Chromatic snapshots are opt-in, one story per story file (#353). Pure file read, no build.
 pnpm validate:snapshots || exit 1
 
+# Every story title starts with one of the six sidebar categories (#420). Pure file read.
+pnpm validate:story-titles || exit 1
+# No new badge, pill or chip class outside Chip (#417). Pure file read.
+pnpm validate:variant-css || exit 1
+# The registry's story column agrees with the story files (#421). Pure file read.
+pnpm validate:registry-stories || exit 1
+# Default first, a Snapshot, and Guidelines or Contract in every component story file (#434). Pure file read.
+pnpm test:story-structure || exit 1
+pnpm validate:story-structure || exit 1
+# The ds:usage parser (#436). Pure node --test, no build.
+pnpm test:ds-usage || exit 1
+# Component contracts (#432): report-only until 2027-01-20, then blocking. Reads TypeScript, no build.
+if git diff --cached --name-only | grep -qE 'contract\.md$|component-registry\.md$|components/.*\.tsx$|scripts/ds-(contract|usage)'; then
+  pnpm test:ds-contract || exit 1
+  pnpm validate:contracts || exit 1
+fi
+
 # Raw value lint — no hardcoded hex/rgba in component CSS files
 pnpm --filter web validate:tokens:strict || exit 1
 

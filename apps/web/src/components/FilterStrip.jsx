@@ -38,9 +38,9 @@ export default function FilterStrip({
         {filters.map(f => (
           <Chip
             key={f.key}
-            variant="badge"
+            variant="tag"
             isActive={activeKey === f.key}
-            dotColor={f.dotToken ? `var(${f.dotToken})` : undefined}
+            color={f.dotToken ? `var(${f.dotToken})` : undefined}
             onClick={() => onChange(f.key)}
           >
             {f.label}

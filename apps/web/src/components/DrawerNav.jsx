@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { NavLink } from 'react-router-dom'
+import { ChevronDown } from 'lucide-react'
 import { resolveNavLink } from '../lib/resolveNavUrl'
 import { isExternalUrl } from '../lib/linkUtils'
 import SocialLink from './atoms/SocialLink'
@@ -79,9 +80,7 @@ export default function DrawerNav({
                     aria-expanded={isExpanded}
                     aria-label={`${isExpanded ? 'Collapse' : 'Expand'} ${item.label} submenu`}
                   >
-                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                      <polyline points="6 8 10 12 14 8" />
-                    </svg>
+                    <ChevronDown size={20} aria-hidden="true" />
                   </button>
                 </div>
 

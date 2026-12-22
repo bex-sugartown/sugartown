@@ -1,9 +1,10 @@
-import React from 'react'
+import React, { Fragment } from 'react'
 import type { Meta, StoryObj } from '@storybook/react'
 import Checkbox from './Checkbox'
 
 const meta: Meta = {
-  title: 'Components/Inputs/Checkbox',
+  title: 'Components/Form/Checkbox',
+  component: Checkbox,
   parameters: {
     layout: 'padded',
     docs: {
@@ -12,12 +13,22 @@ const meta: Meta = {
       },
     },
   },
+  // defaultChecked only applies on mount, so remount when the Control changes it.
+  decorators: [(Story, ctx) => <Fragment key={String(ctx.args.defaultChecked)}><Story /></Fragment>],
+  argTypes: {
+    label: { control: 'text', description: 'Text beside the box.' },
+    id: { control: 'text' },
+    className: { control: 'text' },
+    disabled: { control: 'boolean' },
+    defaultChecked: { control: 'boolean', description: 'Checked at the start (uncontrolled).' },
+  },
 }
 export default meta
 type Story = StoryObj
 
+/** Default, one Checkbox driven by the Controls: try the label, disabled and defaultChecked. */
 export const Default: Story = {
-  render: () => <Checkbox label="Enable notifications" />,
+  args: { label: 'Enable notifications' },
 }
 
 export const Checked: Story = {

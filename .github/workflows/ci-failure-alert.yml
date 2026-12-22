@@ -4,13 +4,11 @@ name: CI failure alert
 # ever reached a human. Six releases shipped through it. This workflow is the
 # missing signal.
 #
-# Why not branch protection: `main` had no protection rule at all (confirmed
-# 2026-07-28 — the API returns "Branch not protected", and there are zero
-# rulesets). Adding required status checks would block the merge-as-you-go
-# strategy this repo actually uses, where epic phases are committed directly to
-# `main`. Protection prevents a bad push; a notification tells you about one.
-# The failure mode here was never "a red commit landed" — it was "a red commit
-# landed and nobody found out for three months". So: notify, don't block.
+# Why this still exists with a ruleset: on 2026-07-28 `main` had no protection, and this
+# workflow was the only signal. Since 2026-12-19 (#376) a ruleset requires a pull request
+# and the CI checks before a commit reaches `main`, so a red run on `main` now means the
+# merge result failed where the PR head had passed, or a stats merge failed. This alert
+# is the net under that rule, not the rule.
 #
 # `workflow_run` runs the copy of this file on the default branch, so edits only
 # take effect once merged to `main`.

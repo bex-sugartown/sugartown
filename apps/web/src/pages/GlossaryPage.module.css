@@ -75,18 +75,10 @@
   text-decoration: underline dotted;
 }
 
-/* Abbreviation badge — archive rows + popover only.
-   Detail page uses neutral Chip variant="status" (SUG-162). */
+/* Abbreviation display tag — archive rows. A neutral Chip variant="tag" (ST-361, #73): an abbreviation is not
+   status or a link, so it takes the static tag look. This class carries layout only. */
 .termAbbr {
-  font-family: var(--st-font-family-mono);
-  font-size: 0.6rem;
-  font-weight: 600;
-  color: var(--st-color-text-brand);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  border: 1px solid color-mix(in srgb, var(--st-color-brand-primary) 30%, transparent);
-  padding: 0.1rem 0.4rem;
-  background: var(--st-color-accent-soft);
+  margin-left: var(--st-space-2);
   vertical-align: middle;
 }
 
@@ -114,7 +106,6 @@
 .headingChip {
   margin-left: var(--st-space-3);
   vertical-align: middle;
-  text-transform: uppercase;
 }
 
 /* Lead definition (Inset summary): the summary variant has no outer margin, so restore the quote's old vertical rhythm (#304). */

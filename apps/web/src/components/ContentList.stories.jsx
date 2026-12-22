@@ -31,8 +31,23 @@ const meta = {
   tags: ['autodocs'],
   parameters: { layout: 'padded' },
   decorators: [withRouter],
+  argTypes: {
+    items: { control: 'object', description: 'Content items: _id, _type, title, slug, and status, categories, version or publishedAt.' },
+    docType: {
+      control: 'select',
+      options: [undefined, 'article', 'caseStudy', 'node', 'releaseNote', 'series', 'glossaryTerm'],
+      description: 'Sanity _type for every row. Leave empty to use each item\'s own _type.',
+    },
+    title: { control: 'text' },
+    count: { control: 'number' },
+    dateField: { control: 'text', description: 'The item field the date column shows.' },
+    columnHeads: { control: 'object', description: 'Optional header row: tag, title and date.' },
+  },
 }
 export default meta
+
+/** Default, one ContentList driven by the Controls: try the docType, the title, the count and the items. */
+export const Default = { args: { items: NODES.slice(0, 2), docType: 'node', title: 'Latest', count: 2 } }
 
 /** Nodes: status and dot in the gutter. */
 export const Nodes = { args: { items: NODES, docType: 'node', title: 'Nodes', count: NODES.length } }
@@ -43,4 +58,4 @@ export const Mixed = { args: { items: MIXED, title: 'Latest', count: MIXED.lengt
 /** Edge case: no items. */
 export const Empty = { args: { items: [], title: 'Nothing yet', count: 0 } }
 
-export const Snapshot = snapshotStory(meta, { Nodes, Mixed, Empty })
+export const Snapshot = snapshotStory(meta, { Default, Nodes, Mixed, Empty })

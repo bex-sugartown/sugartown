@@ -108,14 +108,10 @@ type Story = StoryObj<typeof ComponentName>;
 
 // ══════════════════════════════════════════════════════════════════════════════
 // 05 · COMPOSITION PATTERNS
-// Named story exports — one per distinct usage context.
+// Default first (args only, driven by Controls), then one story per variant, then Snapshot.
+// A story shows a variant or a state, never a place of use. Names, order and subtitles:
+// .claude/rules/storybook.md §Story pages.
 // ──────────────────────────────────────────────────────────────────────────────
-// Naming convention:  "[Category] — [Descriptor]"
-//   Archive — Articles
-//   Entity — Person Folio
-//   With Actions
-//
-// Order: simplest → most complex. Snapshot story always last.
 // ══════════════════════════════════════════════════════════════════════════════
 
 /**

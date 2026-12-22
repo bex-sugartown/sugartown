@@ -976,6 +976,70 @@ const PROBES = [
   },
 
   {
+    gate: 'validate:story-titles',
+    why: 'a story titled outside the six sidebar categories must be caught (#420)',
+    run: () =>
+      gateProbe({
+        cmd: 'node',
+        args: ['scripts/validate-story-titles.js'],
+        success: 'caught the Legacy/ title',
+        breakIt: () =>
+          mutateFile(
+            'packages/design-system/src/components/Meter/Meter.stories.tsx',
+            (src) => src.replace("title: 'Components/Meter'", "title: 'Legacy/Meter'")
+          ),
+      }),
+  },
+
+  {
+    gate: 'validate:variant-css',
+    why: 'a new badge, pill or chip class outside Chip must be caught (#417)',
+    run: () =>
+      gateProbe({
+        cmd: 'node',
+        args: ['scripts/validate-variant-css.js'],
+        success: 'caught the new .statusPill class',
+        breakIt: () =>
+          mutateFile(
+            'packages/design-system/src/components/Meter/Meter.module.css',
+            (src) => src + '\n.statusPill { color: red; }\n'
+          ),
+      }),
+  },
+
+  {
+    gate: 'validate:story-structure',
+    why: 'a component story file with no Default must be caught (#434)',
+    run: () =>
+      gateProbe({
+        cmd: 'node',
+        args: ['scripts/validate-story-structure.js'],
+        success: 'caught the missing Default story',
+        breakIt: () =>
+          mutateFile(
+            'packages/design-system/src/components/Chip/Chip.stories.tsx',
+            (src) => src.replace('export const Default', 'export const Defaulted')
+          ),
+      }),
+  },
+
+  {
+    gate: 'validate:registry-stories',
+    why: 'a registry row that lists a story the files do not have must be caught (#421)',
+    run: () =>
+      gateProbe({
+        cmd: 'node',
+        args: ['scripts/validate-registry-stories.js'],
+        success: 'caught the wrong story cell',
+        breakIt: () =>
+          mutateFile(
+            'docs/conventions/component-registry.md',
+            (src) => src.replace('✅ Patterns/AlphaFilter', '⚠️ no story')
+          ),
+      }),
+  },
+
+  {
     gate: 'validate:dead-refs',
     why: 'a styles.X with no matching CSS class must be caught',
     run: () =>
@@ -1189,6 +1253,22 @@ const PROBES = [
         args: ['validate:banned-words'],
         success: 'rejected the banned word',
         breakIt: () => tempFile('docs/conventions/__liveness_probe__.md', 'This rule is load-bearing.\n'),
+      }),
+  },
+
+  {
+    gate: 'validate:postmortem-status',
+    why: 'a post-mortem fix row left `open` must be rejected (post-mortem 2026-12-19, fix 8)',
+    run: () =>
+      gateProbe({
+        cmd: 'pnpm',
+        args: ['validate:postmortem-status'],
+        success: 'rejected the open row',
+        breakIt: () =>
+          tempFile(
+            'docs/reviews/post-mortem/2099-01-01-liveness-probe.md',
+            '| # | Fix | Where it lives | Priority | Status |\n|---|---|---|---|---|\n| 1 | x | y | z | open |\n',
+          ),
       }),
   },
 

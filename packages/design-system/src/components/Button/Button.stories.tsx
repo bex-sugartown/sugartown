@@ -3,6 +3,8 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { ArrowRight, Check, X, ExternalLink, Plus } from 'lucide-react';
 import { expect, fn, userEvent, within } from 'storybook/test';
 import { Button } from './Button';
+import buttonContract from './Button.contract.md?raw';
+import { ContractPage } from '@sugartown/storybook-docs';
 
 const ICON_SIZE = 14;
 
@@ -213,4 +215,12 @@ export const Snapshot: Story = {
       </div>
     </div>
   ),
+};
+
+// ─── Contract ─────────────────────────────────────────────────────────────────
+
+export const Contract: Story = {
+  name: 'Contract',
+  parameters: { layout: 'padded', controls: { disable: true }, actions: { disable: true } },
+  render: () => <ContractPage title="Button" contract={buttonContract}></ContractPage>,
 };

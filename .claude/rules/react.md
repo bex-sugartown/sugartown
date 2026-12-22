@@ -33,7 +33,13 @@ A utility link set (e.g. the footer legal row) registers its paths as named cons
 
 ### Component choice gate (blocking — fires before any new JSX surface)
 
-When a new block, container, or layout surface is needed, run this audit **before writing any JSX or CSS**:
+Run this audit **before writing any JSX or CSS** when any of these is true:
+
+- A new block, container, or layout surface is needed.
+- A new component file would render or restyle an existing DS primitive (a badge, chip, pill, or card surface).
+- A new CSS class would set the look a primitive already owns (the background, border, colour or type of a badge, chip or card).
+
+For the last two the answer is usually a prop on the primitive. Write the candidate table in the commit message, one row per candidate. (#398: five hand-built status badges sat beside `Chip variant="badge"`; #414: three components only rendered Chip.)
 
 1. **Name the candidate existing components.** List every DS or app-level component that could plausibly render this content — Card, Callout, StatTile, MetadataCard, blockquote, etc. If the content is prose/text, explicitly check Callout and blockquote before inventing a new container.
 2. **State why each candidate doesn't fit** (or why it does). One sentence per candidate. If a candidate covers 80%+ of the use case, extend it via props — do not fork.
@@ -42,6 +48,8 @@ When a new block, container, or layout surface is needed, run this audit **befor
 **The gate is not optional for "small" blocks.** A coloured callout container, a stat grid wrapper, a challenge summary card all require the audit. Novelty of the visual format decides whether it fires, not size.
 
 **Variant-first rule (hard stop):** A visual variation of an existing DS primitive is ALWAYS a prop on that primitive — never a new component. "Same component, different header color" is `tone="subdued"`, not `<RoadmapTable>`. "Same component, different label position" is `captionSide="bottom"`, not `<LabeledTable>`. If you find yourself writing a new component that renders an `<table>` (or any other primitive's root element), stop. Define the prop on the DS primitive, then compose from it. A component that wraps or reimplements a primitive without extending it is a fork.
+
+**A wrapper that only renders one primitive with fixed props is a fork too.** It needs no component file and no story: the call site passes the props, and the case is a row in the primitive's `Snapshot`. A wrapper stays only for logic the primitive cannot show (gating, data shaping). Test and story rule: `.claude/rules/storybook.md` §The variant test.
 
 Example audit (correct):
 ```
@@ -52,3 +60,15 @@ Candidates checked:
 Decision: Extend Callout with a label prop, or use it as-is and add label via SectionLabel above.
 Vspec: not required — extending existing component.
 ```
+
+### DS change protocol (blocking: before changing a DS primitive's props, variants or meaning)
+
+**Before the first edit, run `pnpm ds:usage <Component>` and write the whole target API in the issue.** One list holds every prop, variant or default that is added, renamed or removed. (Chip's API changed six times in five days: #398, #399, #415, #361, #425, #424, each fixing the call sites of the one before.)
+
+1. Run `pnpm ds:usage <Component>` and paste the render-site count and prop table into the issue.
+2. Write the target API: the props and variants after the change, each removal and rename on the same list. A change that alters what a visitor sees also needs the Phase 0 vspec (`CLAUDE.md` §Phase 0 visual spec gate).
+3. Make an illegal combination a type error, not a sentence in a doc (#361: a status badge given `href` fails `tsc`).
+4. Change every call site in the same PR. The PR body lists before and after computed styles for each distinct call site: one per variant, size and surface the component appears in (#415 measured 41 chips across the Chip and Card stories, in both themes).
+5. If a second API change turns up midway, stop, amend the list in the issue, then continue. Do not ship it as a follow-up commit.
+
+A deprecation names its removal issue (`@deprecated #N`).

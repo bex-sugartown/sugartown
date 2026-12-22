@@ -158,12 +158,24 @@ icon: {
 **PageSections is the one file that legitimately sits above 3.** It's a section-builder registry, not a single component with visual variants — each story documents a distinct section *type* (Hero, Text, CTA, Callout, Accordion, StatCard, Mermaid, CardBuilder), so one story per type plus one combined `Snapshot (Chromatic)` is the correct shape, not a violation of the rule above. Don't flag it in a future audit pass.
 
 **Naming trap found during SUG-192** — three of the six original audit rows named the wrong file, because a differently-named or deprecated component shared the visual name:
-- "Tile (StatCard)" → the *actual* live pattern is `apps/web/src/components/StatCard.stories.jsx`. `apps/web/src/design-system/components/tile/Tile.stories.tsx` is a **deprecated, unrelated** component (`Legacy/Tile`, see SUG-149) — still at 7 stories, intentionally out of scope, not a lingering violation.
+- "Tile (StatCard)" → the *actual* live pattern is `apps/web/src/components/StatCard.stories.jsx`. `apps/web/src/design-system/components/tile/Tile.stories.tsx` is a **deprecated, unrelated** component (`Patterns/Tile`, see SUG-149) — still at 7 stories, intentionally out of scope, not a lingering violation.
 - "ScoreRing" and "FilterBar" — both rows originally pointed at `apps/web/src/design-system/components/{score-ring,FilterBar}/`, which have no `.stories.tsx` at all (that's the web-adapter directory). The real story files live in `packages/design-system/src/components/`.
 
 Before auditing a component's story count, confirm the path actually resolves and renders in Storybook — don't trust a prior audit's file reference without checking.
 
 Chromatic VRT was not re-run to confirm these reductions produce clean diffs (credits constraint at SUG-192 close-out) — every change was verified manually in Storybook instead. See `docs/shipped/SUG-192-chromatic-story-count-audit-remainder.md` for the full before/after breakdown and the pending-Chromatic note. Full narrative for both epics: `docs/shipped/SUG-191-chromatic-snapshot-budget-optimisation.md`, `docs/shipped/SUG-192-chromatic-story-count-audit-remainder.md`.
+
+---
+
+## 5. Visual Tests addon: do not install
+
+**Do not install `@chromatic-com/storybook`.** (#373, 2026-12-20)
+
+- The addon starts Chromatic builds from the Storybook sidebar. Each build spends snapshots from the free plan, which has no overage (Budget context above).
+- Those builds run outside `apps/storybook/scripts/chromatic.sh`, so they skip the skip gate (section 2) and the human approval step.
+- TurboSnap limits a build to changed stories, but a first build or a config change snapshots everything (96 per full build, `pnpm --filter storybook audit:snapshots`).
+- To see a visual diff, run `/st-chromatic`. It goes through the script.
+- Revisit if the plan moves off the free tier. The Storybook Guide items "Install Visual Tests addon" and "Run visual tests" stay unchecked by design.
 
 ---
 

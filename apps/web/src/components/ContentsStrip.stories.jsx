@@ -1,6 +1,6 @@
 import React from 'react'
 import ContentsStrip from './ContentsStrip'
-import { snapshotStory } from '@sugartown/storybook-docs'
+import { snapshotStory, captureWidth } from '@sugartown/storybook-docs'
 
 /**
  * ## ContentsStrip
@@ -25,10 +25,10 @@ const meta = {
   tags: ['autodocs'],
   parameters: {
     layout: 'fullscreen',
-    chromatic: { viewports: [375] },
+    chromatic: { viewports: [captureWidth('mobile375')] },
     docs: { story: { inline: false, iframeHeight: 200 } },
   },
-  globals: { viewport: { value: 'mobile1' } },
+  globals: { viewport: { value: 'mobile375' } },
   args: { label: 'Contents', onOpen: () => {} },
 }
 export default meta

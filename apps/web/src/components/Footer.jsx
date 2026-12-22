@@ -133,9 +133,9 @@ export default function Footer({ siteSettings }) {
                   {footerToolchain.map((tool) => (
                     <Chip
                       key={tool._id}
+                      variant="tag"
                       label={tool.name}
                       href={getCanonicalPath({ docType: 'tool', slug: tool.slug })}
-                      className={styles.toolChip}
                     />
                   ))}
                 </div>

@@ -47,6 +47,10 @@ path below exists; re-check with `ls` before adding one.
 | `pnpm validate:tokens` | `apps/web/scripts/validate-tokens.js` | `var(--st-*)` references that resolve to nothing; `--strict-colors` adds raw colour values |
 | `pnpm validate:contrast` | `apps/web/scripts/validate-contrast.js` | colour token pairs below WCAG 2.2 AA (4.5:1 text, 3:1 chip border) across five themes; known failures in `contrast-allowlist.json` |
 | `pnpm validate:style-mirror` | `apps/web/scripts/validate-style-mirror.js` | drift between the two copies of the hand-authored style files |
+| `pnpm validate:story-titles` | `scripts/validate-story-titles.js` | a story title that does not start with one of the six sidebar categories |
+| `pnpm validate:variant-css` | `scripts/validate-variant-css.js` | a new `*badge*`, `*pill*` or `*chip*` class in a module stylesheet outside Chip that is not in `variant-css-allowlist.json` with a reason |
+| `pnpm validate:story-structure` | `scripts/validate-story-structure.js` | a component story file with no `Default`, `Default` not first, no Snapshot, or (Components) no Guidelines or Contract story; today's breaks are in `story-structure-allowlist.json` (#434) |
+| `pnpm validate:registry-stories` | `scripts/validate-registry-stories.js` | a web-component row in `component-registry.md` whose story column disagrees with the story files |
 | `pnpm validate:liveness-probes` | `scripts/validate-liveness-probes.js` | a gate that stays green on known-bad input |
 | `pnpm validate:banned-words` | `scripts/validate-banned-words.js` | a word from the words-to-avoid list in instruction files (`CLAUDE.md`, `.claude/`, `docs/conventions/`, `docs/workflows/`, `docs/ai/`) |
 | `pnpm docs:skills-index --check` | `scripts/build-skills-index.js` | a stale skills index |

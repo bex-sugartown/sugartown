@@ -13,9 +13,10 @@
  */
 
 import React from 'react';
-import { snapshotStory } from '@sugartown/storybook-docs';
+import { snapshotStory, ContractPage } from '@sugartown/storybook-docs';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Card } from './Card';
+import cardContract from './Card.contract.md?raw';
 
 // ─── Placeholder image URLs (never featuredImage) ─────────────────────────────
 const THUMB_16_9  = 'https://cdn.sanity.io/images/poalmzla/production/d25c51b4126def2a72be61213f4fe69a909151fd-6000x4500.jpg?w=480&h=270&fit=crop';
@@ -366,5 +367,25 @@ export const DateLabels: Story = {
   ),
 };
 
-// #353: the file's one Chromatic snapshot: the composite plus the date labels.
-export const Snapshot = snapshotStory(meta, { Composite, DateLabels })
+/** Header status badge (no folio): a Chip badge with a dot for every status, including the project lifecycle ones (#398). */
+export const HeaderStatus: Story = {
+  parameters: { layout: 'padded' },
+  render: () => (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.5rem', maxWidth: '1100px' }}>
+      {['draft', 'developing', 'archived', 'validated'].map((s) => (
+        <Card key={s} title={`Status ${s}`} status={s as any} />
+      ))}
+    </div>
+  ),
+};
+
+// #353: the file's one Chromatic snapshot: the composite, the date labels and the header status badges.
+export const Snapshot = snapshotStory(meta, { Composite, DateLabels, HeaderStatus })
+
+// ─── Contract ─────────────────────────────────────────────────────────────────
+
+export const Contract: Story = {
+  name: 'Contract',
+  parameters: { layout: 'padded', controls: { disable: true }, actions: { disable: true } },
+  render: () => <ContractPage title="Card" contract={cardContract}></ContractPage>,
+};

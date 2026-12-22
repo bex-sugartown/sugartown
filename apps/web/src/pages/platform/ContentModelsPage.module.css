@@ -15,32 +15,6 @@
   font-size: var(--st-font-size-xs);
 }
 
-.badgeContent {
-  display: inline-block;
-  padding: 0.15em 0.5em;
-  background: color-mix(in srgb, var(--st-color-pink) 12%, var(--st-color-canvas));
-  border: 1px solid color-mix(in srgb, var(--st-color-pink) 30%, transparent);
-  color: var(--st-color-pink);
-  font-family: var(--st-font-family-mono);
-  font-size: var(--st-font-size-xs);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
-.badgeTaxonomy {
-  display: inline-block;
-  padding: 0.15em 0.5em;
-  background: color-mix(in srgb, var(--st-color-seafoam) 12%, var(--st-color-canvas));
-  border: 1px solid color-mix(in srgb, var(--st-color-seafoam) 30%, transparent);
-  color: var(--st-color-seafoam-700);
-  font-family: var(--st-font-family-mono);
-  font-size: var(--st-font-size-xs);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
 .displayFieldNote {
   color: var(--st-color-text-secondary);
 }

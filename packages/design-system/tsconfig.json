@@ -7,6 +7,7 @@
   "exclude": [
     "**/*.stories.*",
     "**/*.story.*",
+    "**/*.typetest.*",
     ".storybook",
     "storybook-static",
     "dist",

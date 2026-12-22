@@ -177,20 +177,10 @@ button.utilityLink {
   }
 }
 
-/* Toolchain chips — pink in light mode, lime in dark mode.
-   Uses DS Chip component; --chip-color overrides the accent per theme. */
 .chips {
   display: flex;
   flex-wrap: wrap;
   gap: 0.375rem;
-}
-
-.toolChip {
-  --chip-color: var(--st-color-pink);
-}
-
-:global([data-theme*="dark"]) .toolChip {
-  --chip-color: var(--st-color-lime-500);
 }
 
 .copyright {

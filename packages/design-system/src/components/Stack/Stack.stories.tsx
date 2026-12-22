@@ -6,6 +6,16 @@ import { snapshotStory } from '@sugartown/storybook-docs'
 const meta: Meta<typeof Stack> = {
   title: 'Foundations/Layout/Stack',
   component: Stack,
+  argTypes: {
+    gap: { control: 'select', options: ['0', 'half', '1', '2', '3', '4', '5', '6', '7', '8'], description: 'Spacing between children, `--st-space-{n}`.' },
+    direction: { control: 'inline-radio', options: ['vertical', 'horizontal'], description: 'Layout direction. The responsive object form is shown in the Responsive stories.' },
+    align: { control: 'select', options: [undefined, 'start', 'center', 'end', 'stretch', 'baseline'] },
+    justify: { control: 'select', options: [undefined, 'start', 'center', 'end', 'space-between', 'space-around'] },
+    wrap: { control: 'boolean' },
+    as: { control: 'select', options: ['div', 'section', 'ul', 'nav'], description: 'Element the stack renders as.' },
+    children: { table: { disable: true } },
+    className: { table: { disable: true } },
+  },
 };
 export default meta;
 type Story = StoryObj<typeof Stack>;
@@ -15,6 +25,19 @@ const Box = ({ children }: { children: React.ReactNode }) => (
     {children}
   </div>
 );
+
+/**
+ * Default, one stack driven by the Controls: try `gap`, `direction`, `align`, `justify` and `wrap`. The
+ * stories below show the responsive forms.
+ */
+export const Default: Story = {
+  args: {
+    gap: '4',
+    direction: 'vertical',
+    children: [<Box key="1">Item 1</Box>, <Box key="2">Item 2</Box>, <Box key="3">Item 3</Box>],
+  },
+  parameters: { layout: 'centered' },
+};
 
 export const Vertical: Story = {
   render: () => (
@@ -94,4 +117,4 @@ export const CenteredRow: Story = {
 };
 
 // #353: the file's one Chromatic snapshot, built from the stories above.
-export const Snapshot = snapshotStory(meta, { Vertical, Horizontal, Responsive, ResponsiveLgOnly, AllGaps, CenteredRow })
+export const Snapshot = snapshotStory(meta, { Default, Vertical, Horizontal, Responsive, ResponsiveLgOnly, AllGaps, CenteredRow })
