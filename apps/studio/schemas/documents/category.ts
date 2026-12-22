@@ -67,6 +67,8 @@ export default defineType({
       description: 'Color for knowledge graph visualization and archive filter chips.',
       options: {
         disableAlpha: true,
+        // #452: color-input never rendered {title, value} items (the list is empty in
+        // Studio); 6.1 types reject them. Cast keeps the deployed schema unchanged until #452.
         colorList: [
           {title: 'Sugartown Pink',  value: '#FF247D'},
           {title: 'Maroon',          value: '#b91c68'},
@@ -76,7 +78,7 @@ export default defineType({
           {title: 'Charcoal',        value: '#1e1e1e'},
           {title: 'Softgrey',        value: '#94A3B8'},
           {title: 'Blue',            value: '#0066CC'},
-        ],
+        ] as unknown as string[],
       },
     })
   ],

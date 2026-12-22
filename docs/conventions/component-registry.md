@@ -26,6 +26,22 @@ Web adapter stories are only created when the adapter adds **visually distinct b
 
 ---
 
+## Contracted components
+
+> Generated from each component's `<Name>.contract.md` by `pnpm validate:contracts -- --write-registry` (#445). Edit the contract, never this table. The rows below hold the layers and notes a contract does not.
+
+<!-- generated:contracts -->
+| Component | Meaning | Variants | Call sites | Contract |
+|---|---|---|---|---|
+| Chip | Chip is the small label that names a thing, or lets a reader pick it, in a row, a filter or a card header. | Tag, Badge | 99 render sites in 29 files | `packages/ds/Chip/Chip.contract.md` |
+| Button | Button is the control that starts an action or goes to a place, drawn as a solid or outlined block with an uppercase label. | primary, secondary, tertiary | 41 render sites in 13 files | `packages/ds/Button/Button.contract.md` |
+| IconButton | IconButton is the square or round control that holds one icon and no visible text, so its accessible name must come from `aria-label`. | Square, Circle | 31 render sites in 6 files | `packages/ds/IconButton/IconButton.contract.md` |
+| Card | Card is the content surface that summarises one item with a title, optional metadata and a single link to the whole item. | default, elevated, listing, metadata, accent | 18 render sites in 8 files | `packages/ds/Card/Card.contract.md` |
+| SegmentedControl | SegmentedControl is the joined group of options that switches one value or one view, built from Chip or IconButton so each option keeps their states. | chip, icon | 5 render sites in 4 files | `packages/ds/SegmentedControl/SegmentedControl.contract.md` |
+<!-- /generated:contracts -->
+
+---
+
 ## DS Primitives → Web Adapters
 
 All DS primitive components have a corresponding web adapter. Two components

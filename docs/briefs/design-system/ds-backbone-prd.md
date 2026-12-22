@@ -58,7 +58,7 @@ A component's meaning lives in prose and in one Storybook story, not in a contra
 | Contract | What is this component, and what is it not? | `packages/design-system/src/components/<Name>/<Name>.contract.md` (Open Decision D1) | types, `validate:contracts` | not built |
 | Change protocol | What may a session change, in what order? | `.claude/rules/react.md` §DS change protocol | `pnpm ds:usage` | done (#435, #436) |
 | Story set | Which Storybook entries does a component have? | `.claude/rules/storybook.md` | `validate:story-structure` | rule done (#433), validator not built (#434) |
-| Brief | What does Bex hand a session? | `docs/conventions/ds-change-brief.md` or an `epic-template.md` section (Open Decision D4) | the template itself | not built (#437) |
+| Brief | What does Bex hand a session? | `docs/conventions/ds-change-brief.md` or an `epic-template.md` section (Open Decision D4) | the template itself | built (#437) |
 
 ### Phase 0 findings (checked 2026-12-21)
 
@@ -117,7 +117,7 @@ Not applicable: no Sanity schema changes.
 | D1 | Where the contract lives | A: `<Name>.contract.md` beside the component. B: extend the registry row in `component-registry.md`. C: a section in the `Guidelines` story | Bex | decided 2026-12-21: A, a contract file beside each component, because the MCP tool already walks the component folder |
 | D2 | Can Variants be generated from the props type | A: parse the TypeScript union. B: hand-written, checked by a test against the type | session, then Bex | Phase 1, Chip |
 | D3 | Does `validate:contracts` block commits or only report | A: block for the rollout set. B: report-only for 30 days | Bex | decided 2026-12-21: A for 30 days report-only, then block for the rollout set |
-| D4 | Where the brief template lives | A: section in `docs/epic-template.md`. B: new `docs/conventions/ds-change-brief.md` | Bex | with #437 |
+| D4 | Where the brief template lives | A: section in `docs/epic-template.md`. B: new `docs/conventions/ds-change-brief.md` | Bex | decided 2026-12-21: B. The brief is `docs/conventions/ds-change-brief.md`, linked from `/st-new-epic` Technical notes (#437) |
 | D5 | Does the registry stay once contracts exist | A: keep, generate its columns. B: retire it into the contracts | Bex | decided 2026-12-21: A. The registry stays and its columns are generated from contracts; rows with no contract stay hand-kept until they get one |
 
 ## 8. Dependencies and Risks
