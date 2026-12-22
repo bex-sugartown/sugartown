@@ -30,8 +30,8 @@ importers:
         specifier: ^9.0.0
         version: 9.1.7
       knip:
-        specifier: ^6.56.2
-        version: 6.56.2
+        specifier: ^6.57.0
+        version: 6.57.0
       linkedom:
         specifier: ^0.18.15
         version: 0.18.15
@@ -91,8 +91,8 @@ importers:
         specifier: 19.2.3
         version: 19.2.3(@types/react@19.2.10)
       contentful-management:
-        specifier: ^12.21.1
-        version: 12.21.1
+        specifier: ^12.21.3
+        version: 12.21.3
       eslint:
         specifier: ^9
         version: 9.39.2(jiti@2.7.0)
@@ -1300,6 +1300,9 @@ packages:
 
   '@codemirror/view@6.44.3':
     resolution: {integrity: sha512-mPhbIjcKO7ZM87ewSWnpQzatJgteDP9MQ8SFUtn0rluXiCPPot18Cu1PNlcrg+Ckt0+1uO2L0/2HqTC0eboi+g==}
+
+  '@codemirror/view@6.44.4':
+    resolution: {integrity: sha512-maYm2JmzsFS2M48pVUJrWpUFb3DSt8NrmQXOhkov0poun+2ZWfVMm+46DhBmafTW1vK52pxXD7CMBZfhNMr8lA==}
 
   '@contentful/content-source-maps@0.12.3':
     resolution: {integrity: sha512-HzimXvs48eg+tjWtDuOIZzjbSYxfC8CLMZaTwzPqF6wW0TM5KoQIfDJZrGlnpGrZ66lXvyEc5nuYCa58ow8C7g==}
@@ -3318,8 +3321,8 @@ packages:
     cpu: [x64]
     os: [linux]
 
-  '@rollup/rollup-linux-x64-gnu@5.1.0':
-    resolution: {integrity: sha512-tdpmCy4TwMZNqkl5bJw22/u2sUJmJcrKA8wprdnt3YhTpiOPkKQB+s3oIWbCBB3KI6m9y3xIo5ZcHpAoMe0obQ==}
+  '@rollup/rollup-linux-x64-gnu@5.2.0':
+    resolution: {integrity: sha512-sMU7GlbBlVMt0qEkBeH7MoseSvXeAkUUB7A07XnpeMNmEZVkdC9/c/nZSR4GPSOzBf7Jytnd+hC4JF/kmzZvow==}
     cpu: [x64]
     os: [linux]
 
@@ -5101,8 +5104,8 @@ packages:
     resolution: {integrity: sha512-mj7UPXE0jaqaOsukNZRUEfEi2AcL7C/vwmwcHV0O97eO1E1pxBZuyjlZrx5seTaNBg1U6+o35wpa35Qfcc+7ag==}
     engines: {node: '>=18'}
 
-  contentful-management@12.21.1:
-    resolution: {integrity: sha512-iDgKe5JU4DlscgoRub9Y/IG3q4YMungMohOd/jIFDSc1w3tt9+dXFcBaaeRzHtBTlIbvvb09ZVx3X+zjFZ+IMw==}
+  contentful-management@12.21.3:
+    resolution: {integrity: sha512-2QaTgomGO79C+Ud0ShDrgkZNSRay8SIuIKtfm4CH/MQ19SFZb+AFn4ybblIOs2cJr5Q71lNusjFCqBinJEKLqg==}
     engines: {node: '>=20'}
 
   contentful-resolve-response@2.0.1:
@@ -6405,8 +6408,8 @@ packages:
     resolution: {integrity: sha512-c/c15i26VrJ4IRt5Z89DnIzCGDn9EcebibhAOjw5ibqEHsE1wLUgkPn9RDmNcUKyU87GeaL633nyJ+pplFR2ZQ==}
     engines: {node: '>=18'}
 
-  globals@17.15.0:
-    resolution: {integrity: sha512-OyBOdPnzu9B2lFpums9/4wcyNHx4haAxY2X5PgO9LqCvXJgKYMMr/1y4TU7om/vTy4eYqRsVes1ZTJEJYKap8Q==}
+  globals@17.15.1:
+    resolution: {integrity: sha512-F38EYmQkyFjZRJYF47oJBW7OrGX7bwqDeMJVty5FjcsaP7yxt32w+cx+4unNrLBwfkGTiyDu1S+cHj+/ZL+7gQ==}
     engines: {node: '>=18'}
 
   globalthis@1.0.4:
@@ -7110,8 +7113,8 @@ packages:
     resolution: {integrity: sha512-dcS1ul+9tmeD95T+x28/ehLgd9mENa3LsvDTtzm3vyBEO7RPptvAD+t44WVXaUjTBRcrpFeFlC8WCruUR456hw==}
     engines: {node: '>=0.10.0'}
 
-  knip@6.56.2:
-    resolution: {integrity: sha512-N20BDG8LLMj8x6KdNuEmzvXvYyJO/iEeCjNwcbt4SZ4Elx3ziWPrwqwtVpoXCssAi5sqdoM+8GD3FRZyPqLjJw==}
+  knip@6.57.0:
+    resolution: {integrity: sha512-F/cqjUy10RKqdWN241Qx4CGNmifNr+Evk7NKp9fO8dLfTOjVqjfkpzZdzMdvkObHD+wtc1kvjP/HXCT6WLzXog==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
 
@@ -7269,6 +7272,10 @@ packages:
 
   lru-cache@11.6.4:
     resolution: {integrity: sha512-DGhmmNO2DWLt3F78HM4TyqPfT3sFdQMOwqKvDRqdLfBPBnPeyGrXi+haxlZqTEKiyHO0RPNnlJVs5DrqvTAg+w==}
+    engines: {node: 20 || >=22}
+
+  lru-cache@11.6.6:
+    resolution: {integrity: sha512-Heyr7jU6mBSH7OHibrSrq9YqnGbWmIoYpJgGwhht+5bKBRHK1yPNf/OFk+1MnWTewID1IoALBqctcte5zvu/Kw==}
     engines: {node: 20 || >=22}
 
   lru-cache@5.1.1:
@@ -10598,10 +10605,17 @@ snapshots:
     dependencies:
       '@codemirror/language': 6.13.1
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.44.3
+      '@codemirror/view': 6.44.4
       '@lezer/highlight': 1.2.5
 
   '@codemirror/view@6.44.3':
+    dependencies:
+      '@codemirror/state': 6.7.6
+      crelt: 1.0.7
+      style-mod: 4.1.5
+      w3c-keyname: 2.2.8
+
+  '@codemirror/view@6.44.4':
     dependencies:
       '@codemirror/state': 6.7.6
       crelt: 1.0.7
@@ -12324,7 +12338,7 @@ snapshots:
   '@rollup/rollup-linux-x64-gnu@4.71.1':
     optional: true
 
-  '@rollup/rollup-linux-x64-gnu@5.1.0':
+  '@rollup/rollup-linux-x64-gnu@5.2.0':
     optional: true
 
   '@rollup/rollup-linux-x64-musl@4.71.1':
@@ -14524,7 +14538,7 @@ snapshots:
       '@codemirror/lint': 6.9.8
       '@codemirror/search': 6.7.3
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.44.3
+      '@codemirror/view': 6.44.4
 
   color-convert@2.0.1:
     dependencies:
@@ -14573,13 +14587,13 @@ snapshots:
 
   content-type@2.1.0: {}
 
-  contentful-management@12.21.1:
+  contentful-management@12.21.3:
     dependencies:
       '@contentful/rich-text-types': 17.3.0
       axios: 1.22.0
       contentful-sdk-core: 10.0.1
       fast-copy: 4.3.6
-      globals: 17.15.0
+      globals: 17.15.1
       process: 0.11.10
     transitivePeerDependencies:
       - debug
@@ -14596,7 +14610,7 @@ snapshots:
       process: 0.11.10
       qs: 6.17.2
     optionalDependencies:
-      '@rollup/rollup-linux-x64-gnu': 5.1.0
+      '@rollup/rollup-linux-x64-gnu': 5.2.0
 
   contentful@11.12.11:
     dependencies:
@@ -16270,7 +16284,7 @@ snapshots:
 
   globals@16.5.0: {}
 
-  globals@17.15.0: {}
+  globals@17.15.1: {}
 
   globalthis@1.0.4:
     dependencies:
@@ -16980,7 +16994,7 @@ snapshots:
 
   kind-of@6.0.3: {}
 
-  knip@6.56.2:
+  knip@6.57.0:
     dependencies:
       formatly: 0.12.3
       get-tsconfig: 4.14.7
@@ -17113,6 +17127,9 @@ snapshots:
   lru-cache@10.4.3: {}
 
   lru-cache@11.6.4: {}
+
+  lru-cache@11.6.6:
+    optional: true
 
   lru-cache@5.1.1:
     dependencies:
@@ -17733,7 +17750,7 @@ snapshots:
 
   path-scurry@2.0.2:
     dependencies:
-      lru-cache: 11.6.4
+      lru-cache: 11.6.6
       minipass: 7.1.3
     optional: true
 
