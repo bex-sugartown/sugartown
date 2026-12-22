@@ -4,4 +4,4 @@ Research and artifacts for the design-system docs PRD. Tracked by [#148](https:/
 
 ## Contents
 
-Research notes go here as markdown, one topic per file. The PRD is drafted here with the `sugartown-prd-writer` skill.
+Research notes go here as markdown, one topic per file. The PRD is `docs/briefs/design-system/ds-backbone-prd.md` (#432). The SUG-204 keep, merge or drop table is `2026-12-22-sug-204-disposition.md`.

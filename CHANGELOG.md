@@ -15,6 +15,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 ### Other
 
 #### Added
+- #148: the design-system docs research is in `docs/briefs/ds-docs-research/` (guardrails audit, leaders on governance, and a keep/merge/drop table for the nine SUG-204 usage-doc candidates). (docs-only, no site change)
 - #436: `pnpm ds:usage <Component>` lists every render site of a component and the props passed, including props split over several lines. (Chip: 94 render sites in 29 files, equal to a plain grep count of 94; `pnpm test:ds-usage` 4 pass.)
 - #432: a PRD for the design-system backbone (contract per component, change protocol, story set, brief) with rollout order and five open decisions, from the 2026-12-21 post-mortem. (docs/briefs/design-system/ds-backbone-prd.md; Phase 0 claims checked against the MCP tool source and the registry.)
 
