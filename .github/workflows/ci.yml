@@ -232,7 +232,9 @@ jobs:
     # PRs into next skip it, and so does the push to main. It checks out the PR head, not
     # GitHub's merge ref, so a build /st-ship step 2d already made on that commit is reused
     # (#366), and the head is a parent of the merge commit, so the baseline carries forward.
-    if: github.event_name == 'pull_request' && github.base_ref == 'main'
+    # #463: CHROMATIC_PAUSED (repository variable) stops every Chromatic run while the free-plan
+    # allowance is spent. Turn it off in GitHub Settings > Secrets and variables > Actions.
+    if: github.event_name == 'pull_request' && github.base_ref == 'main' && vars.CHROMATIC_PAUSED != 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
