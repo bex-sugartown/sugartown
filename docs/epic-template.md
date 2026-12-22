@@ -663,14 +663,10 @@ State how re-running the script produces no change:
    - Flag any route where the component appears visually different from Storybook
 
 ### Human gate:
-> Agent presents the evidence table above, then asks via `AskUserQuestion`:
-> ```
-> Question: "Review the evidence above — Visual QA approved?"
-> Options:
->   - "Visual QA approved — proceed to close-out"
->   - "Needs corrections" (human states what's wrong; agent revises and re-asks)
-> ```
-> Agent does NOT proceed to close-out until "Visual QA approved — proceed to close-out" is selected.
+> **Banked for the ship** (CLAUDE.md close-out step 3, #455). At close-out the agent records
+> `Visual QA: pending ship` in the shipped doc with the evidence table above, and does not ask.
+> Bex reviews it with every other pending issue at `/st-ship` step 2e. An issue she does not
+> approve stays `Done`, and its fix goes in a new PR into `next`.
 
 ---
 

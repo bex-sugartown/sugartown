@@ -1,0 +1,32 @@
+# #457 (post-mortem 2026-12-22, fix 4): a PR names the issue it serves.
+# Reader: the PR's checks list, read by Bex and the session before merging into next.
+# Passes when the body has `Refs #N`, `Part of #N` or `Closes #N`. Bots are exempt:
+# Dependabot, the stats PR (stats/*) and the ship PR (ship/*, which lists Refs itself).
+# Not a required check. Kill criterion: retire it if it fails a legitimate PR twice in
+# 90 days, or if it has not failed once by 2027-03-22 (the PR template is enough).
+name: PR names an issue
+
+on:
+  pull_request:
+    branches: [main, next]
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  issue-link:
+    name: PR names an issue
+    runs-on: ubuntu-latest
+    if: github.actor != 'dependabot[bot]' && !startsWith(github.head_ref, 'stats/') && !startsWith(github.head_ref, 'ship/')
+    steps:
+      - name: Check the PR body
+        env:
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          if printf '%s' "$BODY" | grep -qiE '(refs|part of|closes?|fixes|resolves) #[0-9]+'; then
+            echo "Names an issue: $(printf '%s' "$BODY" | grep -oiE '(refs|part of|closes?|fixes|resolves) #[0-9]+' | head -3 | tr '\n' ' ')"
+          else
+            echo "::error::The PR body names no issue. Add 'Refs #N' (or 'Part of #N') as its first line. docs/workflows/ship-and-close-out.md §2"
+            exit 1
+          fi
