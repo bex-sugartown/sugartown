@@ -69,9 +69,10 @@ Deliverable: the ship and close-out guide, drafted locally at `docs/drafts/455-s
 1. Issue at `In Progress` → branch from `origin/next`.
 2. Code, review trailer, CHANGELOG line, doc moves, all on that branch.
 3. PR into `next`, body `Refs #N` (or `Part of #N` for a phase). No Netlify build.
-4. Required checks green, Visual QA and Chromatic gates cleared → merge into `next` → close the
-   issue with evidence → `Done`.
-5. Two or more issues `Done` → `/st-ship` opens one `next` → `main` PR → 1 deploy → CI green →
+4. Required checks green → merge into `next` → close the issue with evidence → `Done`. Unrelated
+   issues each repeat steps 1 to 4; no parent issue.
+5. Two or more issues `Done` → `/st-ship` runs the banked Chromatic and Visual QA for the batch →
+   one `next` → `main` PR → 1 deploy → CI green →
    `Shipped`, post-ship checks, `main` merged back into `next`.
 6. Session ends naming the checked-out branch and any branch still waiting.
 
