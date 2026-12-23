@@ -47,6 +47,8 @@ Selected adds a solid fill. The element is a `<button type="button">`, or a link
 | `disabled` or `onClick` with `href` | unenforced: both are ignored on a link |
 | `selected` on a link without being the current page | unenforced: a link reports `aria-current` only when `selected` |
 
+`tsc:` rows protect TypeScript callers only. The production callers in `apps/web` are `.jsx` and are not type-checked (#473); checked by `pnpm ds:usage IconButton` on 2026-12-23.
+
 ## Props
 
 <!-- generated:props -->

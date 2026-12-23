@@ -1,4 +1,5 @@
 {
+  "maxTotal": 110,
   "extra": {
     "apps/web/src/components/ConsentBanner.stories.tsx": {
       "count": 2,

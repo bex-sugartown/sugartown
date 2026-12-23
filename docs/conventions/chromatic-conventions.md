@@ -6,11 +6,12 @@ How Sugartown manages Chromatic snapshot budget on the free tier.
 
 ## Budget context
 
-The free Chromatic plan provides ~5,000 Chrome snapshots per billing cycle. At ~450 stories, each full run consumes the entire monthly budget in roughly 11 runs (~1 week of active development). Three levers reduce this:
+The free Chromatic plan provides 5,000 Chrome snapshots per billing cycle, which resets on the 14th. A full build takes 96 (`pnpm validate:snapshots`, 2026-12-23), so the allowance covers about 52 full builds. Four levers keep it there:
 
 1. **TurboSnap** — snapshots only stories affected by the diff
 2. **Skip gate** — skips Chromatic entirely for non-visual commits
 3. **Story discipline** — caps stories per component; excludes docs stories from snapshotting
+4. **Total cap** — `pnpm validate:snapshots` fails the commit when a full build would pass 110 snapshots (`maxTotal` in `apps/storybook/snapshot-allowlist.json`). Remove stories to clear it; do not raise the number (#155)
 
 ---
 
@@ -18,13 +19,15 @@ The free Chromatic plan provides ~5,000 Chrome snapshots per billing cycle. At ~
 
 Enabled by default in `apps/storybook/scripts/chromatic.sh`.
 
-TurboSnap traces the component dependency graph from the git diff. Only stories whose dependency chain includes a changed file are re-snapshotted. A push touching 2 components typically captures 20–40 snapshots instead of 450.
+TurboSnap traces the component dependency graph from the git diff. Only stories whose dependency chain includes a changed file are re-snapshotted. A build where no story is affected captures nothing.
+
+**It needs 10 CI builds on the account first.** Until then every build is a full one and logs "TurboSnap not available for your account". This account passed that on 2026-12-19 (build 144).
 
 **First run on a new branch is always a full run** — TurboSnap needs a baseline. Subsequent runs on the same branch are incremental.
 
 **TurboSnap bail reasons** (shown in the Chromatic dashboard CSV as `TurboSnap Bail Reason`):
 - `package.json changed` — full run; dependency tree may have shifted
-- `storybook config changed` — full run; story registration may have changed
+- `storybook config changed` — full run; story registration may have changed. Any file under `apps/storybook/.storybook/` counts, except `stories/`, which `chromatic.sh` passes as `--untraced` because none of its docs stories is snapshotted (#155)
 - `no git history` — full run; baseline unavailable
 
 When TurboSnap bails, a full run is correct behaviour — don't fight it.
@@ -56,6 +59,8 @@ The `scripts/chromatic.sh` runner diffs the changed files before invoking Chroma
 | `.claude/**` | Claude Code session files |
 | `apps/web/src/generated/**` | CI-produced stats files |
 | `apps/web/scripts/**` | Build/validate scripts |
+| `apps/storybook/.storybook/stories/**` | Docs-only stories; `validate:snapshots` fails if one is snapshotted |
+| `apps/storybook/.storybook/storybook.lock` | Storybook's own record of CLI commands; renders nothing (#468) |
 | `*.md` | Any markdown file |
 
 **Then the story import trace (#353):** a changed script file (`.js`, `.jsx`, `.ts`, `.tsx`) left after the path filter is visual only if a story imports it, directly or through what it imports (`apps/storybook/scripts/story-reach.mjs`). A page component such as `GovernancePage.jsx` or `App.jsx` is skipped this way, and so is a file in `apps/web/src/lib/` that no story reaches (`filterModel.js`). A `lib/` helper a component renders through (`routes.js`, `formatDate.js`) runs VRT (#367). If the trace fails, every changed file counts as visual.
@@ -179,11 +184,11 @@ Chromatic VRT was not re-run to confirm these reductions produce clean diffs (cr
 
 ---
 
-## Push cadence
+## Run cadence
 
-Chromatic runs once per `git push` to `main`. The EOD-only push convention (established in session rules) is the single most effective budget lever — 3 pushes/day at 450 snapshots each burns the monthly budget in 4 days.
+Chromatic runs once per ship, on the ship pull request into `main` (#455, #461). Pull requests into `next` and the push to `main` skip it.
 
-**Rule:** hold all commits locally during the day. One push at EOD. Chromatic runs once.
+**Pause switch:** the repository variable `CHROMATIC_PAUSED=true` stops every build, in CI and locally (#463).
 
 ---
 
