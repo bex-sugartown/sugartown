@@ -19,6 +19,7 @@
 #                        treats any change in its config folder as a reason for a full build, so
 #                        run_vrt also passes this folder as --untraced for mixed batches.
 #                        validate:snapshots fails if a story there is ever snapshotted.
+#   apps/storybook/.storybook/storybook.lock  Storybook's record of CLI commands run (#468)
 #
 # Then a script file (.js .jsx .ts .tsx) that no story imports, directly or through what it
 # imports, is non-visual too: scripts/story-reach.mjs traces the story import graph (#353).
@@ -106,7 +107,7 @@ if [ -z "$CHANGED" ]; then
 fi
 
 VISUAL=$(printf '%s\n' "$CHANGED" | grep -Ev \
-  '^apps/studio/|^apps/contentful-poc/|^docs/|^\.claude/|^\.github/|^apps/web/src/generated/|^apps/web/scripts/|^apps/storybook/\.storybook/stories/|\.md$')
+  '^apps/studio/|^apps/contentful-poc/|^docs/|^\.claude/|^\.github/|^apps/web/src/generated/|^apps/web/scripts/|^apps/storybook/\.storybook/stories/|^apps/storybook/\.storybook/storybook\.lock$|\.md$')
 
 if [ -n "$VISUAL" ]; then
   # Resolve the script next to this file, so the gate works from any working directory.

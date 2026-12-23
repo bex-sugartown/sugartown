@@ -60,6 +60,7 @@ The `scripts/chromatic.sh` runner diffs the changed files before invoking Chroma
 | `apps/web/src/generated/**` | CI-produced stats files |
 | `apps/web/scripts/**` | Build/validate scripts |
 | `apps/storybook/.storybook/stories/**` | Docs-only stories; `validate:snapshots` fails if one is snapshotted |
+| `apps/storybook/.storybook/storybook.lock` | Storybook's own record of CLI commands; renders nothing (#468) |
 | `*.md` | Any markdown file |
 
 **Then the story import trace (#353):** a changed script file (`.js`, `.jsx`, `.ts`, `.tsx`) left after the path filter is visual only if a story imports it, directly or through what it imports (`apps/storybook/scripts/story-reach.mjs`). A page component such as `GovernancePage.jsx` or `App.jsx` is skipped this way, and so is a file in `apps/web/src/lib/` that no story reaches (`filterModel.js`). A `lib/` helper a component renders through (`routes.js`, `formatDate.js`) runs VRT (#367). If the trace fails, every changed file counts as visual.
