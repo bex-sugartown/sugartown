@@ -123,7 +123,7 @@ The two share eleven prop names with the same meaning. Tile is StatCard plus `me
 | 2 | BuilderCard rebuilds Card's Tools and Tags chip groups in the footer, so the same feature has two implementations | `CardBuilderSection.jsx:196-226`, `Card.tsx:336-372` |
 | 3 | CardListing is a sidebar entry for a layout, not a component | `Card.listing.stories.tsx` |
 | 4 | StatCard, Tile, DS `Metric` and DS `Meter` do one job; the two DS ones are unused. Filed as #476 | the StatCard and Tile table; `pnpm ds:usage Metric` and `Meter`: 0 |
-| 5 | MetadataCard and DS `DescriptionList` both draw label and value rows. Decided 2026-12-23: rename MetadataCard and compose it from DescriptionList (#477) | `MetadataCard.jsx`, `DescriptionList.tsx` |
+| 5 | MetadataCard and DS `DescriptionList` both draw label and value rows. Decided 2026-12-23: rename MetadataCard to `Ledger` and compose it from DescriptionList (#477) | `MetadataCard.jsx`, `DescriptionList.tsx` |
 | 6 | `editorialCard` is a Studio type with no renderer and no content | GROQ: 0 `homepage` documents; no import in `apps/web/src` |
 | 7 | ContentCard's `showFolio` and `suppressEyebrow` are never passed | ContentCard table |
 | 8 | MetadataCard stories pass three props it does not have | `pnpm ds:usage MetadataCard`, stories rows |
