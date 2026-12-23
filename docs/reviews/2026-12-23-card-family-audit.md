@@ -15,7 +15,7 @@ Card has two production callers and renders 19 editor-built cards (14 outside th
 
 ## The family
 
-| Component | Layer | Renders Card? | Production sites | On the site (published content) | Job today | Role under the new direction | Roll-up (proposed 2026-12-23, not decided) |
+| Component | Layer | Renders Card? | Production sites | On the site (published content) | Job today | Role under the new direction | Roll-up (adopted into #472 by Bex, 2026-12-23) |
 |---|---|---|---|---|---|---|---|
 | Card | DS, `packages/design-system/src/components/Card/` | is it | 2: `ContentCard.jsx`, `CardBuilderSection.jsx` | every archive item and 19 builder cards | Frame plus 31 props of content | **The frame**, with slots | **Keep.** The only DS component in the family |
 | CardListing | Storybook entry only, `Card.listing.stories.tsx` | yes, `variant="listing"` | 0 (stories) | n/a | Shows the listing layout | Not a component. A story of Card's listing layout, or of the pattern that uses it | **Retire the sidebar entry.** Move its cases into the Card story as the `listing` layout, and into ContentCard's story as the list display |
