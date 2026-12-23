@@ -72,6 +72,8 @@ Hover, pressed, selected and focus follow the ST-251 interaction contract (`docs
 | `aria-expanded` without `onClick` | unenforced: documented in the prop comment only |
 | `tone="inverse"` on a `md` chip | unenforced: designed for `size="fluid"` over an image |
 
+`tsc:` rows protect TypeScript callers only. The production callers in `apps/web` are `.jsx` and are not type-checked (#473); checked by `pnpm ds:usage Chip` on 2026-12-23.
+
 ## Props
 
 <!-- generated:props -->

@@ -15,6 +15,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 ### Other
 
 #### Added
+- #471: a 12-row contract-review checklist, built from an audit of Card, CardListing and CardBuilder and run on all five contracts; corrections to three contracts, fixes filed as #472, #473 and #474. (`pnpm validate:contracts`: 5 of 5, 0 findings)
 - #468: Storybook's own record file is tracked, and a change to it alone skips the visual-test job. (`chromatic.sh` dry run: skips)
 - #155: A full visual-test build can no longer grow past 110 snapshots, and editing a docs-only Storybook page no longer triggers one. (`pnpm validate:snapshots`: 96 today)
 - #457: a PR into `next` or `main` whose body names no issue (`Refs #N`, `Part of #N`) gets a red, non-required `PR names an issue` check; bot, stats and ship PRs are exempt.
