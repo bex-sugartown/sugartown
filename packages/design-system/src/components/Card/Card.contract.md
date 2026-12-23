@@ -2,7 +2,7 @@
 
 Contract format: `docs/briefs/design-system/ds-backbone-prd.md` §4. Props and Call sites are generated: run `pnpm validate:contracts -- --write Card`, never edit them by hand.
 
-Last verified: 2026-12-21
+Last verified: 2026-12-23 (contract-review checklist, #471)
 
 ## Meaning
 
@@ -18,18 +18,24 @@ Card is the content surface that summarises one item with a title, optional meta
 ## Not for
 
 - A label or a count: use Chip.
+- The metadata panel on a detail page: `apps/web/src/components/MetadataCard.jsx` does that job and does not render Card. The `metadata` variant overlaps it and no production code uses it; #472 decides which stays.
 - Several links inside one card standing for the card: the card has one link, the whole-card `href`; other links are tags or footer links.
 
 ## Variants
 
 | Variant | Job |
 |---|---|
-| `default`, `elevated` | Card with a shadow; `elevated` is the canonical name |
+| `default` | Card with a shadow; draws the hero thumbnail when `thumbnailUrl` is set |
+| `elevated` | The same card without the hero thumbnail: `Card.tsx` draws it only for `default`. Its JSDoc calls it the canonical name for `default`; #472 settles it |
 | `listing` | Compact row layout; a thumbnail puts the image beside the text |
 | `metadata` | Structured field grid |
 | `accent` | 3px brand rule at the left and a tinted header |
 
 Modifiers: `density="compact"` reduces padding and type; `accentColor` sets the colorway; `showFolio` moves the eyebrow and status into a strip above the header.
+
+Ways around the API: `children` (custom body content), `footerChildren` (custom footer content, used by `CardBuilderSection`), `thumbnailClassName` and `thumbnailStyle` (overlay and hotspot treatments on the thumbnail), `className` (layout from the parent grid).
+
+Production uses `default` and `listing` only; `elevated`, `metadata` and `accent` appear in stories alone (`pnpm ds:usage Card`, 2026-12-23).
 
 ## States
 
@@ -42,8 +48,9 @@ Modifiers: `density="compact"` reduces padding and type; `accentColor` sets the 
 
 | Combination | Enforced by |
 |---|---|
-| `status` and `evolution` on one card | unenforced: both render, and the design allows one |
-| `categoryPosition` | unenforced: deprecated, has no effect |
+| `status` and `evolution` on one card | unenforced: `evolution` renders and `status` is dropped without a warning |
+| `categoryPosition="after"` | unenforced: the JSDoc says deprecated with no effect, but `'after'` still moves the category below the title. No content sets it (#472) |
+| `aiTool` | unenforced: deprecated, use `tools[]` |
 | `thumbnailUrl` with `elevated`, `metadata` or `accent` | unenforced: the image is drawn only for `default` and `listing`, so `elevated` (the canonical name for `default`) shows none |
 | A wrapping link around a Card | unenforced: breaks the single whole-card link |
 
@@ -93,5 +100,6 @@ Modifiers: `density="compact"` reduces padding and type; `accentColor` sets the 
 
 ## Sources
 
-- Component notes: `packages/design-system/src/components/Card/README.md`.
+- Component notes: `packages/design-system/src/components/Card/README.md`. Stale on the web adapter, the variant list and MetadataCard; corrected by #472.
+- Audit: `docs/reviews/2026-12-23-contract-audit.md`.
 - Open work touching Card: #69 (MetadataCard density) and #40 (card image from hero). Neither changes a prop on this contract today; if one does, update this file in the same change.
