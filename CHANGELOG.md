@@ -15,6 +15,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 ### Other
 
 #### Added
+- #155: A full visual-test build can no longer grow past 110 snapshots, and editing a docs-only Storybook page no longer triggers one. (`pnpm validate:snapshots`: 96 today)
 - #457: a PR into `next` or `main` whose body names no issue (`Refs #N`, `Part of #N`) gets a red, non-required `PR names an issue` check; bot, stats and ship PRs are exempt.
 - #148: the design-system docs research is in `docs/briefs/ds-docs-research/` (guardrails audit, leaders on governance, and a keep/merge/drop table for the nine SUG-204 usage-doc candidates). (docs-only, no site change)
 - #437: a ten-line DS change brief (`docs/conventions/ds-change-brief.md`) that Bex pastes to direct component work, linked from `/st-new-epic`; it names `ds:usage`, the contract path and the evidence expected.

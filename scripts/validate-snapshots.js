@@ -10,6 +10,10 @@
 //      that docs-only folder and leaves it untraced, so a snapshot there would never be compared;
 //   5. the total passes maxTotal in the allowlist (#155). Cut stories to clear it. The number is
 //      not raised to fit a breach (CLAUDE.md §Building a mechanism, rule 2).
+//   6. a story file sets chromatic modes, or more than one viewport: each costs a snapshot of its
+//      own, which the total above would not see;
+//   7. a file outside that docs-only folder imports from it: chromatic.sh ignores changes there, so
+//      a change to the imported file would never be checked.
 // The default itself is checked too: preview.ts must still set disableSnapshot: true.
 //
 // Usage: pnpm validate:snapshots   (exit 1 on any failure)
@@ -51,6 +55,16 @@ for (const file of files) {
   const hits = [...src.matchAll(OPT_IN)].map((m) => m.index);
   optIns += hits.length;
 
+  if (/\bmodes\s*:/.test(src)) {
+    failures.push(`${file}: sets chromatic modes, and each mode costs its own snapshot. Show the cases together in the Snapshot (Chromatic) story`);
+  }
+  for (const [, list] of src.matchAll(/\bviewports\s*:\s*(\[[^\]]*\]|[^\s,}]+)/g)) {
+    const entries = list.startsWith('[') ? list.slice(1, -1).split(',').filter((e) => e.trim() && !e.includes('...')).length : 0;
+    if (entries !== 1 || list.includes('...')) {
+      failures.push(`${file}: chromatic viewports must be a literal list of one width, because each width costs its own snapshot`);
+    }
+  }
+
   if (hits.some((i) => i < firstStory)) {
     failures.push(`${file}: disableSnapshot: false before the first story turns on every story in the file; set it on one story instead`);
     continue;
@@ -70,6 +84,17 @@ for (const file of files) {
 
 for (const f of [...Object.keys(extra), ...Object.keys(none)]) {
   if (!files.includes(f)) failures.push(`snapshot-allowlist.json names ${f}, which is not a tracked story file; remove it`);
+}
+
+const scripts = execSync("git ls-files '*.js' '*.jsx' '*.ts' '*.tsx' '*.mjs' '*.mdx'", { cwd: root, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 })
+  .split('\n').filter((f) => f && !f.startsWith(DOCS_STORIES) && fs.existsSync(path.join(root, f)));
+for (const file of scripts) {
+  const src = fs.readFileSync(path.join(root, file), 'utf8');
+  for (const [, spec] of src.matchAll(/(?:\bfrom|\bimport|\brequire)\s*\(?\s*['"](\.[^'"]*)['"]/g)) {
+    if (path.posix.join(path.posix.dirname(file), spec).startsWith(DOCS_STORIES)) {
+      failures.push(`${file}: imports ${spec} from ${DOCS_STORIES}, where chromatic.sh ignores changes. Move the shared file out of that folder`);
+    }
+  }
 }
 
 if (!Number.isInteger(maxTotal)) {
