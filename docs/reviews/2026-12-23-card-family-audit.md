@@ -182,3 +182,37 @@ Published content naming it (GROQ, 2026-12-23):
 *[_type=="homepage"]{_id, "n": length(cards)}
 count(*[_type=="article"])  // and caseStudy, node, project, releaseNote
 ```
+
+## Proposed DS rule updates (draft; finalise at #472 close-out)
+
+**Status: proposal only. No rule file has been edited.** Each change goes through the Instruction & Rule File Write Gate (exact diff, Bex approves) when #472 closes, rewritten with what implementing #472 taught. Applies to audits and to the first production use of a new component or pattern.
+
+### The questions to answer before building or auditing a component or pattern
+
+| # | Question | Fails when | What the Card family showed |
+|---|---|---|---|
+| 1 | **Does it exist already?** Search all five layers and every Storybook category, including components with 0 production sites | a second component does the same job | StatCard, Tile, `Metric` and `Meter` all draw a number with a label; two of them have 0 sites |
+| 2 | **Can it roll into an existing one?** Through a prop, a slot or a source adapter, not a fork | a pattern re-implements another pattern's render path | BuilderCard re-renders Card's chip groups in its footer; it can feed ContentCard instead |
+| 3 | **Is it a primitive, a composite pattern, or an adapter?** Primitive: owns markup and look, has no content knowledge. Pattern: composes primitives into slots for one kind of content. Adapter: maps a data source to a pattern's model, renders nothing of its own | a primitive holds content props, or a pattern owns CSS a primitive should | Card (a primitive) carries `status`, `tools`, `kpiLink` and `nextStep`, which are pattern content |
+| 4 | **What are its slots, and what fills them?** Name each slot (media, folio, header, main, footer) and list the components available to fill it (Chip, Citation, Media, DescriptionList and so on) | a feature is a dedicated prop when a slot plus an existing component would do it | Tools and Tags chips are a Card prop and also rebuilt in a slot |
+| 5 | **Is the name semantic?** Named for what it does, not for one content type, one implementation or its container | the name holds a content type (`BuilderCard`), a layout (`CardListing`), or a shape word for something that is not that shape (`MetadataCard` is rows, not a card) | MetadataCard becomes `Ledger`; `editorialCard` was named for one use and outlived it |
+| 6 | **Does the name clash?** Check component names, props, tokens and the design language's own vocabulary | one word means two things | `Ledger` clashed with the "Ledger Tradition" and a `DescriptionList` prop, which is why that became Athenaeum |
+| 7 | **How much of it is used?** Count call sites per prop (`pnpm ds:usage`) and content per feature (GROQ). Record children and slot use by reading call sites, since `ds:usage` lists attributes only | a prop or variant has 0 uses and no issue planning one | 9 of Card's 31 props, and 3 of its 5 variants, have no production use |
+| 8 | **Is it a Storybook entry or a component?** A layout or variant is a case inside its component's story, not a sidebar entry | a sidebar entry has no component file behind it | CardListing |
+| 9 | **Does a schema still feed it?** Every Studio type has a renderer and content, or is deleted | a schema type renders nothing | `editorialCard` |
+| 10 | **Will the pattern grow back into the thing it replaced?** Set a prop ceiling when a roll-up moves features into a pattern | the pattern ends with as many props as the primitive had | the #472 guard: ContentCard ends with fewer props than Card's 31 |
+
+### Where each change would land
+
+| Rule file | Section | Proposed change |
+|---|---|---|
+| `.claude/rules/react.md` | §Component choice gate | Add questions 3, 4 and 5 to the candidate table: the layer (primitive, pattern or adapter), the slots with what fills them, and whether the name is semantic. Add "source adapter" to the 80% rule, next to "extend via props" |
+| `.claude/rules/react.md` | §DS change protocol | Add question 10 (the prop ceiling on a roll-up), and require the per-prop usage count from question 7 in the target API |
+| `CLAUDE.md` | §Atomic Reuse Gate | Point layer 1 at the Storybook categories too, so components with 0 sites (Metric, Meter) are found (question 1) |
+| `docs/conventions/contract-review.md` | Checklist | Add rows for questions 3, 6, 8 and 9. Rows 3, 7, 8 and 11 already cover parts of 7, 5, 4 and 1 |
+| `docs/conventions/component-registry.md` | Columns | Add a layer column (primitive, pattern or adapter) and a family column, so roll-ups can be read from the registry |
+| `.claude/rules/storybook.md` | §The variant test | State question 8 there: a layout is a case in its component's story |
+| memory `feedback_semantic_component_names` | | Extend it with question 6 (check the design language's own words for clashes) |
+
+To confirm at #472 close-out: whether these hold once ContentCard has adapters, which rows the work showed were wrong or missing, and whether question 10 can be a check rather than a sentence.
+
