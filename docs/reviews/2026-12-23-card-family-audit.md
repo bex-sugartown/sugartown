@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-23. **Issue:** #471. **Follows:** `docs/reviews/2026-12-23-contract-audit.md`, which audited Card's contract alone.
 
-Card has two production callers and renders 22 editor-built cards plus every archive listing, yet it carries 31 props, 9 of which no production code passes. Around it sit seven related components and one dead Studio type. The direction set by Bex on 2026-12-23: **Card is the basic frame, with slots (media, header, main, footer) that other data and components fill. MetadataCard is the one spinoff that stays its own component, renamed away from "card" to a name that says it is a way to express data. Every other spinoff is an implementation-specific pattern: the same frame with different things slotted in (chips, citations, stats).**
+Card has two production callers and renders 19 editor-built cards (14 outside the test page `ds-section-showcase`) plus every archive listing, yet it carries 31 props, 9 of which no production code passes. Around it sit seven related components and one dead Studio type. The direction set by Bex on 2026-12-23: **Card is the basic frame, with slots (media, header, main, footer) that other data and components fill. MetadataCard is the one spinoff that stays its own component, renamed away from "card" to a name that says it is a way to express data. Every other spinoff is an implementation-specific pattern: the same frame with different things slotted in (chips, citations, stats).**
 
 ## How the counts were taken
 
@@ -20,7 +20,7 @@ Card has two production callers and renders 22 editor-built cards plus every arc
 | Card | DS, `packages/design-system/src/components/Card/` | is it | 2: `ContentCard.jsx`, `CardBuilderSection.jsx` | every archive item and 19 builder cards | Frame plus 31 props of content | **The frame**, with slots |
 | CardListing | Storybook entry only, `Card.listing.stories.tsx` | yes, `variant="listing"` | 0 (stories) | n/a | Shows the listing layout | Not a component. A story of Card's listing layout, or of the pattern that uses it |
 | ContentCard | app, `apps/web/src/components/ContentCard.jsx` | yes | 4 in `ArchivePage.jsx`, `SiteGraphPage.jsx` | 7 archive pages (including 19 articles, 53 nodes, 8 case studies, 25 release notes) and the site graph | Maps a Sanity content item to Card: status, chips, date, hero | **Pattern**: content-item card |
-| CardBuilderSection, with its inner BuilderCard | app, `apps/web/src/components/CardBuilderSection.jsx` | `grid` and `list` render Card; `tile` renders StatCard | 1 in `PageSections.jsx` | 6 sections, 22 cards, on 4 pages (`platform`, `home`, `services`, `ds-section-showcase`) | Editor-built cards: Portable Text body, citations, image overlay, chips in the footer | **Pattern**: editorial card (grid, list) plus a stat grid (tile) |
+| CardBuilderSection, with its inner BuilderCard | app, `apps/web/src/components/CardBuilderSection.jsx` | `grid` and `list` render Card; `tile` renders StatCard | 1 in `PageSections.jsx` | 6 sections, 22 cards, on 4 pages (`platform`, `home`, `services`, and the test page `ds-section-showcase` with 5 of them) | Editor-built cards: Portable Text body, citations, image overlay, chips in the footer | **Pattern**: editorial card (grid, list) plus a stat grid (tile) |
 | MetadataCard | app, `apps/web/src/components/MetadataCard.jsx` | no, own CSS module | 5, one per detail page type | 112 detail pages (19 articles, 8 case studies, 53 nodes, 7 projects, 25 release notes) | Label and value rows for a document's metadata | **Its own component, renamed** (no "card") |
 | StatCard | app, `apps/web/src/components/StatCard.jsx` | no | 29 in 7 files | 11 stat sections with 40 stats, 1 builder tile section with 3, and the platform pages | A number with a label | **Pattern**, but it duplicates Tile and the DS `Metric` (see below) |
 | Tile | web DS, `apps/web/src/design-system/components/tile/Tile.jsx` | no | 8 in `TrustReportSection.jsx`, `DesignSystemPage.jsx` | trust report and the design-system page | A number or title with a label, a bar and a legend | Duplicate of StatCard; its import says "pending Meter migration" |
@@ -122,12 +122,12 @@ The two share eleven prop names with the same meaning. Tile is StatCard plus `me
 | 1 | Card holds pattern content (status, chips, date, project, metadata, KPI) that belongs to its callers; 9 of 31 props are passed by no production site | the Card props table above |
 | 2 | BuilderCard rebuilds Card's Tools and Tags chip groups in the footer, so the same feature has two implementations | `CardBuilderSection.jsx:196-226`, `Card.tsx:336-372` |
 | 3 | CardListing is a sidebar entry for a layout, not a component | `Card.listing.stories.tsx` |
-| 4 | StatCard, Tile, DS `Metric` and DS `Meter` do one job; the two DS ones are unused | the StatCard and Tile table; `pnpm ds:usage Metric` and `Meter`: 0 |
-| 5 | MetadataCard and DS `DescriptionList` both draw label and value rows | `MetadataCard.jsx`, `DescriptionList.tsx` |
+| 4 | StatCard, Tile, DS `Metric` and DS `Meter` do one job; the two DS ones are unused. Filed as #476 | the StatCard and Tile table; `pnpm ds:usage Metric` and `Meter`: 0 |
+| 5 | MetadataCard and DS `DescriptionList` both draw label and value rows. Decided 2026-12-23: rename MetadataCard and compose it from DescriptionList (#477) | `MetadataCard.jsx`, `DescriptionList.tsx` |
 | 6 | `editorialCard` is a Studio type with no renderer and no content | GROQ: 0 `homepage` documents; no import in `apps/web/src` |
 | 7 | ContentCard's `showFolio` and `suppressEyebrow` are never passed | ContentCard table |
 | 8 | MetadataCard stories pass three props it does not have | `pnpm ds:usage MetadataCard`, stories rows |
-| 9 | `ds-section-showcase` is a published page carrying 5 of the 22 builder cards and one stat section; check whether it is meant to be public before counting it as real use | GROQ, `builder` and `statSections` |
+| 9 | `ds-section-showcase` is a test page (Bex, 2026-12-23) but published; it carries 5 of the 22 builder cards and one stat section. Real use is 17 builder cards on 3 pages and 10 stat sections with 36 stats. Unpublishing it is Bex's action in Studio | GROQ, `builder` and `statSections` |
 
 ## Queries
 
