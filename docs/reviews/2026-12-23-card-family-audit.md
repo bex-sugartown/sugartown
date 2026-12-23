@@ -1,0 +1,149 @@
+# Card family audit: every spinoff, and how much of each is used on the site
+
+**Date:** 2026-12-23. **Issue:** #471. **Follows:** `docs/reviews/2026-12-23-contract-audit.md`, which audited Card's contract alone.
+
+Card has two production callers and renders 22 editor-built cards plus every archive listing, yet it carries 31 props, 9 of which no production code passes. Around it sit seven related components and one dead Studio type. The direction set by Bex on 2026-12-23: **Card is the basic frame, with slots (media, header, main, footer) that other data and components fill. MetadataCard is the one spinoff that stays its own component, renamed away from "card" to a name that says it is a way to express data. Every other spinoff is an implementation-specific pattern: the same frame with different things slotted in (chips, citations, stats).**
+
+## How the counts were taken
+
+| Count | Command or query |
+|---|---|
+| Production call sites and the props each passes | `pnpm ds:usage <Name>`, excluding `*.stories.*`, `*.typetest.*`, `*Docs.jsx`, `pages/dev/`, `apps/contentful-poc` and `zArchive/`. `ds:usage` lists attributes only; `children` was read from the call sites |
+| Content that uses a feature | GROQ on the production dataset, published perspective, 2026-12-23 (queries at the end) |
+
+"Sites" below means production render sites in code. One site can render many cards: `ContentCard` at `ArchivePage.jsx:505` renders every archive item.
+
+## The family
+
+| Component | Layer | Renders Card? | Production sites | On the site (published content) | Job today | Role under the new direction |
+|---|---|---|---|---|---|---|
+| Card | DS, `packages/design-system/src/components/Card/` | is it | 2: `ContentCard.jsx`, `CardBuilderSection.jsx` | every archive item and 19 builder cards | Frame plus 31 props of content | **The frame**, with slots |
+| CardListing | Storybook entry only, `Card.listing.stories.tsx` | yes, `variant="listing"` | 0 (stories) | n/a | Shows the listing layout | Not a component. A story of Card's listing layout, or of the pattern that uses it |
+| ContentCard | app, `apps/web/src/components/ContentCard.jsx` | yes | 4 in `ArchivePage.jsx`, `SiteGraphPage.jsx` | 7 archive pages (including 19 articles, 53 nodes, 8 case studies, 25 release notes) and the site graph | Maps a Sanity content item to Card: status, chips, date, hero | **Pattern**: content-item card |
+| CardBuilderSection, with its inner BuilderCard | app, `apps/web/src/components/CardBuilderSection.jsx` | `grid` and `list` render Card; `tile` renders StatCard | 1 in `PageSections.jsx` | 6 sections, 22 cards, on 4 pages (`platform`, `home`, `services`, `ds-section-showcase`) | Editor-built cards: Portable Text body, citations, image overlay, chips in the footer | **Pattern**: editorial card (grid, list) plus a stat grid (tile) |
+| MetadataCard | app, `apps/web/src/components/MetadataCard.jsx` | no, own CSS module | 5, one per detail page type | 112 detail pages (19 articles, 8 case studies, 53 nodes, 7 projects, 25 release notes) | Label and value rows for a document's metadata | **Its own component, renamed** (no "card") |
+| StatCard | app, `apps/web/src/components/StatCard.jsx` | no | 29 in 7 files | 11 stat sections with 40 stats, 1 builder tile section with 3, and the platform pages | A number with a label | **Pattern**, but it duplicates Tile and the DS `Metric` (see below) |
+| Tile | web DS, `apps/web/src/design-system/components/tile/Tile.jsx` | no | 8 in `TrustReportSection.jsx`, `DesignSystemPage.jsx` | trust report and the design-system page | A number or title with a label, a bar and a legend | Duplicate of StatCard; its import says "pending Meter migration" |
+| editorialCard | Studio object, `apps/studio/schemas/objects/editorialCard.ts` | no renderer in `apps/web` | 0 | `homepage` documents using it: 0 | Superseded by `cardBuilderItem` (its own doc comment says so) | **Remove** the schema type |
+
+Not in the family but doing the same jobs: DS `Metric` (0 production sites) and DS `Meter` (0) overlap StatCard and Tile; DS `DescriptionList` (1 site) does MetadataCard's job of label and value rows.
+
+## Card's anatomy, and who fills each slot today
+
+| Slot | What Card draws there today | Filled in production by |
+|---|---|---|
+| Media | Hero thumbnail (`default`), side rail (`listing`), `thumbnailLabel`, overlay via `thumbnailClassName` and `thumbnailStyle` | ContentCard (hero image, off on both archives that set `cardOptions`), BuilderCard (6 of 22 cards, all with an overlay) |
+| Folio | Strip above the header: eyebrow and status badge (`showFolio`) | ContentCard (on by default) |
+| Header | Eyebrow, category link, status or evolution badge, title (the whole-card link) | ContentCard (all), BuilderCard (eyebrow 22 of 22, link 10 of 22) |
+| Main | Excerpt, project line, metadata grid, Tools and Tags chip groups, `children` | ContentCard (excerpt, chips), BuilderCard (Portable Text body as `children`, 22 of 22; subtitle as excerpt, 2 of 22) |
+| Footer | Date, next step, AI tool, KPI link, category in folio mode, `footerChildren` | ContentCard (date), BuilderCard (Tools and Tags chips rebuilt here, citations 5 of 22) |
+
+## Card props: how many are used on the site
+
+| Prop | Slot | Sites passing it (of 2) | Content using it | Belongs to |
+|---|---|---|---|---|
+| `title` | header | 2 | every card | frame |
+| `href` | header | 2 | builder: 10 of 22 cards | frame |
+| `eyebrow` | header | 2 | builder: 22 of 22 | frame |
+| `variant` | layout | 2 | `default` and `listing` only; `elevated`, `metadata`, `accent`: 0 | frame (`default`, `listing`) |
+| `thumbnailUrl`, `thumbnailAlt` | media | 2 | builder: 6 of 22; archives: `showHeroImage: false` on both that set it | frame |
+| `excerpt` | main | 2 | builder: 2 of 22 | frame |
+| `children` | main | 1 (BuilderCard) | builder: 22 of 22 | frame slot |
+| `footerChildren` | footer | 1 (BuilderCard) | builder: chips 15 of 22, citations 5 of 22 | frame slot |
+| `thumbnailLabel` | media | 1 | AI image label | frame |
+| `thumbnailClassName`, `thumbnailStyle` | media | 1 | builder overlays: 6 of 22 | frame slot |
+| `density` | layout | 1 | archives: `compact: false` on both that set it | frame |
+| `showFolio` | folio | 1 | ContentCard default `true` | frame slot |
+| `category` | header | 1 | archive items | pattern (ContentCard) |
+| `categoryPosition` | header | 1 | `'after'`: 0 | remove |
+| `status` | header | 1 | archive items | pattern (ContentCard) |
+| `evolution` | header | 1 | nodes | pattern (ContentCard) |
+| `tags`, `tools` | main | 1 (ContentCard) | archive items; BuilderCard rebuilds both in the footer instead | pattern |
+| `date`, `dateLabel` | footer | 1 | archive items | pattern (ContentCard) |
+| `toolsLabel`, `tagsLabel` | main | 0 | n/a | remove, or pattern |
+| `project` | main | 0 | n/a | remove |
+| `metadata` | main | 0 | n/a | remove (MetadataCard's job) |
+| `nextStep` | footer | 0 | n/a | remove |
+| `aiTool` | footer | 0 (deprecated) | n/a | remove |
+| `kpiLink` | footer | 0 | n/a | remove |
+| `accentColor` | frame | 0 | n/a | remove, or frame |
+| `className` | frame | 0 | n/a | frame |
+
+Count: 31 props; 9 passed by no production site (`toolsLabel`, `tagsLabel`, `project`, `metadata`, `nextStep`, `aiTool`, `kpiLink`, `accentColor`, `className`), and `categoryPosition` passed but never set to `'after'`.
+
+## Spinoff props: how many are used on the site
+
+### ContentCard (4 sites)
+
+| Prop | Sites | | Prop | Sites |
+|---|---|---|---|---|
+| `item` | 4 | | `variant` | 1 |
+| `showExcerpt` | 4 | | `categoryPosition` | 1 |
+| `showHeroImage` | 4 | | `draftIds` | 1 |
+| `density` | 3 | | `dateField`, `dateLabel` | 1 |
+| `docType` | 2 | | `imageOverride` | 1 |
+| `suppressStatus` | 2 | | `showFolio`, `suppressEyebrow` | **0** |
+
+### MetadataCard (5 sites, one per detail page type)
+
+| Prop | Sites | Prop | Sites |
+|---|---|---|---|
+| `status`, `categories`, `tags`, `tools` | 4 | `version` (release notes) | 1 |
+| `authors`, `contentType`, `contentTypeHref`, `publishedAt`, `draftBadge` | 4 | `projectId` (projects) | 1 |
+| `readingTime`, `inlineTerms`, `projects` | 3 | `client`, `employer`, `contractType`, `industry`, `companySize`, `region`, `role`, `dateRange` (case studies) | 1 each |
+
+All 22 declared props are used. Its stories pass `aiTool`, `priority` and `kpis`, which MetadataCard does not declare, so they are dropped without a warning.
+
+### StatCard (29 sites) and Tile (8 sites)
+
+| Prop | StatCard | Tile |
+|---|---|---|
+| `label` | 29 | 8 |
+| `value` (Tile also takes `title`) | 29 | 5 (+3 `title`) |
+| `href` | 17 | 4 |
+| `sub` | 12 | 3 |
+| `body` | 6 | 1 |
+| `titleSize` | 6 | 3 |
+| `unit` | 2 | 2 |
+| `labelColor` | 1 | 3 |
+| `bodyClamp` | 1 | 0 |
+| `foot` | 1 | n/a |
+| `chip` | 0 | 0 |
+| `loading` | 0 | 2 |
+| `meta`, `bar`, `legend` | n/a | 3, 2, 2 |
+| `extraLegend`, `size`, `className` | n/a | 0 |
+
+The two share eleven prop names with the same meaning. Tile is StatCard plus `meta`, `bar` and `legend`.
+
+## Findings
+
+| # | Finding | Evidence |
+|---|---|---|
+| 1 | Card holds pattern content (status, chips, date, project, metadata, KPI) that belongs to its callers; 9 of 31 props are passed by no production site | the Card props table above |
+| 2 | BuilderCard rebuilds Card's Tools and Tags chip groups in the footer, so the same feature has two implementations | `CardBuilderSection.jsx:196-226`, `Card.tsx:336-372` |
+| 3 | CardListing is a sidebar entry for a layout, not a component | `Card.listing.stories.tsx` |
+| 4 | StatCard, Tile, DS `Metric` and DS `Meter` do one job; the two DS ones are unused | the StatCard and Tile table; `pnpm ds:usage Metric` and `Meter`: 0 |
+| 5 | MetadataCard and DS `DescriptionList` both draw label and value rows | `MetadataCard.jsx`, `DescriptionList.tsx` |
+| 6 | `editorialCard` is a Studio type with no renderer and no content | GROQ: 0 `homepage` documents; no import in `apps/web/src` |
+| 7 | ContentCard's `showFolio` and `suppressEyebrow` are never passed | ContentCard table |
+| 8 | MetadataCard stories pass three props it does not have | `pnpm ds:usage MetadataCard`, stories rows |
+| 9 | `ds-section-showcase` is a published page carrying 5 of the 22 builder cards and one stat section; check whether it is meant to be public before counting it as real use | GROQ, `builder` and `statSections` |
+
+## Queries
+
+```groq
+// builder cards and their features
+*[defined(sections) && "cardBuilderSection" in sections[]._type]{_type, "slug": slug.current,
+  "s": sections[_type=="cardBuilderSection"]{layout, "c": cards[]{"image": defined(image.asset),
+  overlay, "eyebrow": defined(eyebrow), "subtitle": defined(subtitle), "body": defined(body),
+  "cit": length(citations), "tools": length(tools), "tags": length(tags), "link": defined(titleLink),
+  "cp": categoryPosition}}}
+// stat sections
+*[defined(sections) && "cardSection" in sections[]._type]{_type, "slug": slug.current,
+  "items": sections[_type=="cardSection"]{"n": length(items)}}
+// archive card options
+*[_type=="archivePage"]{"slug": slug.current, displayStyle, cardOptions}
+// editorialCard host, and detail pages per type
+*[_type=="homepage"]{_id, "n": length(cards)}
+count(*[_type=="article"])  // and caseStudy, node, project, releaseNote
+```
