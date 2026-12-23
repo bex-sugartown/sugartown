@@ -976,6 +976,35 @@ const PROBES = [
   },
 
   {
+    gate: 'validate:snapshots',
+    why: 'a snapshot total over the cap must be caught (#155)',
+    run: () =>
+      gateProbe({
+        cmd: 'node',
+        args: ['scripts/validate-snapshots.js'],
+        success: 'caught the total over the cap',
+        breakIt: () =>
+          mutateFile('apps/storybook/snapshot-allowlist.json', (src) => src.replace(/"maxTotal": \d+/, '"maxTotal": 1')),
+      }),
+  },
+
+  {
+    gate: 'validate:snapshots',
+    why: 'a snapshotted story in the docs-only folder must be caught: chromatic.sh never builds for it (#155)',
+    run: () =>
+      gateProbe({
+        cmd: 'node',
+        args: ['scripts/validate-snapshots.js'],
+        success: 'caught the snapshotted docs story',
+        breakIt: () =>
+          mutateFile(
+            'apps/storybook/.storybook/stories/Welcome.stories.tsx',
+            (src) => `${src}\nexport const LivenessProbe = { parameters: { chromatic: { disableSnapshot: false } } }\n`
+          ),
+      }),
+  },
+
+  {
     gate: 'validate:story-titles',
     why: 'a story titled outside the six sidebar categories must be caught (#420)',
     run: () =>
