@@ -21,8 +21,8 @@ Card has two production callers and renders 19 editor-built cards (14 outside th
 | CardListing | Storybook entry only, `Card.listing.stories.tsx` | yes, `variant="listing"` | 0 (stories) | n/a | Shows the listing layout | Not a component. A story of Card's listing layout, or of the pattern that uses it |
 | ContentCard | app, `apps/web/src/components/ContentCard.jsx` | yes | 4 in `ArchivePage.jsx`, `SiteGraphPage.jsx` | 7 archive pages (including 19 articles, 53 nodes, 8 case studies, 25 release notes) and the site graph | Maps a Sanity content item to Card: status, chips, date, hero | **Pattern**: content-item card |
 | CardBuilderSection, with its inner BuilderCard | app, `apps/web/src/components/CardBuilderSection.jsx` | `grid` and `list` render Card; `tile` renders StatCard | 1 in `PageSections.jsx` | 6 sections, 22 cards, on 4 pages (`platform`, `home`, `services`, and the test page `ds-section-showcase` with 5 of them) | Editor-built cards: Portable Text body, citations, image overlay, chips in the footer | **Pattern**: editorial card (grid, list) plus a stat grid (tile) |
-| MetadataCard | app, `apps/web/src/components/MetadataCard.jsx` | no, own CSS module | 5, one per detail page type | 112 detail pages (19 articles, 8 case studies, 53 nodes, 7 projects, 25 release notes) | Label and value rows for a document's metadata | **Its own component, renamed** (no "card") |
-| StatCard | app, `apps/web/src/components/StatCard.jsx` | no | 29 in 7 files | 11 stat sections with 40 stats, 1 builder tile section with 3, and the platform pages | A number with a label | **Pattern**, but it duplicates Tile and the DS `Metric` (see below) |
+| MetadataCard | app, `apps/web/src/components/MetadataCard.jsx` | no, own CSS module | 5, one per detail page type | 112 detail pages (19 articles, 8 case studies, 53 nodes, 7 projects, 25 release notes) | Label and value rows for a document's metadata | **Its own component, renamed `Ledger`**, built on `DescriptionList` (#477) |
+| StatCard | app, `apps/web/src/components/StatCard.jsx` | no | 29 in 7 files | 11 stat sections with 40 stats, 1 builder tile section with 3, and the platform pages | A number with a label | **Pattern**, but it duplicates Tile and the DS `Metric`; consolidation is #476 |
 | Tile | web DS, `apps/web/src/design-system/components/tile/Tile.jsx` | no | 8 in `TrustReportSection.jsx`, `DesignSystemPage.jsx` | trust report and the design-system page | A number or title with a label, a bar and a legend | Duplicate of StatCard; its import says "pending Meter migration" |
 | editorialCard | Studio object, `apps/studio/schemas/objects/editorialCard.ts` | no renderer in `apps/web` | 0 | `homepage` documents using it: 0 | Superseded by `cardBuilderItem` (its own doc comment says so) | **Remove** the schema type |
 
@@ -128,6 +128,37 @@ The two share eleven prop names with the same meaning. Tile is StatCard plus `me
 | 7 | ContentCard's `showFolio` and `suppressEyebrow` are never passed | ContentCard table |
 | 8 | MetadataCard stories pass three props it does not have | `pnpm ds:usage MetadataCard`, stories rows |
 | 9 | `ds-section-showcase` is a test page (Bex, 2026-12-23) but published; it carries 5 of the 22 builder cards and one stat section. Real use is 17 builder cards on 3 pages and 10 stat sections with 36 stats. Unpublishing it is Bex's action in Studio | GROQ, `builder` and `statSections` |
+
+## Decisions and renames (2026-12-23)
+
+| Decision | Made by | Tracked in |
+|---|---|---|
+| Card becomes a frame with slots; content props move out to ContentCard and BuilderCard | Bex | #472 (retitled "Card: make it a slotted frame, and move content props out to its patterns") |
+| MetadataCard is renamed **`Ledger`**, chosen from ledger, grid, matrix, chart, index, register, record, metrics and attributes. Grid, Table, Metric and Index were ruled out because components already use those names | Bex | #477 |
+| Ledger is built on DS `DescriptionList` instead of keeping its own rows | Bex | #477 |
+| The visual language **"Ledger Tradition" is renamed "Athenaeum Tradition"** (an athenaeum is a library or reading room, named for the temple of Athena where poets and scholars gathered to read their work). Both renames land in one PR so "Ledger" never names two things at once | Bex | #477 |
+| `DescriptionList`'s `ledger` prop: keep it or rename it, decided inside #477 | open | #477 |
+| StatCard, Tile, Metric and Meter are merged into one component | Bex | #476 |
+| `ds-section-showcase` is a test page; its 5 builder cards and 1 stat section are not real use | Bex | this audit, finding 9 |
+
+### Reach of the Athenaeum rename
+
+`git grep -ic "ledger tradition"` on 2026-12-23: 161 mentions in 45 files.
+
+| Where | Files | Action |
+|---|---|---|
+| `apps/web`, `packages/design-system`, `apps/storybook` | 6, 8, 1 | rename in #477 |
+| `docs/briefs`, `docs/backlog` | 11, 1 | rename in #477 |
+| `docs/conventions/token-naming.md` | 1 | rename in #477, after the rule-file diff gate |
+| memory note `reference_google_fonts.md` | 1 | rename in #477 |
+| `docs/archive`, `docs/shipped`, `CHANGELOG.md` | 10, 6, 1 | keep as written; they record history |
+
+Published content naming it (GROQ, 2026-12-23):
+
+| Document | Action |
+|---|---|
+| Article "Pink Moon & Ledger" (`pink-moon-and-ledger`) | An info callout (`_key` `athenaeumnote01`) announcing the rename sits in its Sanity draft, after the paragraph that names the tradition. Bex publishes it in Studio when #477 ships |
+| Release notes v0.22.0, v0.23.0 | keep as written |
 
 ## Queries
 
