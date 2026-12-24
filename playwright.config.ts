@@ -55,7 +55,8 @@ export default defineConfig({
   webServer: process.env.PLAYWRIGHT_BASE_URL
     ? undefined
     : {
-        command: 'pnpm --filter web build && pnpm --filter web preview -- --port 4173',
+        // CI sets SMOKE_SKIP_BUILD because its Build step already made apps/web/dist (#496).
+        command: `${process.env.SMOKE_SKIP_BUILD ? '' : 'pnpm --filter web build && '}pnpm --filter web preview -- --port 4173`,
         url: baseURL,
         reuseExistingServer: !process.env.CI,
         timeout: 180_000,
