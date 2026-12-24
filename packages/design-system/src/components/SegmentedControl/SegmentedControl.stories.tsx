@@ -25,7 +25,7 @@ const iconControl = (n: number) => ({
 });
 
 const meta: Meta<typeof Controlled> = {
-  title: 'Patterns/SegmentedControl',
+  title: 'Components/SegmentedControl',
   component: Controlled,
   tags: ['autodocs'],
   parameters: { layout: 'centered' },

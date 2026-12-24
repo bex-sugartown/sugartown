@@ -49,7 +49,7 @@ const withFrame = (w = 375, h = 600) =>
 // ─── Meta ─────────────────────────────────────────────────────────────────────
 
 const meta: Meta<typeof Drawer> = {
-  title: 'Patterns/Drawer',
+  title: 'Components/Drawer',
   component: Drawer,
   tags: ['autodocs'],
   argTypes: {
@@ -66,6 +66,12 @@ const meta: Meta<typeof Drawer> = {
 
 export default meta;
 type Story = StoryObj<typeof Drawer>;
+
+/** Default, one open drawer driven by the Controls: try label and open. */
+export const Default: Story = {
+  decorators: [withFrame()],
+  args: { label: 'Drawer', open: true, children: <p style={{ padding: '16px' }}>Panel content</p> },
+};
 
 // ─── Nav Drawer (navigation use case) ────────────────────────────────────────
 
@@ -215,4 +221,4 @@ export const FilterDrawer: Story = {
 };
 
 // #353: the file's one Chromatic snapshot, built from the stories above.
-export const Snapshot = snapshotStory(meta, { NavDrawerOpen, NavDrawerClosed, FilterDrawer })
+export const Snapshot = snapshotStory(meta, { Default, NavDrawerOpen, NavDrawerClosed, FilterDrawer })

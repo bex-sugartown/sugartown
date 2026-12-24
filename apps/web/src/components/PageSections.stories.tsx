@@ -171,6 +171,54 @@ const CARD_BUILDER_SECTION = {
   ],
 };
 
+// A real Sanity CDN asset, so urlFor() resolves.
+const GALLERY_ASSET = { _type: 'reference' as const, _ref: 'image-d25c51b4126def2a72be61213f4fe69a909151fd-6000x4500-jpg' };
+const GALLERY_IMAGES = [
+  { _key: 'img-1', asset: GALLERY_ASSET, alt: 'Platform architecture diagram', caption: 'Token layer overview' },
+  { _key: 'img-2', asset: GALLERY_ASSET, alt: 'Component grid layout', caption: 'Component registry' },
+  { _key: 'img-3', asset: GALLERY_ASSET, alt: 'Design system token map' },
+];
+
+const IMAGE_GALLERY_SECTIONS = [
+  {
+    _type: 'imageGallery',
+    _key: 'ig-1',
+    heading: 'Grid',
+    layout: 'grid',
+    // #208: the linked image opens the lightbox like the others and shows its Read link there.
+    images: GALLERY_IMAGES.map((img, i) => (i === 1 ? { ...img, link: { url: 'https://example.com/post', openInNewTab: true } } : img)),
+  },
+  {
+    _type: 'imageGallery',
+    _key: 'ig-2',
+    heading: 'Carousel',
+    layout: 'carousel',
+    // ST-201: linked peek slides (click advances, no new tab), a credit, and a long caption
+    // exercise controls and caption legibility.
+    images: [
+      { ...GALLERY_IMAGES[0], credit: 'AI-generated illustration' },
+      { ...GALLERY_IMAGES[1], caption: 'A longer caption that wraps onto a second line so the caption bar contrast and clamp are visible over a busy image', link: { url: 'https://example.com/post', openInNewTab: true } },
+      { ...GALLERY_IMAGES[2], caption: 'Linked, same tab', link: { url: '/articles', openInNewTab: false } },
+    ],
+  },
+  { _type: 'imageGallery', _key: 'ig-3', heading: 'Single image', layout: 'grid', images: [GALLERY_IMAGES[0]] },
+];
+
+const CITED_BLOCK_SECTIONS = [
+  { _type: 'citedBlock', _key: 'cb-1', heading: 'Heading and body', body: simpleParagraph },
+  {
+    _type: 'citedBlock',
+    _key: 'cb-2',
+    heading: 'With references',
+    body: simpleParagraph,
+    references: [
+      { _id: 'ref-1', _type: 'article', slug: 'token-driven-design', title: 'Token-Driven Design Systems' },
+      { _id: 'ref-2', _type: 'node', slug: 'content-graph', title: 'The Content Graph Approach' },
+    ],
+  },
+  { _type: 'citedBlock', _key: 'cb-3', body: simpleParagraph },
+];
+
 // ─── Stories — one per named section type ──────────────────────────────────
 
 /** Hero section — full-width duotone treatment with stat rail off, mirrors Regions/Hero Default. */
@@ -249,6 +297,22 @@ export const CardBuilderSectionStory: Story = {
   },
 };
 
+/** Image gallery section: a grid with a linked image, a carousel with credit, links and a long caption, and a single image. */
+export const ImageGallerySection: Story = {
+  args: {
+    sections: IMAGE_GALLERY_SECTIONS,
+    context: 'detail',
+  },
+};
+
+/** Cited block section: heading and body, with references, and body only. */
+export const CitedBlockSection: Story = {
+  args: {
+    sections: CITED_BLOCK_SECTIONS,
+    context: 'detail',
+  },
+};
+
 // ─── Snapshot — one of each section type, for Chromatic VRT ────────────────
 
 export const Snapshot: Story = {
@@ -264,6 +328,8 @@ export const Snapshot: Story = {
       STAT_CARD_SECTION,
       MERMAID_SECTION,
       CARD_BUILDER_SECTION,
+      ...IMAGE_GALLERY_SECTIONS,
+      ...CITED_BLOCK_SECTIONS,
     ],
     context: 'full',
   },

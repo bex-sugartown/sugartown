@@ -8,7 +8,7 @@ import { setPreviewDoc } from '../lib/previewDoc'
  * opens that document in Studio; without one, it opens Studio's home.
  */
 const meta = {
-  title: 'Patterns/PreviewBanner',
+  title: 'Regions/PreviewBanner',
   component: PreviewBanner,
   tags: ['autodocs'],
   parameters: { layout: 'fullscreen' },

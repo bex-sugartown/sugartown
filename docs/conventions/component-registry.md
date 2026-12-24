@@ -67,8 +67,8 @@ exactly (duotone logic is identical); all others are thin `<Link to>` shims.
 | Page | ✅ `packages/ds/Page/` | ✅ `web/design-system/page/` | ✅ Components/Layout/Page | ✅ (token-inherited) | — | Top-level scaffold: header/main/footer slots. Composes Container for content region — does NOT carry maxWidth prop. SUG-149. |
 | AppShell | ✅ `packages/ds/AppShell/` | ✅ `web/design-system/app-shell/` | ✅ Components/Layout/AppShell | ✅ (token-inherited) | — | Full UI shell: header/sidebar/main/footer slots. Sidebar collapses to full-width below 768px. SUG-149. |
 | List / ListItem | ✅ `packages/ds/List/` | ✅ `web/design-system/list/` | ✅ Components/List | ✅ (token-inherited) | — | Semantic `<ul>`/`<ol>`/`<li>` primitives. `as` prop on List accepts `ul`/`ol`. Gap via space-token key. SUG-167. |
-| IndexGroup | ✅ `packages/ds/IndexGroup/` | ✅ `web/design-system/IndexGroup/` | ✅ Components/IndexGroup | ✅ (token-inherited) | — | Groups IndexCell rows under a section header. Used in knowledge graph archive A–Z buckets. SUG-125. |
-| IndexCell | ✅ `packages/ds/IndexCell/` | ✅ `web/design-system/IndexCell/` | ✅ Components/IndexCell | ✅ | — | Single row within an IndexGroup. Link + inline metadata layout. Web adapter adds `<Link to>`. SUG-125. |
+| IndexGroup | ✅ `packages/ds/IndexGroup/` | — (imported from `@sugartown/design-system`) | no story, see Components/IndexCell (Group) | ✅ (token-inherited) | — | Wraps IndexCells in one labelled `role="group"` strip. Used by AlphaFilter and SchemaERD. SUG-125. |
+| IndexCell | ✅ `packages/ds/IndexCell/` | — (imported from `@sugartown/design-system`) | ✅ Components/IndexCell | ✅ | — | One square cell in an index strip: active, selected or inactive. Grouped by IndexGroup. SUG-125. |
 | DescriptionList | ✅ `packages/ds/DescriptionList/` | ✅ `web/design-system/description-list/` | ✅ Components/DescriptionList | ✅ verified (ledger, SUG-162) | — | `<dl>` key/value grid. 1-col (stacked, border dividers) and 2-col (CSS grid) layouts. SUG-148. `ledger` prop (SUG-162): 2-col hairline treatment, full-width last row, <768px collapse. |
 | ErrorMessage | ✅ `packages/ds/ErrorMessage/` | ✅ `web/design-system/error-message/` | ✅ Components/Form/ErrorMessage | ✅ (token-inherited) | — | Inline validation feedback. `role="alert"` + `aria-live="polite"`. Wired via `aria-describedby` in Field. SUG-148. |
 | Field | ✅ `packages/ds/Field/` | ✅ `web/design-system/field/` | ✅ Components/Form/Field | ✅ (token-inherited) | — | Composes Label + control slot + HelperText + ErrorMessage. Owns all a11y wiring: `htmlFor`, `aria-describedby`, `aria-invalid`. SUG-148. |
@@ -96,7 +96,7 @@ exactly (duotone logic is identical); all others are thin `<Link to>` shims.
 | Media | ✅ `packages/ds/Media/` | ✅ `web/design-system/media/` | ✅ Components/Media | ✅ | ✅ `heroSection.media[]` | |
 | MediaLabel | ✅ `packages/ds/MediaLabel/` | — (re-exported from `web/design-system/index.js`) | no story, see Components/Media (WithLabel) and Components/Card (Thumbnail label) | ✅ | ✅ `aiImageFields` (`aiGenerated`, `aiTool`), via the web app | Positions a Chip (`variant="badge" tone="inverse" size="fluid"`) over an image, with width tiers and expandable detail. Text comes from the caller. Renamed from AiLabel (ST-183); AiLabel was never registered (SUG-178 gap). |
 | ScoreRing | ✅ `packages/ds/ScoreRing/` | ✅ `web/design-system/score-ring/` | ✅ Components/ScoreRing | ✅ | — | SUG-100 |
-| SegmentedControl | ✅ `packages/ds/SegmentedControl/` | ✅ `web/design-system/segmented-control/` | ✅ Patterns/SegmentedControl | ✅ | — | SUG-100 |
+| SegmentedControl | ✅ `packages/ds/SegmentedControl/` | ✅ `web/design-system/segmented-control/` | ✅ Components/SegmentedControl | ✅ | — | SUG-100 |
 | Table | ✅ `packages/ds/Table/` | ✅ `web/design-system/table/` | ✅ Components/Table | ✅ accent + subdued, light + dark | ✅ `tableBlock` | SUG-119 shipped — tone prop (accent/subdued), caption surface, props-driven API. DataTable is deprecated shim; RoadmapTable composes Table. |
 | Swatch | ✅ `packages/ds/Swatch/` | ✅ `web/design-system/swatch/` | ✅ Components/Swatch | ✅ verified | — | Square color dot + mono label. Generic `color`/`label`/`size` API. `null` color = outlined square. Callers own priority→color mapping. Renamed from PriorityChip (SUG-119). Dark mode story added SUG-155. |
 | ~~StatGrid~~ | Deleted (SUG-120) | Deleted (SUG-120) | — | — | ~~`statTileSection`~~ → `cardSection` | DS primitive + web adapter both deleted. Superseded by Grid. Schema renamed to `cardSection` in SUG-151; PageSections renderer uses Grid directly. |
@@ -155,7 +155,7 @@ These components own layout and data-binding logic. They consume DS primitives a
 | TrustReportSection | `web/components/TrustReportSection.jsx` | ✅ Patterns/TrustReportSection | `stats.json` (CI-generated) | Full trust metrics section: CWV, Lighthouse, uptime. Composes CwvSnapshot + ScoreRing. SUG-100. |
 | ~~VersionBadge~~ | `web/components/VersionBadge.jsx` | retired #414 | — | Replaced by DS `Chip variant="badge"` plus `releaseKindChipProps()` in `lib/releaseKindChip.js`. |
 | GlossaryTermAnnotation | `web/components/GlossaryTermAnnotation.jsx` | ✅ Patterns/GlossaryTermAnnotation | `glossaryTerm` documents | Inline PT mark renderer — underlines glossary terms and renders definition tooltip. |
-| PreviewBanner | `web/components/PreviewBanner.jsx` | ✅ Patterns/PreviewBanner | — | Dev-only banner shown when draft preview mode is active. |
+| PreviewBanner | `web/components/PreviewBanner.jsx` | ✅ Regions/PreviewBanner | — | Dev-only banner shown when draft preview mode is active. |
 | SeoHead | `web/components/SeoHead.jsx` | no story, draws nothing; checked by `tests/smoke/seo-head.spec.ts` | `seo` field on all document types | Injects `<title>`, meta description, og tags. Used by all page templates. |
 | NodesExample | `web/components/NodesExample.jsx` | ⚠️ no story | `node` documents | Interactive knowledge graph force-graph visualisation. Used on KnowledgeGraphArchivePage. |
 | ImageLightbox | `web/components/ImageLightbox.jsx` | ✅ Patterns/ImageLightbox | image galleries | |
@@ -170,15 +170,15 @@ These components own layout and data-binding logic. They consume DS primitives a
 ## Inline renderers (PageSections.jsx)
 
 These section types are rendered inside `PageSections.jsx` via a `switch (_type)` block.
-Each now has a standalone Storybook story added in SUG-98.
+The Storybook column names the entry that shows each one.
 
-| Schema type | Renderer location | Standalone story |
+| Schema type | Renderer location | Storybook |
 |-------------|------------------|------------------|
-| `heroSection` | `Hero.jsx` | ✅ Layout/Hero |
-| `textSection` | `PageSections.jsx` → `RichText` | ✅ Patterns/TextSection |
-| `mermaidSection` | `PageSections.jsx` inline | ✅ Patterns/MermaidSection |
-| `imageGallery` | `PageSections.jsx` inline | ✅ Patterns/ImageGallery |
-| `citedBlock` | `PageSections.jsx` inline | ✅ Patterns/CitedBlock |
+| `heroSection` | `Hero.jsx` | ✅ Regions/Hero |
+| `textSection` | `PageSections.jsx` → `RichText` | ✅ Patterns/PageSections (Text Section) |
+| `mermaidSection` | `PageSections.jsx` inline | ✅ Patterns/PageSections (Mermaid Section) |
+| `imageGallery` | `PageSections.jsx` inline | ✅ Patterns/PageSections (Image Gallery Section) |
+| `citedBlock` | `PageSections.jsx` inline | ✅ Patterns/PageSections (Cited Block Section) |
 | `cardSection` (was `statTileSection`) | `StatTileSection.jsx` | ✅ via Patterns/StatTileSection |
 | `accordionSection` | `PageSections.jsx` → `Accordion` | ✅ via Components/Accordion |
 | `calloutSection` | `PageSections.jsx` → `Callout` | ✅ via Components/Callout |
@@ -193,7 +193,7 @@ Each now has a standalone Storybook story added in SUG-98.
 |-----------|------|-----------|-------------------|
 | Header | `web/components/Header.jsx` | ✅ Layout/Header | `navigation` document |
 | Footer | `web/components/Footer.jsx` | ✅ Layout/Footer | `siteSettings` document |
-| Hero | `web/components/Hero.jsx` | ✅ Layout/Hero | `heroSection` in `sections[]` |
+| Hero | `web/components/Hero.jsx` | ✅ Regions/Hero | `heroSection` in `sections[]` |
 | MobileNav | `web/components/MobileNav.jsx` | ⚠️ no story | `navigation` document |
 | PageSections | `web/components/PageSections.jsx` | ✅ Layout/PageSections | All `sections[]` types |
 | Preheader | `web/components/Preheader.jsx` | ✅ Layout/Preheader | category / tag / status metadata |
