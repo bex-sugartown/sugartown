@@ -28,6 +28,9 @@ export interface SidebarProps {
  *
  * Provides: sticky inner panel, mobile <details> disclosure toggle,
  * responsive breakpoint, and border placement. Content is the caller's concern.
+ *
+ * Use for: the side column of a page, whatever it holds.
+ * Not for: the list of section links inside it, which is SidebarNav in the web app. (#484)
  */
 export function Sidebar({
   label,

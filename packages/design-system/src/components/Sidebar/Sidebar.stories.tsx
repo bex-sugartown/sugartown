@@ -34,24 +34,27 @@ const Placeholder = ({ label }: { label: string }) => (
 
 // ── Right rail (content sidebar) ────────────────────────────
 
-export const RightRail: Story = {
-  name: 'Right rail (content)',
+/** Default, one sidebar driven by the Controls: try side, breakpoint, mobileStyle and label. */
+export const Default: Story = {
   args: {
     label: 'On this page',
     side: 'right',
     breakpoint: 'lg',
     mobileStyle: 'appendix',
     'aria-label': 'Page details',
+    children: [
+      <Placeholder key="toc" label="TOC — SidebarNav goes here" />,
+      <Placeholder key="related" label="Related content" />,
+      <Placeholder key="ai" label="AI Disclosure" />,
+    ],
   },
-  render: (args) => (
-    <div style={{ maxWidth: '240px' }}>
-      <Sidebar {...args}>
-        <Placeholder label="TOC — SidebarNav goes here" />
-        <Placeholder label="Related content" />
-        <Placeholder label="AI Disclosure" />
-      </Sidebar>
-    </div>
-  ),
+  decorators: [
+    (Story) => (
+      <div style={{ maxWidth: '240px' }}>
+        <Story />
+      </div>
+    ),
+  ],
 };
 
 /** Dark theme — border and toggle chevron on dark-pink-moon. */

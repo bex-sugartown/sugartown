@@ -1,6 +1,9 @@
 /**
  * SidebarNav — shared anchor-link list for sidebar nav surfaces.
  *
+ * Use for: a list of links to the sections of a page, with the current one marked.
+ * Not for: the side column that holds it (Sidebar). Also goes inside Drawer on small screens. (#484)
+ *
  * Encapsulates: link rendering with active-state styling, useScrollspy
  * integration, optional collapsible wrapper, external-link treatment.
  *
