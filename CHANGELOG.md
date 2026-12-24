@@ -27,6 +27,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - #432: a PRD for the design-system backbone (contract per component, change protocol, story set, brief) with rollout order and five open decisions, from the 2026-12-21 post-mortem. (docs/briefs/design-system/ds-backbone-prd.md; Phase 0 claims checked against the MCP tool source and the registry.)
 
 #### Changed
+- #483: in Storybook, Drawer and SegmentedControl sit under Components and PreviewBanner under Regions; the image gallery and cited block are shown in PageSections and the index strip in IndexCell, not as separate entries. (`pnpm --filter storybook test:a11y`: 946 of 946)
 - #482: the A to Z letters on /glossary are real headings with a clearer line beside each and dotted lines between terms, and Storybook drops six entries that were one base component or nothing, with five questions in the rules that decide what gets an entry. (`pnpm test:smoke`: 103 of 103)
 - #476: every number tile on the site is now one design-system component, StatTile, with one label style and with hover, pressed and focus states wherever a tile is a link; StatCard, the old Tile and Metric are gone, and Meter draws a split bar with its legend. (`pnpm ds:usage`: 37 production sites moved; smoke 102 of 102)
 - #479: git ignores the `AGENTS.md` that `next dev` writes into the Contentful POC on every start. (`git check-ignore apps/contentful-poc/AGENTS.md`)
