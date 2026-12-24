@@ -111,9 +111,7 @@ This removes `.filterChip` and `.filterChipActive` from `GlossaryPage.module.css
 
 Both render: large letter in brand-primary, narrative font, with a horizontal rule extending to the right.
 
-**Recommendation:** Extract to a shared `<LetterSectionHeader letter={letter} />` component in `apps/web/src/components/`. Both pages adopt it. The component is simple enough (one letter + one rule) that a DS component is not warranted — an app-level component in `components/` is correct scope.
-
-**Effort:** Small — new 20-line component, swap in two files.
+**Done (#482):** the letter heading is `<SectionLabel variant="index" title={letter} />`, a design system variant. Do not build another letter header.
 
 ---
 
@@ -138,7 +136,7 @@ This is a future-proofing note, not an immediate fix.
 | 1 | ArchivePage → use PageHeader | `ArchivePage.jsx`, `pages.module.css` | Small |
 | 2 | GlossaryArchivePage → AlphaFilter | `GlossaryArchivePage.jsx`, `GlossaryPage.module.css` | Small |
 | 3 | GlossaryArchivePage → DS Chip for filter | `GlossaryArchivePage.jsx`, `GlossaryPage.module.css` | Small |
-| 4 | LetterSectionHeader component | new `components/LetterSectionHeader.jsx`, `GlossaryArchivePage.jsx`, `TaxonomyArchivePage.jsx` | Small |
+| 4 | Shared letter heading | Done: `SectionLabel variant="index"` (#482) | Small |
 | 5 | archivePageWide on Glossary | `GlossaryArchivePage.jsx` | Trivial (deferred) |
 
 Items 1–4 are all CSS/component-reuse corrections with no data, schema, or route changes. They can be batched into a single cleanup commit or done as part of the SUG-35 Phase 2 close-out.

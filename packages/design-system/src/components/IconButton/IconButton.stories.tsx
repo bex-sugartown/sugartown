@@ -13,10 +13,11 @@
  *
  * Ported to the package SUG-224 Phase 3 (2026-07-23) — pure mirror
  * (byte-identical CSS). Retires apps/web/src/components/IconButton.stories.tsx,
- * which collided on this same `Components/IconButton` title. The composite
- * "ThemeToggle (live)" story is dropped here — that live-usage coverage
- * belongs to ThemeToggle's own story (`Patterns/ThemeToggle`), not the DS
- * primitive's.
+ * which collided on this same `Components/IconButton` title.
+ *
+ * ThemeToggle has no story of its own (#482): it is this button in the circle shape, showing Sun or
+ * Moon, plus theme-switching code. Both icons are in "All states" and the Snapshot; Header's story
+ * shows it in place.
  */
 
 import React from 'react'
@@ -157,7 +158,8 @@ export const AllStates: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
       <IconButton aria-label="Square rest"><ExternalLink size={16} aria-hidden="true" /></IconButton>
-      <IconButton shape="circle" aria-label="Circle rest"><Sun size={18} aria-hidden="true" /></IconButton>
+      <IconButton shape="circle" aria-label="Circle rest, sun"><Sun size={18} aria-hidden="true" /></IconButton>
+      <IconButton shape="circle" aria-label="Circle rest, moon"><Moon size={18} aria-hidden="true" /></IconButton>
       <IconButton aria-label="Selected" selected><ExternalLink size={16} aria-hidden="true" /></IconButton>
       <IconButton aria-label="Disabled" disabled><X size={16} aria-hidden="true" /></IconButton>
     </div>
@@ -173,7 +175,8 @@ export const Snapshot: Story = {
         <div style={{ marginBottom: '6px', fontFamily: 'var(--st-font-family-mono)', fontSize: '10px', color: 'var(--st-color-text-secondary)' }}>Shapes</div>
         <div style={{ display: 'flex', gap: '8px' }}>
           <IconButton aria-label="Square"><ExternalLink size={16} /></IconButton>
-          <IconButton shape="circle" aria-label="Circle"><Sun size={18} /></IconButton>
+          <IconButton shape="circle" aria-label="Circle, sun"><Sun size={18} /></IconButton>
+          <IconButton shape="circle" aria-label="Circle, moon"><Moon size={18} /></IconButton>
         </div>
       </div>
       <div>

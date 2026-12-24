@@ -27,6 +27,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - #432: a PRD for the design-system backbone (contract per component, change protocol, story set, brief) with rollout order and five open decisions, from the 2026-12-21 post-mortem. (docs/briefs/design-system/ds-backbone-prd.md; Phase 0 claims checked against the MCP tool source and the registry.)
 
 #### Changed
+- #482: the A to Z letters on /glossary are real headings with a clearer line beside each and dotted lines between terms, and Storybook drops six entries that were one base component or nothing, with five questions in the rules that decide what gets an entry. (`pnpm test:smoke`: 103 of 103)
 - #476: every number tile on the site is now one design-system component, StatTile, with one label style and with hover, pressed and focus states wherever a tile is a link; StatCard, the old Tile and Metric are gone, and Meter draws a split bar with its legend. (`pnpm ds:usage`: 37 production sites moved; smoke 102 of 102)
 - #479: git ignores the `AGENTS.md` that `next dev` writes into the Contentful POC on every start. (`git check-ignore apps/contentful-poc/AGENTS.md`)
 - #455: feature PRs merge into a new `next` branch, and `/st-ship` takes `next` to `main` in one PR, so n issues cost one Netlify deploy; Visual QA and Chromatic run once per ship, and a PR template asks for `Refs #N`. (`docs/workflows/ship-and-close-out.md`)

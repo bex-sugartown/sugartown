@@ -8,6 +8,10 @@
     "apps/web/src/components/Form.stories.jsx": {
       "count": 2,
       "reason": "Form's error and success states are internal and reached only by a play function, which snapshotStory does not run"
+    },
+    "apps/web/src/components/PageSidebar.stories.tsx": {
+      "count": 2,
+      "reason": "Mobile is captured at 375px (chromatic.viewports); the Contents bar is hidden at the Snapshot frame's desktop width"
     }
   },
   "none": {
@@ -18,8 +22,6 @@
     "apps/storybook/.storybook/stories/ThemeGuide.stories.tsx": "Docs prose with inline swatches, not the DS Swatch component",
     "apps/storybook/.storybook/stories/TokenReference.stories.tsx": "Docs prose: token table",
     "apps/storybook/.storybook/stories/TypographyConventions.stories.tsx": "Docs prose: typography reference",
-    "apps/storybook/.storybook/stories/Welcome.stories.tsx": "Docs prose",
-    "apps/web/src/components/IconButton.audit.stories.tsx": "Historical SUG-174 migration audit",
-    "apps/web/src/components/SeoHead.stories.jsx": "Renders nothing on the page; writes document.head. Its play function checks the head."
+    "apps/storybook/.storybook/stories/Welcome.stories.tsx": "Docs prose"
   }
 }

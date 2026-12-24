@@ -21,6 +21,8 @@ import cardContract from './Card.contract.md?raw';
 // ─── Placeholder image URLs (never featuredImage) ─────────────────────────────
 const THUMB_16_9  = 'https://cdn.sanity.io/images/poalmzla/production/d25c51b4126def2a72be61213f4fe69a909151fd-6000x4500.jpg?w=480&h=270&fit=crop';
 
+const THUMB_LABEL = { short: 'AI', full: 'AI-generated', ariaLabel: 'AI-generated image' };
+
 // ─── Realistic fixture data ────────────────────────────────────────────────────
 // aiTool omitted — deprecated. Claude appears in tools[] (the canonical slot).
 
@@ -379,8 +381,27 @@ export const HeaderStatus: Story = {
   ),
 };
 
-// #353: the file's one Chromatic snapshot: the composite, the date labels and the header status badges.
-export const Snapshot = snapshotStory(meta, { Composite, DateLabels, HeaderStatus })
+/**
+ * thumbnailLabel: a short text over the thumbnail, drawn by MediaLabel (#482). In a card it is
+ * decorative: no detail, not focusable, and clicks reach the card link. The listing rail is narrow, so it reads `short`.
+ */
+export const ThumbnailLabel: Story = {
+  name: 'Thumbnail label',
+  parameters: { layout: 'padded' },
+  render: () => (
+    <div style={{ display: 'grid', gap: '1.5rem' }}>
+      <div style={{ maxWidth: '360px' }}>
+        <Card title="A card with a labelled thumbnail" thumbnailUrl={THUMB_16_9} thumbnailAlt="Sample" thumbnailLabel={THUMB_LABEL} />
+      </div>
+      <div style={{ maxWidth: '560px' }}>
+        <Card variant="listing" title="A listing card with a labelled thumbnail" thumbnailUrl={THUMB_16_9} thumbnailAlt="Sample" thumbnailLabel={THUMB_LABEL} />
+      </div>
+    </div>
+  ),
+};
+
+// #353: the file's one Chromatic snapshot: the composite, the date labels, the header status badges and the thumbnail label.
+export const Snapshot = snapshotStory(meta, { Composite, DateLabels, HeaderStatus, ThumbnailLabel })
 
 // ─── Contract ─────────────────────────────────────────────────────────────────
 

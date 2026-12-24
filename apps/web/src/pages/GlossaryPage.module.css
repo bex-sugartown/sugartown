@@ -62,12 +62,21 @@
 }
 
 .termDd {
+  composes: dottedRule from '@sugartown/design-system/styles/rules.module.css';
   font-size: 0.9rem;
   color: var(--st-color-text-muted);
   line-height: 1.65;
   padding: 0.3rem 0 0.9rem;
-  border-bottom: 1px solid var(--st-color-rule-accent);
   margin: 0;
+}
+
+/* #482: no dotted line after a letter's last term; one closing line after the last letter shown. */
+.termList > :last-child .termDd::after {
+  display: none;
+}
+
+.letterGroup:last-child .termList {
+  border-bottom: 1px solid var(--st-color-rule-section);
 }
 
 .termDd a {
