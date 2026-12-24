@@ -214,6 +214,14 @@ Run 2026-12-24. `check-epic-doc.js` passes; `--drift` reports no rule change and
 - #414 let a wrapper with logic keep a story. That reason no longer holds: Bex asked for these to go (2026-12-24), and tests cover the logic instead.
 - No published glossary term starts with a digit or symbol (0 of 96), and the page only draws A to Z, so `#` is a component case only.
 
+## Phase 0 sign-off log
+
+| Item | State |
+|---|---|
+| Naming rule (option A, five questions) and the rule diff | Approved by Bex 2026-12-24. Applied in Phase 3 |
+| Follow-up issues | Filed 2026-12-24: #483 (misplaced entries), #484 (SidebarNav and Sidebar), #485 (nine unused components) |
+| SectionLabel vspec | **Paused by Bex 2026-12-24.** The new letter line clashes with the lines under each term: two thin greys of nearly the same strength (`#A3A3A3` and `#C6C6C8`) doing different jobs. Options are drawn in `docs/drafts/ST-482/ST-482-divider-options.html` |
+
 ## Metadata plan
 
 Not applicable, no content piece.
@@ -223,8 +231,8 @@ Not applicable, no content piece.
 Every item names its phase.
 
 - [ ] **S1 (Phase 0), design:** vspec for the `SectionLabel` variant: name, size, colour and line, light and dark, 375px and desktop, `#` and `W`. The line is too pale today (Bex, 2026-12-24): `--st-color-border-subtle` is `#F2F2F3` on a `#F2F2F3` page, 1.00:1, and 1.15:1 in dark. Show two choices: medium grey `--st-color-rule-section` (2.25:1 light, 1.84:1 dark; recommended, it is the site's existing section line and keeps pink for the letter) and pink (3.24:1 light, 5.13:1 dark). The target API is written with `docs/conventions/ds-change-brief.md`.
-- [ ] **S2 (Phase 0), rules:** draft the diff to `.claude/rules/storybook.md` §Sidebar categories and §The variant test (the row that lets a wrapper with logic keep a story), and to `.claude/rules/react.md` where it points there. Shown for approval, not applied.
-- [ ] **S3 (Phase 0), audit:** classify every other `Components/` and `Patterns/` entry against the five questions, one row each. Entries outside the six that fail are filed as issues, not fixed here.
+- [x] **S2 (Phase 0), rules:** draft the diff to `.claude/rules/storybook.md` §Sidebar categories and §The variant test (the row that lets a wrapper with logic keep a story), and to `.claude/rules/react.md` where it points there. Shown for approval, not applied.
+- [x] **S3 (Phase 0), audit:** classify every other `Components/` and `Patterns/` entry against the five questions, one row each. Entries outside the six that fail are filed as issues, not fixed here.
 - [ ] **S4 (Phase 1), Storybook:** delete `IconButton.audit.stories.tsx`. Its list of icon buttons kept as custom code (KnowledgeGraph zoom, lightbox, carousel, graph close) is re-checked against the code first: `KnowledgeGraph.jsx` already uses IconButton, so the note is out of date. Any still custom is filed as an issue or declined with a reason.
 - [ ] **S5 (Phase 1), Storybook:** delete `ThemeToggle.stories.tsx`. Confirm IconButton's stories and Snapshot show the circle shape with Sun and Moon, and correct the header comment in `IconButton.stories.tsx` that points at `Patterns/ThemeToggle`. Component stays.
 - [ ] **S6 (Phase 1), Storybook and tests:** delete `SeoHead.stories.jsx`. Its check that the title and description are written moves to a test first. Component stays.
@@ -290,5 +298,6 @@ Every item names its phase.
 
 - **GitHub:** [#482](https://github.com/bex-sugartown/sugartown/issues/482)
 - **Issues:** #438, #440, #450, #472, #477
+- **Follow-ups:** #483, #484, #485
 - **Earlier work:** #400 and #413 (sidebar categories), #414 and #416 (variant test), `docs/reviews/post-mortem/2026-12-19-ds-storybook-duplication.md`
 - **Epic template:** `docs/epic-template.md` — complete Files to Modify at activation time
