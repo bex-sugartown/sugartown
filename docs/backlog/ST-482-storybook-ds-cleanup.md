@@ -30,7 +30,7 @@ What each entry is, read from source on 2026-12-24:
 
 ## Objective
 
-The Components and Patterns sections hold only base components, content adapters and patterns, sorted by the five questions below, the rule says so, and the six entries above are gone. Their looks are shown in the base component's stories. The A to Z letters on `/glossary` become real headings, drawn by a new `SectionLabel` variant. Layers touched: Storybook stories, one DS primitive (`SectionLabel`), one page render (`GlossaryArchivePage`), rule files. Not touched: Sanity schema, GROQ, content.
+The Components and Patterns sections hold only base components, content adapters and patterns, sorted by the five questions below, the rule says so, and the six entries above are gone. Their looks are shown in the base component's stories. The A to Z letters on `/glossary` become real headings, drawn by a new `SectionLabel` variant. Layers touched: Storybook stories, one DS primitive (`SectionLabel`), one shared line style moved out of `List`, one page render (`GlossaryArchivePage`), rule files. Not touched: Sanity schema, GROQ, content.
 
 ## Naming rule: how others do it
 
@@ -187,7 +187,7 @@ AppShell, Box, Columns, Page and Surface sit outside Components and Patterns. Th
 | `.claude/rules/react.md` §Component choice gate | Add the three-line file header for a base component + logic. Add a step: when a component is removed, search page stylesheets for leftover copies of its look |
 | `docs/conventions/contract-review.md` | Row 11: also search page stylesheets for a hand-built or leftover copy. Row 12: list entries that render only this component |
 | `docs/conventions/component-registry.md` §Storybook story rule | Replace its own version of the rule with a pointer to `storybook.md`, so there is one copy |
-| `.claude/rules/tokens.md` | A line that must be seen on the page background uses `--st-color-rule-section`. `--st-color-border-subtle` is for lines on a card surface: on the light page background it is the same colour, 1.00:1 |
+| `.claude/rules/tokens.md` | A table of divider lines by job (opens, closes, separates rows, separates columns, inside a surface), from the SUG-177 tiers and ContentList |
 
 The exact diff is `docs/drafts/ST-482/ST-482-rule-files.diff` (local, five files).
 
@@ -195,7 +195,7 @@ The exact diff is `docs/drafts/ST-482/ST-482-rule-files.diff` (local, five files
 
 1. **Component and issue:** SectionLabel, #482
 2. **Intended meaning:** SectionLabel is the heading row that names a section of a page and separates it with a line.
-3. **Target API:** add `variant?: 'folio' | 'index'`, default `'folio'`. `index` draws `title` as a 28px pink serif heading with a line filling the rest of the row. Nothing renamed or removed.
+3. **Target API:** add `variant?: 'folio' | 'index'`, default `'folio'`. `index` draws `title` as a 28px pink serif heading with a 2px line filling the rest of the row. Nothing renamed or removed.
 4. **Must not change:** the `folio` look, `level` (default `h2`), `className`, and all 37 existing render sites.
 5. **Contract:** none exists. Writing `SectionLabel.contract.md` is the first task of Phase 2.
 6. **Usage today:** 37 render sites in 16 files (`pnpm ds:usage SectionLabel`, 2026-12-24): name 33, kicker 27, number 27, title 26, level 20, className 4.
@@ -220,7 +220,9 @@ Run 2026-12-24. `check-epic-doc.js` passes; `--drift` reports no rule change and
 |---|---|
 | Naming rule (option A, five questions) and the rule diff | Approved by Bex 2026-12-24. Applied in Phase 3 |
 | Follow-up issues | Filed 2026-12-24: #483 (misplaced entries), #484 (SidebarNav and Sidebar), #485 (nine unused components) |
-| SectionLabel vspec | **Paused by Bex 2026-12-24.** The new letter line clashes with the lines under each term: two thin greys of nearly the same strength (`#A3A3A3` and `#C6C6C8`) doing different jobs. Options are drawn in `docs/drafts/ST-482/ST-482-divider-options.html` |
+| Line treatment | Chosen by Bex 2026-12-24 after a pause: two solid 1px greys clashed, so the glossary takes ContentList's lines. Options: `docs/drafts/ST-482/ST-482-divider-options.html` |
+| SectionLabel vspec | Redrawn with that choice, awaiting sign-off |
+| Line table in `.claude/rules/tokens.md` | Replaces the one-line divider rule in the approved diff, awaiting approval |
 
 ## Metadata plan
 
@@ -230,7 +232,7 @@ Not applicable, no content piece.
 
 Every item names its phase.
 
-- [ ] **S1 (Phase 0), design:** vspec for the `SectionLabel` variant: name, size, colour and line, light and dark, 375px and desktop, `#` and `W`. The line is too pale today (Bex, 2026-12-24): `--st-color-border-subtle` is `#F2F2F3` on a `#F2F2F3` page, 1.00:1, and 1.15:1 in dark. Show two choices: medium grey `--st-color-rule-section` (2.25:1 light, 1.84:1 dark; recommended, it is the site's existing section line and keeps pink for the letter) and pink (3.24:1 light, 5.13:1 dark). The target API is written with `docs/conventions/ds-change-brief.md`.
+- [ ] **S1 (Phase 0), design:** vspec for the `SectionLabel` variant: name, size, colour and line, light and dark, 375px and desktop, `#` and `W`. The line is too pale today (Bex, 2026-12-24): `--st-color-border-subtle` is `#F2F2F3` on a `#F2F2F3` page, 1.00:1, and 1.15:1 in dark. Chosen 2026-12-24: the lines ContentList uses, 2px `--st-color-rule-section` beside the letter and dotted `--st-color-rule-accent` between terms, none after a letter's last term. The target API is written with `docs/conventions/ds-change-brief.md`.
 - [x] **S2 (Phase 0), rules:** draft the diff to `.claude/rules/storybook.md` §Sidebar categories and §The variant test (the row that lets a wrapper with logic keep a story), and to `.claude/rules/react.md` where it points there. Shown for approval, not applied.
 - [x] **S3 (Phase 0), audit:** classify every other `Components/` and `Patterns/` entry against the five questions, one row each. Entries outside the six that fail are filed as issues, not fixed here.
 - [ ] **S4 (Phase 1), Storybook:** delete `IconButton.audit.stories.tsx`. Its list of icon buttons kept as custom code (KnowledgeGraph zoom, lightbox, carousel, graph close) is re-checked against the code first: `KnowledgeGraph.jsx` already uses IconButton, so the note is out of date. Any still custom is filed as an issue or declined with a reason.
@@ -238,7 +240,7 @@ Every item names its phase.
 - [ ] **S6 (Phase 1), Storybook and tests:** delete `SeoHead.stories.jsx`. Its check that the title and description are written moves to a test first. Component stays.
 - [ ] **S7 (Phase 1), Storybook:** delete `ContentsStrip.stories.jsx`. Chip's Tag story already has the closed and open "Open Contents" case. Add a 375px case to PageSidebar's stories so the fixed bar is still seen by Chromatic. Component stays.
 - [ ] **S8 (Phase 1), Storybook:** delete `MediaLabel.stories.tsx`. Move its width, tool state and media treatment cases to one Media story section, and its card cases to Card's stories, with Snapshot rows for each. `MediaLabel.tsx` and its CSS stay where they are and keep their export.
-- [ ] **S9 (Phase 2), DS and frontend:** add the variant to `SectionLabel`, use it in `GlossaryArchivePage.jsx` and its story, delete the unused copy of the look in `TaxonomyArchivePage.module.css` (`.indexHeader`, `.indexHeaderGlyph`, `.indexHeaderRule`), and delete `LetterSectionHeader.jsx`, its CSS and its stories.
+- [ ] **S9 (Phase 2), DS and frontend:** add the variant to `SectionLabel`, use it in `GlossaryArchivePage.jsx` and its story, delete the unused copy of the look in `TaxonomyArchivePage.module.css` (`.indexHeader`, `.indexHeaderGlyph`, `.indexHeaderRule`), move List's dotted row line to a shared `packages/design-system/src/styles/rules.module.css` (`.dottedRule`) and use it in `List` and in `.termDd`, and delete `LetterSectionHeader.jsx`, its CSS and its stories.
 - [ ] **S10 (Phase 3), rules and records:** apply the approved rule diff, run the followability walkthrough, and update `docs/conventions/component-registry.md`, `scripts/story-structure-allowlist.json` and `apps/storybook/snapshot-allowlist.json`.
 
 ## Phases
@@ -255,6 +257,7 @@ Every item names its phase.
 - [ ] `git ls-files '*.stories.*' | grep -E 'ContentsStrip|SeoHead|ThemeToggle|MediaLabel|IconButton\.audit|LetterSectionHeader'` returns nothing.
 - [ ] `git grep -n LetterSectionHeader -- apps packages docs/conventions` returns nothing.
 - [ ] The A to Z letters on `/glossary` are real headings at the level the vspec names, with no skipped level on the page, the line is visible in both themes, and `pnpm --filter storybook test:a11y` passes.
+- [ ] ContentList's row line has the same computed style before and after the move, in both themes.
 - [ ] `/glossary` matches the approved vspec in light and dark, at 375px and desktop.
 - [ ] ThemeToggle, SeoHead, ContentsStrip and MediaLabel source files have no behaviour change (`git diff` shows comments at most).
 - [ ] A test fails when SeoHead stops writing the title or the description. `tests/smoke/contents-strip.spec.ts` still passes.
@@ -270,7 +273,7 @@ Every item names its phase.
 > incl. unchanged pages as regression guards) per `docs/epic-template.md` §Human QA
 > Walkthrough. Capture one real published slug per detail page-type and datestamp it.
 
-`/glossary` is the only page expected to change. The other pages that use `SectionLabel` are regression guards: get the list from `pnpm ds:usage SectionLabel`.
+`/glossary` is the only page expected to change. List view on `/articles` is a regression guard for the moved dotted line. The other pages that use `SectionLabel` are regression guards: get the list from `pnpm ds:usage SectionLabel`.
 
 ## Technical notes
 
