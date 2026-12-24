@@ -352,7 +352,8 @@ After delivering the briefing, propose actions in this order:
      A skip means one build for this ship. `Build N initialized` means CI built again: report it
      in Phase 4 as a second build, and comment the log line on #366.
    - **This is CLAUDE.md close-out step 1b's CI half** (SUG-100 S1) — the local `pnpm test:smoke`
-     half already ran when each epic reached `Done`; this is what confirms it on the real pipeline.
+     half, or CI's run where 1b allows it, already ran when each epic reached `Done`; this is what
+     confirms it on the real pipeline.
 
    *Why this step exists:* until 2026-07-28, this check confirmed the Netlify deploy responded and never looked at the CI run the same push had triggered. Netlify deploys from a build that does not run the test suite, so a green site and a red pipeline coexist comfortably — and did, for 212 consecutive runs between 2026-05-10 and 2026-07-28, across six releases. The deploy check answers "is the site up". This one answers "did anything verify it". They are not the same question, and only one of them was being asked.
 
