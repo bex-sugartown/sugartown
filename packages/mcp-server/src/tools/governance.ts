@@ -1,4 +1,4 @@
-import { Node, Project } from 'ts-morph'
+import { Node, Project, type SourceFile } from 'ts-morph'
 import { z } from 'zod'
 import { listRepoDir, readRepoFile, repoFileExists } from '../lib/file-reader.js'
 import { repoPath } from '../lib/repo-root.js'
@@ -147,6 +147,33 @@ function enclosingTypeName(node: Node): string | undefined {
   return undefined
 }
 
+/** Pure: every field in one schema file that declares `deprecated: { reason }`. */
+export function deprecatedFieldsIn(source: SourceFile, file: string): DeprecatedField[] {
+  const found: DeprecatedField[] = []
+  source.forEachDescendant((node) => {
+    if (!Node.isObjectLiteralExpression(node)) return
+    // A deprecated defineType is a deprecated type, not a field.
+    if (isDefineTypeArg(node)) return
+    const deprecated = node.getProperty('deprecated')
+    const name = node.getProperty('name')
+    if (!deprecated || !name || !Node.isPropertyAssignment(deprecated) || !Node.isPropertyAssignment(name)) return
+    const nameInit = name.getInitializer()
+    if (!nameInit || !Node.isStringLiteral(nameInit)) return
+    const depInit = deprecated.getInitializer()
+    let reason = 'Deprecated.'
+    if (depInit && Node.isObjectLiteralExpression(depInit)) {
+      const r = depInit.getProperty('reason')
+      const rInit = r && Node.isPropertyAssignment(r) ? r.getInitializer() : undefined
+      if (rInit && (Node.isStringLiteral(rInit) || Node.isNoSubstitutionTemplateLiteral(rInit))) {
+        reason = rInit.getLiteralValue()
+      }
+    }
+    const fallback = file.replace(/^.*\//, '').replace(/\.ts$/, '')
+    found.push({ field: nameInit.getLiteralValue(), schema: enclosingTypeName(node) ?? fallback, reason, file })
+  })
+  return found
+}
+
 /** Every field in the Studio schemas that declares `deprecated: { reason }`. */
 export function deprecatedFields(): DeprecatedField[] {
   const project = new Project({ useInMemoryFileSystem: false, skipAddingFilesFromTsConfig: true })
@@ -155,28 +182,8 @@ export function deprecatedFields(): DeprecatedField[] {
     if (!repoFileExists(...dir)) continue
     for (const entry of listRepoDir(...dir)) {
       if (entry.isDirectory || !entry.name.endsWith('.ts')) continue
-      const file = [...dir, entry.name].join('/')
       const source = project.addSourceFileAtPath(repoPath(...dir, entry.name))
-      source.forEachDescendant((node) => {
-        if (!Node.isObjectLiteralExpression(node)) return
-        // A deprecated defineType is a deprecated type, not a field.
-        if (isDefineTypeArg(node)) return
-        const deprecated = node.getProperty('deprecated')
-        const name = node.getProperty('name')
-        if (!deprecated || !name || !Node.isPropertyAssignment(deprecated) || !Node.isPropertyAssignment(name)) return
-        const nameInit = name.getInitializer()
-        if (!nameInit || !Node.isStringLiteral(nameInit)) return
-        const depInit = deprecated.getInitializer()
-        let reason = 'Deprecated.'
-        if (depInit && Node.isObjectLiteralExpression(depInit)) {
-          const r = depInit.getProperty('reason')
-          const rInit = r && Node.isPropertyAssignment(r) ? r.getInitializer() : undefined
-          if (rInit && (Node.isStringLiteral(rInit) || Node.isNoSubstitutionTemplateLiteral(rInit))) {
-            reason = rInit.getLiteralValue()
-          }
-        }
-        found.push({ field: nameInit.getLiteralValue(), schema: enclosingTypeName(node) ?? entry.name.replace(/\.ts$/, ''), reason, file })
-      })
+      found.push(...deprecatedFieldsIn(source, [...dir, entry.name].join('/')))
     }
   }
   return found
