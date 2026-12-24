@@ -19,7 +19,8 @@ const meta: Meta<typeof Sidebar> = {
   argTypes: {
     side: { control: 'radio', options: ['left', 'right'] },
     breakpoint: { control: 'radio', options: ['md', 'lg'] },
-    mobileStyle: { control: 'radio', options: ['appendix', 'strip'] },
+    mobileStyle: { control: 'radio', options: ['appendix', 'strip', 'drawer'] },
+    children: { control: false },
   },
 };
 
@@ -32,7 +33,7 @@ const Placeholder = ({ label }: { label: string }) => (
   </div>
 );
 
-// ── Right rail (content sidebar) ────────────────────────────
+// ── Default ─────────────────────────────────────────────────
 
 /** Default, one sidebar driven by the Controls: try side, breakpoint, mobileStyle and label. */
 export const Default: Story = {
