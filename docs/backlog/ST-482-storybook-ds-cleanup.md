@@ -97,7 +97,7 @@ Every item names its phase.
 
 - [ ] `git ls-files '*.stories.*' | grep -E 'ContentsStrip|SeoHead|ThemeToggle|MediaLabel|IconButton\.audit|LetterSectionHeader'` returns nothing.
 - [ ] `git grep -n LetterSectionHeader -- apps packages docs/conventions` returns nothing.
-- [ ] The A to Z letters on `/glossary` are real headings at the level the vspec names, with no skipped level on the page, and `pnpm test:a11y` passes.
+- [ ] The A to Z letters on `/glossary` are real headings at the level the vspec names, with no skipped level on the page, and `pnpm --filter storybook test:a11y` passes.
 - [ ] `/glossary` matches the approved vspec in light and dark, at 375px and desktop.
 - [ ] ThemeToggle, SeoHead, ContentsStrip and MediaLabel source files have no behaviour change (`git diff` shows comments at most).
 - [ ] A test fails when SeoHead stops writing the title or the description. `tests/smoke/contents-strip.spec.ts` still passes.
