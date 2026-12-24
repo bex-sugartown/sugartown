@@ -75,6 +75,8 @@ A component with no variants still has Default, and Default is then its only sto
 
 A base component may contain others through slots or props (Card holds Chips) and is still a base component. Do not decide by counting the components inside.
 
+**A layout or variant is a section in its component's story, never its own sidebar entry.** (#472: CardListing was an entry for `variant="listing"`.)
+
 **A component with no entry still says what it does and what checks it.** When a tier 1 or 2 component is created or next edited, its source file starts with three lines: `Renders:` (the base component, or nothing), `Adds:` (the logic), `Checked by:` (the test, or the title of the parent story).
 
 State which question decided it in the commit message that adds or removes the component.

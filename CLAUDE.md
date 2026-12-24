@@ -560,7 +560,7 @@ Before creating any new **schema object** or **shared utility** (`lib/` function
 1. **Does this pattern already exist?** — Search all 5 layers. If one covers 80% or more of the use case, extend it by props or parameters — do not fork or duplicate.
    - `apps/web/src/components/`: app components (MetadataCard, ContentCard, TaxonomyChips)
    - `apps/web/src/design-system/components/`: web adapter layer (Card, Button, Chip)
-   - `packages/design-system/src/components/`: DS primitives
+   - `packages/design-system/src/components/`: DS primitives, including those with no page using them yet (check the Storybook sidebar)
    - `apps/web/src/lib/`: shared utilities (routes, queries, link resolution, filter model)
    - `apps/studio/schemas/objects/`: reusable schema objects (link, linkItem, ctaButton)
 2. **Will this be consumed by more than one caller?** — If yes, it must live in a shared location (`lib/`, `schemas/objects/`), never inline in a page file.
