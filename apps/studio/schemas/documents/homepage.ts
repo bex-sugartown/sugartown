@@ -76,20 +76,6 @@ export default defineType({
       ]
     }),
     defineField({
-      name: 'cards',
-      title: 'Homepage Cards',
-      type: 'array',
-      description: 'Featured editorial cards (0-6 cards)',
-      of: [
-        defineArrayMember({
-          type: 'editorialCard'
-        })
-      ],
-      validation: (Rule) =>
-        Rule.max(6)
-          .warning('Homepage layout is optimized for 6 or fewer cards')
-    }),
-    defineField({
       name: 'seo',
       title: 'SEO Settings',
       type: 'object',

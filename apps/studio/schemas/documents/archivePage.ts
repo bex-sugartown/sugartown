@@ -603,22 +603,6 @@ export default defineType({
           initialValue: false,
         }),
         defineField({
-          name: 'categoryPosition',
-          title: 'Category Position',
-          type: 'string',
-          description: 'Controls whether the category label appears above or below the title on cards.',
-          deprecated: {
-            reason: 'Category always renders before the title. This field has no effect and will be removed in a future release.',
-          },
-          options: {
-            list: [
-              {title: 'Before title (default)', value: 'before'},
-              {title: 'After title', value: 'after'},
-            ],
-            layout: 'radio',
-          },
-        }),
-        defineField({
           name: 'defaultImage',
           title: 'Default Card Image (coming soon)',
           type: 'image',
