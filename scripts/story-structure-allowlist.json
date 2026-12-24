@@ -111,6 +111,11 @@
       "reason": "predates #434; clear when the file is next edited"
     },
     {
+      "file": "apps/web/src/design-system/components/sidebar-nav/SidebarNav.stories.tsx",
+      "rule": "no-guidelines-or-contract",
+      "reason": "moved to Components in #484; Guidelines pages are #438"
+    },
+    {
       "file": "packages/design-system/src/components/Accordion/Accordion.stories.tsx",
       "rule": "no-guidelines-or-contract",
       "reason": "predates #434; clear when the file is next edited"
@@ -227,12 +232,12 @@
     },
     {
       "file": "packages/design-system/src/components/List/List.stories.tsx",
-      "rule": "no-snapshot",
+      "rule": "no-guidelines-or-contract",
       "reason": "predates #434; clear when the file is next edited"
     },
     {
       "file": "packages/design-system/src/components/List/List.stories.tsx",
-      "rule": "no-guidelines-or-contract",
+      "rule": "no-snapshot",
       "reason": "predates #434; clear when the file is next edited"
     },
     {
@@ -243,11 +248,6 @@
     {
       "file": "packages/design-system/src/components/ScoreRing/ScoreRing.stories.tsx",
       "rule": "no-guidelines-or-contract",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
-      "file": "packages/design-system/src/components/Sidebar/Sidebar.stories.tsx",
-      "rule": "default-missing",
       "reason": "predates #434; clear when the file is next edited"
     },
     {
