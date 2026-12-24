@@ -30,7 +30,7 @@ What each entry is, read from source on 2026-12-24:
 
 ## Objective
 
-The Components and Patterns sections hold only base components and composites of two or more, the rule says so, and the six entries above are gone. Their looks are shown in the base component's stories. The A to Z letters on `/glossary` become real headings, drawn by a new `SectionLabel` variant. Layers touched: Storybook stories, one DS primitive (`SectionLabel`), one page render (`GlossaryArchivePage`), rule files. Not touched: Sanity schema, GROQ, content.
+The Components and Patterns sections hold only base components, content adapters and patterns, sorted by the five questions below, the rule says so, and the six entries above are gone. Their looks are shown in the base component's stories. The A to Z letters on `/glossary` become real headings, drawn by a new `SectionLabel` variant. Layers touched: Storybook stories, one DS primitive (`SectionLabel`), one page render (`GlossaryArchivePage`), rule files. Not touched: Sanity schema, GROQ, content.
 
 ## Naming rule: how others do it
 
@@ -52,18 +52,60 @@ Not read: Atlassian's primitives page (returned empty), Nathan Curtis on pattern
 
 | Option | Pros | Cons |
 |---|---|---|
-| **A. Base components and composites of two or more (recommended)** | Sidebar matches what a designer can pick. Quick to judge: count the primitives rendered. Removes all six | Logic wrappers lose their own story, so their behaviour needs a test. Stricter than any source read |
+| **A. Base components and real patterns (recommended, tested by the five questions below)** | Sidebar matches what a designer can pick. Removes all six | Logic wrappers lose their own story, so their behaviour needs a test. Stricter than any source read |
 | B. Only design-system package components | Simplest to check: the folder decides | Hides real composites such as ContentCard, Drawer and Pagination, because they live in the web app |
 | C. Name check only | Can be automated in the title validator | Does not stop a wrapper with an approved name |
 
-Working definitions for option A:
+**Correction, 2026-12-24: counting components is the wrong test.** Checked against all current entries, "two or more" fails real ones: Card (Chip and MediaLabel) would become a Pattern, while Pagination (IndexCell only), FilterStrip (Chip only), Drawer and PageHeader (no DS component) would lose their entries. The recommended test asks what the component adds, in this order. The first match wins.
 
-| Tier | Test | Storybook entry | Where its logic is checked |
-|---|---|---|---|
-| Base component | Has its own look and API in the design system | Yes, under Components | Its own stories |
-| Base component + logic | Renders one base component, plus behaviour, data or placement | None. A new look is a case in the base component's stories | A smoke or unit test, or the stories of the composite that uses it |
-| Pattern | Renders two or more base components with its own layout | Yes, under Patterns | Its own stories |
-| No visual output | Renders nothing | None | A smoke or unit test |
+| Order | Question | Tier | Storybook entry | Examples |
+|---|---|---|---|---|
+| 1 | Does it draw nothing? | Behaviour only | None | SeoHead |
+| 2 | Is what it draws one instance of a base component, with only behaviour or placement added? | Base component + logic | None. A new look is a case in the base component's stories | ThemeToggle, ContentsStrip, MediaLabel |
+| 3 | Does it map content data onto one base component, with output that differs by content type? | Content adapter | Yes, under Patterns, for the mapping only | ContentCard, ContentList |
+| 4 | Does it arrange several parts, or repeat one, in its own layout? | Pattern | Yes, under Patterns | Pagination, FilterStrip, AlphaFilter, StatTileSection |
+| 5 | Does it have its own look and API for one job? | Base component | Yes, under Components | Chip, Button, Card, Drawer |
+
+A base component may contain others through slots or props (Card holds Chips) and stay a base component: it is picked and used as one thing.
+
+### Where logic is documented
+
+No source read defines the middle tier, but four say how to handle logic (read 2026-12-24): [React](https://react.dev/learn/reusing-logic-with-custom-hooks) moves reusable logic into named hooks. [Storybook on pages](https://storybook.js.org/docs/writing-stories/build-pages-with-storybook) suggests splitting the part with logic from the part that draws. [Storybook on interaction tests](https://storybook.js.org/docs/writing-tests/interaction-testing) checks behaviour inside a story and warns against doing it for every component. [Primer](https://primer.style/product/getting-started/react/extending-components/) documents wrapping on a guide page and recommends a test for wrappers around its slot components. React Aria's architecture page, patterns.dev and Brad Frost's ecosystem article did not load.
+
+| Option | Good for | Cost |
+|---|---|---|
+| **File header plus a named test (recommended for base component + logic)** | Sits beside the code, and the test fails when the behaviour breaks | Not browsable in Storybook |
+| **Contract file (recommended for DS components)** | States, forbidden combinations and accessibility, already rendered in Storybook | DS package only |
+| Interaction test in a story | Behaviour a person can see: open, select, focus | Needs a story, so not for the no-entry tiers |
+| Custom hook with its own test | Logic used by two or more components | Overhead for a single use |
+| Separate docs site or one "Behaviours" page in Storybook | A large team with many consumers | Hand-kept copy that goes stale; no reader today |
+
+The file header has three lines: `Renders:` (the base component), `Adds:` (the logic), `Checked by:` (the test or parent story path).
+
+### Recommended updates to other entries (input to S3)
+
+| Entry | Recommendation | Where |
+|---|---|---|
+| `.indexHeader*` in `TaxonomyArchivePage.module.css` | Unused copy of the LetterSectionHeader look: no JSX reads it (`git grep indexHeader`). Delete | S9 |
+| Patterns/CitedBlock, Patterns/ImageGallery | Both stories render `PageSections` with one section type. Fold into the PageSections stories | new issue |
+| Patterns/Drawer | Move to Components: own look, one job, 5 files use it | new issue |
+| Patterns/SidebarNav | Check against Components/Sidebar: PageSidebar uses both. Merge, or say in each what it is for | new issue |
+| Patterns/PreviewBanner | Move to Regions, beside ConsentBanner and Preheader | new issue |
+| Components/IndexGroup | Only adds a group label around IndexCell. Fold its story into IndexCell | new issue |
+| AppShell, Box, Columns, Page, Surface, Skeleton, Label, ErrorMessage, HelperText | No production render site (`pnpm ds:usage`, 2026-12-24, excluding stories, docs, dev pages and the Contentful POC). Keep each with a reason or remove it | new issue |
+| Components/CardListing, Patterns/CardBuilder | Already being merged | #472 |
+| ContentCard, ContentList, Pagination, FilterStrip, AlphaFilter, ContentNav, PageHeader | Keep | none |
+
+### Recommended rule and checklist updates (input to S2)
+
+| File | Update |
+|---|---|
+| `.claude/rules/storybook.md` §The variant test | Replace the three-row table with the five ordered questions. Remove the row that gives every wrapper with logic a story |
+| `.claude/rules/storybook.md` §Sidebar categories | Point Components and Patterns at the same questions, and move Drawer out of the Patterns examples |
+| `.claude/rules/react.md` §Component choice gate | Add the three-line file header for a base component + logic. Add a step: when a component is removed, search page stylesheets for leftover copies of its look |
+| `docs/conventions/contract-review.md` | Row 11: also search page stylesheets for a hand-built or leftover copy. Row 12: list entries that render only this component |
+| `docs/conventions/component-registry.md` §Storybook story rule | Replace its own version of the rule with a pointer to `storybook.md`, so there is one copy |
+| `.claude/rules/css-layout.md` or `tokens.md` | A line that must be seen on the page background uses `--st-color-rule-section`. `--st-color-border-subtle` is for lines on a card surface: on the light page background it is the same colour, 1.00:1 |
 
 ## Metadata plan
 
@@ -73,15 +115,15 @@ Not applicable, no content piece.
 
 Every item names its phase.
 
-- [ ] **S1 (Phase 0), design:** vspec for the `SectionLabel` variant: name, size, colour and line, light and dark, 375px and desktop, `#` and `W`. The target API is written with `docs/conventions/ds-change-brief.md`.
+- [ ] **S1 (Phase 0), design:** vspec for the `SectionLabel` variant: name, size, colour and line, light and dark, 375px and desktop, `#` and `W`. The line is too pale today (Bex, 2026-12-24): `--st-color-border-subtle` is `#F2F2F3` on a `#F2F2F3` page, 1.00:1, and 1.15:1 in dark. Show two choices: medium grey `--st-color-rule-section` (2.25:1 light, 1.84:1 dark; recommended, it is the site's existing section line and keeps pink for the letter) and pink (3.24:1 light, 5.13:1 dark). The target API is written with `docs/conventions/ds-change-brief.md`.
 - [ ] **S2 (Phase 0), rules:** draft the diff to `.claude/rules/storybook.md` §Sidebar categories and §The variant test (the row that lets a wrapper with logic keep a story), and to `.claude/rules/react.md` where it points there. Shown for approval, not applied.
-- [ ] **S3 (Phase 0), audit:** classify every other `Components/` and `Patterns/` entry against the tier table, one row each. Entries outside the six that fail are filed as issues, not fixed here.
+- [ ] **S3 (Phase 0), audit:** classify every other `Components/` and `Patterns/` entry against the five questions, one row each. Entries outside the six that fail are filed as issues, not fixed here.
 - [ ] **S4 (Phase 1), Storybook:** delete `IconButton.audit.stories.tsx`. Its list of icon buttons kept as custom code (KnowledgeGraph zoom, lightbox, carousel, graph close) is re-checked against the code first: `KnowledgeGraph.jsx` already uses IconButton, so the note is out of date. Any still custom is filed as an issue or declined with a reason.
 - [ ] **S5 (Phase 1), Storybook:** delete `ThemeToggle.stories.tsx`. Confirm IconButton's stories and Snapshot show the circle shape with Sun and Moon, and correct the header comment in `IconButton.stories.tsx` that points at `Patterns/ThemeToggle`. Component stays.
 - [ ] **S6 (Phase 1), Storybook and tests:** delete `SeoHead.stories.jsx`. Its check that the title and description are written moves to a test first. Component stays.
 - [ ] **S7 (Phase 1), Storybook:** delete `ContentsStrip.stories.jsx`. Chip's Tag story already has the closed and open "Open Contents" case. Add a 375px case to PageSidebar's stories so the fixed bar is still seen by Chromatic. Component stays.
 - [ ] **S8 (Phase 1), Storybook:** delete `MediaLabel.stories.tsx`. Move its width, tool state and media treatment cases to one Media story section, and its card cases to Card's stories, with Snapshot rows for each. `MediaLabel.tsx` and its CSS stay where they are and keep their export.
-- [ ] **S9 (Phase 2), DS and frontend:** add the variant to `SectionLabel`, use it in `GlossaryArchivePage.jsx` and its story, and delete `LetterSectionHeader.jsx`, its CSS and its stories.
+- [ ] **S9 (Phase 2), DS and frontend:** add the variant to `SectionLabel`, use it in `GlossaryArchivePage.jsx` and its story, delete the unused copy of the look in `TaxonomyArchivePage.module.css` (`.indexHeader`, `.indexHeaderGlyph`, `.indexHeaderRule`), and delete `LetterSectionHeader.jsx`, its CSS and its stories.
 - [ ] **S10 (Phase 3), rules and records:** apply the approved rule diff, run the followability walkthrough, and update `docs/conventions/component-registry.md`, `scripts/story-structure-allowlist.json` and `apps/storybook/snapshot-allowlist.json`.
 
 ## Phases
@@ -97,13 +139,13 @@ Every item names its phase.
 
 - [ ] `git ls-files '*.stories.*' | grep -E 'ContentsStrip|SeoHead|ThemeToggle|MediaLabel|IconButton\.audit|LetterSectionHeader'` returns nothing.
 - [ ] `git grep -n LetterSectionHeader -- apps packages docs/conventions` returns nothing.
-- [ ] The A to Z letters on `/glossary` are real headings at the level the vspec names, with no skipped level on the page, and `pnpm --filter storybook test:a11y` passes.
+- [ ] The A to Z letters on `/glossary` are real headings at the level the vspec names, with no skipped level on the page, the line is visible in both themes, and `pnpm --filter storybook test:a11y` passes.
 - [ ] `/glossary` matches the approved vspec in light and dark, at 375px and desktop.
 - [ ] ThemeToggle, SeoHead, ContentsStrip and MediaLabel source files have no behaviour change (`git diff` shows comments at most).
 - [ ] A test fails when SeoHead stops writing the title or the description. `tests/smoke/contents-strip.spec.ts` still passes.
 - [ ] Every case in the deleted stories is either in a named base component or composite story, or listed as dropped with a reason.
 - [ ] `pnpm validate:ai-provenance`, `pnpm validate:story-titles`, `pnpm validate:story-structure`, `pnpm validate:snapshots`, `pnpm validate:registry-stories` and `pnpm validate:contracts` pass. No allowlist gains a row, except a `snapshot-allowlist.json` row with a reason if PageSidebar needs a 375px frame.
-- [ ] The rule in `.claude/rules/storybook.md` states the four tiers, and the classification from S3 has no unexplained failure.
+- [ ] The rule in `.claude/rules/storybook.md` states the five questions, and the classification from S3 has no unexplained failure.
 - [ ] Chromatic approved at the ship.
 
 ## Human QA Walkthrough — example local pages
@@ -134,7 +176,7 @@ Every item names its phase.
 - Fixing entries outside the six. S3 files them.
 - `CardListing` (#472), the MetadataCard rename (#477), stories named by place of use (#440).
 - A new Heading primitive. It would overlap `SectionLabel`.
-- A new validator for the rule. Counting rendered primitives needs a read, not a pattern match.
+- A new validator for the rule. The five questions need a read, not a pattern match.
 - Schema, GROQ and content: nothing here touches them.
 
 ## Related
