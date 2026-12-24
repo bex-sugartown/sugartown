@@ -22,7 +22,7 @@
 
 ## Storybook story rule
 
-Web adapter stories are only created when the adapter adds **visually distinct behaviour** vs the DS primitive (e.g. ContentCard adds data-driven field layout; MetadataCard adds the field grid). A web adapter that only swaps `<a href>` for `<Link to>` does **not** get its own story — the DS primitive story provides all needed VRT coverage.
+Which components get a Storybook entry, and in which category, is decided by the five questions in `.claude/rules/storybook.md` §The variant test. A row whose component has no entry says "no story, see {parent story title}" in its Storybook column; `pnpm validate:registry-stories` looks for the words "no story".
 
 ---
 

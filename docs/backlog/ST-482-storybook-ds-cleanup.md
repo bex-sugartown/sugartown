@@ -241,7 +241,7 @@ Every item names its phase.
 - [x] **S7 (Phase 1), Storybook:** delete `ContentsStrip.stories.jsx`. Chip's Tag story already has the closed and open "Open Contents" case. Add a 375px case to PageSidebar's stories so the fixed bar is still seen by Chromatic. Component stays.
 - [x] **S8 (Phase 1), Storybook:** delete `MediaLabel.stories.tsx`. Move its width, tool state and media treatment cases to one Media story section, and its card cases to Card's stories, with Snapshot rows for each. `MediaLabel.tsx` and its CSS stay where they are and keep their export.
 - [x] **S9 (Phase 2), DS and frontend:** add the variant to `SectionLabel`, use it in `GlossaryArchivePage.jsx` and its story, delete the unused copy of the look in `TaxonomyArchivePage.module.css` (`.indexHeader`, `.indexHeaderGlyph`, `.indexHeaderRule`), move List's dotted row line to a shared `packages/design-system/src/styles/rules.module.css` (`.dottedRule`) and use it in `List` and in `.termDd`, and delete `LetterSectionHeader.jsx`, its CSS and its stories.
-- [ ] **S10 (Phase 3), rules and records:** apply the approved rule diff, run the followability walkthrough, and update `docs/conventions/component-registry.md`, `scripts/story-structure-allowlist.json` and `apps/storybook/snapshot-allowlist.json`.
+- [x] **S10 (Phase 3), rules and records:** apply the approved rule diff, run the followability walkthrough, and update `docs/conventions/component-registry.md`, `scripts/story-structure-allowlist.json` and `apps/storybook/snapshot-allowlist.json`.
 
 ## Phases
 
@@ -250,7 +250,7 @@ Every item names its phase.
 | 0 | Vspec, target API, rule choice and diff, entry classification | S1, S2, S3 | Bex signs off the vspec, the rule and the diff in one batch | [x] |
 | 1 | Five entries removed, cases moved | S4 to S8 | none | [x] |
 | 2 | SectionLabel variant live on `/glossary`, LetterSectionHeader deleted | S9 | none | [x] |
-| 3 | Rule applied, registry and allowlists match | S10 | none, the diff was approved at Phase 0 | [ ] |
+| 3 | Rule applied, registry and allowlists match | S10 | none, the diff was approved at Phase 0 | [x] |
 
 ## Phase 1: where each case went
 

@@ -19,6 +19,16 @@ Applies to any CSS file `validate:tokens` scans: `apps/web/src/` (design-system 
 
 **For any other typography or spacing token, verify the computed value, not just the name.** Grep the resolved value in `tokens.css` and cross-check it against `/story/foundations-typography-conventions--default` in Storybook. Record the resolved value. A mismatch needs a new semantic token before implementation begins.
 
+**Pick a divider by its job, not by its colour.** Neighbouring lines with different jobs differ in weight or texture as well as shade. (SUG-177 set the tiers; #482: two solid 1px greys, one per letter and one per term, could not be told apart.)
+
+| Job | Line | Token |
+|---|---|---|
+| Opens a section or list | 2px solid | `--st-color-rule-section` |
+| Closes a list, once at its end, never between its sections | 1px solid | `--st-color-rule-section` |
+| Separates rows, none after the last | dotted (`dottedRule` from `rules.module.css`), or 1px solid where no section line is near | `--st-color-rule-accent` |
+| Separates columns | 1px solid | `--st-color-rule-accent` |
+| Any line inside a card or white surface | 1px solid | `--st-color-border-subtle`: never on the page background, where it is the same colour in light (1.00:1) |
+
 **No raw colour value in a component CSS file.** Every colour resolves through a `--st-*` token reference. If the token does not exist yet, add it to `tokens.css` first, in a separate commit.
 
 **Inline CSS custom property injection on DS components is banned.** `style={{ '--st-table-header-bg': '#fff' }}` bypasses the token graph and has to be removed every time the token is renamed. To vary a visual zone from the call site, add a `tone` value: define the prop, add the token to `tokens.json`, apply it in the component CSS.
