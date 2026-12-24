@@ -26,10 +26,13 @@ export default function StatTileSection({
   return (
     <div id={id} className={className}>
       {hasLabel && <SectionLabel number={number} name={name} title={title} kicker={kicker} />}
-      <Grid spacing="0" accentTop accentColor={accentColor} columns={columns} tabletColumns={2}>
-        {tiles.map(({ key, ...tile }, i) => <StatTile key={key ?? i} {...tile} />)}
-      </Grid>
-      {footer}
+      {/* One element, so a parent that spaces its children keeps the footer against the grid. */}
+      <div>
+        <Grid spacing="0" accentTop accentColor={accentColor} columns={columns} tabletColumns={2}>
+          {tiles.map(({ key, ...tile }, i) => <StatTile key={key ?? i} {...tile} />)}
+        </Grid>
+        {footer}
+      </div>
     </div>
   )
 }

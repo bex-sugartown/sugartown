@@ -29,6 +29,8 @@ Meter is the thin horizontal bar that shows a measured amount against its range,
 
 The legend of a segmented bar is always drawn: colour alone does not name a part.
 
+Both production callers use `segments`; the single-value form has none on 2026-12-24. `className` is for placing the Meter in a parent layout, and no production caller passes it.
+
 ## States
 
 None. A Meter is not a control. A value outside its range is drawn at the nearest end.

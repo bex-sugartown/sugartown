@@ -20,6 +20,7 @@ StatTile is the borderless tile that states one number, or one short title, with
 
 - Summarising a piece of content with an image, tags or several links: use Card.
 - A score rated against thresholds: use ScoreRing.
+- A Core Web Vital with its good or poor rating: `CwvSnapshot` in `apps/web` draws its own tile.
 - A tile outside a grid that needs its own border: StatTile has none; use Card.
 - Rows of comparable records, such as a release history: use Table.
 
@@ -33,6 +34,7 @@ None. A tile changes by what it holds, not by kind.
 - Label colour: `ink` (default) or `brand`.
 - Slots: `chip` takes a Chip, `bar` takes a Meter. `foot` stays at the bottom of the tile, so feet line up across a row.
 - `clampBody` cuts the body to two lines, for text whose length the page does not control.
+- `className` is for placing the tile in a parent layout, never for restyling it. No production caller passes it, or `chip`, on 2026-12-24.
 
 ## States
 
