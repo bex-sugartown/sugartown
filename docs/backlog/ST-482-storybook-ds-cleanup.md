@@ -221,7 +221,7 @@ Run 2026-12-24. `check-epic-doc.js` passes; `--drift` reports no rule change and
 | Naming rule (option A, five questions) and the rule diff | Approved by Bex 2026-12-24. Applied in Phase 3 |
 | Follow-up issues | Filed 2026-12-24: #483 (misplaced entries), #484 (SidebarNav and Sidebar), #485 (nine unused components) |
 | Line treatment | Chosen by Bex 2026-12-24 after a pause: two solid 1px greys clashed, so the glossary takes ContentList's lines. Options: `docs/drafts/ST-482/ST-482-divider-options.html` |
-| SectionLabel vspec | Redrawn with that choice, awaiting sign-off |
+| SectionLabel vspec | Redrawn with that choice and one closing line at the end of the list (Bex, 2026-12-24), awaiting sign-off |
 | Line table in `.claude/rules/tokens.md` | Replaces the one-line divider rule in the approved diff, awaiting approval |
 
 ## Metadata plan
@@ -232,7 +232,7 @@ Not applicable, no content piece.
 
 Every item names its phase.
 
-- [ ] **S1 (Phase 0), design:** vspec for the `SectionLabel` variant: name, size, colour and line, light and dark, 375px and desktop, `#` and `W`. The line is too pale today (Bex, 2026-12-24): `--st-color-border-subtle` is `#F2F2F3` on a `#F2F2F3` page, 1.00:1, and 1.15:1 in dark. Chosen 2026-12-24: the lines ContentList uses, 2px `--st-color-rule-section` beside the letter and dotted `--st-color-rule-accent` between terms, none after a letter's last term. The target API is written with `docs/conventions/ds-change-brief.md`.
+- [ ] **S1 (Phase 0), design:** vspec for the `SectionLabel` variant: name, size, colour and line, light and dark, 375px and desktop, `#` and `W`. The line is too pale today (Bex, 2026-12-24): `--st-color-border-subtle` is `#F2F2F3` on a `#F2F2F3` page, 1.00:1, and 1.15:1 in dark. Chosen 2026-12-24: the lines ContentList uses, 2px `--st-color-rule-section` beside the letter and dotted `--st-color-rule-accent` between terms, none after a letter's last term, and one 1px `--st-color-rule-section` line after the last letter shown. The target API is written with `docs/conventions/ds-change-brief.md`.
 - [x] **S2 (Phase 0), rules:** draft the diff to `.claude/rules/storybook.md` §Sidebar categories and §The variant test (the row that lets a wrapper with logic keep a story), and to `.claude/rules/react.md` where it points there. Shown for approval, not applied.
 - [x] **S3 (Phase 0), audit:** classify every other `Components/` and `Patterns/` entry against the five questions, one row each. Entries outside the six that fail are filed as issues, not fixed here.
 - [ ] **S4 (Phase 1), Storybook:** delete `IconButton.audit.stories.tsx`. Its list of icon buttons kept as custom code (KnowledgeGraph zoom, lightbox, carousel, graph close) is re-checked against the code first: `KnowledgeGraph.jsx` already uses IconButton, so the note is out of date. Any still custom is filed as an issue or declined with a reason.
@@ -295,6 +295,7 @@ Every item names its phase.
 - `CardListing` (#472), the MetadataCard rename (#477), stories named by place of use (#440).
 - A new Heading primitive. It would overlap `SectionLabel`.
 - A new validator for the rule. The five questions need a read, not a pattern match.
+- Moving the glossary term rows into ContentList or DescriptionList. Decided 2026-12-24: the letter lives in SectionLabel and ContentList shares its lines only. ContentList's rows have no place for a definition and its list markup would drop the term and definition pairing.
 - Schema, GROQ and content: nothing here touches them.
 
 ## Related
