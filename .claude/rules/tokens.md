@@ -23,7 +23,8 @@ Applies to any CSS file `validate:tokens` scans: `apps/web/src/` (design-system 
 
 | Job | Line | Token |
 |---|---|---|
-| Opens a section or list | 2px solid | `--st-color-rule-section` |
+| Sits under a page section's heading | 1px solid, drawn by `SectionLabel` itself: add no second line | `--st-color-ink` (dark: `--st-color-border-strong`) |
+| Opens a list, or a group inside one (a glossary letter) | 2px solid | `--st-color-rule-section` |
 | Closes a list, once at its end, never between its sections | 1px solid | `--st-color-rule-section` |
 | Separates rows, none after the last | dotted (`dottedRule` from `rules.module.css`), or 1px solid where no section line is near | `--st-color-rule-accent` |
 | Separates columns | 1px solid | `--st-color-rule-accent` |
