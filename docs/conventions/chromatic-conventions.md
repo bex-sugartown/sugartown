@@ -160,10 +160,10 @@ icon: {
 | `apps/web/src/components/PageSections.stories.tsx` | 11 | 9 | ✅ Done — SUG-192 (one story per section *type*, not per variant — see note below) |
 | **Total (16 files, SUG-191 + SUG-192)** | **142** | **51** | **−91 stories (−64.1%)** |
 
-**PageSections is the one file that legitimately sits above 3.** It's a section-builder registry, not a single component with visual variants — each story documents a distinct section *type* (Hero, Text, CTA, Callout, Accordion, StatCard, Mermaid, CardBuilder), so one story per type plus one combined `Snapshot (Chromatic)` is the correct shape, not a violation of the rule above. Don't flag it in a future audit pass.
+**PageSections is the one file that legitimately sits above 3.** It's a section-builder registry, not a single component with visual variants — each story documents a distinct section *type* (Hero, Text, CTA, Callout, Accordion, StatTile, Mermaid, CardBuilder), so one story per type plus one combined `Snapshot (Chromatic)` is the correct shape, not a violation of the rule above. Don't flag it in a future audit pass.
 
 **Naming trap found during SUG-192** — three of the six original audit rows named the wrong file, because a differently-named or deprecated component shared the visual name:
-- "Tile (StatCard)" → the *actual* live pattern is `apps/web/src/components/StatCard.stories.jsx`. `apps/web/src/design-system/components/tile/Tile.stories.tsx` is a **deprecated, unrelated** component (`Patterns/Tile`, see SUG-149) — still at 7 stories, intentionally out of scope, not a lingering violation.
+- "Tile (StatCard)" → the *actual* live pattern is `apps/web/src/components/StatCard.stories.jsx`. `apps/web/src/design-system/components/tile/Tile.stories.tsx` is a **deprecated, unrelated** component (`Patterns/Tile`, see SUG-149) — still at 7 stories, intentionally out of scope, not a lingering violation. (Both were retired into StatTile by #476; its stories are `packages/design-system/src/components/StatTile/StatTile.stories.tsx`.)
 - "ScoreRing" and "FilterBar" — both rows originally pointed at `apps/web/src/design-system/components/{score-ring,FilterBar}/`, which have no `.stories.tsx` at all (that's the web-adapter directory). The real story files live in `packages/design-system/src/components/`.
 
 Before auditing a component's story count, confirm the path actually resolves and renders in Storybook — don't trust a prior audit's file reference without checking.

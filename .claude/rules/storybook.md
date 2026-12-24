@@ -17,7 +17,7 @@ Loads when a session reads Storybook config, stories, or the DS documentation he
 |---|---|
 | Foundations | tokens, colours, typography, icons, layout primitives |
 | Components | single-purpose primitives (Chip, Button, Form fields) |
-| Patterns | composites built from components, and app-level pieces (Drawer, KnowledgeGraph, Tile) |
+| Patterns | composites built from components, and app-level pieces (Drawer, KnowledgeGraph, StatTileSection) |
 | Regions | Header, Footer, Hero, Preheader, ConsentBanner |
 | Pages | page templates |
 | Docs | Welcome, Contributing, Contracts, Story Template |
