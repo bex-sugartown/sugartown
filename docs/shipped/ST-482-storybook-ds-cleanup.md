@@ -1,11 +1,11 @@
 ---
 **Epic:** ST-482 — Storybook and DS cleanup: every entry is a base component or a real composite
 **Issue:** [#482](https://github.com/bex-sugartown/sugartown/issues/482)
-**Status:** In Progress
+**Status:** Done
 **Priority:** 🟢 Next
 **Merge strategy:** (b) Single close-out — one long-lived branch, one CHANGELOG line at the end
 **Visual:** yes, for the SectionLabel variant only
-**Vspec:** `docs/drafts/ST-482/ST-482-storybook-ds-cleanup.vspec.html`
+**Vspec:** `docs/shipped/ST-482-storybook-ds-cleanup.vspec.html`
 **Aligned:** 2026-12-24
 ---
 
@@ -283,16 +283,16 @@ SectionLabel joins the contract rollout list in `scripts/ds-contract.js`, so `pn
 
 ## Acceptance Criteria
 
-- [ ] `git ls-files '*.stories.*' | grep -E 'ContentsStrip|SeoHead|ThemeToggle|MediaLabel|IconButton\.audit|LetterSectionHeader'` returns nothing.
-- [ ] `git grep -n LetterSectionHeader -- apps packages docs/conventions` returns nothing.
-- [ ] The A to Z letters on `/glossary` are real headings at the level the vspec names, with no skipped level on the page, the line is visible in both themes, and `pnpm --filter storybook test:a11y` passes.
-- [ ] ContentList's row line has the same computed style before and after the move, in both themes.
-- [ ] `/glossary` matches the approved vspec in light and dark, at 375px and desktop.
-- [ ] ThemeToggle, SeoHead, ContentsStrip and MediaLabel source files have no behaviour change (`git diff` shows comments at most).
-- [ ] A test fails when SeoHead stops writing the title or the description. `tests/smoke/contents-strip.spec.ts` still passes.
-- [ ] Every case in the deleted stories is either in a named base component or composite story, or listed as dropped with a reason.
-- [ ] `pnpm validate:ai-provenance`, `pnpm validate:story-titles`, `pnpm validate:story-structure`, `pnpm validate:snapshots`, `pnpm validate:registry-stories` and `pnpm validate:contracts` pass. No allowlist gains a row, except a `snapshot-allowlist.json` row with a reason if PageSidebar needs a 375px frame.
-- [ ] The rule in `.claude/rules/storybook.md` states the five questions, and the classification from S3 has no unexplained failure.
+- [x] `git ls-files '*.stories.*' | grep -E 'ContentsStrip|SeoHead|ThemeToggle|MediaLabel|IconButton\.audit|LetterSectionHeader'` returns nothing.
+- [x] `git grep -n LetterSectionHeader -- apps packages docs/conventions` returns nothing.
+- [x] The A to Z letters on `/glossary` are real headings at the level the vspec names, with no skipped level on the page, the line is visible in both themes, and `pnpm --filter storybook test:a11y` passes.
+- [x] ContentList's row line has the same computed style before and after the move, in both themes.
+- [x] `/glossary` matches the approved vspec in light and dark, at 375px and desktop.
+- [x] ThemeToggle, SeoHead, ContentsStrip and MediaLabel source files have no behaviour change (`git diff` shows comments at most).
+- [x] A test fails when SeoHead stops writing the title or the description. `tests/smoke/contents-strip.spec.ts` still passes.
+- [x] Every case in the deleted stories is either in a named base component or composite story, or listed as dropped with a reason.
+- [x] `pnpm validate:ai-provenance`, `pnpm validate:story-titles`, `pnpm validate:story-structure`, `pnpm validate:snapshots`, `pnpm validate:registry-stories` and `pnpm validate:contracts` pass. No allowlist gains a row, except a `snapshot-allowlist.json` row with a reason if PageSidebar needs a 375px frame.
+- [x] The rule in `.claude/rules/storybook.md` states the five questions, and the classification from S3 has no unexplained failure.
 - [ ] Chromatic approved at the ship.
 
 ## Human QA Walkthrough — example local pages
@@ -331,6 +331,60 @@ SectionLabel joins the contract rollout list in `scripts/ds-contract.js`, so `pn
 
 - **GitHub:** [#482](https://github.com/bex-sugartown/sugartown/issues/482)
 - **Issues:** #438, #440, #450, #472, #477
-- **Follow-ups:** #483, #484, #485
+- **Follow-ups:** #483, #484, #485, #486
 - **Earlier work:** #400 and #413 (sidebar categories), #414 and #416 (variant test), `docs/reviews/post-mortem/2026-12-19-ds-storybook-duplication.md`
 - **Epic template:** `docs/epic-template.md` — complete Files to Modify at activation time
+
+## Close-out review
+
+| **Collaboration** | 2h 01m active across 1 day, 2026-12-24 · 19 messages from Bex · measured 2026-12-24 by `pnpm collab:time 482` |
+|---|---|
+
+`Reviewed: code-review medium ab38fad9^..HEAD; found 0, fixed 0, declined 0` (counts are important findings).
+
+<!-- Chromatic: pending -->
+**Chromatic: pending ship.** Changed snapshots to expect: SectionLabel, GlossaryArchivePage, IconButton, Media, Card, and a new PageSidebar Mobile. ContentList should not change.
+
+**Visual QA: pending ship.** Look at `/glossary` in light and dark, at desktop and phone width: the pink letters, the 2px line beside each, the dotted lines between terms, and one thin line after the last letter. Then `/articles` in list view, which should look as it does today.
+
+### Acceptance criteria
+
+| Criterion | Evidence (2026-12-24) |
+|---|---|
+| Six story files gone | The `git ls-files` command returns nothing |
+| No LetterSectionHeader reference | The `git grep` command returns nothing |
+| Letters are headings, lines visible, a11y passes | `/glossary` reads H1, H2 Categories, H2 A to W, so no level is skipped. `pnpm --filter storybook test:a11y`: 960 of 960 |
+| ContentList's line unchanged | 342 elements and pseudo-elements per theme, no computed-style difference; eight screenshots byte-identical |
+| `/glossary` matches the vspec | Measured in light and dark at 1280 and 375, on the dev server, and in light on the production build. Bex's own review is at the ship |
+| No behaviour change in the four kept components | `git diff ab38fad9^..HEAD` on their source files shows only the deleted MediaLabel story |
+| SeoHead has a test | `tests/smoke/seo-head.spec.ts` fails with the title or description write removed. `pnpm test:smoke`: 103 of 103, `contents-strip.spec.ts` included |
+| Every story case accounted for | Table under "Phase 1: where each case went" |
+| Validators pass | All six exit 0. One new `snapshot-allowlist.json` row, for PageSidebar at 375px |
+| Five questions in the rule | `.claude/rules/storybook.md` §The variant test |
+| Chromatic | Open until the ship |
+
+### What didn't work
+
+- The first vspec used two solid 1px greys, for letters and for terms. They clashed on the page, and Phase 0 paused until the lines were redrawn from ContentList.
+- Two Playwright runs at once shared one results folder and broke five tests. The suite was rerun alone.
+- The Phase 0 rule diff missed three reference docs that named the deleted component, so Phase 2 needed a second approval.
+- The approved divider table left out the line under a normal section heading. The Phase 3 walkthrough found it, and the row was added before close.
+
+### Follow-ups
+
+| Follow-up | Kind | Where it went |
+|---|---|---|
+| Six entries in the wrong category | implementation | #483 |
+| SidebarNav and Sidebar: one component or two | implementation | #484 |
+| Nine design-system components with no production use | implementation | #485 |
+| Graph and Drawer close buttons could use IconButton | implementation | #486 |
+| Lightbox and carousel buttons to IconButton | implementation | Declined: they sit on images and need a dark fill, a white ring and a 44px target |
+
+### Friction line
+
+Two approvals were asked for twice because the first diff did not cover every file that named the thing being changed.
+
+## Post-ship checks
+
+- [ ] Letters are headings on the live site: open `https://sugartown.io/glossary` in a browser script and count `main h2`; expect Categories plus one per letter shown.
+- [ ] person: look at `/glossary` in light and dark, and at `/articles` in list view.
