@@ -30,7 +30,7 @@ const meta: Meta<typeof SidebarNav> = {
     docs: {
       description: {
         component:
-          '**Use for:** a list of links to the sections of a page, with the current one marked. **Not for:** the side column that holds it; that is Sidebar. On small screens the same list goes inside Drawer.',
+          '**Use for:** a list of navigation links, to sections of a page or to other pages, with the current one marked. **Not for:** the side column that holds it; that is Sidebar. On small screens the same list goes inside Drawer.',
       },
     },
   },
