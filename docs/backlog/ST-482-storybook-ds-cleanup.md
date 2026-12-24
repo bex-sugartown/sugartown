@@ -240,7 +240,7 @@ Every item names its phase.
 - [x] **S6 (Phase 1), Storybook and tests:** delete `SeoHead.stories.jsx`. Its check that the title and description are written moves to a test first. Component stays.
 - [x] **S7 (Phase 1), Storybook:** delete `ContentsStrip.stories.jsx`. Chip's Tag story already has the closed and open "Open Contents" case. Add a 375px case to PageSidebar's stories so the fixed bar is still seen by Chromatic. Component stays.
 - [x] **S8 (Phase 1), Storybook:** delete `MediaLabel.stories.tsx`. Move its width, tool state and media treatment cases to one Media story section, and its card cases to Card's stories, with Snapshot rows for each. `MediaLabel.tsx` and its CSS stay where they are and keep their export.
-- [ ] **S9 (Phase 2), DS and frontend:** add the variant to `SectionLabel`, use it in `GlossaryArchivePage.jsx` and its story, delete the unused copy of the look in `TaxonomyArchivePage.module.css` (`.indexHeader`, `.indexHeaderGlyph`, `.indexHeaderRule`), move List's dotted row line to a shared `packages/design-system/src/styles/rules.module.css` (`.dottedRule`) and use it in `List` and in `.termDd`, and delete `LetterSectionHeader.jsx`, its CSS and its stories.
+- [x] **S9 (Phase 2), DS and frontend:** add the variant to `SectionLabel`, use it in `GlossaryArchivePage.jsx` and its story, delete the unused copy of the look in `TaxonomyArchivePage.module.css` (`.indexHeader`, `.indexHeaderGlyph`, `.indexHeaderRule`), move List's dotted row line to a shared `packages/design-system/src/styles/rules.module.css` (`.dottedRule`) and use it in `List` and in `.termDd`, and delete `LetterSectionHeader.jsx`, its CSS and its stories.
 - [ ] **S10 (Phase 3), rules and records:** apply the approved rule diff, run the followability walkthrough, and update `docs/conventions/component-registry.md`, `scripts/story-structure-allowlist.json` and `apps/storybook/snapshot-allowlist.json`.
 
 ## Phases
@@ -249,7 +249,7 @@ Every item names its phase.
 |---|---|---|---|---|
 | 0 | Vspec, target API, rule choice and diff, entry classification | S1, S2, S3 | Bex signs off the vspec, the rule and the diff in one batch | [x] |
 | 1 | Five entries removed, cases moved | S4 to S8 | none | [x] |
-| 2 | SectionLabel variant live on `/glossary`, LetterSectionHeader deleted | S9 | none | [ ] |
+| 2 | SectionLabel variant live on `/glossary`, LetterSectionHeader deleted | S9 | none | [x] |
 | 3 | Rule applied, registry and allowlists match | S10 | none, the diff was approved at Phase 0 | [ ] |
 
 ## Phase 1: where each case went
@@ -269,6 +269,17 @@ Every item names its phase.
 | MediaLabel | Card thumbnail, not flagged | Dropped: same as Card DefaultWithHero |
 
 Left as they were: Card has no `Default` story and Media has no Guidelines or Contract story. Both are allowlisted; #472 changes Card's stories and #438 covers the Guidelines.
+
+## Phase 2: what was measured
+
+| Check | Result (2026-12-24) |
+|---|---|
+| ContentList before and after | No difference in the computed styles of 342 elements and pseudo-elements per theme, across four List stories, and the eight screenshots are byte-identical. `/articles`, `/library` and `/tools/vercel` in the production build have the same row lines as the live site |
+| SectionLabel `folio` | Existing Snapshot rows unchanged in both themes; only the story's wrapper grew |
+| Glossary, dev and production build, 1280 and 375 | Letter 28px, weight 600, pink, `h2`; 2px line beside it; dotted between terms, none after a letter's last; one 1px closing line, also when one letter is picked |
+| Letter headings | 19 letters shown, 19 `h2` |
+
+SectionLabel joins the contract rollout list in `scripts/ds-contract.js`, so `pnpm validate:contracts` checks it.
 
 ## Acceptance Criteria
 

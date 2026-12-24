@@ -1,15 +1,17 @@
 /**
  * ## SectionLabel
  *
- * Three-zone folio row over a 1px ink baseline.
- * Layout: §NN · name (mono left) | Cormorant title (centre) | mono kicker (right)
+ * The heading row that names a section of a page and separates it with a line.
+ * Folio layout: §NN · name (mono left) | Cormorant title (centre) | mono kicker (right)
  *
  * SUG-99 | SUG-224 Phase 5 (promoted from apps/web)
  */
 
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
+import { ContractPage } from '@sugartown/storybook-docs';
 import { SectionLabel } from './SectionLabel';
+import sectionLabelContract from './SectionLabel.contract.md?raw';
 
 const meta: Meta<typeof SectionLabel> = {
   title: 'Components/SectionLabel',
@@ -62,6 +64,17 @@ export const TitleOnly: Story = {
   },
 };
 
+/** Index: one large letter with a line filling the row, for a narrow glyph, a wide one and "#". */
+export const Index: Story = {
+  render: () => (
+    <>
+      <SectionLabel variant="index" title="A" />
+      <SectionLabel variant="index" title="W" />
+      <SectionLabel variant="index" title="#" />
+    </>
+  ),
+};
+
 export const Snapshot: Story = {
   name: 'Snapshot (Chromatic)',
   parameters: { chromatic: { disableSnapshot: false }, layout: 'padded' },
@@ -70,6 +83,18 @@ export const Snapshot: Story = {
       <SectionLabel number="§ 03" name="Outcomes"  title="What changed for the client" kicker="90 days post-launch" />
       <SectionLabel number="§ 01" name="Challenge" title="The brief in one sentence" />
       <SectionLabel title="What changed for the client" />
+      <div>
+        <SectionLabel variant="index" title="A" />
+        <SectionLabel variant="index" title="W" />
+        <SectionLabel variant="index" title="#" />
+      </div>
     </div>
   ),
+};
+
+/** Contract: what SectionLabel means, its variants, forbidden combinations and props, read from SectionLabel.contract.md. */
+export const Contract: Story = {
+  name: 'Contract',
+  parameters: { layout: 'padded', controls: { disable: true }, actions: { disable: true } },
+  render: () => <ContractPage title="SectionLabel" contract={sectionLabelContract} />,
 };

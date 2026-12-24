@@ -35,19 +35,20 @@ Web adapter stories are only created when the adapter adds **visually distinct b
 |---|---|---|---|---|
 | Chip | Chip is the small label that names a thing, or lets a reader pick it, in a row, a filter or a card header. | Tag, Badge | 99 render sites in 29 files | `packages/ds/Chip/Chip.contract.md` |
 | Button | Button is the control that starts an action or goes to a place, drawn as a solid or outlined block with an uppercase label. | primary, secondary, tertiary | 41 render sites in 13 files | `packages/ds/Button/Button.contract.md` |
-| IconButton | IconButton is the square or round control that holds one icon and no visible text, so its accessible name must come from `aria-label`. | Square, Circle | 31 render sites in 6 files | `packages/ds/IconButton/IconButton.contract.md` |
-| Card | Card is the content surface that summarises one item with a title, optional metadata and a single link to the whole item. | default, elevated, listing, metadata, accent | 18 render sites in 8 files | `packages/ds/Card/Card.contract.md` |
+| IconButton | IconButton is the square or round control that holds one icon and no visible text, so its accessible name must come from `aria-label`. | Square, Circle | 30 render sites in 5 files | `packages/ds/IconButton/IconButton.contract.md` |
+| Card | Card is the content surface that summarises one item with a title, optional metadata and a single link to the whole item. | default, elevated, listing, metadata, accent | 17 render sites in 7 files | `packages/ds/Card/Card.contract.md` |
 | SegmentedControl | SegmentedControl is the joined group of options that switches one value or one view, built from Chip or IconButton so each option keeps their states. | chip, icon | 5 render sites in 4 files | `packages/ds/SegmentedControl/SegmentedControl.contract.md` |
 | StatTile | StatTile is the borderless tile that states one number, or one short title, with the label that names it. |  | 31 render sites in 8 files | `packages/ds/StatTile/StatTile.contract.md` |
 | Meter | Meter is the thin horizontal bar that shows a measured amount against its range, or a total split into its parts. | Single value, Segmented | 10 render sites in 4 files | `packages/ds/Meter/Meter.contract.md` |
+| SectionLabel | SectionLabel is the heading row that names a section of a page and separates it with a line. | folio, index | 45 render sites in 16 files | `packages/ds/SectionLabel/SectionLabel.contract.md` |
 <!-- /generated:contracts -->
 
 ---
 
 ## DS Primitives → Web Adapters
 
-All DS primitive components have a corresponding web adapter. Two components
-(Grid, SectionLabel) exist only in the web adapter layer and are
+All DS primitive components have a corresponding web adapter. Grid
+exists only in the web adapter layer and is
 documented in the section below.
 
 **Thruline audit (SUG-98, 2026-05-07):** All adapter pairs verified. No adapter
@@ -111,7 +112,7 @@ coupled to React Router / web data patterns that has no portable use case outsid
 | Component | Web Adapter | Storybook | Dark mode | Notes |
 |-----------|-------------|-----------|-----------|-------|
 | Grid | ✅ `web/design-system/grid/` | ✅ Components/Layout/Grid | ✅ | CSS grid layout utility. Layout concern, not a DS primitive. SUG-120: `accentColor` (brand/ink) + `tabletColumns` responsive breakpoint added; composition stories added. |
-| SectionLabel | ✅ `web/design-system/section-label/` | ✅ Components/SectionLabel | ✅ | Typography-only label row. Minimal; no value in porting. |
+| SectionLabel | ✅ re-exported from `packages/ds/SectionLabel/` | ✅ Components/SectionLabel | ✅ | Lives in the DS package, not only on the web. Variants and rules: its contract, listed above. |
 | Sidebar | ✅ `web/design-system/components/Sidebar/` | ✅ Components/Sidebar | ✅ (token-inherited) | Fixed-width sidebar panel. Used in PlatformLayout. No DS primitive — tightly coupled to web layout. SUG-153. |
 | SidebarNav | ✅ `web/design-system/components/SidebarNav/` | ✅ Patterns/SidebarNav | ✅ (token-inherited) | Vertical nav list with active-state scroll-spy. Used in platform sidebar. SUG-112. |
 | IconButton | ✅ `web/design-system/components/IconButton/` | ✅ Components/IconButton | ✅ (token-inherited) | Icon-only button wrapper. Canonical live instance: `ThemeToggle.jsx` (sun/moon toggle). ThemeToggle is a thin consumer — not a separate registry entry. |
@@ -157,7 +158,6 @@ These components own layout and data-binding logic. They consume DS primitives a
 | PreviewBanner | `web/components/PreviewBanner.jsx` | ✅ Patterns/PreviewBanner | — | Dev-only banner shown when draft preview mode is active. |
 | SeoHead | `web/components/SeoHead.jsx` | no story, draws nothing; checked by `tests/smoke/seo-head.spec.ts` | `seo` field on all document types | Injects `<title>`, meta description, og tags. Used by all page templates. |
 | NodesExample | `web/components/NodesExample.jsx` | ⚠️ no story | `node` documents | Interactive knowledge graph force-graph visualisation. Used on KnowledgeGraphArchivePage. |
-| LetterSectionHeader | `web/components/LetterSectionHeader.jsx` | ✅ Patterns/LetterSectionHeader | — | A–Z divider header used between alpha-bucket sections in TaxonomyArchivePage. |
 | ImageLightbox | `web/components/ImageLightbox.jsx` | ✅ Patterns/ImageLightbox | image galleries | |
 | PageSidebar | `web/components/PageSidebar.jsx` | ✅ Patterns/PageSidebar | TOC / related / series / AI disclosure | |
 | Pagination | `web/components/Pagination.jsx` | ✅ Patterns/Pagination | archive page query results | |
@@ -213,7 +213,7 @@ Storybook category: `Pages/`. Zero-config — created implicitly by `title: 'Pag
 | TaxonomyDetailPage | `web/pages/TaxonomyDetailPage.jsx` | ✅ Pages/TaxonomyDetailPage | TagDetail, CategoryDetail | Detail header with optional accent bar + ContentCard listing. SUG-156. |
 | ContentDetailPage | `web/pages/ArticlePage.jsx` · `NodePage.jsx` · `CaseStudyPage.jsx` | ✅ Pages/ContentDetailPage | ArticleShell, NodeShell, CaseStudyShell | Two-column shell: MetadataCard sidebar + PortableText body. `data-has-margin` triggers grid via `pages.module.css .detailPage`. SUG-156. |
 | EntityDetailPage | `web/pages/PersonProfilePage.jsx` · `ToolDetailPage.jsx` · `ProjectDetailPage.jsx` | ✅ Pages/EntityDetailPage | PersonFolio, ToolFolio, ProjectFolio | Folio anatomy (thumbnail/avatar + identity block) + related-content Grid sections. Shared `.entityFolio` / `.narrativeHeading` / `.entityDescription` classes from `pages.module.css`. SUG-156. |
-| GlossaryArchivePage | `web/pages/GlossaryArchivePage.jsx` | ✅ Pages/GlossaryArchivePage | GlossaryArchive | A–Z glossary listing with LetterSectionHeader dividers and AlphaFilter. |
+| GlossaryArchivePage | `web/pages/GlossaryArchivePage.jsx` | ✅ Pages/GlossaryArchivePage | GlossaryArchive | A–Z glossary listing with a SectionLabel `variant="index"` heading per letter, and AlphaFilter. |
 | GlossaryTermDetailPage | `web/pages/GlossaryTermDetailPage.jsx` | ✅ Pages/GlossaryTermDetailPage | GlossaryTermDetail | Term definition detail: folio + PortableText body + related terms. |
 
 ---
