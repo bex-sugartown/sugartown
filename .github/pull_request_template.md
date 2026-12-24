@@ -1,5 +1,5 @@
 <!-- Feature PRs go into `next`, never `main` (docs/workflows/ship-and-close-out.md). -->
-<!-- First line: `Refs #N`, or `Part of #N` when one issue is split across several PRs. -->
+<!-- First line: `Refs #N`, or `Part of #N` when one issue is split across several PRs. Small related issues sharing a PR: one `Refs #N` line each (guide §2b). -->
 Refs #
 
 ## What changed

@@ -27,6 +27,11 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - #432: a PRD for the design-system backbone (contract per component, change protocol, story set, brief) with rollout order and five open decisions, from the 2026-12-21 post-mortem. (docs/briefs/design-system/ds-backbone-prd.md; Phase 0 claims checked against the MCP tool source and the registry.)
 
 #### Changed
+- #496: pull request checks run as two jobs side by side and build the site once. (whole run 663 s on #492, 350 s on #498; same commands)
+- #493: sessions merge a pull request into `next` when its checks pass, and turn on Auto-fix, without asking. (docs-only)
+- #494: small related issues may share one pull request into `next`; visual and schema changes keep their own. (docs-only)
+- #495: rule-file diffs are approved with the spec, factual registry rows need no approval, and sessions send a push notification when they need Bex. (docs-only)
+- #497: local page tests are skipped when only docs, config or Storybook files change; the pull request's run is the evidence. (docs-only)
 - #472: every card on the site is now drawn by one pattern. On editor-built cards the Tools and Tags chips sit straight after the text, and citations have one full-width line above them instead of two. (Card went from 31 props to 12; library cards on `/case-studies` measured identical to the live site)
 - #485: the nine design-system components that no page uses are kept, each with its reason on its Storybook Docs page. (`pnpm ds:usage`: 0 production uses for all nine, 2026-12-24)
 - #484: Sidebar (the side column) and SidebarNav (the list of section links) stay two components, each stating what it is for, and SidebarNav sits under Components in Storybook. (`pnpm --filter storybook test:a11y`: 946 of 946)

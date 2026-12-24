@@ -1,7 +1,7 @@
 # Ship and close-out guide
 
 How work moves from an issue to sugartown.io: feature PRs collect on `next`, and one ship PR
-takes `next` to `main`. **n issues, n PRs into `next`, 1 ship PR, 1 deploy.** The issues in a
+takes `next` to `main`. **n issues, up to n PRs into `next`, 1 ship PR, 1 deploy.** The issues in a
 ship are usually unrelated, with no parent issue. Tests pass per PR; Visual QA and Chromatic are
 banked and run once, at the ship. Written 2026-12-22 (#455)
 from the post-mortem `docs/reviews/post-mortem/2026-12-22-pr-linkage-and-ship.md`, model chosen
@@ -38,15 +38,38 @@ always open against `main`, whatever that setting says: retarget one with
    `[Unreleased]` line, epic doc move, PRD status lines.
 4. Open the PR with `--base next`. First line of the body: `Refs #N`. Set **Relates to** for any
    other issue it touches.
-5. The PR's checks pass (`Lint · Typecheck · Validate · Build`, `Storybook a11y`, `Studio
-   Function tests`; Chromatic is skipped on PRs into `next`): merge into `next`. This is the issue's testing greenlight.
-   Visual QA and Chromatic do not gate this merge; they are banked for the ship (§4).
+5. **Turn on Auto-fix, start the next piece of work, and merge into `next` when CI passes. Do not
+   ask about either** (Bex, 2026-12-24, #493). Start this in the background right after opening
+   the PR, so the session is told when CI ends:
+   ```bash
+   SHA=$(git rev-parse HEAD); sleep 15   # the run takes a few seconds to appear
+   RUN=$(gh run list --workflow CI --commit "$SHA" --limit 1 --json databaseId --jq '.[0].databaseId')
+   gh run watch "$RUN" --exit-status >/dev/null && gh pr merge <pr> --merge --match-head-commit "$SHA"
+   ```
+   Watch the CI run, not `gh pr checks`: the required `Lint · Typecheck · Validate · Build` check
+   is created only after the two jobs it joins, so a watcher can finish before it exists. Never use
+   `gh pr merge --auto` here: `next` has no required checks, so it merges at once. A red run is
+   fixed and pushed again. Chromatic is skipped on PRs into `next`; Visual QA and Chromatic do not
+   gate this merge, they are banked for the ship (§4). The ship PR into `main` still asks.
 6. Close the issue with `gh issue close N` and the `Done` evidence comment naming the PR. If the
    issue changes anything visible, the comment says `Visual QA: pending ship` and lists what to
    look at. The board reads `Done`.
 
 A day's work on five unrelated issues is this section five times: five branches, five PRs into
 `next`, five closes, no parent issue.
+
+### 2b. Small related issues may share one PR
+
+Use one branch and one PR when all of these hold (#494):
+
+| Condition | Why |
+|---|---|
+| The issues touch the same files or came from the same review | they would conflict in `CHANGELOG.md` or wait on each other |
+| None changes what a visitor sees, and none changes `apps/studio/schemas/` | Visual QA and schema deploys are judged one issue at a time |
+| Each issue has its own commits, naming its number in the subject | one issue can be reverted without the others |
+
+The PR body has one `Refs #N` line per issue. Every issue still gets its own CHANGELOG line, `Done`
+comment and close.
 
 **Never open a feature PR into `main`.** **Never base a PR on another feature branch.** If the
 work needs an unmerged PR, wait for it to merge into `next`, or put both on one branch.

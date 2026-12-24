@@ -272,6 +272,8 @@ After delivering the briefing, propose actions in this order:
      Keep only PRs whose body says `Refs #<N>` or `Part of #<N>` (the search also returns PRs
      that only mention the number), and revert every one of them: an issue split across PRs has
      a merge for each.
+     A PR that lists several issues (ship guide §2b) is not reverted whole: revert only the
+     commits whose subject names `#<N>`, newest first, with `git revert --no-edit <sha>`.
      It stays `Done` and is removed from this ship's `Shipped` list in step 6. Step 3b carries
      the revert onto `next`, so its fix PR into `next` starts with `git revert <revert-sha>`.
      If the ship PR is already open, push the revert to `$BR` and wait for its checks again.
@@ -296,7 +298,8 @@ After delivering the briefing, propose actions in this order:
      ```bash
      git push origin "$BR"
      gh pr create --base main --head "$BR" --title "ship: $(date +%F)" --body "Ship of everything Done on next. Commits: <N>. Refs #a, #b, ..."
-     gh pr checks "$BR" --watch --required
+     RUN=$(gh run list --workflow CI --commit "$(git rev-parse HEAD)" --event pull_request --limit 1 --json databaseId --jq '.[0].databaseId')
+     gh run watch "$RUN" --exit-status   # the whole run: the required check appears only at its end (#496)
      ```
      If the required check fails, stop: nothing reaches `main`. Read the failure with
      `gh run view <id> --log-failed`, fix it on `$BR`, re-push to the same branch.
