@@ -11,6 +11,12 @@ export interface SkeletonProps {
   className?: string;
 }
 
+/**
+ * Skeleton: a moving placeholder for a line, a block or a circle while content loads.
+ *
+ * Kept with no production use (#485, 2026-12-24): it is the only general loading placeholder.
+ * StatTile draws its own loading state.
+ */
 export function Skeleton({ variant = 'text', width, height, className }: SkeletonProps) {
   return (
     <div

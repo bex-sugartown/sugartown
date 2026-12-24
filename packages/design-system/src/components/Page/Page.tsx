@@ -15,6 +15,12 @@ export interface PageProps {
   className?: string;
 }
 
+/**
+ * Page: one page region: header, a width-limited middle, and footer.
+ *
+ * Kept with no production use (#485, 2026-12-24): it is the only component that puts Container between a header and a footer.
+ * Page templates in apps/web/src/pages write this layout themselves.
+ */
 export function Page({ size = 'reading', header, footer, children, className }: PageProps) {
   return (
     <div className={[styles.page, className].filter(Boolean).join(' ')}>
