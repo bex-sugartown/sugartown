@@ -48,7 +48,7 @@ This document is the canonical reference for what DS components, CSS classes, to
 |-----------|--------|------------|
 | `Breadcrumb` | `../design-system` | `items={[{ label: 'Library', href: '/library' }]}` (suppressed on /library itself) |
 | `FilterBar` | `../design-system` | `filterModel`, `activeFilters`, `onFilterChange`, `onClearAll` |
-| `ContentCard` | `../components/ContentCard` | `item`, `docType`, `variant` (`'listing'` or `'default'`), `showExcerpt`, `showHeroImage`, `imageOverride`, `categoryPosition`, `draftIds` |
+| `ContentCard` | `../components/ContentCard` | `card={fromContentItem(item, { docType, showExcerpt, showHeroImage, imageOverride, draftIds, dateField, dateLabel })}` (adapter in `../lib/cardModel`), `variant` (`'listing'` or `'default'`) |
 | `Pagination` | `../components/Pagination` | `currentPage`, `totalPages`, `onPageChange` |
 | `KnowledgeGraph` | `../components/KnowledgeGraph/KnowledgeGraph` | `graphData`, `onNodeClick` |
 | `DraftBadge` | `../components/DraftBadge` | `docId={archiveDoc._id}` |
@@ -143,14 +143,13 @@ This document is the canonical reference for what DS components, CSS classes, to
 
 ### ContentCard options (driven by Sanity archivePage doc)
 
-`archiveDoc.cardOptions` controls ContentCard rendering per archive:
+`archiveDoc.cardOptions` is passed to `fromContentItem` and controls the cards per archive:
 
 | Field | Controls |
 |-------|---------|
 | `showExcerpt` | Whether excerpt renders in card (default: `true`) |
 | `showHeroImage` | Whether hero image renders (default: `true`) |
 | `imageOverride` | Override image for all cards |
-| `categoryPosition` | Category chip position within card |
 
 ---
 
