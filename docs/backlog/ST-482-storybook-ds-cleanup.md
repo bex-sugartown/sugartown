@@ -1,7 +1,7 @@
 ---
 **Epic:** ST-482 — Storybook and DS cleanup: every entry is a base component or a real composite
 **Issue:** [#482](https://github.com/bex-sugartown/sugartown/issues/482)
-**Status:** Todo
+**Status:** In Progress
 **Priority:** 🟢 Next
 **Merge strategy:** (b) Single close-out — one long-lived branch, one CHANGELOG line at the end
 **Visual:** yes, for the SectionLabel variant only
@@ -63,8 +63,10 @@ Not read: Atlassian's primitives page (returned empty), Nathan Curtis on pattern
 | 1 | Does it draw nothing? | Behaviour only | None | SeoHead |
 | 2 | Is what it draws one instance of a base component, with only behaviour or placement added? | Base component + logic | None. A new look is a case in the base component's stories | ThemeToggle, ContentsStrip, MediaLabel |
 | 3 | Does it map content data onto one base component, with output that differs by content type? | Content adapter | Yes, under Patterns, for the mapping only | ContentCard, ContentList |
-| 4 | Does it arrange several parts, or repeat one, in its own layout? | Pattern | Yes, under Patterns | Pagination, FilterStrip, AlphaFilter, StatTileSection |
-| 5 | Does it have its own look and API for one job? | Base component | Yes, under Components | Chip, Button, Card, Drawer |
+| 4 | Does it have its own look and do one job that is the same wherever it is put? | Base component (or a variant of the one that already does that job) | Yes, under Components | Chip, Button, Card, Drawer |
+| 5 | Does it arrange parts, or its own markup, to do a page's job or show one kind of content? | Pattern | Yes, under Patterns | Pagination, FilterStrip, AlphaFilter, StatTileSection |
+
+Questions 4 and 5 were swapped on 2026-12-24 while classifying every entry: asked the other way round, Card and Media became patterns, because they arrange parts too.
 
 A base component may contain others through slots or props (Card holds Chips) and stay a base component: it is picked and used as one thing.
 
@@ -96,6 +98,86 @@ The file header has three lines: `Renders:` (the base component), `Adds:` (the l
 | Components/CardListing, Patterns/CardBuilder | Already being merged | #472 |
 | ContentCard, ContentList, Pagination, FilterStrip, AlphaFilter, ContentNav, PageHeader | Keep | none |
 
+### Classification of every entry (S3, 2026-12-24)
+
+71 entries, listed with `git grep -hoE "title: ['\"](Components|Patterns)/[^'\"]+" -- '*.stories.*'`, minus the two example titles in `Contributing.stories.tsx`. Each was sorted by reading its source. 52 are kept as they are. Entries that fail and are not one of the six are filed as issues once the rule is approved.
+
+| Entry | Question | Outcome |
+|---|---|---|
+| Components/Accordion | 4 | Keep |
+| Components/Avatar | 4 | Keep |
+| Components/Breadcrumb | 4 | Keep |
+| Components/Button | 4 | Keep |
+| Components/ButtonGroup | 4 | Keep |
+| Components/Callout | 4 | Keep |
+| Components/Card | 4 | Keep |
+| Components/CardListing | 4, a Card variant | Merge into Card, #472 |
+| Components/Chip | 4 | Keep |
+| Components/Citation | 4 | Keep |
+| Components/CodeBlock | 4 | Keep |
+| Components/DescriptionList | 4 | Keep |
+| Components/Divider | 4 | Keep |
+| Components/Form/Checkbox | 4 | Keep |
+| Components/Form/ErrorMessage | 4 | No production render site. Keep with a reason or remove |
+| Components/Form/Field | 4 | Keep |
+| Components/Form/HelperText | 4 | No production render site. Keep with a reason or remove |
+| Components/Form/Input | 4 | Keep |
+| Components/Form/Label | 4 | No production render site. Keep with a reason or remove |
+| Components/Form/Radio | 4 | Keep |
+| Components/Form/Switch | 4 | Keep |
+| Components/Form/Textarea | 4 | Keep |
+| Components/IconButton | 4 | Keep |
+| Components/IndexCell | 4 | Keep |
+| Components/IndexGroup | 2 | Fold into IndexCell. Adds a group role and gap |
+| Components/Inset | 4 | Keep |
+| Components/Link | 4 | Keep |
+| Components/List | 4 | Keep |
+| Components/Media | 4 | Keep |
+| Components/MediaLabel | 2 | Remove, S8 |
+| Components/Meter | 4 | Keep |
+| Components/ScoreRing | 4 | Keep |
+| Components/SectionLabel | 4 | Keep |
+| Components/Sidebar | 4 | Keep |
+| Components/Skeleton | 4 | No production render site. Keep with a reason or remove |
+| Components/StatTile | 4 | Keep |
+| Components/Swatch | 4 | Keep |
+| Components/Table | 4 | Keep |
+| Patterns/AlphaFilter | 5 | Keep |
+| Patterns/CardBuilder | 5 | With #472 |
+| Patterns/CitedBlock | none, renders PageSections | Fold into PageSections stories |
+| Patterns/ContentCard | 3 | Keep |
+| Patterns/ContentList | 3 | Keep |
+| Patterns/ContentNav | 5 | Keep |
+| Patterns/ContentsStrip | 2 | Remove, S7 |
+| Patterns/CwvSnapshot | 5 | Keep |
+| Patterns/Drawer | 4 | Move to Components |
+| Patterns/DrawerNav | 5 | Keep |
+| Patterns/FilterBar | 5 | Keep |
+| Patterns/FilterStrip | 5 | Keep |
+| Patterns/Form | 5 | Keep |
+| Patterns/GlossaryTermAnnotation | 5 | Keep |
+| Patterns/IconButtonAudit | none, no component | Remove, S4 |
+| Patterns/ImageGallery | none, renders PageSections | Fold into PageSections stories |
+| Patterns/ImageLightbox | 5 | Keep |
+| Patterns/KnowledgeGraph | 5 | Keep |
+| Patterns/LetterSectionHeader | 4, a SectionLabel variant | Remove, S9 |
+| Patterns/MermaidDiagram | 5 | Keep |
+| Patterns/MetadataCard | 5 | Keep. Rename is #477 |
+| Patterns/PageHeader | 5 | Keep |
+| Patterns/PageSections | 5 | Keep |
+| Patterns/PageSidebar | 5 | Keep |
+| Patterns/Pagination | 5 | Keep |
+| Patterns/PreviewBanner | none, a page region | Move to Regions |
+| Patterns/RichText | 5 | Keep |
+| Patterns/SegmentedControl | 4 | Move to Components: a general control, 3 production files |
+| Patterns/SeoHead | 1 | Remove, S6 |
+| Patterns/SidebarNav | 4 | Decide against Components/Sidebar: move, or merge |
+| Patterns/StatTileSection | 5 | Keep |
+| Patterns/ThemeToggle | 2 | Remove, S5 |
+| Patterns/TrustReportSection | 5 | Keep |
+
+AppShell, Box, Columns, Page and Surface sit outside Components and Patterns. They also have no production render site and go in the same issue as Skeleton.
+
 ### Recommended rule and checklist updates (input to S2)
 
 | File | Update |
@@ -105,7 +187,32 @@ The file header has three lines: `Renders:` (the base component), `Adds:` (the l
 | `.claude/rules/react.md` §Component choice gate | Add the three-line file header for a base component + logic. Add a step: when a component is removed, search page stylesheets for leftover copies of its look |
 | `docs/conventions/contract-review.md` | Row 11: also search page stylesheets for a hand-built or leftover copy. Row 12: list entries that render only this component |
 | `docs/conventions/component-registry.md` §Storybook story rule | Replace its own version of the rule with a pointer to `storybook.md`, so there is one copy |
-| `.claude/rules/css-layout.md` or `tokens.md` | A line that must be seen on the page background uses `--st-color-rule-section`. `--st-color-border-subtle` is for lines on a card surface: on the light page background it is the same colour, 1.00:1 |
+| `.claude/rules/tokens.md` | A line that must be seen on the page background uses `--st-color-rule-section`. `--st-color-border-subtle` is for lines on a card surface: on the light page background it is the same colour, 1.00:1 |
+
+The exact diff is `docs/drafts/ST-482/ST-482-rule-files.diff` (local, five files).
+
+### SectionLabel target API (DS change brief)
+
+1. **Component and issue:** SectionLabel, #482
+2. **Intended meaning:** SectionLabel is the heading row that names a section of a page and separates it with a line.
+3. **Target API:** add `variant?: 'folio' | 'index'`, default `'folio'`. `index` draws `title` as a 28px pink serif heading with a line filling the rest of the row. Nothing renamed or removed.
+4. **Must not change:** the `folio` look, `level` (default `h2`), `className`, and all 37 existing render sites.
+5. **Contract:** none exists. Writing `SectionLabel.contract.md` is the first task of Phase 2.
+6. **Usage today:** 37 render sites in 16 files (`pnpm ds:usage SectionLabel`, 2026-12-24): name 33, kicker 27, number 27, title 26, level 20, className 4.
+7. **Illegal combinations:** `index` with `number`, `name` or `kicker`, and `index` without `title`: type errors, covered by `SectionLabel.typetest.tsx`. The glossary page is `.jsx` and is not type-checked (#473).
+8. **Evidence expected:** computed styles before and after for `folio` in both themes (no difference) and for the letter on `/glossary`; `pnpm validate:contracts`; `pnpm --filter @sugartown/design-system typecheck`.
+9. **Visual change:** yes, the vspec.
+10. **Out of scope:** other uses of `--st-color-border-subtle` on the page background.
+
+The letter stays 28px on phones: the shared `heading3` style drops to 22.4px, where pink (3.24:1 in light) would need 4.5:1.
+
+## Start audit
+
+Run 2026-12-24. `check-epic-doc.js` passes; `--drift` reports no rule change and no dead path since the Aligned date.
+
+- #472 is at Backlog, so it does not collide with S8 (Card's stories).
+- #414 let a wrapper with logic keep a story. That reason no longer holds: Bex asked for these to go (2026-12-24), and tests cover the logic instead.
+- No published glossary term starts with a digit or symbol (0 of 96), and the page only draws A to Z, so `#` is a component case only.
 
 ## Metadata plan
 
