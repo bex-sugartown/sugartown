@@ -2,8 +2,7 @@ import { useRef } from 'react' // roadmapRef kept for future scroll-spy use
 import { Link } from 'react-router-dom'
 import SeoHead from '../../components/SeoHead'
 import usePlatformHero from '../../components/PlatformLayout/PlatformHero'
-import StatCard from '../../components/StatCard'
-import { Table, TableWrap, Swatch, Chip, Callout, Grid, SectionLabel } from '@sugartown/design-system'
+import { Table, TableWrap, Swatch, Chip, Callout, Grid, SectionLabel, StatTile } from '@sugartown/design-system'
 import { MermaidDiagram } from '../../components/PageSections'
 import CwvSnapshot from '../../components/CwvSnapshot'
 import { releaseKindChipProps } from '../../lib/releaseKindChip'
@@ -79,10 +78,10 @@ const healthUnused = health?.unused?.value != null ? health.unused : null
 const healthBundleMeasured = formatMeasuredDate(healthBundle?.measuredAt)
 const kb = (bytes) => (bytes / 1024).toFixed(1)
 const pendingTile = (label, figure) => (
-  <StatCard
+  <StatTile
     label={label}
     value="Not measured yet"
-    titleSize="lg"
+    valueSize="lg"
     sub={figure?.pending ?? ''}
     href={figure?.pending ? `${ISSUES}${figure.pending.replace('#', '')}` : undefined}
   />
@@ -260,14 +259,14 @@ export default function GovernancePage() {
             so the measured line sits directly under the row. */}
         <div className={styles.statsSection}>
         <Grid spacing="0" accentTop accentColor="ink" columns={4} tabletColumns={2}>
-          <StatCard label="In flight"       value={noData ? '—' : inProgress.length} href={TRUST_LINKS.issues} />
-          <StatCard label="Current release" value={stats.release?.current?.version ?? '—'} href={currentReleaseHref} />
-          <StatCard label="Epics shipped"   value={stats.repo?.epicsShipped ?? '—'} href={TRUST_LINKS.commits} />
+          <StatTile label="In flight"       value={noData ? '—' : inProgress.length} href={TRUST_LINKS.issues} />
+          <StatTile label="Current release" value={stats.release?.current?.version ?? '—'} href={currentReleaseHref} />
+          <StatTile label="Epics shipped"   value={stats.repo?.epicsShipped ?? '—'} href={TRUST_LINKS.commits} />
           {/* Derived from `pnpm audit` via apps/web/scripts/stats/security.js, not
               hardcoded (SUG-256 Ph3 / CTL-029). The measurement date rides along at
               stats.security.fetchedAt. Was the string literal "0": no date, no source,
               and nothing failed when it stopped being true. */}
-          <StatCard label="Vulnerabilities" value={stats.security?.vulnerabilities?.total ?? '—'} href={TRUST_LINKS.security} />
+          <StatTile label="Vulnerabilities" value={stats.security?.vulnerabilities?.total ?? '—'} href={TRUST_LINKS.security} />
         </Grid>
         {measuredLabel && <p className={styles.sectionLede}>Measured {measuredLabel} · vulnerabilities in the site&apos;s production dependencies</p>}
         </div>
@@ -372,29 +371,29 @@ export default function GovernancePage() {
           />
           <div className={styles.statsSection}>
           <Grid spacing="0" accentTop accentColor="ink" columns={4} tabletColumns={2}>
-            <StatCard
+            <StatTile
               label="Review coverage"
               value={health?.review?.coveragePct ?? '—'}
               unit={health?.review?.coveragePct != null ? '%' : undefined}
               sub={health?.review ? `${health.review.reviewed} of ${health.review.codeCommits} code commits` : undefined}
               href={TRUST_LINKS.commits}
             />
-            <StatCard
+            <StatTile
               label="Review findings"
               value={health?.review?.findings?.found ?? '—'}
               sub={health?.review ? `fixed ${health.review.findings.fixed} · declined ${health.review.findings.declined}` : undefined}
               href={TRUST_LINKS.commits}
             />
-            <StatCard label="Unit test files" value={health?.tests?.unitFiles ?? '—'} sub="tracked *.test and *.spec files" />
-            <StatCard label="Smoke specs" value={health?.tests?.smokeSpecs ?? '—'} sub="Playwright, before Done" />
-            <StatCard
+            <StatTile label="Unit test files" value={health?.tests?.unitFiles ?? '—'} sub="tracked *.test and *.spec files" />
+            <StatTile label="Smoke specs" value={health?.tests?.smokeSpecs ?? '—'} sub="Playwright, before Done" />
+            <StatTile
               label="High + critical vulns"
               value={healthVulns ? healthVulns.high + healthVulns.critical : '—'}
               sub={healthVulns ? `moderate ${healthVulns.moderate} · low ${healthVulns.low}` : undefined}
               href={TRUST_LINKS.security}
             />
             {healthBundle ? (
-              <StatCard
+              <StatTile
                 label="Entry bundle"
                 value={kb(healthBundle.value)}
                 unit="KB"
@@ -403,7 +402,7 @@ export default function GovernancePage() {
               />
             ) : pendingTile('Entry bundle', health?.bundle)}
             {healthUnused ? (
-              <StatCard
+              <StatTile
                 label="Unused code"
                 value={healthUnused.value}
                 sub={`knip findings · advisory until ${healthUnused.advisoryUntil}`}
@@ -454,7 +453,7 @@ export default function GovernancePage() {
           />
           <Grid spacing="0" accentTop accentColor="ink" columns={4} tabletColumns={2}>
             {ARTIFACTS.map((a) => (
-              <StatCard key={a.title} label={a.eyebrow} value={a.title} body={a.body} href={a.href} titleSize="xl" />
+              <StatTile key={a.title} label={a.eyebrow} value={a.title} body={a.body} href={a.href} valueSize="xl" />
             ))}
           </Grid>
         </section>

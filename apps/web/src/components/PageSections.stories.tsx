@@ -223,8 +223,8 @@ export const AccordionSection: Story = {
   },
 };
 
-/** Stat card section — metric grid with bg-through-gap hairline dividers. */
-export const StatCardSection: Story = {
+/** Stat tile section — metric grid with bg-through-gap hairline dividers. */
+export const StatTileSection: Story = {
   args: {
     sections: [STAT_CARD_SECTION],
     context: 'detail',

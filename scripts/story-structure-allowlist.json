@@ -141,11 +141,6 @@
       "reason": "predates #434; clear when the file is next edited"
     },
     {
-      "file": "apps/web/src/design-system/components/tile/Tile.stories.tsx",
-      "rule": "default-missing",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
       "file": "packages/design-system/src/components/Accordion/Accordion.stories.tsx",
       "rule": "no-guidelines-or-contract",
       "reason": "predates #434; clear when the file is next edited"
@@ -297,16 +292,6 @@
     },
     {
       "file": "packages/design-system/src/components/MediaLabel/MediaLabel.stories.tsx",
-      "rule": "no-guidelines-or-contract",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
-      "file": "packages/design-system/src/components/Meter/Meter.stories.tsx",
-      "rule": "no-guidelines-or-contract",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
-      "file": "packages/design-system/src/components/Metric/Metric.stories.tsx",
       "rule": "no-guidelines-or-contract",
       "reason": "predates #434; clear when the file is next edited"
     },

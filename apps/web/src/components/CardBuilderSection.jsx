@@ -17,9 +17,8 @@ import { PortableText } from '@portabletext/react'
 import { urlFor } from '../lib/sanity'
 import { stampedCopies, imageUrlFor, aiLabelProps } from '../lib/provenance'
 import { getCanonicalPath } from '../lib/routes'
-import { Card, Chip, CitationMarker, CitationNote, CitationZone, SectionLabel, Grid } from '../design-system'
+import { Card, Chip, CitationMarker, CitationNote, CitationZone, SectionLabel, Grid, StatTile } from '../design-system'
 import { getOverlayStyles, parseOverlay, ensureSvgFilter } from '@sugartown/design-system'
-import StatCard from './StatCard'
 import { LinkAnnotation } from './portableTextComponents'
 import { useStats } from '../lib/stats'
 import { preprocessPortableText, hasStatsTokens } from '../lib/portableTextStatsVars'
@@ -117,7 +116,7 @@ function mapTaxonomyRefs(refs, docType) {
 
 /**
  * Extract plain text from a PortableText block array (first paragraph only).
- * Used to populate the Tile body prop in tile layout.
+ * Used to populate the StatTile body prop in tile layout.
  */
 function ptToText(blocks) {
   if (!blocks) return undefined
@@ -306,14 +305,12 @@ export default function CardBuilderSection({ section }) {
         {heading && <SectionLabel name={heading} />}
         <Grid spacing="0" accentTop accentColor="ink">
           {cards.map((card, index) => (
-            <StatCard
+            <StatTile
               key={card._key || index}
               label={card.eyebrow || undefined}
               value={card.title}
               body={ptToText(card.body)}
-              titleSize="2xl"
               labelColor="brand"
-              bodyClamp={false}
             />
           ))}
         </Grid>

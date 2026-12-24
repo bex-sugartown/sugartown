@@ -5,7 +5,7 @@ import {BarChartIcon} from '@sanity/icons'
  * cardSection — mid-content stat/evidence cluster.
  *
  * Renamed from the legacy stat-tile section type (SUG-151). Section builder
- * block for 1–4 outcome/metric items in a grid. Renders via StatCard primitives.
+ * block for 1–4 outcome/metric items in a grid. Renders via StatTileSection in apps/web.
  * SectionLabel above the container takes: number, name, title, kicker.
  *
  * Available in: caseStudy, article, node, page sections[]
@@ -14,7 +14,7 @@ import {BarChartIcon} from '@sanity/icons'
  */
 export default defineType({
   name: 'cardSection',
-  title: 'Stat Card Section',
+  title: 'Stat Tile Section',
   type: 'object',
   icon: BarChartIcon,
   fields: [
@@ -50,7 +50,7 @@ export default defineType({
       name: 'items',
       title: 'Stats',
       type: 'array',
-      description: '1–4 stat cards. Each uses the same fields as Outcomes: metric name, value, optional before/context, evidence type.',
+      description: '1–4 stat tiles. Each uses the same fields as Outcomes: metric name, value, optional before/context, evidence type.',
       of: [defineArrayMember({type: 'outcomeItem'})],
       validation: (Rule) => Rule.required().min(1).max(4),
     }),
@@ -63,10 +63,10 @@ export default defineType({
     },
     prepare({name, number, items}) {
       const count = Array.isArray(items) ? items.length : 0
-      const label = [number, name].filter(Boolean).join(' · ') || 'Stat Cards'
+      const label = [number, name].filter(Boolean).join(' · ') || 'Stat Tiles'
       return {
         title: label,
-        subtitle: `${count} card${count !== 1 ? 's' : ''}`,
+        subtitle: `${count} tile${count !== 1 ? 's' : ''}`,
       }
     },
   },

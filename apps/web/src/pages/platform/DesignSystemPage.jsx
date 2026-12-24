@@ -1,18 +1,18 @@
 import SeoHead from '../../components/SeoHead'
 import usePlatformHero from '../../components/PlatformLayout/PlatformHero'
-import Tile from '../../design-system/components/tile/Tile' // bar callers only — pending Meter migration
-import StatCard from '../../components/StatCard'
-import { Table, TableWrap, Grid, SectionLabel } from '@sugartown/design-system'
+import { Table, TableWrap, Grid, SectionLabel, StatTile, Meter } from '@sugartown/design-system'
 import { MermaidDiagram } from '../../components/PageSections'
 import { PLATFORM_ROUTES, TRUST_LINKS, FIGJAM_URLS } from '../../lib/routes'
 import stats from '../../generated/stats.json'
+import { tokenSegments } from '../../lib/stats'
 import styles from './PlatformHubPage.module.css'
 
 const ds = stats.ds ?? {}
+const TOKEN_SEGMENTS = tokenSegments(ds)
 
 const REGISTRY_PREVIEW = [
   { name: 'Card', desc: 'Content surface — folio, metadata, listing, and KPI variants.' },
-  { name: 'Tile', desc: 'Labeled metric display. Replaces StatTile + TickerCard.' },
+  { name: 'StatTile', desc: 'A number, or a short title, with its label. Sits in a hairline grid.' },
   { name: 'SectionLabel', desc: '3-zone folio row: number · name (mono) | Cormorant title | kicker.' },
 ]
 const REGISTRY_TOTAL = 42
@@ -66,34 +66,29 @@ export default function DesignSystemPage() {
       <div className={styles.hub}>
 
         <Grid spacing="0" accentTop accentColor="ink" tabletColumns={2} className={styles.statsSection}>
-          <Tile
+          <StatTile
             label="Design tokens"
             value={ds.tokens?.total ?? '—'}
-            legend
-            bar={ds.tokens?.primitives != null ? {
-              segments: [
-                { label: 'Primitive',  value: ds.tokens.primitives, color: 'var(--st-color-accent)' },
-                { label: 'Semantic',   value: ds.tokens.semantic,   color: 'var(--st-color-seafoam)' },
-                { label: 'Component',  value: ds.tokens.component,  color: 'var(--st-color-violet)' },
-              ],
-            } : undefined}
+            bar={TOKEN_SEGMENTS && <Meter label="Tokens by layer" segments={TOKEN_SEGMENTS} />}
             href={TRUST_LINKS.storybook}
           />
-          <StatCard
+          <StatTile
             label="DS components"
             value={ds.dsComponents ?? '—'}
             sub={ds.webAdapters != null ? `+ ${ds.webAdapters} web adapters` : undefined}
             href={PLATFORM_ROUTES.dsRegistry}
           />
-          <StatCard
+          <StatTile
             label="Story coverage"
-            value={ds.dsComponents ? `${Math.round((ds.dsComponentsWithStories / ds.dsComponents) * 100)}%` : '—'}
+            value={ds.dsComponents ? Math.round((ds.dsComponentsWithStories / ds.dsComponents) * 100) : '—'}
+            unit={ds.dsComponents ? '%' : undefined}
             sub={ds.dsComponentsWithStories != null && ds.dsComponents != null ? `${ds.dsComponentsWithStories} of ${ds.dsComponents} DS components` : undefined}
             href={TRUST_LINKS.storybook}
           />
-          <StatCard
+          <StatTile
             label="Token compliance"
-            value={ds.tokenCompliance != null ? `${ds.tokenCompliance}%` : '—'}
+            value={ds.tokenCompliance ?? '—'}
+            unit={ds.tokenCompliance != null ? '%' : undefined}
             sub="CSS var refs using --st-* tokens"
           />
         </Grid>
@@ -138,7 +133,7 @@ export default function DesignSystemPage() {
           <SectionLabel level="h2" number="§05" name="ARTIFACTS" title="Token pipeline, conventions" kicker={`${ARTIFACTS.length} documents`} className={styles.labelFlush} />
           <Grid spacing="0" accentTop accentColor="ink" columns={3}>
             {ARTIFACTS.map((a) => (
-              <StatCard key={a.title} label={a.eyebrow} value={a.title} body={a.body} href={a.href} titleSize="xl" />
+              <StatTile key={a.title} label={a.eyebrow} value={a.title} body={a.body} href={a.href} valueSize="xl" />
             ))}
           </Grid>
         </section>

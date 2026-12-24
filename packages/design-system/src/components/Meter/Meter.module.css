@@ -30,3 +30,50 @@
   color: var(--st-color-text-muted);
   align-self: flex-end;
 }
+
+/* ── Segmented form (#476) ─────────────────────────────────────────── */
+
+.segments {
+  display: flex;
+  width: 100%;
+  height: var(--st-stat-tile-bar-height);
+  background: var(--st-stat-tile-bar-track);
+  overflow: hidden;
+}
+
+.legend {
+  list-style: none;
+  margin: var(--st-space-2) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--st-space-1);
+}
+
+/* Reads the tile label token, so a pressed StatTile darkens it with its own small text. */
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: var(--st-space-2);
+  font-family: var(--st-font-family-mono);
+  font-size: var(--st-font-size-xs);
+  color: var(--st-tile-label-color);
+}
+
+.legendSwatch {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+}
+
+.legendValue {
+  margin-left: auto;
+}
+
+/* Forced colours replace backgrounds, which would blank the bar and its swatches. */
+@media (forced-colors: active) {
+  .segments,
+  .legendSwatch {
+    forced-color-adjust: none;
+  }
+}

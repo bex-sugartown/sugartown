@@ -113,8 +113,7 @@ const FOCUS_OUTLINE_OK_RE = /var\(\s*--st-focus-ring\s*\)|--st-color-focus\b|^no
 const TYPE_BUNDLE_EXCEPTIONS = new Map([
   ['apps/web/src/components/PageSections.module.css :: .heroSubheading', 'hero lead paragraph, not a heading'],
   ['apps/web/src/components/PageSections.module.css :: .heroStatValue', 'stat numeral, not a heading'],
-  ['apps/web/src/components/StatCard.module.css :: .foot', 'mono meta line: no weight, no uppercase'],
-  ['apps/web/src/design-system/components/tile/Tile.module.css :: .meta', 'mono meta line: no weight, no uppercase'],
+  ['packages/design-system/src/components/StatTile/StatTile.module.css :: .foot', 'mono meta line: no weight, no uppercase'],
   ['packages/design-system/src/components/SectionLabel/SectionLabel.module.css :: .number', 'section numeral: tighter tracking, no uppercase'],
   ['packages/design-system/src/components/Card/Card.module.css :: .compact .eyebrow', 'compact-mode size step in a descendant selector'],
   ['packages/design-system/src/components/Card/Card.module.css :: .compact .folioLabel', 'compact-mode size step in a descendant selector'],
