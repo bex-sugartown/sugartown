@@ -221,8 +221,8 @@ Run 2026-12-24. `check-epic-doc.js` passes; `--drift` reports no rule change and
 | Naming rule (option A, five questions) and the rule diff | Approved by Bex 2026-12-24. Applied in Phase 3 |
 | Follow-up issues | Filed 2026-12-24: #483 (misplaced entries), #484 (SidebarNav and Sidebar), #485 (nine unused components) |
 | Line treatment | Chosen by Bex 2026-12-24 after a pause: two solid 1px greys clashed, so the glossary takes ContentList's lines. Options: `docs/drafts/ST-482/ST-482-divider-options.html` |
-| SectionLabel vspec | Redrawn with that choice and one closing line at the end of the list (Bex, 2026-12-24), awaiting sign-off |
-| Line table in `.claude/rules/tokens.md` | Replaces the one-line divider rule in the approved diff, awaiting approval |
+| SectionLabel vspec | Redrawn with that choice and one closing line at the end of the list. Approved by Bex 2026-12-24, with its class names and component choice |
+| Line table in `.claude/rules/tokens.md` | Replaces the one-line divider rule in the diff. Approved by Bex 2026-12-24. Applied in Phase 3 |
 
 ## Metadata plan
 
@@ -232,14 +232,14 @@ Not applicable, no content piece.
 
 Every item names its phase.
 
-- [ ] **S1 (Phase 0), design:** vspec for the `SectionLabel` variant: name, size, colour and line, light and dark, 375px and desktop, `#` and `W`. The line is too pale today (Bex, 2026-12-24): `--st-color-border-subtle` is `#F2F2F3` on a `#F2F2F3` page, 1.00:1, and 1.15:1 in dark. Chosen 2026-12-24: the lines ContentList uses, 2px `--st-color-rule-section` beside the letter and dotted `--st-color-rule-accent` between terms, none after a letter's last term, and one 1px `--st-color-rule-section` line after the last letter shown. The target API is written with `docs/conventions/ds-change-brief.md`.
+- [x] **S1 (Phase 0), design:** vspec for the `SectionLabel` variant: name, size, colour and line, light and dark, 375px and desktop, `#` and `W`. The line is too pale today (Bex, 2026-12-24): `--st-color-border-subtle` is `#F2F2F3` on a `#F2F2F3` page, 1.00:1, and 1.15:1 in dark. Chosen 2026-12-24: the lines ContentList uses, 2px `--st-color-rule-section` beside the letter and dotted `--st-color-rule-accent` between terms, none after a letter's last term, and one 1px `--st-color-rule-section` line after the last letter shown. The target API is written with `docs/conventions/ds-change-brief.md`.
 - [x] **S2 (Phase 0), rules:** draft the diff to `.claude/rules/storybook.md` §Sidebar categories and §The variant test (the row that lets a wrapper with logic keep a story), and to `.claude/rules/react.md` where it points there. Shown for approval, not applied.
 - [x] **S3 (Phase 0), audit:** classify every other `Components/` and `Patterns/` entry against the five questions, one row each. Entries outside the six that fail are filed as issues, not fixed here.
-- [ ] **S4 (Phase 1), Storybook:** delete `IconButton.audit.stories.tsx`. Its list of icon buttons kept as custom code (KnowledgeGraph zoom, lightbox, carousel, graph close) is re-checked against the code first: `KnowledgeGraph.jsx` already uses IconButton, so the note is out of date. Any still custom is filed as an issue or declined with a reason.
-- [ ] **S5 (Phase 1), Storybook:** delete `ThemeToggle.stories.tsx`. Confirm IconButton's stories and Snapshot show the circle shape with Sun and Moon, and correct the header comment in `IconButton.stories.tsx` that points at `Patterns/ThemeToggle`. Component stays.
-- [ ] **S6 (Phase 1), Storybook and tests:** delete `SeoHead.stories.jsx`. Its check that the title and description are written moves to a test first. Component stays.
-- [ ] **S7 (Phase 1), Storybook:** delete `ContentsStrip.stories.jsx`. Chip's Tag story already has the closed and open "Open Contents" case. Add a 375px case to PageSidebar's stories so the fixed bar is still seen by Chromatic. Component stays.
-- [ ] **S8 (Phase 1), Storybook:** delete `MediaLabel.stories.tsx`. Move its width, tool state and media treatment cases to one Media story section, and its card cases to Card's stories, with Snapshot rows for each. `MediaLabel.tsx` and its CSS stay where they are and keep their export.
+- [x] **S4 (Phase 1), Storybook:** delete `IconButton.audit.stories.tsx`. Its list of icon buttons kept as custom code (KnowledgeGraph zoom, lightbox, carousel, graph close) is re-checked against the code first: `KnowledgeGraph.jsx` already uses IconButton, so the note is out of date. Any still custom is filed as an issue or declined with a reason.
+- [x] **S5 (Phase 1), Storybook:** delete `ThemeToggle.stories.tsx`. Confirm IconButton's stories and Snapshot show the circle shape with Sun and Moon, and correct the header comment in `IconButton.stories.tsx` that points at `Patterns/ThemeToggle`. Component stays.
+- [x] **S6 (Phase 1), Storybook and tests:** delete `SeoHead.stories.jsx`. Its check that the title and description are written moves to a test first. Component stays.
+- [x] **S7 (Phase 1), Storybook:** delete `ContentsStrip.stories.jsx`. Chip's Tag story already has the closed and open "Open Contents" case. Add a 375px case to PageSidebar's stories so the fixed bar is still seen by Chromatic. Component stays.
+- [x] **S8 (Phase 1), Storybook:** delete `MediaLabel.stories.tsx`. Move its width, tool state and media treatment cases to one Media story section, and its card cases to Card's stories, with Snapshot rows for each. `MediaLabel.tsx` and its CSS stay where they are and keep their export.
 - [ ] **S9 (Phase 2), DS and frontend:** add the variant to `SectionLabel`, use it in `GlossaryArchivePage.jsx` and its story, delete the unused copy of the look in `TaxonomyArchivePage.module.css` (`.indexHeader`, `.indexHeaderGlyph`, `.indexHeaderRule`), move List's dotted row line to a shared `packages/design-system/src/styles/rules.module.css` (`.dottedRule`) and use it in `List` and in `.termDd`, and delete `LetterSectionHeader.jsx`, its CSS and its stories.
 - [ ] **S10 (Phase 3), rules and records:** apply the approved rule diff, run the followability walkthrough, and update `docs/conventions/component-registry.md`, `scripts/story-structure-allowlist.json` and `apps/storybook/snapshot-allowlist.json`.
 
@@ -247,10 +247,28 @@ Every item names its phase.
 
 | Phase | Ships | Scope | Gate | Done |
 |---|---|---|---|---|
-| 0 | Vspec, target API, rule choice and diff, entry classification | S1, S2, S3 | Bex signs off the vspec, the rule and the diff in one batch | [ ] |
-| 1 | Five entries removed, cases moved | S4 to S8 | none | [ ] |
+| 0 | Vspec, target API, rule choice and diff, entry classification | S1, S2, S3 | Bex signs off the vspec, the rule and the diff in one batch | [x] |
+| 1 | Five entries removed, cases moved | S4 to S8 | none | [x] |
 | 2 | SectionLabel variant live on `/glossary`, LetterSectionHeader deleted | S9 | none | [ ] |
 | 3 | Rule applied, registry and allowlists match | S10 | none, the diff was approved at Phase 0 | [ ] |
+
+## Phase 1: where each case went
+
+| Deleted entry | Its cases | Now in |
+|---|---|---|
+| IconButtonAudit | ThemeToggle and hamburger buttons | IconButton: Square, Circle, All states |
+| IconButtonAudit | List of buttons kept as custom code | Dropped: out of date. KnowledgeGraph zoom already uses IconButton. The graph and Drawer close buttons are #486. Lightbox buttons and carousel arrows stay custom: they sit on images and need a dark fill, a white ring and a 44px target |
+| ThemeToggle | Sun and Moon in the circle shape | IconButton: All states and Snapshot. Header's story shows it in place |
+| SeoHead | Title and description are written | `tests/smoke/seo-head.spec.ts`. It fails when either write is removed (checked 2026-12-24 by blanking each line in the served file) |
+| ContentsStrip | Closed | PageSidebar: Mobile, 375px, its own snapshot |
+| ContentsStrip | Open | Chip: Tag (the open "Open Contents" chip) |
+| ContentsStrip | Long label | Dropped: the label is fixed text in both call sites |
+| MediaLabel | Six widths, no detail, duotone, caption, stamped copies, 4/3 crop | Media: WithLabel and Snapshot |
+| MediaLabel | "Adobe Firefly", "Other: no name shown", "Not flagged" | Dropped: the same props as the 480px, no detail and unlabelled Media cases |
+| MediaLabel | Card thumbnail and listing rail | Card: Thumbnail label and Snapshot |
+| MediaLabel | Card thumbnail, not flagged | Dropped: same as Card DefaultWithHero |
+
+Left as they were: Card has no `Default` story and Media has no Guidelines or Contract story. Both are allowlisted; #472 changes Card's stories and #438 covers the Guidelines.
 
 ## Acceptance Criteria
 

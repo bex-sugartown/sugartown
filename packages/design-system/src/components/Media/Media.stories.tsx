@@ -45,6 +45,8 @@ const meta: Meta<typeof Media> = {
     hoverScale:  { control: 'boolean', description: 'Zoom on hover (default: true when overlay is set)' },
     bleed:       { control: 'boolean', description: 'Full-bleed — zero border-radius, no margin. Use for full-width hero images.' },
     hotspot:     { table: { disable: true } },
+    label:       { table: { disable: true } },
+    provenance:  { table: { disable: true } },
     // Story-layer flat controls for overlay (not a real prop — mapped to overlay object in render)
     overlayType: {
       control: { type: 'select' },
@@ -190,6 +192,64 @@ export const WithHotspot: Story = {
   ),
 };
 
+// ─── Label ────────────────────────────────────────────────────────────────────
+
+const label = (detail?: string) => ({
+  short: 'AI',
+  full: 'AI-generated',
+  detail,
+  ariaLabel: detail ? `AI-generated image, ${detail}` : 'AI-generated image',
+});
+
+const LabelCase = ({ caption, width, children }: { caption: string; width: number; children: React.ReactNode }) => (
+  <div>
+    <p style={{ margin: '0 0 0.375rem', fontSize: '0.75rem', fontFamily: 'monospace', color: 'var(--st-color-text-secondary)' }}>{caption}</p>
+    <div style={{ width, maxWidth: '100%' }}>{children}</div>
+  </div>
+);
+
+// One list, rendered by both WithLabel and Snapshot, so the two cannot drift.
+const LabelCases = () => (
+  <div style={{ display: 'grid', gap: '1.5rem' }}>
+    {[480, 320, 240, 160, 96, 80].map((w) => (
+      <LabelCase key={w} caption={`Label at ${w}px`} width={w}>
+        <Media src={SAMPLE_IMAGE} alt={`Sample at ${w}px`} label={label('Gemini')} />
+      </LabelCase>
+    ))}
+    <LabelCase caption="Label, no detail" width={480}>
+      <Media src={SAMPLE_IMAGE} alt="Label with no detail" label={label()} />
+    </LabelCase>
+    <LabelCase caption="Label over a duotone overlay" width={480}>
+      <Media src={SAMPLE_IMAGE} alt="Label over duotone" label={label('Gemini')} overlay={{ type: 'duotone', duotonePreset: 'standard' }} />
+    </LabelCase>
+    <LabelCase caption="Label with a caption" width={480}>
+      <Media src={SAMPLE_IMAGE} alt="Label with a caption" label={label('Gemini')} caption="Caption sits below the image, not under the label." />
+    </LabelCase>
+    <LabelCase caption="Label with stamped copies (served from srcset)" width={480}>
+      <Media
+        src={SAMPLE_IMAGE}
+        alt="Label with stamped copies"
+        label={label('Gemini')}
+        provenance={[480, 960, 1920].map((w) => ({ width: w, url: `${SAMPLE_IMAGE}&w=${w}` }))}
+      />
+    </LabelCase>
+    <LabelCase caption="Label on a 4/3 hotspot crop" width={360}>
+      <Media src={SAMPLE_IMAGE} alt="Label on a cropped image" label={label('Gemini')} aspectRatio="4/3" hotspot={{ x: 0.5, y: 0.4 }} />
+    </LabelCase>
+  </div>
+);
+
+/**
+ * label: a short text laid over the image, lower left. It sizes from the image's width: nothing
+ * under 96px, `short` to 199px, `full` from 200px, and `detail` on hover, focus or tap from 320px.
+ * Drawn by MediaLabel, which has no story of its own (#482); Card's "Thumbnail label" shows it in a card.
+ */
+export const WithLabel: Story = {
+  name: 'WithLabel',
+  parameters: { controls: { disable: true } },
+  render: () => <LabelCases />,
+};
+
 // ─── Snapshot (Chromatic) ─────────────────────────────────────────────────────
 
 export const Snapshot: Story = {
@@ -211,6 +271,7 @@ export const Snapshot: Story = {
         </div>
         <Media src={SAMPLE_IMAGE} alt="21/9" aspectRatio="21/9" overlay={{ type: 'duotone', duotonePreset: 'featured' }} caption="21/9" />
       </div>
+      <LabelCases />
     </div>
   ),
 };

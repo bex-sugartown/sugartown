@@ -31,11 +31,6 @@
       "reason": "predates #434; clear when the file is next edited"
     },
     {
-      "file": "apps/web/src/components/ContentsStrip.stories.jsx",
-      "rule": "default-missing",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
       "file": "apps/web/src/components/Divider.stories.tsx",
       "rule": "no-guidelines-or-contract",
       "reason": "predates #434; clear when the file is next edited"
@@ -71,16 +66,6 @@
       "reason": "predates #434; clear when the file is next edited"
     },
     {
-      "file": "apps/web/src/components/IconButton.audit.stories.tsx",
-      "rule": "default-missing",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
-      "file": "apps/web/src/components/IconButton.audit.stories.tsx",
-      "rule": "no-snapshot",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
       "file": "apps/web/src/components/ImageGallery.stories.tsx",
       "rule": "default-missing",
       "reason": "predates #434; clear when the file is next edited"
@@ -113,11 +98,6 @@
     {
       "file": "apps/web/src/components/RichText.stories.tsx",
       "rule": "default-missing",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
-      "file": "apps/web/src/components/SeoHead.stories.jsx",
-      "rule": "no-snapshot",
       "reason": "predates #434; clear when the file is next edited"
     },
     {
@@ -282,16 +262,6 @@
     },
     {
       "file": "packages/design-system/src/components/Media/Media.stories.tsx",
-      "rule": "no-guidelines-or-contract",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
-      "file": "packages/design-system/src/components/MediaLabel/MediaLabel.stories.tsx",
-      "rule": "default-missing",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
-      "file": "packages/design-system/src/components/MediaLabel/MediaLabel.stories.tsx",
       "rule": "no-guidelines-or-contract",
       "reason": "predates #434; clear when the file is next edited"
     },
