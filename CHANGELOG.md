@@ -27,6 +27,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - #432: a PRD for the design-system backbone (contract per component, change protocol, story set, brief) with rollout order and five open decisions, from the 2026-12-21 post-mortem. (docs/briefs/design-system/ds-backbone-prd.md; Phase 0 claims checked against the MCP tool source and the registry.)
 
 #### Changed
+- #479: git ignores the `AGENTS.md` that `next dev` writes into the Contentful POC on every start. (`git check-ignore apps/contentful-poc/AGENTS.md`)
 - #455: feature PRs merge into a new `next` branch, and `/st-ship` takes `next` to `main` in one PR, so n issues cost one Netlify deploy; Visual QA and Chromatic run once per ship, and a PR template asks for `Refs #N`. (`docs/workflows/ship-and-close-out.md`)
 - #456: the epic template, VQA workflow, epics rule, cloud hand-back, `/st-switch` and `/st-morning` follow the `next` model.
 - #461: the `next` ship model runs Chromatic once per ship, keeps an issue that fails Visual QA off the deploy, starts cloud sessions from `next`, measures `/st-morning` against `origin/next`, and says that Dependabot security PRs open against `main`. (Found by `/code-review high` on the first `next` ship.)
