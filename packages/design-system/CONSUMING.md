@@ -275,16 +275,16 @@ Once the provider is mounted, do **not** wrap a DS component in your router's li
 
 ```tsx
 // Right
-<Card title="…" href="/articles/slug" category={{ label: "…", href: "/categories/x" }} />
+<Card title="…" href="/articles/slug" />
 <Chip label="Vercel" href="/tags/vercel" />
 
 // Wrong — Card renders its own internal links, so this nests anchors (invalid HTML)
 <NextLink href="/articles/slug"><Card title="…" /></NextLink>
 ```
 
-`Card` seams five links (title, category, project, footer category, KPI) and renders
-`Chip`s internally for its tag and tool rows. Those inner chips read the same context,
-so nothing needs threading through.
+`Card` renders one link, its title, which covers the whole card. Links you put in its slots are your own:
+give each one `position: relative; z-index: 1` or the whole-card link covers it. `Chip` reads the same
+context, so a chip in a slot needs nothing threaded through.
 
 ### Exports
 

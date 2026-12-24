@@ -59,7 +59,7 @@ export function listComponents(): ComponentMatch[] {
       const m = COMPONENT_FILE.exec(e.name)
       if (!m) continue
       const base = m[1]
-      // Card.stories.tsx and Card.listing.stories.tsx both count toward Card.
+      // Card.stories.tsx and a split file such as Card.listing.stories.tsx both count toward Card.
       const storyFiles = [...names].filter((n) => n.startsWith(`${base}.`) && /\.stories\.(t|j)sx?$/.test(n))
       const storyCount = storyFiles.reduce(
         (sum, f) => sum + (readRepoFile(...dir, f).match(/^export const \w+/gm) ?? []).length,

@@ -16,11 +16,6 @@
       "reason": "predates #434; clear when the file is next edited"
     },
     {
-      "file": "apps/web/src/components/ContentCard.stories.tsx",
-      "rule": "default-missing",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
       "file": "apps/web/src/components/ContentNav.stories.tsx",
       "rule": "default-missing",
       "reason": "predates #434; clear when the file is next edited"
@@ -153,21 +148,6 @@
     {
       "file": "packages/design-system/src/components/Callout/Callout.stories.tsx",
       "rule": "no-guidelines-or-contract",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
-      "file": "packages/design-system/src/components/Card/Card.listing.stories.tsx",
-      "rule": "default-missing",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
-      "file": "packages/design-system/src/components/Card/Card.listing.stories.tsx",
-      "rule": "no-guidelines-or-contract",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
-      "file": "packages/design-system/src/components/Card/Card.stories.tsx",
-      "rule": "default-missing",
       "reason": "predates #434; clear when the file is next edited"
     },
     {

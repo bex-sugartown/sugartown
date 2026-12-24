@@ -1,11 +1,212 @@
-/*
- * ContentCard — app-specific styles.
- *
- * EPIC-0158: Status badge, card image, and footer CSS retired.
- * Status badges now handled by Card's named `status` / `evolution` props.
- * Card images now handled by Card's `thumbnailUrl` prop.
- * Footer layout now handled by Card's named footer props (date, aiTool, etc.).
- *
- * This file is intentionally minimal — kept for any future
- * ContentCard-specific layout needs.
- */
+/* ContentCard — styles for what goes in Card's slots. The frame itself is Card.module.css (#472). */
+
+/* ── Chips ────────────────────────────────────────────── */
+/* Chip draws the chips; these classes place them. */
+.chipGroup {
+  display: flex;
+  align-items: baseline;    /* label aligns to the first chip row */
+  gap: var(--st-space-2);
+}
+
+.chipGroupLabel {
+  composes: monoLabel from '@sugartown/design-system/styles/type.module.css';
+  color: var(--st-color-text-muted);
+  white-space: nowrap;
+  line-height: 1;
+  min-width: 3.5em;         /* lines up chips across the Tools and Tags rows */
+  flex-shrink: 0;
+}
+
+.chipRow {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--st-space-2);
+  flex: 1;
+  min-width: 0;
+}
+
+/* Above the title link's ::after, which covers the whole card */
+.chipRow a {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Footer: category and date ────────────────────────── */
+.metaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--st-space-3);
+  width: 100%;
+  min-width: 0;
+}
+
+.category,
+.date {
+  font-family: var(--st-font-family-mono);
+  font-size: var(--st-font-size-xs);
+  color: var(--st-label-color-badge);
+  line-height: 1.4;
+}
+
+.category {
+  flex: 1;
+  min-width: 0;
+  letter-spacing: 0.06em;
+  position: relative;
+  z-index: 1;
+}
+
+.category a {
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .category a:hover {
+    text-decoration: underline;
+  }
+}
+
+.date {
+  flex-shrink: 0;
+}
+
+.compact .category {
+  font-size: var(--st-label-size);
+}
+
+.compact .date {
+  font-size: var(--st-label-size);
+}
+
+/* ── Footer: citations ────────────────────────────────── */
+.notes {
+  width: 100%;
+}
+
+/* The card footer already draws the line, so the citation block's own one goes */
+.notes > section {
+  border-top: 0;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.citationPrefix {
+  color: var(--st-color-text-secondary);
+}
+
+.citationLink {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .citationLink:hover {
+    opacity: 0.8;
+  }
+}
+
+/* ── Body text (portable text inside card) ────────────── */
+.body {
+  font-size: var(--st-font-size-sm);
+  line-height: var(--st-line-height-normal);
+  color: var(--st-color-text-secondary);
+}
+
+.bodyParagraph {
+  margin: 0 0 0.5em;
+}
+
+.bodyParagraph:last-child {
+  margin-bottom: 0;
+}
+
+.bodyLink {
+  color: var(--st-color-text-brand);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .bodyLink:hover {
+    opacity: 0.8;
+  }
+}
+
+/* ── Overlay treatments ───────────────────────────────── */
+/* Card's media slot holds this box; it fills the slot so the pseudo-element covers the image.
+   Inline style vars (--st-media-overlay-gradient etc.) come from getOverlayStyles(). */
+.cardOverlay {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+/* Duotone: grayscale + gradient overlay */
+.cardDuotone img {
+  filter: grayscale(var(--st-media-duotone-grayscale)) contrast(1.1);
+}
+
+.cardDuotone::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--st-media-overlay-gradient);
+  mix-blend-mode: hard-light;
+  pointer-events: none;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+/* Extreme duotone: SVG filter replaces CSS grayscale */
+.cardDuotoneExtreme img {
+  filter: url(#st-duotone-extreme) contrast(1.1);
+}
+
+/* Dark scrim */
+.cardDarkScrim::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--st-media-overlay-gradient);
+  pointer-events: none;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+/* Colour overlay */
+.cardColorOverlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--st-media-overlay-color);
+  opacity: var(--st-media-overlay-opacity);
+  mix-blend-mode: var(--st-media-overlay-blend);
+  pointer-events: none;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+/* Greyscale — desaturated image */
+.cardGreyscale img {
+  filter: grayscale(100%) contrast(0.9);
+}
+
+/* Panel — dark gradient overlay (can combine with any treatment) */
+.cardPanel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--st-scrim-card-gradient);
+  mix-blend-mode: normal;
+  pointer-events: none;
+  z-index: 1;
+  border-radius: inherit;
+}

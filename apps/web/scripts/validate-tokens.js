@@ -117,8 +117,8 @@ const TYPE_BUNDLE_EXCEPTIONS = new Map([
   ['packages/design-system/src/components/SectionLabel/SectionLabel.module.css :: .number', 'section numeral: tighter tracking, no uppercase'],
   ['packages/design-system/src/components/Card/Card.module.css :: .compact .eyebrow', 'compact-mode size step in a descendant selector'],
   ['packages/design-system/src/components/Card/Card.module.css :: .compact .folioLabel', 'compact-mode size step in a descendant selector'],
-  ['packages/design-system/src/components/Card/Card.module.css :: .compact .footerCategoryLink', 'compact-mode size step in a descendant selector'],
-  ['packages/design-system/src/components/Card/Card.module.css :: .compact .date', 'compact-mode size step in a descendant selector'],
+  ['apps/web/src/components/ContentCard.module.css :: .compact .category', 'compact-mode size step in a descendant selector'],
+  ['apps/web/src/components/ContentCard.module.css :: .compact .date', 'compact-mode size step in a descendant selector'],
   ['apps/web/src/components/ImageLightbox.module.css :: *', 'heavier 3px ring over images'],
   ['apps/web/src/components/PageSections.module.css :: .carouselArrow:focus-visible, .imageExpand:focus-visible', 'heavier 3px ring over images'],
 ])
