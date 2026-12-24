@@ -38,6 +38,8 @@ Web adapter stories are only created when the adapter adds **visually distinct b
 | IconButton | IconButton is the square or round control that holds one icon and no visible text, so its accessible name must come from `aria-label`. | Square, Circle | 31 render sites in 6 files | `packages/ds/IconButton/IconButton.contract.md` |
 | Card | Card is the content surface that summarises one item with a title, optional metadata and a single link to the whole item. | default, elevated, listing, metadata, accent | 18 render sites in 8 files | `packages/ds/Card/Card.contract.md` |
 | SegmentedControl | SegmentedControl is the joined group of options that switches one value or one view, built from Chip or IconButton so each option keeps their states. | chip, icon | 5 render sites in 4 files | `packages/ds/SegmentedControl/SegmentedControl.contract.md` |
+| StatTile | StatTile is the borderless tile that states one number, or one short title, with the label that names it. |  | 31 render sites in 8 files | `packages/ds/StatTile/StatTile.contract.md` |
+| Meter | Meter is the thin horizontal bar that shows a measured amount against its range, or a total split into its parts. | Single value, Segmented | 10 render sites in 4 files | `packages/ds/Meter/Meter.contract.md` |
 <!-- /generated:contracts -->
 
 ---
@@ -72,8 +74,9 @@ exactly (duotone logic is identical); all others are thin `<Link to>` shims.
 | HelperText | ✅ `packages/ds/HelperText/` | ✅ `web/design-system/helper-text/` | ✅ Components/Form/HelperText | ✅ (token-inherited) | — | Guidance caption below a form control. Linked via `aria-describedby`. SUG-148. |
 | Input | ✅ `packages/ds/Input/` | ✅ `web/design-system/input/` | ✅ Components/Form/Input | ✅ | — | Single-line text control. 7 types. `hasError` state. No multiline — Textarea is the sibling. SUG-148. |
 | Label | ✅ `packages/ds/Label/` | ✅ `web/design-system/label/` | ✅ Components/Form/Label | ✅ (token-inherited) | — | `<label htmlFor>` form caption. Mono uppercase style. `required` prop adds pink ` *` indicator. NOT SectionLabel. SUG-148. |
-| Meter | ✅ `packages/ds/Meter/` | ✅ `web/design-system/meter/` | ✅ Components/Meter | ✅ | — | `role="meter"` value-in-range bar. Distinct from Progress (`role="progressbar"`). SUG-148. |
-| Metric | ✅ `packages/ds/Metric/` | ✅ `web/design-system/metric/` | ✅ Components/Metric | ✅ | — | Value + label + optional trend indicator (up/down/neutral). SUG-148. |
+| Meter | ✅ `packages/ds/Meter/` | — | ✅ Components/Meter | ✅ | — | One value in a range (`role="meter"`), or a total split into named parts with a legend (`segments`, #476). Distinct from Progress (`role="progressbar"`). SUG-148. |
+| StatTile | ✅ `packages/ds/StatTile/` | — | ✅ Components/StatTile | ✅ | — | One number, or one short title, with its label. Borderless, for `Grid spacing="0"`. Replaces StatCard, Tile and Metric. #476. |
+| ~~Metric~~ | Deleted (#476) | Deleted (#476) | — | — | — | Had no production call site. Superseded by StatTile. |
 | Skeleton | ✅ `packages/ds/Skeleton/` | ✅ `web/design-system/skeleton/` | ✅ Components/Skeleton | ✅ (token-inherited) | — | Shimmer loading placeholder. text/block/circle variants. Width/height accept raw CSS values. SUG-148. |
 | Textarea | ✅ `packages/ds/Textarea/` | ✅ `web/design-system/textarea/` | ✅ Components/Form/Textarea | ✅ | — | Multiline control. Sibling to Input — never folded in. `hasError` state. SUG-148. |
 | Accordion | ✅ `packages/ds/Accordion/` | ✅ `web/design-system/accordion/` | ✅ Components/Accordion | ✅ | ✅ `accordionSection` | |
@@ -112,7 +115,7 @@ coupled to React Router / web data patterns that has no portable use case outsid
 | Sidebar | ✅ `web/design-system/components/Sidebar/` | ✅ Components/Sidebar | ✅ (token-inherited) | Fixed-width sidebar panel. Used in PlatformLayout. No DS primitive — tightly coupled to web layout. SUG-153. |
 | SidebarNav | ✅ `web/design-system/components/SidebarNav/` | ✅ Patterns/SidebarNav | ✅ (token-inherited) | Vertical nav list with active-state scroll-spy. Used in platform sidebar. SUG-112. |
 | IconButton | ✅ `web/design-system/components/IconButton/` | ✅ Components/IconButton | ✅ (token-inherited) | Icon-only button wrapper. Canonical live instance: `ThemeToggle.jsx` (sun/moon toggle). ThemeToggle is a thin consumer — not a separate registry entry. |
-| ~~Tile~~ | ~~`web/design-system/tile/`~~ @deprecated | ~~Components/Tile~~ | ⚠️ deprecated | @deprecated — use Card + Metric/Meter. `console.warn` on import. SUG-151 retained: 8 active call-sites use `href`/`bar`/`loading`/`titleSize` not covered by StatCard. Full migration to Card+Metric is a follow-on epic. |
+| ~~Tile~~ | Deleted (#476) | — | — | Superseded by StatTile; its bar moved to Meter `segments`. |
 | ~~TwoColumnLayout~~ | Deleted (SUG-151) | — | — | Deleted. Zero active call-sites. Superseded by `Columns count={2}`. |
 | ~~Flex~~ | — | — | — | Was synonym for Stack with `direction="horizontal"`. Use Stack `direction` prop directly. |
 | ~~DataTable~~ | Deleted (SUG-155) | — | — | Was a deprecated shim over `<Table>`. Directory deleted, barrel export removed, zero callers. Use `<Table>` directly. |
@@ -133,7 +136,8 @@ These components own layout and data-binding logic. They consume DS primitives a
 | ContentNav | `web/components/ContentNav.jsx` | ✅ Patterns/ContentNav | Adjacent-item Sanity query | App composite — fetches prev/next items. Story uses plain-`<a>` inline demo. |
 | PageHeader | `web/design-system/components/PageHeader/` | ✅ Patterns/PageHeader | No Sanity data — pure DS pattern | Full-width identity band for archive, entity, taxonomy pages. ReactNode slots: breadcrumb, media, metadataCard, actions. Tint via color-mix at 10%. Web adapter only. SUG-157. |
 | MetadataCard | `web/components/MetadataCard.jsx` | ✅ Patterns/MetadataCard | All detail page queries | Canonical metadata surface — never re-implement inline. Composes Card frame via `<aside className={styles.metadataCard}>`. |
-| StatCard | `web/components/StatCard.jsx` | ✅ Patterns/StatCard | `cardSection` in `sections[]` | Replaces Tile in stat grids. Card + metric/value/sub/body layout. SUG-150. |
+| StatTileSection | `web/components/StatTileSection.jsx` | ✅ Patterns/StatTileSection | `cardSection` in `sections[]` | SectionLabel over a hairline Grid of StatTiles, with an optional footer. Also draws the recently-shipped and design-system-stats trust reports. #476. |
+| ~~StatCard~~ | Deleted (#476) | — | `cardSection` in `sections[]` | Superseded by StatTile and StatTileSection. |
 | RichText | `web/components/RichText.jsx` | ✅ Patterns/RichText | Any `content` PortableText field | Canonical prose renderer. H2–H4, blockquote, bold, italic, inline code, links, lists. No image/table/citation — those are section-level. Replaces ContentBlock. `defaultRichTextComponents` exported for extension. SUG-151. |
 | Form | `web/components/Form.jsx` | ✅ Patterns/Form | — | Generic form pattern. Renders `Field[]` from schema. Netlify `action` or `onSubmit` callback. SUG-150. |
 | CardBuilderSection | `web/components/CardBuilderSection.jsx` | ✅ Patterns/CardBuilderSection | `cardBuilderSection` in `sections[]` | |
@@ -175,7 +179,7 @@ Each now has a standalone Storybook story added in SUG-98.
 | `mermaidSection` | `PageSections.jsx` inline | ✅ Patterns/MermaidSection |
 | `imageGallery` | `PageSections.jsx` inline | ✅ Patterns/ImageGallery |
 | `citedBlock` | `PageSections.jsx` inline | ✅ Patterns/CitedBlock |
-| `cardSection` (was `statTileSection`) | `PageSections.jsx` inline | ✅ via Patterns/PageSections |
+| `cardSection` (was `statTileSection`) | `StatTileSection.jsx` | ✅ via Patterns/StatTileSection |
 | `accordionSection` | `PageSections.jsx` → `Accordion` | ✅ via Components/Accordion |
 | `calloutSection` | `PageSections.jsx` → `Callout` | ✅ via Components/Callout |
 | `cardBuilderSection` | `CardBuilderSection.jsx` | ✅ Patterns/CardBuilderSection |

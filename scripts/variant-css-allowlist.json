@@ -77,16 +77,6 @@
       "reason": "margin around a Chip badge; sets no chip look"
     },
     {
-      "file": "apps/web/src/components/StatCard.module.css",
-      "class": "chip",
-      "reason": "a mono text line under a stat, named chip by history; not a Chip look. Rename when StatCard is next edited"
-    },
-    {
-      "file": "apps/web/src/design-system/components/tile/Tile.module.css",
-      "class": "chip",
-      "reason": "alignment of a Chip inside Tile; sets no chip look"
-    },
-    {
       "file": "apps/web/src/pages/GlossaryPage.module.css",
       "class": "chipRow",
       "reason": "layout wrapper for Chip elements (gap, wrap); sets no chip look"

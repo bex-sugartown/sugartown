@@ -7,13 +7,13 @@ import {defineType, defineField} from 'sanity'
  * placement) — cardSection is registered in sections[] on page, article,
  * caseStudy, and node.
  *
- * Renders via the same StatCard + Grid primitives in the DS. Field names are
+ * Renders via the same StatTile + Grid primitives in the DS. Field names are
  * the canonical mapping contract for that component:
- *   metric          → StatCard label
- *   valueAfter      → StatCard value (large display)
- *   valueBefore     → StatCard sub ("Was:" label — SUG-96)
- *   impactStatement → StatCard body (visible, below the value — SUG-248)
- *   evidenceType    → StatCard foot (footer, bottom-aligned — last field, SUG-192)
+ *   metric          → StatTile label
+ *   valueAfter      → StatTile value (large display)
+ *   valueBefore     → StatTile sub ("Was:" label — SUG-96)
+ *   impactStatement → StatTile body (visible, below the value — SUG-248)
+ *   evidenceType    → StatTile foot (footer, bottom-aligned — last field, SUG-192)
  *
  * SUG-94: extracted from inline outcome object on caseStudy
  * SUG-151: statTileSection renamed to cardSection; usage consolidated to
