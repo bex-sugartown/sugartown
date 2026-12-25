@@ -53,6 +53,7 @@
     "@storybook/react": "^11.0.7",
     "@sugartown/eslint-config": "workspace:*",
     "@sugartown/storybook-docs": "workspace:*",
+    "@sugartown/tsconfig": "workspace:*",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^5.2.0",

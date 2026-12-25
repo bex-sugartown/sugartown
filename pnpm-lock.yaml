@@ -328,6 +328,9 @@ importers:
       '@sugartown/storybook-docs':
         specifier: workspace:*
         version: link:../../packages/storybook-docs
+      '@sugartown/tsconfig':
+        specifier: workspace:*
+        version: link:../../packages/tsconfig
       '@types/react':
         specifier: ^19.3.4
         version: 19.3.4
