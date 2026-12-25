@@ -9,7 +9,7 @@ import styles from './Drawer.module.css'
 /**
  * DrawerNav — nav-specific content for the mobile Drawer.
  *
- * Extracted from Drawer.jsx so the Drawer shell can accept arbitrary children.
+ * Extracted from Drawer so the Drawer shell can accept arbitrary children.
  * Rendered by Header.jsx inside <Drawer>.
  */
 export default function DrawerNav({

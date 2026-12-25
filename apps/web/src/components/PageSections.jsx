@@ -20,7 +20,8 @@ import { TRUST_LINKS, getCanonicalPath, getTypeEyebrow } from '../lib/routes'
 import RichText from './RichText'
 import CardBuilderSection from './CardBuilderSection'
 import ImageLightbox from './ImageLightbox'
-import { LinkAnnotation, DividerBlock, TableBlock } from './portableTextComponents'
+import { LinkAnnotation, TableBlock } from './portableTextComponents'
+import Divider from './Divider'
 import GlossaryTermAnnotation from './GlossaryTermAnnotation'
 import { preprocessPortableText, hasStatsTokens } from '../lib/portableTextStatsVars'
 import styles from './PageSections.module.css'
@@ -138,7 +139,7 @@ const portableTextComponents = {
       )
     },
     // Divider — horizontal rule between content blocks
-    divider: ({ value }) => <DividerBlock value={value} />,
+    divider: ({ value }) => <Divider value={value} />,
     // Table blocks (EPIC-0163) — one renderer for page sections and detail pages (#337)
     tableBlock: TableBlock,
   },

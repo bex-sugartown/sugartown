@@ -1,4 +1,5 @@
 import { useEffect, useRef, useCallback } from 'react'
+import type { KeyboardEvent as ReactKeyboardEvent, ReactNode } from 'react'
 import { X } from 'lucide-react'
 import { useBodyScrollLock } from '../lib/useBodyScrollLock'
 import styles from './Drawer.module.css'
@@ -11,17 +12,28 @@ import styles from './Drawer.module.css'
  *
  * Used by Header (wraps DrawerNav) and PageSidebar / PlatformSidebar (sidebar content).
  */
-export default function Drawer({ children, label, open, onClose }) {
-  const drawerRef = useRef(null)
-  const closeButtonRef = useRef(null)
-  const previousFocusRef = useRef(null)
+export interface DrawerProps {
+  /** The panel's visible heading and its accessible name. */
+  label: string
+  /** Whether the panel is shown. The caller holds this state. */
+  open: boolean
+  /** Called by the close button, a click on the overlay, and Escape. */
+  onClose: () => void
+  /** The panel's body. */
+  children?: ReactNode
+}
+
+export default function Drawer({ children, label, open, onClose }: DrawerProps) {
+  const drawerRef = useRef<HTMLDivElement>(null)
+  const closeButtonRef = useRef<HTMLButtonElement>(null)
+  const previousFocusRef = useRef<HTMLElement | null>(null)
 
   // Shared, reference-counted lock: closing the drawer never unlocks a page an open lightbox still holds (#338)
   useBodyScrollLock(open)
 
   useEffect(() => {
     if (open) {
-      previousFocusRef.current = document.activeElement
+      previousFocusRef.current = document.activeElement as HTMLElement | null
       requestAnimationFrame(() => closeButtonRef.current?.focus())
     } else {
       previousFocusRef.current?.focus()
@@ -30,16 +42,16 @@ export default function Drawer({ children, label, open, onClose }) {
 
   useEffect(() => {
     if (!open) return
-    function handleKey(e) {
+    function handleKey(e: KeyboardEvent) {
       if (e.key === 'Escape') onClose()
     }
     document.addEventListener('keydown', handleKey)
     return () => document.removeEventListener('keydown', handleKey)
   }, [open, onClose])
 
-  const handleTabTrap = useCallback((e) => {
+  const handleTabTrap = useCallback((e: ReactKeyboardEvent) => {
     if (e.key !== 'Tab' || !drawerRef.current) return
-    const focusable = drawerRef.current.querySelectorAll(
+    const focusable = drawerRef.current.querySelectorAll<HTMLElement>(
       'a[href], button, [tabindex]:not([tabindex="-1"])'
     )
     if (focusable.length === 0) return

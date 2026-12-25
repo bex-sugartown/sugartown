@@ -399,7 +399,7 @@ function ArchiveListing({ contentType, archiveDoc, archiveSlug }) {
         </div>
       )}
 
-      {/* Filter drawer — mobile only; Drawer.jsx handles overlay, focus trap, Escape */}
+      {/* Filter drawer — mobile only; Drawer handles overlay, focus trap, Escape */}
       {hasFilterUI && (
         <Drawer
           label={filterDrawerLabel}

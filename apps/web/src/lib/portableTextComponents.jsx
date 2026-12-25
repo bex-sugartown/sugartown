@@ -11,7 +11,8 @@
 import { Maximize2 } from 'lucide-react'
 import { CodeBlock, CitationMarker, Media } from '../design-system'
 import { aiMediaProps } from './provenance'
-import { LinkAnnotation, DividerBlock, TableBlock } from '../components/portableTextComponents'
+import { LinkAnnotation, TableBlock } from '../components/portableTextComponents'
+import Divider from '../components/Divider'
 import ImageLightbox from '../components/ImageLightbox'
 import { urlFor } from './sanity'
 import sectionStyles from '../components/PageSections.module.css'
@@ -123,7 +124,7 @@ const portableTextComponents = {
     // richImage blocks — overlay support + lightbox on click
     richImage: ({ value }) => <SharedInlineImage value={value} />,
     // Divider — horizontal rule between content blocks
-    divider: ({ value }) => <DividerBlock value={value} />,
+    divider: ({ value }) => <Divider value={value} />,
     // Code blocks from Sanity's code input plugin — DS CodeBlock with overflow containment
     code: ({ value }) => {
       if (!value?.code) return null

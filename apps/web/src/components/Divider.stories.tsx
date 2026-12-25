@@ -1,10 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react'
-import { DividerBlock } from './portableTextComponents'
+import Divider from './Divider'
 
-import { snapshotStory } from '@sugartown/storybook-docs'
-const meta: Meta<typeof DividerBlock> = {
+import { ContractPage, snapshotStory } from '@sugartown/storybook-docs'
+import dividerContract from './Divider.contract.md?raw'
+const meta: Meta<typeof Divider> = {
   title: 'Components/Divider',
-  component: DividerBlock,
+  component: Divider,
   tags: ['autodocs'],
   parameters: { layout: 'padded' },
   argTypes: {
@@ -21,7 +22,7 @@ const meta: Meta<typeof DividerBlock> = {
 }
 
 export default meta
-type Story = StoryObj<typeof DividerBlock>
+type Story = StoryObj<typeof Divider>
 
 export const Default: Story = {
   args: { value: { style: 'default' } },
@@ -33,3 +34,9 @@ export const Subtle: Story = {
 
 // #353: the file's one Chromatic snapshot, built from the stories above.
 export const Snapshot = snapshotStory(meta, { Default, Subtle })
+
+export const Contract: Story = {
+  name: 'Contract',
+  parameters: { layout: 'padded', controls: { disable: true }, actions: { disable: true } },
+  render: () => <ContractPage title="Divider" contract={dividerContract} />,
+};
