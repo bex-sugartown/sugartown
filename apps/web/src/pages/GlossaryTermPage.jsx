@@ -179,7 +179,7 @@ export default function GlossaryTermPage() {
             </ul>
           ),
         },
-      ].filter(Boolean)
+      ].filter((item) => !!item)
     : []
 
   return (

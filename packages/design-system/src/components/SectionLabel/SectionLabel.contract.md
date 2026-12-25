@@ -45,7 +45,7 @@ None. A SectionLabel is not a control.
 | `variant="index"` without `title` | `tsc: SectionLabel.typetest.tsx` |
 | `folio` with neither `title` nor `name` | unenforced: it draws a line with no heading |
 
-`tsc:` rows protect TypeScript callers only. The production callers in `apps/web` are `.jsx` and are not type-checked (#473); checked by `pnpm ds:usage SectionLabel` on 2026-12-24.
+`tsc:` rows reach the components in this package (`pnpm typecheck`) and every render site in `apps/web`, `.jsx` included (`pnpm validate:ds-props`, #473). They do not reach this package's own story files, or a prop passed through an untyped spread.
 
 ## Props
 

@@ -44,11 +44,17 @@ function validateFields(fields, schema) {
 /**
  * Form — generic form pattern. Renders Field[] from a field schema.
  *
- * Field schema entry: { name, label, type, rows?, required?, validate?, autoComplete? }
+ * Field schema entry: `FieldSchema` below.
  *
  * Submission:
  * - `action` (string): Netlify form name — submits to `/` with `form-name` + reCAPTCHA
  * - `onSubmit` (function): called with field values; handles submission externally
+ *
+ * @typedef {{
+ *   name: string, label: string, type?: import('@sugartown/design-system').InputType | 'textarea',
+ *   rows?: number, required?: boolean, validate?: (value: string) => string | undefined | null, autoComplete?: string,
+ * }} FieldSchema
+ * @param {{ fields: FieldSchema[], action?: string, onSubmit?: (values: Record<string, string>) => void | Promise<void>, submitLabel?: string }} props
  */
 export default function Form({ fields: fieldSchema, action, onSubmit: onSubmitProp, submitLabel = 'Submit' }) {
   const initialValues = Object.fromEntries(fieldSchema.map(({ name }) => [name, '']))

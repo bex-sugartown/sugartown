@@ -118,9 +118,9 @@ function TermShell({ term, abbreviation, pronunciation, items }) {
   )
 }
 
-const statusChip = (status, label) => ({
+const statusChip = (label) => ({
   label: 'Status',
-  value: <Chip variant="badge" status={status} label={label} />,
+  value: <Chip variant="badge" label={label} />,
 })
 
 const relatedTermsRow = {
@@ -177,7 +177,7 @@ export const FullMetadata = {
       term="Node"
       abbreviation="KG"
       pronunciation="/ ˈnōd /"
-      items={[statusChip('evergreen', 'Evergreen'), relatedTermsRow, usedInRow, relatedContentRow, sourcesRow]}
+      items={[statusChip('Evergreen'), relatedTermsRow, usedInRow, relatedContentRow, sourcesRow]}
     />
   ),
 }
@@ -187,7 +187,7 @@ export const Minimal = {
   render: () => (
     <TermShell
       term="Counterfactual"
-      items={[statusChip('exploring', 'Exploring'), relatedTermsRow]}
+      items={[statusChip('Exploring'), relatedTermsRow]}
     />
   ),
 }

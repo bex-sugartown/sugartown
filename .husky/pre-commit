@@ -45,6 +45,11 @@ if git diff --cached --name-only | grep -qE 'contract\.md$|component-registry\.m
   pnpm validate:contracts || exit 1
 fi
 
+# Design-system prop types hold at every apps/web call site, .jsx included (#473). Reads TypeScript, no build.
+if git diff --cached --name-only | grep -qE '^(apps/web/src|packages/design-system/src)/.*\.(jsx?|tsx?)$|scripts/validate-ds-props\.js$'; then
+  pnpm validate:ds-props || exit 1
+fi
+
 # Raw value lint — no hardcoded hex/rgba in component CSS files
 pnpm --filter web validate:tokens:strict || exit 1
 

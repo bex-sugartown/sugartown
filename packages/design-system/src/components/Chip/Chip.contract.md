@@ -72,7 +72,7 @@ Hover, pressed, selected and focus follow the ST-251 interaction contract (`docs
 | `aria-expanded` without `onClick` | unenforced: documented in the prop comment only |
 | `tone="inverse"` on a `md` chip | unenforced: designed for `size="fluid"` over an image |
 
-`tsc:` rows protect TypeScript callers only. The production callers in `apps/web` are `.jsx` and are not type-checked (#473); checked by `pnpm ds:usage Chip` on 2026-12-23.
+`tsc:` rows reach the components in this package (`pnpm typecheck`) and every render site in `apps/web`, `.jsx` included (`pnpm validate:ds-props`, #473). They do not reach this package's own story files, or a prop passed through an untyped spread.
 
 ## Props
 

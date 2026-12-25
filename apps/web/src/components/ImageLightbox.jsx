@@ -99,6 +99,8 @@ export default function ImageLightbox({ images, initialIndex = 0, onClose, onInd
 
   if (!imgUrl) return null
 
+  const aiLabel = aiLabelProps(image)
+
   // A linked image shows where it goes, below the caption (ST-205 vspec).
   const linkTarget = resolveImageLink(image)
   const linked = linkTarget ? getLinkProps(linkTarget.url, linkTarget.openInNewTab) : null
@@ -147,7 +149,7 @@ export default function ImageLightbox({ images, initialIndex = 0, onClose, onInd
             alt={image.alt || ''}
             className={size ? styles.imageSized : styles.image}
           />
-          {image.aiGenerated && <MediaLabel frame {...aiLabelProps(image)} />}
+          {aiLabel && <MediaLabel frame {...aiLabel} />}
         </div>
         {(image.caption || image.credit || image.alt) && (
           <p className={styles.caption}>
