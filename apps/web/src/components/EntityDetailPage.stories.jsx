@@ -12,7 +12,7 @@ import React from 'react'
  *
  * Props supported by EntityShell:
  *   colorHex  — renders a full-width accentBar (project pattern)
- *   metadata  — renders a MetadataCard below the heading block
+ *   metadata  — renders a Ledger below the heading block
  *   folio     — renders the avatar/thumbnail + identity block (person/tool pattern)
  *
  * Production routes:
@@ -23,7 +23,7 @@ import React from 'react'
 import { MemoryRouter } from 'react-router-dom'
 import { EntityDetailPageDocsPage } from './EntityDetailPageDocs'
 import { Breadcrumb, PageHeader, Avatar } from '../design-system'
-import MetadataCard from './MetadataCard'
+import Ledger from './Ledger'
 import ContentList from './ContentList'
 import { mockArticles, mockNodes } from './__fixtures__/mockContentCards'
 import pageStyles from '../pages/pages.module.css'
@@ -57,7 +57,7 @@ function EntityShell({ breadcrumbs, colorHex, heading, description, media, metad
       />
 
       {metadata && (
-        <MetadataCard {...metadata} />
+        <Ledger {...metadata} />
       )}
 
       <div className={sectionStyles.detailContext}>
@@ -122,7 +122,7 @@ export const ToolFolio = {
 
 // ─── Project Detail ───────────────────────────────────────────────────────────
 // Production ProjectDetailPage has no folio/thumbnail — just heading, accentBar,
-// MetadataCard, then content sections. Mirrors /projects/mini-repo.
+// Ledger, then content sections. Mirrors /projects/mini-repo.
 
 export const ProjectDetail = {
   name: 'Project Detail (/projects/:slug)',

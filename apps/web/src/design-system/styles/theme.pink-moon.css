@@ -29,8 +29,8 @@
 :root[data-theme~="light-pink-moon"],
 [data-theme~="light-pink-moon"] {
 
-  /* ── Backgrounds — Ledger Tradition surface hierarchy ── */
-  --st-color-bg-canvas:         var(--st-color-neutral-100);      /* #F2F2F3 — Ledger Tradition page field */
+  /* ── Backgrounds — Athenaeum Tradition surface hierarchy ── */
+  --st-color-bg-canvas:         var(--st-color-neutral-100);      /* #F2F2F3 — Athenaeum Tradition page field */
   --st-color-bg-surface:        var(--st-color-neutral-50);       /* #FAFAFA — card surface */
   --st-color-bg-surface-strong: var(--st-color-neutral-100);      /* #F2F2F3 */
   --st-color-bg-surface-alt:    var(--st-color-neutral-50);
@@ -39,7 +39,7 @@
   --st-color-bg-secondary:      var(--st-color-neutral-100);
   --st-color-bg-tertiary:       var(--st-color-neutral-200);
 
-  /* Ledger Tradition: semantic canvas + structural divider */
+  /* Athenaeum Tradition: semantic canvas + structural divider */
   --st-color-canvas:            var(--st-color-neutral-100);      /* #F2F2F3 — page field */
   --st-color-rule-accent:       var(--st-color-neutral-300);      /* #C6C6C8 — hairlines + dividers */
 
@@ -104,7 +104,7 @@
   /* Ledger: card — visible border, no shadow, white surface */
   --st-card-bg:                 var(--st-color-white);
   --st-card-bg-alt:             var(--st-color-neutral-50);
-  --st-card-border:             var(--st-color-rule-accent);       /* neutral-300 — matches MetadataCard */
+  --st-card-border:             var(--st-color-rule-accent);       /* neutral-300 — matches the Ledger component */
   --st-card-shadow:             none;
   --st-card-label-bg:           var(--st-color-neutral-200);      /* neutral-200 — visible on white card */
   --st-callout-banner-bg:       var(--st-color-white);            /* ST-146: banner separates from the neutral-100 page */
@@ -115,7 +115,7 @@
   /* Header — neutral, no blue cast */
   --st-header-bg: rgba(242, 242, 243, 0.92);             /* neutral-100 at 92% — frosted glass */
 
-  /* Margin column + MetadataCard — Ledger Tradition (SUG-78) */
+  /* Margin column + Ledger — Athenaeum Tradition (SUG-78) */
   --st-margin-bg:       var(--st-color-white);            /* white field, reads elevated on canvas */
   --st-margin-divider:  var(--st-color-rule-accent);      /* #C6C6C8 — neutral hairlines */
   --st-margin-outline:  var(--st-color-ink);              /* #0a0f1a — solid ink border */
@@ -231,7 +231,7 @@
   /* Header — frosted dark (Mock B) */
   --st-header-bg: rgba(13, 18, 38, 0.80);
 
-  /* Margin column + MetadataCard — opaque dark (SUG-52) */
+  /* Margin column + Ledger — opaque dark (SUG-52) */
   --st-margin-bg:       #1b2033;
   --st-margin-divider:  #2d3148;
   --st-margin-outline:  #4a5068;
@@ -248,7 +248,7 @@
   --st-chip-border:         var(--st-color-slate-450);       /* SUG-164: 4.91:1 on midnight-700, 5.86:1 on the dark card surround; rule-accent was 1.6:1 */
   /* ST-150: featured rubric chip and status dots use the base tokens (neutral chip, pink dot) */
 
-  /* MetadataCard V2 Inverted Well — dark overrides (SUG-88) */
+  /* Ledger V2 Inverted Well — dark overrides (SUG-88) */
   --st-metadata-label-bg:  var(--st-color-midnight-900);
   --st-metadata-body-bg:   var(--st-color-midnight-700);
 

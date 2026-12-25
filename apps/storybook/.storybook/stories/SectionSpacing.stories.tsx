@@ -34,7 +34,7 @@ function SectionSpacingPage() {
         <ul style={s.list}>
           <OverviewItem>Detail pages use a flex column container (<code style={s.code}>.detailContext</code>) that owns all inter-section gap via <code style={s.code}>gap: var(--st-space-section-break-detail)</code>.</OverviewItem>
           <OverviewItem>Individual section components must have zero <code style={s.code}>margin-block</code>. Internal padding is allowed; external margin is not.</OverviewItem>
-          <OverviewItem>Boundary elements sitting outside <code style={s.code}>.detailContext</code> (e.g. MetadataCard) need an explicit <code style={s.code}>margin-bottom</code> equal to the section gap.</OverviewItem>
+          <OverviewItem>Boundary elements sitting outside <code style={s.code}>.detailContext</code> (e.g. Ledger) need an explicit <code style={s.code}>margin-bottom</code> equal to the section gap.</OverviewItem>
         </ul>
         <p style={{ ...s.prose, marginTop: '0.75rem' }}>This pattern applies whenever <code style={s.code}>PageSections.jsx</code> renders in <code style={s.code}>context=&quot;detail&quot;</code>. It does not apply to full-width standalone pages.</p>
         <ul style={s.list}>
@@ -80,7 +80,7 @@ function SectionSpacingPage() {
 
         <h3 style={s.h3}>Boundary elements</h3>
         <p style={s.prose}>
-          Elements that sit between two spacing contexts (e.g. MetadataCard between the hero and{' '}
+          Elements that sit between two spacing contexts (e.g. Ledger between the hero and{' '}
           <code style={s.code}>.detailContext</code>) belong to neither flex container. They need explicit margin:
         </p>
         <pre style={s.pre}>{`.detailPage > aside:first-child {
@@ -118,7 +118,7 @@ function SectionSpacingPage() {
 
       <DocSection n="08" title="Design Tokens" priority="must">
         <TokenGroup label="Detail page spacing">
-          <TokenRow token="--st-space-section-break-detail" value="40px" role=".detailContext gap and MetadataCard boundary margin" />
+          <TokenRow token="--st-space-section-break-detail" value="40px" role=".detailContext gap and Ledger boundary margin" />
           <TokenRow token="--st-width-detail" value="760px" role=".detailPage max-width — single-column prose mode" />
           <TokenRow token="--st-width-detail-wide" value="1080px" role=".detailPage[data-has-margin] max-width — two-column mode with sidebar" />
           <TokenRow token="--st-space-sidebar" value="220px" role="Fixed width of the right metadata column in two-column grid" />

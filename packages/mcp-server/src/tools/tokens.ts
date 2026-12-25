@@ -51,7 +51,7 @@ const COMPONENT_PREFIXES = [
   'card', 'button', 'chip', 'tag', 'pill', 'table', 'callout', 'code', 'hero', 'media',
   'metadata', 'stat-tile', 'tile', 'graph', 'kg', 'cwv', 'segmented', 'breadcrumb',
   'index-cell', 'citation', 'blockquote', 'glossary', 'icon-button', 'status', 'header',
-  'footer', 'dl-ledger', 'label',
+  'footer', 'label',
 ]
 const TIER_NOTE = 'tier is inferred from the token name and whether its value is an alias; tokens.json has no tier field'
 

@@ -23,12 +23,14 @@ import ts from 'typescript';
 import { collectUsages } from './ds-usage.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const ROLLOUT = ['Chip', 'Button', 'IconButton', 'Card', 'SegmentedControl', 'StatTile', 'Meter', 'SectionLabel'];
+export const ROLLOUT = ['Chip', 'Button', 'IconButton', 'Card', 'SegmentedControl', 'StatTile', 'Meter', 'SectionLabel', 'Ledger'];
 // Components whose contract has landed: a missing file is a finding for these, `pending` for the rest.
-export const STARTED = ['Chip', 'Button', 'IconButton', 'Card', 'SegmentedControl', 'StatTile', 'Meter', 'SectionLabel'];
+export const STARTED = ['Chip', 'Button', 'IconButton', 'Card', 'SegmentedControl', 'StatTile', 'Meter', 'SectionLabel', 'Ledger'];
 export const BLOCK_FROM = '2027-01-20';
 export const REQUIRED = ['Meaning', 'Use for', 'Not for', 'Variants', 'States', 'Forbidden combinations'];
-const dir = (name) => path.join(root, 'packages/design-system/src/components', name);
+// Contracted app components: the file sits in apps/web/src/components, with no folder of its own (#477).
+const WEB = new Set(['Ledger']);
+const dir = (name) => (WEB.has(name) ? path.join(root, 'apps/web/src/components') : path.join(root, 'packages/design-system/src/components', name));
 const contractPath = (name) => path.join(dir(name), `${name}.contract.md`);
 
 /** Pure: headings missing, a Meaning sentence that breaks the form, a forbidden row with no enforcement. */
@@ -179,7 +181,7 @@ export function renderRegistry(counts) {
   const rows = ROLLOUT.filter((n) => fs.existsSync(contractPath(n))).map((n) => {
     const s = summarise(fs.readFileSync(contractPath(n), 'utf8'));
     const cell = (x) => x.replace(/\|/g, '/'); // a pipe would split the table cell
-    return `| ${n} | ${cell(s.meaning)} | ${cell(s.variants)} | ${counts[n] ?? '?'} | \`packages/ds/${n}/${n}.contract.md\` |`;
+    return `| ${n} | ${cell(s.meaning)} | ${cell(s.variants)} | ${counts[n] ?? '?'} | \`${WEB.has(n) ? 'web/components' : `packages/ds/${n}`}/${n}.contract.md\` |`;
   });
   return ['| Component | Meaning | Variants | Call sites | Contract |', '|---|---|---|---|---|', ...rows].join('\n');
 }

@@ -288,7 +288,7 @@ function StoryTemplatePage() {
             when="See Patterns/Breadcrumb for slot structure and breadcrumb item shape."
           />
           <RelatedCard
-            name="MetadataCard"
+            name="Ledger"
             why="Common companion — appears below PageHeader in entity detail pages."
             when="Use instead of custom metadata layouts below the header."
           />

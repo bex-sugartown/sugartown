@@ -10,7 +10,7 @@ import React from 'react'
  *   Templated pronunciation (/ … / added by template)
  *   Lead definition in DS Inset (summary, labelled "Definition")
  *   Extended definition — full Portable Text incl. nested ordered lists
- *   Metadata ledger — DescriptionList columns={2} ledger
+ *   Metadata ledger — DescriptionList columns={2} ruled
  */
 import { MemoryRouter, Link } from 'react-router-dom'
 import { PortableText } from '@portabletext/react'
@@ -113,7 +113,7 @@ function TermShell({ term, abbreviation, pronunciation, items }) {
         <PortableText value={EXTENDED_DEFINITION} components={sharedPTComponents} />
       </div>
 
-      {items.length > 0 && <DescriptionList items={items} columns={2} ledger />}
+      {items.length > 0 && <DescriptionList items={items} columns={2} ruled />}
     </main>
   )
 }

@@ -162,7 +162,7 @@ Pink Moon uses minimal radius throughout. Sharp edges read as precision and cata
 | Code blocks | `0` | Terminal frame |
 | Blockquotes | `0` | Pull-quote container |
 | Accordion | `0` | Panel edge |
-| MetadataCard | `0` | Catalogue card |
+| Ledger | `0` | Catalogue card |
 | Media | `--st-radius-xl` (35px) | **Exception** — editorial image, rounded for softness |
 | Theme toggle | `--st-radius-full` (pill) | **Exception** — affordance indicator |
 
@@ -214,7 +214,7 @@ The spacing system for detail pages (articles, nodes, case studies) follows five
 
 **4. Component Margin Zero.** Components with their own `margin-block` (callout `<aside>`, future components) must have that margin zeroed in detail context. Internal padding is the component's concern; external spacing is the layout's concern.
 
-**5. Boundary Elements.** Elements between two spacing contexts (MetadataCard sits between hero and detailContext) need explicit margin because they belong to neither flex container.
+**5. Boundary Elements.** Elements between two spacing contexts (Ledger sits between hero and detailContext) need explicit margin because they belong to neither flex container.
 
 ---
 
@@ -251,7 +251,7 @@ The spacing system for detail pages (articles, nodes, case studies) follows five
 
 | Component | Status | Description |
 |-----------|--------|-------------|
-| MetadataCard | Planned | Catalogue card between hero and body. Label/value grid + chip rows. |
+| Ledger | Planned | Catalogue card between hero and body. Label/value grid + chip rows. |
 | Colophon | Planned | Publication footer: brand zone, nav columns, social, copyright, edition metadata strip |
 
 ---
@@ -275,7 +275,7 @@ sugartown/
 │       │   ├── components/         ← Card, Button, Chip, Accordion, Media adapters
 │       │   ├── styles/             ← tokens.css (mirror), globals.css, utilities.css
 │       │   └── index.js            ← Adapter exports
-│       ├── components/             ← App-level: ContentCard, MetadataCard, Hero, etc.
+│       ├── components/             ← App-level: ContentCard, Ledger, Hero, etc.
 │       ├── pages/                  ← Route templates
 │       └── lib/                    ← queries.js, routes.js, sanity.js
 │
@@ -403,7 +403,7 @@ The Media component already supports `filter` via CSS — implementation is a CS
 ┌────────────────┐  ┌─────────────────────────────────┐
 │  ③ App Layer   │  │  ④ Storybook + Chromatic VRT    │
 │  ContentCard,  │  │  4 groups (Foundations,         │
-│  MetadataCard, │  │  Primitives, Patterns, Layout)  │
+│  Ledger, │  │  Primitives, Patterns, Layout)  │
 │  Hero, Footer, │  │  Chromatic: baseline approval   │
 │  PageSections  │  │  + visual regression testing    │
 └───────┬────────┘  └─────────────────────────────────┘
@@ -475,7 +475,7 @@ This was chosen because the project is run by a single developer working alongsi
 - **Token definitions** — CSS token files are the spec. Figma variables would be a downstream mirror with no authoritative advantage.
 - **Component behaviour** — README + Storybook is testable. Figma component pages document appearance, not behaviour.
 - **Design philosophy** — governance rules (anti-slop, signal rule, academic aesthetic) live in this PRD and CLAUDE.md. No visual tool captures intent that precisely.
-- **Editorial patterns** — citations, marginalia, colophon, card Ledger Tradition are content architecture that CSS and markup express better than canvas tooling.
+- **Editorial patterns** — citations, marginalia, colophon, card Athenaeum Tradition are content architecture that CSS and markup express better than canvas tooling.
 
 ### Where prose breaks down
 
@@ -532,7 +532,7 @@ Callout status colours (generic), table zebra striping (no brand character), acc
 - EB Garamond + Courier Prime wired into token files (later replaced by Cormorant Garamond, DM Sans and IBM Plex Mono, see v3.1)
 
 ### Phase 3: Component Adaptation
-- Card, Chip, MetadataCard, Colophon (High)
+- Card, Chip, Ledger, Colophon (High)
 - Accordion, Callout, CodeBlock, FilterBar (Medium)
 - All components × both Pink Moon modes in Storybook
 

@@ -28,7 +28,7 @@ export function EntityDetailPageDocsPage() {
 
       <DocSection n="01" title="Overview / Purpose" priority="must">
         <ul style={s.list}>
-          <OverviewItem>Three entity types (Person, Tool, Project) share one layout shell: <code style={s.code}>PageHeader</code> + optional <code style={s.code}>MetadataCard</code> + <code style={s.code}>.detailContext</code> sections.</OverviewItem>
+          <OverviewItem>Three entity types (Person, Tool, Project) share one layout shell: <code style={s.code}>PageHeader</code> + optional <code style={s.code}>Ledger</code> + <code style={s.code}>.detailContext</code> sections.</OverviewItem>
           <OverviewItem>They differ only in thumbnail size, H1 typography (italic vs roman), and which metadata fields the folio exposes.</OverviewItem>
           <OverviewItem>The folio flex layout (<code style={s.code}>.entityFolio</code>) and heading classes come from <code style={s.code}>pages.module.css</code> — never re-implement them inline.</OverviewItem>
         </ul>
@@ -171,7 +171,7 @@ export function EntityDetailPageDocsPage() {
           <A11yItem label="Heading hierarchy">Each entity detail page must have exactly one <code style={s.code}>&lt;h1&gt;</code> — the entity name rendered via <code style={s.code}>PageHeader</code>. Section labels use <code style={s.code}>SectionLabel</code>, which renders a visually styled label without promoting to a heading level. Do not add a second <code style={s.code}>&lt;h1&gt;</code> within the page.</A11yItem>
           <A11yItem label="Avatar alt text">When an Avatar or entity thumbnail is decorative (the entity name is already in the adjacent <code style={s.code}>&lt;h1&gt;</code>), set <code style={s.code}>alt=&quot;&quot;</code> to suppress duplicate announcements. If the image is the only identity signal, provide a descriptive alt.</A11yItem>
           <A11yItem label="Landmark navigation">The entity shell wraps content in <code style={s.code}>&lt;main className={'{'}pageStyles.entityDetailPage{'}'}&gt;</code>. This provides the page&rsquo;s <code style={s.code}>main</code> landmark. Do not add a second <code style={s.code}>&lt;main&gt;</code> inside.</A11yItem>
-          <A11yItem label="MetadataCard links">Category and tag chips inside MetadataCard are interactive links. Ensure each chip&rsquo;s label is descriptive enough to make sense out of context (e.g. &ldquo;Design Systems&rdquo; not just &ldquo;tag&rdquo;).</A11yItem>
+          <A11yItem label="Ledger links">Category and tag chips inside Ledger are interactive links. Ensure each chip&rsquo;s label is descriptive enough to make sense out of context (e.g. &ldquo;Design Systems&rdquo; not just &ldquo;tag&rdquo;).</A11yItem>
           <A11yItem label="Focus order">The folio flex layout is CSS-only and does not reorder DOM nodes, so keyboard focus order matches visual order. No <code style={s.code}>tabindex</code> adjustments are needed.</A11yItem>
         </ul>
       </DocSection>

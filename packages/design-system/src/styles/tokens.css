@@ -558,7 +558,6 @@
   --st-color-focus: var(--st-color-pink);
   --st-color-bg-canvas: var(--st-color-midnight);
   --st-color-bg-midnight: var(--st-color-midnight);
-  --st-dl-ledger-border: var(--st-color-rule-section);
   --st-color-link-default: var(--st-color-text-brand);
   --st-color-danger: var(--st-color-maroon);
   --st-page-gutter: var(--st-spacing-stack-lg);
