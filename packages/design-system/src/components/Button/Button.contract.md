@@ -2,7 +2,7 @@
 
 Contract format: `docs/briefs/design-system/ds-backbone-prd.md` §4. Props and Call sites are generated: run `pnpm validate:contracts -- --write Button`, never edit them by hand.
 
-Last verified: 2026-12-21
+Last verified: 2026-12-25
 
 ## Meaning
 
@@ -30,6 +30,8 @@ Button is the control that starts an action or goes to a place, drawn as a solid
 | `secondary` | Lime fill, dark label | Supporting, high-visibility action |
 | `tertiary` | Transparent, pink outline and label | Low emphasis, or over a dark surface |
 
+`onClick` runs on a button and on a link; a link still navigates. `aria-*` and `data-*` attributes pass through to the element. Any other prop not in the table below is a type error, and `pnpm validate:ds-props` applies that to `.jsx` callers.
+
 Sizes: `sm`, `md` (default), `lg`. `iconBefore` and `iconAfter` take a node beside the label.
 
 ## States
@@ -48,7 +50,6 @@ Per-variant token values are in `packages/design-system/src/components/Button/BU
 | Combination | Enforced by |
 |---|---|
 | `disabled` with `href` | unenforced: a link has no disabled state and the prop is ignored |
-| `onClick` with `href` | unenforced: the click handler is not attached to a link |
 | `type` with `href` | unenforced: `type` applies to a button only |
 
 ## Props
@@ -57,11 +58,12 @@ Per-variant token values are in `packages/design-system/src/components/Button/BU
 | Prop | Type | Required | Default | Note |
 |---|---|---|---|---|
 | `children` | `React.ReactNode` | yes |  |  |
-| `onClick` | `() => void` | no |  |  |
+| `onClick` | `() => void` | no |  | Called on click, on a button and on a link. |
 | `variant` | `'primary' \| 'secondary' \| 'tertiary'` | no | `'primary'` |  |
 | `size` | `'sm' \| 'md' \| 'lg'` | no | `'md'` |  |
 | `disabled` | `boolean` | no | `false` |  |
 | `className` | `string` | no | `''` |  |
+| `style` | `React.CSSProperties` | no |  | Inline layout styles from the parent, such as `flex: 1` in a row of buttons. |
 | `iconBefore` | `React.ReactNode` | no |  |  |
 | `iconAfter` | `React.ReactNode` | no |  |  |
 | `href` | `string` | no |  | Destination. |

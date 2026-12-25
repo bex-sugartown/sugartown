@@ -187,6 +187,7 @@ export function HeroSection({ section }) {
   const { heading, subheading, eyebrow, imageTreatment, backgroundImage, ctas, imageWidth, showStatRail, showMetaFinePrint } = section
   const backgroundStyles = {}
   const hasImage = backgroundImage?.asset
+  const aiLabel = hasImage ? aiLabelProps(backgroundImage) : undefined
   // #393: on article, node, case study and release note pages the eyebrow is the type label, linked to its archive.
   const typeEyebrow = section._meta?.docType ? getTypeEyebrow(section._meta.docType, eyebrow) : null
 
@@ -283,7 +284,7 @@ export function HeroSection({ section }) {
               variant={mapCtaStyle(cta.style, HERO_CTA_FALLBACK_VARIANTS[i])}
               href={cta.url}
               openInNewTab={cta.openInNewTab}
-              onClickCapture={() => trackCtaClick({ label: cta.label, style: cta.style, section: 'hero', url: cta.url })}
+              onClick={() => trackCtaClick({ label: cta.label, style: cta.style, section: 'hero', url: cta.url })}
             >
               {cta.label}
             </Button>
@@ -307,7 +308,7 @@ export function HeroSection({ section }) {
           </div>
         )}
       </div>
-      {hasImage && backgroundImage.aiGenerated && <MediaLabel frame {...aiLabelProps(backgroundImage)} />}
+      {aiLabel && <MediaLabel frame {...aiLabel} />}
     </section>
   )
 }
@@ -500,7 +501,7 @@ function ImageGallerySection({ section }) {
                   ref={(el) => (slideRefs.current[index] = el)}
                   className={styles.carouselSlide}
                   data-active={index === activeSlide}
-                  onClickCapture={(e) => handleSlideClickCapture(e, index)}
+                  onClick={(e) => handleSlideClickCapture(e, index)}
                 >
                   <GalleryImage
                     image={image}
@@ -822,7 +823,7 @@ function CTASection({ section }) {
               variant={mapCtaStyle(button.style)}
               href={button.url}
               openInNewTab={button.openInNewTab}
-              onClickCapture={() => trackCtaClick({ label: button.text, style: button.style, section: 'cta_section', url: button.url })}
+              onClick={() => trackCtaClick({ label: button.text, style: button.style, section: 'cta_section', url: button.url })}
             >
               {button.text}
             </Button>

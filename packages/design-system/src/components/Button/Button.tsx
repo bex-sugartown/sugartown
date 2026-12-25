@@ -5,11 +5,14 @@ import { isExternalHref } from '../../link/isExternalHref';
 
 export interface ButtonProps {
   children: React.ReactNode;
+  /** Called on click, on a button and on a link. A link still navigates. */
   onClick?: () => void;
   variant?: 'primary' | 'secondary' | 'tertiary';
   size?: 'sm' | 'md' | 'lg';
   disabled?: boolean;
   className?: string;
+  /** Inline layout styles from the parent, such as `flex: 1` in a row of buttons. */
+  style?: React.CSSProperties;
   iconBefore?: React.ReactNode;
   iconAfter?: React.ReactNode;
   /** Destination. When present, Button renders as a link instead of a <button>. */
@@ -38,11 +41,13 @@ export const Button: React.FC<ButtonProps> = ({
   size = 'md',
   disabled = false,
   className = '',
+  style,
   iconBefore,
   iconAfter,
   href,
   openInNewTab,
   type = 'button',
+  // Only `aria-*` and `data-*` can arrive here: TypeScript rejects any other undeclared prop (#474).
   ...rest
 }) => {
   const classes = [
@@ -65,7 +70,7 @@ export const Button: React.FC<ButtonProps> = ({
 
     if (external) {
       return (
-        <a className={classes} href={href} target="_blank" rel="noopener noreferrer" {...rest}>
+        <a className={classes} style={style} href={href} onClick={onClick} target="_blank" rel="noopener noreferrer" {...rest}>
           {content}
         </a>
       );
@@ -74,14 +79,14 @@ export const Button: React.FC<ButtonProps> = ({
     // Internal path → the DS Link seam (injected router component, or plain <a>
     // if no LinkProvider is mounted).
     return (
-      <Link className={classes} href={href} {...rest}>
+      <Link className={classes} style={style} href={href} onClick={onClick} {...rest}>
         {content}
       </Link>
     );
   }
 
   return (
-    <button className={classes} onClick={onClick} disabled={disabled} type={type} {...rest}>
+    <button className={classes} style={style} onClick={onClick} disabled={disabled} type={type} {...rest}>
       {content}
     </button>
   );
