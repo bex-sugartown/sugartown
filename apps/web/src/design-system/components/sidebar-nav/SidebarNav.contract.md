@@ -45,8 +45,8 @@ Without `activeId`, the list marks the last section whose top has passed a quart
 
 | Combination | Enforced by |
 |---|---|
-| None of `label`, `ariaLabel` and `nested` | TypeScript in stories; a `.jsx` caller is unenforced, and its region has no name |
-| `nested` with `label` or `ariaLabel` | TypeScript in stories; a `.jsx` caller is unenforced, and the name is ignored |
+| None of `label`, `ariaLabel` and `nested` | unenforced: typed, but nothing type-checks `apps/web` yet (#510); the region has no name |
+| `nested` with `label` or `ariaLabel` | unenforced: typed, but nothing type-checks `apps/web` yet (#510); the name is ignored |
 | `nested` outside a named `<nav>` | unenforced: the list is in no navigation region |
 | An `external` item as the current one | unenforced: an external link is never marked |
 
