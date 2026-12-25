@@ -6,9 +6,8 @@ import styles from './Inset.module.css';
  *
  * Prose set into the page behind a left rule. One component, two variants:
  *
- * - `quote` (default): a quotation. Renders <blockquote>, italic, muted colour,
- *   optional `citation` as <footer><cite>. Replaces the retired Blockquote
- *   component; the look is unchanged.
+ * - `quote` (default): a quotation. Renders <blockquote>, italic, muted colour.
+ *   Replaces the retired Blockquote component; the look is unchanged.
  * - `summary`: the TL;DR. Renders <section aria-label={label}>, a region named
  *   by its visible label, with the label in mono above roman body text one step
  *   up from body size. Fed by the `tldr` field (apps/web lib/tldr.js).
@@ -24,12 +23,10 @@ export interface InsetProps {
   children: React.ReactNode;
   /** Summary only: the visible label, which also names the region. Default "TL;DR". */
   label?: string;
-  /** Quote only: attribution, rendered as <footer><cite>. */
-  citation?: string;
   className?: string;
 }
 
-export function Inset({ variant = 'quote', children, label = 'TL;DR', citation, className }: InsetProps) {
+export function Inset({ variant = 'quote', children, label = 'TL;DR', className }: InsetProps) {
   const classNames = [styles.inset, styles[variant], className].filter(Boolean).join(' ');
 
   if (variant === 'summary') {
@@ -41,14 +38,5 @@ export function Inset({ variant = 'quote', children, label = 'TL;DR', citation, 
     );
   }
 
-  return (
-    <blockquote className={classNames}>
-      {children}
-      {citation && (
-        <footer className={styles.footer}>
-          <cite className={styles.cite}>{citation}</cite>
-        </footer>
-      )}
-    </blockquote>
-  );
+  return <blockquote className={classNames}>{children}</blockquote>;
 }

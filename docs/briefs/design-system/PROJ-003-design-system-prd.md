@@ -349,8 +349,7 @@ The Media component and HeroSection support configurable image overlays. These a
 
 | Preset | Effect | Use |
 |--------|--------|-----|
-| `duotone-standard` | Pink ~55% + Seafoam ~45% gradient map | Default for content images |
-| `duotone-featured` | Pink ~70% + Seafoam ~50% | Hero images, featured cards |
+| `duotone-featured` | Pink ~70% + Seafoam ~50% | The default duotone: hero images, featured cards |
 | `duotone-subtle` | Pink ~30% + Seafoam ~25% | Background wash, supporting imagery |
 | `duotone-extreme` | Pink ~85% + Seafoam ~70% + SVG filter | Dramatic editorial effect |
 | `dark-scrim` | Dark gradient overlay | Text readability over images |

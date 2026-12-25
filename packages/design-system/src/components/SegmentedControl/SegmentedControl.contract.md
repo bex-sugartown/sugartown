@@ -29,7 +29,7 @@ SegmentedControl is the group of options, joined for `chip` and spaced for `icon
 
 Options with an `href` and options without can be mixed, as both view switches do: the first are links, the rest are buttons with `aria-pressed`. `onChange` does not run for an option with an `href`.
 
-Without `aria-label` the group is named "View options", so pass one when a page has two. No production caller passes `iconPosition` on 2026-12-25.
+Without `aria-label` the group is named "View options", so pass one when a page has two.
 
 ## States
 
@@ -43,7 +43,7 @@ Without `aria-label` the group is named "View options", so pass one when a page 
 
 | Combination | Enforced by |
 |---|---|
-| `activeDirection` or `iconPosition` with `variant="icon"` | unenforced: both apply to `chip` only and are ignored |
+| `activeDirection` with `variant="icon"` | unenforced: ignored |
 | An option with neither `label` nor `ariaLabel` | unenforced: the option has no accessible name |
 | A `value` that matches no option | unenforced: the keyboard cannot reach a radio group (#510) |
 
@@ -58,7 +58,6 @@ Without `aria-label` the group is named "View options", so pass one when a page 
 | `variant` | `'chip' \| 'icon'` | no | `'chip'` | "chip" — joined Chips with text labels (default; CWV mobile/desktop toggle, archive sort) "icon" — spaced IconButtons (archive grid/list/graph toggle) |
 | `aria-label` | `string` | no | `'View options'` | Accessible label for the control group |
 | `activeDirection` | `'asc' \| 'desc'` | no |  | Sort direction of the active option ("chip" only). |
-| `iconPosition` | `'start' \| 'end'` | no | `'start'` | Which side of the label an option's icon sits on ("chip" only). |
 <!-- /generated:props -->
 
 ## Call sites

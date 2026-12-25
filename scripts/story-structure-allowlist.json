@@ -1,11 +1,6 @@
 {
   "entries": [
     {
-      "file": "apps/web/src/components/CardBuilderSection.stories.tsx",
-      "rule": "default-missing",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
       "file": "apps/web/src/components/Checkbox/Checkbox.stories.tsx",
       "rule": "no-guidelines-or-contract",
       "reason": "predates #434; clear when the file is next edited"
@@ -81,21 +76,6 @@
       "reason": "predates #434; clear when the file is next edited"
     },
     {
-      "file": "apps/web/src/components/atoms/Link.stories.tsx",
-      "rule": "default-missing",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
-      "file": "packages/design-system/src/components/Avatar/Avatar.stories.tsx",
-      "rule": "default-missing",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
-      "file": "packages/design-system/src/components/Breadcrumb/Breadcrumb.stories.tsx",
-      "rule": "default-missing",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
       "file": "packages/design-system/src/components/Button/Button.stories.tsx",
       "rule": "default-missing",
       "reason": "predates #434; clear when the file is next edited"
@@ -143,16 +123,6 @@
     {
       "file": "packages/design-system/src/components/Skeleton/Skeleton.stories.tsx",
       "rule": "no-guidelines-or-contract",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
-      "file": "packages/design-system/src/components/Swatch/Swatch.stories.tsx",
-      "rule": "default-missing",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
-      "file": "packages/design-system/src/components/Table/Table.stories.tsx",
-      "rule": "default-missing",
       "reason": "predates #434; clear when the file is next edited"
     }
   ]

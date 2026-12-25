@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import Prism from 'prismjs';
 
 // Load default languages
@@ -15,10 +15,6 @@ import 'prismjs/components/prism-markdown';
 import 'prismjs/components/prism-yaml';
 import 'prismjs/components/prism-sql';
 
-// Line-numbers plugin — registers the after-highlight hook that injects
-// .line-numbers-rows into <pre class="line-numbers"> after each highlight.
-import 'prismjs/plugins/line-numbers/prism-line-numbers';
-
 import styles from './CodeBlock.module.css';
 
 /**
@@ -34,11 +30,8 @@ export interface CodeBlockProps {
   code: string;
   /** Prism.js language identifier (e.g. 'javascript', 'css') */
   language?: string;
-  /** Show line numbers */
-  showLineNumbers?: boolean;
   /** Optional filename label (displayed above the code) */
   filename?: string;
-  className?: string;
 }
 
 /** Map of language aliases for display label */
@@ -61,9 +54,7 @@ const LANGUAGE_LABELS: Record<string, string> = {
 export function CodeBlock({
   code,
   language,
-  showLineNumbers = false,
   filename,
-  className,
 }: CodeBlockProps) {
   const codeRef = useRef<HTMLElement>(null);
 
@@ -71,48 +62,24 @@ export function CodeBlock({
     if (codeRef.current && language) {
       Prism.highlightElement(codeRef.current);
     }
-  }, [code, language, showLineNumbers]);
+  }, [code, language]);
 
   const langClass = language ? `language-${language}` : '';
   const label = language ? LANGUAGE_LABELS[language] ?? language : undefined;
 
-  const blockClassNames = [
-    styles.block,
-    showLineNumbers ? styles.lineNumbers : '',
-    className ?? '',
-  ]
-    .filter(Boolean)
-    .join(' ');
-
   return (
-    <div className={blockClassNames}>
+    <div className={styles.block}>
       {(label || filename) && (
         <div className={styles.meta}>
           {filename && <span className={styles.filename}>{filename}</span>}
           {label && <span className={styles.label}>{label}</span>}
         </div>
       )}
-      <pre className={[styles.pre, showLineNumbers ? 'line-numbers' : ''].filter(Boolean).join(' ')}>
+      <pre className={styles.pre}>
         <code ref={codeRef} className={`${styles.code} ${langClass}`}>
           {code}
         </code>
       </pre>
     </div>
-  );
-}
-
-/**
- * InlineCode — Sugartown Design System
- *
- * Inline code within prose text. Maroon text on light grey background.
- */
-export interface InlineCodeProps {
-  children: React.ReactNode;
-  className?: string;
-}
-
-export function InlineCode({ children, className }: InlineCodeProps) {
-  return (
-    <code className={`${styles.inline} ${className ?? ''}`}>{children}</code>
   );
 }

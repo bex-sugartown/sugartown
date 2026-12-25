@@ -59,12 +59,7 @@ test('a one-part component keeps a plain props table and count', () => {
 });
 
 test('an app component is read from its own folder', () => {
-  assert.deepEqual(readProps('Link').map((r) => r.prop), ['label', 'url', 'openInNewTab', 'className']);
-});
-
-test('Link counts only files that import this Link', () => {
-  const [, sites] = /^(\d+) render sites/.exec(renderCalls('Link'));
-  assert.ok(Number(sites) > 0 && Number(sites) < 10, `${sites} sites: React Router's Link is being counted`);
+  assert.deepEqual(readProps('TextLink').map((r) => r.prop), ['label', 'url', 'openInNewTab', 'className']);
 });
 
 test('a note is cut at the first sentence, not at "e.g."', () => {

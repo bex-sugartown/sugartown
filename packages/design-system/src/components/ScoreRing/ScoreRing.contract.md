@@ -22,7 +22,7 @@ ScoreRing is the dial that shows a score out of 100 and rates it good, fair or p
 
 ## Variants
 
-The rating follows from `score`. `category` overrides it.
+The rating follows from `score`.
 
 | Rating | Score | Look |
 |---|---|---|
@@ -30,7 +30,7 @@ The rating follows from `score`. `category` overrides it.
 | `warn` | 50 to 89 | Amber |
 | `poor` | Below 50 | Maroon, or pink in the dark theme |
 
-A score is rounded, and held between 0 and 100. `size` sets the ring's width and height and `strokeWidth` its line; the number and the label keep their type size. `size`, `strokeWidth`, `category` and `className` have no production caller on 2026-12-25.
+A score is rounded, and held between 0 and 100. `size` sets the ring's width and height; the number and the label keep their type size. No production caller passes `size` on 2026-12-25; it is kept so a ring can fit a narrower column (#511).
 
 ## States
 
@@ -41,7 +41,6 @@ The ring fills and the number counts up the first time it is on screen. A change
 | Combination | Enforced by |
 |---|---|
 | ScoreRing without `label` | unenforced: the number stands alone, with nothing to say what it scores |
-| `category` that contradicts the score | unenforced: the colour would mislead |
 
 ## Props
 
@@ -51,9 +50,6 @@ The ring fills and the number counts up the first time it is on screen. A change
 | `score` | `number` | yes |  | 0–100 Lighthouse score |
 | `label` | `string` | no |  | Metric label rendered below the score (e.g. "Performance") |
 | `size` | `number` | no | `96` | Width and height of the ring in px. |
-| `strokeWidth` | `number` | no | `8` | Stroke width of the arc. |
-| `category` | `ScoreCategory` | no |  | Override the derived color category |
-| `className` | `string` | no |  |  |
 <!-- /generated:props -->
 
 ## Call sites

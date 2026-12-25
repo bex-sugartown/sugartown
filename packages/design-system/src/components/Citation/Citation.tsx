@@ -12,24 +12,17 @@ import styles from './Citation.module.css';
 export interface CitationMarkerProps {
   /** The citation number, e.g. 1 */
   index: number;
-  /** Optional: custom anchor ID target (defaults to `st-citation-{index}`) */
-  targetId?: string;
 }
 
 /**
- * Inline superscript citation marker — renders as a pink pill with [n].
+ * Inline superscript citation marker — renders [n] as a link to the note of the same `index`.
  * Place inline within body copy.
  */
-export const CitationMarker: React.FC<CitationMarkerProps> = ({
-  index,
-  targetId,
-}) => {
-  const id = targetId ?? `st-citation-${index}`;
-
+export const CitationMarker: React.FC<CitationMarkerProps> = ({ index }) => {
   return (
     <sup className={styles.marker}>
       <a
-        href={`#${id}`}
+        href={`#st-citation-${index}`}
         id={`cite-ref-${index}`}
         role="doc-noteref"
         aria-label={`Citation ${index}`}
@@ -49,23 +42,15 @@ export interface CitationNoteProps {
   index: number;
   /** The footnote text content */
   children: React.ReactNode;
-  /** Optional: custom anchor ID (defaults to `st-citation-{index}`) */
-  id?: string;
 }
 
 /**
  * Single footnote line item — renders [n] + source text in monospace.
  * Place inside a CitationZone.
  */
-export const CitationNote: React.FC<CitationNoteProps> = ({
-  index,
-  children,
-  id,
-}) => {
-  const noteId = id ?? `st-citation-${index}`;
-
+export const CitationNote: React.FC<CitationNoteProps> = ({ index, children }) => {
   return (
-    <p id={noteId} className={styles.note}>
+    <p id={`st-citation-${index}`} className={styles.note}>
       <span className={styles.index}>[{index}]</span>
       {children}{' '}
       <a

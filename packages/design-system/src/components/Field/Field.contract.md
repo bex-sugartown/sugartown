@@ -29,7 +29,7 @@ Field is the frame that joins one form control to its label, its help text and i
 | Help | `helperText` | Text below the control, read out with it |
 | Error | `errorMessage` | Text below that, announced when it appears; the control is marked invalid |
 
-Field passes `aria-describedby`, `hasError` and `required` to its child, so set the error and `required` here and not on the control. A description the child already has is kept, and read before the help and the error. `helperText` and `className` have no production caller on 2026-12-25.
+Field passes `aria-describedby`, `hasError` and `required` to its child, so set the error and `required` here and not on the control. A description the child already has is kept, and read before the help and the error. No production caller passes `helperText` on 2026-12-25; it is kept because a form that needs help text must join it to the control, which Field does (#511).
 
 `required` does not check the value. The form does that, and sets `errorMessage`.
 
@@ -62,7 +62,6 @@ Focus and disabled belong to the control.
 | `errorMessage` | `string` | no |  | Validation error — shown below helperText if present |
 | `required` | `boolean` | no | `false` | Marks the label with a star and the control as required |
 | `children` | `React.ReactNode` | yes |  |  |
-| `className` | `string` | no |  |  |
 <!-- /generated:props -->
 
 ## Call sites

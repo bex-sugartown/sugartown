@@ -7,7 +7,7 @@ import { ContractPage, snapshotStory } from '@sugartown/storybook-docs'
 import indexCellContract from './IndexCell.contract.md?raw'
 /**
  * IndexCell — a single square cell for index / filter strips (A–Z letter filters,
- * pagination, schema group toggles). Composed by `IndexGroup`.
+ * pagination). Composed by `IndexGroup`.
  *
  * Three states (matching the canonical web rendering):
  * - **active** — has content; clickable. Hover → pink border + pink text.
@@ -33,12 +33,8 @@ const meta: Meta<typeof IndexCell> = {
     as: {
       description: 'Rendered element. Use `span` for inactive cells.',
       control: { type: 'inline-radio' },
-      options: ['button', 'a', 'span'],
-      table: { type: { summary: "'button' | 'a' | 'span'" }, defaultValue: { summary: 'button' } },
-    },
-    href: {
-      description: 'Destination when `as="a"`.',
-      control: { type: 'text' },
+      options: ['button', 'span'],
+      table: { type: { summary: "'button' | 'span'" }, defaultValue: { summary: 'button' } },
     },
     children: {
       description: 'Cell label (single character or short string).',
@@ -72,12 +68,6 @@ export const Selected: Story = {
 
 export const Inactive: Story = {
   args: { state: 'inactive', as: 'span', children: 'D' },
-};
-
-// ─── As anchor ────────────────────────────────────────────────────────────────
-
-export const AsAnchor: Story = {
-  args: { state: 'active', as: 'a', href: '#', children: 'E' },
 };
 
 // ─── All states side by side ──────────────────────────────────────────────────
@@ -129,7 +119,7 @@ export const Group: Story = {
 };
 
 // #353: the file's one Chromatic snapshot, built from the stories above.
-export const Snapshot = snapshotStory(meta, { Default, Active, Selected, Inactive, AsAnchor, AllStates, Group })
+export const Snapshot = snapshotStory(meta, { Default, Active, Selected, Inactive, AllStates, Group })
 
 export const Contract: Story = {
   name: 'Contract',

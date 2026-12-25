@@ -29,7 +29,7 @@ Citation is the numbered footnote that ties a claim in the text to its source, d
 | `CitationNote` | `[n]`, the source, and an arrow back to the marker | CitationZone |
 | `CitationZone` | A dashed rule with the notes below it, as a section named "Footnotes" | The end of the content that cites |
 
-The marker and the note find each other by `index`: the note's id is `st-citation-{index}` and the marker's is `cite-ref-{index}`. `targetId` on the marker and `id` on the note replace the note's id; no production caller passes either.
+The marker and the note find each other by `index`: the note's id is `st-citation-{index}` and the marker's is `cite-ref-{index}`.
 
 ## States
 
@@ -42,7 +42,6 @@ The marker and the back arrow are links, with hover, pressed and focus looks. Th
 | CitationMarker with no CitationNote of the same `index` | unenforced: the link goes nowhere |
 | Two notes with the same `index` on one page | unenforced: they share an id, so both markers go to the first |
 | Two markers with the same `index` on one page | unenforced: they share an id, so the back arrow goes to the first |
-| `id` on a note without the same `targetId` on its marker | unenforced: the marker goes to an id that is not there |
 | CitationNote outside CitationZone | unenforced: the note loses its named section |
 
 ## Props
@@ -53,7 +52,6 @@ The marker and the back arrow are links, with hover, pressed and focus looks. Th
 | Prop | Type | Required | Default | Note |
 |---|---|---|---|---|
 | `index` | `number` | yes |  | The citation number, e.g. 1 |
-| `targetId` | `string` | no |  | Optional: custom anchor ID target (defaults to `st-citation-{index}`) |
 
 ### CitationNote
 
@@ -61,7 +59,6 @@ The marker and the back arrow are links, with hover, pressed and focus looks. Th
 |---|---|---|---|---|
 | `index` | `number` | yes |  | The citation number, e.g. 1 |
 | `children` | `React.ReactNode` | yes |  | The footnote text content |
-| `id` | `string` | no |  | Optional: custom anchor ID (defaults to `st-citation-{index}`) |
 
 ### CitationZone
 

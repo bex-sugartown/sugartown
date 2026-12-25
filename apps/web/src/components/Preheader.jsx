@@ -1,4 +1,4 @@
-import Link from './atoms/Link'
+import TextLink from './atoms/TextLink'
 import { Container } from '@sugartown/design-system'
 import styles from './Preheader.module.css'
 
@@ -41,7 +41,7 @@ export default function Preheader({ preheader }) {
           <span className={styles.message}>{preheader.message}</span>
         )}
         {preheader.url && (
-          <Link
+          <TextLink
             label={preheader.label || 'Learn more'}
             url={preheader.url}
             openInNewTab={preheader.openInNewTab}

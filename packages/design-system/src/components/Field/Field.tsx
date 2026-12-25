@@ -13,7 +13,6 @@ export interface FieldProps {
   /** Marks the label with a star and the control as required */
   required?: boolean;
   children: React.ReactNode;
-  className?: string;
 }
 
 export function Field({
@@ -23,7 +22,6 @@ export function Field({
   errorMessage,
   required = false,
   children,
-  className,
 }: FieldProps) {
   const helperId = helperText ? `${htmlFor}-helper` : undefined;
   const errorId = errorMessage ? `${htmlFor}-error` : undefined;
@@ -41,7 +39,7 @@ export function Field({
   });
 
   return (
-    <div className={[styles.field, className].filter(Boolean).join(' ')}>
+    <div className={styles.field}>
       <label htmlFor={htmlFor} className={styles.label}>
         {label}
         {required && <span className={styles.required} aria-hidden="true"> *</span>}

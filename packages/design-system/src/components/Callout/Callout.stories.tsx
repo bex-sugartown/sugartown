@@ -9,9 +9,6 @@
  *
  * SUG-99. Colorways consolidated to Controls-only per SUG-192
  * (`default` removed — it was CSS-identical to `info`).
- *
- * Package copy is canonical (SUG-224 Phase 0 decision A, 2026-07-23) — API
- * confirmed identical to apps/web/src/design-system/components/callout/Callout.jsx.
  */
 
 import React from 'react';
@@ -33,16 +30,15 @@ const meta: Meta<typeof Callout> = {
     },
     title:   { control: 'text', description: 'Bold label shown in the label column (or inline for banner)' },
     number:  { control: 'text', description: 'Folio number shown above the title (e.g. § 01)' },
-    content: { control: 'text', description: 'Body text — renders as a paragraph. Use children for rich content.' },
     role:    { control: 'text', description: 'ARIA role override. Defaults: status (banner), note (others).' },
     ariaLabel: { control: 'text', description: 'Accessible name, e.g. with role="region".' },
-    children: { table: { disable: true } },
+    children: { control: false, description: 'The body: one or more paragraphs.' },
     className: { table: { disable: true } },
   },
   args: {
     title: 'The Challenge',
     number: '§ 01',
-    content: 'Info callout — the default colorway. Pink top rule and folio number.',
+    children: <p>Info callout, the default colorway. Pink top rule and folio number.</p>,
   },
   decorators: [
     (Story, context) => context.name === 'Contract' ? <Story /> : (

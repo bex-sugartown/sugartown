@@ -51,5 +51,6 @@ None.
 ## Sources
 
 
+- It lives in `apps/web` because it reads the editor's `value.style` and shares its stylesheet with the text renderer (#511).
 - Drawn by the two text renderers: `PageSections.jsx` and `apps/web/src/lib/portableTextComponents.jsx`.
 - Styles: `portableTextComponents.module.css`.

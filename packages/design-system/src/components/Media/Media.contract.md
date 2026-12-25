@@ -38,9 +38,9 @@ Media is the figure that shows one image, with an optional colour treatment, cap
 
 `overlay.panel` is not drawn here. The caller reads it to draw a panel behind text placed over the image.
 
-Older names still work: `duotone` with `duotonePreset`, `duotone-standard`, `greyscale-panel`, `color` for `overlayColor` and `opacity` for `overlayOpacity`. Do not use them in new code.
+These are the values Studio's `mediaOverlay` offers. The older names were removed in #511.
 
-`bleed`, `hoverScale` and `sizes` have no production caller on 2026-12-25. `className` is for placement in a parent layout.
+`hoverScale` and `sizes` have no production caller on 2026-12-25. `hoverScale` is kept to stop the zoom on an image that must hold still, and `sizes` because the stamped copies need it once an image is narrower than the window (#511). `className` is for placement in a parent layout.
 
 ## States
 
@@ -51,7 +51,6 @@ An image with a treatment zooms in slowly on hover; `hoverScale={false}` stops i
 | Combination | Enforced by |
 |---|---|
 | Empty `alt` on an image that carries meaning | unenforced: `pnpm validate:content` checks published images |
-| `duotonePreset="custom"` without `customGradient` | unenforced: the standard gradient is drawn |
 | `overlayColor` or `overlayOpacity` with any type but `color` | unenforced: ignored |
 | `blendMode` with any type but `color` | unenforced: ignored |
 | `sizes` without `provenance` | unenforced: ignored |
@@ -71,7 +70,6 @@ An image with a treatment zooms in slowly on hover; `hoverScale={false}` stops i
 | `hotspot` | `{ x: number; y: number; }` | no |  | The point to keep in view when the image is cropped, x and y from 0 to 1. |
 | `hoverScale` | `boolean` | no |  | Zoom on hover. |
 | `className` | `string` | no |  |  |
-| `bleed` | `boolean` | no |  | Full-bleed mode — zero border-radius and no margin. |
 | `width` | `number` | no |  | Intrinsic image width — rendered as <img width=""> for CLS prevention (SUG-63) |
 | `height` | `number` | no |  | Intrinsic image height — rendered as <img height=""> for CLS prevention (SUG-63) |
 | `label` | `MediaLabelProps` | no |  | A MediaLabel laid over the image. |

@@ -15,7 +15,6 @@ export interface TextareaProps {
   'aria-describedby'?: string;
   onChange?: React.ChangeEventHandler<HTMLTextAreaElement>;
   onBlur?: React.FocusEventHandler<HTMLTextAreaElement>;
-  className?: string;
 }
 
 export function Textarea({
@@ -31,7 +30,6 @@ export function Textarea({
   'aria-describedby': ariaDescribedby,
   onChange,
   onBlur,
-  className,
 }: TextareaProps) {
   return (
     <textarea
@@ -48,7 +46,7 @@ export function Textarea({
       aria-invalid={hasError || undefined}
       onChange={onChange}
       onBlur={onBlur}
-      className={[styles.textarea, hasError && styles.error, disabled && styles.disabled, className]
+      className={[styles.textarea, hasError && styles.error, disabled && styles.disabled]
         .filter(Boolean)
         .join(' ')}
     />

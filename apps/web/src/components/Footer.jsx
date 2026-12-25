@@ -7,7 +7,7 @@ import { useReleaseNoteHref } from '../lib/useReleaseNoteHref'
 import { getLinkProps } from '../lib/linkUtils'
 import { openConsentSettings } from '../lib/consent'
 import { Chip, Container } from '@sugartown/design-system'
-import Link from './atoms/Link'
+import TextLink from './atoms/TextLink'
 import SocialLink from './atoms/SocialLink'
 import styles from './Footer.module.css'
 
@@ -83,7 +83,7 @@ export default function Footer({ siteSettings }) {
                           const { url, openInNewTab } = resolveNavLink(child)
                           return (
                             <li key={j}>
-                              <Link
+                              <TextLink
                                 label={child.label}
                                 url={url}
                                 openInNewTab={openInNewTab}

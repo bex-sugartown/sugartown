@@ -14,34 +14,16 @@ import type { MediaLabelProps } from '../MediaLabel';
  * Canonical CSS: artifacts/style 260118.css §st-media--duotone
  */
 
-export type DuotonePreset = 'standard' | 'featured' | 'subtle' | 'extreme' | 'custom';
-
 export interface OverlayConfig {
-  /**
-   * Overlay type — supports legacy ('duotone', 'color') and schema values
-   * ('duotone-standard', 'dark-scrim', 'greyscale', etc.). 'greyscale-panel'
-   * is a deprecated legacy value, treated as greyscale + panel.
-   */
-  type: 'duotone' | 'duotone-standard' | 'duotone-featured' | 'duotone-subtle' | 'duotone-extreme' | 'dark-scrim' | 'greyscale' | 'greyscale-panel' | 'color' | 'none';
-  /** Alpha-intensity preset for duotone (legacy API — ignored when type contains preset) */
-  duotonePreset?: DuotonePreset;
+  /** The treatment. The same values as the `type` field of Studio's `mediaOverlay`. */
+  type: 'duotone-featured' | 'duotone-subtle' | 'duotone-extreme' | 'dark-scrim' | 'greyscale' | 'color' | 'none';
   /** Renders an additional panel treatment alongside the overlay (consumed by CardBuilderSection/PageSections). */
   panel?: boolean;
-  /** Custom gradient (only when duotonePreset='custom') */
-  customGradient?: {
-    startColor: string;
-    endColor: string;
-    angle?: number;
-  };
-  /** For color overlay: CSS colour value (legacy API) */
-  color?: string;
-  /** For color overlay: CSS colour value (schema API) */
+  /** For the `color` type: a CSS colour. */
   overlayColor?: string;
-  /** For color overlay: opacity 0-100 (legacy API, converted to 0-1) */
-  opacity?: number;
-  /** For color overlay: opacity 0-100 (schema API, converted to 0-1) */
+  /** For the `color` type: opacity from 0 to 100. Defaults to 50. */
   overlayOpacity?: number;
-  /** Blend mode (default: hard-light) */
+  /** For the `color` type: a CSS blend mode. Defaults to `normal`. */
   blendMode?: string;
 }
 
@@ -61,8 +43,6 @@ export interface MediaProps {
   /** Zoom on hover. On by default when an overlay is set. */
   hoverScale?: boolean;
   className?: string;
-  /** Full-bleed mode — zero border-radius and no margin. Use for full-width hero images. */
-  bleed?: boolean;
   /** Intrinsic image width — rendered as <img width=""> for CLS prevention (SUG-63) */
   width?: number;
   /** Intrinsic image height — rendered as <img height=""> for CLS prevention (SUG-63) */
@@ -83,10 +63,6 @@ export interface MediaProps {
  * Uses canonical #ff247d (pink) and #2bd4aa (seafoam) with alpha channels.
  */
 const DUOTONE_PRESETS: Record<string, { start: string; end: string }> = {
-  standard: {
-    start: 'var(--st-media-duotone-standard-start, rgba(255, 36, 125, 0.55))',
-    end: 'var(--st-media-duotone-standard-end, rgba(43, 212, 170, 0.45))',
-  },
   featured: {
     start: 'var(--st-media-duotone-featured-start, rgba(255, 36, 125, 0.70))',
     end: 'var(--st-media-duotone-featured-end, rgba(43, 212, 170, 0.50))',
@@ -101,32 +77,17 @@ const DUOTONE_PRESETS: Record<string, { start: string; end: string }> = {
   },
 };
 
-/**
- * Parse overlay type from Sanity schema values.
- *
- * Schema stores combined values like 'duotone-standard', 'duotone-featured'.
- * The component needs to split these into a type ('duotone') and preset ('standard').
- * Also handles legacy API where type='duotone' and duotonePreset is a separate field.
- */
+/** Split an overlay type into the treatment and, for a duotone, its preset: `duotone-subtle` is `duotone` and `subtle`. */
 export function parseOverlay(overlay?: OverlayConfig): { parsedType: string | null; preset?: string; showPanel: boolean } {
   if (!overlay?.type || overlay.type === 'none') return { parsedType: null, showPanel: false };
 
   const showPanel = overlay.panel ?? false;
+  const { type } = overlay;
 
-  if (overlay.type === 'dark-scrim') return { parsedType: 'dark-scrim', showPanel };
+  if (type === 'dark-scrim' || type === 'greyscale' || type === 'color') return { parsedType: type, showPanel };
 
-  // Backward compat: legacy 'greyscale-panel' type treated as greyscale + panel
-  if (overlay.type === 'greyscale-panel') return { parsedType: 'greyscale', showPanel: true };
-
-  if (overlay.type === 'greyscale') return { parsedType: 'greyscale', showPanel };
-  if (overlay.type === 'color') return { parsedType: 'color', showPanel };
-
-  if (overlay.type.startsWith('duotone')) {
-    const preset = overlay.type === 'duotone'
-      ? (overlay.duotonePreset ?? 'standard')
-      : overlay.type.replace('duotone-', '');
-    return { parsedType: 'duotone', preset, showPanel };
-  }
+  const preset = type.replace('duotone-', '');
+  if (preset in DUOTONE_PRESETS) return { parsedType: 'duotone', preset, showPanel };
 
   return { parsedType: null, showPanel: false };
 }
@@ -134,19 +95,12 @@ export function parseOverlay(overlay?: OverlayConfig): { parsedType: string | nu
 export function getOverlayStyles(overlay: OverlayConfig): React.CSSProperties {
   const { parsedType, preset } = parseOverlay(overlay);
 
-  if (parsedType === 'duotone') {
-    if (preset === 'custom' && overlay.customGradient) {
-      const { startColor, endColor, angle = 135 } = overlay.customGradient;
-      return {
-        '--st-media-overlay-gradient': `linear-gradient(${angle}deg, ${startColor}, ${endColor})`,
-      } as React.CSSProperties;
-    }
-    const presetConfig = DUOTONE_PRESETS[preset ?? 'standard'] ?? DUOTONE_PRESETS.standard;
-    const angle = overlay.customGradient?.angle ?? 135;
+  if (parsedType === 'duotone' && preset) {
+    const { start, end } = DUOTONE_PRESETS[preset];
     const styles: Record<string, string> = {
-      '--st-media-overlay-gradient': `linear-gradient(${angle}deg, ${presetConfig.start}, ${presetConfig.end})`,
+      '--st-media-overlay-gradient': `linear-gradient(135deg, ${start}, ${end})`,
     };
-    // "featured" (Studio label: Standard) preserves image color depth
+    // "featured" (Studio label: Duotone) preserves image color depth
     if (preset === 'featured') {
       styles['--st-media-duotone-grayscale'] = '0%';
     }
@@ -160,9 +114,9 @@ export function getOverlayStyles(overlay: OverlayConfig): React.CSSProperties {
   }
 
   if (parsedType === 'color') {
-    const alpha = (overlay.opacity ?? overlay.overlayOpacity ?? 50) / 100;
+    const alpha = (overlay.overlayOpacity ?? 50) / 100;
     return {
-      '--st-media-overlay-color': overlay.color ?? overlay.overlayColor ?? 'rgba(0, 0, 0, 0.5)',
+      '--st-media-overlay-color': overlay.overlayColor ?? 'rgba(0, 0, 0, 0.5)',
       '--st-media-overlay-opacity': String(alpha),
       '--st-media-overlay-blend': overlay.blendMode ?? 'normal',
     } as React.CSSProperties;
@@ -206,7 +160,6 @@ export function Media({
   aspectRatio,
   hotspot,
   hoverScale,
-  bleed,
   className,
   width,
   height,
@@ -235,7 +188,6 @@ export function Media({
     isGreyscale ? styles.greyscale : '',
     isColorOverlay ? styles.colorOverlay : '',
     shouldScale ? styles.hoverScale : '',
-    bleed ? styles.bleed : '',
     className ?? '',
   ]
     .filter(Boolean)

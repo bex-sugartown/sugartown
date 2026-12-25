@@ -27,7 +27,7 @@ export const ROLLOUT = [
   'Chip', 'Button', 'IconButton', 'Card', 'SegmentedControl', 'StatTile', 'Meter', 'SectionLabel', 'Ledger',
   // #438, every other Components entry a page uses
   'Breadcrumb', 'Table', 'Callout', 'IndexCell', 'Citation', 'Media', 'Accordion', 'ButtonGroup', 'CodeBlock', 'Inset', 'ScoreRing',
-  'Drawer', 'DescriptionList', 'Avatar', 'Sidebar', 'SidebarNav', 'Link', 'Divider', 'Swatch', 'Field', 'Input', 'Textarea',
+  'Drawer', 'DescriptionList', 'Avatar', 'Sidebar', 'SidebarNav', 'TextLink', 'Divider', 'Swatch', 'Field', 'Input', 'Textarea',
 ];
 // Components whose contract has landed: a missing file is a finding for these, `pending` for the rest. All have landed (#438);
 // to plan one ahead, add it to ROLLOUT and leave it out here.
@@ -39,17 +39,14 @@ const WEB = new Map([
   ['Ledger', 'apps/web/src/components'],
   ['Drawer', 'apps/web/src/components'],
   ['Divider', 'apps/web/src/components'],
-  ['Link', 'apps/web/src/components/atoms'],
+  ['TextLink', 'apps/web/src/components/atoms'],
   ['SidebarNav', 'apps/web/src/design-system/components/sidebar-nav'],
 ]);
 // Components exported in parts: each part has its own props table and its own call-site count.
 const PARTS = new Map([
   ['Citation', ['CitationMarker', 'CitationNote', 'CitationZone']],
   ['Table', ['Table', 'TableWrap']],
-  ['CodeBlock', ['CodeBlock', 'InlineCode']],
 ]);
-// Names another library also exports: count a file only when it imports ours.
-const IMPORTED_FROM = new Map([['Link', /import\s+Link\s+from\s+['"](?:[./]*\/)?atoms\/Link['"]|import\s+Link\s+from\s+['"]\.\/Link['"]/]]);
 const partsOf = (name) => PARTS.get(name) ?? [name];
 const dir = (name) => (WEB.has(name) ? path.join(root, WEB.get(name)) : path.join(root, 'packages/design-system/src/components', name));
 const contractPath = (name) => path.join(dir(name), `${name}.contract.md`);
@@ -163,16 +160,13 @@ export function renderAllProps(name) {
 }
 
 function countCalls(name) {
-  const importedFrom = IMPORTED_FROM.get(name);
-  return partsOf(name).map((part) => ({ part, ...collectUsages(part, importedFrom) }));
+  return partsOf(name).map((part) => ({ part, ...collectUsages(part) }));
 }
 
 export function renderCalls(name) {
   const parts = countCalls(name);
   const text = ({ part, total, files }) => `${parts.length > 1 ? `${part}: ` : ''}${total} render sites in ${files} files`;
-  const how = IMPORTED_FROM.has(name)
-    ? `counted in the files that import this component (\`pnpm ds:usage ${name}\` also counts other components called ${name})`
-    : `counted by ${parts.map(({ part }) => `\`pnpm ds:usage ${part}\``).join(', ')}`;
+  const how = `counted by ${parts.map(({ part }) => `\`pnpm ds:usage ${part}\``).join(', ')}`;
   return `${parts.map(text).join('; ')}, ${how}.`;
 }
 
@@ -248,7 +242,7 @@ export function checkRegistry() {
 
 export function writeRegistry() {
   const counts = {};
-  for (const n of ROLLOUT) if (fs.existsSync(contractPath(n))) counts[n] = renderCalls(n).replace(/, counted (by|in) .*$/, '');
+  for (const n of ROLLOUT) if (fs.existsSync(contractPath(n))) counts[n] = renderCalls(n).replace(/, counted by .*$/, '');
   const text = fs.readFileSync(REGISTRY, 'utf8');
   fs.writeFileSync(REGISTRY, text.replace(registryBlock, (_, a, __, c) => a + renderRegistry(counts) + c));
 }

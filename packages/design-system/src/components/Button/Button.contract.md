@@ -32,7 +32,7 @@ Button is the control that starts an action or goes to a place, drawn as a solid
 
 `onClick` runs on a button and on a link; a link still navigates. `aria-*` and `data-*` attributes pass through to the element. Any other prop not in the table below is a type error, and `pnpm validate:ds-props` applies that to `.jsx` callers.
 
-Sizes: `sm`, `md` (default), `lg`. `iconBefore` and `iconAfter` take a node beside the label.
+Sizes: `sm`, `md` (default), `lg`. No production caller passes `size="lg"` or `type="reset"`: `lg` is kept as the top step of the scale, and `reset` because it is one of the element's own types (#511). `iconBefore` and `iconAfter` take a node beside the label.
 
 ## States
 
@@ -79,5 +79,5 @@ Sizes: `sm`, `md` (default), `lg`. `iconBefore` and `iconAfter` take a node besi
 
 ## Sources
 
-- Looks and states: `Button.module.css`. `BUTTON_SPEC.md` beside it is out of date (#511).
+- Looks and states: `Button.module.css`. 
 - Decision (SUG-224 Phase 0, 2026-07-23): the merged Button is the only Button and owns its external-link handling.

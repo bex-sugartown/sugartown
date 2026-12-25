@@ -1,12 +1,13 @@
 import styles from './Avatar.module.css';
 
-export type AvatarSize = 'sm' | 'md' | 'lg' | 'xl';
+export type AvatarSize = 'lg' | 'xl';
 
 export interface AvatarProps {
   /** Image URL — if omitted, initials fallback renders */
   src?: string;
   /** Name used to derive initials when src is absent */
   name: string;
+  /** `lg` is 40px, for a list of people; `xl` is 88px, for a profile page. */
   size?: AvatarSize;
 }
 

@@ -1,5 +1,5 @@
 /**
- * PageSidebar — sticky right-rail at ≥1024px, disclosure beneath content below.
+ * PageSidebar — sticky right-rail at ≥1024px, a ContentsStrip that opens a Drawer below that.
  *
  * Replaces MarginColumn (SUG-69). Same prop API for drop-in compatibility.
  *
@@ -10,9 +10,8 @@
  * - AI Disclosure (assembled from tools[] + authors, or `aiDisclosure` override)
  *
  * Responsive behaviour:
- * - ≥1024px: sticky rail in grid column 2. Disclosure summary hidden, all blocks render.
- * - <1024px: flows beneath content as a `<details open>` disclosure. TOC block is hidden
- *   below this breakpoint (touch scroll + browser find covers the jump-link case).
+ * - ≥1024px: sticky rail in grid column 2, drawn by Sidebar.
+ * - <1024px: Sidebar is hidden. ContentsStrip opens a Drawer with the same blocks.
  *
  * If all slots are empty, returns null.
  */
@@ -220,10 +219,7 @@ export default function PageSidebar({
         </div>
       </Drawer>
       <Sidebar
-        label="More from this page"
         side="right"
-        breakpoint="lg"
-        mobileStyle="drawer"
         aria-label="Page details"
       >
         {sidebarContent}

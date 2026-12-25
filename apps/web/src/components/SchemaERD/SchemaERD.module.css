@@ -14,7 +14,7 @@
   margin-bottom: var(--st-spacing-stack-lg);
 }
 
-/* ── Filter — IndexGroup strip ───────────────────────────── */
+/* ── Group filters (Chips) ───────────────────────────────── */
 
 .filters {
   display: flex;
@@ -22,12 +22,6 @@
   flex-wrap: wrap;
   gap: 0.5rem;
   margin-bottom: var(--st-spacing-stack-lg);
-}
-
-/* IndexCells for group names need auto width (text labels, not single letters) */
-.filterCell {
-  width: auto;
-  padding: 0 0.625rem;
 }
 
 .deprecatedBadge {

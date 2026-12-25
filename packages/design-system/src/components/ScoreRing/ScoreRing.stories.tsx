@@ -12,8 +12,6 @@ const meta: Meta<typeof ScoreRing> = {
   argTypes: {
     score:       { control: { type: 'range', min: 0, max: 100 } },
     size:        { control: { type: 'range', min: 48, max: 160, step: 8 } },
-    strokeWidth: { control: { type: 'range', min: 3, max: 12 } },
-    category:    { control: { type: 'select' }, options: [undefined, 'good', 'warn', 'poor'] },
     label:       { control: 'text' },
   },
   args: { score: 96, label: 'Performance' },

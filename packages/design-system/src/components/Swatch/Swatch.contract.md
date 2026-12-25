@@ -16,6 +16,7 @@ Swatch is the small square of colour that sits beside the name of what the colou
 ## Not for
 
 - A label that is a tag, a filter or a status: use Chip, which takes a colour too.
+- The round dots that start a row on the taxonomy archives (`TaxonomyArchivePage.jsx`): the name there is a link in the page's own type, and Swatch would redraw it in small capitals (#511).
 - A colour with no name beside it. Colour alone says nothing to many readers.
 - A measured amount: use Meter.
 
@@ -26,7 +27,7 @@ Swatch is the small square of colour that sits beside the name of what the colou
 | Filled | `color` is a CSS colour | A solid square |
 | Empty | `color` is `null` | An outlined square, for "none" |
 
-The label keeps the text colour, so it stays readable whatever the square's colour. `size` is the square's width in pixels, 8 by default; no production caller passes it or `className`.
+The label keeps the text colour, so it stays readable whatever the square's colour. The square is 8px wide.
 
 ## States
 
@@ -45,14 +46,12 @@ None. A Swatch is not a control. Screen readers hear the label and skip the squa
 |---|---|---|---|---|
 | `color` | `string \| null` | yes |  | CSS color value for the swatch dot. |
 | `label` | `string` | yes |  | Text label rendered beside the swatch. |
-| `size` | `number` | no | `8` | Swatch square size in px. |
-| `className` | `string` | no |  |  |
 <!-- /generated:props -->
 
 ## Call sites
 
 <!-- generated:calls -->
-111 render sites in 4 files, counted by `pnpm ds:usage Swatch`.
+110 render sites in 4 files, counted by `pnpm ds:usage Swatch`.
 <!-- /generated:calls -->
 
 ## Sources

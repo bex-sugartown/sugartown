@@ -33,7 +33,6 @@ export interface AccordionProps {
   numbered?: boolean;
   /** Prefix character for numbered items, e.g. 'Q' → Q.01 */
   numberPrefix?: string;
-  className?: string;
 }
 
 export function Accordion({
@@ -42,7 +41,6 @@ export function Accordion({
   defaultOpen = [],
   numbered = false,
   numberPrefix = 'Q',
-  className,
 }: AccordionProps) {
   const [openIds, setOpenIds] = useState<Set<string>>(new Set(defaultOpen));
   const baseId = useId();
@@ -59,8 +57,6 @@ export function Accordion({
     });
   };
 
-  const classNames = [styles.accordion, className].filter(Boolean).join(' ');
-
   // Empty/absent collections render nothing rather than throwing on items.map.
   // Deliberately below the hooks — an early return above useState/useId would
   // break the Rules of Hooks. Matches the web copy, which is canonical here
@@ -68,7 +64,7 @@ export function Accordion({
   if (!items || items.length === 0) return null;
 
   return (
-    <div className={classNames}>
+    <div className={styles.accordion}>
       {items.map((item, index) => {
         const isOpen = openIds.has(item.id);
         const triggerId = `${baseId}-trigger-${item.id}`;

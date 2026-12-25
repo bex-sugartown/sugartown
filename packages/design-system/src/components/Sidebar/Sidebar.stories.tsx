@@ -1,16 +1,17 @@
 /**
- * Sidebar stories — layout primitive (sticky shell + mobile disclosure).
+ * Sidebar stories — the side column of a page.
  * SUG-224 Phase 5 (promoted from apps/web)
  *
- * Note: sticky positioning only activates in a tall scroll context.
- * Stories show the disclosure/rail structure; use the platform or detail
- * page in the browser to verify sticky behaviour end-to-end.
+ * Sidebar draws from 1024px up. Below that it is hidden and the page shows the same content in a
+ * Drawer (#511), so these stories need a wide canvas. Sticky positioning only shows in a tall
+ * scroll context: check it on a platform or detail page.
  */
 
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
+import { expect, within } from 'storybook/test';
 import { Sidebar } from './Sidebar';
-import { ContractPage } from '@sugartown/storybook-docs';
+import { ContractPage, snapshotStory } from '@sugartown/storybook-docs';
 import sidebarContract from './Sidebar.contract.md?raw';
 
 const meta: Meta<typeof Sidebar> = {
@@ -19,11 +20,14 @@ const meta: Meta<typeof Sidebar> = {
   tags: ['autodocs'],
   parameters: { layout: 'padded' },
   argTypes: {
-    side: { control: 'radio', options: ['left', 'right'] },
-    breakpoint: { control: 'radio', options: ['md', 'lg'] },
-    mobileStyle: { control: 'radio', options: ['appendix', 'strip', 'drawer'] },
+    side: { control: 'radio', options: ['left', 'right'], description: 'Which side of the content the column is on.' },
+    'aria-label': { control: 'text', description: 'Names the column for screen readers.' },
     children: { control: false },
   },
+  args: { 'aria-label': 'Page details' },
+  decorators: [
+    (Story, context) => context.name === 'Contract' ? <Story /> : <div style={{ maxWidth: '240px' }}><Story /></div>,
+  ],
 };
 
 export default meta;
@@ -35,120 +39,42 @@ const Placeholder = ({ label }: { label: string }) => (
   </div>
 );
 
-// ── Default ─────────────────────────────────────────────────
+const BLOCKS = [
+  <Placeholder key="nav" label="Contents, a SidebarNav" />,
+  <Placeholder key="related" label="Related content" />,
+  <Placeholder key="ai" label="AI disclosure" />,
+];
 
-/** Default, one sidebar driven by the Controls: try side, breakpoint, mobileStyle and label. */
+/** Default, one Sidebar driven by the Controls: try side and aria-label. */
 export const Default: Story = {
-  args: {
-    label: 'On this page',
-    side: 'right',
-    breakpoint: 'lg',
-    mobileStyle: 'appendix',
-    'aria-label': 'Page details',
-    children: [
-      <Placeholder key="toc" label="TOC — SidebarNav goes here" />,
-      <Placeholder key="related" label="Related content" />,
-      <Placeholder key="ai" label="AI Disclosure" />,
-    ],
-  },
-  decorators: [
-    (Story) => (
-      <div style={{ maxWidth: '240px' }}>
-        <Story />
-      </div>
-    ),
-  ],
+  args: { side: 'right', children: BLOCKS },
 };
 
-/** Dark theme — border and toggle chevron on dark-pink-moon. */
-export const DarkMode: Story = {
-  name: 'DarkMode',
-  globals: { theme: 'dark-pink-moon' },
-  args: {
-    label: 'On this page',
-    side: 'right',
-    breakpoint: 'lg',
-    mobileStyle: 'appendix',
-    'aria-label': 'Page details',
-  },
-  render: (args) => (
-    <div style={{ maxWidth: '240px' }}>
-      <Sidebar {...args}>
-        <Placeholder label="TOC — SidebarNav goes here" />
-        <Placeholder label="Related content" />
-      </Sidebar>
-    </div>
-  ),
+/** Side left: the dividing line is on the right edge, facing the content. */
+export const Left: Story = {
+  args: { side: 'left', 'aria-label': 'Platform navigation', children: BLOCKS },
 };
 
-// ── Left nav rail (platform sidebar) ────────────────────────
-
-export const LeftRail: Story = {
-  name: 'Left rail (nav)',
-  args: {
-    label: 'Platform',
-    side: 'left',
-    breakpoint: 'md',
-    mobileStyle: 'strip',
-    'aria-label': 'Platform navigation',
-  },
-  render: (args) => (
-    <div style={{ width: '220px' }}>
-      <Sidebar {...args}>
-        <Placeholder label="Nav sections — SidebarNav goes here" />
-        <Placeholder label="Section B" />
-        <Placeholder label="Section C" />
-      </Sidebar>
-    </div>
-  ),
-};
-
-// ── Mobile appendix (open disclosure) ───────────────────────
-
-export const MobileAppendix: Story = {
-  name: 'Mobile — appendix',
-  render: () => (
-    <Sidebar label="More from this page" mobileStyle="appendix" aria-label="Page details">
-      <Placeholder label="TOC links" />
-      <Placeholder label="Related content" />
-    </Sidebar>
-  ),
+/** Below 1024px: the column is hidden, and the page's ContentsStrip and Drawer take over. */
+export const BelowBreakpoint: Story = {
+  name: 'Below 1024px (hidden)',
+  args: { side: 'right', children: BLOCKS },
   globals: { viewport: { value: 'mobile' } },
-};
-
-// ── Mobile strip (nav disclosure) ───────────────────────────
-
-export const MobileStrip: Story = {
-  name: 'Mobile — strip',
-  render: () => (
-    <Sidebar label="Platform" mobileStyle="strip" side="left" breakpoint="md" aria-label="Platform navigation">
-      <Placeholder label="Nav sections" />
-    </Sidebar>
+  render: (args) => (
+    <>
+      <p style={{ margin: 0, fontSize: '0.8125rem' }}>Below 1024px nothing is drawn under this line. Widen the canvas to see the column.</p>
+      <Sidebar {...args} />
+    </>
   ),
-  globals: { viewport: { value: 'mobile' } },
+  play: async ({ canvasElement }) => {
+    const column = within(canvasElement).getByText('Related content').closest('aside')!;
+    const wide = window.matchMedia('(min-width: 1024px)').matches;
+    await expect(getComputedStyle(column).display).toBe(wide ? 'block' : 'none');
+  },
 };
 
-// ── Snapshot (Chromatic) ─────────────────────────────────────
-
-export const Snapshot: Story = {
-  name: 'Snapshot (Chromatic)',
-  parameters: { chromatic: { disableSnapshot: false }, layout: 'padded', controls: { disable: true } },
-  render: () => (
-    <div style={{ display: 'flex', gap: '2rem' }}>
-      <div style={{ maxWidth: '240px' }}>
-        <Sidebar label="On this page" side="right" breakpoint="lg" mobileStyle="appendix" aria-label="Page details">
-          <Placeholder label="TOC links" />
-          <Placeholder label="Related content" />
-        </Sidebar>
-      </div>
-      <div style={{ width: '220px' }}>
-        <Sidebar label="Platform" side="left" breakpoint="md" mobileStyle="strip" aria-label="Platform navigation">
-          <Placeholder label="Nav sections" />
-        </Sidebar>
-      </div>
-    </div>
-  ),
-};
+// #353: the file's one Chromatic snapshot. BelowBreakpoint draws nothing, so it has no row.
+export const Snapshot = snapshotStory(meta, { Default, Left })
 
 export const Contract: Story = {
   name: 'Contract',

@@ -14,6 +14,9 @@ import TableBlockInput from '../../components/TableBlockInput'
  *     }
  *   }
  *
+ * `wide` breaks out of the text column to the full window width. It does not fix the column widths, whatever
+ * its option title says; correcting the title needs a schema deploy (#510).
+ *
  * Cells are plain strings (no rich text) — keeps the schema simple and
  * the renderer straightforward. Rich text cells are a future enhancement.
  *

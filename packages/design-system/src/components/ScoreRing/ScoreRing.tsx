@@ -17,13 +17,9 @@ export interface ScoreRingProps {
   label?: string;
   /** Width and height of the ring in px. The type size does not change. */
   size?: number;
-  /** Stroke width of the arc. Default: 8 */
-  strokeWidth?: number;
-  /** Override the derived color category */
-  category?: ScoreCategory;
-  className?: string;
 }
 
+const STROKE_WIDTH = 8;
 const RADIUS_RATIO = 0.38; // radius as fraction of size
 const GAP_DEGREES = 60;     // bottom gap in degrees (ring is not a full circle)
 
@@ -48,12 +44,9 @@ export const ScoreRing: React.FC<ScoreRingProps> = ({
   score,
   label,
   size = 96,
-  strokeWidth = 8,
-  category: categoryProp,
-  className,
 }) => {
   const clampedScore = Math.max(0, Math.min(100, Math.round(score)));
-  const cat = categoryProp ?? scoreCategory(clampedScore);
+  const cat = scoreCategory(clampedScore);
 
   const radius = size * RADIUS_RATIO;
   const cx = size / 2;
@@ -135,7 +128,7 @@ export const ScoreRing: React.FC<ScoreRingProps> = ({
   const scoreClass = `${styles.scoreValue} ${styles[`${cat}Fg`]}`;
 
   return (
-    <div className={[styles.wrapper, className].filter(Boolean).join(' ')}>
+    <div className={styles.wrapper}>
       <div className={styles.ringWrap} style={{ width: size, height: size }}>
         <svg
           ref={ringRef}
@@ -151,7 +144,7 @@ export const ScoreRing: React.FC<ScoreRingProps> = ({
             cy={cy}
             r={radius}
             fill="none"
-            strokeWidth={strokeWidth}
+            strokeWidth={STROKE_WIDTH}
             strokeDasharray={trackDashArray}
             strokeDashoffset={0}
             strokeLinecap="round"
@@ -164,7 +157,7 @@ export const ScoreRing: React.FC<ScoreRingProps> = ({
             cy={cy}
             r={radius}
             fill="none"
-            strokeWidth={strokeWidth}
+            strokeWidth={STROKE_WIDTH}
             strokeDasharray={dashArray}
             strokeDashoffset={0}
             strokeLinecap="round"

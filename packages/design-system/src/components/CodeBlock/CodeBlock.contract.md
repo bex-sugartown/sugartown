@@ -28,9 +28,7 @@ CodeBlock is the dark panel that shows source code or plain-text output with its
 | Highlighted | `language` | Coloured by Prism, with the language named above the code |
 | With a file name | `filename` | The name above the code |
 
-Prism has rules loaded for JavaScript, TypeScript, JSX, TSX, CSS, HTML, JSON, Bash, Python, Markdown, YAML and SQL, and for their short names such as `js`, `ts`, `py`, `sh`, `md` and `yml`. Any other `language` is named above the code and drawn without colours. Long lines wrap, unless `showLineNumbers` is set.
-
-`showLineNumbers` and `className` have no production caller on 2026-12-25. `InlineCode`, exported from the same file, has none either: body text uses `<code>`.
+Prism has rules loaded for JavaScript, TypeScript, JSX, TSX, CSS, HTML, JSON, Bash, Python, Markdown, YAML and SQL, and for their short names such as `js`, `ts`, `py`, `sh`, `md` and `yml`. Any other `language` is named above the code and drawn without colours. Long lines wrap.
 
 ## States
 
@@ -38,39 +36,26 @@ None. A CodeBlock is not a control, and it has no copy button.
 
 ## Forbidden combinations
 
-| Combination | Enforced by |
-|---|---|
-| `showLineNumbers` without `language` | unenforced: Prism does not run, so no numbers are drawn |
+None.
 
 ## Props
 
 <!-- generated:props -->
-### CodeBlock
-
 | Prop | Type | Required | Default | Note |
 |---|---|---|---|---|
 | `code` | `string` | yes |  | Source code to display |
 | `language` | `string` | no |  | Prism.js language identifier (e.g. 'javascript', 'css') |
-| `showLineNumbers` | `boolean` | no | `false` | Show line numbers |
 | `filename` | `string` | no |  | Optional filename label (displayed above the code) |
-| `className` | `string` | no |  |  |
-
-### InlineCode
-
-| Prop | Type | Required | Default | Note |
-|---|---|---|---|---|
-| `children` | `React.ReactNode` | yes |  |  |
-| `className` | `string` | no |  |  |
 <!-- /generated:props -->
 
 ## Call sites
 
 <!-- generated:calls -->
-CodeBlock: 4 render sites in 4 files; InlineCode: 4 render sites in 1 files, counted by `pnpm ds:usage CodeBlock`, `pnpm ds:usage InlineCode`.
+4 render sites in 4 files, counted by `pnpm ds:usage CodeBlock`.
 <!-- /generated:calls -->
 
 ## Sources
 
 
 - Languages: the `prismjs/components` imports in `CodeBlock.tsx`.
-- Global inline code style: ST-151.
+- Global inline code style: ST-151. The unused `InlineCode` was removed in #511.
