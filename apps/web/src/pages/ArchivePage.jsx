@@ -289,7 +289,7 @@ function ArchiveListing({ contentType, archiveDoc, archiveSlug }) {
   const fullGraph = useMemo(() => statsJson?.siteGraph ?? null, [])
 
   // Selected graph node (full node object) for card rail
-  const [selectedGraphNode, setSelectedGraphNode] = useState(null)
+  const [selectedGraphNode, setSelectedGraphNode] = useState(/** @type {any} */ (null))
   const handleNodeClick = useCallback((node) => {
     setSelectedGraphNode(node ?? null)
   }, [])

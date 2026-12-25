@@ -16,7 +16,7 @@ import { mapCtaStyle } from '../lib/ctaVariant'
 export default function Header({ siteSettings }) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const headerRef = useRef(null)
+  const headerRef = useRef(/** @type {HTMLElement | null} */ (null))
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 4)

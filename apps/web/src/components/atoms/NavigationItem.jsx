@@ -23,8 +23,8 @@ import styles from './NavigationItem.module.css'
  */
 export default function NavigationItem({ label, url, openInNewTab, children }) {
   const [open, setOpen] = useState(false)
-  const dropdownRef = useRef(null)
-  const hoverTimeoutRef = useRef(null)
+  const dropdownRef = useRef(/** @type {HTMLDivElement | null} */ (null))
+  const hoverTimeoutRef = useRef(/** @type {ReturnType<typeof setTimeout> | null} */ (null))
 
   const hasChildren = children && children.length > 0
   const hasUrl = Boolean(url)

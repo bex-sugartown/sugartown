@@ -47,7 +47,7 @@ None. A Meter is not a control. A value outside its range is drawn at the neares
 | Two segments with the same `label` | unenforced: a reader cannot tell them apart |
 | `min` equal to `max` | unenforced: the percentage cannot be worked out |
 
-`tsc:` rows reach the components in this package (`pnpm typecheck`) and every render site in `apps/web`, `.jsx` included (`pnpm validate:ds-props`, #473). They do not reach this package's own story files, or a prop passed through an untyped spread.
+`tsc:` rows reach the components in this package and every render site in `apps/web`, `.jsx` included (`pnpm typecheck`, #503). They do not reach this package's own story files, or a prop passed through an untyped spread.
 
 ## Props
 

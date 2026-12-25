@@ -319,6 +319,9 @@ importers:
       '@eslint/js':
         specifier: ^9.39.5
         version: 9.39.5
+      '@storybook/react':
+        specifier: ^11.0.7
+        version: 11.0.7(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-docgen-typescript@2.4.0(typescript@5.9.3))(react-docgen@8.0.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.0.7(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))(typescript@5.9.3)
       '@sugartown/eslint-config':
         specifier: workspace:*
         version: link:../../packages/eslint-config
@@ -349,6 +352,9 @@ importers:
       storybook:
         specifier: 11.0.7
         version: 11.0.7(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1)
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
       typescript-eslint:
         specifier: ^8.76.0
         version: 8.76.0(eslint@9.39.2(jiti@2.7.0))(typescript@5.9.3)

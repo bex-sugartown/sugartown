@@ -50,7 +50,7 @@ Any other prop passes straight to the element, such as `title` or `aria-expanded
 | `disabled` or `onClick` with `href` | unenforced: both are ignored on a link |
 | `selected` on a link without being the current page | unenforced: a link reports `aria-current` only when `selected` |
 
-`tsc:` rows reach the components in this package (`pnpm typecheck`) and every render site in `apps/web`, `.jsx` included (`pnpm validate:ds-props`, #473). They do not reach this package's own story files, or a prop passed through an untyped spread.
+`tsc:` rows reach the components in this package and every render site in `apps/web`, `.jsx` included (`pnpm typecheck`, #503). They do not reach this package's own story files, or a prop passed through an untyped spread.
 
 ## Props
 

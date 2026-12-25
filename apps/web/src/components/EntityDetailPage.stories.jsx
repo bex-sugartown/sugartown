@@ -44,6 +44,7 @@ export default meta;
 
 // ─── Shared shell ─────────────────────────────────────────────────────────────
 
+/** @param {{ breadcrumbs: any[], colorHex?: string, heading: string, description?: any, media?: any, metadata?: any, sections: any[], italic?: boolean }} props */
 function EntityShell({ breadcrumbs, colorHex, heading, description, media, metadata, sections, italic }) {
   return (
     <main className={pageStyles.entityDetailPage}>

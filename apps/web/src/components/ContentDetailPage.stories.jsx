@@ -125,7 +125,7 @@ export const NodeShell = {
           contentTypeHref="/knowledge-graph"
           publishedAt="2026-04-10T10:00:00Z"
           status="evergreen"
-          categories={[{ _id: 'c2', name: 'Design Engineering', slug: 'design-engineering', colorHex: '#FF247D' }]}
+          categories={[{ _id: 'c2', name: 'Design Engineering', slug: 'design-engineering' }]}
           tags={[{ _id: 't3', name: 'CSS', slug: 'css' }]}
           tools={mockTools}
         />
@@ -150,7 +150,7 @@ export const CaseStudyShell = {
           authors={mockAuthors}
           contentType="Case Study"
           contentTypeHref="/case-studies"
-          categories={[{ _id: 'c1', name: 'Content Strategy', slug: 'content-strategy', colorHex: '#D4A853' }]}
+          categories={[{ _id: 'c1', name: 'Content Strategy', slug: 'content-strategy' }]}
           tags={[{ _id: 't4', name: 'CMS', slug: 'cms' }]}
           projects={[{ _id: 'proj1', name: 'Media Rebuild', slug: 'media-rebuild', colorHex: '#D4A853' }]}
           status="live"

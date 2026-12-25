@@ -75,6 +75,7 @@ function ArticleInlineImage({ value }) {
   )
 }
 
+/** @satisfies {Partial<import('@portabletext/react').PortableTextReactComponents>} */
 const portableTextComponents = {
   ...sharedPTComponents,
   types: {

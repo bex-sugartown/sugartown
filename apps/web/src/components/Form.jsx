@@ -9,6 +9,7 @@ const encode = (data) =>
     .map((key) => encodeURIComponent(key) + '=' + encodeURIComponent(data[key]))
     .join('&')
 
+/** @returns {Promise<void>} */
 function loadRecaptchaScript() {
   if (window.grecaptcha?.execute) return Promise.resolve()
   return new Promise((resolve, reject) => {

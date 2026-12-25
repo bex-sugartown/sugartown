@@ -49,6 +49,7 @@ function toRow(item, fallbackDocType, dateField) {
 
 // dateField: which item field the date column shows (publishedAt by default; ST-275 archives
 // pass the field that follows the sort). columnHeads: optional header row for the three columns.
+/** @param {{ items?: any[], docType?: string, title?: string, count?: number, dateField?: string, columnHeads?: any }} props */
 export default function ContentList({ items = [], docType, title, count, dateField = 'publishedAt', columnHeads }) {
   const rows = items.map((item) => toRow(item, docType, dateField))
   return <List variant="register" items={rows} title={title} count={count} columnHeads={columnHeads} />

@@ -8,12 +8,14 @@ const meta = {
 };
 export default meta;
 
+/** @type {import('./Form').FieldSchema[]} */
 const contactFields = [
   { name: 'name',    label: 'Name',    type: 'text',  required: true,  autoComplete: 'name' },
   { name: 'email',   label: 'Email',   type: 'email', required: true,  autoComplete: 'email' },
   { name: 'message', label: 'Message', type: 'textarea', required: true },
 ]
 
+/** @type {import('./Form').FieldSchema[]} */
 const singleEmailField = [
   { name: 'email', label: 'Email address', type: 'email', required: true, autoComplete: 'email' },
 ]

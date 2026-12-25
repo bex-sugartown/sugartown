@@ -73,6 +73,7 @@ function RefRows({ docs }) {
   )
 }
 
+/** @param {{ term: string, abbreviation?: string, pronunciation?: string, items: any[] }} props */
 function TermShell({ term, abbreviation, pronunciation, items }) {
   return (
     <main className={pageStyles.entityDetailPage}>

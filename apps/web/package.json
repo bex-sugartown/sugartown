@@ -11,6 +11,7 @@
     "generate:schema-manifest": "node ../../scripts/generate-schema-manifest.mjs",
     "build": "pnpm --filter @sugartown/design-system build && node ../../scripts/generate-schema-manifest.mjs && node ../../scripts/generate-content-models.mjs && node scripts/build-redirects.js && vite build && node scripts/prerender-content.mjs && node scripts/build-sitemap.js && node scripts/build-page-snapshots.mjs && node scripts/prerender-index-routes.mjs && node scripts/build-route-manifest.mjs",
     "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
     "test:unit": "node --test \"src/lib/**/*.test.js\" \"netlify/**/*.test.mjs\" \"scripts/stats/**/*.test.mjs\"",
     "preview": "vite preview",
     "validate:urls": "node scripts/validate-urls.js",
@@ -49,6 +50,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
+    "@storybook/react": "^11.0.7",
     "@sugartown/eslint-config": "workspace:*",
     "@sugartown/storybook-docs": "workspace:*",
     "@types/react": "^19.3.4",
@@ -59,6 +61,7 @@
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^16.5.0",
     "storybook": "11.0.7",
+    "typescript": "^5.9.3",
     "typescript-eslint": "^8.76.0",
     "vite": "^7.3.8"
   }

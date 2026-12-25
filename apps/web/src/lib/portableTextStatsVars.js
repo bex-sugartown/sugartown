@@ -34,10 +34,10 @@ export function hasStatsTokens(...values) {
 /**
  * Preprocesses a PortableText block array, replacing all {{token}} references.
  *
- * @param {Array}  blocks   PortableText value (array of block objects)
+ * @param {Array|null|undefined} blocks   PortableText value (array of block objects)
  * @param {object|null} data  Stats data from useStats(); null renders tokens as placeholders
  * @param {object} [opts]   Options forwarded to interpolateStatsVars
- * @returns {Array}         New block array with tokens replaced; original untouched
+ * @returns {any} New block array with tokens replaced (original untouched), or `blocks` itself when there are none
  */
 export function preprocessPortableText(blocks, data, opts) {
   if (!Array.isArray(blocks) || blocks.length === 0) return blocks

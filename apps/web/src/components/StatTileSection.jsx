@@ -6,8 +6,10 @@ import { Grid, SectionLabel, StatTile } from '../design-system'
  * Takes a list of tiles and does not know where they came from. Three sources feed it: `cardSection`
  * (stats typed in Studio), and the recently-shipped and design-system-stats trust reports.
  *
- * @param {object[]} tiles   StatTile props, plus an optional `key`
- * @param {React.ReactNode} [footer]  drawn under the grid, such as a row of links
+ * `tiles` are StatTile props, plus an optional `key`. `footer` is drawn under the grid, such as a row of links.
+ *
+ * @param {{ id?: string, number?: any, name?: any, title?: any, kicker?: any, tiles: any[] | undefined,
+ *   columns?: any, accentColor?: any, footer?: React.ReactNode, className?: string }} props
  */
 export default function StatTileSection({
   id,
