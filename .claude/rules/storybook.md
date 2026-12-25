@@ -16,8 +16,8 @@ Loads when a session reads Storybook config, stories, or the DS documentation he
 | Category | Holds |
 |---|---|
 | Foundations | tokens, colours, typography, icons, layout primitives |
-| Components | single-purpose primitives (Chip, Button, Form fields) |
-| Patterns | composites built from components, and app-level pieces (Drawer, KnowledgeGraph, Tile) |
+| Components | base components: question 4 of the variant test below (Chip, Button, Card, Form fields) |
+| Patterns | content adapters and patterns: questions 3 and 5 of the variant test below (ContentCard, Pagination, StatTileSection) |
 | Regions | Header, Footer, Hero, Preheader, ConsentBanner |
 | Pages | page templates |
 | Docs | Welcome, Contributing, Contracts, Story Template |
@@ -63,15 +63,23 @@ A component with no variants still has Default, and Default is then its only sto
 
 ### The variant test: when a component gets no story file
 
-**A component whose output is one DS primitive with fixed props gets no story file.** Add its case to the primitive's existing `Snapshot (Chromatic)` story as a labelled row, and to the primitive's variant story if it is a new look. (#414: DraftBadge, VersionBadge and TaxonomyChips each had a story and a Chromatic frame while rendering only Chip.)
+**Ask these five questions in order. The first yes decides whether a component gets a Storybook entry, and where.** (#414 and #482 removed nine entries that failed it.)
 
-| The component is | Story file? |
-|---|---|
-| One primitive with fixed props (a name for `Chip variant="badge" color="pink"`) | No. The case is a row in the primitive's Snapshot. Prefer deleting it for a call site with the props. |
-| A web wrapper with logic the primitive's story cannot show: gating (preview mode), data shaping (a kind-to-props map), a data fetch | Yes, only for that logic. The story names the logic in its subtitle. |
-| Two or more primitives composed, with their own layout | Yes. |
+| # | Question | Tier | Entry |
+|---|---|---|---|
+| 1 | Does it draw nothing? (SeoHead) | Behaviour only | None |
+| 2 | Is what it draws one instance of a base component, with only fixed props, behaviour or placement added? (ThemeToggle, ContentsStrip, MediaLabel) | Base component + logic | None. A look the base component's stories lack is added there, as a section and a Snapshot row. With no logic, delete the component and pass the props at the call site |
+| 3 | Does it map content data onto one base component, with output that differs by content type? (ContentCard, ContentList) | Content adapter | Patterns, for the mapping only |
+| 4 | Does it have its own look and do one job that is the same wherever it is put? (Chip, Card, Drawer) If an existing base component already does that job, it is a variant of that one (`react.md` §Component choice gate, variant-first rule) | Base component | Components |
+| 5 | Does it arrange parts, or its own markup, to do a page's job or show one kind of content? (Pagination, StatTileSection, KnowledgeGraph) | Pattern | Patterns |
 
-State which row applies in the commit message that adds or removes the component.
+A base component may contain others through slots or props (Card holds Chips) and is still a base component. Do not decide by counting the components inside.
+
+**A layout or variant is a section in its component's story, never its own sidebar entry.** (#472: CardListing was an entry for `variant="listing"`.)
+
+**A component with no entry still says what it does and what checks it.** When a tier 1 or 2 component is created or next edited, its source file starts with three lines: `Renders:` (the base component, or nothing), `Adds:` (the logic), `Checked by:` (the test, or the title of the parent story).
+
+State which question decided it in the commit message that adds or removes the component.
 
 ### Story subtitles
 
@@ -84,7 +92,7 @@ State which row applies in the commit message that adds or removes the component
 ### Adding a component or variant
 
 1. List the component's variants (props that change what it is) and the states each has. Write them in the epic doc or the commit message before any story file changes.
-2. Apply the variant test (above): a component that only renders one primitive gets no story file. Otherwise create the `Default` story first, then one story per variant. Put each state or modifier in it as a labelled section.
+2. Apply the variant test (above). If the component gets an entry, create the `Default` story first, then one story per variant. Put each state or modifier in it as a labelled section.
 3. Write each story's subtitle.
 4. Add the Snapshot (Chromatic) story with one row per case, in the same order as the stories.
 5. Update the registry row (`docs/conventions/component-registry.md`) and run `pnpm validate:snapshots`, `pnpm validate:story-titles` and `pnpm validate:registry-stories`.
@@ -158,7 +166,7 @@ When a `define:` entry is added to `apps/web/vite.config.js`, check whether it p
 
 ### Storybook coverage requirement
 
-Every new or modified component that has visual output must have a Storybook story before close-out. Its `Snapshot (Chromatic)` story must show the default state, all meaningful variants, and at least one edge case (long text, missing fields, empty arrays). A component without one is invisible to Chromatic VRT.
+Every new or modified component that has visual output must be seen in a Storybook story before close-out: its own, or the parent story named by the variant test. That file's `Snapshot (Chromatic)` story must show the default state, all meaningful variants, and at least one edge case (long text, missing fields, empty arrays). A component without one is invisible to Chromatic VRT.
 
 **Snapshots are off by default; each story file turns on one.** `apps/storybook/.storybook/preview.ts` sets `chromatic: { disableSnapshot: true }` for every story. Each story file with visual output has one `Snapshot (Chromatic)` story with `chromatic: { disableSnapshot: false }` that shows every variant and state in one frame (`snapshotStory(meta, { ...stories })` from `@sugartown/storybook-docs` builds it). Turn on a second story only for what that frame cannot show, such as a full-page layout or a viewport, and list it in `apps/storybook/snapshot-allowlist.json` with the reason. `pnpm validate:snapshots` fails on any other snapshotted story. (#353, 2026-12-14: 380 snapshots per full build before, 88 after.) Count with `pnpm --filter storybook audit:snapshots` after a Storybook build.
 

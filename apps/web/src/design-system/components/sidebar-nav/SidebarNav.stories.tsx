@@ -3,6 +3,8 @@
  *
  * Scrollspy requires a real scroll context; active state is shown via
  * the activeId prop override rather than live observation.
+ *
+ * Components, by question 4 of the variant test (.claude/rules/storybook.md): its own look, one job (#484).
  */
 
 import React from 'react';
@@ -20,10 +22,18 @@ const ITEMS = [
 ];
 
 const meta: Meta<typeof SidebarNav> = {
-  title: 'Patterns/SidebarNav',
+  title: 'Components/SidebarNav',
   component: SidebarNav,
   tags: ['autodocs'],
-  parameters: { layout: 'padded' },
+  parameters: {
+    layout: 'padded',
+    docs: {
+      description: {
+        component:
+          '**Use for:** a list of navigation links, to sections of a page or to other pages, with the current one marked. **Not for:** the side column that holds it; that is Sidebar. On small screens the same list goes inside Drawer.',
+      },
+    },
+  },
   decorators: [
     (Story) => (
       <div style={{ maxWidth: '240px' }}>

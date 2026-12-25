@@ -6,7 +6,7 @@ import {aiImageFields} from './aiImageFields'
  * Card Builder Item — EPIC-0160
  *
  * Composable card object for editor-assembled card grids.
- * Replaces the minimal editorialCard with a full-featured card model:
+ * The card model for a cardBuilderSection:
  * title link (internal/external), image effects, eyebrow, subtitle,
  * rich body, citation footer, and tag chips.
  *
@@ -17,7 +17,7 @@ import {aiImageFields} from './aiImageFields'
  * Body text supports a `citationRef` annotation for inline superscript
  * citation markers that link to the citation footnote.
  *
- * Rendered via the DS Card → Web Card adapter pipeline.
+ * Rendered by ContentCard, through fromBuilderItem in apps/web/src/lib/cardModel.jsx.
  */
 export default defineType({
   name: 'cardBuilderItem',
@@ -71,22 +71,6 @@ export default defineType({
       type: 'string',
       description: 'Small label above the title (e.g. category, date, max. 50 characters)',
       validation: (Rule) => Rule.max(50)
-    }),
-    defineField({
-      name: 'categoryPosition',
-      title: 'Category Position',
-      type: 'string',
-      description: 'Controls whether the eyebrow/category label appears above or below the title.',
-      deprecated: {
-        reason: 'Category always renders before the title. This field has no effect and will be removed in a future release.',
-      },
-      options: {
-        list: [
-          {title: 'Before title (default)', value: 'before'},
-          {title: 'After title', value: 'after'},
-        ],
-        layout: 'radio',
-      },
     }),
     defineField({
       name: 'subtitle',

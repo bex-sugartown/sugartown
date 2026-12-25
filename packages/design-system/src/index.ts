@@ -23,13 +23,13 @@ export type { PageProps } from './components/Page';
 export { AppShell } from './components/AppShell';
 export type { AppShellProps, AppShellSidebarWidth } from './components/AppShell';
 
-// ── Metric ───────────────────────────────────────────────────────────────────
-export { Metric } from './components/Metric';
-export type { MetricProps, MetricTrend } from './components/Metric';
+// ── StatTile ─────────────────────────────────────────────────────────────────
+export { StatTile } from './components/StatTile';
+export type { StatTileProps, StatTileValueSize } from './components/StatTile';
 
 // ── Meter ────────────────────────────────────────────────────────────────────
 export { Meter } from './components/Meter';
-export type { MeterProps } from './components/Meter';
+export type { MeterProps, MeterSegment } from './components/Meter';
 
 // ── Skeleton ─────────────────────────────────────────────────────────────────
 export { Skeleton } from './components/Skeleton';

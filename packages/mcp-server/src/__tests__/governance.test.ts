@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { allRuleSections, deprecatedFields, findRule, getRule, parseSections, slugify, validateField } from '../tools/governance.js'
+import { Project } from 'ts-morph'
+import { allRuleSections, deprecatedFields, deprecatedFieldsIn, findRule, getRule, parseSections, slugify, validateField } from '../tools/governance.js'
 
 test('G2: rule text is read from the file, so an edit shows up with no server change', () => {
   const v1 = parseSections('## Some Rule\n\nOld text.\n\n## Next\n\nx', 'fixture.md')
@@ -67,5 +68,16 @@ test('G2: "file §heading" picks between same-named headings', () => {
 test('G2: deprecations are keyed by type name, and deprecated types are not fields', () => {
   const all = deprecatedFields()
   assert.ok(all.every((d) => !['footer', 'header', 'hero', 'contentBlock'].includes(d.field) || d.schema !== d.field))
-  assert.ok(all.some((d) => d.schema === 'cardBuilderItem'), 'objects use their defineType name')
+  assert.ok(all.some((d) => d.schema === 'article'), 'the live schemas are read')
+  // The type name differs from the file name here, so a file-name fallback would fail.
+  const source = new Project({ useInMemoryFileSystem: true }).createSourceFile(
+    'sampleFile.ts',
+    `export default defineType({ name: 'sampleType', deprecated: { reason: 'whole type' }, fields: [
+      defineField({ name: 'oldField', type: 'string', deprecated: { reason: 'Use newField.' } }),
+      defineField({ name: 'newField', type: 'string' }),
+    ] })`
+  )
+  assert.deepEqual(deprecatedFieldsIn(source, 'schemas/sampleFile.ts'), [
+    { field: 'oldField', schema: 'sampleType', reason: 'Use newField.', file: 'schemas/sampleFile.ts' },
+  ])
 })

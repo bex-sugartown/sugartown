@@ -10,8 +10,8 @@ import { BarChartIcon } from '@sanity/icons'
  * Reports:
  *   recent-releases     — MINOR/MAJOR release history table via DataTable + KindBadge
  *   mini-releases       — PATCH release history table (SUG-136)
- *   recently-shipped    — 3-col Tile grid: release / article / node (SUG-136)
- *   design-system-stats — DS health tiles via StatCard grid
+ *   recently-shipped    — 3-col StatTile grid: release / article / node (SUG-136)
+ *   design-system-stats — DS health tiles via StatTile grid
  *   cwv-snapshot        — Lighthouse score rings + CrUX CWV tiles (SUG-100)
  */
 export default defineType({

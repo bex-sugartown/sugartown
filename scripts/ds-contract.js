@@ -23,9 +23,9 @@ import ts from 'typescript';
 import { collectUsages } from './ds-usage.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const ROLLOUT = ['Chip', 'Button', 'IconButton', 'Card', 'SegmentedControl'];
+export const ROLLOUT = ['Chip', 'Button', 'IconButton', 'Card', 'SegmentedControl', 'StatTile', 'Meter', 'SectionLabel'];
 // Components whose contract has landed: a missing file is a finding for these, `pending` for the rest.
-export const STARTED = ['Chip', 'Button', 'IconButton', 'Card', 'SegmentedControl'];
+export const STARTED = ['Chip', 'Button', 'IconButton', 'Card', 'SegmentedControl', 'StatTile', 'Meter', 'SectionLabel'];
 export const BLOCK_FROM = '2027-01-20';
 export const REQUIRED = ['Meaning', 'Use for', 'Not for', 'Variants', 'States', 'Forbidden combinations'];
 const dir = (name) => path.join(root, 'packages/design-system/src/components', name);
@@ -79,14 +79,16 @@ export function readProps(name) {
   if (!propsType) throw new Error(`${name}Props not found in ${file}`);
   const members = propsType.isUnion() ? propsType.types : [propsType];
   const defaults = new Map();
+  const readDefaults = (p) => {
+    if (!p || !ts.isObjectBindingPattern(p.name)) return;
+    for (const el of p.name.elements) if (el.initializer) defaults.set((el.propertyName || el.name).getText().replace(/['"]/g, ''), el.initializer.getText());
+  };
   ts.forEachChild(sf, (n) => {
+    if (ts.isFunctionDeclaration(n) && n.name?.text === name) readDefaults(n.parameters[0]);
     if (!ts.isVariableStatement(n)) return;
     for (const d of n.declarationList.declarations) {
       if (d.name.getText() !== name || !d.initializer || !ts.isArrowFunction(d.initializer)) continue;
-      const p = d.initializer.parameters[0];
-      if (p && ts.isObjectBindingPattern(p.name)) {
-        for (const el of p.name.elements) if (el.initializer) defaults.set((el.propertyName || el.name).getText().replace(/['"]/g, ''), el.initializer.getText());
-      }
+      readDefaults(d.initializer.parameters[0]);
     }
   });
   const rows = new Map();
@@ -121,7 +123,7 @@ export function renderProps(rows) {
   const esc = (s) => s.replace(/\|/g, '\\|');
   const out = ['| Prop | Type | Required | Default | Note |', '|---|---|---|---|---|'];
   for (const r of rows) {
-    const note = [r.note, r.notOn?.length ? `A type error when variant is ${r.notOn.join(', ')}.` : ''].filter(Boolean).join(' ');
+    const note = [r.note, r.notOn?.some(Boolean) ? `A type error when variant is ${r.notOn.join(', ')}.` : ''].filter(Boolean).join(' ');
     out.push(`| \`${r.prop}\` | \`${esc(r.type)}\` | ${r.required ? 'yes' : 'no'} | ${r.def ? `\`${esc(r.def)}\`` : ''} | ${esc(note)} |`);
   }
   return out.join('\n');

@@ -1,7 +1,6 @@
 import SeoHead from '../../components/SeoHead'
 import usePlatformHero from '../../components/PlatformLayout/PlatformHero'
-import StatCard from '../../components/StatCard'
-import { CodeBlock, Grid, SectionLabel } from '@sugartown/design-system'
+import { CodeBlock, Grid, SectionLabel, StatTile } from '@sugartown/design-system'
 import { MermaidDiagram } from '../../components/PageSections'
 import { TRUST_LINKS } from '../../lib/routes'
 import styles from './PlatformHubPage.module.css'
@@ -73,10 +72,10 @@ export default function MonorepoPage() {
       <div className={styles.hub}>
 
         <Grid spacing="0" accentTop accentColor="ink" tabletColumns={2} className={styles.statsSection}>
-          <StatCard label="Packages" value="4" />
-          <StatCard label="Apps" value="2" />
-          <StatCard label="Shared libs" value="2" />
-          <StatCard label="Build cache hits" value="~80%" href={TRUST_LINKS.commits} />
+          <StatTile label="Packages" value="4" />
+          <StatTile label="Apps" value="2" />
+          <StatTile label="Shared libs" value="2" />
+          <StatTile label="Build cache hits" value="~80%" href={TRUST_LINKS.commits} />
         </Grid>
 
         <section id="workspace-topology" className={styles.section}>
@@ -102,7 +101,7 @@ export default function MonorepoPage() {
           <SectionLabel level="h2" number="§03" name="ARTIFACTS" title="Docs and configs" kicker={`${ARTIFACTS.length} documents`} className={styles.labelFlush} />
           <Grid spacing="0" accentTop accentColor="ink" columns={3}>
             {ARTIFACTS.map((a) => (
-              <StatCard key={a.title} label={a.eyebrow} value={a.title} body={a.body} href={a.href} titleSize="xl" />
+              <StatTile key={a.title} label={a.eyebrow} value={a.title} body={a.body} href={a.href} valueSize="xl" />
             ))}
           </Grid>
         </section>

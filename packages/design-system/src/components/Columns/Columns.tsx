@@ -27,6 +27,12 @@ const COLLAPSE_CLASS: Record<ColumnsBreakpoint, string> = {
   lg: styles.collapseLg,
 };
 
+/**
+ * Columns: two to four equal columns that stack below a chosen breakpoint.
+ *
+ * Kept with no production use (#485, 2026-12-24): it is the only column layout with a chosen stacking point.
+ * Card and tile grids use Grid.
+ */
 export function Columns({ count = 2, gap = '5', collapse = 'md', children, className }: ColumnsProps) {
   return (
     <div

@@ -41,6 +41,12 @@ export interface BoxProps {
   [key: string]: unknown;
 }
 
+/**
+ * Box: one container whose padding, background, radius and border come from tokens.
+ *
+ * Kept with no production use (#485, 2026-12-24): it is a token-only wrapper for a one-off block that needs no stylesheet of its own.
+ * Blocks that are cards use Card.
+ */
 export function Box({
   as: Tag = 'div',
   padding,

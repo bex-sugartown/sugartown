@@ -398,7 +398,6 @@ export const nodeBySlugQuery = `
           image { asset->, alt, crop, hotspot, aiGenerated, aiTool, ${AI_PROVENANCE_PROJECTION} },
           overlay,
           eyebrow,
-          categoryPosition,
           subtitle,
           body${PT_CONTENT_PROJECTION},
           citations[]{
@@ -575,7 +574,6 @@ sections[]{
       image { asset->, alt, crop, hotspot, aiGenerated, aiTool, ${AI_PROVENANCE_PROJECTION} },
       overlay,
       eyebrow,
-      categoryPosition,
       subtitle,
       body${PT_CONTENT_PROJECTION},
       citations[]{
@@ -828,7 +826,6 @@ export const pageBySlugQuery = `
           image { asset->, alt, crop, hotspot, aiGenerated, aiTool, ${AI_PROVENANCE_PROJECTION} },
           overlay,
           eyebrow,
-          categoryPosition,
           subtitle,
           body${PT_CONTENT_PROJECTION},
           citations[]{
@@ -1026,7 +1023,6 @@ export const caseStudyBySlugQuery = `
           image { asset->, alt, crop, hotspot, aiGenerated, aiTool, ${AI_PROVENANCE_PROJECTION} },
           overlay,
           eyebrow,
-          categoryPosition,
           subtitle,
           body${PT_CONTENT_PROJECTION},
           citations[]{
@@ -1155,7 +1151,6 @@ export const archivePageBySlugQuery = `
     cardOptions {
       showExcerpt,
       showHeroImage,
-      categoryPosition,
       imageOverride { asset-> }
     },
     ${SEO_FRAGMENT}

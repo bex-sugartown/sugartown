@@ -882,8 +882,8 @@
   }
 }
 
-/* Stat Card Section (SUG-96 → cardSection) */
-.statCardSection {
+/* Stat Tile Section (SUG-96 → cardSection) */
+.statTileSection {
   max-width: var(--st-width-detail);
   margin: 0 auto;
   padding: 0 var(--st-page-gutter);
@@ -1294,10 +1294,10 @@
   margin-block: 0;
 }
 
-/* citedBlock and statCardSection — section-specific gutters not needed in
+/* citedBlock and statTileSection — section-specific gutters not needed in
    detail context; parent gap handles all inter-section spacing. */
 .detailContext .citedBlockSection,
-.detailContext .statCardSection {
+.detailContext .statTileSection {
   padding-inline: 0;
 }
 

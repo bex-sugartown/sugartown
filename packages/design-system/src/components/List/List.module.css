@@ -7,10 +7,6 @@
  * Variant model: the variant lives on the <ul> (.list + .register). Add future
  * variants as a sibling class + descendant rules; the generic .list / .row
  * rules are shared.
- *
- * Tunables (local, non-token geometry):
- *   --list-dot-size : dotted row-rule dot size / thickness (default 2px)
- *   --list-dot-gap  : dotted row-rule period               (default 6px)
  */
 
 /* Block wrapper (head + <ul>). container-type makes the ROW layout respond to
@@ -82,7 +78,7 @@
    this class, so nothing here may imply interactivity — the pointer cursor and
    every hover state live on .rowLink below. SUG-231. */
 .row {
-  position: relative;
+  composes: dottedRule from '../../styles/rules.module.css';
   display: flex;
   align-items: baseline;
   gap: 16px;
@@ -96,22 +92,10 @@
 .rowLink {
   cursor: pointer;
 }
-/* Crisp dotted row rule. Native 1px `dotted` renders as invisible sub-pixel
-   dots on hi-DPI, so we paint repeating square dots in the bracket-hairline
-   colour. Suppressed on the last row. */
+/* The dotted row line is the shared dottedRule; the row insets it 2px each side. Hidden on the last row. */
 .row::after {
-  content: "";
-  position: absolute;
   left: 2px;
   right: 2px;
-  bottom: 0;
-  height: var(--list-dot-size, 2px);
-  background-image: repeating-linear-gradient(
-    to right,
-    var(--st-color-rule-accent) 0 var(--list-dot-size, 2px),
-    transparent var(--list-dot-size, 2px) var(--list-dot-gap, 6px)
-  );
-  background-repeat: repeat-x;
 }
 .list li:last-child .row::after {
   display: none;
@@ -217,7 +201,7 @@
    VARIANT · register
    Gutter type-tag · dotted row rules · fenced date column.
    Continuous vertical rules + the 2px header rule live on the container;
-   the dotted horizontals come from .row::after above.
+   the dotted horizontals come from the shared dottedRule on .row.
    ════════════════════════════════════════════════ */
 .register {
   position: relative;

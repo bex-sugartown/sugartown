@@ -56,7 +56,7 @@ All page sections rendered by `PageSections.jsx` follow these rules. The princip
 
 ### `Grid spacing="0"` takes borderless children only
 
-A `<Grid spacing="0">` draws its hairlines with a bg-through-gap pattern, so its children must be borderless tile primitives (`StatCard`, or any component with no `border` declaration of its own). Never put `<Card>` inside one — it carries `border: 1px solid var(--st-card-border)`, which stacks against the grid's outer border and renders a double border. Full usage rules: `Foundations/Layout/Grid` in Storybook (SUG-152 Phase 7).
+A `<Grid spacing="0">` draws its hairlines with a bg-through-gap pattern, so its children must be borderless tile primitives (`StatTile`, or any component with no `border` declaration of its own). Never put `<Card>` inside one — it carries `border: 1px solid var(--st-card-border)`, which stacks against the grid's outer border and renders a double border. Full usage rules: `Foundations/Layout/Grid` in Storybook (SUG-152 Phase 7).
 
 ### CSS class pre-implementation reuse audit (blocking — fires before any new CSS class)
 

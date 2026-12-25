@@ -47,6 +47,7 @@ import { resolveSeo } from '../lib/seo'
 import { generateJsonLd } from '../lib/jsonLd'
 import SeoHead from '../components/SeoHead'
 import ContentCard from '../components/ContentCard'
+import { fromContentItem } from '../lib/cardModel'
 import ContentList from '../components/ContentList'
 import { FilterBar, Button, Chip, SegmentedControl } from '../design-system'
 import ViewToggle from '../components/ViewToggle'
@@ -443,11 +444,8 @@ function ArchiveListing({ contentType, archiveDoc, archiveSlug }) {
             )}
             {selectedGraphNode?.type === 'item' && selectedItem && (
               <ContentCard
-                item={selectedItem}
-                docType={docType}
+                card={fromContentItem(selectedItem, { docType, showHeroImage: false, showExcerpt: false })}
                 density="compact"
-                showHeroImage={false}
-                showExcerpt={false}
               />
             )}
             {(selectedGraphNode?.type === 'project' || selectedGraphNode?.type === 'category') && (
@@ -504,16 +502,15 @@ function ArchiveListing({ contentType, archiveDoc, archiveSlug }) {
                 {pageItems.map((item) => (
                   <ContentCard
                     key={item._id}
-                    item={item}
-                    docType={isMultiType ? CONTENT_TYPE_TO_DOC_TYPE[item._type] : docType}
-                    variant="default"
-                    showExcerpt={archiveDoc?.cardOptions?.showExcerpt ?? true}
-                    showHeroImage={archiveDoc?.cardOptions?.showHeroImage ?? true}
-                    imageOverride={archiveDoc?.cardOptions?.imageOverride ?? null}
-                    categoryPosition={archiveDoc?.cardOptions?.categoryPosition}
-                    draftIds={draftIds}
-                    dateField={dateFieldFor(sort.key)}
-                    dateLabel={getSortOption(sort.key).dateLabel}
+                    card={fromContentItem(item, {
+                      docType: isMultiType ? CONTENT_TYPE_TO_DOC_TYPE[item._type] : docType,
+                      showExcerpt: archiveDoc?.cardOptions?.showExcerpt ?? true,
+                      showHeroImage: archiveDoc?.cardOptions?.showHeroImage ?? true,
+                      imageOverride: archiveDoc?.cardOptions?.imageOverride,
+                      draftIds,
+                      dateField: dateFieldFor(sort.key),
+                      dateLabel: getSortOption(sort.key).dateLabel,
+                    })}
                   />
                 ))}
               </div>

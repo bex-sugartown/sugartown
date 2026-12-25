@@ -44,6 +44,14 @@ function normalise(name: string): string {
   return name.toLowerCase().replace(/[^a-z0-9]/g, '')
 }
 
+/** Pure: the story files that belong to a component, and how many stories they export together.
+ *  Name.stories.tsx and a split file such as Name.extra.stories.tsx both count toward Name. */
+export function countStories(base: string, fileNames: string[], read: (file: string) => string) {
+  const files = fileNames.filter((n) => n.startsWith(`${base}.`) && /\.stories\.(t|j)sx?$/.test(n))
+  const count = files.reduce((sum, f) => sum + (read(f).match(/^export const \w+/gm) ?? []).length, 0)
+  return { files, count }
+}
+
 /** Every component file in every layer, found by walking the folders, never by a list. */
 export function listComponents(): ComponentMatch[] {
   const found: ComponentMatch[] = []
@@ -59,12 +67,7 @@ export function listComponents(): ComponentMatch[] {
       const m = COMPONENT_FILE.exec(e.name)
       if (!m) continue
       const base = m[1]
-      // Card.stories.tsx and Card.listing.stories.tsx both count toward Card.
-      const storyFiles = [...names].filter((n) => n.startsWith(`${base}.`) && /\.stories\.(t|j)sx?$/.test(n))
-      const storyCount = storyFiles.reduce(
-        (sum, f) => sum + (readRepoFile(...dir, f).match(/^export const \w+/gm) ?? []).length,
-        0
-      )
+      const { files: storyFiles, count: storyCount } = countStories(base, [...names], (f) => readRepoFile(...dir, f))
       found.push({
         layer,
         name: base,

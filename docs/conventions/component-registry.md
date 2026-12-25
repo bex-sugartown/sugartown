@@ -22,7 +22,7 @@
 
 ## Storybook story rule
 
-Web adapter stories are only created when the adapter adds **visually distinct behaviour** vs the DS primitive (e.g. ContentCard adds data-driven field layout; MetadataCard adds the field grid). A web adapter that only swaps `<a href>` for `<Link to>` does **not** get its own story — the DS primitive story provides all needed VRT coverage.
+Which components get a Storybook entry, and in which category, is decided by the five questions in `.claude/rules/storybook.md` §The variant test. A row whose component has no entry says "no story, see {parent story title}" in its Storybook column; `pnpm validate:registry-stories` looks for the words "no story".
 
 ---
 
@@ -35,17 +35,20 @@ Web adapter stories are only created when the adapter adds **visually distinct b
 |---|---|---|---|---|
 | Chip | Chip is the small label that names a thing, or lets a reader pick it, in a row, a filter or a card header. | Tag, Badge | 99 render sites in 29 files | `packages/ds/Chip/Chip.contract.md` |
 | Button | Button is the control that starts an action or goes to a place, drawn as a solid or outlined block with an uppercase label. | primary, secondary, tertiary | 41 render sites in 13 files | `packages/ds/Button/Button.contract.md` |
-| IconButton | IconButton is the square or round control that holds one icon and no visible text, so its accessible name must come from `aria-label`. | Square, Circle | 31 render sites in 6 files | `packages/ds/IconButton/IconButton.contract.md` |
-| Card | Card is the content surface that summarises one item with a title, optional metadata and a single link to the whole item. | default, elevated, listing, metadata, accent | 18 render sites in 8 files | `packages/ds/Card/Card.contract.md` |
+| IconButton | IconButton is the square or round control that holds one icon and no visible text, so its accessible name must come from `aria-label`. | Square, Circle | 30 render sites in 5 files | `packages/ds/IconButton/IconButton.contract.md` |
+| Card | Card is the frame for a content surface that summarises one item: a title, an optional link to the whole item, and slots that the caller fills. | default, listing | 16 render sites in 5 files | `packages/ds/Card/Card.contract.md` |
 | SegmentedControl | SegmentedControl is the joined group of options that switches one value or one view, built from Chip or IconButton so each option keeps their states. | chip, icon | 5 render sites in 4 files | `packages/ds/SegmentedControl/SegmentedControl.contract.md` |
+| StatTile | StatTile is the borderless tile that states one number, or one short title, with the label that names it. |  | 31 render sites in 8 files | `packages/ds/StatTile/StatTile.contract.md` |
+| Meter | Meter is the thin horizontal bar that shows a measured amount against its range, or a total split into its parts. | Single value, Segmented | 10 render sites in 4 files | `packages/ds/Meter/Meter.contract.md` |
+| SectionLabel | SectionLabel is the heading row that names a section of a page and separates it with a line. | folio, index | 45 render sites in 16 files | `packages/ds/SectionLabel/SectionLabel.contract.md` |
 <!-- /generated:contracts -->
 
 ---
 
 ## DS Primitives → Web Adapters
 
-All DS primitive components have a corresponding web adapter. Two components
-(Grid, SectionLabel) exist only in the web adapter layer and are
+All DS primitive components have a corresponding web adapter. Grid
+exists only in the web adapter layer and is
 documented in the section below.
 
 **Thruline audit (SUG-98, 2026-05-07):** All adapter pairs verified. No adapter
@@ -64,16 +67,17 @@ exactly (duotone logic is identical); all others are thin `<Link to>` shims.
 | Page | ✅ `packages/ds/Page/` | ✅ `web/design-system/page/` | ✅ Components/Layout/Page | ✅ (token-inherited) | — | Top-level scaffold: header/main/footer slots. Composes Container for content region — does NOT carry maxWidth prop. SUG-149. |
 | AppShell | ✅ `packages/ds/AppShell/` | ✅ `web/design-system/app-shell/` | ✅ Components/Layout/AppShell | ✅ (token-inherited) | — | Full UI shell: header/sidebar/main/footer slots. Sidebar collapses to full-width below 768px. SUG-149. |
 | List / ListItem | ✅ `packages/ds/List/` | ✅ `web/design-system/list/` | ✅ Components/List | ✅ (token-inherited) | — | Semantic `<ul>`/`<ol>`/`<li>` primitives. `as` prop on List accepts `ul`/`ol`. Gap via space-token key. SUG-167. |
-| IndexGroup | ✅ `packages/ds/IndexGroup/` | ✅ `web/design-system/IndexGroup/` | ✅ Components/IndexGroup | ✅ (token-inherited) | — | Groups IndexCell rows under a section header. Used in knowledge graph archive A–Z buckets. SUG-125. |
-| IndexCell | ✅ `packages/ds/IndexCell/` | ✅ `web/design-system/IndexCell/` | ✅ Components/IndexCell | ✅ | — | Single row within an IndexGroup. Link + inline metadata layout. Web adapter adds `<Link to>`. SUG-125. |
+| IndexGroup | ✅ `packages/ds/IndexGroup/` | — (imported from `@sugartown/design-system`) | no story, see Components/IndexCell (Group) | ✅ (token-inherited) | — | Wraps IndexCells in one labelled `role="group"` strip. Used by AlphaFilter and SchemaERD. SUG-125. |
+| IndexCell | ✅ `packages/ds/IndexCell/` | — (imported from `@sugartown/design-system`) | ✅ Components/IndexCell | ✅ | — | One square cell in an index strip: active, selected or inactive. Grouped by IndexGroup. SUG-125. |
 | DescriptionList | ✅ `packages/ds/DescriptionList/` | ✅ `web/design-system/description-list/` | ✅ Components/DescriptionList | ✅ verified (ledger, SUG-162) | — | `<dl>` key/value grid. 1-col (stacked, border dividers) and 2-col (CSS grid) layouts. SUG-148. `ledger` prop (SUG-162): 2-col hairline treatment, full-width last row, <768px collapse. |
 | ErrorMessage | ✅ `packages/ds/ErrorMessage/` | ✅ `web/design-system/error-message/` | ✅ Components/Form/ErrorMessage | ✅ (token-inherited) | — | Inline validation feedback. `role="alert"` + `aria-live="polite"`. Wired via `aria-describedby` in Field. SUG-148. |
-| Field | ✅ `packages/ds/Field/` | ✅ `web/design-system/field/` | ✅ Components/Form/Field | ✅ (token-inherited) | — | Composes Label + control slot + HelperText + ErrorMessage. Owns all a11y wiring: `htmlFor`, `aria-describedby`, `aria-invalid`. SUG-148. |
+| Field | ✅ `packages/ds/Field/` | ✅ `web/design-system/field/` | ✅ Components/Form/Field | ✅ (token-inherited) | — | Renders the label, control slot, helper text and error text itself. Owns all a11y wiring: `htmlFor`, `aria-describedby`, `aria-invalid`. SUG-148. |
 | HelperText | ✅ `packages/ds/HelperText/` | ✅ `web/design-system/helper-text/` | ✅ Components/Form/HelperText | ✅ (token-inherited) | — | Guidance caption below a form control. Linked via `aria-describedby`. SUG-148. |
 | Input | ✅ `packages/ds/Input/` | ✅ `web/design-system/input/` | ✅ Components/Form/Input | ✅ | — | Single-line text control. 7 types. `hasError` state. No multiline — Textarea is the sibling. SUG-148. |
 | Label | ✅ `packages/ds/Label/` | ✅ `web/design-system/label/` | ✅ Components/Form/Label | ✅ (token-inherited) | — | `<label htmlFor>` form caption. Mono uppercase style. `required` prop adds pink ` *` indicator. NOT SectionLabel. SUG-148. |
-| Meter | ✅ `packages/ds/Meter/` | ✅ `web/design-system/meter/` | ✅ Components/Meter | ✅ | — | `role="meter"` value-in-range bar. Distinct from Progress (`role="progressbar"`). SUG-148. |
-| Metric | ✅ `packages/ds/Metric/` | ✅ `web/design-system/metric/` | ✅ Components/Metric | ✅ | — | Value + label + optional trend indicator (up/down/neutral). SUG-148. |
+| Meter | ✅ `packages/ds/Meter/` | — | ✅ Components/Meter | ✅ | — | One value in a range (`role="meter"`), or a total split into named parts with a legend (`segments`, #476). Distinct from Progress (`role="progressbar"`). SUG-148. |
+| StatTile | ✅ `packages/ds/StatTile/` | — | ✅ Components/StatTile | ✅ | — | One number, or one short title, with its label. Borderless, for `Grid spacing="0"`. Replaces StatCard, Tile and Metric. #476. |
+| ~~Metric~~ | Deleted (#476) | Deleted (#476) | — | — | — | Had no production call site. Superseded by StatTile. |
 | Skeleton | ✅ `packages/ds/Skeleton/` | ✅ `web/design-system/skeleton/` | ✅ Components/Skeleton | ✅ (token-inherited) | — | Shimmer loading placeholder. text/block/circle variants. Width/height accept raw CSS values. SUG-148. |
 | Textarea | ✅ `packages/ds/Textarea/` | ✅ `web/design-system/textarea/` | ✅ Components/Form/Textarea | ✅ | — | Multiline control. Sibling to Input — never folded in. `hasError` state. SUG-148. |
 | Accordion | ✅ `packages/ds/Accordion/` | ✅ `web/design-system/accordion/` | ✅ Components/Accordion | ✅ | ✅ `accordionSection` | |
@@ -82,7 +86,7 @@ exactly (duotone logic is identical); all others are thin `<Link to>` shims.
 | Inset | ✅ `packages/ds/Inset/` | — (DS package only) | ✅ Components/Inset | ✅ | ✅ `tldr` field (article, node, caseStudy, page) | Prose set into the page behind a left rule. `variant="quote"` (default): `<blockquote>`, optional `citation`; replaced Blockquote, look unchanged; renders PT blockquotes and the glossary lead definition. `variant="summary"`: the TL;DR, `<section aria-label>`, mono label above roman text, placed by `lib/tldr.js`. Callout is the boxed family, Inset the unboxed one. ST-292. |
 | Button | ✅ `packages/ds/Button/` | ✅ `web/design-system/button/` | ✅ Components/Button | ✅ | ✅ `ctaButton` (object) + `ctaButtonDoc` (document) | Paired schema — changes to one must mirror the other |
 | Callout | ✅ `packages/ds/Callout/` | ✅ `web/design-system/callout/` | ✅ Components/Callout | ✅ | ✅ `calloutSection` | Web adapter adds `variant="banner"` (single-row strip, `role="status"`, no label column). Banner → synonym for Callout in audit. SUG-155. `role` / `ariaLabel` override props; light-theme banner label uses `--st-color-text-brand` for AA; banner body fills the row and stacks under the label below 640px (SUG-202). |
-| Card | ✅ `packages/ds/Card/` | ✅ `web/design-system/card/` | ✅ Components/Card | ✅ | — | Adapter adds `<Link to>`, `children` escape hatch, `colorHex` chip override. Variants: default/elevated/listing/metadata/accent. `accent` = 3px brand-primary left rule + tinted header bg. SUG-149. |
+| Card | ✅ `packages/ds/Card/` | — (re-exported by `web/design-system`) | ✅ Components/Card | ✅ | — | A frame with slots: `media`, `badge`, `children`, `footer`. Variants: default, listing. Holds no content rules; ContentCard fills the slots on the site. #472. |
 | Chip | ✅ `packages/ds/Chip/` | ✅ `web/design-system/chip/` | ✅ Components/Chip | ✅ | — | Web adapter adds `<Link to>` only, no separate story needed. Two variants: Tag (selectable or a plain label) and Badge (static). `color` renders a dot, `dotStyle` solid or outline, `icon` and `iconPosition` place an icon; `aria-expanded` marks drawer triggers (ST-228, ST-424). |
 | Divider | — | ✅ `web/components/portableTextComponents` (DividerBlock) | ✅ Patterns/Divider | ✅ | ✅ `dividerBlock` PT type | default + subtle variants. SUG-155. |
 | Link | — | ✅ `web/components/atoms/Link` | ✅ Patterns/Link | ✅ | ✅ `linkItem` (object) | Internal (RouterLink) / external (a + noopener) / no-url (span). Backed by linkUtils.isExternalUrl(). SUG-155. |
@@ -90,9 +94,10 @@ exactly (duotone logic is identical); all others are thin `<Link to>` shims.
 | CodeBlock | ✅ `packages/ds/CodeBlock/` | ✅ `web/design-system/codeblock/` | ✅ Components/CodeBlock | ✅ | ✅ `code` inline PT decorator | |
 | FilterBar | ✅ `packages/ds/FilterBar/` | ✅ `web/design-system/FilterBar/` (pure mirror) | ✅ Components/FilterBar | ✅ | — | Web adapter is a pure API mirror of DS primitive — no web-specific logic. Barrel exports web adapter. SUG-155: pending-migration note resolved. |
 | Media | ✅ `packages/ds/Media/` | ✅ `web/design-system/media/` | ✅ Components/Media | ✅ | ✅ `heroSection.media[]` | |
-| MediaLabel | ✅ `packages/ds/MediaLabel/` | — (re-exported from `web/design-system/index.js`) | ✅ Components/MediaLabel | ✅ | ✅ `aiImageFields` (`aiGenerated`, `aiTool`), via the web app | Positions a Chip (`variant="badge" tone="inverse" size="fluid"`) over an image, with width tiers and expandable detail. Text comes from the caller. Renamed from AiLabel (ST-183); AiLabel was never registered (SUG-178 gap). |
+| MediaLabel | ✅ `packages/ds/MediaLabel/` | — (re-exported from `web/design-system/index.js`) | no story, see Components/Media (WithLabel) and Components/Card (Thumbnail label) | ✅ | ✅ `aiImageFields` (`aiGenerated`, `aiTool`), via the web app | Positions a Chip (`variant="badge" tone="inverse" size="fluid"`) over an image, with width tiers and expandable detail. Text comes from the caller. Renamed from AiLabel (ST-183); AiLabel was never registered (SUG-178 gap). |
 | ScoreRing | ✅ `packages/ds/ScoreRing/` | ✅ `web/design-system/score-ring/` | ✅ Components/ScoreRing | ✅ | — | SUG-100 |
-| SegmentedControl | ✅ `packages/ds/SegmentedControl/` | ✅ `web/design-system/segmented-control/` | ✅ Patterns/SegmentedControl | ✅ | — | SUG-100 |
+| SegmentedControl | ✅ `packages/ds/SegmentedControl/` | ✅ `web/design-system/segmented-control/` | ✅ Components/SegmentedControl | ✅ | — | SUG-100 |
+| Sidebar | ✅ `packages/ds/Sidebar/` | — (imported from `@sugartown/design-system`) | ✅ Components/Sidebar | ✅ (token-inherited) | — | The side column itself: sticky panel, border, and the mobile disclosure. Holds any content. Not the link list, that is SidebarNav. Used by PageSidebar and PlatformSidebar. SUG-153, #484. |
 | Table | ✅ `packages/ds/Table/` | ✅ `web/design-system/table/` | ✅ Components/Table | ✅ accent + subdued, light + dark | ✅ `tableBlock` | SUG-119 shipped — tone prop (accent/subdued), caption surface, props-driven API. DataTable is deprecated shim; RoadmapTable composes Table. |
 | Swatch | ✅ `packages/ds/Swatch/` | ✅ `web/design-system/swatch/` | ✅ Components/Swatch | ✅ verified | — | Square color dot + mono label. Generic `color`/`label`/`size` API. `null` color = outlined square. Callers own priority→color mapping. Renamed from PriorityChip (SUG-119). Dark mode story added SUG-155. |
 | ~~StatGrid~~ | Deleted (SUG-120) | Deleted (SUG-120) | — | — | ~~`statTileSection`~~ → `cardSection` | DS primitive + web adapter both deleted. Superseded by Grid. Schema renamed to `cardSection` in SUG-151; PageSections renderer uses Grid directly. |
@@ -108,11 +113,10 @@ coupled to React Router / web data patterns that has no portable use case outsid
 | Component | Web Adapter | Storybook | Dark mode | Notes |
 |-----------|-------------|-----------|-----------|-------|
 | Grid | ✅ `web/design-system/grid/` | ✅ Components/Layout/Grid | ✅ | CSS grid layout utility. Layout concern, not a DS primitive. SUG-120: `accentColor` (brand/ink) + `tabletColumns` responsive breakpoint added; composition stories added. |
-| SectionLabel | ✅ `web/design-system/section-label/` | ✅ Components/SectionLabel | ✅ | Typography-only label row. Minimal; no value in porting. |
-| Sidebar | ✅ `web/design-system/components/Sidebar/` | ✅ Components/Sidebar | ✅ (token-inherited) | Fixed-width sidebar panel. Used in PlatformLayout. No DS primitive — tightly coupled to web layout. SUG-153. |
-| SidebarNav | ✅ `web/design-system/components/SidebarNav/` | ✅ Patterns/SidebarNav | ✅ (token-inherited) | Vertical nav list with active-state scroll-spy. Used in platform sidebar. SUG-112. |
+| SectionLabel | ✅ re-exported from `packages/ds/SectionLabel/` | ✅ Components/SectionLabel | ✅ | Lives in the DS package, not only on the web. Variants and rules: its contract, listed above. |
+| SidebarNav | ✅ `web/design-system/sidebar-nav/` | ✅ Components/SidebarNav | ✅ (token-inherited) | The list of links to sections of a page or to other pages, with the current one marked. Goes inside Sidebar, or inside Drawer on small screens. Not a layout. Used by PageSidebar and PlatformSidebar. SUG-112, #484. |
 | IconButton | ✅ `web/design-system/components/IconButton/` | ✅ Components/IconButton | ✅ (token-inherited) | Icon-only button wrapper. Canonical live instance: `ThemeToggle.jsx` (sun/moon toggle). ThemeToggle is a thin consumer — not a separate registry entry. |
-| ~~Tile~~ | ~~`web/design-system/tile/`~~ @deprecated | ~~Components/Tile~~ | ⚠️ deprecated | @deprecated — use Card + Metric/Meter. `console.warn` on import. SUG-151 retained: 8 active call-sites use `href`/`bar`/`loading`/`titleSize` not covered by StatCard. Full migration to Card+Metric is a follow-on epic. |
+| ~~Tile~~ | Deleted (#476) | — | — | Superseded by StatTile; its bar moved to Meter `segments`. |
 | ~~TwoColumnLayout~~ | Deleted (SUG-151) | — | — | Deleted. Zero active call-sites. Superseded by `Columns count={2}`. |
 | ~~Flex~~ | — | — | — | Was synonym for Stack with `direction="horizontal"`. Use Stack `direction` prop directly. |
 | ~~DataTable~~ | Deleted (SUG-155) | — | — | Was a deprecated shim over `<Table>`. Directory deleted, barrel export removed, zero callers. Use `<Table>` directly. |
@@ -128,19 +132,20 @@ These components own layout and data-binding logic. They consume DS primitives a
 
 | Component | File | Storybook | Sanity data source | Notes |
 |-----------|------|-----------|-------------------|-------|
-| ContentCard | `web/components/ContentCard.jsx` | ✅ Patterns/ContentCard | article, caseStudy, node archive queries | Thin data adapter over web Card. Binding-only — no container CSS. |
+| ContentCard | `web/components/ContentCard.jsx` | ✅ Patterns/ContentCard | None directly: takes a card model from `web/lib/cardModel.jsx` (`fromContentItem`, `fromBuilderItem`) | The one card pattern. Fills Card's slots with status, image, chips, body, category, date and citations. A new content source gets a new adapter, not a new card. #472. |
 | ContentList | `web/components/ContentList.jsx` | ✅ Patterns/ContentList | article / caseStudy / node listing queries | Vertical list layout of ContentCard items. Used in TaxonomyDetailPage related-content section. |
 | ContentNav | `web/components/ContentNav.jsx` | ✅ Patterns/ContentNav | Adjacent-item Sanity query | App composite — fetches prev/next items. Story uses plain-`<a>` inline demo. |
 | PageHeader | `web/design-system/components/PageHeader/` | ✅ Patterns/PageHeader | No Sanity data — pure DS pattern | Full-width identity band for archive, entity, taxonomy pages. ReactNode slots: breadcrumb, media, metadataCard, actions. Tint via color-mix at 10%. Web adapter only. SUG-157. |
 | MetadataCard | `web/components/MetadataCard.jsx` | ✅ Patterns/MetadataCard | All detail page queries | Canonical metadata surface — never re-implement inline. Composes Card frame via `<aside className={styles.metadataCard}>`. |
-| StatCard | `web/components/StatCard.jsx` | ✅ Patterns/StatCard | `cardSection` in `sections[]` | Replaces Tile in stat grids. Card + metric/value/sub/body layout. SUG-150. |
+| StatTileSection | `web/components/StatTileSection.jsx` | ✅ Patterns/StatTileSection | `cardSection` in `sections[]` | SectionLabel over a hairline Grid of StatTiles, with an optional footer. Also draws the recently-shipped and design-system-stats trust reports. #476. |
+| ~~StatCard~~ | Deleted (#476) | — | `cardSection` in `sections[]` | Superseded by StatTile and StatTileSection. |
 | RichText | `web/components/RichText.jsx` | ✅ Patterns/RichText | Any `content` PortableText field | Canonical prose renderer. H2–H4, blockquote, bold, italic, inline code, links, lists. No image/table/citation — those are section-level. Replaces ContentBlock. `defaultRichTextComponents` exported for extension. SUG-151. |
 | Form | `web/components/Form.jsx` | ✅ Patterns/Form | — | Generic form pattern. Renders `Field[]` from schema. Netlify `action` or `onSubmit` callback. SUG-150. |
-| CardBuilderSection | `web/components/CardBuilderSection.jsx` | ✅ Patterns/CardBuilderSection | `cardBuilderSection` in `sections[]` | |
+| CardBuilderSection | `web/components/CardBuilderSection.jsx` | ✅ Patterns/CardBuilderSection | `cardBuilderSection` in `sections[]` | Heading and layout only. Grid and list cards are ContentCard; tile layout is StatTile. #472. |
 | RecentContentSection | `web/components/RecentContentSection.jsx` | ⚠️ no story | Sanity fetch via `useSanityDoc` | Mock infrastructure in `.storybook/stories/` |
 | Drawer | `web/components/Drawer.jsx` | ✅ Components/Drawer | — | Full-height overlay drawer. Used for mobile nav. SUG-167 (rewritten). |
 | DrawerNav | `web/components/DrawerNav.jsx` | ✅ Patterns/DrawerNav | `navigation` document | Drawer-scoped nav list. Consumes Drawer. |
-| ContentsStrip | `web/components/ContentsStrip.jsx` | ✅ Patterns/ContentsStrip | Derived from page `sections[]` headings | In-page table of contents strip. Used above detail page body on mobile. Its trigger is a DS Chip (ST-228). |
+| ContentsStrip | `web/components/ContentsStrip.jsx` | no story, see Patterns/PageSidebar (Mobile) | Derived from page `sections[]` headings | In-page table of contents strip. Used above detail page body on mobile. Its trigger is a DS Chip (ST-228). |
 | ConsentBanner | `web/components/ConsentBanner.jsx` | ✅ Regions/ConsentBanner | — (localStorage `st-consent`, via `lib/consent.js`) | Fixed-bottom analytics consent bar. Composes DS Callout banner (`role="region"`), ButtonGroup, Button. Reopened by Footer "Cookie settings". SUG-202. |
 | AlphaFilter | `web/components/AlphaFilter.jsx` | ✅ Patterns/AlphaFilter | — | A–Z letter bucket filter. Used in TaxonomyArchivePage (tools). |
 | FilterStrip | `web/components/FilterStrip.jsx` | ✅ Patterns/FilterStrip | — | Horizontal strip of active filter chips with clear controls. Composes FilterBar. |
@@ -150,10 +155,9 @@ These components own layout and data-binding logic. They consume DS primitives a
 | TrustReportSection | `web/components/TrustReportSection.jsx` | ✅ Patterns/TrustReportSection | `stats.json` (CI-generated) | Full trust metrics section: CWV, Lighthouse, uptime. Composes CwvSnapshot + ScoreRing. SUG-100. |
 | ~~VersionBadge~~ | `web/components/VersionBadge.jsx` | retired #414 | — | Replaced by DS `Chip variant="badge"` plus `releaseKindChipProps()` in `lib/releaseKindChip.js`. |
 | GlossaryTermAnnotation | `web/components/GlossaryTermAnnotation.jsx` | ✅ Patterns/GlossaryTermAnnotation | `glossaryTerm` documents | Inline PT mark renderer — underlines glossary terms and renders definition tooltip. |
-| PreviewBanner | `web/components/PreviewBanner.jsx` | ✅ Patterns/PreviewBanner | — | Dev-only banner shown when draft preview mode is active. |
-| SeoHead | `web/components/SeoHead.jsx` | ✅ Patterns/SeoHead | `seo` field on all document types | Injects `<title>`, meta description, og tags. Used by all page templates. |
+| PreviewBanner | `web/components/PreviewBanner.jsx` | ✅ Regions/PreviewBanner | — | Dev-only banner shown when draft preview mode is active. |
+| SeoHead | `web/components/SeoHead.jsx` | no story, draws nothing; checked by `tests/smoke/seo-head.spec.ts` | `seo` field on all document types | Injects `<title>`, meta description, og tags. Used by all page templates. |
 | NodesExample | `web/components/NodesExample.jsx` | ⚠️ no story | `node` documents | Interactive knowledge graph force-graph visualisation. Used on KnowledgeGraphArchivePage. |
-| LetterSectionHeader | `web/components/LetterSectionHeader.jsx` | ✅ Patterns/LetterSectionHeader | — | A–Z divider header used between alpha-bucket sections in TaxonomyArchivePage. |
 | ImageLightbox | `web/components/ImageLightbox.jsx` | ✅ Patterns/ImageLightbox | image galleries | |
 | PageSidebar | `web/components/PageSidebar.jsx` | ✅ Patterns/PageSidebar | TOC / related / series / AI disclosure | |
 | Pagination | `web/components/Pagination.jsx` | ✅ Patterns/Pagination | archive page query results | |
@@ -166,16 +170,16 @@ These components own layout and data-binding logic. They consume DS primitives a
 ## Inline renderers (PageSections.jsx)
 
 These section types are rendered inside `PageSections.jsx` via a `switch (_type)` block.
-Each now has a standalone Storybook story added in SUG-98.
+The Storybook column names the entry that shows each one.
 
-| Schema type | Renderer location | Standalone story |
+| Schema type | Renderer location | Storybook |
 |-------------|------------------|------------------|
-| `heroSection` | `Hero.jsx` | ✅ Layout/Hero |
-| `textSection` | `PageSections.jsx` → `RichText` | ✅ Patterns/TextSection |
-| `mermaidSection` | `PageSections.jsx` inline | ✅ Patterns/MermaidSection |
-| `imageGallery` | `PageSections.jsx` inline | ✅ Patterns/ImageGallery |
-| `citedBlock` | `PageSections.jsx` inline | ✅ Patterns/CitedBlock |
-| `cardSection` (was `statTileSection`) | `PageSections.jsx` inline | ✅ via Patterns/PageSections |
+| `heroSection` | `Hero.jsx` | ✅ Regions/Hero |
+| `textSection` | `PageSections.jsx` → `RichText` | ✅ Patterns/PageSections (Text Section) |
+| `mermaidSection` | `PageSections.jsx` inline | ✅ Patterns/PageSections (Mermaid Section) |
+| `imageGallery` | `PageSections.jsx` inline | ✅ Patterns/PageSections (Image Gallery Section) |
+| `citedBlock` | `PageSections.jsx` inline | ✅ Patterns/PageSections (Cited Block Section) |
+| `cardSection` (was `statTileSection`) | `StatTileSection.jsx` | ✅ via Patterns/StatTileSection |
 | `accordionSection` | `PageSections.jsx` → `Accordion` | ✅ via Components/Accordion |
 | `calloutSection` | `PageSections.jsx` → `Callout` | ✅ via Components/Callout |
 | `cardBuilderSection` | `CardBuilderSection.jsx` | ✅ Patterns/CardBuilderSection |
@@ -189,7 +193,7 @@ Each now has a standalone Storybook story added in SUG-98.
 |-----------|------|-----------|-------------------|
 | Header | `web/components/Header.jsx` | ✅ Layout/Header | `navigation` document |
 | Footer | `web/components/Footer.jsx` | ✅ Layout/Footer | `siteSettings` document |
-| Hero | `web/components/Hero.jsx` | ✅ Layout/Hero | `heroSection` in `sections[]` |
+| Hero | `web/components/Hero.jsx` | ✅ Regions/Hero | `heroSection` in `sections[]` |
 | MobileNav | `web/components/MobileNav.jsx` | ⚠️ no story | `navigation` document |
 | PageSections | `web/components/PageSections.jsx` | ✅ Layout/PageSections | All `sections[]` types |
 | Preheader | `web/components/Preheader.jsx` | ✅ Layout/Preheader | category / tag / status metadata |
@@ -209,7 +213,7 @@ Storybook category: `Pages/`. Zero-config — created implicitly by `title: 'Pag
 | TaxonomyDetailPage | `web/pages/TaxonomyDetailPage.jsx` | ✅ Pages/TaxonomyDetailPage | TagDetail, CategoryDetail | Detail header with optional accent bar + ContentCard listing. SUG-156. |
 | ContentDetailPage | `web/pages/ArticlePage.jsx` · `NodePage.jsx` · `CaseStudyPage.jsx` | ✅ Pages/ContentDetailPage | ArticleShell, NodeShell, CaseStudyShell | Two-column shell: MetadataCard sidebar + PortableText body. `data-has-margin` triggers grid via `pages.module.css .detailPage`. SUG-156. |
 | EntityDetailPage | `web/pages/PersonProfilePage.jsx` · `ToolDetailPage.jsx` · `ProjectDetailPage.jsx` | ✅ Pages/EntityDetailPage | PersonFolio, ToolFolio, ProjectFolio | Folio anatomy (thumbnail/avatar + identity block) + related-content Grid sections. Shared `.entityFolio` / `.narrativeHeading` / `.entityDescription` classes from `pages.module.css`. SUG-156. |
-| GlossaryArchivePage | `web/pages/GlossaryArchivePage.jsx` | ✅ Pages/GlossaryArchivePage | GlossaryArchive | A–Z glossary listing with LetterSectionHeader dividers and AlphaFilter. |
+| GlossaryArchivePage | `web/pages/GlossaryArchivePage.jsx` | ✅ Pages/GlossaryArchivePage | GlossaryArchive | A–Z glossary listing with a SectionLabel `variant="index"` heading per letter, and AlphaFilter. |
 | GlossaryTermDetailPage | `web/pages/GlossaryTermDetailPage.jsx` | ✅ Pages/GlossaryTermDetailPage | GlossaryTermDetail | Term definition detail: folio + PortableText body + related terms. |
 
 ---

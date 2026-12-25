@@ -1,0 +1,28 @@
+/* Shared divider lines (#482).
+ *
+ *   web app:  composes: dottedRule from '@sugartown/design-system/styles/rules.module.css';
+ *   DS:       composes: dottedRule from '../../styles/rules.module.css';
+ *
+ * After editing this file, restart the web dev server (same cache as type.module.css).
+ */
+
+/* Dotted line along the bottom of a row. Native 1px `dotted` renders as invisible sub-pixel
+   dots on hi-DPI, so this paints 2px square dots every 6px. Hide `::after` on the last row. */
+.dottedRule {
+  position: relative;
+}
+
+.dottedRule::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--st-color-rule-accent) 0 2px,
+    transparent 2px 6px
+  );
+  background-repeat: repeat-x;
+}

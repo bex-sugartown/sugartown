@@ -42,14 +42,17 @@ Run this audit **before writing any JSX or CSS** when any of these is true:
 For the last two the answer is usually a prop on the primitive. Write the candidate table in the commit message, one row per candidate. (#398: five hand-built status badges sat beside `Chip variant="badge"`; #414: three components only rendered Chip.)
 
 1. **Name the candidate existing components.** List every DS or app-level component that could plausibly render this content — Card, Callout, StatTile, MetadataCard, blockquote, etc. If the content is prose/text, explicitly check Callout and blockquote before inventing a new container.
-2. **State why each candidate doesn't fit** (or why it does). One sentence per candidate. If a candidate covers 80%+ of the use case, extend it via props — do not fork.
-3. **If no existing component fits**, stop — this triggers the Phase 0 hard-stop (`CLAUDE.md` §Phase 0 visual spec gate). Produce the vspec there; don't restate that process here.
+2. **State why each candidate doesn't fit** (or why it does). One sentence per candidate. If a candidate covers 80%+ of the use case, extend it — do not fork: a prop for a look, a slot for content, or a source adapter (a function that maps the new data onto the pattern's model) for a new data source.
+3. **State the layer, the slots and the name.** Layer: a primitive owns look and holds no content knowledge; a pattern fills a primitive's slots; an adapter maps data and draws nothing. Slots: name each and what fills it. Name: what it does, never a content type or a layout. (#472: Card, a primitive, had `status`, `tools` and `kpiLink`; BuilderCard was a second pattern where an adapter was enough.)
+4. **If no existing component fits**, stop — this triggers the Phase 0 hard-stop (`CLAUDE.md` §Phase 0 visual spec gate). Produce the vspec there; don't restate that process here.
 
 **The gate is not optional for "small" blocks.** A coloured callout container, a stat grid wrapper, a challenge summary card all require the audit. Novelty of the visual format decides whether it fires, not size.
 
 **Variant-first rule (hard stop):** A visual variation of an existing DS primitive is ALWAYS a prop on that primitive — never a new component. "Same component, different header color" is `tone="subdued"`, not `<RoadmapTable>`. "Same component, different label position" is `captionSide="bottom"`, not `<LabeledTable>`. If you find yourself writing a new component that renders an `<table>` (or any other primitive's root element), stop. Define the prop on the DS primitive, then compose from it. A component that wraps or reimplements a primitive without extending it is a fork.
 
-**A wrapper that only renders one primitive with fixed props is a fork too.** It needs no component file and no story: the call site passes the props, and the case is a row in the primitive's `Snapshot`. A wrapper stays only for logic the primitive cannot show (gating, data shaping). Test and story rule: `.claude/rules/storybook.md` §The variant test.
+**A wrapper that only renders one primitive with fixed props is a fork too.** It needs no component file and no story: the call site passes the props, and the case is a row in the primitive's `Snapshot`. A wrapper stays only for logic the primitive does not have (gating, data shaping), with the three-line file header and no story of its own. Test, header and story rule: `.claude/rules/storybook.md` §The variant test.
+
+**When you remove a component, search the page stylesheets for leftover copies of its look** (`git grep` its class names and its main declaration in `apps/web/src/**/*.css`), and delete the ones nothing reads. (#482: an unused copy of LetterSectionHeader sat in `TaxonomyArchivePage.module.css`.)
 
 Example audit (correct):
 ```
@@ -66,7 +69,7 @@ Vspec: not required — extending existing component.
 **Before the first edit, run `pnpm ds:usage <Component>` and write the whole target API in the issue.** One list holds every prop, variant or default that is added, renamed or removed. (Chip's API changed six times in five days: #398, #399, #415, #361, #425, #424, each fixing the call sites of the one before.)
 
 1. Run `pnpm ds:usage <Component>` and paste the render-site count and prop table into the issue.
-2. Write the target API: the props and variants after the change, each removal and rename on the same list. A change that alters what a visitor sees also needs the Phase 0 vspec (`CLAUDE.md` §Phase 0 visual spec gate).
+2. Write the target API: the props and variants after the change, each removal and rename on the same list. When features move from a primitive into a pattern, also set the pattern's prop ceiling: fewer than the primitive had (#472: Card 31 to 12, ContentCard 3). A change that alters what a visitor sees also needs the Phase 0 vspec (`CLAUDE.md` §Phase 0 visual spec gate).
 3. Make an illegal combination a type error, not a sentence in a doc (#361: a status badge given `href` fails `tsc`).
 4. Change every call site in the same PR. The PR body lists before and after computed styles for each distinct call site: one per variant, size and surface the component appears in (#415 measured 41 chips across the Chip and Card stories, in both themes).
 5. If a second API change turns up midway, stop, amend the list in the issue, then continue. Do not ship it as a follow-up commit.

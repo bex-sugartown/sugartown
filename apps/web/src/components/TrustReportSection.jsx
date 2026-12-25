@@ -3,9 +3,9 @@ import { useSanityDoc, useSanityList } from '../lib/useSanityDoc'
 import { latestArticleQuery, latestNodeQuery, releaseNoteSlugsQuery } from '../lib/queries'
 import { getCanonicalPath } from '../lib/routes'
 import { useReleaseNoteHref } from '../lib/useReleaseNoteHref'
-import { Grid, Chip } from '../design-system'
+import { Chip, Meter } from '../design-system'
 import stats from '../generated/stats.json'
-import { formatMeasuredDate } from '../lib/stats'
+import { formatMeasuredDate, tokenSegments } from '../lib/stats'
 import { formatDate } from '../lib/formatDate'
 
 // #309: the kicker states when Lighthouse ran, not when the build ran. ST-347: the figures
@@ -15,9 +15,9 @@ function buildKicker() {
   return measured ? `Lab · measured ${measured}` : 'Lab'
 }
 import { TRUST_LINKS } from '../lib/routes'
-import Tile from '../design-system/components/tile/Tile'
 import { Table, TableWrap, SectionLabel } from '@sugartown/design-system'
 import CwvSnapshot from './CwvSnapshot'
+import StatTileSection from './StatTileSection'
 import { releaseKindChipProps } from '../lib/releaseKindChip'
 import styles from './TrustReportSection.module.css'
 
@@ -102,102 +102,105 @@ function formatTileDate(iso) {
   return formatDate(iso, { year: 'numeric', month: 'short', day: 'numeric' }, 'en-US')
 }
 
-function RecentlyShippedReport() {
-  const { data: latestArticle, loading: articleLoading } = useSanityDoc(latestArticleQuery)
-  const { data: latestNode, loading: nodeLoading } = useSanityDoc(latestNodeQuery)
+const latestDocTile = (label, docType, { data, loading }) => ({
+  key: docType,
+  label,
+  labelColor: 'brand',
+  valueSize: 'lg',
+  loading,
+  value: data?.title,
+  foot: [data?.category?.title, formatTileDate(data?.publishedAt)].filter(Boolean).join(' · '),
+  href: data ? getCanonicalPath({ docType, slug: data.slug }) : undefined,
+})
+
+function RecentlyShippedReport({ label, className }) {
+  const article = useSanityDoc(latestArticleQuery)
+  const node = useSanityDoc(latestNodeQuery)
   const release = stats.release?.current
   const releaseHref = useReleaseNoteHref(release?.version)
 
   return (
-    <div className={styles.reportWrap}>
-      <Grid spacing="0" accentTop accentColor="ink" columns={3}>
-        <Tile
-          label="Release"
-          title={release ? `v${release.version}` : '—'}
-          body={release?.descriptor}
-          meta={release ? `${release.date} · ${release.issueId ?? 'changelog'}` : null}
-          href={releaseHref}
-          labelColor="brand"
-          titleSize="lg"
-        />
-        <Tile
-          label="Article"
-          title={latestArticle?.title}
-          meta={[latestArticle?.category?.title, formatTileDate(latestArticle?.publishedAt)].filter(Boolean).join(' · ')}
-          href={latestArticle ? getCanonicalPath({ docType: 'article', slug: latestArticle.slug }) : null}
-          loading={articleLoading}
-          labelColor="brand"
-          titleSize="lg"
-        />
-        <Tile
-          label="Node"
-          title={latestNode?.title}
-          meta={[latestNode?.category?.title, formatTileDate(latestNode?.publishedAt)].filter(Boolean).join(' · ')}
-          href={latestNode ? getCanonicalPath({ docType: 'node', slug: latestNode.slug }) : null}
-          loading={nodeLoading}
-          labelColor="brand"
-          titleSize="lg"
-        />
-      </Grid>
-    </div>
+    <StatTileSection
+      {...label}
+      className={className}
+      columns={3}
+      tiles={[
+        {
+          key: 'release',
+          label: 'Release',
+          labelColor: 'brand',
+          valueSize: 'lg',
+          value: release ? `v${release.version}` : '—',
+          body: release?.descriptor,
+          clampBody: true,
+          foot: release ? `${release.date} · ${release.issueId ?? 'changelog'}` : undefined,
+          href: releaseHref,
+        },
+        latestDocTile('Article', 'article', article),
+        latestDocTile('Node', 'node', node),
+      ]}
+    />
   )
 }
 
 // ── Design System Stats Report ──────────────────────────────────────────────
 
-function DesignSystemStatsReport() {
+function DesignSystemStatsReport({ label, className }) {
   const { ds } = stats
-
-  const tokenSegments = ds?.tokens?.primitives != null
-    ? [
-        { label: 'Primitive', value: ds.tokens.primitives, color: 'var(--st-color-accent)' },
-        { label: 'Semantic',  value: ds.tokens.semantic ?? 0, color: 'var(--st-color-seafoam)' },
-        { label: 'Component', value: ds.tokens.component,  color: 'var(--st-color-violet)' },
-      ]
-    : []
-
-  const dsComponents          = ds?.dsComponents ?? 0
-  const webAdapters           = ds?.webAdapters ?? 0
-  const dsWithStories         = ds?.dsComponentsWithStories ?? 0
-  const coveragePct           = dsComponents > 0 ? Math.round((dsWithStories / dsComponents) * 100) : 0
+  const segments        = tokenSegments(ds)
+  const dsComponents    = ds?.dsComponents ?? 0
+  const webAdapters     = ds?.webAdapters ?? 0
+  const dsWithStories   = ds?.dsComponentsWithStories ?? 0
+  const coveragePct     = dsComponents > 0 ? Math.round((dsWithStories / dsComponents) * 100) : null
   const tokenCompliance = ds?.tokenCompliance ?? null
+  const percent = (value) => ({ value: value ?? '—', unit: value != null ? '%' : undefined })
 
   return (
-    <div className={styles.reportWrap}>
-      <div className={styles.tileGrid}>
-        <Tile
-          label="Design tokens"
-          value={ds?.tokens?.total ?? '—'}
-          bar={tokenSegments.length ? { segments: tokenSegments, total: ds.tokens.total } : undefined}
-          legend
-        />
-        <Tile
-          label="Components"
-          value={dsComponents || '—'}
-          sub={webAdapters > 0 ? `+ ${webAdapters} web adapters` : undefined}
-        />
-        <Tile
-          label="Story coverage"
-          value={coveragePct || '—'}
-          unit="%"
-          sub={dsComponents > 0 ? `${dsWithStories} of ${dsComponents} DS components` : undefined}
-        />
-        <Tile
-          label="Token compliance"
-          value={tokenCompliance != null ? tokenCompliance : '—'}
-          unit="%"
-          sub="CSS var refs using --st-* tokens"
-        />
-      </div>
-      <div className={styles.reportFooter}>
-        <a href={TRUST_LINKS.storybook} target="_blank" rel="noopener noreferrer" className={styles.footerLink}>
-          Storybook
-        </a>
-        <a href={TRUST_LINKS.changelog} target="_blank" rel="noopener noreferrer" className={styles.footerLink}>
-          Changelog
-        </a>
-      </div>
-    </div>
+    <StatTileSection
+      {...label}
+      className={className}
+      accentColor="brand"
+      tiles={[
+        {
+          key: 'tokens',
+          label: 'Design tokens',
+          valueSize: 'display',
+          value: ds?.tokens?.total ?? '—',
+          bar: segments && <Meter label="Tokens by layer" segments={segments} />,
+        },
+        {
+          key: 'components',
+          label: 'Components',
+          valueSize: 'display',
+          value: dsComponents || '—',
+          sub: webAdapters > 0 ? `+ ${webAdapters} web adapters` : undefined,
+        },
+        {
+          key: 'coverage',
+          label: 'Story coverage',
+          valueSize: 'display',
+          ...percent(coveragePct),
+          sub: dsComponents > 0 ? `${dsWithStories} of ${dsComponents} DS components` : undefined,
+        },
+        {
+          key: 'compliance',
+          label: 'Token compliance',
+          valueSize: 'display',
+          ...percent(tokenCompliance),
+          sub: 'CSS var refs using --st-* tokens',
+        },
+      ]}
+      footer={
+        <div className={styles.reportFooter}>
+          <a href={TRUST_LINKS.storybook} target="_blank" rel="noopener noreferrer" className={styles.footerLink}>
+            Storybook
+          </a>
+          <a href={TRUST_LINKS.changelog} target="_blank" rel="noopener noreferrer" className={styles.footerLink}>
+            Changelog
+          </a>
+        </div>
+      }
+    />
   )
 }
 
@@ -209,13 +212,21 @@ const REPORT_LABELS = {
   'cwv-snapshot':        'CWV Performance',
 }
 
-function ReportBlock({ reportKey, section }) {
-  if (reportKey === 'recent-releases')     return <RecentReleasesReport />
-  if (reportKey === 'mini-releases')       return <MiniReleasesReport />
-  if (reportKey === 'recently-shipped')    return <RecentlyShippedReport />
-  if (reportKey === 'design-system-stats') return <DesignSystemStatsReport />
-  if (reportKey === 'cwv-snapshot')        return <CwvSnapshot section={section} />
-  return null
+// One report under its label. `label` holds SectionLabel props; without it the report draws no label.
+function ReportBlock({ reportKey, section, label, className }) {
+  if (reportKey === 'recently-shipped')    return <RecentlyShippedReport label={label} className={className} />
+  if (reportKey === 'design-system-stats') return <DesignSystemStatsReport label={label} className={className} />
+
+  let body = null
+  if (reportKey === 'recent-releases') body = <RecentReleasesReport />
+  if (reportKey === 'mini-releases')   body = <MiniReleasesReport />
+  if (reportKey === 'cwv-snapshot')    body = <CwvSnapshot section={section} />
+  return (
+    <div className={className}>
+      {label && <SectionLabel {...label} />}
+      {body}
+    </div>
+  )
 }
 
 // ── TrustReportSection ──────────────────────────────────────────────────────
@@ -235,41 +246,33 @@ export default function TrustReportSection({ section }) {
 
   if (reportList.length === 0) return null
 
-  const cwvKicker = buildKicker()
+  const kickerFor = (key) => (key === 'cwv-snapshot' ? buildKicker() : undefined)
 
-  // Single report — original layout
+  // Single report: a SectionLabel for these three, the plain h2 for the others.
   if (reportList.length === 1) {
     const key = reportList[0]
-    // recently-shipped and mini-releases use SectionLabel (ledger style, no number)
-    // cwv-snapshot always uses SectionLabel with a kicker
-    // other variants use the plain h2 sectionHeading
     const useSectionLabel = key === 'recently-shipped' || key === 'mini-releases' || key === 'cwv-snapshot'
+    const label = useSectionLabel ? { name: heading || REPORT_LABELS[key], kicker: kickerFor(key) } : undefined
     return (
       <div id={_sectionId} className={styles.root}>
-        {useSectionLabel
-          ? <SectionLabel name={heading || REPORT_LABELS[key]} kicker={key === 'cwv-snapshot' ? cwvKicker : undefined} />
-          : sectionHeading
-        }
-        <ReportBlock reportKey={key} section={section} />
+        {!useSectionLabel && sectionHeading}
+        <ReportBlock reportKey={key} section={section} label={label} />
       </div>
     )
   }
 
-  // Multiple reports — render each with a SectionLabel above
+  // Multiple reports: each under its own numbered SectionLabel.
   return (
     <div id={_sectionId} className={`${styles.root} ${styles.multiReportRoot}`}>
       {sectionHeading}
       {reportList.map((key, idx) => (
-        <div key={key} className={styles.multiReportBlock}>
-          <SectionLabel
-            number={`0${idx + 1}`}
-            name={REPORT_LABELS[key] ?? key}
-            kicker={key === 'cwv-snapshot' ? cwvKicker : undefined}
-          />
-          <div className={styles.reportWrap}>
-            <ReportBlock reportKey={key} section={section} />
-          </div>
-        </div>
+        <ReportBlock
+          key={key}
+          reportKey={key}
+          section={section}
+          className={styles.multiReportBlock}
+          label={{ number: `0${idx + 1}`, name: REPORT_LABELS[key] ?? key, kicker: kickerFor(key) }}
+        />
       ))}
     </div>
   )

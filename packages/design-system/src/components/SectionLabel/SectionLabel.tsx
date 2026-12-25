@@ -3,8 +3,16 @@ import styles from './SectionLabel.module.css';
 
 export type SectionLabelLevel = 'h2' | 'h3' | 'h4';
 
-export interface SectionLabelProps {
-  /** Section number, e.g. "§ 03". */
+interface SectionLabelBase {
+  /** Heading level for the title element (or name, when title is absent). Default: 'h2'. */
+  level?: SectionLabelLevel;
+  className?: string;
+}
+
+interface SectionLabelFolio extends SectionLabelBase {
+  /** `folio` is the three-zone row; `index` is one large letter with a line beside it. */
+  variant?: 'folio';
+  /** Section number, such as "§ 03". */
   number?: React.ReactNode;
   /** Decorative label — becomes the heading when title is absent. */
   name?: React.ReactNode;
@@ -12,22 +20,32 @@ export interface SectionLabelProps {
   title?: React.ReactNode;
   /** Right-aligned mono kicker text. */
   kicker?: React.ReactNode;
-  /** Heading level for the title element (or name, when title is absent). Default: 'h2'. */
-  level?: SectionLabelLevel;
-  className?: string;
 }
 
+interface SectionLabelIndex extends SectionLabelBase {
+  variant: 'index';
+  title: React.ReactNode;
+  number?: never;
+  name?: never;
+  kicker?: never;
+}
+
+export type SectionLabelProps = SectionLabelFolio | SectionLabelIndex;
+
 /**
- * SectionLabel — three-zone folio row over a 1px ink baseline.
+ * SectionLabel — the heading row that names a section and separates it with a line.
  *
- * Layout: §NN · name (mono left) | Cormorant title (centre) | mono kicker (right)
- * Props: number, name, title, kicker (all optional — render only if provided)
- * level: 'h2' | 'h3' | 'h4' — heading level for the title element (default 'h2')
+ * folio: §NN · name (mono left) | Cormorant title (centre) | mono kicker (right), over a 1px line
+ * index: the title as a large pink heading, with a 2px line filling the row (A to Z lists)
+ * Contract: SectionLabel.contract.md
  */
-export function SectionLabel({ number, name, title, kicker, level = 'h2', className }: SectionLabelProps) {
+export function SectionLabel({ variant = 'folio', number, name, title, kicker, level = 'h2', className }: SectionLabelProps) {
   // When title is present it is the semantic heading; name is a decorative label.
   // When only name is present, name is the heading (at the given level).
   const TitleEl = level;
+  if (variant === 'index') {
+    return <TitleEl className={[styles.index, className].filter(Boolean).join(' ')}>{title}</TitleEl>;
+  }
   const NameEl = title ? 'span' : level;
   return (
     <div className={[styles.root, className].filter(Boolean).join(' ')}>

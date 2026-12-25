@@ -11,7 +11,6 @@ import React, { useState } from 'react'
 import { MemoryRouter, Link } from 'react-router-dom'
 import { Breadcrumb, PageHeader, Chip, SectionLabel } from '../design-system'
 import AlphaFilter from './AlphaFilter'
-import LetterSectionHeader from './LetterSectionHeader'
 import styles from '../pages/GlossaryPage.module.css'
 
 import { snapshotStory } from '@sugartown/storybook-docs'
@@ -91,7 +90,7 @@ function ArchiveShell({ filterLetter: initialLetter = null }) {
 
       {visibleLetters.map((letter) => (
         <div key={letter} className={styles.letterGroup}>
-          <LetterSectionHeader letter={letter} />
+          <SectionLabel variant="index" title={letter} />
           <dl className={styles.termList}>
             {TERMS.filter((t) => t.letter === letter).map((term) => (
               <div key={term.slug}>
