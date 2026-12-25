@@ -10,6 +10,7 @@ export interface FieldProps {
   helperText?: string;
   /** Validation error — shown below helperText if present */
   errorMessage?: string;
+  /** Marks the label with a star and the control as required */
   required?: boolean;
   children: React.ReactNode;
   className?: string;
@@ -27,13 +28,16 @@ export function Field({
   const helperId = helperText ? `${htmlFor}-helper` : undefined;
   const errorId = errorMessage ? `${htmlFor}-error` : undefined;
 
-  const describedBy = [helperId, errorId].filter(Boolean).join(' ') || undefined;
-
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const control = React.Children.only(children) as React.ReactElement<any>;
+  // The child's own description comes first, then Field's help and error.
+  const describedBy =
+    [control.props['aria-describedby'], helperId, errorId].filter(Boolean).join(' ') || undefined;
   const controlWithProps = React.cloneElement(control, {
     'aria-describedby': describedBy,
     hasError: Boolean(errorMessage),
+    // Only when set, so Field never clears a child's own `required`.
+    ...(required && { required: true }),
   });
 
   return (

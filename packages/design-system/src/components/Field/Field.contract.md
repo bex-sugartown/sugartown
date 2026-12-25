@@ -25,13 +25,13 @@ Field is the frame that joins one form control to its label, its help text and i
 | Part | Set by | Result |
 |---|---|---|
 | Label | `label` and `htmlFor` | The control's visible name. `htmlFor` must be the control's `id` |
-| Required mark | `required` | A star after the label, which screen readers skip |
+| Required mark | `required` | A star after the label, and `aria-required` on the control, so screen readers say it too |
 | Help | `helperText` | Text below the control, read out with it |
 | Error | `errorMessage` | Text below that, announced when it appears; the control is marked invalid |
 
-Field passes `aria-describedby` and `hasError` to its child, so set the error here and not on the control. `helperText`, `required` and `className` have no production caller on 2026-12-25.
+Field passes `aria-describedby`, `hasError` and `required` to its child, so set the error and `required` here and not on the control. A description the child already has is kept, and read before the help and the error. `helperText` and `className` have no production caller on 2026-12-25.
 
-`required` changes the label only. It does not mark the control as required (#508).
+`required` does not check the value. The form does that, and sets `errorMessage`.
 
 ## States
 
@@ -47,8 +47,9 @@ Focus and disabled belong to the control.
 |---|---|
 | More than one child, or none | unenforced: React throws an error when it draws the field |
 | `htmlFor` that is not the child's `id` | unenforced: the label is not joined to the control |
-| `aria-describedby` or `hasError` on the child | unenforced: Field replaces both |
-| A child that takes no `hasError` prop, such as a plain `<input>` | unenforced: React warns, the error look is lost, and `aria-invalid` is not set |
+| `hasError` on the child | unenforced: Field replaces it |
+| `required` on the child and not on Field | unenforced: the label has no star |
+| A child that takes no `hasError` prop, such as a plain `<input>` | unenforced: React warns, the error look is lost, and `aria-invalid` is not set. With `required`, it gets the browser's own check and message |
 
 ## Props
 
@@ -59,7 +60,7 @@ Focus and disabled belong to the control.
 | `htmlFor` | `string` | yes |  | Must match the control's id |
 | `helperText` | `string` | no |  | Optional guidance text below the control |
 | `errorMessage` | `string` | no |  | Validation error — shown below helperText if present |
-| `required` | `boolean` | no | `false` |  |
+| `required` | `boolean` | no | `false` | Marks the label with a star and the control as required |
 | `children` | `React.ReactNode` | yes |  |  |
 | `className` | `string` | no |  |  |
 <!-- /generated:props -->

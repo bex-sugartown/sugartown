@@ -11,6 +11,8 @@ export interface InputProps {
   defaultValue?: string;
   placeholder?: string;
   disabled?: boolean;
+  /** Says the control is required (`aria-required`); set by Field. The form checks the value */
+  required?: boolean;
   /** Error state — applies error border colour */
   hasError?: boolean;
   autoComplete?: string;
@@ -28,6 +30,7 @@ export function Input({
   defaultValue,
   placeholder,
   disabled = false,
+  required = false,
   hasError = false,
   autoComplete,
   'aria-describedby': ariaDescribedby,
@@ -44,6 +47,8 @@ export function Input({
       defaultValue={defaultValue}
       placeholder={placeholder}
       disabled={disabled}
+      // Not the native attribute: that makes an empty field `:invalid` and adds the browser's own message (#508).
+      aria-required={required || undefined}
       autoComplete={autoComplete}
       aria-describedby={ariaDescribedby}
       aria-invalid={hasError || undefined}
