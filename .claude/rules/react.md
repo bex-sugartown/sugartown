@@ -2,6 +2,7 @@
 paths:
   - "apps/web/src/**/*.jsx"
   - "apps/web/src/**/*.js"
+  - "apps/web/src/**/*.tsx"
   - "packages/design-system/**/*.tsx"
 ---
 # React, routing and new JSX surfaces

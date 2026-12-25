@@ -1,6 +1,6 @@
 # Contract review checklist
 
-**Run this on a component's contract (`packages/design-system/src/components/<Name>/<Name>.contract.md`) before writing its Guidelines entry (#438), and whenever a contract is written or its component's API changes.** Each row is a question, how to answer it with a command or a file, and what to do when the answer is wrong. Built from the Card, CardListing and CardBuilder audit in #471 (record: `docs/reviews/2026-12-23-contract-audit.md`).
+**Run this on a component's contract (`packages/design-system/src/components/<Name>/<Name>.contract.md`, or `apps/web/src/components/<Name>.contract.md` for an app component) before writing its Guidelines entry (#438), and whenever a contract is written or its component's API changes.** Each row is a question, how to answer it with a command or a file, and what to do when the answer is wrong. Built from the Card, CardListing and CardBuilder audit in #471 (record: `docs/reviews/2026-12-23-contract-audit.md`).
 
 A finding is never fixed in the contract alone. Correct the contract when it misstates the code. When the code itself is wrong, file an issue that goes through the DS change protocol (`.claude/rules/react.md`), and leave the contract describing the code as it is.
 
