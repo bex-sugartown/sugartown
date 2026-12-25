@@ -15,6 +15,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 ### Other
 
 #### Added
+- #514: the Divider line comes in grey as well as pink, each solid or subtle, and the phone menu now uses it, so the menu's lines are slightly darker in the light theme. (menu line contrast in light: 1.07:1 before, 1.20:1 after; article lines measured unchanged in both themes)
 - #503: a type error anywhere in the site's code, `.jsx` files included, now fails the commit and CI; the 378 that existed are fixed and nothing looks or behaves differently. (`pnpm typecheck`: 0 errors; built site compared before and after; `pnpm test:smoke`: 109 passed)
 - #506: Storybook now says what the seven form and loading components no page uses are for, and why Checkbox, Radio and Switch are kept. (`pnpm validate:contracts`: 38 of 38, 0 findings)
 - #438: Storybook now says what each of the 22 other components used on the site is for and not for, read from a contract that a check keeps in step with the code; the eight older contracts were reviewed and corrected. (`pnpm validate:contracts`: 31 of 31, 0 findings)
