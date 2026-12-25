@@ -47,7 +47,7 @@ interface ChipBaseProps {
   lift?: boolean;
   /** Extra class names (for external layout overrides) */
   className?: string;
-  /** Accessible label when the visible text alone is insufficient */
+  /** Accessible label when the visible text alone is insufficient. On a static chip it is drawn as hidden text (#510). */
   'aria-label'?: string;
   /**
    * For a chip that opens a drawer or menu (ST-228). When set, the button reports
@@ -79,6 +79,8 @@ interface ChipInteractionProps {
   tabIndex?: number;
   /** Marks a link chip as the current item in its group (SegmentedControl passes "page", ST-425). Omit for other links. */
   'aria-current'?: 'page';
+  /** Id of the drawer or popover the chip opens. Only meaningful with `onClick` and `aria-expanded` (#510). */
+  'aria-controls'?: string;
 }
 
 /**
@@ -93,19 +95,20 @@ interface ChipBadgeProps extends ChipBaseProps {
   'aria-checked'?: never;
   tabIndex?: never;
   'aria-current'?: never;
+  'aria-controls'?: never;
 }
 
 /**
  * Tag: anything selectable, or a static label.
  * - static: no `href` or `onClick`.
  * - selectable: `href` makes a link, `onClick` makes a toggle button (`isActive` marks it selected).
- * - omitted `variant`: the plain neutral chip; pass `variant="tag"` instead (ST-424).
  */
-interface ChipOtherProps extends ChipBaseProps, ChipInteractionProps {
-  variant?: 'tag';
+interface ChipTagProps extends ChipBaseProps, ChipInteractionProps {
+  /** The chip's job: `badge` is a static status, `tag` a label or anything selectable. Required (#511). */
+  variant: 'tag';
 }
 
-export type ChipProps = ChipBadgeProps | ChipOtherProps;
+export type ChipProps = ChipBadgeProps | ChipTagProps;
 
 export const Chip: React.FC<ChipProps> = ({
   variant,
@@ -128,18 +131,18 @@ export const Chip: React.FC<ChipProps> = ({
   className,
   'aria-label': ariaLabel,
   'aria-expanded': ariaExpanded,
+  'aria-controls': ariaControls,
 }) => {
   const isBadge = variant === 'badge';
   const isInteractive = Boolean(href || onClick);
-  const isRuleDot = isBadge || variant === 'tag';
   const hasColorDot = Boolean(color);
   const isPreset = hasColorDot && COLOR_PRESETS.includes(color as string);
 
   const classNames = [
     styles.chip,
-    isRuleDot && styles.ruleDot,
+    styles.ruleDot,
     isBadge && styles.variantStatus,
-    variant === 'tag' && styles.variantTag,
+    !isBadge && styles.variantTag,
     isInteractive && styles.interactive,
     !lift && styles.noLift,
     isActive && styles.active,
@@ -192,6 +195,7 @@ export const Chip: React.FC<ChipProps> = ({
         aria-checked={ariaChecked}
         aria-pressed={ariaExpanded === undefined && ariaChecked === undefined ? isActive : undefined}
         aria-expanded={ariaExpanded}
+        aria-controls={ariaControls}
       >
         {content}
       </button>
@@ -199,8 +203,16 @@ export const Chip: React.FC<ChipProps> = ({
   }
 
   return (
-    <span className={classNames} style={chipStyle} aria-label={ariaLabel}>
-      {content}
+    <span className={classNames} style={chipStyle}>
+      {ariaLabel ? (
+        // ARIA does not allow aria-label on a plain span, so the name is hidden text (#510)
+        <>
+          <span className={styles.accessibleName}>{ariaLabel}</span>
+          <span className={styles.visibleContent} aria-hidden="true">{content}</span>
+        </>
+      ) : (
+        content
+      )}
     </span>
   );
 };

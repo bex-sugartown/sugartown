@@ -25,7 +25,7 @@ import { CitationNote, CitationZone, Media } from '../design-system'
 import { aiMediaProps } from '../lib/provenance'
 import ImageLightbox from '../components/ImageLightbox'
 import SeoHead from '../components/SeoHead'
-import MetadataCard from '../components/MetadataCard'
+import Ledger from '../components/Ledger'
 import ContentNav from '../components/ContentNav'
 import PageSections from '../components/PageSections'
 import DraftBadge from '../components/DraftBadge'
@@ -75,6 +75,7 @@ function ArticleInlineImage({ value }) {
   )
 }
 
+/** @satisfies {Partial<import('@portabletext/react').PortableTextReactComponents>} */
 const portableTextComponents = {
   ...sharedPTComponents,
   types: {
@@ -115,7 +116,7 @@ export default function ArticlePage() {
       {leadHero && <PageSections sections={[leadHero]} docMeta={{ docType: 'article', date: post.publishedAt, updatedAt: post.updatedAt, status: post.status, readingTime: post.readingTime }} />}
       <div className={styles.detailPage} data-has-margin={showMargin || undefined}>
 
-        <MetadataCard
+        <Ledger
           authors={post.authors}
           contentType="Article"
           contentTypeHref={getArchivePath('article')}

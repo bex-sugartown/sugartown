@@ -3,8 +3,7 @@
  *
  * Prose set into the page behind a left rule (ST-292). Two variants:
  *
- * - `quote` (default): a quotation, rendered as `<blockquote>` with optional
- *   `citation`. Replaces the retired Blockquote component; the look is unchanged.
+ * - `quote` (default): a quotation, rendered as `<blockquote>`. Replaces the retired Blockquote component; the look is unchanged.
  * - `summary`: the TL;DR, rendered as `<section aria-label>` with a mono label.
  *
  * Callout is the boxed family; Inset is the unboxed one.
@@ -15,7 +14,8 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Inset } from './Inset';
 import { Callout } from '../Callout';
-import { snapshotStory } from '@sugartown/storybook-docs';
+import { ContractPage, snapshotStory } from '@sugartown/storybook-docs';
+import insetContract from './Inset.contract.md?raw'
 
 const meta: Meta<typeof Inset> = {
   title: 'Components/Inset',
@@ -25,7 +25,6 @@ const meta: Meta<typeof Inset> = {
   argTypes: {
     variant: { control: { type: 'select' }, options: ['quote', 'summary'] },
     label: { control: 'text', description: 'Summary only. Visible label and region name. Default "TL;DR".' },
-    citation: { control: 'text', description: 'Quote only. Rendered as <footer><cite>.' },
     children: { table: { disable: true } },
     className: { table: { disable: true } },
   },
@@ -33,7 +32,7 @@ const meta: Meta<typeof Inset> = {
     variant: 'quote',
     children: <p>Design systems are not about rigid constraints. They establish a shared language that frees teams to solve real problems.</p>,
   },
-  decorators: [(Story) => <div style={{ maxWidth: '680px' }}><Story /></div>],
+  decorators: [(Story, context) => context.name === 'Contract' ? <Story /> : <div style={{ maxWidth: '680px' }}><Story /></div>],
 };
 
 export default meta;
@@ -42,23 +41,20 @@ type Story = StoryObj<typeof Inset>;
 /** Controls playground. Not snapshotted. */
 export const Default: Story = {};
 
-/** Quote — plain, with citation, nested, and a long multi-paragraph quote. */
+/** Quote — plain, nested, and a long multi-paragraph quote. */
 export const Quote: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column' }}>
       <Inset>
         <p>The best interfaces feel inevitable, as if they could not have been designed any other way.</p>
       </Inset>
-      <Inset citation="Becky Alice Head, Sugartown Design System PRD">
-        <p>The best design systems are the ones that are invisible. They make the right thing the easy thing.</p>
-      </Inset>
       <Inset>
         <p>Outer quote, which contains a nested quote.</p>
-        <Inset citation="Inner source">
+        <Inset>
           <p>The nested quote inside the outer one.</p>
         </Inset>
       </Inset>
-      <Inset citation="Sugartown Post-Mortem, v7b Retrospective">
+      <Inset>
         <p>
           When we started extracting the design system from the WordPress theme, every component had three slightly
           different implementations, and the spacing tokens mixed rem, em, px and occasionally vh.
@@ -99,3 +95,9 @@ export const Summary: Story = {
 
 // #353: the file's one Chromatic snapshot: quote and summary together.
 export const Snapshot = snapshotStory(meta, { Quote, Summary })
+
+export const Contract: Story = {
+  name: 'Contract',
+  parameters: { layout: 'padded', controls: { disable: true }, actions: { disable: true } },
+  render: () => <ContractPage title="Inset" contract={insetContract} />,
+};

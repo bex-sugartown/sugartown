@@ -23,12 +23,36 @@ import ts from 'typescript';
 import { collectUsages } from './ds-usage.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const ROLLOUT = ['Chip', 'Button', 'IconButton', 'Card', 'SegmentedControl', 'StatTile', 'Meter', 'SectionLabel'];
-// Components whose contract has landed: a missing file is a finding for these, `pending` for the rest.
-export const STARTED = ['Chip', 'Button', 'IconButton', 'Card', 'SegmentedControl', 'StatTile', 'Meter', 'SectionLabel'];
+export const ROLLOUT = [
+  'Chip', 'Button', 'IconButton', 'Card', 'SegmentedControl', 'StatTile', 'Meter', 'SectionLabel', 'Ledger',
+  // #438, every other Components entry a page uses
+  'Breadcrumb', 'Table', 'Callout', 'IndexCell', 'Citation', 'Media', 'Accordion', 'ButtonGroup', 'CodeBlock', 'Inset', 'ScoreRing',
+  'Drawer', 'DescriptionList', 'Avatar', 'Sidebar', 'SidebarNav', 'TextLink', 'Divider', 'Swatch', 'Field', 'Input', 'Textarea',
+  'Skeleton', 'Label', 'HelperText', 'ErrorMessage', 'Checkbox', 'Radio', 'Switch',
+];
+// Components whose contract has landed: a missing file is a finding for these, `pending` for the rest. All have landed (#438);
+// to plan one ahead, add it to ROLLOUT and leave it out here.
+export const STARTED = [...ROLLOUT];
 export const BLOCK_FROM = '2027-01-20';
 export const REQUIRED = ['Meaning', 'Use for', 'Not for', 'Variants', 'States', 'Forbidden combinations'];
-const dir = (name) => path.join(root, 'packages/design-system/src/components', name);
+// Contracted app components and the folder each sits in (#477, #438). Every other name has its own folder in the package.
+const WEB = new Map([
+  ['Ledger', 'apps/web/src/components'],
+  ['Drawer', 'apps/web/src/components'],
+  ['Divider', 'apps/web/src/components'],
+  ['TextLink', 'apps/web/src/components/atoms'],
+  ['Checkbox', 'apps/web/src/components/Checkbox'],
+  ['Radio', 'apps/web/src/components/Radio'],
+  ['Switch', 'apps/web/src/components/Switch'],
+  ['SidebarNav', 'apps/web/src/design-system/components/sidebar-nav'],
+]);
+// Components exported in parts: each part has its own props table and its own call-site count.
+const PARTS = new Map([
+  ['Citation', ['CitationMarker', 'CitationNote', 'CitationZone']],
+  ['Table', ['Table', 'TableWrap']],
+]);
+const partsOf = (name) => PARTS.get(name) ?? [name];
+const dir = (name) => (WEB.has(name) ? path.join(root, WEB.get(name)) : path.join(root, 'packages/design-system/src/components', name));
 const contractPath = (name) => path.join(dir(name), `${name}.contract.md`);
 
 /** Pure: headings missing, a Meaning sentence that breaks the form, a forbidden row with no enforcement. */
@@ -65,9 +89,12 @@ export function judgeContract(name, text) {
   return problems;
 }
 
-/** Props of `<Name>Props` read from the TypeScript source: [{ prop, type, required, def, note }]. */
-export function readProps(name) {
-  const file = path.join(dir(name), `${name}.tsx`);
+/** Pure: the first sentence of a prop comment. The dots in "e.g." and "i.e." do not end one. */
+export const firstSentence = (doc) => doc.split(/(?<=\.)(?<!\be\.g\.)(?<!\bi\.e\.)\s/)[0];
+
+/** Props of `<Part>Props` read from the component's TypeScript source: [{ prop, type, required, def, note }]. */
+export function readProps(component, name = component) {
+  const file = path.join(dir(component), `${component}.tsx`);
   const program = ts.createProgram([file], { jsx: ts.JsxEmit.Preserve, strict: true, skipLibCheck: true, noEmit: true, moduleResolution: ts.ModuleResolutionKind.Bundler, module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 });
   const checker = program.getTypeChecker();
   const sf = program.getSourceFile(file);
@@ -105,7 +132,7 @@ export function readProps(name) {
       const r = rows.get(sym.name) || { prop: sym.name, types: new Set(), required: true, notOn: new Set(), note: '' };
       if (never) r.notOn.add(vText);
       else { r.types.add(text.replace(/ \| undefined$/, '')); if (optional) r.required = false; }
-      if (!r.note && doc) r.note = doc.split(/(?<=\.)\s/)[0];
+      if (!r.note && doc) r.note = firstSentence(doc);
       rows.set(sym.name, r);
     }
   }
@@ -129,9 +156,22 @@ export function renderProps(rows) {
   return out.join('\n');
 }
 
+/** The Props block of a contract: one table, or one per part under its own heading. */
+export function renderAllProps(name) {
+  const parts = partsOf(name);
+  if (parts.length === 1) return renderProps(readProps(name));
+  return parts.map((p) => `### ${p}\n\n${renderProps(readProps(name, p))}`).join('\n\n');
+}
+
+function countCalls(name) {
+  return partsOf(name).map((part) => ({ part, ...collectUsages(part) }));
+}
+
 export function renderCalls(name) {
-  const u = collectUsages(name);
-  return `${u.total} render sites in ${u.files} files, counted by \`pnpm ds:usage ${name}\`.`;
+  const parts = countCalls(name);
+  const text = ({ part, total, files }) => `${parts.length > 1 ? `${part}: ` : ''}${total} render sites in ${files} files`;
+  const how = `counted by ${parts.map(({ part }) => `\`pnpm ds:usage ${part}\``).join(', ')}`;
+  return `${parts.map(text).join('; ')}, ${how}.`;
 }
 
 const block = (id) => new RegExp(`(<!-- generated:${id} -->\\n)([\\s\\S]*?)(\\n<!-- /generated:${id} -->)`);
@@ -142,7 +182,7 @@ export function check(name) {
   const text = fs.readFileSync(file, 'utf8');
   const problems = judgeContract(name, text);
   let propsText = null;
-  try { propsText = renderProps(readProps(name)); } catch (e) { problems.push(`cannot read props: ${e.message}`); }
+  try { propsText = renderAllProps(name); } catch (e) { problems.push(`cannot read props: ${e.message}`); }
   // Props must match the code. Call sites must exist but are not compared: the count moves with every
   // new use of the component, so a mismatch would block unrelated pull requests.
   const props = block('props').exec(text);
@@ -168,7 +208,8 @@ export function summarise(text) {
   const heads = [...variants.matchAll(/^### (.+)$/gm)].map((m) => m[1].split(':')[0].trim()).filter((h) => !/^Modifiers/i.test(h));
   let names = heads;
   if (!names.length) {
-    const rows = variants.split('\n').filter((l) => /^\|/.test(l)).slice(2);
+    // The first table only: a second one lists modifiers, not variants.
+    const rows = (/(?:^\|.*\n?)+/m.exec(variants)?.[0] ?? '').split('\n').filter(Boolean).slice(2);
     names = rows.map((l) => l.split('|')[1].trim().replace(/`/g, '').replace(/\s*\(default\)/, ''));
   }
   return { meaning, variants: names.join(', ') };
@@ -179,7 +220,7 @@ export function renderRegistry(counts) {
   const rows = ROLLOUT.filter((n) => fs.existsSync(contractPath(n))).map((n) => {
     const s = summarise(fs.readFileSync(contractPath(n), 'utf8'));
     const cell = (x) => x.replace(/\|/g, '/'); // a pipe would split the table cell
-    return `| ${n} | ${cell(s.meaning)} | ${cell(s.variants)} | ${counts[n] ?? '?'} | \`packages/ds/${n}/${n}.contract.md\` |`;
+    return `| ${n} | ${cell(s.meaning)} | ${cell(s.variants)} | ${counts[n] ?? '?'} | \`${WEB.has(n) ? WEB.get(n).replace('apps/web/src', 'web') : `packages/ds/${n}`}/${n}.contract.md\` |`;
   });
   return ['| Component | Meaning | Variants | Call sites | Contract |', '|---|---|---|---|---|', ...rows].join('\n');
 }
@@ -205,7 +246,7 @@ export function checkRegistry() {
 
 export function writeRegistry() {
   const counts = {};
-  for (const n of ROLLOUT) if (fs.existsSync(contractPath(n))) counts[n] = renderCalls(n).replace(/, counted by.*$/, '');
+  for (const n of ROLLOUT) if (fs.existsSync(contractPath(n))) counts[n] = renderCalls(n).replace(/, counted by .*$/, '');
   const text = fs.readFileSync(REGISTRY, 'utf8');
   fs.writeFileSync(REGISTRY, text.replace(registryBlock, (_, a, __, c) => a + renderRegistry(counts) + c));
 }
@@ -213,7 +254,7 @@ export function writeRegistry() {
 export function write(name) {
   const file = contractPath(name);
   let text = fs.readFileSync(file, 'utf8');
-  text = text.replace(block('props'), (_, a, __, c) => a + renderProps(readProps(name)) + c);
+  text = text.replace(block('props'), (_, a, __, c) => a + renderAllProps(name) + c);
   text = text.replace(block('calls'), (_, a, __, c) => a + renderCalls(name) + c);
   text = text.replace(/^Last verified: .*$/m, `Last verified: ${new Date().toISOString().slice(0, 10)}`);
   fs.writeFileSync(file, text);

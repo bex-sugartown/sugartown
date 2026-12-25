@@ -100,7 +100,7 @@ export function applyFilters(items, activeFilters) {
 }
 
 /**
- * paginateItems(items, currentPage, pageSize) → { pageItems, totalPages }
+ * paginateItems(items, currentPage, pageSize) → { pageItems, totalPages, totalItems }
  *
  * Slices a filtered item array for the given page.
  * Used alongside applyFilters — always paginate the filtered result.
@@ -108,7 +108,7 @@ export function applyFilters(items, activeFilters) {
  * @param {Array}  items       — already-filtered item array
  * @param {number} currentPage — 1-indexed
  * @param {number} pageSize    — items per page
- * @returns {{ pageItems: Array, totalPages: number }}
+ * @returns {{ pageItems: Array, totalPages: number, totalItems: number }}
  */
 export function paginateItems(items, currentPage, pageSize) {
   const total = items.length

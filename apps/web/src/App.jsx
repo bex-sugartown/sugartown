@@ -66,18 +66,15 @@ function App() {
   // pushing it down when the query returns; the fetch below still replaces it with live data.
   const [settingsSnapshot] = useState(() => readBuildSnapshot(SNAPSHOT_ELEMENT_IDS.siteSettings))
   const [siteSettings, setSiteSettings] = useState(settingsSnapshot ?? null)
-  const [settingsLoading, setSettingsLoading] = useState(settingsSnapshot === undefined)
 
   useEffect(() => {
     client
       .fetch(siteSettingsQuery)
       .then((data) => {
         setSiteSettings(data)
-        setSettingsLoading(false)
       })
       .catch((err) => {
         console.error('[App] Error fetching site settings:', err)
-        setSettingsLoading(false)
       })
   }, [])
 
@@ -103,7 +100,7 @@ function App() {
     <SiteSettingsContext.Provider value={siteSettings}>
     <div className="app">
       {isPreviewMode() && <PreviewBanner />}
-      <Header siteSettings={siteSettings} settingsLoading={settingsLoading} />
+      <Header siteSettings={siteSettings} />
       <ScrollToTop />
 
       {/* #351: a failed route chunk or render error shows a fallback here, not a blank root */}

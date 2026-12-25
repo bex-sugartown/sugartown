@@ -1,17 +1,18 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { CodeBlock, InlineCode } from './CodeBlock';
+import { CodeBlock } from './CodeBlock';
 
-import { snapshotStory } from '@sugartown/storybook-docs'
+import { ContractPage, snapshotStory } from '@sugartown/storybook-docs'
+import codeBlockContract from './CodeBlock.contract.md?raw'
 /**
  * ## CodeBlock
  *
  * Preformatted code block with syntax highlighting via Prism.js.
  * Custom Sugartown theme: pink keywords, seafoam strings, lime comments.
  *
- * Also exports `InlineCode` for `<code>` within prose text.
+ * Code inside a sentence is not this component: write `<code>`, which the global styles draw.
  *
- * Use the Controls panel to try different `language`, `showLineNumbers`, and `filename` values.
+ * Use the Controls panel to try different `language` and `filename` values.
  */
 const meta: Meta<typeof CodeBlock> = {
   title: 'Components/CodeBlock',
@@ -27,6 +28,7 @@ const meta: Meta<typeof CodeBlock> = {
         'javascript',
         'typescript',
         'css',
+        'scss',
         'html',
         'json',
         'bash',
@@ -38,13 +40,11 @@ const meta: Meta<typeof CodeBlock> = {
         'mermaid',
       ],
     },
-    showLineNumbers: { control: 'boolean' },
     filename: { control: 'text', description: 'Filename shown in the meta bar above the code' },
     code: { control: 'text' },
-    className: { table: { disable: true } },
   },
   decorators: [
-    (Story) => (
+    (Story, context) => context.name === 'Contract' ? <Story /> : (
       <div style={{ maxWidth: '720px' }}>
         <Story />
       </div>
@@ -98,23 +98,25 @@ function Hero({ title, ctas }) {
   },
 };
 
-// ── Inline Code ──────────────────────────────────────────────────────────────
+// ── File name ────────────────────────────────────────────────────────────────
 
-export const InlineCodeStory: StoryObj<{ sample: string }> = {
-  name: 'Inline Code',
-  args: { sample: '--st-color-brand-primary' },
-  argTypes: {
-    sample: { control: 'text', description: 'Text shown in the last inline code sample' },
+/** With a file name: a bar above the code shows the name and the language. */
+export const WithFilename: Story = {
+  name: 'With a file name',
+  args: {
+    code: `:root {
+  --st-color-brand-primary: #ff247d;
+}`,
+    language: 'css',
+    filename: 'tokens.css',
   },
-  render: ({ sample }) => (
-    <p style={{ fontSize: '1rem', lineHeight: 1.6, maxWidth: '600px' }}>
-      Use <InlineCode>variant=&quot;listing&quot;</InlineCode> on the{' '}
-      <InlineCode>Card</InlineCode> component for archive-density layouts.
-      The token <InlineCode>{sample}</InlineCode> resolves
-      to <InlineCode>#ff247d</InlineCode> (Sugartown Pink).
-    </p>
-  ),
 };
 
 // #353: the file's one Chromatic snapshot, built from the stories above.
-export const Snapshot = snapshotStory(meta, { Default, JavaScript, InlineCodeStory })
+export const Snapshot = snapshotStory(meta, { Default, JavaScript, WithFilename })
+
+export const Contract: Story = {
+  name: 'Contract',
+  parameters: { layout: 'padded', controls: { disable: true }, actions: { disable: true } },
+  render: () => <ContractPage title="CodeBlock" contract={codeBlockContract} />,
+};

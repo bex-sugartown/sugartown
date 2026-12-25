@@ -63,9 +63,7 @@ const NAV_SECTIONS = [
 // All hash segment IDs across all sections — watched by scroll observer
 const ALL_HASH_IDS = NAV_SECTIONS
   .flatMap((s) => s.items ?? [])
-  .filter((item) => item.to)
-  .map((item) => item.to.split('#')[1])
-  .filter(Boolean)
+  .flatMap((item) => item.to?.split('#')[1] ?? [])
 
 // ── Scroll-aware active section hook ────────────────────────────────────────
 // Delegates IO-based scrollspy to useScrollspy; handles hash-seeded initial
@@ -133,10 +131,12 @@ function SidebarSection({ section, activeId }) {
         items={section.items.map((item) => ({
           id: item.to ? item.to.split('#')[1] ?? item.to : item.href,
           label: item.label,
-          href: item.href ?? item.to,
+          // On this page a bare #id, so choosing the same link twice still scrolls to it (#509)
+          href: item.href ?? (item.to.startsWith(`${pathname}#`) ? item.to.slice(pathname.length) : item.to),
           external: !!item.href,
         }))}
         activeId={resolvedActiveId}
+        nested
       />
     </div>
   )
@@ -144,10 +144,13 @@ function SidebarSection({ section, activeId }) {
 
 export default function PlatformSidebar() {
   const activeId = useActiveSection()
+  const { pathname } = useLocation()
   const [drawerOpen, setDrawerOpen] = useState(false)
+  // This layout stays mounted from page to page, so a drawer left open would cover the page just chosen
+  useEffect(() => { setDrawerOpen(false) }, [pathname])
 
   const navContent = (
-    <nav>
+    <nav aria-label="Platform">
       {NAV_SECTIONS.map((s) => (
         <SidebarSection key={s.label} section={s} activeId={activeId} />
       ))}
@@ -172,10 +175,7 @@ export default function PlatformSidebar() {
         </div>
       </Drawer>
       <Sidebar
-        label="Platform"
         side="left"
-        breakpoint="lg"
-        mobileStyle="drawer"
         aria-label="Platform navigation"
       >
         {navContent}

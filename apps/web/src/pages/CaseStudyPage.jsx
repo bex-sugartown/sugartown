@@ -16,7 +16,7 @@ import { extractLeadHero } from '../lib/heroUtils'
 import { getSidebarRowStart } from '../lib/getSidebarRowStart'
 import { CitationNote, CitationZone } from '../design-system'
 import SeoHead from '../components/SeoHead'
-import MetadataCard from '../components/MetadataCard'
+import Ledger from '../components/Ledger'
 import ContentNav from '../components/ContentNav'
 import PageSections from '../components/PageSections'
 import DraftBadge from '../components/DraftBadge'
@@ -59,7 +59,7 @@ export default function CaseStudyPage() {
   const leadStatCards = nonCalloutSections.slice(0, leadStatCount)
   const bodySections  = nonCalloutSections.slice(leadStatCount)
 
-  // Full-span rows before the two-column split: MetadataCard (always) + optional
+  // Full-span rows before the two-column split: Ledger (always) + optional
   // challenge block + each lead stat card. Sidebar starts one row past them.
   // ST-292: the TL;DR shares the challenge row (one full-span row, TL;DR above Challenge).
   const leadRows = withTldr(challengeSection ? [challengeSection] : [], caseStudy.tldr)
@@ -71,7 +71,7 @@ export default function CaseStudyPage() {
       {leadHero && <PageSections sections={[leadHero]} docMeta={{ docType: 'caseStudy', date: caseStudy.publishedAt, status: caseStudy.status }} />}
       <div className={styles.detailPage} data-has-margin={showMargin || undefined} style={{ '--sidebar-row': sidebarRow }}>
 
-        <MetadataCard
+        <Ledger
           authors={caseStudy.authors}
           contentType="Case Study"
           contentTypeHref={getArchivePath('caseStudy')}

@@ -362,8 +362,6 @@
   --st-media-hero-aspect-ratio: 3 / 1;
   --st-media-article-aspect-ratio: 21 / 9;
   --st-media-card-icon-strip-height: 48px;
-  --st-media-duotone-standard-start: rgba(255, 36, 125, 0.55);
-  --st-media-duotone-standard-end: rgba(43, 212, 170, 0.45);
   --st-media-duotone-featured-start: rgba(255, 36, 125, 0.70);
   --st-media-duotone-featured-end: rgba(43, 212, 170, 0.50);
   --st-media-duotone-subtle-start: rgba(255, 36, 125, 0.30);
@@ -558,7 +556,6 @@
   --st-color-focus: var(--st-color-pink);
   --st-color-bg-canvas: var(--st-color-midnight);
   --st-color-bg-midnight: var(--st-color-midnight);
-  --st-dl-ledger-border: var(--st-color-rule-section);
   --st-color-link-default: var(--st-color-text-brand);
   --st-color-danger: var(--st-color-maroon);
   --st-page-gutter: var(--st-spacing-stack-lg);

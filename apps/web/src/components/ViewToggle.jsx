@@ -28,6 +28,7 @@ const ICONS = {
   ),
 }
 
+/** @param {{ value: string, onChange: (value: string) => void, gridHref?: string, listHref?: string, graphHref?: string, showGraph?: boolean, graphLabel?: string }} props */
 export default function ViewToggle({
   value,
   onChange,

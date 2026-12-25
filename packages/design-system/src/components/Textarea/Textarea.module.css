@@ -20,8 +20,12 @@
 }
 
 @media (hover: hover) {
-  .textarea:hover {
+  .textarea:hover:where(:not(:disabled)) {
     border-color: var(--st-color-border-strong);
+  }
+
+  .error:hover {
+    border-color: var(--st-color-brand-primary);
   }
 }
 
@@ -42,5 +46,12 @@
 .disabled {
   opacity: 0.5;
   cursor: not-allowed;
-  pointer-events: none;
+}
+
+/* Forced colours (Windows high contrast) removes the shadow and recolours the border, so focus needs a ring (#508). */
+@media (forced-colors: active) {
+  .textarea:focus {
+    outline: var(--st-focus-ring);
+    outline-offset: var(--st-focus-ring-offset);
+  }
 }

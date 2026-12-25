@@ -9,7 +9,7 @@ export function ArticleTags({ tags }: { tags: TagSummary[] }) {
   return (
     <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", margin: "0.75rem 0" }}>
       {tags.map((t) => (
-        <Chip key={t.id} label={t.name} href={`/tags/${t.slug}`} />
+        <Chip key={t.id} variant="tag" label={t.name} href={`/tags/${t.slug}`} />
       ))}
     </div>
   );

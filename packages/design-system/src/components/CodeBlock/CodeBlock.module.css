@@ -3,7 +3,7 @@
  * Canonical CSS extracted from: artifacts/style 260118.css §02
  *
  * Block code: dark background, pink left border, monospace.
- * Inline code: inherits the global inline code treatment (maroon on soft grey, ST-151; supersedes SUG-211 Option E).
+ * Inline code is not here: the global styles draw the <code> element (ST-151).
  * Syntax theme: Sugartown custom (pink keywords, seafoam strings, lime comments).
  */
 
@@ -40,12 +40,6 @@
   word-wrap: break-word;
   margin: 0;
   line-height: 1.6;
-}
-
-/* Line numbers require non-wrapping text so source lines align with row numbers */
-.lineNumbers .pre {
-  white-space: pre;
-  word-wrap: normal;
 }
 
 .code {
@@ -97,71 +91,6 @@
 [data-theme~="dark-pink-moon"] .block {
   --st-code-bg: var(--st-color-midnight-800);
   --st-code-shadow: var(--st-shadow-code-dark);
-}
-
-/* Inline code takes no dark-theme override — it inherits the global inline code treatment
-   --st-code-inline-* tokens (themed in theme.pink-moon.css), matching prose
-   inline code in both light and dark. See SUG-212 (reconciliation) / SUG-211. */
-
-/* ── Line numbers (Prism line-numbers plugin) ─────────────────────────────── */
-/* The plugin adds class="line-numbers" to <pre> and injects
-   <span class="line-numbers-rows"> with one child per line. */
-:global(.line-numbers) {
-  position: relative !important;
-  padding-left: 3.8em !important;
-  counter-reset: linenumber;
-  overflow-x: auto !important; /* allow horizontal scroll; plugin default is hidden */
-}
-
-:global(.line-numbers-rows) {
-  position: absolute;
-  pointer-events: none;
-  top: 0;
-  padding-top: var(--st-code-padding);
-  font-size: 100%;
-  left: 0;
-  width: 3em;
-  letter-spacing: -1px;
-  border-right: 1px solid var(--st-code-color-line-border);
-  user-select: none;
-}
-
-:global(.line-numbers-rows > span) {
-  display: block;
-  counter-increment: linenumber;
-}
-
-:global(.line-numbers-rows > span::before) {
-  content: counter(linenumber);
-  color: var(--st-code-color-line-num);
-  display: block;
-  padding-right: 0.6em;
-  text-align: right;
-}
-
-/* ── Mermaid variant ──────────────────────────────────────────────────────── */
-.mermaid .pre {
-  background: transparent;
-  border-left: none;
-  box-shadow: none;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-/* ── Inline code — inherits the global inline code treatment (ST-151, supersedes SUG-211 Option E): a maroon (light) or pink-300 (dark)
-   pill, matching :not(pre) > code. No local override so
-   there is a single inline-code look site-wide. ───────────────────────────── */
-.inline {
-  background-color: var(--st-code-inline-bg);
-  color: var(--st-code-inline-color);
-  padding: var(--st-code-inline-padding);       /* ST-150: read the tokens, same as globals.css */
-  border-radius: var(--st-radius-code);
-  border: var(--st-code-inline-border);
-  font-family: var(--st-font-family-mono);
-  font-size: var(--st-code-inline-font-size);
-  overflow-wrap: anywhere;
-  box-decoration-break: clone;
 }
 
 /* ══════════════════════════════════════════════════════════════════════════════

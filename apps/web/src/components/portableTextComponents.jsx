@@ -1,7 +1,7 @@
 /**
  * portableTextComponents.jsx — Shared PortableText serializer components
  *
- * Canonical link annotation and divider block renderers used across all
+ * Canonical link annotation and table block renderers used across all
  * PortableText rendering contexts (PageSections, ContentBlock, CardBuilderSection).
  *
  * Link resolution uses linkUtils.js for internal/external detection and
@@ -27,6 +27,7 @@ import styles from './portableTextComponents.module.css'
  * Backward compatible: existing link marks with only `href` (no `type` field)
  * are treated as external links (legacy behaviour).
  */
+/** @param {{ value: any, children: any, className?: string }} props */
 export function LinkAnnotation({ value, children, className }) {
   // An outer mark on the same span already drew an anchor: no nested <a> (#143).
   const insideAnchor = useContext(AnchorContext)
@@ -68,28 +69,11 @@ export function LinkAnnotation({ value, children, className }) {
 }
 
 /**
- * DividerBlock — horizontal rule block type renderer.
- *
- * Styles: 'default' (standard pink-tinted rule) or 'subtle' (reduced opacity).
- */
-export function DividerBlock({ value }) {
-  const style = value?.style || 'default'
-  const className = [
-    styles.divider,
-    style === 'subtle' ? styles.dividerSubtle : '',
-  ]
-    .filter(Boolean)
-    .join(' ')
-
-  return <hr className={className} />
-}
-
-/**
  * TableBlock — shared PT `tableBlock` renderer (EPIC-0163, #337).
  *
  * The one table renderer for every PortableText context: page sections and
  * detail pages (Article, GlossaryTerm, PersonProfile, Archive, SiteGraph).
- * Passes the editor's `tone` to Table and `variant` to both Table and TableWrap.
+ * The editor's `variant` is one field for two components: `wide` goes to TableWrap, `responsive` to Table.
  */
 export function TableBlock({ value }) {
   if (!value?.rows?.length) return null
@@ -97,8 +81,8 @@ export function TableBlock({ value }) {
   const headerRow = hasHeaderRow ? rows[0] : null
   const bodyRows = hasHeaderRow ? rows.slice(1) : rows
   return (
-    <TableWrap variant={variant}>
-      <Table variant={variant} tone={tone}>
+    <TableWrap variant={variant === 'wide' ? 'wide' : 'default'}>
+      <Table variant={variant === 'responsive' ? 'responsive' : 'default'} tone={tone}>
         {headerRow && (
           <thead>
             <tr>

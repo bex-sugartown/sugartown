@@ -12,7 +12,7 @@ export function TagList({ tags }: { tags: TagSummary[] }) {
       </h1>
       <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
         {tags.map((t) => (
-          <Chip key={t.id} label={t.name} href={`/tags/${t.slug}`} />
+          <Chip key={t.id} variant="tag" label={t.name} href={`/tags/${t.slug}`} />
         ))}
       </div>
     </main>

@@ -1,39 +1,55 @@
 import React from 'react';
 import styles from './DescriptionList.module.css';
 
-export interface DescriptionItem {
-  label: string;
-  value: React.ReactNode;
-}
+/** A label that is not plain text needs an `id`, which is used as its React key. */
+export type DescriptionItem = { value: React.ReactNode } & (
+  | { label: string; id?: string }
+  | { label: React.ReactNode; id: string }
+);
 
-export interface DescriptionListProps {
+interface DescriptionListBaseProps {
   items: DescriptionItem[];
-  /** Number of columns — 1 for stacked, 2 for side-by-side */
-  columns?: 1 | 2;
-  /**
-   * Ledger treatment. Two-column: continuous column divider, rule at every
-   * row boundary, dangling last item (odd count) spans full width; collapses
-   * to a stacked single column below 768px. One-column: stacked dividers
-   * with the stronger ledger border.
-   */
-  ledger?: boolean;
   className?: string;
 }
 
-export function DescriptionList({ items, columns = 1, ledger = false, className }: DescriptionListProps) {
+interface StackedProps extends DescriptionListBaseProps {
+  /**
+   * `stacked` puts the label above the value. `cells` gives each value a label header, in a grid
+   * that wraps. `rows` puts a label column beside each value.
+   */
+  layout?: 'stacked';
+  /** Number of columns, with `layout="stacked"` only: 1, or 2 side by side. */
+  columns?: 1 | 2;
+  /**
+   * Rules around the items, with `layout="stacked"` only. Two columns: a continuous column divider
+   * and a rule at every row; an odd last item spans the full width; one column below 768px.
+   * One column: a rule above the first item.
+   */
+  ruled?: boolean;
+}
+
+interface CellsOrRowsProps extends DescriptionListBaseProps {
+  layout: 'cells' | 'rows';
+  columns?: never;
+  ruled?: never;
+}
+
+export type DescriptionListProps = StackedProps | CellsOrRowsProps;
+
+export function DescriptionList({ items, layout = 'stacked', columns = 1, ruled = false, className }: DescriptionListProps) {
   return (
     <dl
       className={[
         styles.dl,
-        columns === 2 ? styles.twoCol : styles.oneCol,
-        ledger ? styles.ledger : null,
+        layout === 'stacked' ? (columns === 2 ? styles.twoCol : styles.oneCol) : styles[layout],
+        ruled ? styles.ruled : null,
         className,
       ]
         .filter(Boolean)
         .join(' ')}
     >
-      {items.map(({ label, value }) => (
-        <div key={label} className={styles.item}>
+      {items.map(({ id, label, value }) => (
+        <div key={id ?? String(label)} className={styles.item}>
           <dt className={styles.term}>{label}</dt>
           <dd className={styles.detail}>{value}</dd>
         </div>

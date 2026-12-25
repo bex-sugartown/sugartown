@@ -45,6 +45,13 @@ if git diff --cached --name-only | grep -qE 'contract\.md$|component-registry\.m
   pnpm validate:contracts || exit 1
 fi
 
+# Types hold across apps/web, .jsx included (#503), and the two prop faults TypeScript never reports (#473, #510).
+# Both read source, no build. CI's `pnpm typecheck` also covers the other workspaces.
+if git diff --cached --name-only | grep -qE '^(apps/web/src|packages/design-system/src|packages/storybook-docs/src)/.*\.(jsx?|tsx?)$|^apps/web/tsconfig\.json$|scripts/validate-ds-props\.js$'; then
+  pnpm --filter web typecheck || exit 1
+  pnpm validate:ds-props || exit 1
+fi
+
 # Raw value lint — no hardcoded hex/rgba in component CSS files
 pnpm --filter web validate:tokens:strict || exit 1
 

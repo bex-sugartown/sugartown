@@ -48,15 +48,18 @@ test('an unknown name suggests near names', () => {
   assert.ok(result.suggestions.includes('Card'))
 })
 
-test('#432: a component with a contract file returns its text; one without has no contract field (Accordion)', () => {
+test('#432: a component with a contract file returns its text; one without has no contract field (Stack)', () => {
   const chip = getComponent('Chip')
   assert.equal(chip.status, 'found')
   if (chip.status !== 'found') return
   const ds = chip.matches.find((m) => m.layer === 'design-system')
   assert.ok(ds?.contract?.includes('## Meaning'), 'Chip contract is returned')
   assert.ok(ds?.contract?.includes('## Forbidden combinations'))
-  const card = getComponent('Accordion')
-  assert.equal(card.status, 'found')
-  if (card.status !== 'found') return
-  assert.equal(card.matches.find((m) => m.layer === 'design-system')?.contract, undefined)
+  // A layout component: contracts cover the Components entries (#438).
+  const stack = getComponent('Stack')
+  assert.equal(stack.status, 'found')
+  if (stack.status !== 'found') return
+  const stackDs = stack.matches.find((m) => m.layer === 'design-system')
+  assert.ok(stackDs, 'Stack is found in the design system')
+  assert.equal(stackDs.contract, undefined)
 })

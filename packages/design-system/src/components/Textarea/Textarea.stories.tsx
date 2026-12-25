@@ -2,7 +2,8 @@ import type React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Textarea } from './Textarea';
 
-import { snapshotStory } from '@sugartown/storybook-docs'
+import { ContractPage, snapshotStory } from '@sugartown/storybook-docs'
+import textareaContract from './Textarea.contract.md?raw'
 // Textarea has no label of its own: in use it sits inside Field, which supplies one. A bare
 // Textarea story would fail the axe 'label' rule (#50), so each story gets a visually hidden
 // label, which changes nothing on screen.
@@ -17,7 +18,7 @@ const meta: Meta<typeof Textarea> = {
   tags: ['autodocs'],
   parameters: { layout: 'padded' },
   decorators: [
-    (Story, context) => (
+    (Story, context) => context.name === 'Contract' ? <Story /> : (
       <>
         <label htmlFor={context.args.id} style={visuallyHidden}>{context.name}</label>
         <Story />
@@ -46,3 +47,9 @@ export const Disabled: Story = {
 
 // #353: the file's one Chromatic snapshot, built from the stories above.
 export const Snapshot = snapshotStory(meta, { Default, WithValue, ErrorState, Disabled })
+
+export const Contract: Story = {
+  name: 'Contract',
+  parameters: { layout: 'padded', controls: { disable: true }, actions: { disable: true } },
+  render: () => <ContractPage title="Textarea" contract={textareaContract} />,
+};

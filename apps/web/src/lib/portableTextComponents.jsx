@@ -11,7 +11,8 @@
 import { Maximize2 } from 'lucide-react'
 import { CodeBlock, CitationMarker, Media } from '../design-system'
 import { aiMediaProps } from './provenance'
-import { LinkAnnotation, DividerBlock, TableBlock } from '../components/portableTextComponents'
+import { LinkAnnotation, TableBlock } from '../components/portableTextComponents'
+import Divider from '../components/Divider'
 import ImageLightbox from '../components/ImageLightbox'
 import { urlFor } from './sanity'
 import sectionStyles from '../components/PageSections.module.css'
@@ -93,6 +94,7 @@ function SharedInlineImage({ value }) {
   )
 }
 
+/** @satisfies {Partial<import('@portabletext/react').PortableTextReactComponents>} */
 const portableTextComponents = {
   block: {
     h1: ({ children }) => isEmptyBlock(children) ? null : <h2 id={headingAnchor(children)}>{children}</h2>,
@@ -123,7 +125,7 @@ const portableTextComponents = {
     // richImage blocks — overlay support + lightbox on click
     richImage: ({ value }) => <SharedInlineImage value={value} />,
     // Divider — horizontal rule between content blocks
-    divider: ({ value }) => <DividerBlock value={value} />,
+    divider: ({ value }) => <Divider value={value} />,
     // Code blocks from Sanity's code input plugin — DS CodeBlock with overflow containment
     code: ({ value }) => {
       if (!value?.code) return null
@@ -148,6 +150,7 @@ export default portableTextComponents
  * PersonProfilePage): that wrapper sets heading margin and colour, the class sets the type.
  * Pages without `.detailContent` keep the default export, whose headings are unstyled here.
  */
+/** @satisfies {Partial<import('@portabletext/react').PortableTextReactComponents>} */
 export const detailPTComponents = {
   ...portableTextComponents,
   block: {

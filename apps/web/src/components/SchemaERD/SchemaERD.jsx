@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react'
 import { useSearchParams, Link } from 'react-router-dom'
-import { Chip, Button, IndexGroup, IndexCell, SectionLabel, Grid, StatTile } from '@sugartown/design-system'
+import { Chip, Button, SectionLabel, Grid, StatTile } from '@sugartown/design-system'
 import { PLATFORM_ROUTES } from '../../lib/routes'
 import styles from './SchemaERD.module.css'
 
@@ -24,7 +24,7 @@ const ERD_COMPONENT_MAP = {
  * a static JS manifest to a GROQ query or build-time codegen without touching
  * this component.
  *
- * SUG-20 Phase 1: DS alignment — StatTile stats, IndexGroup filter,
+ * SUG-20 Phase 1: DS alignment — StatTile stats, Chip filters (#511),
  * SectionLabel group headers, Chip kind badges, Button clear action.
  * Header removed — host page (CmsPage) provides heading context.
  *
@@ -126,21 +126,17 @@ export default function SchemaERD({ entities = [], relationships = [] }) {
         <StatTile label="Relationships" value={relationships.length} />
       </Grid>
 
-      {/* Filter strip — IndexGroup/IndexCell */}
-      <div className={styles.filters}>
-        <IndexGroup label="Filter by group">
-          {filterOptions.map((opt) => (
-            <IndexCell
-              key={opt.value}
-              state={activeGroup === opt.value ? 'selected' : 'active'}
-              onClick={() => setActiveGroup(opt.value)}
-              aria-pressed={activeGroup === opt.value}
-              className={styles.filterCell}
-            >
-              {opt.label}
-            </IndexCell>
-          ))}
-        </IndexGroup>
+      {/* Group filters */}
+      <div className={styles.filters} role="group" aria-label="Filter by group">
+        {filterOptions.map((opt) => (
+          <Chip
+            key={opt.value}
+            variant="tag"
+            label={opt.label}
+            isActive={activeGroup === opt.value}
+            onClick={() => setActiveGroup(opt.value)}
+          />
+        ))}
         {deprecatedCount > 0 && (
           <span className={styles.deprecatedBadge}>
             <Chip variant="badge" color="pink" size="sm">{deprecatedCount} deprecated hidden</Chip>

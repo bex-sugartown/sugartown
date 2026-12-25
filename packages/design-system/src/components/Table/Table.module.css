@@ -174,12 +174,9 @@
   }
 }
 
-/* ── Layout: fixed ──────────────────────────────────────────────────────────── */
-.layoutFixed {
-  table-layout: fixed;
-}
-
 /* ── Density: compact ───────────────────────────────────────────────────────── */
+/* The header rule repeats .table so it outranks `.table thead th` (#510). */
+.table.compact thead th,
 .compact th,
 .compact td {
   padding: 8px 12px;

@@ -299,7 +299,7 @@ kbd{font-family:var(--st-font-family-mono);font-size:.7rem;padding:2px 7px;backg
   <a class="nav-item story">Entity — Tool Folio</a>
   <a class="nav-item story">Taxonomy — Tag Detail</a>
   <a class="nav-item story">With Actions</a>
-  <div class="nav-group">MetadataCard</div>
+  <div class="nav-group">Ledger</div>
   <div class="nav-group">ContentCard</div>
   <div class="nav-cat">Pages</div>
   <div class="nav-group">EntityDetailPage</div>
@@ -318,7 +318,7 @@ kbd{font-family:var(--st-font-family-mono);font-size:.7rem;padding:2px 7px;backg
     <!-- ══ TITLE BLOCK ══ -->
     <div class="doc-bc">Patterns <span style="color:var(--st-color-neutral-300)">›</span> PageHeader</div>
     <h1 class="doc-h1">PageHeader <span class="badge b-pat">Pattern</span><span class="badge b-spec">Spec complete</span></h1>
-    <p class="doc-lead">Full-width identity band at the top of archive, entity, and taxonomy pages. Composes <code>Breadcrumb</code>, <code>Avatar</code>, and <code>MetadataCard</code> as render slots. Lives in <code>Page</code>'s <code>header</code> slot, above the main content container.</p>
+    <p class="doc-lead">Full-width identity band at the top of archive, entity, and taxonomy pages. Composes <code>Breadcrumb</code>, <code>Avatar</code>, and <code>Ledger</code> as render slots. Lives in <code>Page</code>'s <code>header</code> slot, above the main content container.</p>
     <div class="doc-meta">
       <div class="meta-item"><span class="meta-lbl">Package</span><span class="meta-val">@sugartown/ds</span></div>
       <div class="meta-item"><span class="meta-lbl">Ticket</span><span class="meta-val">SUG-XXX</span></div>
@@ -345,7 +345,7 @@ kbd{font-family:var(--st-font-family-mono);font-size:.7rem;padding:2px 7px;backg
         <li class="ov-item">Provides a breadcrumb slot for back-navigation with consistent placement and styling</li>
         <li class="ov-item">Accepts a <code>media</code> slot (Avatar or Media) for entity and person folio pages</li>
         <li class="ov-item">Applies a background tint via <code>color-mix</code> at 10% opacity to signal content type</li>
-        <li class="ov-item">Accepts the <code>MetadataCard</code> pattern as a full-width slot below the identity block</li>
+        <li class="ov-item">Accepts the <code>Ledger</code> pattern as a full-width slot below the identity block</li>
       </ul>
 
       <h3 class="h3">What it is not</h3>
@@ -416,7 +416,7 @@ kbd{font-family:var(--st-font-family-mono);font-size:.7rem;padding:2px 7px;backg
       <div class="code-hd"><span class="code-lang">TSX</span><button class="copy-btn" onclick="cp(this,'c-import')">Copy</button></div>
 <pre class="code" id="c-import"><span class="t-kw">import</span> <span class="t-br">{</span> <span class="t-cp">PageHeader</span> <span class="t-br">}</span> <span class="t-kw">from</span> <span class="t-st">'@sugartown/design-system'</span>;
 <span class="t-cm">// Slot components — import from same package</span>
-<span class="t-kw">import</span> <span class="t-br">{</span> <span class="t-cp">Avatar</span>, <span class="t-cp">Breadcrumb</span>, <span class="t-cp">MetadataCard</span> <span class="t-br">}</span> <span class="t-kw">from</span> <span class="t-st">'@sugartown/design-system'</span>;</pre>
+<span class="t-kw">import</span> <span class="t-br">{</span> <span class="t-cp">Avatar</span>, <span class="t-cp">Breadcrumb</span>, <span class="t-cp">Ledger</span> <span class="t-br">}</span> <span class="t-kw">from</span> <span class="t-st">'@sugartown/design-system'</span>;</pre>
 
       <h3 class="h3">Minimal (archive page)</h3>
       <div class="code-hd"><span class="code-lang">TSX</span><button class="copy-btn" onclick="cp(this,'c-min')">Copy</button></div>
@@ -436,12 +436,12 @@ kbd{font-family:var(--st-font-family-mono);font-size:.7rem;padding:2px 7px;backg
   <span class="t-pr">title</span>=<span class="t-br">{</span>person.name<span class="t-br">}</span>
   <span class="t-pr">description</span>=<span class="t-br">{</span>person.bio<span class="t-br">}</span>
   <span class="t-pr">tint</span>=<span class="t-st">"var(--st-color-seafoam-300)"</span>
-  <span class="t-pr">metadataCard</span>=<span class="t-br">{</span>&lt;<span class="t-cp">PersonMetadataCard</span> <span class="t-pr">person</span>=<span class="t-br">{</span>person<span class="t-br">}</span> /&gt;<span class="t-br">}</span>
+  <span class="t-pr">metadataCard</span>=<span class="t-br">{</span>&lt;<span class="t-cp">PersonLedger</span> <span class="t-pr">person</span>=<span class="t-br">{</span>person<span class="t-br">}</span> /&gt;<span class="t-br">}</span>
 /&gt;</pre>
 
       <div class="callout c-tip" style="margin-top:20px;">
         <strong>Slot ownership</strong>
-        <code>PageHeader</code> does not own its slot components' internals. Build <code>MetadataCard</code> in the app layer from CMS data and pass the composed node. See <code>Patterns/MetadataCard</code> for that pattern's docs.
+        <code>PageHeader</code> does not own its slot components' internals. Build <code>Ledger</code> in the app layer from CMS data and pass the composed node. See <code>Patterns/Ledger</code> for that pattern's docs.
       </div>
     </section>
 
@@ -465,7 +465,7 @@ kbd{font-family:var(--st-font-family-mono);font-size:.7rem;padding:2px 7px;backg
             <tr><td><span class="p-name">eyebrow</span></td><td><span class="p-type">string</span></td><td><span class="p-def">—</span></td><td></td><td><span class="p-desc">Mono-caps qualifier above the title — role, content type, or taxonomy kind.</span></td></tr>
             <tr><td><span class="p-name">description</span></td><td><span class="p-type">string</span></td><td><span class="p-def">—</span></td><td></td><td><span class="p-desc">Prose below the title — 1–3 sentences, max 62 characters per line.</span></td></tr>
             <tr><td><span class="p-name">count</span></td><td><span class="p-type">number</span></td><td><span class="p-def">—</span></td><td></td><td><span class="p-desc">Item count badge beside the title. Archive and taxonomy pages only.</span></td></tr>
-            <tr><td><span class="p-name">metadataCard</span></td><td><span class="p-type">ReactNode</span></td><td><span class="p-def">—</span></td><td></td><td><span class="p-desc">MetadataCard pattern slot — renders below the identity block, full width.</span></td></tr>
+            <tr><td><span class="p-name">metadataCard</span></td><td><span class="p-type">ReactNode</span></td><td><span class="p-def">—</span></td><td></td><td><span class="p-desc">Ledger pattern slot — renders below the identity block, full width.</span></td></tr>
             <tr><td><span class="p-name">actions</span></td><td><span class="p-type">ReactNode</span></td><td><span class="p-def">—</span></td><td></td><td><span class="p-desc">Action slot — edit button or CTA, top-right, aligned with the breadcrumb.</span></td></tr>
             <tr><td><span class="p-name">tint</span></td><td><span class="p-type">string</span></td><td><span class="p-def">—</span></td><td></td><td><span class="p-desc">CSS color applied via <code>color-mix</code> at 10% over surface. Use DS tokens only.</span></td></tr>
             <tr><td><span class="p-name">className</span></td><td><span class="p-type">string</span></td><td><span class="p-def">—</span></td><td></td><td><span class="p-desc">Additional class names passed to the root element.</span></td></tr>
@@ -531,7 +531,7 @@ kbd{font-family:var(--st-font-family-mono);font-size:.7rem;padding:2px 7px;backg
       <span class="t-pr">eyebrow</span>=<span class="t-st">"Design Engineer"</span>
       <span class="t-pr">title</span>=<span class="t-st">"Bex Walton"</span>
       <span class="t-pr">tint</span>=<span class="t-st">"var(--st-color-seafoam-300)"</span>
-      <span class="t-pr">metadataCard</span>=<span class="t-br">{</span>&lt;<span class="t-cp">PersonMetadataCard</span> <span class="t-pr">person</span>=<span class="t-br">{</span>person<span class="t-br">}</span> /&gt;<span class="t-br">}</span>
+      <span class="t-pr">metadataCard</span>=<span class="t-br">{</span>&lt;<span class="t-cp">PersonLedger</span> <span class="t-pr">person</span>=<span class="t-br">{</span>person<span class="t-br">}</span> /&gt;<span class="t-br">}</span>
     /&gt;
   ),
 <span class="t-br">}</span>;</pre>
@@ -555,7 +555,7 @@ kbd{font-family:var(--st-font-family-mono);font-size:.7rem;padding:2px 7px;backg
           <ul class="dd-list">
             <li class="dd-item">Use DS colour tokens for the <code>tint</code> prop — never freeform hex values.</li>
             <li class="dd-item">Pass only the props relevant to your page type — omit slots that don't apply.</li>
-            <li class="dd-item">Build <code>MetadataCard</code> in the app layer from CMS data, then pass as a slot.</li>
+            <li class="dd-item">Build <code>Ledger</code> in the app layer from CMS data, then pass as a slot.</li>
             <li class="dd-item">Place <code>FilterBar</code> below <code>PageHeader</code> in the page layout, not inside it.</li>
             <li class="dd-item">Use the <code>actions</code> slot for admin/edit controls — keep them to one element.</li>
           </ul>
@@ -624,7 +624,7 @@ kbd{font-family:var(--st-font-family-mono);font-size:.7rem;padding:2px 7px;backg
         <div class="tok-group-hd">Colour &amp; Surface</div>
         <table class="tok-table"><tbody>
           <tr><td>--st-color-bg-surface</td><td>#FAFAFA</td><td>Base background (untinted)</td></tr>
-          <tr><td>--st-color-border-default</td><td>#E4E4E5</td><td>Bottom border + MetadataCard border</td></tr>
+          <tr><td>--st-color-border-default</td><td>#E4E4E5</td><td>Bottom border + Ledger border</td></tr>
           <tr><td>--st-color-text-default</td><td>#0a0f1a</td><td>Title colour</td></tr>
           <tr><td>--st-color-text-secondary</td><td>#525252</td><td>Description colour</td></tr>
           <tr><td>--st-color-text-muted</td><td>#6c6c6f</td><td>Eyebrow + count colour</td></tr>
@@ -634,7 +634,7 @@ kbd{font-family:var(--st-font-family-mono);font-size:.7rem;padding:2px 7px;backg
         <div class="tok-group-hd">Spacing</div>
         <table class="tok-table"><tbody>
           <tr><td>--st-space-5</td><td>24px</td><td>Vertical rhythm inside the inner container</td></tr>
-          <tr><td>--st-space-6</td><td>32px</td><td>Gap between identity block and MetadataCard slot</td></tr>
+          <tr><td>--st-space-6</td><td>32px</td><td>Gap between identity block and Ledger slot</td></tr>
         </tbody></table>
       </div>
     </section>
@@ -743,7 +743,7 @@ kbd{font-family:var(--st-font-family-mono);font-size:.7rem;padding:2px 7px;backg
       <div class="anote">RULES — Only include components with a direct relationship: slot dependencies, alternatives, or frequent co-usage. Two fields per card: why it relates + when to use it instead. Do not list every component in the system.</div>
 
       <div class="rel-grid">
-        <div class="rel-card"><div class="rel-name">MetadataCard</div><div class="rel-why">Consumed as the <code>metadataCard</code> slot — renders the catalogue-card metadata grid below the identity block.</div><div class="rel-when">See Patterns/MetadataCard for slot structure and field mapping.</div></div>
+        <div class="rel-card"><div class="rel-name">Ledger</div><div class="rel-why">Consumed as the <code>metadataCard</code> slot — renders the catalogue-card metadata grid below the identity block.</div><div class="rel-when">See Patterns/Ledger for slot structure and field mapping.</div></div>
         <div class="rel-card"><div class="rel-name">Breadcrumb</div><div class="rel-why">Consumed as the <code>breadcrumb</code> slot — provides the back-navigation element with correct ARIA landmark.</div><div class="rel-when">Never implement a custom breadcrumb — always pass the DS component.</div></div>
         <div class="rel-card"><div class="rel-name">Avatar</div><div class="rel-why">Consumed as the <code>media</code> slot on entity pages — provides the circular identity image with fallback.</div><div class="rel-when">Use <code>size="xl"</code> in PageHeader context.</div></div>
         <div class="rel-card"><div class="rel-name">SectionLabel</div><div class="rel-why">The within-page heading alternative — use when you need a labelled section heading below the PageHeader, not another page title.</div><div class="rel-when">Use instead of PageHeader for sub-sections and content area headings.</div></div>

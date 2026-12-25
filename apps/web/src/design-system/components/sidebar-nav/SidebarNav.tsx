@@ -5,43 +5,60 @@
  * Not for: the side column that holds it (Sidebar). Also goes inside Drawer on small screens. (#484)
  *
  * Encapsulates: link rendering with active-state styling, useScrollspy
- * integration, optional collapsible wrapper, external-link treatment.
+ * integration, external-link treatment.
  *
  * Each sidebar shell (PageSidebar, PlatformSidebar, etc.) keeps its own
  * layout wrapper (sticky, gutter, breakpoint behaviour) but delegates
  * link list rendering to this component.
- *
- * Props:
- *   items       – { id, label, href, external?, level? }[]
- *                 id    = DOM element ID to observe for scrollspy
- *                 href  = link target (usually `#id` or full path with hash)
- *                 level = indent depth, 2 (default) or 3 (sub-item)
- *   label       – section heading rendered above the list
- *   activeId    – externally controlled active ID; if provided, skips internal scrollspy
- *   scrollspyOptions – { rootMargin, resetKey } forwarded to useScrollspy
- *   collapsible – wrap the list in a <details> element (default false)
- *   defaultOpen – initial open state when collapsible=true (default true)
- *   ariaLabel   – <nav> aria-label (default: value of label prop)
  */
-import { useState, useEffect } from 'react'
+import { Link } from '@sugartown/design-system'
 import useScrollspy from '../../../lib/useScrollspy'
 import styles from './SidebarNav.module.css'
+
+export interface SidebarNavItem {
+  /** DOM id of the section to watch, when the list tracks scrolling. Matched against `activeId`. */
+  id: string
+  label: string
+  /** Link target: `#id`, or a full path. */
+  href: string
+  /** Opens in a new tab and shows an arrow. Never marked as current. */
+  external?: boolean
+  /** Indent: 2 (default), or 3 for a sub-item. */
+  level?: number
+}
+
+interface SidebarNavBaseProps {
+  /** The links, in order. */
+  items?: SidebarNavItem[]
+  /** The current item, when the caller decides it. Without it the list tracks scrolling. */
+  activeId?: string | null
+}
+
+// A navigation region needs a name, so a list that draws its own <nav> must bring one (#509).
+type SidebarNavNameProps =
+  | {
+      /** Heading above the list. Also the accessible name when `ariaLabel` is not set. */
+      label: string
+      /** Accessible name of the `<nav>`. */
+      ariaLabel?: string
+      /** The list sits inside the caller's own named `<nav>`, so it draws none. */
+      nested?: false
+    }
+  | { label?: undefined; ariaLabel: string; nested?: false }
+  | { label?: undefined; ariaLabel?: undefined; nested: true }
+
+export type SidebarNavProps = SidebarNavBaseProps & SidebarNavNameProps
 
 export default function SidebarNav({
   items = [],
   label,
   activeId: externalActiveId,
-  scrollspyOptions,
-  collapsible = false,
-  defaultOpen = true,
   ariaLabel,
-}) {
-  const [open, setOpen] = useState(defaultOpen)
-  useEffect(() => { setOpen(defaultOpen) }, [defaultOpen])
-
+  nested = false,
+}: SidebarNavProps) {
   const ids = items.map((item) => item.id)
   // Always call useScrollspy (rules of hooks); ignore result when activeId is controlled externally
-  const scrollActiveId = useScrollspy(ids, scrollspyOptions)
+  const scrollActiveId = useScrollspy(ids)
   const activeId = externalActiveId !== undefined ? externalActiveId : scrollActiveId
 
   const list = (
@@ -68,36 +85,25 @@ export default function SidebarNav({
 
         return (
           <li key={item.id}>
-            <a
+            <Link
               href={item.href}
               className={`${styles.navLink} ${isSubItem ? styles.navLinkSub : ''} ${isActive ? styles.navLinkActive : ''}`}
               aria-current={isActive ? 'location' : undefined}
             >
               {item.label}
-            </a>
+            </Link>
           </li>
         )
       })}
     </ul>
   )
 
-  const nav = (
+  if (nested) return list
+
+  return (
     <nav className={styles.sidebarNav} aria-label={ariaLabel ?? label}>
       {label && <p className={styles.label}>{label}</p>}
       {list}
     </nav>
-  )
-
-  if (!collapsible) return nav
-
-  return (
-    <details
-      className={styles.collapsible}
-      open={open}
-      onToggle={(e) => setOpen(e.currentTarget.open)}
-    >
-      <summary className={styles.summary}>{label}</summary>
-      <div className={styles.collapsibleInner}>{list}</div>
-    </details>
   )
 }

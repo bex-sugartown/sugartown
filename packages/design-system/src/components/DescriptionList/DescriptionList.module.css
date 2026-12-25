@@ -32,82 +32,82 @@
   gap: var(--st-space-half);
 }
 
-/* ── Ledger variant ───────────────────────────────────────────────────────
+/* ── Ruled ───────────────────────────────────────────────────────
    Two-column: continuous column divider + a rule at every row boundary.
    Grid gap is collapsed to 0 with the spacing moved into item padding so
    the hairlines connect instead of floating as disconnected segments.
    The last item spans full width only when it would otherwise dangle
    (odd item count); the row above's bottom rule doubles as its top rule.
    Collapses to stacked dividers below 768px.
-   Line tiers (SUG-177 Phase 2): the ledger's top edge is the Tier 1 section
+   Line tiers (SUG-177 Phase 2): the list's top edge is the Tier 1 section
    rule (--st-color-rule-section); every row and column rule is Tier 2
    (--st-color-rule-accent), the same as the default list's dividers. */
 
-.ledger {
+.ruled {
   border-top: 1px solid var(--st-color-rule-section);
 }
 
-.oneCol.ledger .item:first-child {
+.oneCol.ruled .item:first-child {
   padding-top: var(--st-space-2);
 }
 
-.twoCol.ledger {
+.twoCol.ruled {
   gap: 0;
 }
 
-.twoCol.ledger .item {
+.twoCol.ruled .item {
   padding-block: var(--st-space-3);
   border-bottom: 1px solid var(--st-color-rule-accent);
 }
 
 /* column divider — continuous because the row gap is 0 */
-.twoCol.ledger .item:nth-child(odd):not(:last-child) {
+.twoCol.ruled .item:nth-child(odd):not(:last-child) {
   border-right: 1px solid var(--st-color-rule-accent);
   padding-right: var(--st-space-5);
 }
 
-.twoCol.ledger .item:nth-child(even) {
+.twoCol.ruled .item:nth-child(even) {
   padding-left: var(--st-space-5);
 }
 
 /* last row carries no bottom rule: the lone last item… */
-.twoCol.ledger .item:last-child {
+.twoCol.ruled .item:last-child {
   border-bottom: none;
   padding-bottom: 0;
 }
 
 /* …or both items of the final pair when the count is even */
-.twoCol.ledger .item:nth-child(odd):nth-last-child(2) {
+.twoCol.ruled .item:nth-child(odd):nth-last-child(2) {
   border-bottom: none;
   padding-bottom: 0;
 }
 
 /* odd count: the dangling last item spans the full width */
-.twoCol.ledger .item:last-child:nth-child(odd):not(:first-child) {
+.twoCol.ruled .item:last-child:nth-child(odd):not(:first-child) {
   grid-column: 1 / -1;
 }
 
 @media (max-width: 767px) {
-  .twoCol.ledger {
+  .twoCol.ruled {
     grid-template-columns: 1fr;
   }
 
-  .twoCol.ledger .item:nth-child(odd):not(:last-child) {
+  .twoCol.ruled .item:nth-child(odd):not(:last-child) {
     border-right: none;
     padding-right: 0;
   }
 
-  .twoCol.ledger .item:nth-child(even) {
+  .twoCol.ruled .item:nth-child(even) {
     padding-left: 0;
   }
 
   /* stacked: every row except the last keeps its divider */
-  .twoCol.ledger .item:nth-child(odd):nth-last-child(2) {
+  .twoCol.ruled .item:nth-child(odd):nth-last-child(2) {
     border-bottom: 1px solid var(--st-color-rule-accent);
     padding-bottom: var(--st-space-3);
   }
 
-  .twoCol.ledger .item:last-child {
+  .twoCol.ruled .item:last-child {
     grid-column: auto;
   }
 }
@@ -122,4 +122,70 @@
   font-size: var(--st-font-size-sm);
   color: var(--st-color-text-default);
   margin: 0;
+}
+
+/* ── Cells ────────────────────────────────────────────────────────────────
+   layout="cells": a label header over each value, in a grid that wraps. */
+
+.cells {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+}
+
+.cells .item {
+  border-right: 1px solid var(--st-color-rule-accent);
+}
+
+.cells .item:last-child {
+  border-right: none;
+}
+
+.cells .term,
+.rows .term {
+  font-size: var(--st-metadata-density-label-size);
+  color: var(--st-label-color-badge);
+  background: var(--st-metadata-label-bg);
+}
+
+.cells .term {
+  padding: var(--st-metadata-density-row-pad) 0.625rem;
+  border-bottom: 1px solid var(--st-color-rule-accent);
+}
+
+.cells .detail {
+  padding: 0.375rem 0.625rem;
+}
+
+/* ── Rows ─────────────────────────────────────────────────────────────────
+   layout="rows": a label column beside the value. Two items sit side by side
+   where each has 200px, and stack where they do not. */
+
+.rows {
+  display: grid;
+  overflow-x: clip; /* cuts off the leftmost items' line, see .rows .item */
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+/* Every item has a line on its left, moved 1px out. Only an item with another beside it shows one,
+   at any width the grid wraps (#510). */
+.rows .item {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  align-items: center;
+  margin-left: -1px;
+  border-left: 1px solid var(--st-color-rule-accent);
+}
+
+.rows .term {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: var(--st-metadata-density-row-pad) 0.75rem;
+  border-right: 1px solid var(--st-color-rule-accent);
+}
+
+.rows .detail {
+  padding: var(--st-metadata-density-row-pad) 0.75rem;
 }

@@ -11,13 +11,14 @@ export interface InputProps {
   defaultValue?: string;
   placeholder?: string;
   disabled?: boolean;
+  /** Says the control is required (`aria-required`); set by Field. The form checks the value */
+  required?: boolean;
   /** Error state — applies error border colour */
   hasError?: boolean;
   autoComplete?: string;
   'aria-describedby'?: string;
   onChange?: React.ChangeEventHandler<HTMLInputElement>;
   onBlur?: React.FocusEventHandler<HTMLInputElement>;
-  className?: string;
 }
 
 export function Input({
@@ -28,12 +29,12 @@ export function Input({
   defaultValue,
   placeholder,
   disabled = false,
+  required = false,
   hasError = false,
   autoComplete,
   'aria-describedby': ariaDescribedby,
   onChange,
   onBlur,
-  className,
 }: InputProps) {
   return (
     <input
@@ -44,12 +45,14 @@ export function Input({
       defaultValue={defaultValue}
       placeholder={placeholder}
       disabled={disabled}
+      // Not the native attribute: that makes an empty field `:invalid` and adds the browser's own message (#508).
+      aria-required={required || undefined}
       autoComplete={autoComplete}
       aria-describedby={ariaDescribedby}
       aria-invalid={hasError || undefined}
       onChange={onChange}
       onBlur={onBlur}
-      className={[styles.input, hasError && styles.error, disabled && styles.disabled, className]
+      className={[styles.input, hasError && styles.error, disabled && styles.disabled]
         .filter(Boolean)
         .join(' ')}
     />

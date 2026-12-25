@@ -90,7 +90,7 @@ export default function Pagination({ currentPage, totalPages, onPageChange }) {
                 state={isCurrent ? 'selected' : 'active'}
                 onClick={() => !isCurrent && onPageChange(page)}
                 aria-label={`Page ${page}`}
-                aria-pressed={isCurrent}
+                aria-current={isCurrent ? 'page' : undefined}
               >
                 {page}
               </IndexCell>

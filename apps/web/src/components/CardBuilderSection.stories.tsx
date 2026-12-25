@@ -67,9 +67,8 @@ const CITATION_EXTERNAL = [
 
 // ─── Grid — minimal ────────────────────────────────────────
 
-/** Two-column grid: title + body only. No eyebrow, tags, tools, or image. */
-export const GridMinimal: Story = {
-  name: 'Grid · Minimal',
+/** Default, one CardBuilder driven by the Controls: edit section. A two-column grid, title and body only. */
+export const Default: Story = {
   args: {
     section: {
       _type: 'cardBuilderSection',
@@ -233,7 +232,7 @@ export const GridImages: Story = {
           title: 'Card Heading',
           subtitle: 'Subtitle',
           image: IMAGE_A,
-          overlay: { type: 'duotone-standard' },
+          overlay: { type: 'duotone-subtle' },
           body: bodyWithCitation,
           citations: CITATION_EXTERNAL,
           tags: TAGS_LONG,
@@ -272,7 +271,7 @@ export const ListImages: Story = {
           title: 'Selected Work',
           subtitle: 'CMS migrations, design systems, and the product strategy that connects them.',
           image: IMAGE_A,
-          overlay: { type: 'duotone-standard' },
+          overlay: { type: 'duotone-subtle' },
           body: bodyWithCitation,
           citations: CITATION_EXTERNAL,
           tags: [
@@ -298,4 +297,4 @@ export const ListImages: Story = {
 };
 
 // #353: the file's one Chromatic snapshot, built from the stories above.
-export const Snapshot = snapshotStory(meta, { GridMinimal, GridFull, ListMinimal, ListFull, GridImages, ListImages })
+export const Snapshot = snapshotStory(meta, { Default, GridFull, ListMinimal, ListFull, GridImages, ListImages })

@@ -9,11 +9,12 @@ export interface TextareaProps {
   defaultValue?: string;
   placeholder?: string;
   disabled?: boolean;
+  /** Says the control is required (`aria-required`); set by Field. The form checks the value */
+  required?: boolean;
   hasError?: boolean;
   'aria-describedby'?: string;
   onChange?: React.ChangeEventHandler<HTMLTextAreaElement>;
   onBlur?: React.FocusEventHandler<HTMLTextAreaElement>;
-  className?: string;
 }
 
 export function Textarea({
@@ -24,11 +25,11 @@ export function Textarea({
   defaultValue,
   placeholder,
   disabled = false,
+  required = false,
   hasError = false,
   'aria-describedby': ariaDescribedby,
   onChange,
   onBlur,
-  className,
 }: TextareaProps) {
   return (
     <textarea
@@ -39,11 +40,13 @@ export function Textarea({
       defaultValue={defaultValue}
       placeholder={placeholder}
       disabled={disabled}
+      // Not the native attribute: that makes an empty field `:invalid` and adds the browser's own message (#508).
+      aria-required={required || undefined}
       aria-describedby={ariaDescribedby}
       aria-invalid={hasError || undefined}
       onChange={onChange}
       onBlur={onBlur}
-      className={[styles.textarea, hasError && styles.error, disabled && styles.disabled, className]
+      className={[styles.textarea, hasError && styles.error, disabled && styles.disabled]
         .filter(Boolean)
         .join(' ')}
     />

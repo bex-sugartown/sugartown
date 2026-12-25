@@ -9,9 +9,11 @@
 
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
+import { expect, within } from 'storybook/test';
 import SidebarNav from './SidebarNav';
 
-import { snapshotStory } from '@sugartown/storybook-docs'
+import { ContractPage, snapshotStory } from '@sugartown/storybook-docs'
+import sidebarNavContract from './SidebarNav.contract.md?raw'
 const ITEMS = [
   { id: 'overview',           label: 'Overview',           href: '#overview' },
   { id: 'architecture',       label: 'Architecture',       href: '#architecture' },
@@ -35,32 +37,18 @@ const meta: Meta<typeof SidebarNav> = {
     },
   },
   decorators: [
-    (Story) => (
+    (Story, context) => context.name === 'Contract' ? <Story /> : (
       <div style={{ maxWidth: '240px' }}>
         <Story />
       </div>
     ),
   ],
-  argTypes: {
-    collapsible: {
-      control: 'boolean',
-      description: 'Wrap the list in a `<details>` disclosure element. Use at sm/md breakpoints; leave `false` (default) at lg+.',
-    },
-    defaultOpen: {
-      control: 'boolean',
-      description: 'Initial open state when `collapsible=true`. `true` → nav open; `false` → nav collapsed.',
-      if: { arg: 'collapsible', truthy: true },
-    },
-  },
-  args: {
-    collapsible: false,
-  },
 };
 
 export default meta;
 type Story = StoryObj<typeof SidebarNav>;
 
-/** Large-screen layout — always visible, no disclosure wrapper (`collapsible=false`). */
+/** The list in its own named navigation region. */
 export const Default: Story = {
   args: {
     label: 'On this page',
@@ -69,16 +57,20 @@ export const Default: Story = {
   },
 };
 
-/** Small/medium breakpoint layout — list wrapped in a `<details>` disclosure, open by default. */
-export const Collapsible: Story = {
-  args: {
-    label: 'On this page',
-    items: ITEMS,
-    activeId: 'workspace-topology',
-    collapsible: true,
-    defaultOpen: true,
+/** Inside the caller's own named `<nav>`: the list draws none, so regions do not nest (#509). */
+export const Nested: Story = {
+  args: { items: ITEMS, activeId: 'workspace-topology', nested: true },
+  render: (args) => <nav aria-label="Platform"><SidebarNav {...args} /></nav>,
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getAllByRole('navigation')).toHaveLength(1);
   },
 };
 
 // #353: the file's one Chromatic snapshot, built from the stories above.
-export const Snapshot = snapshotStory(meta, { Default, Collapsible })
+export const Snapshot = snapshotStory(meta, { Default, Nested })
+
+export const Contract: Story = {
+  name: 'Contract',
+  parameters: { layout: 'padded', controls: { disable: true }, actions: { disable: true } },
+  render: () => <ContractPage title="SidebarNav" contract={sidebarNavContract} />,
+};

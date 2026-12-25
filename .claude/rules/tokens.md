@@ -36,7 +36,7 @@ Applies to any CSS file `validate:tokens` scans: `apps/web/src/` (design-system 
 
 **Fallback syntax:** `var(--st-token, <raw value>)` is banned for every value type (`#hex`, `1rem`, `12px`, `0.5`, `normal`). The only permitted form is `var(--st-token, var(--st-primitive))`. `validate:tokens` enforces this. If no matching primitive exists, add it to `tokens.css` first. If no fallback is needed, omit it.
 
-**Token names are contracts, not descriptions.** A token used in 2+ distinct surfaces needs a name that works for all of them. A placement-specific name (`--st-card-folio-bg`) also used in FilterBar headers and MetadataCard label cells is renamed to the shared concept (`--st-card-label-bg`). Full rules: `docs/conventions/token-naming.md`.
+**Token names are contracts, not descriptions.** A token used in 2+ distinct surfaces needs a name that works for all of them. A placement-specific name (`--st-card-folio-bg`) also used in FilterBar headers and Ledger label cells is renamed to the shared concept (`--st-card-label-bg`). Full rules: `docs/conventions/token-naming.md`.
 
 **Theme files are override-only.** `theme.pink-moon.css`, `theme.shop.css`, and any future theme file may only override existing `--st-*` names with other token references. They may not introduce a colour value (hex, rgba, hsla) with no primitive anchor in `tokens.css`; add the primitive first.
 
@@ -85,10 +85,10 @@ When you edit a hand-authored mirrored file (any theme/style file), update **bot
 
 ### Dark mode surface work — pre-flight
 
-Before any structured-surface dark mode CSS pass (MetadataCard, Card, FilterBar, any component with label or folio strips), **inspect the reference component's computed values in the browser first**:
+Before any structured-surface dark mode CSS pass (Ledger, Card, FilterBar, any component with label or folio strips), **inspect the reference component's computed values in the browser first**:
 
 1. Open the reference component (e.g. standard `Card`) in Storybook on `dark-pink-moon` theme
 2. Use DevTools to inspect computed `background-color`, `border-color`, and `color` on each visual zone (card bg, folio/label strip, body, dividers)
 3. Record the exact computed values and trace them back to their tokens via `tokens.css` and `theme.pink-moon.css`
 
-Only then write the target component's CSS. Working forward from token names without checking what they resolve to in dark theme produces glassmorphism surprises. (MetadataCard's dark mode took 3+ correction rounds this way.)
+Only then write the target component's CSS. Working forward from token names without checking what they resolve to in dark theme produces glassmorphism surprises. (Ledger's dark mode took 3+ correction rounds this way.)

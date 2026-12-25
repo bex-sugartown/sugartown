@@ -96,7 +96,7 @@
     gap: 0 var(--st-space-sidebar-gap);
   }
 
-  /* MetadataCard (first aside), page eyebrow, full-span nodes span both columns */
+  /* Ledger (first aside), page eyebrow, full-span nodes span both columns */
   .detailPage[data-has-margin] > aside:first-child,
   .detailPage[data-has-margin] > .pageEyebrow,
   .detailPageFullSpan {
@@ -122,7 +122,7 @@
   }
 }
 
-/* MetadataCard sits outside .detailContext (not covered by flex gap).
+/* Ledger sits outside .detailContext (not covered by flex gap).
    Needs its own bottom margin to separate from the first section. */
 .detailPage > aside:first-child,
 .entityDetailPage > aside:first-of-type {
@@ -138,7 +138,7 @@
   margin-bottom: var(--st-space-section-break-detail);
 }
 
-/* Page-type eyebrow strip — replaces MetadataCard on /:slug root pages.
+/* Page-type eyebrow strip — replaces Ledger on /:slug root pages.
    Mono caps, muted, thin rule above the first section. */
 .pageEyebrow {
   display: flex;
@@ -354,11 +354,12 @@
 
 /* Multi-column grid: 2-up at ~420px on desktop with 220px sidebar.
    minmax(340px, 1fr) prevents 3-column at ~840px content width
-   (3 × 340 = 1020 > 840 → only 2 columns fit).
+   (3 × 340 = 1020 > 840 → only 2 columns fit). min(…, 100%) lets a card shrink on
+   screens narrower than 340px plus the frame, as Grid does (#499).
    Container query below collapses to 1-column when content area is narrow. */
 .archiveGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
   gap: var(--st-space-card-gap);
 }
 
@@ -508,7 +509,7 @@
    when container can't fit 220px + 32px gap + 400px = 652px.
    No container-type — inline-size containment interferes with flex-grow
    negotiation and can collapse the content to its flex-basis.
-   Grid column collapse is handled intrinsically by minmax(340px, 1fr). */
+   Grid column collapse is handled intrinsically by .archiveGrid's minmax(). */
 .archiveContent {
   flex: 1 1 400px;
   min-width: 0;

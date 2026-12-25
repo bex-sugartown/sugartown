@@ -19,7 +19,6 @@ export function ErrorMessage({ id, children, className }: ErrorMessageProps) {
     <p
       id={id}
       role="alert"
-      aria-live="polite"
       className={[styles.errorMessage, className].filter(Boolean).join(' ')}
     >
       {children}

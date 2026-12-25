@@ -3,7 +3,7 @@
  * Route: /releases/:slug
  *
  * Same shell as ArticlePage (vspec ST-147): hero heading is the page title,
- * MetadataCard carries Version and Released, sections render through PageSections.
+ * Ledger carries Version and Released, sections render through PageSections.
  */
 import { useParams } from 'react-router-dom'
 import { useEffect } from 'react'
@@ -18,7 +18,7 @@ import { extractLeadHero } from '../lib/heroUtils'
 import { setPreviewDoc } from '../lib/previewDoc'
 import { CitationNote, CitationZone } from '../design-system'
 import SeoHead from '../components/SeoHead'
-import MetadataCard from '../components/MetadataCard'
+import Ledger from '../components/Ledger'
 import ContentNav from '../components/ContentNav'
 import PageSections from '../components/PageSections'
 import DraftBadge from '../components/DraftBadge'
@@ -51,7 +51,7 @@ export default function ReleaseNotePage() {
       {leadHero && <PageSections sections={[leadHero]} docMeta={{ docType: 'releaseNote', date: note.publishedAt }} />}
       <div className={styles.detailPage} data-has-margin={showMargin || undefined}>
 
-        <MetadataCard
+        <Ledger
           authors={note.authors}
           contentType="Release note"
           contentTypeHref={getArchivePath('releaseNote')}

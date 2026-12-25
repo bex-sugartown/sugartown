@@ -10,7 +10,7 @@ import React from 'react'
  *   Templated pronunciation (/ … / added by template)
  *   Lead definition in DS Inset (summary, labelled "Definition")
  *   Extended definition — full Portable Text incl. nested ordered lists
- *   Metadata ledger — DescriptionList columns={2} ledger
+ *   Metadata ledger — DescriptionList columns={2} ruled
  */
 import { MemoryRouter, Link } from 'react-router-dom'
 import { PortableText } from '@portabletext/react'
@@ -73,6 +73,7 @@ function RefRows({ docs }) {
   )
 }
 
+/** @param {{ term: string, abbreviation?: string, pronunciation?: string, items: any[] }} props */
 function TermShell({ term, abbreviation, pronunciation, items }) {
   return (
     <main className={pageStyles.entityDetailPage}>
@@ -113,14 +114,14 @@ function TermShell({ term, abbreviation, pronunciation, items }) {
         <PortableText value={EXTENDED_DEFINITION} components={sharedPTComponents} />
       </div>
 
-      {items.length > 0 && <DescriptionList items={items} columns={2} ledger />}
+      {items.length > 0 && <DescriptionList items={items} columns={2} ruled />}
     </main>
   )
 }
 
-const statusChip = (status, label) => ({
+const statusChip = (label) => ({
   label: 'Status',
-  value: <Chip variant="badge" status={status} label={label} />,
+  value: <Chip variant="badge" label={label} />,
 })
 
 const relatedTermsRow = {
@@ -177,7 +178,7 @@ export const FullMetadata = {
       term="Node"
       abbreviation="KG"
       pronunciation="/ ˈnōd /"
-      items={[statusChip('evergreen', 'Evergreen'), relatedTermsRow, usedInRow, relatedContentRow, sourcesRow]}
+      items={[statusChip('Evergreen'), relatedTermsRow, usedInRow, relatedContentRow, sourcesRow]}
     />
   ),
 }
@@ -187,7 +188,7 @@ export const Minimal = {
   render: () => (
     <TermShell
       term="Counterfactual"
-      items={[statusChip('exploring', 'Exploring'), relatedTermsRow]}
+      items={[statusChip('Exploring'), relatedTermsRow]}
     />
   ),
 }

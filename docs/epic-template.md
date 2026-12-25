@@ -181,7 +181,7 @@ stage (SUG-246).
 |---|---|---|
 | _e.g. page shell_ | `pageStyles.entityDetailPage` | use |
 | _e.g. related items grid_ | `Grid` + `ContentCard` | use |
-| _e.g. pronunciation line_ | none — inspected pages.module.css, DS, MetadataCard | new `.termPronunciation` — IPA metadata line, no structural equivalent |
+| _e.g. pronunciation line_ | none — inspected pages.module.css, DS, Ledger | new `.termPronunciation` — IPA metadata line, no structural equivalent |
 
 ---
 
@@ -392,9 +392,9 @@ stage (SUG-246).
 
 ---
 
-## Metadata Field Inventory [REQUIRED if MetadataCard or any metadata surface is in scope]
+## Metadata Field Inventory [REQUIRED if Ledger or any metadata surface is in scope]
 
-> For any epic that adds, moves, or changes fields rendered in MetadataCard
+> For any epic that adds, moves, or changes fields rendered in Ledger
 > or a similar structured metadata surface: complete this table before
 > writing code. It prevents fields being missed, rendered outside the
 > component, or merged incorrectly.
@@ -402,7 +402,7 @@ stage (SUG-246).
 > **Taxonomy display rule (non-negotiable):**
 > `projects[]`, `categories[]`, and `tags[]` always render as **three
 > separately labelled rows** — never merged into a single "Classification",
-> "Taxonomy", or combined row. This applies to MetadataCard and any future
+> "Taxonomy", or combined row. This applies to Ledger and any future
 > metadata surface. Enforce it in the AC and in code review.
 
 | Field | Sanity field name | Doc types that have it | Current render location | Post-epic render location |

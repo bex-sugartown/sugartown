@@ -129,6 +129,9 @@ jobs:
         run: pnpm test:ds-contract
       - name: Validate contracts
         run: pnpm validate:contracts
+      # #473, #510: the two prop faults TypeScript never reports. `Type check` above covers the rest.
+      - name: Validate design-system props
+        run: pnpm validate:ds-props
 
       - name: Validate schema parity
         run: pnpm validate:schema-parity

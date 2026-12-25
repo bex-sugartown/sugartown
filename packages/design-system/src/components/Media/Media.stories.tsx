@@ -1,22 +1,19 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Media } from './Media';
+import { ContractPage } from '@sugartown/storybook-docs';
+import mediaContract from './Media.contract.md?raw';
 
 const SAMPLE_IMAGE = 'https://cdn.sanity.io/images/poalmzla/production/d25c51b4126def2a72be61213f4fe69a909151fd-6000x4500.jpg?w=1200&h=800&fit=crop';
 
 // ─── Overlay builder (story layer) ────────────────────────────────────────────
 
-type OverlayPreset = 'none' | 'duotone' | 'duotone-subtle' | 'duotone-extreme' | 'dark-scrim' | 'greyscale' | 'color';
+type OverlayPreset = 'none' | 'duotone-featured' | 'duotone-subtle' | 'duotone-extreme' | 'dark-scrim' | 'greyscale' | 'color';
 
 function buildOverlay(type: OverlayPreset, color = '#ff247d', opacity = 40) {
   if (type === 'none' || !type) return undefined;
-  if (type === 'duotone')         return { type: 'duotone' as const, duotonePreset: 'standard' as const };
-  if (type === 'duotone-subtle')  return { type: 'duotone' as const, duotonePreset: 'subtle' as const };
-  if (type === 'duotone-extreme') return { type: 'duotone-extreme' as const };
-  if (type === 'dark-scrim')      return { type: 'dark-scrim' as const };
-  if (type === 'greyscale')       return { type: 'greyscale' as const };
-  if (type === 'color')           return { type: 'color' as const, color, opacity };
-  return undefined;
+  if (type === 'color') return { type, overlayColor: color, overlayOpacity: opacity };
+  return { type };
 }
 
 // ─── Meta ─────────────────────────────────────────────────────────────────────
@@ -43,14 +40,13 @@ const meta: Meta<typeof Media> = {
       description: 'CSS aspect-ratio value. Empty = image intrinsic ratio.',
     },
     hoverScale:  { control: 'boolean', description: 'Zoom on hover (default: true when overlay is set)' },
-    bleed:       { control: 'boolean', description: 'Full-bleed — zero border-radius, no margin. Use for full-width hero images.' },
     hotspot:     { table: { disable: true } },
     label:       { table: { disable: true } },
     provenance:  { table: { disable: true } },
     // Story-layer flat controls for overlay (not a real prop — mapped to overlay object in render)
     overlayType: {
       control: { type: 'select' },
-      options: ['none', 'duotone', 'duotone-subtle', 'duotone-extreme', 'dark-scrim', 'greyscale', 'color'],
+      options: ['none', 'duotone-featured', 'duotone-subtle', 'duotone-extreme', 'dark-scrim', 'greyscale', 'color'],
       description: 'Overlay treatment. Passed as `overlay.type` in the real prop.',
       table: { category: 'Overlay' },
     },
@@ -71,7 +67,7 @@ const meta: Meta<typeof Media> = {
     className: { table: { disable: true } },
   },
   decorators: [
-    (Story) => (
+    (Story, context) => context.name === 'Contract' ? <Story /> : (
       <div style={{ maxWidth: '720px' }}>
         <Story />
       </div>
@@ -123,13 +119,12 @@ export const AspectRatios: Story = {
         <Media src={SAMPLE_IMAGE} alt="Content-width 16:9" aspectRatio="16/9" />
       </div>
       <div>
-        <p style={{ margin: '0 0 0.5rem', fontSize: '0.75rem', fontFamily: 'monospace', color: 'var(--st-color-text-secondary)' }}>21/9 — full bleed / hero (0 radius, 0 margin)</p>
+        <p style={{ margin: '0 0 0.5rem', fontSize: '0.75rem', fontFamily: 'monospace', color: 'var(--st-color-text-secondary)' }}>21/9 — hero</p>
         <Media
           src={SAMPLE_IMAGE}
           alt="Full-width 21:9 hero"
           aspectRatio="21/9"
-          bleed
-          overlay={{ type: 'duotone', duotonePreset: 'featured' }}
+          overlay={{ type: 'duotone-featured' }}
         />
       </div>
     </div>
@@ -139,12 +134,12 @@ export const AspectRatios: Story = {
 // ─── Overlays ─────────────────────────────────────────────────────────────────
 
 const OVERLAY_SAMPLES: Array<{ label: string; overlay: React.ComponentProps<typeof Media>['overlay'] }> = [
-  { label: 'Duotone',         overlay: { type: 'duotone', duotonePreset: 'standard' } },
-  { label: 'Duotone Subtle',  overlay: { type: 'duotone', duotonePreset: 'subtle' } },
+  { label: 'Duotone',         overlay: { type: 'duotone-featured' } },
+  { label: 'Duotone Subtle',  overlay: { type: 'duotone-subtle' } },
   { label: 'Duotone Extreme', overlay: { type: 'duotone-extreme' } },
   { label: 'Dark Scrim',      overlay: { type: 'dark-scrim' } },
   { label: 'Greyscale',       overlay: { type: 'greyscale' } },
-  { label: 'Color Overlay',   overlay: { type: 'color', color: 'var(--st-color-pink)', overlayOpacity: 40 } },
+  { label: 'Color Overlay',   overlay: { type: 'color', overlayColor: 'var(--st-color-pink)', overlayOpacity: 40 } },
 ];
 
 export const Overlays: Story = {
@@ -220,7 +215,7 @@ const LabelCases = () => (
       <Media src={SAMPLE_IMAGE} alt="Label with no detail" label={label()} />
     </LabelCase>
     <LabelCase caption="Label over a duotone overlay" width={480}>
-      <Media src={SAMPLE_IMAGE} alt="Label over duotone" label={label('Gemini')} overlay={{ type: 'duotone', duotonePreset: 'standard' }} />
+      <Media src={SAMPLE_IMAGE} alt="Label over duotone" label={label('Gemini')} overlay={{ type: 'duotone-featured' }} />
     </LabelCase>
     <LabelCase caption="Label with a caption" width={480}>
       <Media src={SAMPLE_IMAGE} alt="Label with a caption" label={label('Gemini')} caption="Caption sits below the image, not under the label." />
@@ -262,16 +257,22 @@ export const Snapshot: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', maxWidth: '720px' }}>
       <Media src={SAMPLE_IMAGE} alt="No overlay" aspectRatio="16/9" caption="Default" />
-      <Media src={SAMPLE_IMAGE} alt="Duotone" aspectRatio="16/9" overlay={{ type: 'duotone', duotonePreset: 'standard' }} caption="Duotone" />
+      <Media src={SAMPLE_IMAGE} alt="Duotone" aspectRatio="16/9" overlay={{ type: 'duotone-featured' }} caption="Duotone" />
       <Media src={SAMPLE_IMAGE} alt="Dark scrim" aspectRatio="16/9" overlay={{ type: 'dark-scrim' }} caption="Dark Scrim" />
       <Media src={SAMPLE_IMAGE} alt="Greyscale" aspectRatio="16/9" overlay={{ type: 'greyscale' }} caption="Greyscale" />
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
         <div style={{ maxWidth: '320px' }}>
           <Media src={SAMPLE_IMAGE} alt="1/1" aspectRatio="1/1" caption="1/1" />
         </div>
-        <Media src={SAMPLE_IMAGE} alt="21/9" aspectRatio="21/9" overlay={{ type: 'duotone', duotonePreset: 'featured' }} caption="21/9" />
+        <Media src={SAMPLE_IMAGE} alt="21/9" aspectRatio="21/9" overlay={{ type: 'duotone-featured' }} caption="21/9" />
       </div>
       <LabelCases />
     </div>
   ),
+};
+
+export const Contract: Story = {
+  name: 'Contract',
+  parameters: { layout: 'padded', controls: { disable: true }, actions: { disable: true } },
+  render: () => <ContractPage title="Media" contract={mediaContract} />,
 };

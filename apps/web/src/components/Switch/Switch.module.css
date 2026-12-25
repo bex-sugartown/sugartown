@@ -1,6 +1,6 @@
 /*
  * Switch (SUG-174) — Pink Moon sharp toggle.
- * Track: 34×18px, radius 0. Knob: 12×12px square, 3px inset.
+ * Track: 34×18px, radius 0. Knob: 10×10px square, 3px inset.
  * Layout: label left, switch right (space-between).
  */
 
@@ -78,12 +78,43 @@
 
 /* Focus ring on track */
 .input:focus-visible + .track {
-  outline: 2px solid color-mix(in srgb, var(--st-color-focus) 30%, transparent);
-  outline-offset: 2px;
+  outline: var(--st-focus-ring);
+  outline-offset: var(--st-focus-ring-offset);
 }
 
 /* Disabled */
 .input:disabled + .track {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+/* Disabled (#510): the whole row says so, not the control alone */
+.row:has(:disabled) {
+  cursor: not-allowed;
+}
+
+.row:has(:disabled) .labelText {
+  color: var(--st-color-text-muted);
+}
+
+/* Forced colours (#510): the browser drops both fills, so on and off looked the same */
+@media (forced-colors: active) {
+  .track::after {
+    background: ButtonText;
+  }
+  .input:checked + .track {
+    background: Highlight;
+  }
+  .input:checked + .track::after {
+    background: HighlightText;
+  }
+  .input:disabled + .track::after {
+    background: GrayText;
+  }
+  .input:checked:disabled + .track {
+    background: GrayText;
+  }
+  .input:checked:disabled + .track::after {
+    background: Canvas;
+  }
 }

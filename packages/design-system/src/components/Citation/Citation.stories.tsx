@@ -1,8 +1,10 @@
 import React from 'react';
+import { expect } from 'storybook/test';
 import type { Meta, StoryObj } from '@storybook/react';
 import { CitationMarker, CitationNote, CitationZone } from './Citation';
 
-import { snapshotStory } from '@sugartown/storybook-docs'
+import { ContractPage, snapshotStory } from '@sugartown/storybook-docs'
+import citationContract from './Citation.contract.md?raw'
 const meta: Meta<{ index: number; note: string }> = {
   title: 'Components/Citation',
   args: { index: 1, note: 'Source: Resume Engine v2.0 — deterministic content selection pipeline' },
@@ -229,4 +231,34 @@ export const TokenAudit: Story = {
 };
 
 // #353: the file's one Chromatic snapshot, built from the stories above.
-export const Snapshot = snapshotStory(meta, { Default, Multiple, InProse, Stress, TokenAudit })
+/** Two cards on one page, each counting from 1: `idPrefix` keeps their links apart (#510). */
+export const TwoLists: Story = {
+  name: 'Two lists on one page',
+  render: () => (
+    <div style={{ display: 'grid', gap: '2rem', maxWidth: 480 }}>
+      {['first', 'second'].map((list) => (
+        <div key={list}>
+          <p>A claim in the {list} list <CitationMarker index={1} idPrefix={list} /></p>
+          <CitationZone>
+            <CitationNote index={1} idPrefix={list}>Source of the {list} list</CitationNote>
+          </CitationZone>
+        </div>
+      ))}
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const ids = [...canvasElement.querySelectorAll('[id]')].map((el) => el.id);
+    await expect(new Set(ids).size).toBe(ids.length);
+    for (const link of canvasElement.querySelectorAll('a[href^="#"]')) {
+      await expect(ids).toContain(link.getAttribute('href')!.slice(1));
+    }
+  },
+};
+
+export const Snapshot = snapshotStory(meta, { Default, Multiple, InProse, Stress, TokenAudit, TwoLists })
+
+export const Contract: Story = {
+  name: 'Contract',
+  parameters: { layout: 'padded', controls: { disable: true }, actions: { disable: true } },
+  render: () => <ContractPage title="Citation" contract={citationContract} />,
+};

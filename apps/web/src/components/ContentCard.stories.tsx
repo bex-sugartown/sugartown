@@ -110,7 +110,7 @@ const BUILDER_ITEM = {
   subtitle: 'How this site is actually built.',
   body: bodyWithCitation,
   image: IMAGE,
-  overlay: { type: 'duotone-standard' },
+  overlay: { type: 'duotone-featured' },
   tools: [{ title: 'Sanity', slug: { current: 'sanity' } }],
   tags: [{ title: 'Design Tokens', slug: { current: 'design-tokens' } }],
   citations: [

@@ -3,7 +3,7 @@ import React from 'react'
  * Pages/ContentDetailPage — content item detail page templates.
  *
  * Documents the shared shell layout used by ArticlePage, NodePage, and
- * CaseStudyPage. Each story shows the structural anatomy: MetadataCard
+ * CaseStudyPage. Each story shows the structural anatomy: Ledger
  * in the left sidebar position, PortableText body in the main column,
  * and PageSidebar (TOC + related) in the right rail.
  *
@@ -17,7 +17,7 @@ import React from 'react'
  */
 import { MemoryRouter } from 'react-router-dom'
 import { PageHeader } from '../design-system'
-import MetadataCard from './MetadataCard'
+import Ledger from './Ledger'
 import PageSidebar from './PageSidebar'
 import pageStyles from '../pages/pages.module.css'
 
@@ -93,7 +93,7 @@ export const ArticleShell = {
         title="What Structured Content Actually Means for Designers"
       />
       <div className={pageStyles.detailPage} data-has-margin>
-        <MetadataCard
+        <Ledger
           authors={mockAuthors}
           contentType="Article"
           contentTypeHref="/articles"
@@ -120,12 +120,12 @@ export const NodeShell = {
         title="The Validator Said Zero Errors. It Was Watching the Wrong Door."
       />
       <div className={pageStyles.detailPage} data-has-margin>
-        <MetadataCard
+        <Ledger
           contentType="Node"
           contentTypeHref="/knowledge-graph"
           publishedAt="2026-04-10T10:00:00Z"
           status="evergreen"
-          categories={[{ _id: 'c2', name: 'Design Engineering', slug: 'design-engineering', colorHex: '#FF247D' }]}
+          categories={[{ _id: 'c2', name: 'Design Engineering', slug: 'design-engineering' }]}
           tags={[{ _id: 't3', name: 'CSS', slug: 'css' }]}
           tools={mockTools}
         />
@@ -146,11 +146,11 @@ export const CaseStudyShell = {
         title="Rebuilding the Content Model for a Global Media Brand"
       />
       <div className={pageStyles.detailPage} data-has-margin>
-        <MetadataCard
+        <Ledger
           authors={mockAuthors}
           contentType="Case Study"
           contentTypeHref="/case-studies"
-          categories={[{ _id: 'c1', name: 'Content Strategy', slug: 'content-strategy', colorHex: '#D4A853' }]}
+          categories={[{ _id: 'c1', name: 'Content Strategy', slug: 'content-strategy' }]}
           tags={[{ _id: 't4', name: 'CMS', slug: 'cms' }]}
           projects={[{ _id: 'proj1', name: 'Media Rebuild', slug: 'media-rebuild', colorHex: '#D4A853' }]}
           status="live"

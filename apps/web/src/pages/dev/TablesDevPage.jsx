@@ -56,6 +56,7 @@ function toRoadmapRow(row) {
   }
 }
 
+/** @param {{ label: string, epics?: any[] }} props */
 function RoadmapLane({ label, epics = [] }) {
   const captionMeta = epics.length ? `${epics.length} ${epics.length === 1 ? 'epic' : 'epics'}` : undefined
   return (
@@ -209,11 +210,10 @@ export default function TablesDevPage() {
           </TableWrap>
         </Section>
 
-        <Section id="registry" label="Table — accent, many columns, layout=fixed">
+        <Section id="registry" label="Table — accent, many columns">
           <TableWrap caption="Full DS registry" captionMeta={`${REGISTRY_ROWS.length} components`}>
             <Table
               tone="accent"
-              layout="fixed"
               columns={REGISTRY_COLUMNS}
               rows={REGISTRY_ROWS}
             />

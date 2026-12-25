@@ -11,7 +11,7 @@
 | Selected or open | toggles, disclosures | solid text-default fill (toggles), pink rule or arrow (disclosures) | rendered probe |
 | Pressed | links, rows, toggles, buttons, cards | inset `--st-state-pressed-shade` on a box, a 2px underline on text, an inverted fill on a small marker | `validate:states`, `tests/smoke/interaction-states.spec.ts` |
 | Focus-visible | everything focusable | `outline: var(--st-focus-ring)` with `--st-focus-ring-offset` | `validate:states`, smoke spec |
-| Disabled | anything with a `disabled` prop | muted, `cursor: not-allowed`, no pointer events | `validate:states` |
+| Disabled | anything with a `disabled` prop | muted, `cursor: not-allowed`, no pointer events (Input and Textarea keep pointer events, so the cursor shows; #508) | `validate:states` |
 | Error | form fields | brand-primary border | vspec |
 | Reduced motion | anything that moves | covered by the global rule in `globals.css` (transitions and animations shortened); a lift or scale also sets `transform: none` | vspec |
 | Forced colors | anything drawn with a box-shadow | a system-colour border or outline, because forced colours removes box-shadow | open: #262 |
