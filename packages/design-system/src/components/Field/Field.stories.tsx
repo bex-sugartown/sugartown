@@ -34,7 +34,12 @@ export const Default: Story = {
   },
 };
 
+// #508: `required` marks the control as well as the label, and the star stays out of the control's name.
 export const Required: Story = {
+  play: async ({ canvasElement }) => {
+    const input = within(canvasElement).getByRole('textbox', { name: 'Email address' });
+    await expect(input).toBeRequired();
+  },
   render: () => (
     <Field label="Email address" htmlFor="email" required>
       <Input id="email" type="email" placeholder="bex@sugartown.io" />
@@ -71,21 +76,25 @@ export const WithError: Story = {
   ),
 };
 
+// #508: the control's own aria-describedby (a hidden note here) is kept, ahead of the help and the error.
 export const WithHelperAndError: Story = {
   play: async ({ canvasElement }) => {
     await expect(within(canvasElement).getByLabelText('Email address')).toHaveAccessibleDescription(
-      'We will never share your email. Please enter a valid email address.',
+      'Work or personal. We will never share your email. Please enter a valid email address.',
     );
   },
   render: () => (
-    <Field
-      label="Email address"
-      htmlFor="email"
-      helperText="We will never share your email."
-      errorMessage="Please enter a valid email address."
-    >
-      <Input id="email" type="email" defaultValue="not-valid" />
-    </Field>
+    <>
+      <Field
+        label="Email address"
+        htmlFor="email"
+        helperText="We will never share your email."
+        errorMessage="Please enter a valid email address."
+      >
+        <Input id="email" type="email" defaultValue="not-valid" aria-describedby="email-note" />
+      </Field>
+      <span id="email-note" hidden>Work or personal.</span>
+    </>
   ),
 };
 

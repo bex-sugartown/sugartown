@@ -9,6 +9,8 @@ export interface TextareaProps {
   defaultValue?: string;
   placeholder?: string;
   disabled?: boolean;
+  /** Says the control is required (`aria-required`); set by Field. The form checks the value */
+  required?: boolean;
   hasError?: boolean;
   'aria-describedby'?: string;
   onChange?: React.ChangeEventHandler<HTMLTextAreaElement>;
@@ -24,6 +26,7 @@ export function Textarea({
   defaultValue,
   placeholder,
   disabled = false,
+  required = false,
   hasError = false,
   'aria-describedby': ariaDescribedby,
   onChange,
@@ -39,6 +42,8 @@ export function Textarea({
       defaultValue={defaultValue}
       placeholder={placeholder}
       disabled={disabled}
+      // Not the native attribute: that makes an empty field `:invalid` and adds the browser's own message (#508).
+      aria-required={required || undefined}
       aria-describedby={ariaDescribedby}
       aria-invalid={hasError || undefined}
       onChange={onChange}

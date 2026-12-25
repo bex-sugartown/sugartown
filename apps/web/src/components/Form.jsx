@@ -111,8 +111,8 @@ export default function Form({ fields: fieldSchema, action, onSubmit: onSubmitPr
 
   return (
     <form className={styles.form} onSubmit={handleSubmit} noValidate>
-      {fieldSchema.map(({ name, label, type = 'text', rows, autoComplete }) => (
-        <Field key={name} label={label} htmlFor={`form-${name}`} errorMessage={errors[name]}>
+      {fieldSchema.map(({ name, label, type = 'text', rows, required, autoComplete }) => (
+        <Field key={name} label={label} htmlFor={`form-${name}`} required={required} errorMessage={errors[name]}>
           {type === 'textarea' ? (
             <Textarea
               id={`form-${name}`}

@@ -29,9 +29,10 @@ Pass `value` with `onChange` when the caller holds the text, or `defaultValue` w
 | State | Look |
 |---|---|
 | Hover | Stronger border |
-| Focus | Border in the focus colour |
-| Error | Pink border and `aria-invalid`; set by Field. Hover replaces the pink border (#508) |
-| Disabled | Half opacity |
+| Focus | Border in the focus colour. In forced colours (Windows high contrast), a 2px outline as well |
+| Required | No change of its own; Field draws the star. `aria-required` is set by Field |
+| Error | Pink border and `aria-invalid`; set by Field. The border stays on hover. It is the same pink as focus, so Field's message is what says there is an error |
+| Disabled | Half opacity and the "not allowed" pointer; no hover change |
 
 ## Forbidden combinations
 
@@ -40,6 +41,7 @@ Pass `value` with `onChange` when the caller holds the text, or `defaultValue` w
 | Textarea without a Field or a label for its `id` | unenforced: the box has no name |
 | `value` with `defaultValue` | unenforced: React warns and uses `value` |
 | `value` without `onChange` | unenforced: the reader cannot type |
+| `required` as the only check | unenforced: it tells the reader, and does not stop the form being sent |
 | `placeholder` in place of a label | unenforced: it goes when the reader types |
 
 ## Props
@@ -54,6 +56,7 @@ Pass `value` with `onChange` when the caller holds the text, or `defaultValue` w
 | `defaultValue` | `string` | no |  |  |
 | `placeholder` | `string` | no |  |  |
 | `disabled` | `boolean` | no | `false` |  |
+| `required` | `boolean` | no | `false` | Says the control is required (`aria-required`); set by Field. |
 | `hasError` | `boolean` | no | `false` |  |
 | `aria-describedby` | `string` | no |  |  |
 | `onChange` | `React.ChangeEventHandler<HTMLTextAreaElement, Element>` | no |  |  |
