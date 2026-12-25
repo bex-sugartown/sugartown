@@ -56,6 +56,7 @@ function toRoadmapRow(row) {
   }
 }
 
+/** @param {{ label: string, epics?: any[] }} props */
 function RoadmapLane({ label, epics = [] }) {
   const captionMeta = epics.length ? `${epics.length} ${epics.length === 1 ? 'epic' : 'epics'}` : undefined
   return (

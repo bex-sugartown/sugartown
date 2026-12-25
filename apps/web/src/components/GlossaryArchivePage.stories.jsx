@@ -57,6 +57,7 @@ const TERMS = [
 
 const LETTERS = ['C', 'H', 'N']
 
+/** @param {{ filterLetter?: string | null }} props */
 function ArchiveShell({ filterLetter: initialLetter = null }) {
   const [filterLetter, setFilterLetter] = useState(initialLetter)
   const visibleLetters = filterLetter ? LETTERS.filter((l) => l === filterLetter) : LETTERS

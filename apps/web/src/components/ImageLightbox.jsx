@@ -30,9 +30,10 @@ function assetSize(url, asset) {
   return m ? { w: Number(m[1]), h: Number(m[2]), isSvg: m[3] === 'svg' } : null
 }
 
+/** @param {{ images: any, initialIndex?: number, onClose: () => void, onIndexChange?: (index: number) => void }} props */
 export default function ImageLightbox({ images, initialIndex = 0, onClose, onIndexChange }) {
   const [currentIndex, setCurrentIndex] = useState(initialIndex)
-  const closeRef = useRef(null)
+  const closeRef = useRef(/** @type {HTMLButtonElement | null} */ (null))
 
   // Tell the caller which image is showing, so a carousel can move to it on close (ST-205).
   const onIndexChangeRef = useRef(onIndexChange)
@@ -74,7 +75,7 @@ export default function ImageLightbox({ images, initialIndex = 0, onClose, onInd
 
   // Focus the close button on mount; give focus back to whatever opened the lightbox on close (ST-205)
   useEffect(() => {
-    const opener = document.activeElement
+    const opener = /** @type {HTMLElement | null} */ (document.activeElement)
     closeRef.current?.focus()
     return () => {
       if (opener && opener !== document.body && typeof opener.focus === 'function') {

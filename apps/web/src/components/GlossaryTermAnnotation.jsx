@@ -19,9 +19,9 @@ import styles from '../pages/GlossaryPage.module.css'
 export default function GlossaryTermAnnotation({ value, children }) {
   const termRef = value?.term
   const [shown, setShown] = useState(false)
-  const [popoverPos, setPopoverPos] = useState(null)
-  const termElRef = useRef(null)
-  const hideTimer = useRef(null)
+  const [popoverPos, setPopoverPos] = useState(/** @type {{ left: number, top: number } | null} */ (null))
+  const termElRef = useRef(/** @type {HTMLElement | null} */ (null))
+  const hideTimer = useRef(/** @type {any} */ (null))
   const popoverId = useId()
   // An outer mark on the same span already drew an anchor (#143): keep the hover popover,
   // skip our own <a>. The popover's "Read full definition" link still reaches the term page.

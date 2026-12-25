@@ -63,9 +63,7 @@ const NAV_SECTIONS = [
 // All hash segment IDs across all sections — watched by scroll observer
 const ALL_HASH_IDS = NAV_SECTIONS
   .flatMap((s) => s.items ?? [])
-  .filter((item) => item.to)
-  .map((item) => item.to.split('#')[1])
-  .filter(Boolean)
+  .flatMap((item) => item.to?.split('#')[1] ?? [])
 
 // ── Scroll-aware active section hook ────────────────────────────────────────
 // Delegates IO-based scrollspy to useScrollspy; handles hash-seeded initial

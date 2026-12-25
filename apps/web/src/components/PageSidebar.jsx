@@ -107,6 +107,7 @@ export function hasSidebarContent({ sections, content, related, series, tools, a
   )
 }
 
+/** @param {{ sections?: any, content?: any, related?: any, series?: any, partNumber?: any, tools?: any, authors?: any, aiDisclosure?: any }} props */
 export default function PageSidebar({
   sections,
   content,

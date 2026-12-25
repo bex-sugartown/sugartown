@@ -54,7 +54,7 @@ window.addEventListener('load', () => {
   setTimeout(() => writeFlag(null), 10000)
 })
 
-createRoot(document.getElementById('root')).render(
+createRoot(/** @type {HTMLElement} */ (document.getElementById('root'))).render(
   <StrictMode>
     <BrowserRouter>
       <DesignSystemProvider>

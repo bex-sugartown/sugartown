@@ -74,7 +74,7 @@ function gtag() {
 
 function readStored() {
   try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY))
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null')
   } catch {
     return null
   }

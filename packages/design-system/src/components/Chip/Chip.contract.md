@@ -76,7 +76,7 @@ Hover, pressed, selected and focus follow the ST-251 interaction contract (`docs
 | Any `aria-*` prop not in the table below | `pnpm validate:ds-props`, in `apps/web` (#510) |
 | `tone="inverse"` on a `md` chip | unenforced: designed for `size="fluid"` over an image |
 
-`tsc:` rows reach the components in this package (`pnpm typecheck`) and every render site in `apps/web`, `.jsx` included (`pnpm validate:ds-props`, #473). They do not reach this package's own story files, or a prop passed through an untyped spread. In `apps/web` those are `TrustReportSection.jsx` and `GovernancePage.jsx`.
+`tsc:` rows reach the components in this package and every render site in `apps/web`, `.jsx` included (`pnpm typecheck`, #503). They do not reach this package's own story files, or a prop passed through an untyped spread. In `apps/web` those are `TrustReportSection.jsx` and `GovernancePage.jsx`.
 
 ## Props
 

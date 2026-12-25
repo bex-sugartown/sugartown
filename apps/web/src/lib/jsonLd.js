@@ -258,12 +258,14 @@ const TLDR_TYPES = new Set(['article', 'node', 'caseStudy', 'page'])
 
 export function generateJsonLd(doc, siteSettings, { imageUrl = null } = {}) {
   const base = siteBase(siteSettings)
+  /** @type {any[]} */
   const graph = [
     buildOrganization(siteSettings, base),
     buildWebSite(siteSettings, base),
   ]
 
   if (doc?._type) {
+    /** @type {any} */
     let pageSchema = null
     switch (doc._type) {
       case 'article':

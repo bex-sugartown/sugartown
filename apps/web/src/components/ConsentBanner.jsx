@@ -30,12 +30,12 @@ export default function ConsentBanner() {
   const [open, setOpen] = useState(() => optIn && getConsent() === null)
   const [current, setCurrent] = useState(() => getEffectiveConsent())
   const [fromSettings, setFromSettings] = useState(false)
-  const barRef = useRef(null)
-  const returnFocusRef = useRef(null)
+  const barRef = useRef(/** @type {HTMLDivElement | null} */ (null))
+  const returnFocusRef = useRef(/** @type {HTMLElement | null} */ (null))
 
   useEffect(() => {
     function onOpen() {
-      returnFocusRef.current = document.activeElement
+      returnFocusRef.current = /** @type {HTMLElement | null} */ (document.activeElement)
       setCurrent(getEffectiveConsent())
       setFromSettings(true)
       setOpen(true)

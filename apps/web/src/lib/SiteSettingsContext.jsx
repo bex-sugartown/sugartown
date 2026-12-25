@@ -7,7 +7,7 @@
  */
 import { createContext, useContext } from 'react'
 
-export const SiteSettingsContext = createContext(null)
+export const SiteSettingsContext = createContext(/** @type {any} */ (null))
 
 /**
  * useSiteSettings() → siteSettings object | null

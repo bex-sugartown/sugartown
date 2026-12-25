@@ -74,7 +74,7 @@ export function useFilterState() {
   // ── Read: parse currentPage from URL ────────────────────────────────────
   const currentPage = useMemo(() => {
     const raw = searchParams.get('page')
-    const n = parseInt(raw, 10)
+    const n = parseInt(raw ?? '', 10)
     return Number.isFinite(n) && n >= 1 ? n : 1
   }, [searchParams])
 

@@ -27,7 +27,8 @@ function buildCitationIndexMap(body) {
   return map
 }
 
-/** Portable Text renderer for card bodies: styled text only, no images. */
+/** Portable Text renderer for card bodies: styled text only, no images.
+ * @returns {Partial<import('@portabletext/react').PortableTextReactComponents>} */
 function makeBodyComponents(citationIndexMap, idPrefix) {
   return {
     block: {

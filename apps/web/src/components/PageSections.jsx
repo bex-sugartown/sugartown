@@ -30,6 +30,7 @@ import styles from './PageSections.module.css'
 const TrustReportSection = lazy(() => import('./TrustReportSection'))
 
 // Hero fine print: "November 14, 2025"
+/** @type {Intl.DateTimeFormatOptions} */
 const LONG_DATE = { year: 'numeric', month: 'long', day: 'numeric' }
 
 /**
@@ -100,6 +101,7 @@ function headingAnchor(children) {
 }
 
 // Portable Text components for text sections
+/** @satisfies {Partial<import('@portabletext/react').PortableTextReactComponents>} */
 const portableTextComponents = {
   block: {
     h1: ({ children }) => <h2 className={styles.h2} id={headingAnchor(children)}>{children}</h2>,
@@ -186,6 +188,7 @@ function StatRail() {
 // Hero Section Component — exported for Storybook
 export function HeroSection({ section }) {
   const { heading, subheading, eyebrow, imageTreatment, backgroundImage, ctas, imageWidth, showStatRail, showMetaFinePrint } = section
+  /** @type {React.CSSProperties} */
   const backgroundStyles = {}
   const hasImage = backgroundImage?.asset
   const aiLabel = hasImage ? aiLabelProps(backgroundImage) : undefined
@@ -267,7 +270,7 @@ export function HeroSection({ section }) {
         const meta = section._meta
         const published = meta.date ? new Date(meta.date) : null
         const updated = meta.updatedAt ? new Date(meta.updatedAt) : null
-        const showUpdated = updated && published && (updated - published) > 86400000
+        const showUpdated = updated && published && (updated.getTime() - published.getTime()) > 86400000
         return (
           <p className={styles.heroMeta}>
             {published && `Published ${formatDate(published, LONG_DATE, 'en-US')}`}
@@ -337,6 +340,7 @@ function TextSection({ section }) {
  * In a carousel the slide wrapper owns the click (peek slide advances, active slide opens the
  * lightbox) and a slide's link is shown in the lightbox, so the image is rendered unwrapped (ST-205).
  */
+/** @param {{ image: any, index: number, onLightbox: (index: number) => void, treatment?: any, layout?: string, inCarousel?: boolean }} props */
 function GalleryImage({ image, index, onLightbox, treatment, layout, inCarousel }) {
   if (!image.asset) return null
 
@@ -416,10 +420,10 @@ function CarouselDots({ count, activeIndex, onDotClick }) {
 // Image Gallery Section Component
 function ImageGallerySection({ section }) {
   const { heading, layout, images, treatment } = section
-  const [lightboxIndex, setLightboxIndex] = useState(null)
+  const [lightboxIndex, setLightboxIndex] = useState(/** @type {number | null} */ (null))
   const [activeSlide, setActiveSlide] = useState(0)
-  const scrollRef = useRef(null)
-  const slideRefs = useRef([])
+  const scrollRef = useRef(/** @type {HTMLDivElement | null} */ (null))
+  const slideRefs = useRef(/** @type {(Element | null)[]} */ ([]))
   const lightboxCurrentRef = useRef(0) // image showing in the lightbox, so the carousel can follow it on close (ST-205)
 
   const isCarousel = layout === 'carousel'
@@ -499,7 +503,7 @@ function ImageGallerySection({ section }) {
               {images.map((image, index) => (
                 <div
                   key={index}
-                  ref={(el) => (slideRefs.current[index] = el)}
+                  ref={(el) => { slideRefs.current[index] = el }}
                   className={styles.carouselSlide}
                   data-active={index === activeSlide}
                   onClickCapture={(e) => handleSlideClickCapture(e, index)}
@@ -593,14 +597,15 @@ function loadMermaid() {
   return mermaidPromise
 }
 
+/** @param {{ code: any, direction?: string, caption?: any, sectionId?: string, className?: string, _key?: string }} props */
 function MermaidDiagram({ code, direction, caption, sectionId, className, _key }) {
   // Patch the layout direction into the first flowchart/graph line if specified
   const resolvedCode = direction && code
     ? code.replace(/^(flowchart|graph)\s+\w+/m, `$1 ${direction === 'horizontal' ? 'LR' : 'TD'}`)
     : code
 
-  const containerRef = useRef(null)
-  const [error, setError] = useState(null)
+  const containerRef = useRef(/** @type {HTMLDivElement | null} */ (null))
+  const [error, setError] = useState(/** @type {string | null} */ (null))
   // useId is stable and pure; strip its punctuation so the id is a valid
   // CSS selector, which Mermaid needs for the SVG's scoped <style>.
   const fallbackId = useId().replace(/[^a-zA-Z0-9_-]/g, '')
@@ -748,7 +753,7 @@ function MermaidDiagram({ code, direction, caption, sectionId, className, _key }
 //     Vimeo, YouTube today) — a new provider is a re-audit trigger, not an
 //     automatic addition
 function HtmlSection({ section }) {
-  const containerRef = useRef(null)
+  const containerRef = useRef(/** @type {HTMLDivElement | null} */ (null))
 
   useEffect(() => {
     const container = containerRef.current
@@ -912,6 +917,7 @@ export { MermaidDiagram }
 // Main Section Renderer
 // context="detail" — sections inherit containment from parent .detailPage (no own max-width / padding-inline)
 // context="full"   — sections self-contain (default, used on standalone pages)
+/** @param {{ sections: any, context?: string, docMeta?: any }} props */
 export default function PageSections({ sections, context = 'full', docMeta }) {
   if (!sections || sections.length === 0) return null
 

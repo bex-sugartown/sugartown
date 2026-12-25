@@ -1063,13 +1063,13 @@ const PROBES = [
   },
 
   {
-    gate: 'validate:ds-props (undeclared prop)',
+    gate: 'typecheck (apps/web)',
     // The tag name is a regex group so `ds:usage` does not count this file as a render site.
-    why: 'a prop a design-system component does not declare must be caught in a .jsx caller (#473)',
+    why: 'a prop a design-system component does not declare must be caught in a .jsx caller (#473, #503)',
     run: () =>
       gateProbe({
-        cmd: 'node',
-        args: ['scripts/validate-ds-props.js'],
+        cmd: 'pnpm',
+        args: ['--filter', 'web', 'typecheck'],
         success: 'caught the undeclared prop on Button',
         breakIt: () =>
           mutateFile(

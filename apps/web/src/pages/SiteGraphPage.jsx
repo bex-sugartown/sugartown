@@ -115,13 +115,13 @@ function filterGraph(siteGraph, typeFilter) {
 export default function SiteGraphPage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const [typeFilter, setTypeFilter]     = useState(() => {
-    const p = searchParams.get('type')
+    const p = searchParams.get('type') ?? 'all'
     return FILTER_TYPES.some(f => f.key === p) ? p : 'all'
   })
-  const [selectedNode, setSelectedNode] = useState(null)
-  const railRef                         = useRef(null)
-  const [allItems, setAllItems]         = useState(null)
-  const [archiveDoc, setArchiveDoc]     = useState(null)
+  const [selectedNode, setSelectedNode] = useState(/** @type {any} */ (null))
+  const railRef                         = useRef(/** @type {any} */ (null))
+  const [allItems, setAllItems]         = useState(/** @type {any[] | null} */ (null))
+  const [archiveDoc, setArchiveDoc]     = useState(/** @type {any} */ (null))
   const [loading, setLoading]           = useState(true)
   const siteSettings                    = useSiteSettings()
 
@@ -181,6 +181,7 @@ export default function SiteGraphPage() {
   const handleFilterChange = useCallback(key => {
     setTypeFilter(key)
     setSelectedNode(null)
+    /** @type {Record<string, string>} */
     const params = key === 'all' ? {} : { type: key }
     setSearchParams(params, { replace: true })
   }, [setSearchParams])

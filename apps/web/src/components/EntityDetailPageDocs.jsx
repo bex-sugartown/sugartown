@@ -9,6 +9,7 @@ import {
   AiGeneratedFooter,
 } from '@sugartown/storybook-docs';
 
+/** @type {Record<string, React.CSSProperties>} */
 const s = {
   ...docStyles,
   page:     { fontFamily: 'var(--st-font-family-ui)', color: 'var(--st-color-text-primary)', lineHeight: 1.6, maxWidth: '860px', background: 'var(--st-color-bg)' },

@@ -30,7 +30,7 @@ Button is the control that starts an action or goes to a place, drawn as a solid
 | `secondary` | Lime fill, dark label | Supporting, high-visibility action |
 | `tertiary` | Transparent; maroon outline and label in light, lime in dark | Low emphasis, or over a dark surface |
 
-`onClick` runs on a button and on a link; a link still navigates. `aria-*` and `data-*` attributes pass through to the element. Any other prop not in the table below is a type error, and `pnpm validate:ds-props` applies that to `.jsx` callers.
+`onClick` runs on a button and on a link; a link still navigates. `aria-*` and `data-*` attributes pass through to the element. Any other prop not in the table below is a type error, and `pnpm typecheck` applies that to `.jsx` callers.
 
 Sizes: `sm`, `md` (default), `lg`. No production caller passes `size="lg"` or `type="reset"`: `lg` is kept as the top step of the scale, and `reset` because it is one of the element's own types (#511). `iconBefore` and `iconAfter` take a node beside the label.
 

@@ -21,6 +21,7 @@
 import styles from './FilterStrip.module.css'
 import { Chip } from '../design-system'
 
+/** @param {{ filters: { key: string, label: string, dotToken?: string }[], activeKey: string, onChange: (key: string) => void, label?: string, count?: any, className?: string }} props */
 export default function FilterStrip({
   filters,
   activeKey,

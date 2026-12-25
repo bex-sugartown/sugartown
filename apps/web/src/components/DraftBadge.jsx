@@ -14,6 +14,7 @@
 import { isPreviewMode } from '../lib/contentState'
 import { Chip } from '@sugartown/design-system'
 
+/** @param {{ docId?: string, hasDraft?: boolean }} props */
 export default function DraftBadge({ docId, hasDraft }) {
   if (!isPreviewMode()) return null
   if (!docId?.startsWith('drafts.') && !hasDraft) return null

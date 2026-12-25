@@ -94,6 +94,7 @@ function SharedInlineImage({ value }) {
   )
 }
 
+/** @satisfies {Partial<import('@portabletext/react').PortableTextReactComponents>} */
 const portableTextComponents = {
   block: {
     h1: ({ children }) => isEmptyBlock(children) ? null : <h2 id={headingAnchor(children)}>{children}</h2>,
@@ -149,6 +150,7 @@ export default portableTextComponents
  * PersonProfilePage): that wrapper sets heading margin and colour, the class sets the type.
  * Pages without `.detailContent` keep the default export, whose headings are unstyled here.
  */
+/** @satisfies {Partial<import('@portabletext/react').PortableTextReactComponents>} */
 export const detailPTComponents = {
   ...portableTextComponents,
   block: {

@@ -27,6 +27,7 @@ import styles from './portableTextComponents.module.css'
  * Backward compatible: existing link marks with only `href` (no `type` field)
  * are treated as external links (legacy behaviour).
  */
+/** @param {{ value: any, children: any, className?: string }} props */
 export function LinkAnnotation({ value, children, className }) {
   // An outer mark on the same span already drew an anchor: no nested <a> (#143).
   const insideAnchor = useContext(AnchorContext)

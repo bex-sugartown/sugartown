@@ -28,6 +28,7 @@ const meta = {
 };
 export default meta;
 
+/** @param {{ name: string, description?: string, breadcrumbs: any[], items: any[], docType?: string }} props */
 function TaxonomyDetailShell({ name, description, breadcrumbs, items, docType }) {
   return (
     <main className={pageStyles.entityDetailPage}>

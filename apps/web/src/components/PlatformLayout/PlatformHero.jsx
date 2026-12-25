@@ -21,7 +21,7 @@ function FallbackHero({ title, subtitle }) {
 // Substitutes the subpage's own title/subtitle so each section has its identity
 // while sharing the platform's visual treatment.
 export default function usePlatformHero({ title, subtitle }) {
-  const { setHeroSlot, platformHeroSection } = useOutletContext() ?? {}
+  const { setHeroSlot, platformHeroSection } = /** @type {any} */ (useOutletContext()) ?? {}
 
   useLayoutEffect(() => {
     if (!setHeroSlot) return

@@ -15,7 +15,9 @@ export function useSanityDoc(query, params, initialData) {
   // render behind a changed param and painted the previous document under the new URL.
   const paramsKey = JSON.stringify(params ?? {})
   const requestKey = query ? `${query}\u0000${paramsKey}` : null
-  const [result, setResult] = useState({ key: null, data: undefined, notFound: false })
+  const [result, setResult] = useState(
+    /** @type {{ key: string | null, data: any, notFound: boolean }} */ ({ key: null, data: undefined, notFound: false })
+  )
 
   // #235: initialData (a build-time snapshot) is shown while the first fetch runs, and kept if
   // that fetch fails. A later params change resets as normal.
@@ -61,6 +63,7 @@ export function useSanityDoc(query, params, initialData) {
   return { data: undefined, loading: true, notFound: false }
 }
 
+/** @type {any[]} */
 const EMPTY_LIST = []
 
 /**
@@ -75,7 +78,7 @@ export function useSanityList(query, params) {
   // which painted an empty list before "Loading…".
   const paramsKey = JSON.stringify(params ?? {})
   const requestKey = query ? `${query}\u0000${paramsKey}` : null
-  const [result, setResult] = useState({ key: null, data: [] })
+  const [result, setResult] = useState(/** @type {{ key: string | null, data: any[] }} */ ({ key: null, data: [] }))
 
   useEffect(() => {
     // A null query means "nothing to fetch": no request, no console error (#315 sweep).
