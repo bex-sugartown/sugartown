@@ -35,7 +35,7 @@ The component sets no width: a detail page gives it a grid column, and on a plat
 | 1024px and wider | The column is drawn |
 | Narrower | The column is hidden. The caller draws a ContentsStrip that opens a Drawer with the same content |
 
-A column taller than the window scrolls on its own. The column stays in view while the page scrolls only where the parent stretches it to the height of the content: detail pages do, platform pages do not (#510).
+A column taller than the window scrolls on its own. It stays in view while the page scrolls: it is as tall as the content beside it, whatever the parent's alignment (#510).
 
 ## Forbidden combinations
 

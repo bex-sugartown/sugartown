@@ -40,7 +40,7 @@ The text-colour border is the one resting cue that tells an interactive chip fro
 
 ### Badge: `variant="badge"`
 
-Static, a `<span>`. Uppercase bold, an outlined label with an optional colour dot. It is never a control.
+Static, a `<span>`. Its `aria-label` is drawn as hidden text, because a plain span cannot take one (#510). Uppercase bold, an outlined label with an optional colour dot. It is never a control.
 
 ### Modifiers on both variants
 
@@ -69,10 +69,11 @@ Hover, pressed, selected and focus follow the ST-251 interaction contract (`docs
 | Badge with `onClick` | `tsc: Chip.typetest.tsx` |
 | Badge with `role="radio"` | `tsc: Chip.typetest.tsx` |
 | Badge with `aria-current` | `tsc: Chip.typetest.tsx` |
+| Badge with `aria-controls` | `tsc: Chip.typetest.tsx` |
 | `dotStyle` without `color` | unenforced: the prop has no effect and no error |
-| `aria-expanded` without `onClick` | unenforced: documented in the prop comment only |
+| `aria-expanded` or `aria-controls` without `onClick` | unenforced: documented in the prop comment only |
 | `isActive` on a Badge or a static Tag | unenforced: it draws the selected fill on something nobody can select |
-| Any `aria-*` prop not in the table below, such as `aria-controls` | unenforced: dropped with no error, because TypeScript does not check names with a hyphen (#510) |
+| Any `aria-*` prop not in the table below | `pnpm validate:ds-props`, in `apps/web` (#510) |
 | `tone="inverse"` on a `md` chip | unenforced: designed for `size="fluid"` over an image |
 
 `tsc:` rows reach the components in this package (`pnpm typecheck`) and every render site in `apps/web`, `.jsx` included (`pnpm validate:ds-props`, #473). They do not reach this package's own story files, or a prop passed through an untyped spread. In `apps/web` those are `TrustReportSection.jsx` and `GovernancePage.jsx`.
@@ -89,6 +90,7 @@ Hover, pressed, selected and focus follow the ST-251 interaction contract (`docs
 | `aria-checked` | `boolean` | no |  | A type error when variant is 'badge'. |
 | `tabIndex` | `number` | no |  | Roving tabindex for a radio group: 0 for the checked option, -1 for the rest. A type error when variant is 'badge'. |
 | `aria-current` | `'page'` | no |  | Marks a link chip as the current item in its group (SegmentedControl passes "page", ST-425). A type error when variant is 'badge'. |
+| `aria-controls` | `string` | no |  | Id of the drawer or popover the chip opens. A type error when variant is 'badge'. |
 | `label` | `string` | no |  | Text label displayed inside the chip |
 | `children` | `React.ReactNode` | no |  | Child content. |
 | `color` | `string` | no |  | A colour for the chip's dot. |
@@ -100,14 +102,14 @@ Hover, pressed, selected and focus follow the ST-251 interaction contract (`docs
 | `tone` | `'inverse'` | no |  | Dark fill with white text, for chips laid over an image (ST-181). |
 | `lift` | `boolean` | no | `true` | Whether hover lifts the chip 1px. |
 | `className` | `string` | no |  | Extra class names (for external layout overrides) |
-| `aria-label` | `string` | no |  | Accessible label when the visible text alone is insufficient |
+| `aria-label` | `string` | no |  | Accessible label when the visible text alone is insufficient. |
 | `aria-expanded` | `boolean` | no |  | For a chip that opens a drawer or menu (ST-228). |
 <!-- /generated:props -->
 
 ## Call sites
 
 <!-- generated:calls -->
-99 render sites in 29 files, counted by `pnpm ds:usage Chip`.
+101 render sites in 29 files, counted by `pnpm ds:usage Chip`.
 <!-- /generated:calls -->
 
 ## Sources

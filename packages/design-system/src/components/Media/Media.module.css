@@ -7,13 +7,17 @@
  * Color overlay: arbitrary colour + opacity via CSS custom properties.
  */
 
-/* ── Base figure + component tokens ──────────────────────────────────────── */
+/* ── Base figure ─────────────────────────────────────────────────────────── */
 .figure {
+  margin: var(--st-space-5) 0;
+}
+
+/* The box the crop and the treatment act on: the figure itself, or a div inside it when there is a caption (#510) */
+.frame {
   --st-media-duotone-shadow: var(--st-shadow-media-duotone);
   --st-media-overlay-blend-mode: hard-light;
   --st-media-duotone-angle: 135deg;
 
-  margin: var(--st-space-5) 0;
   position: relative;
 }
 
@@ -130,6 +134,11 @@
   transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
+/* Greyscale fades its filter too, and one transition list replaces the other (#510) */
+.greyscale.hoverScale .image {
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.4s ease;
+}
+
 @media (hover: hover) {
   .hoverScale:hover .image {
     transform: scale(1.05);
@@ -146,15 +155,15 @@
 }
 
 /* ── Aspect ratio support ─────────────────────────────────────────────────── */
-.figure[style*="aspect-ratio"] {
+.frame[style*="aspect-ratio"] {
   overflow: hidden;
 }
 
-.figure[style*="aspect-ratio"] .labelFrame {
+.frame[style*="aspect-ratio"] .labelFrame {
   height: 100%; /* ST-179: keep the cover-crop chain intact when the image is wrapped for the label */
 }
 
-.figure[style*="aspect-ratio"] .image {
+.frame[style*="aspect-ratio"] .image {
   width: 100%;
   height: 100%;
   object-fit: cover;

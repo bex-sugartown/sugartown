@@ -7,7 +7,7 @@
  *   <ContentCard card={fromContentItem(item, { docType: 'article' })} />
  *   <ContentCard card={fromBuilderItem(card)} variant="listing" />
  */
-import { useMemo } from 'react'
+import { useId, useMemo } from 'react'
 import { PortableText } from '@portabletext/react'
 import { Card, Chip, CitationMarker, CitationNote, CitationZone, MediaLabel } from '../design-system'
 import { getOverlayStyles, parseOverlay, ensureSvgFilter } from '@sugartown/design-system'
@@ -28,7 +28,7 @@ function buildCitationIndexMap(body) {
 }
 
 /** Portable Text renderer for card bodies: styled text only, no images. */
-function makeBodyComponents(citationIndexMap) {
+function makeBodyComponents(citationIndexMap, idPrefix) {
   return {
     block: {
       normal: ({ children }) => <p className={styles.bodyParagraph}>{children}</p>,
@@ -43,7 +43,7 @@ function makeBodyComponents(citationIndexMap) {
       citationRef: ({ value, children }) => (
         <>
           {children}
-          <CitationMarker index={citationIndexMap.get(value?.index) ?? value?.index ?? 1} />
+          <CitationMarker index={citationIndexMap.get(value?.index) ?? value?.index ?? 1} idPrefix={idPrefix} />
         </>
       ),
       glossaryTermRef: ({ value, children }) => (
@@ -53,10 +53,10 @@ function makeBodyComponents(citationIndexMap) {
   }
 }
 
-function CardBody({ value }) {
+function CardBody({ value, idPrefix }) {
   // Memoised: a new components map is a new component type to React, which would remount
   // every paragraph and mark (and reset an open glossary popover) on each re-render
-  const components = useMemo(() => makeBodyComponents(buildCitationIndexMap(value)), [value])
+  const components = useMemo(() => makeBodyComponents(buildCitationIndexMap(value), idPrefix), [value, idPrefix])
   return (
     <div className={styles.body}>
       <PortableText value={value} components={components} />
@@ -115,12 +115,12 @@ function ChipGroup({ label, chips }) {
   )
 }
 
-function CardNotes({ notes }) {
+function CardNotes({ notes, idPrefix }) {
   return (
     <div className={styles.notes}>
       <CitationZone>
         {notes.map(({ text, label, href, external }, i) => (
-          <CitationNote key={i} index={i + 1}>
+          <CitationNote key={i} index={i + 1} idPrefix={idPrefix}>
             {text && <span className={styles.citationPrefix}>{text} </span>}
             {href ? (
               <a
@@ -151,6 +151,8 @@ function CardNotes({ notes }) {
  */
 export default function ContentCard({ card, variant = 'default', density = 'default' }) {
   const { status, image, tools, tags, category, date, dateLabel, body, notes } = card
+  // Every card numbers its notes from 1, so each card needs its own ids (#510)
+  const idPrefix = useId()
   const hasMeta = Boolean(category || date)
   const hasNotes = notes?.length > 0
   const hasMain = tools?.length > 0 || tags?.length > 0 || Boolean(body)
@@ -183,13 +185,13 @@ export default function ContentCard({ card, variant = 'default', density = 'defa
               )}
             </div>
           )}
-          {hasNotes && <CardNotes notes={notes} />}
+          {hasNotes && <CardNotes notes={notes} idPrefix={idPrefix} />}
         </>
       )}
     >
       {hasMain && (
         <>
-          {body && <CardBody value={body} />}
+          {body && <CardBody value={body} idPrefix={idPrefix} />}
           <ChipGroup label="Tools" chips={tools} />
           <ChipGroup label="Tags" chips={tags} />
         </>

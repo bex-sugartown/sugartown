@@ -36,7 +36,7 @@ Always put a Table inside a TableWrap. TableWrap draws the border, the caption a
 |---|---|---|
 | `tone` | `accent` (default), `subdued` | A pink header with striped rows, or a neutral header with plain rows |
 | `zebra` | On for `accent`, off for `subdued` | Row stripes, whatever the tone |
-| `density` | `comfortable` (default), `compact` | `compact` tightens the body cells; the header row keeps its padding |
+| `density` | `comfortable` (default), `compact` | `compact` tightens the header row and the body cells |
 
 With `variant="responsive"` and `columns`, the column names on the cards come from each text `label`. With `children`, put a `data-label` on every `<td>` after the first.
 
@@ -86,7 +86,7 @@ With `variant="responsive"` and `columns`, the column names on the cards come fr
 ## Call sites
 
 <!-- generated:calls -->
-Table: 23 render sites in 8 files; TableWrap: 23 render sites in 8 files, counted by `pnpm ds:usage Table`, `pnpm ds:usage TableWrap`.
+Table: 26 render sites in 9 files; TableWrap: 25 render sites in 9 files, counted by `pnpm ds:usage Table`, `pnpm ds:usage TableWrap`.
 <!-- /generated:calls -->
 
 ## Sources

@@ -1,5 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
+import { expect, within } from 'storybook/test';
 import { Avatar } from './Avatar';
 
 import { ContractPage, snapshotStory } from '@sugartown/storybook-docs'
@@ -39,6 +40,14 @@ export const Initials: Story = {
   args: { name: 'Bex Alice' },
 };
 
+/** A picture that does not load: the initials (#510). */
+export const BrokenImage: Story = {
+  args: { src: 'data:image/png;base64,broken', name: 'Bex Alice' },
+  play: async ({ canvasElement }) => {
+    await expect(await within(canvasElement).findByText('BA')).toBeVisible();
+  },
+};
+
 /** Initials from a single name: one letter. */
 export const SingleName: Story = {
   args: { name: 'Bex' },
@@ -61,7 +70,7 @@ export const AllSizes: Story = {
 };
 
 // #353: the file's one Chromatic snapshot, built from the stories above.
-export const Snapshot = snapshotStory(meta, { Default, WithImage, Initials, SingleName, AllSizes })
+export const Snapshot = snapshotStory(meta, { Default, WithImage, Initials, BrokenImage, SingleName, AllSizes })
 
 export const Contract: Story = {
   name: 'Contract',

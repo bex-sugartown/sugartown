@@ -27,7 +27,7 @@ Card is the frame for a content surface that summarises one item: a title, an op
 | `default` | Media above the text |
 | `listing` | Media at the left of the text; the excerpt stops at three lines |
 
-Modifiers: `density="compact"` reduces padding and type; `showFolio` moves the eyebrow and badge into a strip above the header.
+Modifiers: `density="compact"` reduces padding and type; `showFolio` moves the eyebrow and badge into a strip above the header, where a badge with no room beside the eyebrow goes on its own line (#510).
 
 Slots: `media` (one image: `default` crops it to 16:9, `listing` fills the height of the row), `badge` (a Chip badge), `children` (under the excerpt), `footer` (held at the bottom, under a full-width dashed line; with `showFolio`, a tinted strip and no line). `className` is for placement in the parent grid; no production caller passes it on 2026-12-25.
 
@@ -75,7 +75,7 @@ The hit area is the title link's `::after`, not a wrapping `<a>`.
 ## Call sites
 
 <!-- generated:calls -->
-23 render sites in 6 files, counted by `pnpm ds:usage Card`.
+24 render sites in 6 files, counted by `pnpm ds:usage Card`.
 <!-- /generated:calls -->
 
 ## Sources

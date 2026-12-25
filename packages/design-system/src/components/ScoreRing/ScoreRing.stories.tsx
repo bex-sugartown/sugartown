@@ -1,5 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
+import { expect, within } from 'storybook/test';
 import { ScoreRing } from './ScoreRing';
 
 import { ContractPage, snapshotStory } from '@sugartown/storybook-docs'
@@ -22,13 +23,18 @@ type Story = StoryObj<typeof ScoreRing>;
 
 export const Default: Story = {};
 
+/** The three ratings, and a score that was not measured (#510). */
 export const AllThree: Story = {
   name: 'All three categories',
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByText('no data')).toBeInTheDocument();
+  },
   render: () => (
     <div style={{ display: 'flex', gap: 32, alignItems: 'flex-start' }}>
       <ScoreRing score={96} label="Performance" />
       <ScoreRing score={67} label="SEO" />
       <ScoreRing score={34} label="Best Practices" />
+      <ScoreRing score={null} label="Accessibility" />
     </div>
   ),
 };

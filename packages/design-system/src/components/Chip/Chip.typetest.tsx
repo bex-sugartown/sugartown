@@ -17,5 +17,7 @@ export const typeTests = (
     <Chip variant="badge" label="x" role="radio" />
     {/* @ts-expect-error a badge takes no aria-current */}
     <Chip variant="badge" label="x" aria-current="page" />
+    {/* @ts-expect-error a badge opens nothing: no aria-controls (#510) */}
+    <Chip variant="badge" label="x" aria-controls="x" />
   </>
 );

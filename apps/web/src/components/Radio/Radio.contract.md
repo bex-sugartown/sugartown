@@ -33,12 +33,12 @@ No page uses Radio on 2026-12-25. It is kept because it is the only control for 
 |---|---|
 | Not chosen | Outlined circle |
 | Chosen | A dot in the focus colour, with a border to match |
-| Focus | A pale ring around the button, not the site's focus ring (#510) |
-| Disabled | The button at half opacity with the "not allowed" pointer; the label does not change (#510) |
+| Focus | Focus ring |
+| Disabled | The button at half opacity, a muted label, and the "not allowed" pointer over the row |
 
 The arrow keys move between radios with the same `name` and choose as they go; the browser does this. There is no error look. The button is 16px across.
 
-In forced colours (Windows high contrast) the dot is not drawn, so a chosen Radio looks the same as the others. Seen in Chromium on 2026-12-25 (#510).
+In forced colours (Windows high contrast) the dot takes the system highlight colour, so a chosen Radio still stands out (#510).
 
 ## Forbidden combinations
 

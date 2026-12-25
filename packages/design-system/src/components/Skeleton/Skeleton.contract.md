@@ -37,7 +37,7 @@ No page uses Skeleton on 2026-12-25. It is kept because it is the only general l
 
 None. A Skeleton is not a control, and screen readers skip it: `aria-hidden` is always set. The page must say that it is loading, for example with `aria-busy` on the part that waits.
 
-With reduced motion set, the shine should stop and does not: the global rule shortens it to 0.01ms and it repeats without end (#510).
+With reduced motion set, the shine is still (#510).
 
 ## Forbidden combinations
 

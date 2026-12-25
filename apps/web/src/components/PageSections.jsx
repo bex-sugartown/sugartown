@@ -856,6 +856,7 @@ function AccordionSection({ section }) {
         multi={section.multi ?? false}
         numbered={section.numbered ?? false}
         numberPrefix={section.numberPrefix ?? 'Q'}
+        headingLevel={section.heading ? 3 : 2}
       />
     </div>
   )

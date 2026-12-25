@@ -55,7 +55,7 @@ export default function SeriesPage() {
       <SeoHead seo={seo} />
 
       <PageHeader
-        breadcrumb={<Breadcrumb items={[{ label: 'Library', href: '/library' }, { label: 'Series' }]} />}
+        breadcrumb={<Breadcrumb items={[{ label: 'Library', href: '/library' }]} />}
         eyebrow="Series"
         title={series.title}
         description={series.description ?? undefined}

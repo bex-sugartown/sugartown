@@ -23,6 +23,12 @@
   border-bottom: 1px solid var(--st-color-rule-accent);
 }
 
+/* ── Heading around the trigger (#510): no look of its own. Two classes outrank a page's h3 rules. ── */
+.item > .heading {
+  margin: 0;
+  font: inherit;
+}
+
 /* ── Trigger button ──────────────────────────────────────────────────────── */
 .trigger {
   display: flex;
@@ -118,19 +124,6 @@
   padding-bottom: var(--st-space-5);
 }
 
-/* ── Light theme ─────────────────────────────────────────────────────────── */
-[data-theme="light-pink-moon"] .item {
-  border-color: var(--st-color-rule-accent);
-}
-
-[data-theme="light-pink-moon"] .trigger {
-  color: var(--st-color-text-primary);
-}
-
-[data-theme="light-pink-moon"] .chevron {
-  color: var(--st-color-text-secondary);
-}
-
 /* ── Numbered variant — Q.NN column + Cormorant text ─────────────────────── */
 
 .triggerNumbered {
@@ -151,8 +144,8 @@
   line-height: 1;
 }
 
-/* Open state (ST-252): pink bottom rule; the pink rotated chevron is .chevronOpen. Two classes so it outranks the light-theme .item rule. */
-.item.itemOpen {
+/* Open state (ST-252): pink bottom rule; the pink rotated chevron is .chevronOpen. */
+.itemOpen {
   border-bottom-color: var(--st-color-pink);
 }
 

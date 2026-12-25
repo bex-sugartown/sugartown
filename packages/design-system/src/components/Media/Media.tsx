@@ -180,20 +180,19 @@ export function Media({
 
   if (isExtremeSvg) ensureSvgFilter();
 
-  const figureClassNames = [
-    styles.figure,
+  const frameClassNames = [
+    styles.frame,
     isDuotone ? styles.duotone : '',
     isExtremeSvg ? styles.duotoneExtreme : '',
     isDarkScrim ? styles.darkScrim : '',
     isGreyscale ? styles.greyscale : '',
     isColorOverlay ? styles.colorOverlay : '',
     shouldScale ? styles.hoverScale : '',
-    className ?? '',
   ]
     .filter(Boolean)
     .join(' ');
 
-  const figureStyle: React.CSSProperties = {
+  const frameStyle: React.CSSProperties = {
     ...(aspectRatio ? { aspectRatio } : {}),
     ...(overlay ? getOverlayStyles(overlay) : {}),
   };
@@ -225,17 +224,29 @@ export function Media({
     />
   );
 
+  const picture = label ? (
+    <div className={styles.labelFrame}>
+      {image}
+      <MediaLabel {...label} />
+    </div>
+  ) : (
+    image
+  );
+  const figureClass = [styles.figure, className].filter(Boolean).join(' ');
+
+  // With a caption the treatment and the crop go on a frame inside the figure, so neither touches the caption (#510).
+  if (caption) {
+    return (
+      <figure className={figureClass}>
+        <div className={frameClassNames} style={frameStyle}>{picture}</div>
+        <figcaption className={styles.caption}>{caption}</figcaption>
+      </figure>
+    );
+  }
+
   return (
-    <figure className={figureClassNames} style={figureStyle}>
-      {label ? (
-        <div className={styles.labelFrame}>
-          {image}
-          <MediaLabel {...label} />
-        </div>
-      ) : (
-        image
-      )}
-      {caption && <figcaption className={styles.caption}>{caption}</figcaption>}
+    <figure className={`${figureClass} ${frameClassNames}`} style={frameStyle}>
+      {picture}
     </figure>
   );
 }

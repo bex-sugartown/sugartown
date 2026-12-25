@@ -45,6 +45,7 @@ const meta: Meta<typeof IndexCell> = {
     'aria-pressed': { table: { disable: true } },
     'aria-current': { table: { disable: true } },
     'aria-label': { table: { disable: true } },
+    'aria-hidden': { table: { disable: true } },
     className: { table: { disable: true } },
   },
   args: { state: 'active', as: 'button', children: 'A' },

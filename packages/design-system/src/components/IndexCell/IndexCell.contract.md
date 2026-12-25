@@ -29,7 +29,7 @@ IndexCell is the square cell that stands for one step in a row of letters, numbe
 | `selected` | Solid fill in the text colour | Chosen now |
 | `inactive` | Faint outline and text | Nothing to choose here |
 
-`as` sets the element: `button` (default), or `span` for a cell that is not a control. `className` changes the width of a cell that holds an arrow.
+`as` sets the element: `button` (default), or `span` for a cell that is not a control. A span with nothing to say takes `aria-hidden`. `className` changes the width of a cell that holds an arrow.
 
 ## States
 
@@ -46,9 +46,8 @@ An `inactive` button is disabled. The cell is 28px square.
 | Combination | Enforced by |
 |---|---|
 | `as="span"` with `active` or `selected` | unenforced: it looks clickable and is not |
-| `onClick` with `as="span"` | unenforced: it never runs |
-| `aria-pressed` with `as="span"` | unenforced: it is dropped |
-| `aria-current` with `as="span"` | unenforced: it is dropped |
+| `onClick`, `aria-pressed` or `aria-current` with `as="span"` | `tsc: IndexCell.typetest.tsx` |
+| `aria-hidden` on a button | `tsc: IndexCell.typetest.tsx` |
 | A symbol or arrow as `children` without `aria-label` | unenforced: the control has no useful name |
 
 ## Props
@@ -56,11 +55,12 @@ An `inactive` button is disabled. The cell is 28px square.
 <!-- generated:props -->
 | Prop | Type | Required | Default | Note |
 |---|---|---|---|---|
-| `state` | `IndexCellState` | no | `'active'` | Whether the cell can be chosen, is chosen, or has nothing to choose. |
 | `as` | `'button' \| 'span'` | no | `'button'` | `button` for a cell that can be chosen, `span` for one that is not a control |
 | `onClick` | `() => void` | no |  |  |
 | `aria-pressed` | `boolean` | no |  |  |
 | `aria-current` | `'page'` | no |  | Marks the cell for the page being shown, in a pager. |
+| `aria-hidden` | `boolean` | no |  | Hides a cell with nothing to choose from screen readers. |
+| `state` | `IndexCellState` | no | `'active'` | Whether the cell can be chosen, is chosen, or has nothing to choose. |
 | `aria-label` | `string` | no |  |  |
 | `children` | `React.ReactNode` | yes |  |  |
 | `className` | `string` | no |  |  |

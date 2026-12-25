@@ -29,7 +29,7 @@ DescriptionList is the set of labelled values that gives the facts about one thi
 | `cells` | Each value under a label header, in a grid that wraps | Several short values across the page |
 | `rows` | A label column beside each value | Long values, or values made of chips |
 
-One column has lines between its items, and `ruled` adds one above. Two columns have lines only with `ruled`, which also gives an odd last item the full width. In `rows` the label column is 88px wide, and 68px on screens up to 600px; a longer label is cut off (#510). Below 768px a ruled two-column list becomes one column. `className` is for placement in a parent layout.
+One column has lines between its items, and `ruled` adds one above. Two columns have lines only with `ruled`, which also gives an odd last item the full width. In `rows` the label column is 88px wide and a longer label wraps; a line divides two items only when they sit side by side (#510). Below 768px a ruled two-column list becomes one column. `className` is for placement in a parent layout.
 
 ## States
 

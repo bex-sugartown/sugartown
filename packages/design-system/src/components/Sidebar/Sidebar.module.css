@@ -12,6 +12,8 @@
 @media (min-width: 1024px) {
   .sidebar {
     display: block;
+    /* As tall as the content beside it, whatever the parent's alignment: the sticky panel needs the room (#510) */
+    align-self: stretch;
   }
 
   /* The line goes on the edge that faces the content */

@@ -199,10 +199,10 @@ export default function CwvSnapshot({ section }) {
         <TileGroupLabel name="Lab · one simulated Lighthouse run" meta={runDate ? `Run ${runDate}` : null} />
         {run ? (
           <div className={styles.ringGrid}>
-            <ScoreRing score={run.performance ?? 0}   label="Performance" />
-            <ScoreRing score={run.accessibility ?? 0} label="Accessibility" />
-            <ScoreRing score={run.bestPractices ?? 0} label="Best Practices" />
-            <ScoreRing score={run.seo ?? 0}           label="SEO" />
+            <ScoreRing score={run.performance ?? null}   label="Performance" />
+            <ScoreRing score={run.accessibility ?? null} label="Accessibility" />
+            <ScoreRing score={run.bestPractices ?? null} label="Best Practices" />
+            <ScoreRing score={run.seo ?? null}           label="SEO" />
           </div>
         ) : (
           <DataUnavailable>

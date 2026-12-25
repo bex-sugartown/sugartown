@@ -37,7 +37,7 @@ Without `aria-label` the group is named "View options", so pass one when a page 
 |---|---|
 | Option at rest | The Chip or IconButton at rest |
 | Active option | `isActive` on a Chip, `selected` on an IconButton; a radio reports `aria-checked`, a link `aria-current="page"` |
-| Keyboard | Radio groups: arrow keys select and move focus, with a roving tabindex. Link groups: arrows are off |
+| Keyboard | Radio groups: arrow keys select and move focus, with a roving tabindex. Tab reaches the active option, or the first when none is active (#510). Link groups: arrows are off |
 
 ## Forbidden combinations
 
@@ -45,7 +45,7 @@ Without `aria-label` the group is named "View options", so pass one when a page 
 |---|---|
 | `activeDirection` with `variant="icon"` | unenforced: ignored |
 | An option with neither `label` nor `ariaLabel` | unenforced: the option has no accessible name |
-| A `value` that matches no option | unenforced: the keyboard cannot reach a radio group (#510) |
+| A `value` that matches no option | unenforced: no option is drawn as active |
 
 ## Props
 

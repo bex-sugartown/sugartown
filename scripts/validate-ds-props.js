@@ -7,6 +7,8 @@
 // declared in packages/design-system/src. Every other type error in the app is out of scope (#503).
 // Untyped values (`any`, which is what a Sanity field is) pass TypeScript everywhere, so a second
 // rule reports an untyped value given to a prop the component forbids in that combination.
+// TypeScript also never reports an undeclared attribute with a hyphen in JSX, so a third rule reports an
+// `aria-*` attribute that no form of the component's props declares: the component drops it (#510).
 //
 // Reader: .husky/pre-commit and the `Validate design-system props` step in .github/workflows/ci.yml.
 // Kill criterion: retire it when apps/web has a full `typecheck` in CI (#503).
@@ -66,6 +68,18 @@ function isDsComponent(checker, tag) {
   return Boolean(sym?.declarations?.some((d) => d.getSourceFile().fileName.startsWith(DS)));
 }
 
+/** Names of `aria-*` attributes that no form of the component's props declares. */
+function undeclaredAria(checker, tag) {
+  const param = checker.getResolvedSignature(tag)?.parameters[0];
+  if (!param) return [];
+  const props = checker.getTypeOfSymbolAtLocation(param, tag);
+  const forms = props.isUnion() ? props.types : [props];
+  return tag.attributes.properties
+    .filter((a) => ts.isJsxAttribute(a))
+    .map((a) => a.name.getText())
+    .filter((name) => name.startsWith('aria-') && !forms.some((form) => form.getProperty(name)));
+}
+
 /** Names of untyped attributes when no form of the component's props allows this combination. */
 function forbiddenUntyped(checker, tag) {
   const attrs = tag.attributes.properties.filter((a) => ts.isJsxAttribute(a) && a.initializer);
@@ -122,6 +136,8 @@ export function checkDsProps() {
         sites++;
         const names = reported.has(n) ? [] : forbiddenUntyped(checker, n);
         if (names.length) findings.push(`${at(n.getStart(sf))}  <${n.tagName.getText()}>  ${names.map((x) => `'${x}'`).join(', ')} not allowed in this combination (untyped value)`);
+        const dropped = undeclaredAria(checker, n);
+        if (dropped.length) findings.push(`${at(n.getStart(sf))}  <${n.tagName.getText()}>  ${dropped.map((x) => `'${x}'`).join(', ')} not declared, so the component drops it`);
       }
       ts.forEachChild(n, visit);
     };

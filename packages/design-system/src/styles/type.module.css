@@ -71,3 +71,16 @@
   letter-spacing: var(--st-label-tracking);
   text-transform: uppercase;
 }
+
+/* Text for screen readers only (#510). Compose it as the other bundles. */
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
