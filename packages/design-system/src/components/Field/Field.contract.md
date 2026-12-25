@@ -49,7 +49,7 @@ Focus and disabled belong to the control.
 | `htmlFor` that is not the child's `id` | unenforced: the label is not joined to the control |
 | `hasError` on the child | unenforced: Field replaces it |
 | `required` on the child and not on Field | unenforced: the label has no star |
-| A child that takes no `hasError` prop, such as a plain `<input>` | unenforced: React warns, the error look is lost, and `aria-invalid` is not set |
+| A child that takes no `hasError` prop, such as a plain `<input>` | unenforced: React warns, the error look is lost, and `aria-invalid` is not set. With `required`, it gets the browser's own check and message |
 
 ## Props
 
