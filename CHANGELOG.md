@@ -27,6 +27,8 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - #432: a PRD for the design-system backbone (contract per component, change protocol, story set, brief) with rollout order and five open decisions, from the 2026-12-21 post-mortem. (docs/briefs/design-system/ds-backbone-prd.md; Phase 0 claims checked against the MCP tool source and the registry.)
 
 #### Changed
+- #473: a wrong prop on a design-system component in any `apps/web` file, `.jsx` included, now fails the commit and CI; the 14 that existed are fixed. (`pnpm validate:ds-props`: 302 render sites, 0 findings; two liveness probes)
+- #474: Button declares every prop its callers use, and `onClick` runs on a link as well as on a button. (homepage call-to-action clicked in the browser: one analytics event, and the page still changes without a reload)
 - #496: pull request checks run as two jobs side by side and build the site once. (whole run 663 s on #492, 350 s on #498; same commands)
 - #493: sessions merge a pull request into `next` when its checks pass, and turn on Auto-fix, without asking. (docs-only)
 - #494: small related issues may share one pull request into `next`; visual and schema changes keep their own. (docs-only)

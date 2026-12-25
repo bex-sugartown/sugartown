@@ -47,7 +47,7 @@ Selected adds a solid fill. The element is a `<button type="button">`, or a link
 | `disabled` or `onClick` with `href` | unenforced: both are ignored on a link |
 | `selected` on a link without being the current page | unenforced: a link reports `aria-current` only when `selected` |
 
-`tsc:` rows reach every caller: `pnpm typecheck` in this package, and `pnpm validate:ds-props` at every render site in `apps/web`, `.jsx` included (#473). Neither sees a prop passed through an untyped spread.
+`tsc:` rows reach the components in this package (`pnpm typecheck`) and every render site in `apps/web`, `.jsx` included (`pnpm validate:ds-props`, #473). They do not reach this package's own story files, or a prop passed through an untyped spread.
 
 ## Props
 

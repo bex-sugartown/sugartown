@@ -501,7 +501,7 @@ function ImageGallerySection({ section }) {
                   ref={(el) => (slideRefs.current[index] = el)}
                   className={styles.carouselSlide}
                   data-active={index === activeSlide}
-                  onClick={(e) => handleSlideClickCapture(e, index)}
+                  onClickCapture={(e) => handleSlideClickCapture(e, index)}
                 >
                   <GalleryImage
                     image={image}

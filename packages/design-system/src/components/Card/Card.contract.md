@@ -47,7 +47,7 @@ Slots: `media` (one image, cropped to 16:9 by the frame), `badge` (a Chip badge)
 | A link in a slot without `position: relative; z-index: 1`, on a card with `href` | unenforced: the whole-card link covers it, so it cannot be clicked |
 | A wrapping link around a Card | unenforced: breaks the single whole-card link |
 
-`tsc:` rows reach every caller: `pnpm typecheck` in this package, and `pnpm validate:ds-props` at every render site in `apps/web`, `.jsx` included (#473). Neither sees a prop passed through an untyped spread.
+`tsc:` rows reach the components in this package (`pnpm typecheck`) and every render site in `apps/web`, `.jsx` included (`pnpm validate:ds-props`, #473). They do not reach this package's own story files, or a prop passed through an untyped spread.
 
 ## Props
 
