@@ -2,7 +2,7 @@
 
 Contract format: `docs/briefs/design-system/ds-backbone-prd.md` §4. Props and Call sites are generated: run `pnpm validate:contracts -- --write IconButton`, never edit them by hand.
 
-Last verified: 2026-12-21
+Last verified: 2026-12-25
 
 ## Meaning
 
@@ -30,12 +30,15 @@ IconButton is the square or round control that holds one icon and no visible tex
 
 Selected adds a solid fill. The element is a `<button type="button">`, or a link when `href` is set.
 
+Any other prop passes straight to the element, such as `title` or `aria-expanded`, and TypeScript does not check it. `className` is for placement in a parent layout. No production caller passes `disabled` on 2026-12-25.
+
 ## States
 
 | State | Look |
 |---|---|
-| Rest | Hairline border, icon in text colour |
+| Rest | Hairline border, muted icon |
 | Hover and focus | The ST-251 interaction contract (`docs/shipped/ST-251-ds-interaction-state-contract.md`) |
+| Pressed | Pink border and the pressed shade |
 | Selected | Solid fill; `aria-pressed` on a button, `aria-current="page"` on a link |
 | Disabled | Button only; a link ignores `disabled` and `onClick` |
 
@@ -67,7 +70,7 @@ Selected adds a solid fill. The element is a `<button type="button">`, or a link
 ## Call sites
 
 <!-- generated:calls -->
-29 render sites in 5 files, counted by `pnpm ds:usage IconButton`.
+30 render sites in 5 files, counted by `pnpm ds:usage IconButton`.
 <!-- /generated:calls -->
 
 ## Sources

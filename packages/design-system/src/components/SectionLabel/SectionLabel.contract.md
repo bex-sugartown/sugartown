@@ -2,7 +2,7 @@
 
 Contract format: `docs/briefs/design-system/ds-backbone-prd.md` §4. Props and Call sites are generated: run `pnpm validate:contracts -- --write SectionLabel`, never edit them by hand.
 
-Last verified: 2026-12-24
+Last verified: 2026-12-25
 
 ## Meaning
 
@@ -18,7 +18,7 @@ SectionLabel is the heading row that names a section of a page and separates it 
 - The title of a whole page: use PageHeader.
 - A line with no heading: use Divider.
 - A control that picks a letter: use IndexCell.
-- The caption of a form field: use Label.
+- The caption of a form field: use Field, which draws its own label.
 
 ## Variants
 
@@ -45,7 +45,7 @@ None. A SectionLabel is not a control.
 | `variant="index"` without `title` | `tsc: SectionLabel.typetest.tsx` |
 | `folio` with neither `title` nor `name` | unenforced: it draws a line with no heading |
 
-`tsc:` rows reach the components in this package (`pnpm typecheck`) and every render site in `apps/web`, `.jsx` included (`pnpm validate:ds-props`, #473). They do not reach this package's own story files, or a prop passed through an untyped spread.
+`tsc:` rows reach the components in this package (`pnpm typecheck`) and every render site in `apps/web`, `.jsx` included (`pnpm validate:ds-props`, #473). They do not reach this package's own story files, or a prop passed through an untyped spread. In `apps/web` that is `TrustReportSection.jsx`.
 
 ## Props
 
@@ -64,7 +64,7 @@ None. A SectionLabel is not a control.
 ## Call sites
 
 <!-- generated:calls -->
-45 render sites in 16 files, counted by `pnpm ds:usage SectionLabel`.
+52 render sites in 17 files, counted by `pnpm ds:usage SectionLabel`.
 <!-- /generated:calls -->
 
 ## Sources

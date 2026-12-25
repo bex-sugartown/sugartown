@@ -15,7 +15,7 @@ export interface ScoreRingProps {
   score: number;
   /** Metric label rendered below the score (e.g. "Performance") */
   label?: string;
-  /** Visual size in px. Controls SVG viewport and font sizes. Default: 96 */
+  /** Width and height of the ring in px. The type size does not change. */
   size?: number;
   /** Stroke width of the arc. Default: 8 */
   strokeWidth?: number;

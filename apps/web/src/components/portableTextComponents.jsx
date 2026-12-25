@@ -1,7 +1,7 @@
 /**
  * portableTextComponents.jsx — Shared PortableText serializer components
  *
- * Canonical link annotation and divider block renderers used across all
+ * Canonical link annotation and table block renderers used across all
  * PortableText rendering contexts (PageSections, ContentBlock, CardBuilderSection).
  *
  * Link resolution uses linkUtils.js for internal/external detection and
@@ -65,23 +65,6 @@ export function LinkAnnotation({ value, children, className }) {
       </Link>
     </AnchorContext.Provider>
   )
-}
-
-/**
- * DividerBlock — horizontal rule block type renderer.
- *
- * Styles: 'default' (standard pink-tinted rule) or 'subtle' (reduced opacity).
- */
-export function DividerBlock({ value }) {
-  const style = value?.style || 'default'
-  const className = [
-    styles.divider,
-    style === 'subtle' ? styles.dividerSubtle : '',
-  ]
-    .filter(Boolean)
-    .join(' ')
-
-  return <hr className={className} />
 }
 
 /**

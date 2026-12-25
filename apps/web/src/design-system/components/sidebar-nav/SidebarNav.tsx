@@ -10,22 +10,39 @@
  * Each sidebar shell (PageSidebar, PlatformSidebar, etc.) keeps its own
  * layout wrapper (sticky, gutter, breakpoint behaviour) but delegates
  * link list rendering to this component.
- *
- * Props:
- *   items       – { id, label, href, external?, level? }[]
- *                 id    = DOM element ID to observe for scrollspy
- *                 href  = link target (usually `#id` or full path with hash)
- *                 level = indent depth, 2 (default) or 3 (sub-item)
- *   label       – section heading rendered above the list
- *   activeId    – externally controlled active ID; if provided, skips internal scrollspy
- *   scrollspyOptions – { rootMargin, resetKey } forwarded to useScrollspy
- *   collapsible – wrap the list in a <details> element (default false)
- *   defaultOpen – initial open state when collapsible=true (default true)
- *   ariaLabel   – <nav> aria-label (default: value of label prop)
  */
 import { useState, useEffect } from 'react'
 import useScrollspy from '../../../lib/useScrollspy'
 import styles from './SidebarNav.module.css'
+
+export interface SidebarNavItem {
+  /** DOM id of the section to watch, when the list tracks scrolling. Matched against `activeId`. */
+  id: string
+  label: string
+  /** Link target: `#id`, or a full path. */
+  href: string
+  /** Opens in a new tab and shows an arrow. Never marked as current. */
+  external?: boolean
+  /** Indent: 2 (default), or 3 for a sub-item. */
+  level?: number
+}
+
+export interface SidebarNavProps {
+  /** The links, in order. */
+  items?: SidebarNavItem[]
+  /** Heading above the list. Also the accessible name when `ariaLabel` is not set. */
+  label?: string
+  /** The current item, when the caller decides it. Without it the list tracks scrolling. */
+  activeId?: string | null
+  /** Passed to `useScrollspy`. */
+  scrollspyOptions?: { rootMargin?: string; resetKey?: string }
+  /** Puts the list in a `<details>` element, with the label as its summary. */
+  collapsible?: boolean
+  /** Whether a collapsible list starts open. */
+  defaultOpen?: boolean
+  /** Accessible name of the `<nav>`. */
+  ariaLabel?: string
+}
 
 export default function SidebarNav({
   items = [],
@@ -35,7 +52,7 @@ export default function SidebarNav({
   collapsible = false,
   defaultOpen = true,
   ariaLabel,
-}) {
+}: SidebarNavProps) {
   const [open, setOpen] = useState(defaultOpen)
   useEffect(() => { setOpen(defaultOpen) }, [defaultOpen])
 

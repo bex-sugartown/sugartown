@@ -17,6 +17,8 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Callout } from './Callout';
+import { ContractPage } from '@sugartown/storybook-docs';
+import calloutContract from './Callout.contract.md?raw';
 
 const meta: Meta<typeof Callout> = {
   title: 'Components/Callout',
@@ -43,7 +45,7 @@ const meta: Meta<typeof Callout> = {
     content: 'Info callout — the default colorway. Pink top rule and folio number.',
   },
   decorators: [
-    (Story) => (
+    (Story, context) => context.name === 'Contract' ? <Story /> : (
       <div style={{ maxWidth: '680px' }}>
         <Story />
       </div>
@@ -144,4 +146,10 @@ export const Snapshot: Story = {
       </Callout>
     </div>
   ),
+};
+
+export const Contract: Story = {
+  name: 'Contract',
+  parameters: { layout: 'padded', controls: { disable: true }, actions: { disable: true } },
+  render: () => <ContractPage title="Callout" contract={calloutContract} />,
 };

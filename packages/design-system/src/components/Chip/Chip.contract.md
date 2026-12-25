@@ -2,7 +2,7 @@
 
 Contract format: `docs/briefs/design-system/ds-backbone-prd.md` §4. Hand-written sections are Meaning, Use for, Not for, Variants, States, Forbidden combinations and Sources. Props and Call sites are generated: run `pnpm validate:contracts -- --write Chip`, never edit them by hand.
 
-Last verified: 2026-12-21
+Last verified: 2026-12-25
 
 ## Meaning
 
@@ -33,7 +33,7 @@ Anything selectable, or a plain label. Omitting `variant` gives the plain neutra
 | Job | Element | At rest | Selected | Semantics |
 |---|---|---|---|---|
 | Static | `<span>` | Neutral mono, hairline border | none | No role. |
-| Link | `<a>` (`href`) | Neutral mono, text-colour border | n/a | Link. |
+| Link | `<a>` (`href`) | Neutral mono, text-colour border | solid fill (`isActive`), with `aria-current` | Link. |
 | Button | `<button>` (`onClick`) | Neutral mono, text-colour border | solid fill (`isActive`) | `aria-pressed`, or `aria-expanded` for a drawer trigger. |
 
 The text-colour border is the one resting cue that tells an interactive chip from a static one.
@@ -53,7 +53,7 @@ Static, a `<span>`. Uppercase bold, an outlined label with an optional colour do
 | State | Tag static | Tag link or button | Badge |
 |---|---|---|---|
 | Rest | hairline border | text-colour border | hairline border |
-| Hover | none | pink border and glow, 1px lift unless `lift={false}` | none |
+| Hover | none | pink border and glow, 1px lift unless `lift={false}` or the chip is selected | none |
 | Focus | none | focus ring | none |
 | Pressed | none | pressed shade | none |
 | Selected | none | solid reversed fill (`isActive`) | none |
@@ -70,9 +70,11 @@ Hover, pressed, selected and focus follow the ST-251 interaction contract (`docs
 | Badge with `aria-current` | `tsc: Chip.typetest.tsx` |
 | `dotStyle` without `color` | unenforced: the prop has no effect and no error |
 | `aria-expanded` without `onClick` | unenforced: documented in the prop comment only |
+| `isActive` on a Badge or a static Tag | unenforced: it draws the selected fill on something nobody can select |
+| Any `aria-*` prop not in the table below, such as `aria-controls` | unenforced: dropped with no error, because TypeScript does not check names with a hyphen (#510) |
 | `tone="inverse"` on a `md` chip | unenforced: designed for `size="fluid"` over an image |
 
-`tsc:` rows reach the components in this package (`pnpm typecheck`) and every render site in `apps/web`, `.jsx` included (`pnpm validate:ds-props`, #473). They do not reach this package's own story files, or a prop passed through an untyped spread.
+`tsc:` rows reach the components in this package (`pnpm typecheck`) and every render site in `apps/web`, `.jsx` included (`pnpm validate:ds-props`, #473). They do not reach this package's own story files, or a prop passed through an untyped spread. In `apps/web` those are `TrustReportSection.jsx` and `GovernancePage.jsx`.
 
 ## Props
 
@@ -104,7 +106,7 @@ Hover, pressed, selected and focus follow the ST-251 interaction contract (`docs
 ## Call sites
 
 <!-- generated:calls -->
-99 render sites in 29 files, counted by `pnpm ds:usage Chip`.
+97 render sites in 29 files, counted by `pnpm ds:usage Chip`.
 <!-- /generated:calls -->
 
 ## Sources

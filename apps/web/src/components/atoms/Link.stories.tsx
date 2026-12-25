@@ -2,7 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react'
 import { MemoryRouter } from 'react-router-dom'
 import Link from './Link'
 
-import { snapshotStory } from '@sugartown/storybook-docs'
+import { ContractPage, snapshotStory } from '@sugartown/storybook-docs'
+import linkContract from './Link.contract.md?raw'
 const meta: Meta<typeof Link> = {
   title: 'Components/Link',
   component: Link,
@@ -40,3 +41,9 @@ export const NoUrl: Story = {
 
 // #353: the file's one Chromatic snapshot, built from the stories above.
 export const Snapshot = snapshotStory(meta, { Internal, External, NoUrl })
+
+export const Contract: Story = {
+  name: 'Contract',
+  parameters: { layout: 'padded', controls: { disable: true }, actions: { disable: true } },
+  render: () => <ContractPage title="Link" contract={linkContract} />,
+};

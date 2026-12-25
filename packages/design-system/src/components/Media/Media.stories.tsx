@@ -1,6 +1,8 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Media } from './Media';
+import { ContractPage } from '@sugartown/storybook-docs';
+import mediaContract from './Media.contract.md?raw';
 
 const SAMPLE_IMAGE = 'https://cdn.sanity.io/images/poalmzla/production/d25c51b4126def2a72be61213f4fe69a909151fd-6000x4500.jpg?w=1200&h=800&fit=crop';
 
@@ -71,7 +73,7 @@ const meta: Meta<typeof Media> = {
     className: { table: { disable: true } },
   },
   decorators: [
-    (Story) => (
+    (Story, context) => context.name === 'Contract' ? <Story /> : (
       <div style={{ maxWidth: '720px' }}>
         <Story />
       </div>
@@ -274,4 +276,10 @@ export const Snapshot: Story = {
       <LabelCases />
     </div>
   ),
+};
+
+export const Contract: Story = {
+  name: 'Contract',
+  parameters: { layout: 'padded', controls: { disable: true }, actions: { disable: true } },
+  render: () => <ContractPage title="Media" contract={mediaContract} />,
 };

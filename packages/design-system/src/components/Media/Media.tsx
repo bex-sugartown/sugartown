@@ -56,9 +56,9 @@ export interface MediaProps {
   overlay?: OverlayConfig;
   /** CSS aspect-ratio (e.g. '21/9', '16/9', '1/1') */
   aspectRatio?: string;
-  /** Sanity hotspot (x, y: 0–1) — translated to CSS object-position for object-fit: cover. Defaults to center when absent. */
+  /** The point to keep in view when the image is cropped, x and y from 0 to 1. Defaults to the centre. */
   hotspot?: { x: number; y: number };
-  /** Zoom on hover — default true for duotone, false otherwise */
+  /** Zoom on hover. On by default when an overlay is set. */
   hoverScale?: boolean;
   className?: string;
   /** Full-bleed mode — zero border-radius and no margin. Use for full-width hero images. */
@@ -67,11 +67,11 @@ export interface MediaProps {
   width?: number;
   /** Intrinsic image height — rendered as <img height=""> for CLS prevention (SUG-63) */
   height?: number;
-  /** A MediaLabel laid over the image (ST-183). Sugartown passes the AI-generated label here. */
+  /** A MediaLabel laid over the image. Sugartown passes the AI-generated label here (ST-183). */
   label?: MediaLabelProps;
   /**
-   * ST-178: stamped copies of the image (mark baked in, IPTC metadata in the file). When set, the
-   * image is served from these instead of `src`.
+   * Stamped copies of the image, served instead of `src`. Each has the mark baked in and IPTC
+   * metadata in the file (ST-178).
    */
   provenance?: { width: number; url: string }[];
   /** `sizes` for the provenance srcset. Defaults to the 900px article column. */

@@ -6,10 +6,10 @@ export type IndexCellState = 'active' | 'selected' | 'inactive';
 
 export interface IndexCellProps {
   /**
-   * Visual + interactive state:
-   * - `active` — letter/page has content; clickable, pink border + text on hover (default)
-   * - `selected` — currently chosen; solid pink fill, maroon on hover
-   * - `inactive` — no content; muted, non-interactive (render `as="span"`)
+   * Whether the cell can be chosen, is chosen, or has nothing to choose.
+   * - `active`: can be chosen; pink border and darker text on hover (default)
+   * - `selected`: chosen now; solid fill in the text colour, pink border on hover
+   * - `inactive`: nothing to choose; faint, and disabled as a button
    */
   state?: IndexCellState;
   /** Render as button, anchor, or non-interactive span */

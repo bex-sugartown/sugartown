@@ -2,7 +2,8 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { CitationMarker, CitationNote, CitationZone } from './Citation';
 
-import { snapshotStory } from '@sugartown/storybook-docs'
+import { ContractPage, snapshotStory } from '@sugartown/storybook-docs'
+import citationContract from './Citation.contract.md?raw'
 const meta: Meta<{ index: number; note: string }> = {
   title: 'Components/Citation',
   args: { index: 1, note: 'Source: Resume Engine v2.0 — deterministic content selection pipeline' },
@@ -230,3 +231,9 @@ export const TokenAudit: Story = {
 
 // #353: the file's one Chromatic snapshot, built from the stories above.
 export const Snapshot = snapshotStory(meta, { Default, Multiple, InProse, Stress, TokenAudit })
+
+export const Contract: Story = {
+  name: 'Contract',
+  parameters: { layout: 'padded', controls: { disable: true }, actions: { disable: true } },
+  render: () => <ContractPage title="Citation" contract={citationContract} />,
+};

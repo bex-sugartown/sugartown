@@ -15,7 +15,8 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Inset } from './Inset';
 import { Callout } from '../Callout';
-import { snapshotStory } from '@sugartown/storybook-docs';
+import { ContractPage, snapshotStory } from '@sugartown/storybook-docs';
+import insetContract from './Inset.contract.md?raw'
 
 const meta: Meta<typeof Inset> = {
   title: 'Components/Inset',
@@ -33,7 +34,7 @@ const meta: Meta<typeof Inset> = {
     variant: 'quote',
     children: <p>Design systems are not about rigid constraints. They establish a shared language that frees teams to solve real problems.</p>,
   },
-  decorators: [(Story) => <div style={{ maxWidth: '680px' }}><Story /></div>],
+  decorators: [(Story, context) => context.name === 'Contract' ? <Story /> : <div style={{ maxWidth: '680px' }}><Story /></div>],
 };
 
 export default meta;
@@ -99,3 +100,9 @@ export const Summary: Story = {
 
 // #353: the file's one Chromatic snapshot: quote and summary together.
 export const Snapshot = snapshotStory(meta, { Quote, Summary })
+
+export const Contract: Story = {
+  name: 'Contract',
+  parameters: { layout: 'padded', controls: { disable: true }, actions: { disable: true } },
+  render: () => <ContractPage title="Inset" contract={insetContract} />,
+};

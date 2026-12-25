@@ -10,6 +10,8 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Sidebar } from './Sidebar';
+import { ContractPage } from '@sugartown/storybook-docs';
+import sidebarContract from './Sidebar.contract.md?raw';
 
 const meta: Meta<typeof Sidebar> = {
   title: 'Components/Sidebar',
@@ -146,4 +148,10 @@ export const Snapshot: Story = {
       </div>
     </div>
   ),
+};
+
+export const Contract: Story = {
+  name: 'Contract',
+  parameters: { layout: 'padded', controls: { disable: true }, actions: { disable: true } },
+  render: () => <ContractPage title="Sidebar" contract={sidebarContract} />,
 };

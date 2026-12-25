@@ -11,7 +11,8 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import SidebarNav from './SidebarNav';
 
-import { snapshotStory } from '@sugartown/storybook-docs'
+import { ContractPage, snapshotStory } from '@sugartown/storybook-docs'
+import sidebarNavContract from './SidebarNav.contract.md?raw'
 const ITEMS = [
   { id: 'overview',           label: 'Overview',           href: '#overview' },
   { id: 'architecture',       label: 'Architecture',       href: '#architecture' },
@@ -35,7 +36,7 @@ const meta: Meta<typeof SidebarNav> = {
     },
   },
   decorators: [
-    (Story) => (
+    (Story, context) => context.name === 'Contract' ? <Story /> : (
       <div style={{ maxWidth: '240px' }}>
         <Story />
       </div>
@@ -82,3 +83,9 @@ export const Collapsible: Story = {
 
 // #353: the file's one Chromatic snapshot, built from the stories above.
 export const Snapshot = snapshotStory(meta, { Default, Collapsible })
+
+export const Contract: Story = {
+  name: 'Contract',
+  parameters: { layout: 'padded', controls: { disable: true }, actions: { disable: true } },
+  render: () => <ContractPage title="SidebarNav" contract={sidebarNavContract} />,
+};

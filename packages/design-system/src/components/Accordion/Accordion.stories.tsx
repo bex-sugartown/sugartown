@@ -13,7 +13,8 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { expect, userEvent, within } from 'storybook/test';
 import { Accordion } from './Accordion';
 
-import { snapshotStory } from '@sugartown/storybook-docs'
+import { ContractPage, snapshotStory } from '@sugartown/storybook-docs'
+import accordionContract from './Accordion.contract.md?raw'
 const meta: Meta<typeof Accordion> = {
   title: 'Components/Accordion',
   component: Accordion,
@@ -28,7 +29,7 @@ const meta: Meta<typeof Accordion> = {
     className:     { table: { disable: true } },
   },
   decorators: [
-    (Story) => <div style={{ maxWidth: '640px' }}><Story /></div>,
+    (Story, context) => context.name === 'Contract' ? <Story /> : <div style={{ maxWidth: '640px' }}><Story /></div>,
   ],
 };
 
@@ -132,3 +133,9 @@ export const Expanded: Story = {
 
 // #353: the file's one Chromatic snapshot, built from the stories above.
 export const Snapshot = snapshotStory(meta, { Default, Expanded, Numbered, EmptyItems })
+
+export const Contract: Story = {
+  name: 'Contract',
+  parameters: { layout: 'padded', controls: { disable: true }, actions: { disable: true } },
+  render: () => <ContractPage title="Accordion" contract={accordionContract} />,
+};
