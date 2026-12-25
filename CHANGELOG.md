@@ -28,6 +28,9 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - #432: a PRD for the design-system backbone (contract per component, change protocol, story set, brief) with rollout order and five open decisions, from the 2026-12-21 post-mortem. (docs/briefs/design-system/ds-backbone-prd.md; Phase 0 claims checked against the MCP tool source and the registry.)
 
 #### Changed
+- #507: links in closed menus and closed accordion panels no longer take keyboard focus. (home menu 40 of 40 before, 0 of 40 after; /ai-ethics 0 of 15 after)
+- #509: the platform side menu is one named navigation region, and its links to other platform pages no longer reload the site. (/platform/governance: 12 unnamed regions before, 0 after)
+- #371: the Drawer stories show the closed state correctly, load at the top, and close from their own controls. (story tests: 140 passed)
 - #499: on phones, archive cards fit the screen instead of being cut off at the right edge. (cards past the frame at 320px and 375px on four archives: all before, 0 after; two columns kept at 1280px)
 - #477: the metadata panel on every detail page is now called Ledger and is built from the design system's DescriptionList, and the visual language is now the Athenaeum Tradition; nothing looks different. (6 page types compared at three widths in light and dark)
 - #473: a wrong prop on a design-system component in any `apps/web` file, `.jsx` included, now fails the commit and CI; the 14 that existed are fixed. (`pnpm validate:ds-props`: 302 render sites, 0 findings; two liveness probes)
