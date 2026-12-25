@@ -38,7 +38,7 @@ Slots: `media` (one image: `default` crops it to 16:9, `listing` fills the heigh
 | Rest | Per variant |
 | Hover | Every card, linked or not: the border changes and the image zooms. With `href`, the title is underlined too |
 | Focus | With `href`: a focus ring round the card |
-| Pressed | With `href`: pink border and the pressed shade |
+| Pressed | With `href`: pink border and the pressed shade over the card's background, at any size. Images, chips, the folio strip and its footer keep their own. Muted text and links take the default text colour to keep 4.5:1 |
 
 The hit area is the title link's `::after`, not a wrapping `<a>`.
 

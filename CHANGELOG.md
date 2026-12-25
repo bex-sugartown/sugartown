@@ -28,6 +28,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - #432: a PRD for the design-system backbone (contract per component, change protocol, story set, brief) with rollout order and five open decisions, from the 2026-12-21 post-mortem. (docs/briefs/design-system/ds-backbone-prd.md; Phase 0 claims checked against the MCP tool source and the registry.)
 
 #### Changed
+- #500: pressing a large card or number tile shades all of it instead of leaving a pale rectangle in the middle, and its text stays readable. (home, `/articles` and `/platform/governance`, light and dark: lowest text contrast 3.70 before, 4.72 after)
 - #508: the contact form marks its three required fields with a star and tells screen readers they are required, before anyone presses Send. (/contact in Chromium: 0 of 3 controls marked before, 3 of 3 after; story tests: 50 passed)
 - #507: links in closed menus and closed accordion panels no longer take keyboard focus. (home menu 40 of 40 before, 0 of 40 after; /ai-ethics 0 of 15 after)
 - #509: the platform side menu is one named navigation region, and its links to other platform pages no longer reload the site. (/platform/governance: 12 unnamed regions before, 0 after)
