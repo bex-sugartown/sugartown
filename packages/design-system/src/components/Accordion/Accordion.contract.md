@@ -41,7 +41,7 @@ An empty `items` draws nothing. `defaultOpen` lists the panels open at first, by
 | Pressed | A shade over the heading |
 | Focus | Focus ring |
 
-Each heading is a button that controls its panel, and the panel is a region named by the heading. A closed panel has no height, but the links inside it can still take keyboard focus (#507).
+Each heading is a button that controls its panel, and the panel is a region named by the heading. A closed panel has no height and is hidden when it finishes closing, so its links leave the Tab order and screen readers do not find the region (#507).
 
 ## Forbidden combinations
 

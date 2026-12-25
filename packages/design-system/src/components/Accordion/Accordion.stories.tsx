@@ -10,7 +10,7 @@
 
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { Accordion } from './Accordion';
 
 import { ContractPage, snapshotStory } from '@sugartown/storybook-docs'
@@ -83,6 +83,8 @@ export const Default: Story = {
     const second = canvas.getByRole('button', { name: /taxonomy system/ });
 
     await expect(first).toHaveAttribute('aria-expanded', 'false');
+    // #507: a closed panel is hidden, so no region is exposed and nothing in it takes focus.
+    await expect(canvas.queryByRole('region')).toBeNull();
     await userEvent.click(first);
     await expect(first).toHaveAttribute('aria-expanded', 'true');
     await expect(canvas.getByRole('region', { name: /core challenge/ })).toBeVisible();
@@ -90,6 +92,7 @@ export const Default: Story = {
     await userEvent.click(second);
     await expect(second).toHaveAttribute('aria-expanded', 'true');
     await expect(first).toHaveAttribute('aria-expanded', 'false');
+    await waitFor(() => expect(canvas.queryByRole('region', { name: /core challenge/ })).toBeNull());
 
     second.focus();
     await userEvent.keyboard('{Enter}');

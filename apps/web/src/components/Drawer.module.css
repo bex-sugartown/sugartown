@@ -26,13 +26,17 @@
   display: flex;
   flex-direction: column;
   transform: translateX(100%);
-  transition: transform 300ms cubic-bezier(0.32, 0.72, 0, 1);
+  /* Hidden once the slide has ended, so nothing in a closed panel takes focus (#507) */
+  visibility: hidden;
+  transition: transform 300ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 300ms;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
 }
 
 .drawerOpen {
   transform: translateX(0);
+  visibility: visible;
+  transition: transform 300ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s;
 }
 
 /* ── Drawer header (close button) ────────────────────────────────────────────── */
@@ -157,11 +161,16 @@
 .accordionPanel {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 200ms ease;
+  /* Hidden once the panel has closed, so its links leave the Tab order (#507) */
+  visibility: hidden;
+  transition: grid-template-rows 200ms ease, visibility 0s linear 200ms;
 }
 
 .accordionPanelOpen {
   grid-template-rows: 1fr;
+  /* inherit, not visible: an open sub-menu must not show through a closed Drawer */
+  visibility: inherit;
+  transition: grid-template-rows 200ms ease, visibility 0s;
 }
 
 .accordionInner {

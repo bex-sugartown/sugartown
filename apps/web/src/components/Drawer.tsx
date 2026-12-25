@@ -51,9 +51,10 @@ export default function Drawer({ children, label, open, onClose }: DrawerProps) 
 
   const handleTabTrap = useCallback((e: ReactKeyboardEvent) => {
     if (e.key !== 'Tab' || !drawerRef.current) return
-    const focusable = drawerRef.current.querySelectorAll<HTMLElement>(
-      'a[href], button, [tabindex]:not([tabindex="-1"])'
-    )
+    // A link in a closed sub-menu is hidden and cannot take focus, so it cannot be an end of the loop (#507)
+    const focusable = Array.from(
+      drawerRef.current.querySelectorAll<HTMLElement>('a[href], button, [tabindex]:not([tabindex="-1"])')
+    ).filter((el) => getComputedStyle(el).visibility !== 'hidden')
     if (focusable.length === 0) return
     const first = focusable[0]
     const last = focusable[focusable.length - 1]
