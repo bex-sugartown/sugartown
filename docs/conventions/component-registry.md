@@ -43,7 +43,7 @@ Which components get a Storybook entry, and in which category, is decided by the
 | SectionLabel | SectionLabel is the heading row that names a section of a page and separates it with a line. | folio, index | 52 render sites in 17 files | `packages/ds/SectionLabel/SectionLabel.contract.md` |
 | Ledger | Ledger is the record of one piece of content, shown once at the top of its detail page: who made it, when, for whom, and what it is filed under. | Fields, Chips, Draft badge | 9 render sites in 7 files | `web/components/Ledger.contract.md` |
 | Breadcrumb | Breadcrumb is the trail of links that shows where a page sits in the site and leads back up it. | Back link, Trail with the current page | 30 render sites in 18 files | `packages/ds/Breadcrumb/Breadcrumb.contract.md` |
-| Table | Table is the grid of rows and columns that lets a reader look up or compare values. | default, responsive, wide | Table: 24 render sites in 8 files; TableWrap: 24 render sites in 8 files | `packages/ds/Table/Table.contract.md` |
+| Table | Table is the grid of rows and columns that lets a reader look up or compare values. | default, responsive, wide | Table: 23 render sites in 8 files; TableWrap: 23 render sites in 8 files | `packages/ds/Table/Table.contract.md` |
 | Callout | Callout is the boxed note that pulls one point out of the text around it, with a label beside it. | info, tip, warn, danger, banner | 24 render sites in 9 files | `packages/ds/Callout/Callout.contract.md` |
 | IndexCell | IndexCell is the square cell that stands for one step in a row of letters, numbers or arrows. | active, selected, inactive | 14 render sites in 4 files | `packages/ds/IndexCell/IndexCell.contract.md` |
 | Citation | Citation is the numbered footnote that ties a claim in the text to its source, drawn as a marker, a note and the zone that holds the notes. | CitationMarker, CitationNote, CitationZone | CitationMarker: 11 render sites in 5 files; CitationNote: 14 render sites in 8 files; CitationZone: 11 render sites in 8 files | `packages/ds/Citation/Citation.contract.md` |
@@ -64,6 +64,13 @@ Which components get a Storybook entry, and in which category, is decided by the
 | Field | Field is the frame that joins one form control to its label, its help text and its error. | Label, Required mark, Help, Error | 7 render sites in 2 files | `packages/ds/Field/Field.contract.md` |
 | Input | Input is the box where a reader types one line of text. | text, email, password, search, url, tel, number | 7 render sites in 2 files | `packages/ds/Input/Input.contract.md` |
 | Textarea | Textarea is the box where a reader types several lines of text. |  | 2 render sites in 2 files | `packages/ds/Textarea/Textarea.contract.md` |
+| Skeleton | Skeleton is the grey moving shape that holds the place of a line, a block or a circle while content loads. | text, block, circle | 5 render sites in 1 files | `packages/ds/Skeleton/Skeleton.contract.md` |
+| Label | Label is the caption that names one form control placed outside a Field. | Plain, Required | 3 render sites in 1 files | `packages/ds/Label/Label.contract.md` |
+| HelperText | HelperText is the line of guidance below one form control placed outside a Field. |  | 0 render sites in 0 files | `packages/ds/HelperText/HelperText.contract.md` |
+| ErrorMessage | ErrorMessage is the line below one form control, placed outside a Field, that says what is wrong with its value. |  | 0 render sites in 0 files | `packages/ds/ErrorMessage/ErrorMessage.contract.md` |
+| Checkbox | Checkbox is the square box, with its label, that a reader ticks to say yes to one thing. |  | 12 render sites in 2 files | `web/components/Checkbox/Checkbox.contract.md` |
+| Radio | Radio is the round button, with its label, that stands for one answer in a set where only one can be chosen. |  | 8 render sites in 1 files | `web/components/Radio/Radio.contract.md` |
+| Switch | Switch is the sliding control, with its label, that turns one setting on or off at once. | Label only, With a hint | 9 render sites in 1 files | `web/components/Switch/Switch.contract.md` |
 <!-- /generated:contracts -->
 
 ---
@@ -167,6 +174,9 @@ These components own layout and data-binding logic. They consume DS primitives a
 | Form | `web/components/Form.jsx` | ✅ Patterns/Form | — | Generic form pattern. Renders `Field[]` from schema. Netlify `action` or `onSubmit` callback. SUG-150. |
 | CardBuilderSection | `web/components/CardBuilderSection.jsx` | ✅ Patterns/CardBuilderSection | `cardBuilderSection` in `sections[]` | Heading and layout only. Grid and list cards are ContentCard; tile layout is StatTile. #472. |
 | RecentContentSection | `web/components/RecentContentSection.jsx` | ⚠️ no story | Sanity fetch via `useSanityDoc` | Mock infrastructure in `.storybook/stories/` |
+| Checkbox | `web/components/Checkbox/Checkbox.tsx` | ✅ Components/Form/Checkbox | — | Square box with a label, for a yes or no answer in a form. Kept with no production use (#506). SUG-174. |
+| Radio | `web/components/Radio/Radio.tsx` | ✅ Components/Form/Radio | — | Round button with a label, for one answer in a set. Kept with no production use (#506). SUG-174. |
+| Switch | `web/components/Switch/Switch.tsx` | ✅ Components/Form/Switch | — | Sliding control with a label and an optional hint, for a setting that takes effect at once. Kept with no production use (#506). SUG-174. |
 | Drawer | `web/components/Drawer.tsx` | ✅ Components/Drawer | — | Full-height overlay drawer. Used for mobile nav. SUG-167 (rewritten). |
 | DrawerNav | `web/components/DrawerNav.jsx` | ✅ Patterns/DrawerNav | `navigation` document | Drawer-scoped nav list. Consumes Drawer. |
 | ContentsStrip | `web/components/ContentsStrip.jsx` | no story, see Patterns/PageSidebar (Mobile) | Derived from page `sections[]` headings | In-page table of contents strip. Used above detail page body on mobile. Its trigger is a DS Chip (ST-228). |
