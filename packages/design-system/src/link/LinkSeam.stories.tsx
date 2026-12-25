@@ -72,17 +72,12 @@ function SeamedComponents() {
         title="Structured Content for Agentic Search"
         eyebrow="Article"
         href="/articles/structured-content"
-        excerpt="Card seams five links: title, category, project, footer category, and the KPI link."
-        category={{ label: 'Content Architecture', href: '/categories/content-architecture' }}
-        project={{ label: 'Sugartown Platform', href: '/projects/sugartown' }}
-        tags={[
-          { label: 'GROQ', href: '/tags/groq' },
-          { label: 'Portable Text', href: '/tags/portable-text' },
-        ]}
-        tools={[{ label: 'Sanity', href: '/tools/sanity' }]}
-        kpiLink={{ label: 'View', href: '/kpis/structured-content' }}
-        date="2026-04-02"
-      />
+        excerpt="Card seams one link, its title, which covers the whole card. The chip below is Chip's own link."
+      >
+        <div style={{ position: 'relative', zIndex: 1, width: 'fit-content' }}>
+          <Chip variant="tag" label="GROQ" href="/tags/groq" />
+        </div>
+      </Card>
 
       <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
         <Chip variant="tag" label="Internal route" href="/tags/internal" />

@@ -19,7 +19,8 @@ const meta: Meta<typeof Sidebar> = {
   argTypes: {
     side: { control: 'radio', options: ['left', 'right'] },
     breakpoint: { control: 'radio', options: ['md', 'lg'] },
-    mobileStyle: { control: 'radio', options: ['appendix', 'strip'] },
+    mobileStyle: { control: 'radio', options: ['appendix', 'strip', 'drawer'] },
+    children: { control: false },
   },
 };
 
@@ -32,26 +33,29 @@ const Placeholder = ({ label }: { label: string }) => (
   </div>
 );
 
-// ── Right rail (content sidebar) ────────────────────────────
+// ── Default ─────────────────────────────────────────────────
 
-export const RightRail: Story = {
-  name: 'Right rail (content)',
+/** Default, one sidebar driven by the Controls: try side, breakpoint, mobileStyle and label. */
+export const Default: Story = {
   args: {
     label: 'On this page',
     side: 'right',
     breakpoint: 'lg',
     mobileStyle: 'appendix',
     'aria-label': 'Page details',
+    children: [
+      <Placeholder key="toc" label="TOC — SidebarNav goes here" />,
+      <Placeholder key="related" label="Related content" />,
+      <Placeholder key="ai" label="AI Disclosure" />,
+    ],
   },
-  render: (args) => (
-    <div style={{ maxWidth: '240px' }}>
-      <Sidebar {...args}>
-        <Placeholder label="TOC — SidebarNav goes here" />
-        <Placeholder label="Related content" />
-        <Placeholder label="AI Disclosure" />
-      </Sidebar>
-    </div>
-  ),
+  decorators: [
+    (Story) => (
+      <div style={{ maxWidth: '240px' }}>
+        <Story />
+      </div>
+    ),
+  ],
 };
 
 /** Dark theme — border and toggle chevron on dark-pink-moon. */

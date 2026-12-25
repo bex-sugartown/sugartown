@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" data-theme="light-pink-moon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ST-482 vspec: SectionLabel index variant</title>
+<link rel="stylesheet" href="../../apps/web/src/design-system/styles/tokens.css">
+<link rel="stylesheet" href="../../apps/web/src/design-system/styles/theme.pink-moon.css">
+<link rel="stylesheet" href="../conventions/doc-base.css">
+<link rel="stylesheet" href="../../packages/design-system/src/styles/type.module.css">
+<link rel="stylesheet" href="../../apps/web/src/pages/GlossaryPage.module.css">
+<link rel="stylesheet" href="../../packages/design-system/src/components/List/List.module.css">
+<style>
+/* Template-only styles. Every value is a Pink Moon token. The shared base is ../conventions/doc-base.css. */
+:root{--doc-max-width:1000px;--doc-line-height:1.5;--doc-h1-gap:var(--st-space-1);--doc-p-gap:var(--st-space-2)}
+h2{font-size:var(--st-font-size-xl);margin:var(--st-space-8) 0 var(--st-space-2);padding-top:var(--st-space-5);border-top:1px solid var(--st-color-rule-accent)}
+
+.vspecNote{background:var(--st-color-bg-surface);border:1px solid var(--st-color-border-strong);padding:var(--st-space-3) var(--st-space-4);margin:var(--st-space-4) 0;font-size:var(--st-font-size-sm)}
+.vspecPass,.vspecFail{font-weight:var(--st-font-weight-bold);padding:0 var(--st-space-2);border:2px solid var(--st-color-border-strong)}
+.vspecPass{border-color:var(--st-posture-strong)}
+.vspecFail{border-color:var(--st-color-error)}
+.vspecTag{display:inline-block;font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs);font-weight:var(--st-font-weight-bold);padding:var(--st-space-half) var(--st-space-2);border:1px solid var(--st-color-border-strong);color:var(--st-color-text-default);background:var(--st-color-bg-surface-strong)}
+.vspecTagAfter{border-color:var(--st-color-brand-primary);color:var(--st-color-text-brand)}
+.vspecPair{display:grid;grid-template-columns:1fr 1fr;gap:var(--st-space-4)}
+@media (max-width:768px){.vspecPair{grid-template-columns:1fr}}
+.vspecFrame{border:1px solid var(--st-color-border-default);background:var(--st-color-bg-surface);padding:var(--st-space-3);font-size:var(--st-font-size-sm)}
+.vspecCaption{font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs);color:var(--st-color-text-muted);margin-top:var(--st-space-2)}
+.vspecChecklist{list-style:none;padding:0;margin:var(--st-space-2) 0}
+.vspecChecklist li{padding:var(--st-space-1) 0}
+
+/* PRODUCTION: ships in SectionLabel.module.css. Type comes from heading3 in type.module.css, composed. */
+.index{display:flex;align-items:center;gap:var(--st-space-2);margin:0 0 var(--st-space-3);font-size:var(--st-font-size-2xl);color:var(--st-color-brand-primary)}
+.index::after{content:"";flex:1;border-top:2px solid var(--st-color-rule-section)}
+/* PRODUCTION: ships in packages/design-system/src/styles/rules.module.css, moved out of List.module.css. */
+.dottedRule{position:relative}
+.dottedRule::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background-image:repeating-linear-gradient(to right,var(--st-color-rule-accent) 0 2px,transparent 2px 6px)}
+/* PRODUCTION: GlossaryPage.module.css. .termDd loses its solid border and composes dottedRule. */
+.termDd{border-bottom:0}
+.termList>:last-child .termDd::after{display:none}
+.letterGroup:last-child .termList{border-bottom:1px solid var(--st-color-rule-section)}
+
+/* Vspec only. */
+:where(.vspecFrame) h2{border-top:0;padding-top:0}
+.vspecPhone{max-width:327px}
+.vspecFrame .termList{margin:0}
+#prototype,.vspecCanvas{background:var(--st-color-bg-canvas)}
+</style>
+</head>
+<body>
+<main>
+<button class="docThemeToggle" id="themeToggle" aria-pressed="false">Switch to dark view</button>
+<h1>ST-482 · SectionLabel index variant</h1>
+<p>The A to Z letters on <code>/glossary</code> become real headings with a line you can see. Issue #482. Phase 0 visual spec. Class names are the production names. Values are tokens unless marked.</p>
+<div class="vspecNote"><strong>Status:</strong> approved by Bex 2026-12-24. Until then, nothing in <code>apps/web/src/</code> or <code>apps/studio/schemas/</code> could change. Decisions are in section 9.</div>
+
+<h2>1. Interactive prototype</h2>
+<p>Glossary letter groups, in the live page's own stylesheet. Use the button for dark.</p>
+<div class="vspecFrame" id="prototype"><div class="letterGroup" data-cell="main"><h2 class="heading3 index">A</h2><dl class="termList"><div><dt class="termDt"><a class="termLink" href="#prototype">Accessibility</a></dt><dd class="termDd dottedRule">Accessibility (a11y) is the practice of designing and building digital content so everyone can use it.</dd></div><div><dt class="termDt"><a class="termLink" href="#prototype">Agentic Caucus</a></dt><dd class="termDd dottedRule">The collective noun for a roomful of AI agents arguing toward a decision.</dd></div></dl></div><div class="letterGroup" data-cell="last"><h2 class="heading3 index">W</h2><dl class="termList"><div><dt class="termDt"><a class="termLink" href="#prototype">WCAG</a></dt><dd class="termDd dottedRule">The rulebook for accessible web content.</dd></div><div><dt class="termDt"><a class="termLink" href="#prototype">Wireframe</a></dt><dd class="termDd dottedRule">A plain drawing of a page, made before its look is decided.</dd></div></dl></div></div>
+<h3>ContentList, where the lines come from</h3>
+<div class="vspecFrame vspecCanvas"><div class="listBlock"><ul class="list register"><li><div class="row"><span class="rowTag">Article</span><span class="rowTitle">Token-driven design systems</span><span class="rowDate">28 Apr 2026</span></div></li><li><div class="row"><span class="rowTag">Node</span><span class="rowTitle">The content graph approach</span><span class="rowDate">12 Mar 2026</span></div></li></ul></div></div>
+<h3>Phone width (327px of content on a 375px screen) and the # case</h3>
+<div class="vspecFrame vspecCanvas"><div class="vspecPhone"><div class="letterGroup"><h2 class="heading3 index">W</h2><dl class="termList"><div><dt class="termDt"><a class="termLink" href="#prototype">WCAG</a></dt><dd class="termDd dottedRule">The rulebook for accessible web content.</dd></div><div><dt class="termDt"><a class="termLink" href="#prototype">Wireframe</a></dt><dd class="termDd dottedRule">A plain drawing of a page, made before its look is decided.</dd></div></dl></div><div class="letterGroup"><h2 class="heading3 index">#</h2><dl class="termList"><div><dt class="termDt"><a class="termLink" href="#prototype">WCAG</a></dt><dd class="termDd dottedRule">The rulebook for accessible web content.</dd></div></dl></div></div></div>
+<p class="vspecCaption">No published term starts with a digit or symbol today (0 of 96, public API, 2026-12-24), and the page loops over A to Z only, so # is a component case, not a page case.</p>
+
+<h2>2. Before and after</h2>
+<div class="vspecPair">
+<div class="vspecFrame"><span class="vspecTag">BEFORE</span> light<figure style="margin:var(--st-space-2) 0 0"><img src="ST-482-before-live-light-2026-12-24.png" alt="Live glossary in light: a pink letter A with no visible line beside it"><figcaption class="vspecCaption">Captured 2026-12-24 · sugartown.io/glossary, 1280px</figcaption></figure></div>
+<div class="vspecFrame"><span class="vspecTag">BEFORE</span> dark<figure style="margin:var(--st-space-2) 0 0"><img src="ST-482-before-live-dark-2026-12-24.png" alt="Live glossary in dark: a pink letter A with a barely visible line"><figcaption class="vspecCaption">Captured 2026-12-24 · sugartown.io/glossary, 1280px</figcaption></figure></div>
+<div class="vspecFrame"><span class="vspecTag">BEFORE</span> phone<figure style="margin:var(--st-space-2) 0 0"><img src="ST-482-before-live-light-375-2026-12-24.png" alt="Live glossary at 375px in light: a pink letter A with no visible line"><figcaption class="vspecCaption">Captured 2026-12-24 · 375px</figcaption></figure></div>
+<div class="vspecFrame"><span class="vspecTag vspecTagAfter">AFTER</span><p>Section 1.</p><p>Same: letter size (28px), weight, pink, gaps. Changed: the letter line is 2px and visible, term lines are dotted with none after a letter's last term, one 1px line closes the whole list after its last letter, the letter is an <code>h2</code>, and the row is about 8px taller because the heading style has more line height.</p></div>
+</div>
+
+<h2>3. Behaviour annotations</h2>
+<p>Not applicable. The letters are headings, not links. The A to Z filter above them is not changed.</p>
+
+<h2>4. Contrast, measured</h2>
+<table><tr><th>Pair</th><th>Light ratio</th><th>Dark ratio</th><th>Verdict</th></tr>
+<tr><td>Letter, large text (28px), needs 3:1</td><td>3.24</td><td>5.13</td><td><span class="vspecPass">Pass</span></td></tr>
+<tr><td>Letter line, 2px grey, decorative</td><td>2.25</td><td>1.84</td><td>No minimum: the line carries no information</td></tr>
+<tr><td>Closing line, 1px grey, decorative</td><td>2.25</td><td>1.84</td><td>No minimum</td></tr>
+<tr><td>Dotted term line, decorative</td><td>1.52</td><td>1.54</td><td>No minimum. Same colour as the solid term line today</td></tr>
+<tr><td>Line today</td><td>1.00</td><td>1.15</td><td>Invisible in light</td></tr></table>
+<p><strong>Command:</strong> <code>pnpm --filter web validate:vspec-contrast</code> for the first three rows (the sidecar gives the lines a minimum of 1.5 so a change back to an invisible line fails). The dotted row uses the same formula on the <code>--st-color-rule-accent</code> colour, because the command cannot read a dotted background. "Line today" was computed from the live page's colours on 2026-12-24.</p>
+<p><strong>The letter stays 28px on phones.</strong> The shared <code>heading3</code> style drops to 22.4px there. At that size the letter stops being large text and pink would need 4.5:1, which it does not reach in light.</p>
+
+<h2>5. Class naming table</h2>
+<table><tr><th>Class</th><th>Closest existing pattern</th><th>Decision</th></tr>
+<tr><td><code>.index</code> (in <code>SectionLabel.module.css</code>)</td><td><code>LetterSectionHeader .root / .glyph / .rule</code>, same look</td><td>New class, replaces those three. Composes <code>heading3</code>. The line is <code>::after</code>, so there is no extra element</td></tr>
+<tr><td><code>.dottedRule</code> (new shared file <code>packages/design-system/src/styles/rules.module.css</code>, beside <code>type.module.css</code>)</td><td><code>List.module.css .row::after</code>, the same line</td><td>Moved, not copied. List's <code>.row</code> and the glossary's <code>.termDd</code> both compose it. List keeps its 2px side inset and looks the same</td></tr></table>
+
+<h2>6. Component choice audit</h2>
+<table><tr><th>Candidate</th><th>Fit</th></tr>
+<tr><td>SectionLabel</td><td><strong>Extend.</strong> Already the site's section heading with a line, and already on this page ("Categories"). Missing: the large letter with the line beside it</td></tr>
+<tr><td>Divider</td><td>No. Draws a line only, with no heading</td></tr>
+<tr><td>IndexCell</td><td>No. A control for picking a letter, not a heading</td></tr>
+<tr><td>Plain <code>h2</code> with a page class</td><td>No. Rebuilds the look in a page stylesheet, which is how the unused copy on the taxonomy page came about</td></tr></table>
+<p><strong>API:</strong> <code>&lt;SectionLabel variant="index" title="A" /&gt;</code>. <code>variant</code> is <code>"folio"</code> (default, today's look) or <code>"index"</code>. With <code>index</code>, <code>number</code>, <code>name</code> and <code>kicker</code> are type errors. <code>level</code> works as today and defaults to <code>h2</code>.</p>
+<p><strong>Heading level:</strong> <code>h2</code>. The page has one <code>h1</code> (Glossary) and "Categories" is an <code>h2</code>, so no level is skipped.</p>
+
+<h2>7. Token list</h2>
+<table><tr><th>Role</th><th>Tokens</th></tr>
+<tr><td>Letter</td><td><code>heading3</code> bundle, <code>--st-font-size-2xl</code> (1.75rem at every width), <code>--st-color-brand-primary</code></td></tr>
+<tr><td>Letter line</td><td><code>--st-color-rule-section</code>, 2px solid (List's opening line)</td></tr>
+<tr><td>Closing line</td><td><code>--st-color-rule-section</code>, 1px solid, after the last letter shown (List's closing line)</td></tr>
+<tr><td>Term line</td><td><code>--st-color-rule-accent</code>, 2px dots every 6px (List's row line)</td></tr>
+<tr><td>Spacing</td><td><code>--st-space-2</code> (8px gap), <code>--st-space-3</code> (12px below), both as today</td></tr></table>
+
+<h2>8. Governance checks</h2>
+<table><tr><th>Check</th><th>Applies</th><th>Evidence</th></tr>
+<tr><td>Phase 0 trigger (unreviewed visual format)</td><td>Yes</td><td>This file</td></tr>
+<tr><td>Nav annotations (six)</td><td>No</td><td>Section 3</td></tr>
+<tr><td>Interactive prototype</td><td>No</td><td>No trigger fires</td></tr>
+<tr><td>CSS class reuse audit</td><td>Yes</td><td>Section 5</td></tr>
+<tr><td>Component choice audit</td><td>Yes</td><td>Section 6</td></tr>
+<tr><td>Content Write Gate</td><td>No</td><td>No Sanity content changes</td></tr>
+<tr><td>Rule-file write gate</td><td>Yes</td><td><code>ST-482-rule-files.diff</code>, beside this file</td></tr>
+<tr><td>Diagram red-pen gate</td><td>No</td><td>No diagram</td></tr></table>
+
+<h2>9. Decisions answered</h2>
+<ol><li><strong>Letter header is a SectionLabel variant and a real heading:</strong> yes (2026-12-24)</li>
+<li><strong>Lines:</strong> 2px grey beside the letter, dotted between terms, as in ContentList (2026-12-24)</li>
+<li><strong>Closing line:</strong> one, after the last letter shown, never between letters (2026-12-24)</li>
+<li><strong>Home of the letter:</strong> SectionLabel. ContentList shares its lines only: its rows have no place for a definition, and its markup would drop the term and definition pairing (2026-12-24)</li>
+<li><strong>Naming rule, option A with the five questions:</strong> approved with the rule diff (2026-12-24)</li></ol>
+
+<h2>10. Change-specific sections</h2>
+<p>Not applicable</p>
+
+<h2>11. Phase 0 checklist</h2>
+<ul class="vspecChecklist">
+<li>[x] vspec reviewed</li>
+<li>[x] class table approved</li>
+<li>[x] component choice audit approved</li>
+<li>[x] open decisions answered</li>
+</ul>
+</main>
+<script src="../conventions/doc-theme-toggle.js"></script>
+</body>
+</html>

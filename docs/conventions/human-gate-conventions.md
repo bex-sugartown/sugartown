@@ -63,6 +63,19 @@ passing edit.
   between two declarations of the same fact is most of this repo's incident log; this is a
   known instance, not an oversight.
 
+## When to ask, and how to be heard
+
+A popup stops the session until it is answered. On 2026-12-24 popups were open with nothing else
+running for 156 of 380 minutes (`docs/reviews/post-mortem/2026-12-24-pr-process-time.md`, #495).
+
+1. **Ask once per issue, at the start.** Put the spec, open choices and rule-file diffs in one popup.
+2. **Finish small work before opening a large review.** If a spec and a small decision are both
+   ready, ask the small one, do its work, then ask for the review.
+3. **Never join unrelated issues in one popup.** The small one waits for the large one's answer.
+4. **Send a `PushNotification` before a popup, or a final report, that follows more than about
+   five minutes of work.** Name what is needed: "#472 spec ready for review". Bex steps away while
+   sessions run and comes back when told. Where the tool is missing, carry on without it.
+
 ## Response mechanisms (Tier 1 only)
 
 Tier 2 needs no mechanism — the agent decides and reports. These apply when a Tier 1 gate

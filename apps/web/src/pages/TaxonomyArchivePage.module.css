@@ -176,29 +176,6 @@
   min-width: 0;
 }
 
-/* ── IndexHeader: glyph + horizontal rule ────────────────────────── */
-.indexHeader {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 4px;
-}
-
-.indexHeaderGlyph {
-  font-family: var(--st-font-family-narrative);
-  font-size: 1.75rem;
-  font-weight: 600;
-  line-height: 1;
-  color: var(--st-color-pink);
-  flex-shrink: 0;
-}
-
-.indexHeaderRule {
-  flex: 1;
-  height: 1px;
-  background: var(--st-color-border-subtle);
-}
-
 .indexList {
   list-style: none;
   padding: 0;

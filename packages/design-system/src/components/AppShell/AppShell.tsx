@@ -23,6 +23,12 @@ const SIDEBAR_WIDTH: Record<AppShellSidebarWidth, string> = {
   lg:  '320px',
 };
 
+/**
+ * AppShell: a whole-page frame with header, sidebar, main and footer slots.
+ *
+ * Kept with no production use (#485, 2026-12-24): it is the only component for a page outside the site's own layout, such as a second app.
+ * The site uses its own layout in App.jsx.
+ */
 export function AppShell({ header, sidebar, sidebarWidth = 'sm', main, footer, className }: AppShellProps) {
   return (
     <div className={[styles.shell, className].filter(Boolean).join(' ')}>

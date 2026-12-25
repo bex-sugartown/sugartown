@@ -16,6 +16,7 @@
 import { MemoryRouter } from 'react-router-dom'
 import { FilterBar, Breadcrumb, PageHeader } from '../design-system'
 import ContentCard from './ContentCard'
+import { fromContentItem } from '../lib/cardModel'
 import ViewToggle from './ViewToggle'
 import ContentList from './ContentList'
 import Pagination from './Pagination'
@@ -126,8 +127,7 @@ function ArchiveShell({
                   {items.map((item) => (
                     <ContentCard
                       key={item._id}
-                      item={item}
-                      docType={docType ?? item._type}
+                      card={fromContentItem(item, { docType: docType ?? item._type })}
                       variant="default"
                     />
                   ))}

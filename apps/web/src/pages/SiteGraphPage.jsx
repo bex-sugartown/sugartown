@@ -17,6 +17,7 @@ import { generateJsonLd } from '../lib/jsonLd'
 import SeoHead from '../components/SeoHead'
 import KnowledgeGraph from '../components/KnowledgeGraph/KnowledgeGraph'
 import ContentCard from '../components/ContentCard'
+import { fromContentItem } from '../lib/cardModel'
 import FilterStrip from '../components/FilterStrip'
 import portableTextComponents from '../lib/portableTextComponents'
 import statsJson from '../generated/stats.json'
@@ -198,6 +199,10 @@ export default function SiteGraphPage() {
     if (!selectedNode || selectedNode.type !== 'item') return null
     return allItemsById.get(selectedNode._id) ?? null
   }, [selectedNode, allItemsById])
+  const railCard = selectedItem && fromContentItem(
+    { ...selectedItem, excerpt: selectedItem.excerpt?.slice(0, 120) },
+    { showHeroImage: false, suppressStatus: true },
+  )
 
   // Heading and kicker: prefer archivePage hero/description, fall back to defaults
   const heading    = archiveDoc?.hero?.heading || archiveDoc?.title || 'Knowledge Graph'
@@ -273,11 +278,8 @@ export default function SiteGraphPage() {
                 )}
                 {!loading && selectedItem && (
                   <ContentCard
-                    item={{ ...selectedItem, excerpt: selectedItem.excerpt?.slice(0, 120) ?? null }}
+                    card={railCard}
                     density="compact"
-                    showExcerpt
-                    showHeroImage={false}
-                    suppressStatus
                   />
                 )}
               </div>
@@ -343,11 +345,8 @@ export default function SiteGraphPage() {
                     {loading && <p className={styles.railHint}>Loading…</p>}
                     {!loading && selectedItem && (
                       <ContentCard
-                        item={{ ...selectedItem, excerpt: selectedItem.excerpt?.slice(0, 120) ?? null }}
+                        card={railCard}
                         density="compact"
-                        showExcerpt
-                        showHeroImage={false}
-                        suppressStatus
                       />
                     )}
                   </div>

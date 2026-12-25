@@ -1,0 +1,168 @@
+/* StatTile (#476) — a number with a label. Borderless: Grid spacing="0" draws the lines. */
+
+.statTile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--st-space-1);
+  height: 100%;
+  box-sizing: border-box;
+  padding: var(--st-spacing-inset-md);
+  background: var(--st-tile-bg);
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Label ─────────────────────────────────────────────────────────── */
+
+.label {
+  composes: monoLabel from '../../styles/type.module.css';
+  line-height: 1.2;
+  color: var(--st-tile-label-color);
+}
+
+.labelBrand {
+  color: var(--st-color-text-brand);
+}
+
+/* ── Value ─────────────────────────────────────────────────────────── */
+
+.value {
+  font-family: var(--st-font-family-narrative);
+  font-weight: var(--st-font-weight-semibold);
+  font-size: var(--st-font-size-2xl);
+  line-height: 1.2;
+  color: var(--st-tile-value-color);
+}
+
+.valueDisplay {
+  font-size: var(--st-font-size-display);
+}
+
+.valueXl {
+  font-size: var(--st-font-size-xl);
+}
+
+.valueLg {
+  font-size: var(--st-font-size-lg);
+  line-height: 1.35;
+}
+
+.unit {
+  font-family: var(--st-font-family-mono);
+  font-size: var(--st-font-size-xs);
+  font-weight: var(--st-font-weight-normal);
+  color: var(--st-tile-sub-color);
+  margin-left: 0.25em;
+}
+
+/* ── Supporting text ───────────────────────────────────────────────── */
+
+.sub {
+  font-family: var(--st-font-family-mono);
+  font-size: var(--st-font-size-sm);
+  line-height: 1.4;
+  color: var(--st-tile-sub-color);
+}
+
+.body {
+  font-size: var(--st-font-size-sm);
+  line-height: 1.5;
+  color: var(--st-color-text-secondary);
+  margin: var(--st-space-1) 0 0;
+}
+
+.bodyClamped {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.slot {
+  margin-top: var(--st-space-2);
+}
+
+.foot {
+  font-family: var(--st-font-family-mono);
+  font-size: var(--st-label-size);
+  letter-spacing: var(--st-label-tracking);
+  color: var(--st-color-text-muted);
+  margin-top: auto;
+  padding-top: var(--st-space-2);
+  border-top: 1px solid var(--st-color-border-subtle);
+}
+
+/* ── Loading ───────────────────────────────────────────────────────── */
+
+/* border-medium, not bg-subtle: in the dark theme bg-subtle is the tile colour, so the bars vanish. */
+.skeleton {
+  display: block;
+  height: 1em;
+  background: var(--st-color-border-medium);
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.4; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
+
+/* ── Linked tile ───────────────────────────────────────────────────── */
+
+.linked {
+  transition: background 120ms;
+}
+
+@media (hover: hover) {
+  .linked:hover {
+    background: var(--st-tile-bg-hover);
+    box-shadow: inset 0 2px 0 var(--st-color-brand-primary);
+  }
+}
+
+/* Pressed (#264): the hover look plus the #251 shade, drawn over the top rule. Muted text fails
+   4.5:1 under the shade (3.63 light, 4.23 dark), so small text takes the default text colour. The
+   two tokens reach a Meter legend in the bar slot, whose classes this file cannot name. */
+.linked:active {
+  --st-tile-label-color: var(--st-color-text-default);
+  --st-tile-sub-color: var(--st-color-text-default);
+  background: var(--st-tile-bg-hover);
+  box-shadow: inset 0 2px 0 var(--st-color-brand-primary), inset 0 0 0 100px var(--st-state-pressed-shade);
+}
+
+.linked:active :is(.labelBrand, .body, .foot) {
+  color: var(--st-color-text-default);
+}
+
+/* Focus (#264): inside the tile, so a zero-gap grid does not clip it. */
+.linked:focus-visible {
+  outline: var(--st-focus-ring);
+  outline-offset: calc(var(--st-focus-ring-offset) * -1);
+}
+
+/* Forced colours (#262): the browser removes box-shadow and replaces colours, so pressed matched hover and
+   some hover matched rest. Outlines in the Highlight system colour survive: 1px hover, 3px pressed. */
+@media (forced-colors: active) {
+  @media (hover: hover) {
+    .linked:hover {
+      outline: 1px solid Highlight;
+      outline-offset: -1px;
+    }
+  }
+
+  .linked:active {
+    outline: 3px solid Highlight;
+    outline-offset: -3px;
+  }
+
+  .linked:focus-visible {
+    outline: var(--st-focus-ring);
+    outline-offset: calc(var(--st-focus-ring-offset) * -1);
+  }
+}

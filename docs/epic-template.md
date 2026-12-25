@@ -506,7 +506,7 @@ stage (SUG-246).
 **Design System — direct package consumption (SUG-224, 2026-07-24)**
 - `apps/web` imports directly from `@sugartown/design-system` — there is no JSX adapter layer to sync.
 - When a DS component is created or modified in `packages/design-system/src/components/`, export it from the package's top-level `src/index.ts` barrel. No matching web-tree file is needed.
-- The only exception: `SidebarNav` and `Tile` are genuinely web-only (real app coupling — `useScrollspy`, `linkUtils` + react-router) and have no package counterpart — they are not adapters, they are the only implementation.
+- The only exception: `SidebarNav` is genuinely web-only (real app coupling — `useScrollspy`) and has no package counterpart — it is not an adapter, it is the only implementation.
 
 ---
 

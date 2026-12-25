@@ -37,7 +37,6 @@ Before writing any new class, check these locations in order:
    - `.indexCell` / `.indexCellActive` / `.indexCellSelected` / `.indexCellInactive` — single cell states
    - `.indexGrid` / `.indexGridSingle` — multi-column index grid
    - `.indexCol` — single column within the grid
-   - `.indexHeader` / `.indexHeaderGlyph` / `.indexHeaderRule` — column header (letter + rule)
    - `.indexList` — list within a column
    - `.listItem` / `.listItemInner` / `.listItemLabel` / `.listItemSub` / `.listItemCount` — row pattern
 
@@ -63,10 +62,9 @@ Used for direct-access navigation and filter strips — both letter filters and 
 | `indexGrid` | Multi-column layout for indexed lists |
 | `indexGridSingle` | Single-column fallback (filter active) |
 | `indexCol` | One column within the grid |
-| `indexHeader` | Column header: glyph + rule |
-| `indexHeaderGlyph` | Letter or symbol in the header |
-| `indexHeaderRule` | Horizontal rule in the header |
 | `indexList` | List within a column |
+
+A letter heading with a line beside it is `<SectionLabel variant="index">`, not a class (#482).
 
 **Composite consumers of index primitives:**
 - `AlphaFilter` — letter filter strip (renders `indexGroup` + `indexCell` × 27)

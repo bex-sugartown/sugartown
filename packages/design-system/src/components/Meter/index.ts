@@ -1,2 +1,2 @@
 export { Meter } from './Meter';
-export type { MeterProps } from './Meter';
+export type { MeterProps, MeterSegment } from './Meter';

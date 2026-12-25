@@ -1,7 +1,6 @@
 import { useState, useMemo } from 'react'
 import { useSearchParams, Link } from 'react-router-dom'
-import { Chip, Button, IndexGroup, IndexCell, SectionLabel, Grid } from '@sugartown/design-system'
-import StatCard from '../StatCard'
+import { Chip, Button, IndexGroup, IndexCell, SectionLabel, Grid, StatTile } from '@sugartown/design-system'
 import { PLATFORM_ROUTES } from '../../lib/routes'
 import styles from './SchemaERD.module.css'
 
@@ -25,7 +24,7 @@ const ERD_COMPONENT_MAP = {
  * a static JS manifest to a GROQ query or build-time codegen without touching
  * this component.
  *
- * SUG-20 Phase 1: DS alignment — Tile stats, IndexGroup filter,
+ * SUG-20 Phase 1: DS alignment — StatTile stats, IndexGroup filter,
  * SectionLabel group headers, Chip kind badges, Button clear action.
  * Header removed — host page (CmsPage) provides heading context.
  *
@@ -121,10 +120,10 @@ export default function SchemaERD({ entities = [], relationships = [] }) {
   return (
     <div className={styles.erdWrapper}>
       <Grid spacing="0" accentTop accentColor="ink" tabletColumns={2} columns={4} className={styles.statsSection}>
-        <StatCard label="Types" value={visibleEntities.length} />
-        <StatCard label="Documents" value={docCount} />
-        <StatCard label="Objects" value={objCount} />
-        <StatCard label="Relationships" value={relationships.length} />
+        <StatTile label="Types" value={visibleEntities.length} />
+        <StatTile label="Documents" value={docCount} />
+        <StatTile label="Objects" value={objCount} />
+        <StatTile label="Relationships" value={relationships.length} />
       </Grid>
 
       {/* Filter strip — IndexGroup/IndexCell */}

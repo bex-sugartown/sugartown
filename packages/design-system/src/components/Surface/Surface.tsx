@@ -19,6 +19,12 @@ const ELEVATION_CLASS: Record<SurfaceElevation, string> = {
   3: styles.elevation3,
 };
 
+/**
+ * Surface: a container raised by one of four shadow depths.
+ *
+ * Kept with no production use (#485, 2026-12-24): it is the only component that applies the shadow tokens by depth.
+ * Card is the bordered, flat surface the site uses.
+ */
 export function Surface({ elevation = 1, as, children, className }: SurfaceProps) {
   const Tag = as || 'div';
   return (

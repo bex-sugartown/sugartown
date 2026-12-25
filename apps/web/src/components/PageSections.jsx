@@ -13,7 +13,7 @@ import { getOverlayStyles, parseOverlay, ensureSvgFilter } from '@sugartown/desi
 import { mapCtaStyle } from '../lib/ctaVariant'
 import { aiLabelProps, aiMediaProps } from '../lib/provenance'
 import { heroImageUrl } from '../lib/heroImage'
-import StatCard from './StatCard'
+import StatTileSection from './StatTileSection'
 // #317: stats.json loads on demand (useStats), never in the entry chunk.
 import { formatMeasuredDate, statsMeasuredAt, useStats } from '../lib/stats'
 import { TRUST_LINKS, getCanonicalPath, getTypeEyebrow } from '../lib/routes'
@@ -892,34 +892,15 @@ function CitedBlockSection({ section }) {
   )
 }
 
-// cardSection — optional label + grid of StatCard primitives.
-function StatCardSectionRenderer({ section }) {
-  if (!section.items?.length) return null
-  return (
-    <div className={styles.statCardSection} id={section._sectionId}>
-      {(section.number || section.name || section.title || section.kicker) && (
-        <SectionLabel
-          number={section.number}
-          name={section.name}
-          title={section.title}
-          kicker={section.kicker}
-        />
-      )}
-      <Grid spacing="0" accentTop accentColor="ink" columns={4} tabletColumns={2}>
-        {section.items.map((item, i) => (
-          <StatCard
-            key={item._key ?? i}
-            label={item.metric}
-            value={item.valueAfter}
-            sub={item.valueBefore || undefined}
-            body={item.impactStatement || undefined}
-            foot={item.evidenceType || undefined}
-          />
-        ))}
-      </Grid>
-    </div>
-  )
-}
+// cardSection — stats typed in Studio, mapped to StatTile props (outcomeItem.ts holds the field mapping).
+const outcomeToTile = (item) => ({
+  key: item._key,
+  label: item.metric,
+  value: item.valueAfter,
+  sub: item.valueBefore || undefined,
+  body: item.impactStatement || undefined,
+  foot: item.evidenceType || undefined,
+})
 
 // Named export — allows hub pages to render a single Mermaid diagram without
 // the full PageSections section-builder machinery.
@@ -971,7 +952,18 @@ export default function PageSections({ sections, context = 'full', docMeta }) {
       case 'citedBlock':
         return <CitedBlockSection key={key} section={{ ...section, _sectionId: sectionId }} />
       case 'cardSection':
-        return <StatCardSectionRenderer key={key} section={{ ...section, _sectionId: sectionId }} />
+        return (
+          <StatTileSection
+            key={key}
+            id={sectionId}
+            className={styles.statTileSection}
+            number={section.number}
+            name={section.name}
+            title={section.title}
+            kicker={section.kicker}
+            tiles={section.items?.map(outcomeToTile)}
+          />
+        )
       default:
         console.warn(`Unknown section type: ${section._type}`)
         return null

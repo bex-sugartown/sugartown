@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom'
 import SeoHead from '../../components/SeoHead'
 import usePlatformHero from '../../components/PlatformLayout/PlatformHero'
-import StatCard from '../../components/StatCard'
-import { Callout, CodeBlock, Grid, SectionLabel } from '@sugartown/design-system'
+import { Callout, CodeBlock, Grid, SectionLabel, StatTile } from '@sugartown/design-system'
 import SchemaERD from '../../components/SchemaERD/SchemaERD'
 import { entities, relationships } from '../../data/schemaManifest'
 import { FIGJAM_URLS, PLATFORM_ROUTES } from '../../lib/routes'
@@ -85,7 +84,7 @@ export default function CmsPage() {
           <SectionLabel level="h2" number="§04" name="ARTIFACTS" title="PRDs, conventions, decisions" kicker={`${ARTIFACTS.length} documents`} className={styles.labelFlush} />
           <Grid spacing="0" accentTop accentColor="ink" columns={2}>
             {ARTIFACTS.map((a) => (
-              <StatCard key={a.title} label={a.eyebrow} value={a.title} body={a.body} href={a.href} titleSize="xl" />
+              <StatTile key={a.title} label={a.eyebrow} value={a.title} body={a.body} href={a.href} valueSize="xl" />
             ))}
           </Grid>
         </section>

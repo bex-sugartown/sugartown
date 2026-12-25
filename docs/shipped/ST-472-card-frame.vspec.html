@@ -1,0 +1,1002 @@
+<!doctype html>
+<html lang="en" data-theme="light-pink-moon"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ST-472 vspec: Card as a slotted frame</title>
+<link rel="stylesheet" href="../../apps/web/src/design-system/styles/tokens.css"><link rel="stylesheet" href="../../apps/web/src/design-system/styles/theme.pink-moon.css"><link rel="stylesheet" href="../conventions/doc-base.css">
+<style>
+/* Template-only styles. Every value is a Pink Moon token. The shared base is ../conventions/doc-base.css. */
+:root{--doc-max-width:1000px;--doc-line-height:1.5;--doc-h1-gap:var(--st-space-1);--doc-p-gap:var(--st-space-2)}
+h2{font-size:var(--st-font-size-xl);margin:var(--st-space-8) 0 var(--st-space-2);padding-top:var(--st-space-5);border-top:1px solid var(--st-color-rule-accent)}
+
+.vspecNote{background:var(--st-color-bg-surface);border:1px solid var(--st-color-border-strong);padding:var(--st-space-3) var(--st-space-4);margin:var(--st-space-4) 0;font-size:var(--st-font-size-sm)}
+.vspecPass,.vspecFail{font-weight:var(--st-font-weight-bold);padding:0 var(--st-space-2);border:2px solid var(--st-color-border-strong)}
+.vspecPass{border-color:var(--st-posture-strong)}
+.vspecFail{border-color:var(--st-color-error)}
+.vspecTag{display:inline-block;font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs);font-weight:var(--st-font-weight-bold);padding:var(--st-space-half) var(--st-space-2);border:1px solid var(--st-color-border-strong);color:var(--st-color-text-default);background:var(--st-color-bg-surface-strong)}
+.vspecTagAfter{border-color:var(--st-color-brand-primary);color:var(--st-color-text-brand)}
+.vspecPair{display:grid;grid-template-columns:1fr 1fr;gap:var(--st-space-4)}
+@media (max-width:768px){.vspecPair{grid-template-columns:1fr}}
+.vspecFrame{border:1px solid var(--st-color-border-default);background:var(--st-color-bg-surface);padding:var(--st-space-3);font-size:var(--st-font-size-sm)}
+.vspecCaption{font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs);color:var(--st-color-text-muted);margin-top:var(--st-space-2)}
+.vspecChecklist{list-style:none;padding:0;margin:var(--st-space-2) 0}
+.vspecChecklist li{padding:var(--st-space-1) 0}
+
+:root{--doc-max-width:1200px}
+.vspecFrame{overflow-x:auto}.vspecFrame>img{display:block;max-width:100%;margin-top:var(--st-space-2)}
+[data-theme="light-pink-moon"] .vspecThemeDark,[data-theme="dark-pink-moon"] .vspecThemeLight{display:none!important}
+/* Card.module.css, Chip, Citation: copied as they ship today */
+
+.card {
+  position: relative;       
+  display: flex;
+  flex-direction: column;
+  background: var(--st-card-bg);
+  border: 1px solid var(--st-card-border);
+  border-radius: var(--st-card-radius);
+  box-shadow: var(--st-card-shadow);
+  overflow: hidden;
+  transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+@media (hover: hover) {
+  .card:hover {
+    border-color: var(--st-card-hover-border, var(--st-color-border-default));
+  }
+}
+@media (hover: hover) {
+  .card:has(.titleLink):hover {
+    box-shadow: var(--st-card-hover-shadow);
+    transform: translateY(var(--st-card-hover-translate-y));
+  }
+}
+.titleLink:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+@media (hover: hover) {
+  .card:has(.titleLink):hover .titleLink {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+}
+.card[style*="--accent"] {
+  border-left: 3px solid color-mix(in srgb, var(--accent) 80%, transparent);
+}
+.card[style*="--accent"] .header {
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+.card[style*="--accent"] .eyebrow {
+  color: var(--accent);
+}
+.thumbnailHero {
+  position: relative; 
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.thumbnailImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--st-card-thumb-position);
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+@media (hover: hover) {
+  .card:hover .thumbnailImg {
+    transform: scale(1.05);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  @media (hover: hover) {
+    .card:hover .thumbnailImg,
+    .card:has(.titleLink):hover {
+      transform: none;
+    }
+  }
+}
+.cardFolio {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--st-space-3);
+  padding: var(--st-space-1) var(--st-space-3);
+  min-height: 2rem;
+  background: var(--st-card-label-bg);
+  border-bottom: 1px solid var(--st-color-rule-accent);
+}
+.folioLabel {
+  font-family: var(--st-font-family-mono);
+  font-size: var(--st-font-size-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--st-label-color-badge);
+  line-height: 1.2;
+}
+.folioLabel a {
+  color: inherit;
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .folioLabel a:hover {
+    text-decoration: underline;
+  }
+}
+.card:has(.cardFolio) .header {
+  border-bottom: 1px solid var(--st-color-rule-accent);
+  padding-top: var(--st-space-4);
+  padding-left: var(--st-space-3);
+  padding-right: var(--st-space-3);
+}
+.card:has(.cardFolio) .body {
+  border-bottom: 1px solid var(--st-color-rule-accent);
+  padding-top: var(--st-space-3);
+  padding-left: var(--st-space-3);
+  padding-right: var(--st-space-3);
+}
+.card:has(.cardFolio) .excerpt {
+  margin-left: calc(-1 * var(--st-space-3));
+  margin-right: calc(-1 * var(--st-space-3));
+  padding-left: var(--st-space-3);
+  padding-right: var(--st-space-3);
+  padding-bottom: var(--st-space-3);
+  border-bottom: 1px solid var(--st-color-rule-accent);
+}
+.card:has(.cardFolio) .footer {
+  background: var(--st-card-label-bg);
+  padding: var(--st-space-1) var(--st-space-3);
+  align-items: center;
+  margin-top: 0;
+}
+.card:has(.cardFolio) .footer::before {
+  display: none;
+}
+.footerCategoryLink {
+  font-family: var(--st-font-family-mono);
+  font-size: var(--st-font-size-xs);
+  color: var(--st-label-color-badge);
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  position: relative;
+  z-index: 1;
+  line-height: 1.4;
+}
+@media (hover: hover) {
+  .footerCategoryLink:hover {
+    text-decoration: underline;
+  }
+}
+@media (hover: hover) {
+  .footerCategoryLink:has(a):hover {
+    text-decoration: none;
+  }
+}
+.footerCategoryLink a {
+  color: inherit;
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .footerCategoryLink a:hover {
+    text-decoration: underline;
+  }
+}
+.card:has(.cardFolio) .date {
+  color: var(--st-label-color-badge);
+}
+.header {
+  position: relative;   
+  flex-shrink: 0;       
+  padding: var(--st-space-5) var(--st-space-5) var(--st-space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--st-space-2);
+}
+.eyebrow {
+  font-family: var(--st-font-family-mono);
+  font-size: var(--st-font-size-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--st-color-text-eyebrow);
+  line-height: 1.2;
+}
+.category {
+  font-size: var(--st-font-size-xs);
+  color: var(--st-color-text-muted);
+  line-height: 1.3;
+}
+.categoryLabel {
+  font-family: var(--st-font-family-mono);
+  font-size: var(--st-font-size-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--st-color-text-muted);
+}
+.categoryLink {
+  color: var(--st-color-category-link);
+  text-decoration: none;
+  position: relative;   
+  z-index: 1;
+}
+@media (hover: hover) {
+  .categoryLink:hover {
+    text-decoration: underline;
+  }
+}
+.statusBadge {
+  position: absolute;
+  top: var(--st-space-5);
+  right: var(--st-space-5);
+}
+.title {
+  margin: 0;
+  font-family: var(--st-font-family-narrative);
+  font-size: var(--st-card-title-size);   
+  font-weight: 600;
+  line-height: var(--st-line-height-tight);
+  color: var(--st-color-text-primary);
+}
+.titleLink {
+  color: inherit;
+  text-decoration: none;
+}
+.titleLink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: var(--st-card-radius);
+}
+.titleLink:focus-visible::after {
+  outline: var(--st-focus-ring);
+  outline-offset: var(--st-focus-ring-offset);
+}
+.header:last-child {
+  padding-bottom: var(--st-space-5);
+}
+.body {
+  flex: 1 1 auto;       
+  padding: 0 var(--st-space-5) var(--st-space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--st-space-3);
+}
+.excerpt {
+  margin: 0;
+  font-size: var(--st-font-size-sm);
+  color: var(--st-color-text-secondary);
+  line-height: var(--st-line-height-relaxed);
+}
+.projectAttribution {
+  font-size: var(--st-font-size-xs);
+  color: var(--st-color-text-muted);
+}
+.projectLabel {
+  font-family: var(--st-font-family-mono);
+  font-size: var(--st-font-size-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--st-color-text-muted);
+}
+.projectLink {
+  color: var(--st-color-category-link);
+  text-decoration: none;
+  position: relative;
+  z-index: 1;
+}
+@media (hover: hover) {
+  .projectLink:hover {
+    text-decoration: underline;
+  }
+}
+.projectValue {
+  color: var(--st-color-text-muted);
+}
+.metadataGrid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--st-space-2) var(--st-space-4);
+  margin: 0;
+  padding: 0;
+}
+.metadataLabel {
+  font-family: var(--st-font-family-mono);
+  font-size: var(--st-font-size-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--st-color-text-eyebrow);
+  white-space: nowrap;
+  line-height: 1.6;
+}
+.metadataValue {
+  font-size: var(--st-font-size-sm);
+  color: var(--st-color-text-primary);
+  line-height: 1.6;
+  margin: 0;
+}
+.chipGroup {
+  display: flex;
+  flex-wrap: nowrap;        
+  align-items: baseline;    
+  gap: var(--st-space-2);
+}
+.chipGroupLabel {
+  font-family:var(--st-label-font);font-size:var(--st-label-size);font-weight:var(--st-label-weight);letter-spacing:var(--st-label-tracking);text-transform:uppercase;
+  color: var(--st-color-text-muted);
+  white-space: nowrap;
+  line-height: 1;
+  min-width: 3.5em;         
+  flex-shrink: 0;
+}
+.variantListing .chipGroup,
+.variantMetadata .chipGroup {
+  flex-wrap: wrap;
+}
+.toolsRow,
+.tagsRow {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--st-space-2);
+  flex: 1;                  
+  min-width: 0;
+}
+.footer {
+  position: relative;   
+  flex-shrink: 0;       
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--st-space-3);
+  padding: var(--st-space-4) var(--st-space-5) var(--st-space-5);
+  margin-top: auto;
+}
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: var(--st-space-5);
+  right: var(--st-space-5);
+  border-top: 1px dashed var(--st-color-footer-divider);
+}
+.footerLeft {
+  display: flex;
+  flex-direction: column;
+  gap: var(--st-space-1);
+  flex: 1;
+  min-width: 0;
+}
+.footerRight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--st-space-1);
+  flex-shrink: 0;
+}
+.nextStep,
+.aiTool,
+.date {
+  font-family: var(--st-font-family-mono);
+  font-size: var(--st-font-size-xs);
+  color: var(--st-color-text-muted);
+  line-height: 1.4;
+}
+.nextStep {
+  color: var(--st-color-text-secondary); 
+}
+.nextStepLabel,
+.aiToolLabel {
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--st-color-text-eyebrow);
+}
+.kpiLink {
+  font-family: var(--st-font-family-mono);
+  font-size: var(--st-font-size-xs);
+  font-weight: 700;
+  color: var(--st-color-text-eyebrow);
+  text-decoration: none;
+  position: relative;
+  z-index: 1;
+  letter-spacing: 0.04em;
+}
+@media (hover: hover) {
+  .kpiLink:hover {
+    text-decoration: underline;
+  }
+}
+.listingRow {
+  display: flex;
+  flex-direction: row;
+  flex: 1;
+}
+.thumbnailRail {
+  position: relative; 
+  flex: 0 0 25%;
+  overflow: hidden;
+  align-self: stretch;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--st-card-radius) 0 0 var(--st-card-radius);
+}
+.listingContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.variantListing .excerpt {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.variantMetadata {
+  cursor: default;
+}
+@media (hover: hover) {
+  .variantMetadata.card:has(.titleLink):hover {
+    box-shadow: var(--st-card-shadow);
+    transform: none;
+  }
+}
+.variantMetadata .header {
+  padding-bottom: var(--st-space-2);
+}
+.compact .header {
+  padding: var(--st-space-4) var(--st-space-4) var(--st-space-2);
+  gap: var(--st-space-1);
+}
+.compact.card:has(.cardFolio) .header {
+  padding-top: var(--st-space-2);
+}
+.compact .body {
+  padding: 0 var(--st-space-4) var(--st-space-2);
+  gap: var(--st-space-2);
+}
+.compact .footer {
+  padding: var(--st-space-3) var(--st-space-4) var(--st-space-4);
+}
+.compact .title {
+  font-size: var(--st-font-size-sm);  
+}
+.compact .eyebrow {
+  font-size: var(--st-label-size);
+}
+.compact .folioLabel {
+  font-size: var(--st-label-size);
+}
+.compact .footerCategoryLink {
+  font-size: var(--st-label-size);
+}
+.compact .date {
+  font-size: var(--st-label-size);
+}
+.compact .excerpt {
+  font-size: var(--st-font-size-xs);
+}
+.variantAccent {
+  border-left: 3px solid var(--st-color-brand-primary);
+}
+.variantAccent .header {
+  background: color-mix(in srgb, var(--st-color-brand-primary) 6%, transparent);
+}
+.hasCardLink {
+  position: relative;
+  z-index: 1;
+}
+.card:has(.titleLink:active) {
+  transform: none;
+  border-color: var(--st-color-pink);
+  box-shadow: inset 0 0 0 100px var(--st-state-pressed-shade);
+}
+@media (forced-colors: active) {
+  @media (hover: hover) {
+    .card:has(.titleLink):hover {
+      outline: 1px solid Highlight;
+      outline-offset: -1px;
+    }
+  }
+  .card:has(.titleLink:active) {
+    outline: 3px solid Highlight;
+    outline-offset: -3px;
+  }
+  .card:has(.titleLink:focus-visible) {
+    outline: var(--st-focus-ring);
+    outline-offset: var(--st-focus-ring-offset);
+  }
+}
+
+
+.chip-chip {
+  --_chip-color: var(--chip-color, var(--st-color-softgrey-500));
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  box-sizing: border-box;
+  font-family: var(--st-font-family-mono);
+  font-size: var(--st-font-size-xs); 
+  font-weight: 400;
+  line-height: 1; 
+  padding: 0.45em 0.75em;
+  border-radius: var(--st-radius-tag); 
+  background: var(--st-color-white);
+  border: 1px solid var(--_chip-color);
+  color: var(--_chip-color);
+  user-select: none;
+  text-decoration: none !important; 
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+.chip-interactive {
+  cursor: pointer;
+}
+.chip-chip.chip-interactive:where(:not(.chip-toneInverse)) {
+  border-color: var(--st-color-text-default);
+}
+@media (hover: hover) {
+  .chip-interactive:hover {
+    transform: translateY(-1px);
+    background: var(--st-chip-tag-bg);
+    border-color: var(--st-color-pink);
+    box-shadow: var(--st-state-hover-glow);
+  }
+}
+@media (hover: hover) {
+  .chip-interactive.chip-noLift:hover,
+  .chip-active.chip-interactive.chip-noLift:hover {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  @media (hover: hover) {
+    .chip-interactive:hover {
+      transform: none;
+    }
+  }
+}
+.chip-interactive:focus-visible {
+  outline: var(--st-focus-ring);
+  outline-offset: var(--st-focus-ring-offset);
+}
+.chip-active {
+  background: var(--st-color-text-default);
+  border-color: var(--st-color-text-default);
+  color: var(--st-color-bg-canvas);
+}
+@media (hover: hover) {
+  .chip-active.chip-interactive:hover {
+    background: var(--st-color-text-default);
+    border-color: var(--st-color-pink);
+    box-shadow: var(--st-state-hover-glow);
+    transform: none;
+  }
+}
+.chip-sm {
+  font-size: 0.7rem;
+  padding: 0.3em 0.6em;
+  min-height: 24px;
+}
+.chip-sizeFluid {
+  font-size: clamp(9px, 3.2cqw, 14px);
+  padding: 0.35em 0.6em;
+  min-height: 0;
+}
+.chip-pink    { --chip-color: var(--st-color-pink); }
+.chip-seafoam { --chip-color: var(--st-color-seafoam); }
+.chip-lime    { --chip-color: var(--st-color-lime); }
+.chip-violet  { --chip-color: var(--st-color-violet); }
+.chip-amber   { --chip-color: var(--st-color-amber); }
+.chip-grey    { --chip-color: var(--st-color-softgrey-700); }
+.chip-chip:where(:not(.chip-ruleDot):not(.chip-active)) {
+  background: var(--st-chip-tag-bg);
+  border-color: var(--st-chip-border);
+  color: var(--st-chip-fg);
+}
+.chip-ruleDot {
+  background: var(--st-chip-bg);
+  border: 1px solid var(--st-chip-border);
+  color: var(--st-chip-fg);
+  gap: 5px;
+}
+.chip-chip.chip-toneInverse {
+  background: var(--st-chip-inverse-bg);
+  color: var(--st-chip-inverse-fg);
+  border-color: var(--st-chip-border);
+}
+.chip-variantStatus {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.chip-variantTag {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  background: var(--st-chip-tag-bg);
+}
+.chip-dot {
+  display: inline-block;
+  width: var(--st-chip-dot-size);
+  height: var(--st-chip-dot-size);
+  border-radius: 50%;
+  background: var(--st-color-accent); 
+  flex-shrink: 0;
+}
+.chip-ruleDot.chip-active {
+  background: var(--st-color-text-default);
+  border-color: var(--st-color-text-default);
+  color: var(--st-color-bg-canvas);
+}
+@media (hover: hover) {
+  .chip-ruleDot.chip-interactive:hover {
+    background: var(--st-chip-bg);
+    border-color: var(--st-color-pink);
+    box-shadow: var(--st-state-hover-glow);
+  }
+}
+@media (hover: hover) {
+  .chip-ruleDot.chip-active.chip-interactive:hover {
+    background: var(--st-color-text-default);
+  }
+}
+.chip-interactive:active,
+.chip-ruleDot.chip-interactive:active,
+.chip-active.chip-interactive:active,
+.chip-ruleDot.chip-active.chip-interactive:active {
+  transform: none;
+  border-color: var(--st-color-pink);
+  box-shadow: inset 0 0 0 100px var(--st-state-pressed-shade);
+}
+.chip-colorDot {
+  --_dot: var(--chip-dot, var(--_chip-color));
+}
+.chip-colorDot.chip-lime { --_dot: var(--st-color-lime-600); }
+.chip-colorDot.chip-grey { --_dot: var(--st-color-charcoal-400); }
+.chip-colorDot .chip-dot {
+  background: var(--_dot);
+  box-shadow: 0 0 0 1px var(--st-color-border-strong);
+}
+.chip-dotOutline .chip-dot {
+  box-sizing: content-box;
+  width: calc(var(--st-chip-dot-size) - 1px);
+  height: calc(var(--st-chip-dot-size) - 1px);
+  background: transparent;
+  border: 1.5px solid var(--_dot);
+  box-shadow: none;
+}
+.chip-icon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.chip-icon > svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+@media (forced-colors: active) {
+  @media (hover: hover) {
+    .chip-interactive:hover {
+      outline: 1px solid Highlight;
+      outline-offset: -1px;
+    }
+  }
+  .chip-interactive:active {
+    outline: 3px solid Highlight;
+    outline-offset: -3px;
+  }
+  .chip-interactive:focus-visible {
+    outline: var(--st-focus-ring);
+    outline-offset: var(--st-focus-ring-offset);
+  }
+}
+
+
+.citation-marker {
+  display: inline;
+  vertical-align: super;
+  font-size: var(--st-citation-size);
+  line-height: 1;
+}
+.citation-markerLink {
+  display: inline-block;
+  background-color: var(--st-citation-marker-bg);
+  color: var(--st-citation-marker-color);
+  font-family: var(--st-citation-font);
+  font-size: var(--st-citation-size);
+  font-weight: var(--st-font-weight-bold);
+  line-height: 1;
+  padding: 0;
+  border-radius: 0;
+  text-decoration: none;
+  transition: opacity 0.15s ease;
+}
+@media (hover: hover) {
+  .citation-markerLink:hover {
+    opacity: 0.85;
+  }
+}
+.citation-markerLink:active {
+  opacity: 1;
+  background-color: var(--st-color-text-default);
+  color: var(--st-color-bg-canvas);
+}
+.citation-markerLink:focus-visible {
+  outline: var(--st-focus-ring);
+  outline-offset: var(--st-focus-ring-offset);
+}
+.citation-zone {
+  border-top: 1px dashed var(--st-citation-zone-border);
+  padding-top: var(--st-citation-zone-gap);
+  margin-top: var(--st-citation-zone-gap);
+  display: flex;
+  flex-direction: column;
+  gap: var(--st-space-1);
+}
+.citation-note {
+  font-family: var(--st-citation-font);
+  font-size: var(--st-citation-size);
+  line-height: var(--st-line-height-normal);
+  color: var(--st-citation-color);
+  margin: 0;
+}
+.citation-index {
+  color: var(--st-citation-index-color);
+  font-weight: var(--st-font-weight-bold);
+  margin-right: 0.4em;
+}
+.citation-note a {
+  color: var(--st-color-link-default);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media (hover: hover) {
+  .citation-note a:hover {
+    opacity: 0.85;
+  }
+}
+.citation-backLink {
+  color: var(--st-color-link-default);
+  text-decoration: none;
+  margin-left: 0.25em;
+}
+@media (hover: hover) {
+  .citation-backLink:hover {
+    text-decoration: underline;
+  }
+}
+.citation-backLink:active {
+  color: var(--st-color-text-default);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+.citation-backLink:focus-visible {
+  outline: var(--st-focus-ring);
+  outline-offset: var(--st-focus-ring-offset);
+}
+
+/* CardBuilderSection.module.css, prefixed here only because .body exists in both files */
+
+.builder-section {
+  width: 100%;
+  max-width: 1164px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-block: var(--st-space-section-break);
+}
+.builder-heading {
+  font-family: var(--st-font-family-narrative);
+  font-size: var(--st-font-size-2xl);
+  font-weight: var(--st-font-weight-bold);
+  color: var(--st-color-text-default);
+  margin-bottom: var(--st-space-6);
+}
+.builder-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols, 3), 1fr);
+  gap: var(--st-space-6);
+}
+.builder-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--st-space-4);
+}
+.builder-body {
+  font-size: var(--st-font-size-sm);
+  line-height: var(--st-line-height-normal);
+  color: var(--st-color-text-secondary);
+}
+.builder-bodyParagraph {
+  margin: 0 0 0.5em;
+}
+.builder-bodyParagraph:last-child {
+  margin-bottom: 0;
+}
+.builder-bodyLink {
+  color: var(--st-color-text-brand);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media (hover: hover) {
+  .builder-bodyLink:hover {
+    opacity: 0.8;
+  }
+}
+.builder-cardOverlay {
+  position: relative;
+  overflow: hidden;
+}
+.builder-cardDuotone img {
+  filter: grayscale(var(--st-media-duotone-grayscale)) contrast(1.1);
+}
+.builder-cardDuotone::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--st-media-overlay-gradient);
+  mix-blend-mode: hard-light;
+  pointer-events: none;
+  z-index: 1;
+  border-radius: inherit;
+}
+.builder-cardDuotoneExtreme img {
+  filter: url(#st-duotone-extreme) contrast(1.1);
+}
+.builder-cardDarkScrim::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--st-media-overlay-gradient);
+  pointer-events: none;
+  z-index: 1;
+  border-radius: inherit;
+}
+.builder-cardColorOverlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--st-media-overlay-color);
+  opacity: var(--st-media-overlay-opacity);
+  mix-blend-mode: var(--st-media-overlay-blend);
+  pointer-events: none;
+  z-index: 1;
+  border-radius: inherit;
+}
+.builder-cardGreyscale img {
+  filter: grayscale(100%) contrast(0.9);
+}
+.builder-cardPanel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--st-scrim-card-gradient);
+  mix-blend-mode: normal;
+  pointer-events: none;
+  z-index: 1;
+  border-radius: inherit;
+}
+.builder-citationPrefix {
+  color: var(--st-color-text-secondary);
+}
+.builder-citationLink {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media (hover: hover) {
+  .builder-citationLink:hover {
+    opacity: 0.8;
+  }
+}
+.builder-cardFooterContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--st-space-3);
+}
+.builder-cardFooterContent [role="doc-endnotes"] {
+  border-top: none;
+  margin-top: 0;
+  padding-top: 0;
+}
+.builder-taxonomyGroups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--st-space-2);
+}
+.builder-footerChipGroup {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: baseline;
+  gap: var(--st-space-2);
+}
+.builder-footerChipGroupLabel {
+  font-family: var(--st-font-family-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--st-color-text-muted);
+  white-space: nowrap;
+  line-height: 1;
+  min-width: 3.5em;
+  flex-shrink: 0;
+}
+.builder-footerChipList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--st-space-2);
+  flex: 1;
+  min-width: 0;
+}
+.builder-footerChip {
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 768px)  {
+  .builder-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* NEW or MOVED in this change */
+.chipRow{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--st-space-2);flex:1;min-width:0}
+.footer::before{left:0;right:0}
+.notes{width:100%}
+.notes>section{border-top:0;margin-top:0;padding-top:0}
+.body:last-child{padding-bottom:var(--st-space-5)}
+article a:not(.titleLink){position:relative;z-index:1}
+article code{font-family:var(--st-font-family-mono);font-size:.875em}
+[data-cell=grid]{max-width:889px}[data-cell=services]{max-width:756px}[data-cell=library]{max-width:814px}
+article h3{margin:0;font-size:var(--st-card-title-size)}
+</style></head><body><main>
+<button class="docThemeToggle" id="themeToggle" aria-pressed="false">Switch to dark view</button>
+<h1>ST-472 · Card as a slotted frame</h1>
+<p>Issue #472. Card becomes a frame with slots. ContentCard becomes the one card pattern, for library items and for builder cards. Phase 0 visual spec.</p>
+<div class="vspecNote"><strong>Status:</strong> signed off by Bex, 2026-12-24. <strong>One thing changes for a visitor:</strong> on builder cards the Tools and Tags chips move up, from under the dashed line to straight after the text. The dashed line stays only on cards that have citations, as one line across the full width of the card. Today those cards show two lines, one of them short. Library cards do not change.</div>
+<h2>1. Interactive prototype</h2>
+<p>Built from the live page's own markup and today's stylesheets. No interaction trigger fires. Hover and focus work.</p>
+<h3>Builder card, grid (/platform)</h3><div class="vspecFrame"><span class="vspecTag vspecTagAfter">AFTER</span><div data-cell="grid" style="margin-top:var(--st-space-2)"><div class="builder-grid" style="--grid-cols: 2;"><article class="card"><div class="header"><div class="eyebrow">Governance</div><h3 class="title"><a class="titleLink" aria-label="How decisions ship" href="#prototype">How decisions ship</a></h3></div><div class="body"><div class="builder-body"><p class="builder-bodyParagraph">IA brief locked Feb 2026. Five-gate release process with human approval at each. Brand voice compliance gate. Epic template with confirmation checkpoints. CLAUDE.md as a living process contract.</p></div><div class="chipGroup"><span class="chipGroupLabel">Tools</span><ul class="chipRow" aria-label="Tools"><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">GitHub</a></li><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">Claude Code</a></li></ul></div><div class="chipGroup"><span class="chipGroupLabel">Tags</span><ul class="chipRow" aria-label="Tags"><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">Architecture</a></li><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">platform strategy</a></li><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">release management</a></li></ul></div></div></article><article class="card"><div class="header"><div class="eyebrow">Monorepo</div><h3 class="title"><a class="titleLink" aria-label="One repo, hard boundaries" href="#prototype">One repo, hard boundaries</a></h3></div><div class="body"><div class="builder-body"><p class="builder-bodyParagraph">Turborepo + pnpm workspaces. <code>apps/web</code> (React 19, Vite 7), <code>apps/studio</code> (Sanity v5), <code>apps/storybook</code>. <code>packages/design-system</code> is CMS-agnostic by contract. Boundary enforcement at lint time via <code>packages/eslint-config</code>.</p></div><div class="chipGroup"><span class="chipGroupLabel">Tools</span><ul class="chipRow" aria-label="Tools"><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">Turborepo</a></li><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">GitHub</a></li><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">Vite</a></li><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">React</a></li><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">TypeScript</a></li></ul></div><div class="chipGroup"><span class="chipGroupLabel">Tags</span><ul class="chipRow" aria-label="Tags"><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">Architecture</a></li></ul></div></div></article><article class="card"><div class="header"><div class="eyebrow">CMS</div><h3 class="title"><a class="titleLink" aria-label="Structured content, not a database" href="#prototype">Structured content, not a database</a></h3></div><div class="body"><div class="builder-body"><p class="builder-bodyParagraph">Sanity Studio v5. Section builder with 11 section types. Taxonomy layer: tags, categories, tools, projects, people. Deployed vs local schema split: MCP writes validate against deployed schema, not local code.</p></div><div class="chipGroup"><span class="chipGroupLabel">Tools</span><ul class="chipRow" aria-label="Tools"><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">Sanity</a></li></ul></div><div class="chipGroup"><span class="chipGroupLabel">Tags</span><ul class="chipRow" aria-label="Tags"><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">Content Modeling</a></li><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">taxonomy</a></li></ul></div></div></article><article class="card"><div class="header"><div class="eyebrow">Design System</div><h3 class="title"><a class="titleLink" aria-label="Token-first, portable by design" href="#prototype">Token-first, portable by design</a></h3></div><div class="body"><div class="builder-body"><p class="builder-bodyParagraph">632 tokens across three layers: base, semantic, component. Style Dictionary v5 pipeline. Pre-commit validator catches broken references and hardcoded colors. Chromatic VRT on every push. Storybook at pinkmoon.sugartown.io.</p></div><div class="chipGroup"><span class="chipGroupLabel">Tools</span><ul class="chipRow" aria-label="Tools"><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">Storybook</a></li><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">Figma / FigJam</a></li></ul></div><div class="chipGroup"><span class="chipGroupLabel">Tags</span><ul class="chipRow" aria-label="Tags"><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">Design Tokens</a></li><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">Reusable</a></li></ul></div></div></article></div></div></div>
+<h3>Builder card, list with image and citations (/)</h3><div class="vspecFrame"><span class="vspecTag vspecTagAfter">AFTER</span><div data-cell="list" style="margin-top:var(--st-space-2)"><div class="builder-list"><article class="card variantListing"><div class="listingRow"><div class="thumbnailRail builder-cardOverlay builder-cardDuotone builder-cardDuotoneExtreme" style="--st-media-overlay-gradient: linear-gradient(135deg, var(--st-media-duotone-extreme-start, rgba(255, 36, 125, 0.85)), var(--st-media-duotone-extreme-end, rgba(43, 212, 170, 0.70))); --st-card-thumb-position: 15% 50%;"><img alt="FX Networks: hero art" class="thumbnailImg"  decoding="async" width="400" height="225" src="https://cdn.sanity.io/images/poalmzla/production/6ed42ed189688c4809a9e5f2012d33391b813b21-2431x1072.jpg?w=600&amp;q=75&amp;auto=format"></div><div class="listingContent"><div class="header"><div class="eyebrow">Case Studies</div><h3 class="title"><a class="titleLink" aria-label="Selected Work" href="#prototype">Selected Work</a></h3></div><div class="body"><div class="builder-body"><p class="builder-bodyParagraph">CMS migrations, design systems, and the product strategy that connects them. From a global beauty retailer to FX Networks<sup class="citation-marker"><a href="#st-citation-1" role="doc-noteref" aria-label="Citation 1" class="citation-markerLink">[1]</a></sup> (Lead PM, Webby-nominated, 2021).</p></div><div class="chipGroup"><span class="chipGroupLabel">Tags</span><ul class="chipRow" aria-label="Tags"><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">customer journey</a></li><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">process insight</a></li></ul></div></div><div class="footer"><div><div class="notes"><section class="citation-zone" aria-label="Footnotes"><p class="citation-note"><span class="citation-index">[1]</span><span class="builder-citationPrefix">Source: </span><a href="#prototype" class="builder-citationLink" aria-label="FX Networks: Nominated for Webby!">FX Networks: Nominated for Webby!</a> <a href="#cite-ref-1" role="doc-backlink" aria-label="Back to citation 1" class="citation-backLink">↩</a></p></section></div></div></div></div></div></article><article class="card variantListing"><div class="listingRow"><div class="thumbnailRail builder-cardOverlay builder-cardDuotone builder-cardDuotoneExtreme" style="--st-media-overlay-gradient: linear-gradient(135deg, var(--st-media-duotone-extreme-start, rgba(255, 36, 125, 0.85)), var(--st-media-duotone-extreme-end, rgba(43, 212, 170, 0.70))); --st-card-thumb-position: 25% 65%;"><img alt="Storybook: Pink Moon Tokens" class="thumbnailImg"  decoding="async" width="400" height="225" src="https://cdn.sanity.io/images/poalmzla/production/4dac5940fd6d9187711cba9818174e6491a83c2d-1116x800.png?w=600&amp;q=75&amp;auto=format"></div><div class="listingContent"><div class="header"><div class="eyebrow">Platform</div><h3 class="title"><a class="titleLink" aria-label="This site ships versions." href="#prototype">This site ships versions.</a></h3></div><div class="body"><div class="builder-body"><p class="builder-bodyParagraph">How this site is actually built: Versioned releases<sup class="citation-marker"><a href="#st-citation-1" role="doc-noteref" aria-label="Citation 1" class="citation-markerLink">[1]</a></sup>. A three-layer design token system<sup class="citation-marker"><a href="#st-citation-2" role="doc-noteref" aria-label="Citation 2" class="citation-markerLink">[2]</a></sup>. Four build-time validators. An interactive schema explorer for 30 content types. This isn't a portfolio site that happens to be well-built. It's a product that happens to be a portfolio.</p></div><div class="chipGroup"><span class="chipGroupLabel">Tags</span><ul class="chipRow" aria-label="Tags"><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">Design Tokens</a></li></ul></div></div><div class="footer"><div><div class="notes"><section class="citation-zone" aria-label="Footnotes"><p class="citation-note"><span class="citation-index">[1]</span><span class="builder-citationPrefix">Source: </span><a href="https://github.com/bex-sugartown/sugartown/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" class="builder-citationLink" aria-label="Changelog">Changelog</a> <a href="#cite-ref-1" role="doc-backlink" aria-label="Back to citation 1" class="citation-backLink">↩</a></p><p class="citation-note"><span class="citation-index">[2]</span><span class="builder-citationPrefix">Storybook:  </span><a href="https://pinkmoon.sugartown.io/" target="_blank" rel="noopener noreferrer" class="builder-citationLink" aria-label="Pink Moon Design System">Pink Moon Design System</a> <a href="#cite-ref-2" role="doc-backlink" aria-label="Back to citation 2" class="citation-backLink">↩</a></p></section></div></div></div></div></div></article><article class="card variantListing"><div class="listingRow"><div class="thumbnailRail builder-cardOverlay builder-cardDuotone builder-cardDuotoneExtreme" style="--st-media-overlay-gradient: linear-gradient(135deg, var(--st-media-duotone-extreme-start, rgba(255, 36, 125, 0.85)), var(--st-media-duotone-extreme-end, rgba(43, 212, 170, 0.70)));"><img alt="Client Prioritization Dick" class="thumbnailImg"  decoding="async" width="400" height="225" src="https://cdn.sanity.io/images/poalmzla/production/e716aa2abbe81881cd187db2bcb86048e63bc055-3000x1687.jpg?w=600&amp;q=75&amp;auto=format"></div><div class="listingContent"><div class="header"><div class="eyebrow">Services</div><h3 class="title"><a class="titleLink" aria-label="Let's work together" href="#prototype">Let's work together</a></h3></div><div class="body"><div class="builder-body"><p class="builder-bodyParagraph">I do CMS architecture, design system governance, and product strategy for teams navigating a replatform or scaling a new product surface. Fractional, contract, or advisory. I have room in my calendar.</p></div><div class="chipGroup"><span class="chipGroupLabel">Tags</span><ul class="chipRow" aria-label="Tags"><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">platform strategy</a></li><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">Workflow</a></li></ul></div></div></div></div></article><article class="card variantListing"><div class="listingRow"><div class="thumbnailRail builder-cardOverlay builder-cardDuotone builder-cardDuotoneExtreme" style="--st-media-overlay-gradient: linear-gradient(135deg, var(--st-media-duotone-extreme-start, rgba(255, 36, 125, 0.85)), var(--st-media-duotone-extreme-end, rgba(43, 212, 170, 0.70))); --st-card-thumb-position: 61% 68%;"><img alt="Sugartown Knowledge Graph" class="thumbnailImg"  decoding="async" width="400" height="225" src="https://cdn.sanity.io/images/poalmzla/production/59e90f0676ddecd217086a9cecf8f72733f4aaec-781x554.svg?w=600&amp;q=75&amp;auto=format"></div><div class="listingContent"><div class="header"><div class="eyebrow">Library</div><h3 class="title"><a class="titleLink" aria-label="From the Library" href="#prototype">From the Library</a></h3></div><div class="body"><div class="builder-body"><p class="builder-bodyParagraph">I write about what breaks and why. The Knowledge Graph<sup class="citation-marker"><a href="#st-citation-2" role="doc-noteref" aria-label="Citation 2" class="citation-markerLink">[2]</a></sup> is the technical how: system failures, design token cascades, schema decisions gone wrong. The Articles<sup class="citation-marker"><a href="#st-citation-1" role="doc-noteref" aria-label="Citation 1" class="citation-markerLink">[1]</a></sup> are the strategic why: product thinking, CMS governance, building in public.</p></div><div class="chipGroup"><span class="chipGroupLabel">Tags</span><ul class="chipRow" aria-label="Tags"><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">best practices</a></li><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">blob</a></li></ul></div></div><div class="footer"><div><div class="notes"><section class="citation-zone" aria-label="Footnotes"><p class="citation-note"><span class="citation-index">[1]</span><span class="builder-citationPrefix">Section:  </span><a href="#prototype" class="builder-citationLink" aria-label="Agentic Caucus Nodes">Agentic Caucus Nodes</a> <a href="#cite-ref-1" role="doc-backlink" aria-label="Back to citation 1" class="citation-backLink">↩</a></p><p class="citation-note"><span class="citation-index">[2]</span><span class="builder-citationPrefix">Topic:  </span><a href="#prototype" class="builder-citationLink" aria-label="I am a unicorn!">I am a unicorn!</a> <a href="#cite-ref-2" role="doc-backlink" aria-label="Back to citation 2" class="citation-backLink">↩</a></p></section></div></div></div></div></div></article></div></div></div>
+<h2>2. Before and after</h2>
+<h3>/platform</h3><div class="vspecFrame"><span class="vspecTag">BEFORE</span><img class="vspecThemeLight" src="ST-472-before-live-platform-light-2026-12-24.png" alt="Platform cards today, light"><img class="vspecThemeDark" src="ST-472-before-live-platform-dark-2026-12-24.png" alt="Platform cards today, dark"><p class="vspecCaption">sugartown.io, captured 2026-12-24 at 1280px</p></div><p>After: section 1, first example.</p>
+<h3>Home</h3><div class="vspecFrame"><span class="vspecTag">BEFORE</span><img class="vspecThemeLight" src="ST-472-before-live-home-light-2026-12-24.png" alt="Home cards today, light"><img class="vspecThemeDark" src="ST-472-before-live-home-dark-2026-12-24.png" alt="Home cards today, dark"><p class="vspecCaption">sugartown.io, captured 2026-12-24 at 1280px</p></div><p>After: section 1, second example.</p>
+<h3>/services, the cards with the most chips</h3><div class="vspecFrame"><span class="vspecTag">BEFORE</span><img class="vspecThemeLight" src="ST-472-before-live-services-light-2026-12-24.png" alt="Services cards today, light"><img class="vspecThemeDark" src="ST-472-before-live-services-dark-2026-12-24.png" alt="Services cards today, dark"><p class="vspecCaption">sugartown.io, captured 2026-12-24 at 1280px</p></div><div class="vspecFrame"><span class="vspecTag vspecTagAfter">AFTER</span><div data-cell="services" style="margin-top:var(--st-space-2)"><div class="builder-list"><article class="card variantListing"><div class="header"><div class="eyebrow">1</div><h3 class="title">Product Leadership</h3></div><div class="body"><div class="builder-body"><p class="builder-bodyParagraph">Product Management for teams building complex digital products. I run discovery, own the roadmap, write the PRDs, and ship with your engineers. 15+ years managing and mentoring developers and designers, leading the work across creative, brand, engineering, and localization. No ramp-up theater.</p></div><div class="chipGroup"><span class="chipGroupLabel">Tools</span><ul class="chipRow" aria-label="Tools"><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">Jira</a></li><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">Trello</a></li><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">Monday.com</a></li><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">Slack</a></li></ul></div><div class="chipGroup"><span class="chipGroupLabel">Tags</span><ul class="chipRow" aria-label="Tags"><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">Roadmap</a></li><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">Stakeholder Alignment</a></li></ul></div></div></article><article class="card variantListing"><div class="header"><div class="eyebrow">2</div><h3 class="title">CMS Architecture &amp; Migration</h3></div><div class="body"><div class="builder-body"><p class="builder-bodyParagraph">Platform evaluation, migration planning, vendor selection. Editorial, content modelling, content operations and the content supply chain, ecommerce, multi-brand stacks. Sanity, Contentful, Shopify, commercetools, BigCommerce. I've shipped the replatform and written the post-mortems. The migration plan is the product. Everything else is execution.</p></div><div class="chipGroup"><span class="chipGroupLabel">Tools</span><ul class="chipRow" aria-label="Tools"><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">Contentful</a></li><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">Sanity</a></li><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">Contentstack</a></li><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">Storyblok</a></li><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">commercetools</a></li><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">Shopify</a></li></ul></div><div class="chipGroup"><span class="chipGroupLabel">Tags</span><ul class="chipRow" aria-label="Tags"><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">Content Modeling</a></li><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">API</a></li><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">POC</a></li><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">Workflow</a></li><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">Content Modeling</a></li><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">Cross-functional Collaboration</a></li><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">Headless</a></li></ul></div></div></article><article class="card variantListing"><div class="header"><div class="eyebrow">3</div><h3 class="title">Design System Governance</h3></div><div class="body"><div class="builder-body"><p class="builder-bodyParagraph">Token architecture, component taxonomy, contribution models, and the discipline that keeps a design system from fragmenting back into overrides. If your codebase is one-off hex values and <code>!important</code> rescues, that's the starting point. The system only works when people actually use it.</p></div><div class="chipGroup"><span class="chipGroupLabel">Tools</span><ul class="chipRow" aria-label="Tools"><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">Storybook</a></li><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">Figma / FigJam</a></li></ul></div><div class="chipGroup"><span class="chipGroupLabel">Tags</span><ul class="chipRow" aria-label="Tags"><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">Design Tokens</a></li><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm" href="#prototype">Reusable</a></li></ul></div></div></article></div></div></div>
+<h3>Library cards (/articles): no change</h3><div class="vspecFrame"><span class="vspecTag vspecTagAfter">AFTER</span><div data-cell="library" style="margin-top:var(--st-space-2)"><div class="builder-archiveGrid" data-layout="grid"><article class="card"><div class="cardFolio"><div class="folioLabel"><a href="#prototype">Article</a> · <a href="#prototype">The Resume Factory</a></div></div><div class="header"><h3 class="title"><a class="titleLink" aria-label="I Automated the Pipeline" href="#prototype">I Automated the Pipeline</a></h3></div><div class="body"><p class="excerpt">Last spring I marked the resume problem solved. Then I specced an automated resume pipeline, doubled my applications, and got the same number of cold screens a month. Twelve of my fifteen screens came through a person, so the next project is not a better resume. It is being found.</p><div class="chipGroup"><span class="monoLabel chipGroupLabel">Tools</span><ul class="toolsRow" aria-label="Tools"><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm hasCardLink" href="#prototype">Claude</a></li><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm hasCardLink" href="#prototype">Claude Code</a></li></ul></div><div class="chipGroup"><span class="monoLabel chipGroupLabel">Tags</span><ul class="tagsRow" aria-label="Tags"><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm hasCardLink" href="#prototype">Post Mortem</a></li><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm hasCardLink" href="#prototype">ATS</a></li><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm hasCardLink" href="#prototype">data science</a></li><li><span class="chip-chip chip-ruleDot chip-variantTag chip-sm">+2</span></li></ul></div></div><div class="footer"><div class="footerLeft"><span class="footerCategoryLink"><span><a href="#prototype">Career Engineering</a></span><span> · <a href="#prototype">AI</a></span></span></div><div class="footerRight"><time class="date" datetime="2026-11-19T12:00:00.000Z">PUB 19 Nov 2026</time></div></div></article><article class="card"><div class="cardFolio"><div class="folioLabel"><a href="#prototype">Article</a> · <a href="#prototype">Pink Moon Design System</a></div></div><div class="header"><h3 class="title"><a class="titleLink" aria-label="Meet Becky B00p: The Cast That Keeps My Hero Banners From Drifting" href="#prototype">Meet Becky B00p: The Cast That Keeps My Hero Banners From Drifting</a></h3></div><div class="body"><p class="excerpt">Every article and node on this site opens with a 1930s rubber-hose cartoon. Here's the two-layer prompt system that keeps the same characters looking like themselves across dozens of images.</p><div class="chipGroup"><span class="monoLabel chipGroupLabel">Tools</span><ul class="toolsRow" aria-label="Tools"><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm hasCardLink" href="#prototype">Claude</a></li><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm hasCardLink" href="#prototype">ChatGPT</a></li><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm hasCardLink" href="#prototype">Gemini</a></li></ul></div><div class="chipGroup"><span class="monoLabel chipGroupLabel">Tags</span><ul class="tagsRow" aria-label="Tags"><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm hasCardLink" href="#prototype">AI Collaboration</a></li><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm hasCardLink" href="#prototype">prompt engineering</a></li><li><a class="chip-chip chip-ruleDot chip-variantTag chip-interactive chip-sm hasCardLink" href="#prototype">AI Workflows</a></li><li><span class="chip-chip chip-ruleDot chip-variantTag chip-sm">+1</span></li></ul></div></div><div class="footer"><div class="footerLeft"><span class="footerCategoryLink"><span><a href="#prototype">AI</a></span><span> · <a href="#prototype">Ways of Working</a></span></span></div><div class="footerRight"><time class="date" datetime="2026-11-01T13:30:00.000Z">PUB 1 Nov 2026</time></div></div></article></div></div></div>
+<h2>3. Behaviour annotations</h2><p>Not applicable: a card is not a navigation surface.</p>
+<h2>4. Contrast, measured</h2><p>Measured 2026-12-24 with <code>validate-vspec-contrast.js</code> against the sidecar beside this file. Minimum 4.5.</p><table><tr><th>Pair</th><th>Light</th><th>Dark</th><th>Verdict</th></tr><tr><td>Eyebrow</td><td>6.12</td><td>15.17</td><td>Pass</td></tr><tr><td>Title</td><td>19.16</td><td>15.17</td><td>Pass</td></tr><tr><td>Body text</td><td>7.81</td><td>6.28</td><td>Pass</td></tr><tr><td>Chip label</td><td>5.23</td><td>6.28</td><td>Pass</td></tr><tr><td>Chip text</td><td>19.16</td><td>12.08</td><td>Pass</td></tr><tr><td>Citation text</td><td>7.81</td><td>6.28</td><td>Pass</td></tr><tr><td>Folio label</td><td>6.15</td><td>17.5</td><td>Pass</td></tr><tr><td>Footer date</td><td>6.15</td><td>17.5</td><td>Pass</td></tr></table>
+
+<h2>5. Class naming table</h2>
+<table><tr><th>Class</th><th>Closest existing pattern</th><th>Decision</th></tr><tr><td><code>.mediaHero</code>, <code>.mediaRail</code> (Card)</td><td><code>.thumbnailHero</code>, <code>.thumbnailRail</code></td><td>Renamed: they hold the media slot, not only a thumbnail</td></tr><tr><td><code>.badge</code> (Card)</td><td><code>.statusBadge</code></td><td>Renamed: the slot takes any badge</td></tr><tr><td><code>.chipGroup</code>, <code>.chipGroupLabel</code>, <code>.category</code>, <code>.date</code> (ContentCard)</td><td>Same rules in Card</td><td>Moved from <code>Card.module.css</code> to <code>ContentCard.module.css</code></td></tr><tr><td><code>.chipRow</code> (ContentCard)</td><td><code>.toolsRow</code>, <code>.tagsRow</code>, <code>.footerChipList</code></td><td>One class replaces three identical ones</td></tr><tr><td><code>.metaRow</code> (ContentCard)</td><td><code>.footerLeft</code>, <code>.footerRight</code></td><td>One row for category and date replaces both</td></tr><tr><td><code>.footer::before</code> (Card)</td><td>Same rule</td><td>Changed: the line runs edge to edge, was inset 24px each side</td></tr><tr><td><code>.notes</code> (ContentCard)</td><td><code>.cardFooterContent</code> (CardBuilderSection)</td><td>Renamed, and its rule that hides the citation block's own line now works. Today it looks for a role the block does not have, so two lines show</td></tr><tr><td><code>.body:last-child</code> (Card)</td><td><code>.header:last-child</code></td><td>New rule, same idea: 24px under the text when a card has no footer</td></tr><tr><td>Removed</td><td><code>.metadata*</code>, <code>.project*</code>, <code>.nextStep*</code>, <code>.aiTool*</code>, <code>.kpiLink</code>, <code>.variantAccent</code>, <code>.variantMetadata</code>, <code>.footerChip*</code>, <code>.taxonomyGroups</code></td><td>Nothing renders them after the change</td></tr></table>
+<h2>6. Component choice audit</h2>
+<table><tr><th>Candidate</th><th>Fit</th><th>Decision</th></tr><tr><td>Card</td><td>The frame, but 31 props, 9 passed by no page</td><td>Keep, cut to 12</td></tr><tr><td>ContentCard</td><td>Already draws chips, status, category and date</td><td>Keep as the one card pattern</td></tr><tr><td>BuilderCard (inside CardBuilderSection)</td><td>Draws the same chips a second time</td><td>Retired into ContentCard</td></tr><tr><td>CardListing (Storybook entry)</td><td>A layout of Card, not a component</td><td>Retired into Card and ContentCard stories</td></tr><tr><td>StatTile</td><td>Already draws the builder tile layout, since #476</td><td>No change</td></tr></table>
+<h3>Target API: Card</h3>
+<table><tr><th>Prop</th><th>Change</th></tr><tr><td><code>variant</code></td><td>Kept: <code>default</code> and <code>listing</code>. <code>elevated</code>, <code>metadata</code> and <code>accent</code> removed (no page uses them; this also settles #443)</td></tr><tr><td><code>density</code>, <code>title</code>, <code>href</code>, <code>excerpt</code>, <code>showFolio</code>, <code>className</code></td><td>Kept</td></tr><tr><td><code>eyebrow</code></td><td>Kept, typed to accept links, which ContentCard already passes</td></tr><tr><td><code>badge</code> (slot)</td><td>New. Replaces <code>status</code> and <code>evolution</code></td></tr><tr><td><code>media</code> (slot)</td><td>New. Replaces <code>thumbnailUrl</code>, <code>thumbnailAlt</code>, <code>thumbnailLabel</code>, <code>thumbnailClassName</code>, <code>thumbnailStyle</code></td></tr><tr><td><code>children</code> (main slot)</td><td>Kept. Takes the chips and builder text</td></tr><tr><td><code>footer</code> (slot)</td><td>Renamed from <code>footerChildren</code>. Takes category, date and citations</td></tr><tr><td>Removed</td><td><code>category</code>, <code>categoryPosition</code>, <code>project</code>, <code>metadata</code>, <code>tags</code>, <code>tools</code>, <code>toolsLabel</code>, <code>tagsLabel</code>, <code>date</code>, <code>dateLabel</code>, <code>nextStep</code>, <code>aiTool</code>, <code>kpiLink</code>, <code>accentColor</code></td></tr></table>
+<p><strong>31 props become 12.</strong></p>
+<h3>Target API: ContentCard</h3>
+<p>Three props: <code>card</code> (the model), <code>variant</code>, <code>density</code>. The model has 14 fields: <code>href</code>, <code>title</code>, <code>eyebrow</code>, <code>showFolio</code>, <code>status</code>, <code>excerpt</code>, <code>image</code>, <code>tools</code>, <code>tags</code>, <code>category</code>, <code>date</code>, <code>dateLabel</code>, <code>body</code>, <code>notes</code>. Together 17, under the issue's limit of 31.</p>
+<p>Two adapters in <code>apps/web/src/lib/cardModel.jsx</code> fill the model: <code>fromContentItem</code> for library items and <code>fromBuilderItem</code> for builder cards. Library grid cards keep their limit of three chips per row. Builder cards keep showing every chip.</p>
+<h2>7. Token list</h2><p>No new tokens. The chip label changes from a typed <code>0.65rem</code> to the shared label style (<code>--st-label-size</code>).</p>
+<h2>8. Governance checks</h2>
+<table><tr><th>Check</th><th>Applies</th><th>Evidence</th></tr><tr><td>Phase 0 trigger</td><td>Yes</td><td>This file</td></tr><tr><td>Nav annotations</td><td>No</td><td>Section 3</td></tr><tr><td>CSS class reuse audit</td><td>Yes</td><td>Section 5</td></tr><tr><td>DS change protocol</td><td>Yes</td><td>Section 6; <code>pnpm ds:usage Card</code> on 2026-12-24: 17 render sites in 7 files, 4 of them outside stories</td></tr><tr><td>Links inside cards stay clickable</td><td>Yes</td><td>Every link inside the cards on /articles, / and /platform was reachable on 2026-12-24 (elementFromPoint check in Playwright); re-run after the build</td></tr></table>
+<h2>9. Decisions answered</h2><ol>
+<li><strong>Chips move into the text area on builder cards:</strong> yes (2026-12-24). In a row of cards the chips no longer line up along the bottom edge.</li>
+<li><strong>Citation line:</strong> one line, full width of the card (2026-12-24). On a card with an image it runs across the text side, from the image to the card edge.</li>
+<li><strong>Studio cleanup:</strong> yes (2026-12-24). Remove <code>categoryPosition</code> (two places) and the unused <code>editorialCard</code> type with the <code>homepage</code> field that holds it. No published page uses either; one archive page (nodes) stores the default value.</li></ol>
+<h2>10. Change-specific sections</h2><p>Not applicable</p>
+<h2>11. Phase 0 checklist</h2><ul class="vspecChecklist"><li>[x] vspec reviewed</li><li>[x] class table approved</li><li>[x] component choice audit and target API approved</li><li>[x] open decisions answered</li></ul>
+</main><script src="../conventions/doc-theme-toggle.js"></script></body></html>

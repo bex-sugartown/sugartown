@@ -10,6 +10,7 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { MemoryRouter } from 'react-router-dom';
+import { captureWidth } from '@sugartown/storybook-docs';
 import PageSidebar from './PageSidebar';
 
 // ─── Fixture data ───────────────────────────────────────────────────────────
@@ -110,6 +111,25 @@ type Story = StoryObj<SidebarArgs>;
 /** All four slots active — toggle each with the checkboxes above. */
 export const Default: Story = {
   render: (args) => <PageSidebar {...buildProps(args)} />,
+};
+
+/**
+ * Below 1024px, closed: the rail is gone and a "Contents" chip sits in a fixed bar under the header.
+ * The bar is ContentsStrip, which has no story of its own (#482). Click it to open the drawer.
+ */
+export const Mobile: Story = {
+  globals: { viewport: { value: 'mobile375' } },
+  parameters: {
+    // Its own snapshot at 375px (allowlisted): the Snapshot frame renders at desktop width, where the bar is hidden.
+    chromatic: { viewports: [captureWidth('mobile375')], disableSnapshot: false },
+    // On the Docs page an inline story shares the page's wider viewport, which hides the bar.
+    docs: { story: { inline: false, iframeHeight: 200 } },
+  },
+  render: (args) => (
+    <div style={{ minHeight: 160 }}>
+      <PageSidebar {...buildProps(args)} />
+    </div>
+  ),
 };
 
 // ─── Chromatic snapshot ─────────────────────────────────────────────────────

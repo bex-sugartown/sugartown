@@ -11,27 +11,12 @@
       "reason": "predates #434; clear when the file is next edited"
     },
     {
-      "file": "apps/web/src/components/CitedBlock.stories.tsx",
-      "rule": "default-missing",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
       "file": "apps/web/src/components/ConsentBanner.stories.tsx",
       "rule": "default-missing",
       "reason": "predates #434; clear when the file is next edited"
     },
     {
-      "file": "apps/web/src/components/ContentCard.stories.tsx",
-      "rule": "default-missing",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
       "file": "apps/web/src/components/ContentNav.stories.tsx",
-      "rule": "default-missing",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
-      "file": "apps/web/src/components/ContentsStrip.stories.jsx",
       "rule": "default-missing",
       "reason": "predates #434; clear when the file is next edited"
     },
@@ -42,8 +27,8 @@
     },
     {
       "file": "apps/web/src/components/Drawer.stories.tsx",
-      "rule": "default-missing",
-      "reason": "predates #434; clear when the file is next edited"
+      "rule": "no-guidelines-or-contract",
+      "reason": "moved from Patterns to Components in #483, where the rule applies; #438 writes its Guidelines"
     },
     {
       "file": "apps/web/src/components/DrawerNav.stories.jsx",
@@ -67,21 +52,6 @@
     },
     {
       "file": "apps/web/src/components/Header.stories.tsx",
-      "rule": "default-missing",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
-      "file": "apps/web/src/components/IconButton.audit.stories.tsx",
-      "rule": "default-missing",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
-      "file": "apps/web/src/components/IconButton.audit.stories.tsx",
-      "rule": "no-snapshot",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
-      "file": "apps/web/src/components/ImageGallery.stories.tsx",
       "rule": "default-missing",
       "reason": "predates #434; clear when the file is next edited"
     },
@@ -116,11 +86,6 @@
       "reason": "predates #434; clear when the file is next edited"
     },
     {
-      "file": "apps/web/src/components/SeoHead.stories.jsx",
-      "rule": "no-snapshot",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
       "file": "apps/web/src/components/Switch/Switch.stories.tsx",
       "rule": "no-guidelines-or-contract",
       "reason": "predates #434; clear when the file is next edited"
@@ -141,9 +106,9 @@
       "reason": "predates #434; clear when the file is next edited"
     },
     {
-      "file": "apps/web/src/design-system/components/tile/Tile.stories.tsx",
-      "rule": "default-missing",
-      "reason": "predates #434; clear when the file is next edited"
+      "file": "apps/web/src/design-system/components/sidebar-nav/SidebarNav.stories.tsx",
+      "rule": "no-guidelines-or-contract",
+      "reason": "moved to Components in #484; Guidelines pages are #438"
     },
     {
       "file": "packages/design-system/src/components/Accordion/Accordion.stories.tsx",
@@ -186,21 +151,6 @@
       "reason": "predates #434; clear when the file is next edited"
     },
     {
-      "file": "packages/design-system/src/components/Card/Card.listing.stories.tsx",
-      "rule": "default-missing",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
-      "file": "packages/design-system/src/components/Card/Card.listing.stories.tsx",
-      "rule": "no-guidelines-or-contract",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
-      "file": "packages/design-system/src/components/Card/Card.stories.tsx",
-      "rule": "default-missing",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
       "file": "packages/design-system/src/components/Citation/Citation.stories.tsx",
       "rule": "no-guidelines-or-contract",
       "reason": "predates #434; clear when the file is next edited"
@@ -237,21 +187,6 @@
     },
     {
       "file": "packages/design-system/src/components/IndexCell/IndexCell.stories.tsx",
-      "rule": "default-missing",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
-      "file": "packages/design-system/src/components/IndexCell/IndexCell.stories.tsx",
-      "rule": "no-guidelines-or-contract",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
-      "file": "packages/design-system/src/components/IndexGroup/IndexGroup.stories.tsx",
-      "rule": "default-missing",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
-      "file": "packages/design-system/src/components/IndexGroup/IndexGroup.stories.tsx",
       "rule": "no-guidelines-or-contract",
       "reason": "predates #434; clear when the file is next edited"
     },
@@ -277,12 +212,12 @@
     },
     {
       "file": "packages/design-system/src/components/List/List.stories.tsx",
-      "rule": "no-snapshot",
+      "rule": "no-guidelines-or-contract",
       "reason": "predates #434; clear when the file is next edited"
     },
     {
       "file": "packages/design-system/src/components/List/List.stories.tsx",
-      "rule": "no-guidelines-or-contract",
+      "rule": "no-snapshot",
       "reason": "predates #434; clear when the file is next edited"
     },
     {
@@ -291,38 +226,8 @@
       "reason": "predates #434; clear when the file is next edited"
     },
     {
-      "file": "packages/design-system/src/components/MediaLabel/MediaLabel.stories.tsx",
-      "rule": "default-missing",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
-      "file": "packages/design-system/src/components/MediaLabel/MediaLabel.stories.tsx",
-      "rule": "no-guidelines-or-contract",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
-      "file": "packages/design-system/src/components/Meter/Meter.stories.tsx",
-      "rule": "no-guidelines-or-contract",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
-      "file": "packages/design-system/src/components/Metric/Metric.stories.tsx",
-      "rule": "no-guidelines-or-contract",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
       "file": "packages/design-system/src/components/ScoreRing/ScoreRing.stories.tsx",
       "rule": "no-guidelines-or-contract",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
-      "file": "packages/design-system/src/components/SectionLabel/SectionLabel.stories.tsx",
-      "rule": "no-guidelines-or-contract",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
-      "file": "packages/design-system/src/components/Sidebar/Sidebar.stories.tsx",
-      "rule": "default-missing",
       "reason": "predates #434; clear when the file is next edited"
     },
     {

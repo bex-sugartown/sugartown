@@ -12,7 +12,6 @@ import { getCanonicalPath } from '../lib/routes'
 import { useSanityList } from '../lib/useSanityDoc'
 import { Breadcrumb, PageHeader, Chip, SectionLabel } from '../design-system'
 import AlphaFilter from '../components/AlphaFilter'
-import LetterSectionHeader from '../components/LetterSectionHeader'
 import SeoHead from '../components/SeoHead'
 import styles from './GlossaryPage.module.css'
 
@@ -156,7 +155,7 @@ export default function GlossaryArchivePage() {
         {!loading &&
           visibleLetters.map((letter) => (
             <div key={letter} className={styles.letterGroup}>
-              <LetterSectionHeader letter={letter} />
+              <SectionLabel variant="index" title={letter} />
               <dl className={styles.termList}>
                 {byLetter[letter].map((term) => (
                   <div key={term._id}>

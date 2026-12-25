@@ -75,6 +75,20 @@ export function statsMeasuredAt(stats, namespaces = ['security', 'githubRoadmap'
   return dates[0] ?? null
 }
 
+/**
+ * Design tokens by layer, as segments for the DS Meter (#476). Undefined when the
+ * collector has no layer counts, so a caller can leave the bar out.
+ */
+export function tokenSegments(ds) {
+  const { primitives, semantic, component } = ds?.tokens ?? {}
+  if (primitives == null) return undefined
+  return [
+    { label: 'Primitive', value: primitives,     color: 'var(--st-color-accent)' },
+    { label: 'Semantic',  value: semantic ?? 0,  color: 'var(--st-color-seafoam)' },
+    { label: 'Component', value: component ?? 0, color: 'var(--st-color-violet)' },
+  ]
+}
+
 // ── Interpolator ─────────────────────────────────────────────────────────────
 
 /**

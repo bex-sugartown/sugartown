@@ -61,3 +61,21 @@
   flex-shrink: 0;
   line-height: 1;
 }
+
+/* Index variant (#482): one large letter, with List's 2px opening line filling the row.
+   The size is fixed: heading3 drops to 22.4px on phones, where pink on light would fail contrast. */
+.index {
+  composes: heading3 from '../../styles/type.module.css';
+  display: flex;
+  align-items: center;
+  gap: var(--st-space-2);
+  margin: 0 0 var(--st-space-3);
+  font-size: var(--st-font-size-2xl);
+  color: var(--st-color-brand-primary);
+}
+
+.index::after {
+  content: "";
+  flex: 1;
+  border-top: 2px solid var(--st-color-rule-section);
+}

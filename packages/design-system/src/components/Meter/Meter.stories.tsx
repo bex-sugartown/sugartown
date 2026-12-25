@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react';
+import { ContractPage, snapshotStory } from '@sugartown/storybook-docs';
 import { Meter } from './Meter';
+import meterContract from './Meter.contract.md?raw';
 
-import { snapshotStory } from '@sugartown/storybook-docs'
 const meta: Meta<typeof Meter> = {
   title: 'Components/Meter',
   component: Meter,
@@ -14,6 +15,7 @@ const meta: Meta<typeof Meter> = {
 export default meta;
 type Story = StoryObj<typeof Meter>;
 
+/** Default, one single-value meter driven by the Controls: try `value`, `min`, `max` and `showValue`. */
 export const Default: Story = {
   args: {
     value: 65,
@@ -21,6 +23,7 @@ export const Default: Story = {
   },
 };
 
+/** With value, the percentage drawn as text under the bar. */
 export const WithValue: Story = {
   args: {
     value: 42,
@@ -29,6 +32,7 @@ export const WithValue: Story = {
   },
 };
 
+/** Full, a value at the top of its range. */
 export const Full: Story = {
   args: {
     value: 100,
@@ -37,6 +41,7 @@ export const Full: Story = {
   },
 };
 
+/** Empty, a value at the bottom of its range. */
 export const Empty: Story = {
   args: {
     value: 0,
@@ -45,6 +50,7 @@ export const Empty: Story = {
   },
 };
 
+/** Custom range, a value read against its own `min` and `max`. */
 export const CustomRange: Story = {
   args: {
     value: 7,
@@ -55,5 +61,23 @@ export const CustomRange: Story = {
   },
 };
 
+/** Segmented, a total split into named parts with `segments`; the legend is always drawn. */
+export const Segmented: Story = {
+  args: {
+    label: 'Tokens by layer',
+    segments: [
+      { label: 'Primitive', value: 131, color: 'var(--st-color-accent)' },
+      { label: 'Semantic', value: 29, color: 'var(--st-color-seafoam)' },
+      { label: 'Component', value: 472, color: 'var(--st-color-violet)' },
+    ],
+  },
+};
+
 // #353: the file's one Chromatic snapshot, built from the stories above.
-export const Snapshot = snapshotStory(meta, { Default, WithValue, Full, Empty, CustomRange })
+export const Snapshot = snapshotStory(meta, { Default, WithValue, Full, Empty, CustomRange, Segmented });
+
+export const Contract: Story = {
+  name: 'Contract',
+  parameters: { layout: 'padded', controls: { disable: true }, actions: { disable: true } },
+  render: () => <ContractPage title="Meter" contract={meterContract} />,
+};

@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { IndexCell } from './IndexCell';
+import { IndexGroup } from '../IndexGroup/IndexGroup';
 
 import { snapshotStory } from '@sugartown/storybook-docs'
 /**
@@ -9,7 +10,7 @@ import { snapshotStory } from '@sugartown/storybook-docs'
  *
  * Three states (matching the canonical web rendering):
  * - **active** — has content; clickable. Hover → pink border + pink text.
- * - **selected** — currently chosen; solid pink fill, white text. Hover → maroon.
+ * - **selected** — currently chosen; solid ink fill. Hover → pink border.
  * - **inactive** — no content; muted border/text, non-interactive (render `as="span"`).
  *
  * Hover is a CSS `:hover` state on `active`/`selected` — not a prop. Hover over the
@@ -18,6 +19,7 @@ import { snapshotStory } from '@sugartown/storybook-docs'
 const meta: Meta<typeof IndexCell> = {
   title: 'Components/IndexCell',
   component: IndexCell,
+  subcomponents: { IndexGroup },
   tags: ['autodocs'],
   parameters: { layout: 'centered' },
   argTypes: {
@@ -47,11 +49,14 @@ const meta: Meta<typeof IndexCell> = {
     'aria-label': { table: { disable: true } },
     className: { table: { disable: true } },
   },
-  args: { state: 'active', children: 'A' },
+  args: { state: 'active', as: 'button', children: 'A' },
 };
 
 export default meta;
 type Story = StoryObj<typeof IndexCell>;
+
+/** Default, one cell driven by the Controls: try state, as and children. */
+export const Default: Story = {};
 
 // ─── States ───────────────────────────────────────────────────────────────────
 
@@ -86,5 +91,40 @@ export const AllStates: Story = {
   ),
 };
 
+// ─── Grouped by IndexGroup ───────────────────────────────────────────────────
+
+const ALL_LETTERS = '#ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+
+function LetterStrip({ title, active = ALL_LETTERS, selected }: { title: string; active?: string[]; selected?: string }) {
+  return (
+    <div>
+      <p style={{ margin: '0 0 8px', fontFamily: 'var(--st-font-family-mono)', fontSize: 'var(--st-font-size-xs)' }}>{title}</p>
+      <IndexGroup label={`Filter by letter, ${title.toLowerCase()}`}>
+        {ALL_LETTERS.map((l) => (
+          <IndexCell
+            key={l}
+            state={!active.includes(l) ? 'inactive' : l === selected ? 'selected' : 'active'}
+            as={active.includes(l) ? 'button' : 'span'}
+          >
+            {l}
+          </IndexCell>
+        ))}
+      </IndexGroup>
+    </div>
+  );
+}
+
+/** Group, cells wrapped by IndexGroup: every cell active, some inactive, and one selected. */
+export const Group: Story = {
+  parameters: { layout: 'padded', controls: { disable: true } },
+  render: () => (
+    <div style={{ display: 'grid', gap: '24px' }}>
+      <LetterStrip title="Every cell active" />
+      <LetterStrip title="Some inactive" active={['A', 'B', 'D', 'E', 'M', 'S', 'T']} />
+      <LetterStrip title="One selected" active={['A', 'B', 'C', 'D', 'E']} selected="C" />
+    </div>
+  ),
+};
+
 // #353: the file's one Chromatic snapshot, built from the stories above.
-export const Snapshot = snapshotStory(meta, { Active, Selected, Inactive, AsAnchor, AllStates })
+export const Snapshot = snapshotStory(meta, { Default, Active, Selected, Inactive, AsAnchor, AllStates, Group })
