@@ -71,7 +71,7 @@ export default function Header({ siteSettings }) {
 
           {/* Desktop nav */}
           {primaryNav?.items && primaryNav.items.length > 0 && (
-            <nav className={styles.nav}>
+            <nav className={styles.nav} aria-label="Main">
               {primaryNav.items.map((item, index) => {
                 const {url, openInNewTab} = resolveNavLink(item)
                 return (

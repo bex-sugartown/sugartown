@@ -30,11 +30,11 @@ One. `children` fill the panel below its heading, and the caller lays them out. 
 | State | Result |
 |---|---|
 | Open | The panel is in view over a dimmed page, the page behind does not scroll, focus goes to the close button, and Tab stays inside the panel |
-| Closed | The panel is off screen and focus returns to where it was |
+| Closed | The panel is off screen and hidden: its links leave the Tab order, screen readers do not find the dialog, and focus returns to where it was |
 
 The close button, a click on the dimmed page and Escape all call `onClose`. The caller holds `open`, so the drawer stays open unless the caller changes it.
 
-A closed drawer is moved off screen, not removed: its links can still take keyboard focus, and screen readers still find the dialog (#507).
+A closing drawer is hidden when its slide ends, after 300ms (#507). Tab skips links in a closed sub-menu.
 
 ## Forbidden combinations
 

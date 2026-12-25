@@ -90,11 +90,16 @@
 .panel {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 200ms ease;
+  /* Hidden once the panel has closed, so its links leave the Tab order (#507) */
+  visibility: hidden;
+  transition: grid-template-rows 200ms ease, visibility 0s linear 200ms;
 }
 
 .panelOpen {
   grid-template-rows: 1fr;
+  /* inherit, not visible: an open panel must not show through a hidden parent */
+  visibility: inherit;
+  transition: grid-template-rows 200ms ease, visibility 0s;
 }
 
 .panelInner {

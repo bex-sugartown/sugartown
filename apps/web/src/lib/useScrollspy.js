@@ -25,7 +25,11 @@ export default function useScrollspy(ids, { rootMargin = '0px 0px -75% 0px', res
     if (typeof IntersectionObserver === 'undefined') return
 
     const targets = ids.map((id) => document.getElementById(id)).filter(Boolean)
-    if (!targets.length) return
+    if (!targets.length) {
+      // The page has none of these sections: drop the id carried over from the page before (#509)
+      setActiveId(null)
+      return
+    }
 
     const update = () => {
       const triggerLine = window.innerHeight * 0.25

@@ -9,10 +9,11 @@
  *   - Filter Drawer: Drawer + FilterBar + footer (SUG-173, archive pages on mobile)
  */
 
-import React, { useState } from 'react';
-import type { Meta, StoryObj } from '@storybook/react';
+import React, { useEffect, useState } from 'react';
+import type { Decorator, Meta, StoryObj } from '@storybook/react';
 import { MemoryRouter } from 'react-router-dom';
-import { expect, userEvent, waitFor, within } from 'storybook/test';
+import { useArgs } from 'storybook/preview-api';
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import Drawer from './Drawer';
 import DrawerNav from './DrawerNav';
 import ThemeToggle from './ThemeToggle';
@@ -28,6 +29,8 @@ import drawerContract from './Drawer.contract.md?raw'
 // ─── Shared decorator ─────────────────────────────────────────────────────────
 // transform: translateZ(0) makes this div a containing block for position:fixed
 // children so the overlay and panel stay within the story frame in Docs view.
+// overflow is clip, not hidden: focus moves to the close button while the panel is still off to the
+// right, and a hidden frame scrolls sideways to show it, which left a closed panel in view (#371).
 
 const withFrame = (w = 375, h = 600) =>
   (Story: React.ComponentType) => (
@@ -37,7 +40,7 @@ const withFrame = (w = 375, h = 600) =>
           width: `${w}px`,
           height: `${h}px`,
           position: 'relative',
-          overflow: 'hidden',
+          overflow: 'clip',
           transform: 'translateZ(0)',
           background: 'var(--st-color-bg-surface, #fff)',
         }}
@@ -46,6 +49,33 @@ const withFrame = (w = 375, h = 600) =>
       </div>
     </MemoryRouter>
   );
+
+// Closing the panel turns the `open` control off, as a real caller does (#371). It sits on meta
+// because Snapshot runs each story's own decorators outside Storybook, where useArgs cannot work.
+const withOpenControl: Decorator = (Story, { args }) => {
+  // eslint-disable-next-line react-hooks/rules-of-hooks -- a Storybook hook, made for decorators
+  const [, updateArgs] = useArgs();
+  const onClose = () => {
+    (args as { onClose?: () => void }).onClose?.();
+    updateArgs({ open: false });
+  };
+  return <Story args={{ ...args, onClose }} />;
+};
+
+// Snapshot shows several open drawers at once. Each takes focus and locks the page, so it opened
+// part-way down and could not scroll (#371). A parent's effect runs after its children's.
+function PageFromTop({ children }: { children: React.ReactNode }) {
+  useEffect(() => {
+    document.body.style.overflow = '';
+    const frame = requestAnimationFrame(() => {
+      (document.activeElement as HTMLElement | null)?.blur();
+      document.body.scrollTop = 0;
+      window.scrollTo(0, 0);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+  return <>{children}</>;
+}
 
 // ─── Meta ─────────────────────────────────────────────────────────────────────
 
@@ -56,9 +86,11 @@ const meta: Meta<typeof Drawer> = {
   argTypes: {
     label:   { control: 'text',    description: 'Visible heading + aria-label for the panel' },
     open:    { control: 'boolean', description: 'Controls open/closed state' },
-    onClose: { action: 'closed',   description: 'Called on overlay click, close button, or Escape' },
+    onClose: { control: false, description: 'Called on overlay click, close button, or Escape' },
     children: { table: { disable: true }, description: "Panel body content — caller's responsibility" },
   },
+  args: { onClose: fn() },
+  decorators: [withOpenControl],
   parameters: {
     layout: 'padded',
     docs: { story: { inline: false, height: '620px' } },
@@ -68,7 +100,7 @@ const meta: Meta<typeof Drawer> = {
 export default meta;
 type Story = StoryObj<typeof Drawer>;
 
-/** Default, one open drawer driven by the Controls: try label and open. */
+/** Default, one open drawer driven by the Controls: try label and open. Closing it turns `open` off. */
 export const Default: Story = {
   decorators: [withFrame()],
   args: { label: 'Drawer', open: true, children: <p style={{ padding: '16px' }}>Panel content</p> },
@@ -124,6 +156,9 @@ export const NavDrawerClosed: Story = {
 
     await userEvent.keyboard('{Escape}');
     await waitFor(() => expect(canvas.getByRole('button', { name: 'Open menu' })).toBeVisible());
+    // #507: once closed, the panel is hidden. #371: and the frame has not scrolled to show it.
+    await waitFor(() => expect(canvas.queryByRole('dialog')).toBeNull());
+    await expect(dialog.getBoundingClientRect().left).toBeGreaterThanOrEqual(dialog.offsetParent?.getBoundingClientRect().right ?? 0);
   },
   render: () => <NavDrawerStory open={false} />,
 };
@@ -222,7 +257,10 @@ export const FilterDrawer: Story = {
 };
 
 // #353: the file's one Chromatic snapshot, built from the stories above.
-export const Snapshot = snapshotStory(meta, { Default, NavDrawerOpen, NavDrawerClosed, FilterDrawer })
+export const Snapshot = {
+  ...snapshotStory(meta, { Default, NavDrawerOpen, NavDrawerClosed, FilterDrawer }),
+  decorators: [(Story: React.ComponentType) => <PageFromTop><Story /></PageFromTop>],
+};
 
 export const Contract: Story = {
   name: 'Contract',
