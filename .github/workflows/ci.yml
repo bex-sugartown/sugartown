@@ -7,6 +7,10 @@ on:
     # #455: feature PRs merge into next; the ship PR merges next into main.
     branches: [main, next]
 
+# Every job only reads the repository (CodeQL actions/missing-workflow-permissions).
+permissions:
+  contents: read
+
 jobs:
   # #496: the checks and the site build ran as one job, 655 s on PR #492. They need nothing
   # from each other, so they run side by side, and `ci` below joins the two results.
