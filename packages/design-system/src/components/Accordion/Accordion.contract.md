@@ -29,7 +29,7 @@ Accordion is the stack of headed panels that a reader opens one at a time to see
 | Multiple | `multi` | Each panel opens and closes on its own |
 | Numbered | `numbered` | A number before each heading: `numberPrefix`, a dot and two digits, such as Q.01 |
 
-An empty `items` draws nothing. `defaultOpen` lists the panels open at first, by `id`; no production caller passes it. `className` is for placement in a parent layout, and no production caller passes it.
+An empty `items` draws nothing. `defaultOpen` lists the panels open at first, by `id`. No production caller passes it; it is kept so a page can start with one answer in view (#511).
 
 ## States
 
@@ -62,7 +62,6 @@ Each heading is a button that controls its panel, and the panel is a region name
 | `defaultOpen` | `string[]` | no | `[]` | IDs of items that should be open initially |
 | `numbered` | `boolean` | no | `false` | Render Q.NN prefix column with Cormorant question text |
 | `numberPrefix` | `string` | no | `'Q'` | Prefix character for numbered items, e.g. 'Q' → Q.01 |
-| `className` | `string` | no |  |  |
 <!-- /generated:props -->
 
 ## Call sites

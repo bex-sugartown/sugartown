@@ -28,7 +28,7 @@ Breadcrumb is the trail of links that shows where a page sits in the site and le
 | Back link | Every item has an `href` | Links with a slash between them; nothing is marked as the current page |
 | Trail with the current page | The last item has no `href` | The same, with the last item as plain text marked `aria-current="page"` |
 
-The first item always starts with a left arrow, which screen readers skip. The whole trail is a `<nav>` named "Breadcrumb". An empty `items` draws nothing. `className` is for placing the trail in a parent layout, and no production caller passes it.
+The first item always starts with a left arrow, which screen readers skip. The whole trail is a `<nav>` named "Breadcrumb". An empty `items` draws nothing.
 
 ## States
 
@@ -51,7 +51,6 @@ The first item always starts with a left arrow, which screen readers skip. The w
 | Prop | Type | Required | Default | Note |
 |---|---|---|---|---|
 | `items` | `BreadcrumbItem[]` | yes |  | Ordered trail. |
-| `className` | `string` | no |  |  |
 <!-- /generated:props -->
 
 ## Call sites

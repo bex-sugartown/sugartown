@@ -1,6 +1,5 @@
 import React from 'react';
 import styles from './IndexCell.module.css';
-import { Link } from '../../link/Link';
 
 export type IndexCellState = 'active' | 'selected' | 'inactive';
 
@@ -12,9 +11,8 @@ export interface IndexCellProps {
    * - `inactive`: nothing to choose; faint, and disabled as a button
    */
   state?: IndexCellState;
-  /** Render as button, anchor, or non-interactive span */
-  as?: 'button' | 'a' | 'span';
-  href?: string;
+  /** `button` for a cell that can be chosen, `span` for one that is not a control */
+  as?: 'button' | 'span';
   onClick?: () => void;
   'aria-pressed'?: boolean;
   /** Marks the cell for the page being shown, in a pager. */
@@ -27,7 +25,6 @@ export interface IndexCellProps {
 export const IndexCell: React.FC<IndexCellProps> = ({
   state = 'active',
   as: Tag = 'button',
-  href,
   onClick,
   'aria-pressed': ariaPressed,
   'aria-current': ariaCurrent,
@@ -40,14 +37,6 @@ export const IndexCell: React.FC<IndexCellProps> = ({
     styles[state],
     className,
   ].filter(Boolean).join(' ');
-
-  if (Tag === 'a' && href) {
-    return (
-      <Link href={href} className={classNames} aria-label={ariaLabel} aria-current={ariaCurrent}>
-        {children}
-      </Link>
-    );
-  }
 
   if (Tag === 'button') {
     return (

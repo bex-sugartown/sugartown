@@ -36,8 +36,6 @@ export interface SegmentedControlProps {
    * active option is chosen again, since onChange fires with the same value (ST-275).
    */
   activeDirection?: 'asc' | 'desc';
-  /** Which side of the label an option's icon sits on ("chip" only). Same prop and default as Chip. */
-  iconPosition?: 'start' | 'end';
 }
 
 export const SegmentedControl: React.FC<SegmentedControlProps> = ({
@@ -47,7 +45,6 @@ export const SegmentedControl: React.FC<SegmentedControlProps> = ({
   variant = 'chip',
   'aria-label': ariaLabel = 'View options',
   activeDirection,
-  iconPosition = 'start',
 }) => {
   const hasLinks = options.some((o) => o.href);
   const groupRef = useRef<HTMLDivElement>(null);
@@ -112,7 +109,6 @@ export const SegmentedControl: React.FC<SegmentedControlProps> = ({
             aria-current={opt.href && isActive ? 'page' : undefined}
             isActive={isActive}
             icon={opt.icon}
-            iconPosition={iconPosition}
             aria-label={accessibleName}
             onClick={() => onChange(opt.value)}
             {...(radio ? { role: 'radio' as const, 'aria-checked': isActive, tabIndex: isActive ? 0 : -1 } : {})}

@@ -28,7 +28,7 @@ Chip is the small label that names a thing, or lets a reader pick it, in a row, 
 
 ### Tag: `variant="tag"`
 
-Anything selectable, or a plain label. Omitting `variant` gives the plain neutral chip; pass `variant="tag"` for a new one.
+Anything selectable, or a plain label. `variant` is required: a chip always says which job it does (#511).
 
 | Job | Element | At rest | Selected | Semantics |
 |---|---|---|---|---|
@@ -64,6 +64,7 @@ Hover, pressed, selected and focus follow the ST-251 interaction contract (`docs
 
 | Combination | Enforced by |
 |---|---|
+| No `variant` | `tsc: Chip.typetest.tsx` |
 | Badge with `href` | `tsc: Chip.typetest.tsx` |
 | Badge with `onClick` | `tsc: Chip.typetest.tsx` |
 | Badge with `role="radio"` | `tsc: Chip.typetest.tsx` |
@@ -81,7 +82,7 @@ Hover, pressed, selected and focus follow the ST-251 interaction contract (`docs
 <!-- generated:props -->
 | Prop | Type | Required | Default | Note |
 |---|---|---|---|---|
-| `variant` | `'badge' \| 'tag'` | no |  | Badge (SUG-88): static, uppercase, an outline with an optional colour dot. |
+| `variant` | `'badge' \| 'tag'` | yes |  | Badge (SUG-88): static, uppercase, an outline with an optional colour dot. |
 | `href` | `string` | no |  | When provided, the chip renders as a link. A type error when variant is 'badge'. |
 | `onClick` | `() => void` | no |  | When provided (and no href), the chip renders as a <button>. A type error when variant is 'badge'. |
 | `role` | `'radio'` | no |  | Radio semantics for a chip inside a radio group (SegmentedControl, ST-425). A type error when variant is 'badge'. |
@@ -106,7 +107,7 @@ Hover, pressed, selected and focus follow the ST-251 interaction contract (`docs
 ## Call sites
 
 <!-- generated:calls -->
-97 render sites in 29 files, counted by `pnpm ds:usage Chip`.
+99 render sites in 29 files, counted by `pnpm ds:usage Chip`.
 <!-- /generated:calls -->
 
 ## Sources

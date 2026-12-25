@@ -26,7 +26,6 @@ const meta: Meta<typeof Accordion> = {
     numberPrefix:  { control: 'text',    description: 'Prefix character, e.g. Q → Q.01' },
     defaultOpen:   { table: { disable: true } },
     items:         { table: { disable: true } },
-    className:     { table: { disable: true } },
   },
   decorators: [
     (Story, context) => context.name === 'Contract' ? <Story /> : <div style={{ maxWidth: '640px' }}><Story /></div>,

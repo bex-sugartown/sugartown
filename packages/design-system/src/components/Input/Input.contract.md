@@ -28,7 +28,7 @@ Input is the box where a reader types one line of text.
 | `email` | The contact form |
 | `password`, `search`, `url`, `tel`, `number` | None |
 
-Pass `value` with `onChange` when the caller holds the text, or `defaultValue` when it does not. `placeholder` is an example, never the label. `placeholder`, `defaultValue`, `onBlur` and `className` have no production caller on 2026-12-25.
+Pass `value` with `onChange` when the caller holds the text, or `defaultValue` when it does not. `placeholder` is an example, never the label. `placeholder`, `defaultValue` and `onBlur` have no production caller on 2026-12-25; they are the element's own, kept as they are (#511).
 
 ## States
 
@@ -68,7 +68,6 @@ Pass `value` with `onChange` when the caller holds the text, or `defaultValue` w
 | `aria-describedby` | `string` | no |  |  |
 | `onChange` | `React.ChangeEventHandler<HTMLInputElement, Element>` | no |  |  |
 | `onBlur` | `React.FocusEventHandler<HTMLInputElement>` | no |  |  |
-| `className` | `string` | no |  |  |
 <!-- /generated:props -->
 
 ## Call sites

@@ -177,10 +177,7 @@ export default function PlatformSidebar() {
         </div>
       </Drawer>
       <Sidebar
-        label="Platform"
         side="left"
-        breakpoint="lg"
-        mobileStyle="drawer"
         aria-label="Platform navigation"
       >
         {navContent}

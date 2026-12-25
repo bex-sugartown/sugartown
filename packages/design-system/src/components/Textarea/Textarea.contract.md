@@ -22,7 +22,7 @@ Textarea is the box where a reader types several lines of text.
 
 One. `rows` sets the height at first, 4 by default; the contact form uses 6.
 
-Pass `value` with `onChange` when the caller holds the text, or `defaultValue` when it does not. `placeholder`, `defaultValue`, `onBlur` and `className` have no production caller on 2026-12-25.
+Pass `value` with `onChange` when the caller holds the text, or `defaultValue` when it does not. `placeholder`, `defaultValue` and `onBlur` have no production caller on 2026-12-25; they are the element's own, kept as they are (#511).
 
 ## States
 
@@ -61,7 +61,6 @@ Pass `value` with `onChange` when the caller holds the text, or `defaultValue` w
 | `aria-describedby` | `string` | no |  |  |
 | `onChange` | `React.ChangeEventHandler<HTMLTextAreaElement, Element>` | no |  |  |
 | `onBlur` | `React.FocusEventHandler<HTMLTextAreaElement>` | no |  |  |
-| `className` | `string` | no |  |  |
 <!-- /generated:props -->
 
 ## Call sites

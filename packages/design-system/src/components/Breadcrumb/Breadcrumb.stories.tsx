@@ -19,10 +19,23 @@ const meta: Meta<typeof Breadcrumb> = {
   parameters: {
     layout: 'padded',
   },
+  argTypes: {
+    items: { control: 'object', description: 'The trail, in order: label and href each. The last item with no href is the current page.' },
+  },
 };
 
 export default meta;
 type Story = StoryObj<typeof Breadcrumb>;
+
+/** Default, one Breadcrumb driven by the Controls: edit items. */
+export const Default: Story = {
+  args: {
+    items: [
+      { label: 'Library', href: '/library' },
+      { label: 'Knowledge Graph' },
+    ],
+  },
+};
 
 /** Single back-link — no current crumb. Used on archive pages that are the terminal destination. */
 export const SingleLevel: Story = {
@@ -76,9 +89,7 @@ export const LongLabels: Story = {
 /**
  * Linked final crumb — the last item still has an href, so it is navigable
  * and must NOT render with `aria-current="page"` or the current-crumb style.
- * The package's `isCurrent = isLast && !item.href` gets this right; the web
- * mirror (scheduled for removal, SUG-224) used plain `isLast` and would
- * mislabel this case. See the code comment in Breadcrumb.tsx.
+ * See the code comment in Breadcrumb.tsx.
  */
 export const LinkedFinalCrumb: Story = {
   name: 'Linked final crumb (navigable, not "current")',
@@ -92,7 +103,7 @@ export const LinkedFinalCrumb: Story = {
 };
 
 // #353: the file's one Chromatic snapshot, built from the stories above.
-export const Snapshot = snapshotStory(meta, { SingleLevel, TwoLevel, ThreeLevel, NonLibraryRoot, LongLabels, LinkedFinalCrumb })
+export const Snapshot = snapshotStory(meta, { Default, SingleLevel, TwoLevel, ThreeLevel, NonLibraryRoot, LongLabels, LinkedFinalCrumb })
 
 export const Contract: Story = {
   name: 'Contract',

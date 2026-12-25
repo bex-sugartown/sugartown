@@ -1,12 +1,12 @@
-# Link contract
+# TextLink contract
 
-Contract format: `docs/briefs/design-system/ds-backbone-prd.md` §4. Props and Call sites are generated: run `pnpm validate:contracts -- --write Link`, never edit them by hand.
+Contract format: `docs/briefs/design-system/ds-backbone-prd.md` §4. Props and Call sites are generated: run `pnpm validate:contracts -- --write TextLink`, never edit them by hand.
 
 Last verified: 2026-12-25
 
 ## Meaning
 
-Link is the text that takes the reader to another page, in this site or outside it.
+TextLink is the text that takes the reader to another page, in this site or outside it.
 
 ## Use for
 
@@ -56,17 +56,18 @@ The kind of link follows from `url`.
 | `label` | `ReactNode` | no |  | The link text. |
 | `url` | `string` | no |  | Destination. |
 | `openInNewTab` | `boolean` | no |  | Opens an internal page in a new tab too. |
-| `className` | `string` | no | `''` |  |
+| `className` | `string` | no | `''` | The caller's own look, such as the footer's. |
 <!-- /generated:props -->
 
 ## Call sites
 
 <!-- generated:calls -->
-2 render sites in 2 files, counted in the files that import this component (`pnpm ds:usage Link` also counts other components called Link).
+2 render sites in 2 files, counted by `pnpm ds:usage TextLink`.
 <!-- /generated:calls -->
 
 ## Sources
 
 
 - `isExternalUrl` in `apps/web/src/lib/linkUtils.js`.
-- The design system has its own Link (`packages/design-system/src/link/Link.tsx`), which picks the element for other components and draws no style of its own. This contract is not about that one.
+- It lives in `apps/web` because it uses React Router and `linkUtils` (#511).
+- Named TextLink, not Link, since #511. The design system has its own Link (`packages/design-system/src/link/Link.tsx`), which picks the element for other components and draws no style of its own. This contract is not about that one.

@@ -32,8 +32,6 @@ interface SidebarNavBaseProps {
   items?: SidebarNavItem[]
   /** The current item, when the caller decides it. Without it the list tracks scrolling. */
   activeId?: string | null
-  /** Passed to `useScrollspy`. */
-  scrollspyOptions?: { rootMargin?: string; resetKey?: string }
 }
 
 // A navigation region needs a name, so a list that draws its own <nav> must bring one (#509).
@@ -55,13 +53,12 @@ export default function SidebarNav({
   items = [],
   label,
   activeId: externalActiveId,
-  scrollspyOptions,
   ariaLabel,
   nested = false,
 }: SidebarNavProps) {
   const ids = items.map((item) => item.id)
   // Always call useScrollspy (rules of hooks); ignore result when activeId is controlled externally
-  const scrollActiveId = useScrollspy(ids, scrollspyOptions)
+  const scrollActiveId = useScrollspy(ids)
   const activeId = externalActiveId !== undefined ? externalActiveId : scrollActiveId
 
   const list = (

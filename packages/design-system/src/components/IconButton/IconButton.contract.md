@@ -30,7 +30,7 @@ IconButton is the square or round control that holds one icon and no visible tex
 
 Selected adds a solid fill. The element is a `<button type="button">`, or a link when `href` is set.
 
-Any other prop passes straight to the element, such as `title` or `aria-expanded`, and TypeScript does not check it. `className` is for placement in a parent layout. No production caller passes `disabled` on 2026-12-25.
+Any other prop passes straight to the element, such as `title` or `aria-expanded`, and TypeScript does not check it. `className` is for placement in a parent layout. No production caller passes `disabled` on 2026-12-25; it is kept because a button can be unavailable (#511).
 
 ## States
 

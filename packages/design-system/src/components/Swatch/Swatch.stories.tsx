@@ -19,12 +19,14 @@ const meta: Meta<typeof Swatch> = {
   argTypes: {
     color: { control: 'color', description: 'A CSS colour, or null for an outlined empty square (set it in a story arg; the picker cannot produce null)' },
     label: { control: 'text' },
-    size:  { control: { type: 'number', min: 4, max: 24 } },
   },
 };
 
 export default meta;
 type Story = StoryObj<typeof Swatch>;
+
+/** Default, one Swatch driven by the Controls: try color and label. */
+export const Default: Story = { args: PRIORITY.high };
 
 export const High:   Story = { args: PRIORITY.high };
 export const Medium: Story = { args: PRIORITY.medium };
@@ -36,17 +38,6 @@ export const AllPriorityLevels: Story = {
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center' }}>
       {Object.values(PRIORITY).map((p) => (
         <Swatch key={p.label} color={p.color} label={p.label} />
-      ))}
-    </div>
-  ),
-  parameters: { layout: 'padded' },
-};
-
-export const Sizes: Story = {
-  render: () => (
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center' }}>
-      {[6, 8, 10, 14].map((size) => (
-        <Swatch key={size} color={PRIORITY.high.color} label={`${size}px`} size={size} />
       ))}
     </div>
   ),
@@ -81,7 +72,7 @@ export const InTable: Story = {
 };
 
 // #353: the file's one Chromatic snapshot, built from the stories above.
-export const Snapshot = snapshotStory(meta, { High, Medium, Low, None, AllPriorityLevels, Sizes, InTable })
+export const Snapshot = snapshotStory(meta, { Default, High, Medium, Low, None, AllPriorityLevels, InTable })
 
 export const Contract: Story = {
   name: 'Contract',

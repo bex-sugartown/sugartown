@@ -72,7 +72,7 @@ export function LinkAnnotation({ value, children, className }) {
  *
  * The one table renderer for every PortableText context: page sections and
  * detail pages (Article, GlossaryTerm, PersonProfile, Archive, SiteGraph).
- * Passes the editor's `tone` to Table and `variant` to both Table and TableWrap.
+ * The editor's `variant` is one field for two components: `wide` goes to TableWrap, `responsive` to Table.
  */
 export function TableBlock({ value }) {
   if (!value?.rows?.length) return null
@@ -80,8 +80,8 @@ export function TableBlock({ value }) {
   const headerRow = hasHeaderRow ? rows[0] : null
   const bodyRows = hasHeaderRow ? rows.slice(1) : rows
   return (
-    <TableWrap variant={variant}>
-      <Table variant={variant} tone={tone}>
+    <TableWrap variant={variant === 'wide' ? 'wide' : 'default'}>
+      <Table variant={variant === 'responsive' ? 'responsive' : 'default'} tone={tone}>
         {headerRow && (
           <thead>
             <tr>

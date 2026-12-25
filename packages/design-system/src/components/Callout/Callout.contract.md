@@ -35,7 +35,7 @@ Callout is the boxed note that pulls one point out of the text around it, with a
 
 The first four have a label column. `title` is the label. Without one the label is the variant's name. With one, only the colour shows the variant, so word the title to say what kind of point it is. `number` adds a folio above the label. `banner` has no default label, and draws `title` only when it is set.
 
-The body goes in `children`. `content` is a shorthand that wraps the body in a paragraph, and no production caller passes it.
+The body goes in `children`.
 
 ## States
 
@@ -46,7 +46,6 @@ None. A Callout is not a control. The first four variants are an `<aside>` with 
 | Combination | Enforced by |
 |---|---|
 | `variant="banner"` with `number` | unenforced: the number is not drawn |
-| `content` with `children` | unenforced: `children` are ignored |
 | `role="region"` without `ariaLabel` | unenforced: a region needs a name |
 
 ## Props
@@ -57,7 +56,6 @@ None. A Callout is not a control. The first four variants are an `<aside>` with 
 | `variant` | `CalloutVariant` | no | `'info'` | Colour variant. |
 | `number` | `React.ReactNode` | no |  | Folio number rendered above the label, e.g. §01. |
 | `title` | `string` | no |  | Label text. |
-| `content` | `React.ReactNode` | no |  | Body text convenience — wrapped in a <p>. |
 | `children` | `React.ReactNode` | no |  | Body content. |
 | `role` | `string` | no |  | ARIA role override. |
 | `ariaLabel` | `string` | no |  | Accessible name, e.g. with `role="region"`. |

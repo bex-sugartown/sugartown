@@ -16,7 +16,7 @@ IndexCell is the square cell that stands for one step in a row of letters, numbe
 
 ## Not for
 
-- An action or a filter named by a word: use Button or Chip. SchemaERD draws its word filters with IndexCell today (#511).
+- An action or a filter named by a word: use Button or Chip.
 - An icon that acts on its own: use IconButton.
 - A choice between two to five named views: use SegmentedControl.
 - A single cell on its own. It only reads as part of a row.
@@ -29,7 +29,7 @@ IndexCell is the square cell that stands for one step in a row of letters, numbe
 | `selected` | Solid fill in the text colour | Chosen now |
 | `inactive` | Faint outline and text | Nothing to choose here |
 
-`as` sets the element: `button` (default), `span` for a cell that is not a control, or `a` with an `href`. No production caller uses `as="a"` or `href` on 2026-12-25. `className` changes the width of a cell that holds a word or an arrow.
+`as` sets the element: `button` (default), or `span` for a cell that is not a control. `className` changes the width of a cell that holds an arrow.
 
 ## States
 
@@ -46,11 +46,9 @@ An `inactive` button is disabled. The cell is 28px square.
 | Combination | Enforced by |
 |---|---|
 | `as="span"` with `active` or `selected` | unenforced: it looks clickable and is not |
-| `as="a"` without `href` | unenforced: a `<span>` is drawn, which cannot be focused |
-| `onClick` with `as="a"` or `as="span"` | unenforced: it never runs |
-| `aria-pressed` with `as="a"` or `as="span"` | unenforced: it is dropped |
+| `onClick` with `as="span"` | unenforced: it never runs |
+| `aria-pressed` with `as="span"` | unenforced: it is dropped |
 | `aria-current` with `as="span"` | unenforced: it is dropped |
-| `state="inactive"` with `as="a"` and an `href` | unenforced: it looks unavailable, but the keyboard still reaches the link |
 | A symbol or arrow as `children` without `aria-label` | unenforced: the control has no useful name |
 
 ## Props
@@ -59,8 +57,7 @@ An `inactive` button is disabled. The cell is 28px square.
 | Prop | Type | Required | Default | Note |
 |---|---|---|---|---|
 | `state` | `IndexCellState` | no | `'active'` | Whether the cell can be chosen, is chosen, or has nothing to choose. |
-| `as` | `'button' \| 'a' \| 'span'` | no | `'button'` | Render as button, anchor, or non-interactive span |
-| `href` | `string` | no |  |  |
+| `as` | `'button' \| 'span'` | no | `'button'` | `button` for a cell that can be chosen, `span` for one that is not a control |
 | `onClick` | `() => void` | no |  |  |
 | `aria-pressed` | `boolean` | no |  |  |
 | `aria-current` | `'page'` | no |  | Marks the cell for the page being shown, in a pager. |
@@ -72,11 +69,11 @@ An `inactive` button is disabled. The cell is 28px square.
 ## Call sites
 
 <!-- generated:calls -->
-15 render sites in 5 files, counted by `pnpm ds:usage IndexCell`.
+14 render sites in 4 files, counted by `pnpm ds:usage IndexCell`.
 <!-- /generated:calls -->
 
 ## Sources
 
 
-- Callers: AlphaFilter, Pagination and SchemaERD in `apps/web/src/components`.
+- Callers: AlphaFilter and Pagination in `apps/web/src/components`.
 - Pressed and forced-colours looks: ST-252, #262.

@@ -63,6 +63,7 @@ A closing drawer is hidden when its slide ends, after 300ms (#507). Tab skips li
 ## Sources
 
 
+- It lives in `apps/web` because it uses that app's `useBodyScrollLock`, shared with ImageLightbox (#511).
 - SUG-153. Callers: Header, PageSidebar, PlatformSidebar and ArchivePage.
 - Scroll lock shared with ImageLightbox: #338.
 - WAI-ARIA Authoring Practices, [Dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/).

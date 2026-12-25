@@ -209,11 +209,10 @@ export default function TablesDevPage() {
           </TableWrap>
         </Section>
 
-        <Section id="registry" label="Table — accent, many columns, layout=fixed">
+        <Section id="registry" label="Table — accent, many columns">
           <TableWrap caption="Full DS registry" captionMeta={`${REGISTRY_ROWS.length} components`}>
             <Table
               tone="accent"
-              layout="fixed"
               columns={REGISTRY_COLUMNS}
               rows={REGISTRY_ROWS}
             />

@@ -19,7 +19,6 @@ const meta: Meta<typeof Field> = {
     errorMessage: { control: 'text', description: 'Validation error, shown below the helper text.' },
     required: { control: 'boolean' },
     children: { table: { disable: true } },
-    className: { table: { disable: true } },
   },
 };
 export default meta;

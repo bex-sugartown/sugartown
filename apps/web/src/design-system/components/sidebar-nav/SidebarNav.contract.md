@@ -30,7 +30,7 @@ SidebarNav is the short vertical list of links that marks where the reader is no
 
 A link to another page changes the page without reloading the site. An item with `level: 3` is indented. An item with `external` opens in a new tab and shows an arrow.
 
-Without `activeId`, the list marks the last section whose top has passed a quarter of the way down the window. `activeId={null}` marks nothing. `scrollspyOptions` does not move that line: `rootMargin` changes when the list checks again, and `resetKey` restarts it. No production caller passes it.
+Without `activeId`, the list marks the last section whose top has passed a quarter of the way down the window. `activeId={null}` marks nothing.
 
 ## States
 
@@ -45,8 +45,8 @@ Without `activeId`, the list marks the last section whose top has passed a quart
 
 | Combination | Enforced by |
 |---|---|
-| None of `label`, `ariaLabel` and `nested` | unenforced: typed, but nothing type-checks `apps/web` yet (#510); the region has no name |
-| `nested` with `label` or `ariaLabel` | unenforced: typed, but nothing type-checks `apps/web` yet (#510); the name is ignored |
+| None of `label`, `ariaLabel` and `nested` | unenforced: a type error in a `.tsx` caller only, and the callers are `.jsx`; the region has no name |
+| `nested` with `label` or `ariaLabel` | unenforced: a type error in a `.tsx` caller only, and the callers are `.jsx`; the name is ignored |
 | `nested` outside a named `<nav>` | unenforced: the list is in no navigation region |
 | An `external` item as the current one | unenforced: an external link is never marked |
 
@@ -57,7 +57,6 @@ Without `activeId`, the list marks the last section whose top has passed a quart
 |---|---|---|---|---|
 | `items` | `SidebarNavItem[]` | no | `[]` | The links, in order. |
 | `activeId` | `string \| null` | no |  | The current item, when the caller decides it. |
-| `scrollspyOptions` | `{ rootMargin?: string; resetKey?: string; }` | no |  | Passed to `useScrollspy`. |
 | `label` | `string` | no |  | Heading above the list. |
 | `ariaLabel` | `string` | no |  | Accessible name of the `<nav>`. |
 | `nested` | `false \| true` | no | `false` | The list sits inside the caller's own named `<nav>`, so it draws none. |
@@ -73,5 +72,6 @@ Without `activeId`, the list marks the last section whose top has passed a quart
 
 
 - `apps/web/src/lib/useScrollspy.js`.
+- It lives in `apps/web` because it uses that app's `useScrollspy` and React Router (#511).
 - Moved to Components and split from Sidebar: #484.
 - `nested` added, the collapsible form removed: #509.

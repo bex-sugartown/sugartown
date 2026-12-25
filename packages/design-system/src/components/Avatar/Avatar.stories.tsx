@@ -11,6 +11,11 @@ const meta: Meta<typeof Avatar> = {
   parameters: {
     layout: 'centered',
   },
+  argTypes: {
+    src:  { control: 'text', description: 'Picture URL. Leave empty for initials.' },
+    name: { control: 'text', description: 'Whose picture it is: the alt text, and the source of the initials.' },
+    size: { control: 'inline-radio', options: ['lg', 'xl'], description: 'lg is 40px, xl is 88px.' },
+  },
 };
 
 export default meta;
@@ -19,30 +24,35 @@ type Story = StoryObj<typeof Avatar>;
 // Crop to face area via Sanity CDN focal point params (image is 1024×1536 portrait)
 const BEX_IMAGE = 'https://cdn.sanity.io/images/poalmzla/production/07c66211aa101f34172c5cea9ab02f2b34ee6fba-1024x1536.png?w=176&h=176&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.28';
 
+/** Default, one Avatar driven by the Controls: try src, name and size. */
+export const Default: Story = {
+  args: { name: 'Bex Alice', size: 'xl' },
+};
+
+/** Picture: the image, cropped to a circle. */
 export const WithImage: Story = {
   args: { src: BEX_IMAGE, name: 'Bex Alice' },
 };
 
+/** Initials: the first letters of the name, when there is no picture. */
 export const Initials: Story = {
   args: { name: 'Bex Alice' },
 };
 
+/** Initials from a single name: one letter. */
 export const SingleName: Story = {
   args: { name: 'Bex' },
 };
 
+/** Sizes lg and xl, with a picture and with initials. */
 export const AllSizes: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-        <Avatar src={BEX_IMAGE} name="Bex Alice" size="sm" />
-        <Avatar src={BEX_IMAGE} name="Bex Alice" size="md" />
         <Avatar src={BEX_IMAGE} name="Bex Alice" size="lg" />
         <Avatar src={BEX_IMAGE} name="Bex Alice" size="xl" />
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-        <Avatar name="Bex Alice" size="sm" />
-        <Avatar name="Bex Alice" size="md" />
         <Avatar name="Bex Alice" size="lg" />
         <Avatar name="Bex Alice" size="xl" />
       </div>
@@ -51,7 +61,7 @@ export const AllSizes: Story = {
 };
 
 // #353: the file's one Chromatic snapshot, built from the stories above.
-export const Snapshot = snapshotStory(meta, { WithImage, Initials, SingleName, AllSizes })
+export const Snapshot = snapshotStory(meta, { Default, WithImage, Initials, SingleName, AllSizes })
 
 export const Contract: Story = {
   name: 'Contract',

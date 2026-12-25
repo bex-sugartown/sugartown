@@ -145,19 +145,6 @@
   }
 }
 
-/* ── Bleed / full-width — zero radius, no margin ─────────────────────────── */
-.bleed {
-  margin: 0;
-}
-
-.bleed .image,
-.bleed.duotone,
-.bleed.darkScrim,
-.bleed.colorOverlay,
-.bleed.hoverScale {
-  border-radius: 0;
-}
-
 /* ── Aspect ratio support ─────────────────────────────────────────────────── */
 .figure[style*="aspect-ratio"] {
   overflow: hidden;

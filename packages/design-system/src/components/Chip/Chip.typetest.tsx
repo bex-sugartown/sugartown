@@ -7,6 +7,8 @@ export const typeTests = (
   <>
     <Chip variant="tag" label="ok" href="/x" />
     <Chip variant="badge" label="ok" color="pink" />
+    {/* @ts-expect-error a chip says what it is: variant is required (#511) */}
+    <Chip label="x" />
     {/* @ts-expect-error a badge is static: no href */}
     <Chip variant="badge" label="x" href="/x" />
     {/* @ts-expect-error a badge is static: no onClick */}

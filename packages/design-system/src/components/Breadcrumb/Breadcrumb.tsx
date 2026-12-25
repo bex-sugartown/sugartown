@@ -12,23 +12,19 @@ export interface BreadcrumbItem {
 export interface BreadcrumbProps {
   /** Ordered trail. Last item without href renders as the current crumb (pink, non-linked). */
   items: BreadcrumbItem[];
-  className?: string;
 }
 
-export default function Breadcrumb({ items, className }: BreadcrumbProps) {
+export default function Breadcrumb({ items }: BreadcrumbProps) {
   if (!items || items.length === 0) return null;
 
   return (
-    <nav aria-label="Breadcrumb" className={[styles.breadcrumb, className].filter(Boolean).join(' ')}>
+    <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
       {items.map((item, i) => {
         const isFirst = i === 0;
         const isLast = i === items.length - 1;
         // CANONICAL (SUG-231): current = last AND not navigable. A crumb that
         // still has an href points somewhere else, so it is not the current
-        // page and must not carry aria-current="page". The web mirror uses
-        // plain `isLast`, which mislabels a linked final crumb; that copy is
-        // scheduled for removal in SUG-224. Do not "reconcile" this toward the
-        // web rule — this is the correct side.
+        // page and must not carry aria-current="page".
         const isCurrent = isLast && !item.href;
 
         return (

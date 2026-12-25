@@ -23,8 +23,6 @@ Avatar is the round picture that stands for a person, or their initials when the
 
 | Size | Width | Production use on 2026-12-25 |
 |---|---|---|
-| `sm` | 16px | None |
-| `md` | 32px | None |
 | `lg` | 40px | Lists of people |
 | `xl` (default) | 88px | A person's profile page |
 
@@ -47,13 +45,13 @@ None. An Avatar is not a control. A `src` that fails to load leaves a broken pic
 |---|---|---|---|---|
 | `src` | `string` | no |  | Image URL — if omitted, initials fallback renders |
 | `name` | `string` | yes |  | Name used to derive initials when src is absent |
-| `size` | `AvatarSize` | no | `'xl'` |  |
+| `size` | `AvatarSize` | no | `'xl'` | `lg` is 40px, for a list of people; `xl` is 88px, for a profile page. |
 <!-- /generated:props -->
 
 ## Call sites
 
 <!-- generated:calls -->
-19 render sites in 7 files, counted by `pnpm ds:usage Avatar`.
+15 render sites in 7 files, counted by `pnpm ds:usage Avatar`.
 <!-- /generated:calls -->
 
 ## Sources

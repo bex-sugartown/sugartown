@@ -1,16 +1,6 @@
 {
   "entries": [
     {
-      "file": "apps/web/src/components/CardBuilderSection.stories.tsx",
-      "rule": "default-missing",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
-      "file": "apps/web/src/components/Checkbox/Checkbox.stories.tsx",
-      "rule": "no-guidelines-or-contract",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
       "file": "apps/web/src/components/ConsentBanner.stories.tsx",
       "rule": "default-missing",
       "reason": "predates #434; clear when the file is next edited"
@@ -61,37 +51,12 @@
       "reason": "predates #434; clear when the file is next edited"
     },
     {
-      "file": "apps/web/src/components/Radio/Radio.stories.tsx",
-      "rule": "no-guidelines-or-contract",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
       "file": "apps/web/src/components/RichText.stories.tsx",
       "rule": "default-missing",
       "reason": "predates #434; clear when the file is next edited"
     },
     {
-      "file": "apps/web/src/components/Switch/Switch.stories.tsx",
-      "rule": "no-guidelines-or-contract",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
       "file": "apps/web/src/components/TrustReportSection.stories.jsx",
-      "rule": "default-missing",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
-      "file": "apps/web/src/components/atoms/Link.stories.tsx",
-      "rule": "default-missing",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
-      "file": "packages/design-system/src/components/Avatar/Avatar.stories.tsx",
-      "rule": "default-missing",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
-      "file": "packages/design-system/src/components/Breadcrumb/Breadcrumb.stories.tsx",
       "rule": "default-missing",
       "reason": "predates #434; clear when the file is next edited"
     },
@@ -101,23 +66,8 @@
       "reason": "predates #434; clear when the file is next edited"
     },
     {
-      "file": "packages/design-system/src/components/ErrorMessage/ErrorMessage.stories.tsx",
-      "rule": "no-guidelines-or-contract",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
-      "file": "packages/design-system/src/components/HelperText/HelperText.stories.tsx",
-      "rule": "no-guidelines-or-contract",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
       "file": "packages/design-system/src/components/IconButton/IconButton.stories.tsx",
       "rule": "default-missing",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
-      "file": "packages/design-system/src/components/Label/Label.stories.tsx",
-      "rule": "no-guidelines-or-contract",
       "reason": "predates #434; clear when the file is next edited"
     },
     {
@@ -133,26 +83,6 @@
     {
       "file": "packages/design-system/src/components/List/List.stories.tsx",
       "rule": "no-snapshot",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
-      "file": "packages/design-system/src/components/Skeleton/Skeleton.stories.tsx",
-      "rule": "default-missing",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
-      "file": "packages/design-system/src/components/Skeleton/Skeleton.stories.tsx",
-      "rule": "no-guidelines-or-contract",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
-      "file": "packages/design-system/src/components/Swatch/Swatch.stories.tsx",
-      "rule": "default-missing",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
-      "file": "packages/design-system/src/components/Table/Table.stories.tsx",
-      "rule": "default-missing",
       "reason": "predates #434; clear when the file is next edited"
     }
   ]

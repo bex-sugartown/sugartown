@@ -99,13 +99,13 @@ interface ChipBadgeProps extends ChipBaseProps {
  * Tag: anything selectable, or a static label.
  * - static: no `href` or `onClick`.
  * - selectable: `href` makes a link, `onClick` makes a toggle button (`isActive` marks it selected).
- * - omitted `variant`: the plain neutral chip; pass `variant="tag"` instead (ST-424).
  */
-interface ChipOtherProps extends ChipBaseProps, ChipInteractionProps {
-  variant?: 'tag';
+interface ChipTagProps extends ChipBaseProps, ChipInteractionProps {
+  /** The chip's job: `badge` is a static status, `tag` a label or anything selectable. Required (#511). */
+  variant: 'tag';
 }
 
-export type ChipProps = ChipBadgeProps | ChipOtherProps;
+export type ChipProps = ChipBadgeProps | ChipTagProps;
 
 export const Chip: React.FC<ChipProps> = ({
   variant,
@@ -131,15 +131,14 @@ export const Chip: React.FC<ChipProps> = ({
 }) => {
   const isBadge = variant === 'badge';
   const isInteractive = Boolean(href || onClick);
-  const isRuleDot = isBadge || variant === 'tag';
   const hasColorDot = Boolean(color);
   const isPreset = hasColorDot && COLOR_PRESETS.includes(color as string);
 
   const classNames = [
     styles.chip,
-    isRuleDot && styles.ruleDot,
+    styles.ruleDot,
     isBadge && styles.variantStatus,
-    variant === 'tag' && styles.variantTag,
+    !isBadge && styles.variantTag,
     isInteractive && styles.interactive,
     !lift && styles.noLift,
     isActive && styles.active,

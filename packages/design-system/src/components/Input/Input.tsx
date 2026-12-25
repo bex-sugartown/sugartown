@@ -19,7 +19,6 @@ export interface InputProps {
   'aria-describedby'?: string;
   onChange?: React.ChangeEventHandler<HTMLInputElement>;
   onBlur?: React.FocusEventHandler<HTMLInputElement>;
-  className?: string;
 }
 
 export function Input({
@@ -36,7 +35,6 @@ export function Input({
   'aria-describedby': ariaDescribedby,
   onChange,
   onBlur,
-  className,
 }: InputProps) {
   return (
     <input
@@ -54,7 +52,7 @@ export function Input({
       aria-invalid={hasError || undefined}
       onChange={onChange}
       onBlur={onBlur}
-      className={[styles.input, hasError && styles.error, disabled && styles.disabled, className]
+      className={[styles.input, hasError && styles.error, disabled && styles.disabled]
         .filter(Boolean)
         .join(' ')}
     />

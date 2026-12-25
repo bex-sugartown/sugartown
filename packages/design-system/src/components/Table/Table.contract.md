@@ -32,18 +32,13 @@ Always put a Table inside a TableWrap. TableWrap draws the border, the caption a
 | `responsive` | Table | At 860px and below, the header row is hidden and each row becomes a card. The first cell is the card's title; each other cell shows its column name |
 | `wide` | TableWrap | Breaks out of the text column to the full window width |
 
-`variant="wide"` on Table alone changes nothing: TableWrap draws it.
-
 | Modifier | Values | Result |
 |---|---|---|
 | `tone` | `accent` (default), `subdued` | A pink header with striped rows, or a neutral header with plain rows |
 | `zebra` | On for `accent`, off for `subdued` | Row stripes, whatever the tone |
 | `density` | `comfortable` (default), `compact` | `compact` tightens the body cells; the header row keeps its padding |
-| `layout` | `auto` (default), `fixed` | `fixed` sizes the columns from the header, not from the content |
 
 With `variant="responsive"` and `columns`, the column names on the cards come from each text `label`. With `children`, put a `data-label` on every `<td>` after the first.
-
-`layout`, `style` and `className` have no production caller on 2026-12-25. `className` and `style` go on the element, for placement in a parent layout.
 
 ## States
 
@@ -59,7 +54,7 @@ With `variant="responsive"` and `columns`, the column names on the cards come fr
 | Table without TableWrap | unenforced: the table has no border and cannot scroll |
 | `columns` without `rows`, or `rows` without `columns` | unenforced: `children` are drawn instead |
 | `columns` and `rows` with `children` | unenforced: `children` are ignored |
-| `variant="wide"` on Table and not on TableWrap | unenforced: it has no effect |
+| `variant="wide"` on Table | `tsc: Table.typetest.tsx` |
 | `variant="responsive"` with `children` that have no `data-label` | unenforced: the cards lose their column names |
 
 ## Props
@@ -70,15 +65,12 @@ With `variant="responsive"` and `columns`, the column names on the cards come fr
 | Prop | Type | Required | Default | Note |
 |---|---|---|---|---|
 | `tone` | `'accent' \| 'subdued'` | no | `'accent'` |  |
-| `variant` | `'default' \| 'responsive' \| 'wide'` | no | `'default'` |  |
+| `variant` | `'default' \| 'responsive'` | no | `'default'` | `responsive` turns rows into cards at 860px and below. |
 | `zebra` | `boolean` | no |  |  |
 | `columns` | `Column[]` | no |  |  |
 | `rows` | `Row[]` | no |  |  |
-| `layout` | `'auto' \| 'fixed'` | no | `'auto'` |  |
 | `density` | `'comfortable' \| 'compact'` | no | `'comfortable'` |  |
 | `children` | `React.ReactNode` | no |  |  |
-| `className` | `string` | no |  |  |
-| `style` | `React.CSSProperties` | no |  |  |
 
 ### TableWrap
 
@@ -86,16 +78,15 @@ With `variant="responsive"` and `columns`, the column names on the cards come fr
 |---|---|---|---|---|
 | `caption` | `React.ReactNode` | no |  |  |
 | `captionMeta` | `React.ReactNode` | no |  |  |
-| `variant` | `'default' \| 'wide'` | no |  |  |
+| `variant` | `'default' \| 'wide'` | no |  | `wide` breaks out of the text column to the full window width. |
 | `children` | `React.ReactNode` | yes |  |  |
-| `className` | `string` | no |  |  |
 | `label` | `string` | no |  | Accessible name for the scroll region. |
 <!-- /generated:props -->
 
 ## Call sites
 
 <!-- generated:calls -->
-Table: 21 render sites in 8 files; TableWrap: 21 render sites in 8 files, counted by `pnpm ds:usage Table`, `pnpm ds:usage TableWrap`.
+Table: 23 render sites in 8 files; TableWrap: 23 render sites in 8 files, counted by `pnpm ds:usage Table`, `pnpm ds:usage TableWrap`.
 <!-- /generated:calls -->
 
 ## Sources
