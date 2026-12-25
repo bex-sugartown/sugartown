@@ -4,14 +4,6 @@ import { X } from 'lucide-react'
 import { useBodyScrollLock } from '../lib/useBodyScrollLock'
 import styles from './Drawer.module.css'
 
-/**
- * Drawer — generic slide-out panel shell (SUG-153).
- *
- * Owns: focus trap, body scroll lock, overlay, Escape close, slide transition,
- * close button. Content is the caller's concern (children).
- *
- * Used by Header (wraps DrawerNav) and PageSidebar / PlatformSidebar (sidebar content).
- */
 export interface DrawerProps {
   /** The panel's visible heading and its accessible name. */
   label: string
@@ -23,6 +15,14 @@ export interface DrawerProps {
   children?: ReactNode
 }
 
+/**
+ * Drawer — generic slide-out panel shell (SUG-153).
+ *
+ * Owns: focus trap, body scroll lock, overlay, Escape close, slide transition,
+ * close button. Content is the caller's concern (children).
+ *
+ * Used by Header (wraps DrawerNav) and PageSidebar / PlatformSidebar (sidebar content).
+ */
 export default function Drawer({ children, label, open, onClose }: DrawerProps) {
   const drawerRef = useRef<HTMLDivElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)

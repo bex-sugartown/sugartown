@@ -3,12 +3,6 @@ import { Link as RouterLink } from 'react-router-dom'
 import { isExternalUrl } from '../../lib/linkUtils'
 import styles from './Link.module.css'
 
-/**
- * Link atom
- *
- * Uses React Router's Link for internal paths, plain <a> for external URLs.
- * External detection delegated to shared linkUtils.isExternalUrl().
- */
 export interface LinkProps {
   /** The link text. */
   label?: ReactNode
@@ -19,6 +13,12 @@ export interface LinkProps {
   className?: string
 }
 
+/**
+ * Link atom
+ *
+ * Uses React Router's Link for internal paths, plain <a> for external URLs.
+ * External detection delegated to shared linkUtils.isExternalUrl().
+ */
 export default function Link({ label, url, openInNewTab, className = '' }: LinkProps) {
   if (isExternalUrl(url) || openInNewTab) {
     return (

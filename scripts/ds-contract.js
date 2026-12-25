@@ -29,7 +29,8 @@ export const ROLLOUT = [
   'Breadcrumb', 'Table', 'Callout', 'IndexCell', 'Citation', 'Media', 'Accordion', 'ButtonGroup', 'CodeBlock', 'Inset', 'ScoreRing',
   'Drawer', 'DescriptionList', 'Avatar', 'Sidebar', 'SidebarNav', 'Link', 'Divider', 'Swatch', 'Field', 'Input', 'Textarea',
 ];
-// Components whose contract has landed: a missing file is a finding for these, `pending` for the rest.
+// Components whose contract has landed: a missing file is a finding for these, `pending` for the rest. All have landed (#438);
+// to plan one ahead, add it to ROLLOUT and leave it out here.
 export const STARTED = [...ROLLOUT];
 export const BLOCK_FROM = '2027-01-20';
 export const REQUIRED = ['Meaning', 'Use for', 'Not for', 'Variants', 'States', 'Forbidden combinations'];

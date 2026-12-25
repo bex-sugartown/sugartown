@@ -11,7 +11,7 @@ Inset is the passage set apart from the text around it by a rule down its left s
 ## Use for
 
 - A quotation: `variant="quote"`.
-- The short summary at the top of an article, node, case study or page: `variant="summary"`.
+- The short summary at the top of a page: `variant="summary"`.
 - A definition that opens a glossary page: `variant="summary"` with its own `label`.
 
 ## Not for
