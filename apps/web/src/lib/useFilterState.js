@@ -60,6 +60,7 @@ export function useFilterState() {
 
   // ── Read: parse activeFilters from URL ──────────────────────────────────
   const activeFilters = useMemo(() => {
+    /** @type {Record<string, string[]>} */
     const filters = {}
     for (const facetId of FACET_IDS) {
       const slugs = parseSlugs(searchParams.get(facetId))

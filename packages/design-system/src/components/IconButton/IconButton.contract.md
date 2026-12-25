@@ -47,7 +47,7 @@ Selected adds a solid fill. The element is a `<button type="button">`, or a link
 | `disabled` or `onClick` with `href` | unenforced: both are ignored on a link |
 | `selected` on a link without being the current page | unenforced: a link reports `aria-current` only when `selected` |
 
-`tsc:` rows protect TypeScript callers only. The production callers in `apps/web` are `.jsx` and are not type-checked (#473); checked by `pnpm ds:usage IconButton` on 2026-12-23.
+`tsc:` rows reach every caller: `pnpm typecheck` in this package, and `pnpm validate:ds-props` at every render site in `apps/web`, `.jsx` included (#473). Neither sees a prop passed through an untyped spread.
 
 ## Props
 

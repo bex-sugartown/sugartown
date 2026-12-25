@@ -31,6 +31,7 @@ export const mockFilterModel = {
   ],
 }
 
+/** @type {Record<string, string[]>} */
 export const mockActiveFilters = {}
 
 export const mockActiveFiltersWithSelection = {

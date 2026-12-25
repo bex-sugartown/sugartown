@@ -42,10 +42,12 @@ Slots: `media` (one image, cropped to 16:9 by the frame), `badge` (a Chip badge)
 
 | Combination | Enforced by |
 |---|---|
-| A content prop on Card (`tags`, `status`, `date`, `thumbnailUrl` and the others removed by #472) | type error: the prop does not exist. Put the content in a slot |
-| A variant other than `default` and `listing` | type error |
+| A content prop on Card (`tags`, `status`, `date`, `thumbnailUrl` and the others removed by #472). Put the content in a slot | `tsc: Card.typetest.tsx` |
+| A variant other than `default` and `listing` | `tsc: Card.typetest.tsx` |
 | A link in a slot without `position: relative; z-index: 1`, on a card with `href` | unenforced: the whole-card link covers it, so it cannot be clicked |
 | A wrapping link around a Card | unenforced: breaks the single whole-card link |
+
+`tsc:` rows reach every caller: `pnpm typecheck` in this package, and `pnpm validate:ds-props` at every render site in `apps/web`, `.jsx` included (#473). Neither sees a prop passed through an untyped spread.
 
 ## Props
 

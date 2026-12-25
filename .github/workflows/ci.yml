@@ -129,6 +129,9 @@ jobs:
         run: pnpm test:ds-contract
       - name: Validate contracts
         run: pnpm validate:contracts
+      # #473: design-system prop types at every apps/web render site, .jsx included.
+      - name: Validate design-system props
+        run: pnpm validate:ds-props
 
       - name: Validate schema parity
         run: pnpm validate:schema-parity

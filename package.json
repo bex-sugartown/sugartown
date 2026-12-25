@@ -65,6 +65,7 @@
     "test:ds-usage": "node --test scripts/ds-usage.test.mjs",
     "test:ds-contract": "node --test scripts/ds-contract.test.mjs",
     "validate:contracts": "node scripts/ds-contract.js",
+    "validate:ds-props": "node scripts/validate-ds-props.js",
     "validate:registry-stories": "node scripts/validate-registry-stories.js",
     "validate:taxonomy": "pnpm --filter web validate:taxonomy",
     "validate:tokens": "pnpm --filter web validate:tokens",

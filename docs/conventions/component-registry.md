@@ -40,7 +40,7 @@ Which components get a Storybook entry, and in which category, is decided by the
 | SegmentedControl | SegmentedControl is the joined group of options that switches one value or one view, built from Chip or IconButton so each option keeps their states. | chip, icon | 5 render sites in 4 files | `packages/ds/SegmentedControl/SegmentedControl.contract.md` |
 | StatTile | StatTile is the borderless tile that states one number, or one short title, with the label that names it. |  | 31 render sites in 8 files | `packages/ds/StatTile/StatTile.contract.md` |
 | Meter | Meter is the thin horizontal bar that shows a measured amount against its range, or a total split into its parts. | Single value, Segmented | 10 render sites in 4 files | `packages/ds/Meter/Meter.contract.md` |
-| SectionLabel | SectionLabel is the heading row that names a section of a page and separates it with a line. | folio, index | 45 render sites in 16 files | `packages/ds/SectionLabel/SectionLabel.contract.md` |
+| SectionLabel | SectionLabel is the heading row that names a section of a page and separates it with a line. | folio, index | 52 render sites in 17 files | `packages/ds/SectionLabel/SectionLabel.contract.md` |
 <!-- /generated:contracts -->
 
 ---

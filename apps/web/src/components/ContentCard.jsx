@@ -142,6 +142,13 @@ function CardNotes({ notes }) {
   )
 }
 
+/**
+ * @param {{
+ *   card: any,
+ *   variant?: import('@sugartown/design-system').CardProps['variant'],
+ *   density?: import('@sugartown/design-system').CardProps['density'],
+ * }} props
+ */
 export default function ContentCard({ card, variant = 'default', density = 'default' }) {
   const { status, image, tools, tags, category, date, dateLabel, body, notes } = card
   const hasMeta = Boolean(category || date)
