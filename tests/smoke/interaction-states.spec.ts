@@ -110,14 +110,14 @@ for (const theme of ['light', 'dark'] as Theme[]) {
       await page.mouse.down()
       if (s.pressed === 'shade') await expect.poll(async () => (await snap(box)).boxShadow, { message: 'pressed shade' }).toMatch(/inset/)
       // #500: the shade is an inner shadow, so its spread must reach the middle of the box or a hole shows.
-      if (s.pressed === 'shade') {
-        const gap = await box.evaluate((e) => {
+      // Polled: on a surface that fades its shadow in, the spread grows from 0.
+      const shadeGap = () =>
+        box.evaluate((e) => {
           const spreads = [...getComputedStyle(e).boxShadow.matchAll(/0px 0px 0px ([\d.]+)px inset/g)].map((m) => Number(m[1]))
           const r = e.getBoundingClientRect()
           return Math.min(r.width, r.height) / 2 - Math.max(0, ...spreads)
         })
-        expect(gap, 'pixels between the shade and the middle of the box').toBeLessThanOrEqual(0)
-      }
+      if (s.pressed === 'shade') await expect.poll(shadeGap, { message: 'pixels between the shade and the middle of the box' }).toBeLessThanOrEqual(0)
       if (s.pressed === 'underline') await expect.poll(async () => (await snap(el)).thickness, { message: 'pressed underline' }).not.toBe(hover.thickness)
       // Release away from the element: a click would navigate or toggle.
       await page.mouse.move(0, 0)
