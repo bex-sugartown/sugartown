@@ -2,7 +2,8 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Avatar } from './Avatar';
 
-import { snapshotStory } from '@sugartown/storybook-docs'
+import { ContractPage, snapshotStory } from '@sugartown/storybook-docs'
+import avatarContract from './Avatar.contract.md?raw'
 const meta: Meta<typeof Avatar> = {
   title: 'Components/Avatar',
   component: Avatar,
@@ -51,3 +52,9 @@ export const AllSizes: Story = {
 
 // #353: the file's one Chromatic snapshot, built from the stories above.
 export const Snapshot = snapshotStory(meta, { WithImage, Initials, SingleName, AllSizes })
+
+export const Contract: Story = {
+  name: 'Contract',
+  parameters: { layout: 'padded', controls: { disable: true }, actions: { disable: true } },
+  render: () => <ContractPage title="Avatar" contract={avatarContract} />,
+};

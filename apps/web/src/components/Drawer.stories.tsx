@@ -23,7 +23,8 @@ import {
   SOCIAL_LINKS,
 } from './__fixtures__/siteSettings';
 
-import { snapshotStory } from '@sugartown/storybook-docs'
+import { ContractPage, snapshotStory } from '@sugartown/storybook-docs'
+import drawerContract from './Drawer.contract.md?raw'
 // ─── Shared decorator ─────────────────────────────────────────────────────────
 // transform: translateZ(0) makes this div a containing block for position:fixed
 // children so the overlay and panel stay within the story frame in Docs view.
@@ -222,3 +223,9 @@ export const FilterDrawer: Story = {
 
 // #353: the file's one Chromatic snapshot, built from the stories above.
 export const Snapshot = snapshotStory(meta, { Default, NavDrawerOpen, NavDrawerClosed, FilterDrawer })
+
+export const Contract: Story = {
+  name: 'Contract',
+  parameters: { layout: 'padded', controls: { disable: true }, actions: { disable: true }, docs: { story: { inline: true } } },
+  render: () => <ContractPage title="Drawer" contract={drawerContract} />,
+};

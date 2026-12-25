@@ -61,8 +61,11 @@ export function importsFromSanityUi(src, name) {
   return new RegExp(`import\\s*\\{[^}]*\\b${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b[^}]*\\}\\s*from\\s*['"]@sanity/ui['"]`).test(src);
 }
 
-/** Every render site of `name` in tracked source: { total, files, lines, freq }. Shared with ds-contract.js. */
-export function collectUsages(name) {
+/**
+ * Every render site of `name` in tracked source: { total, files, lines, freq }. Shared with ds-contract.js.
+ * `importedFrom` (a RegExp) keeps only files whose source matches it, for a name other libraries export too.
+ */
+export function collectUsages(name, importedFrom) {
   const files = execSync("git ls-files '*.jsx' '*.tsx' '*.js' '*.ts' '*.mdx'", { cwd: root, encoding: 'utf8' })
     .split('\n').filter(Boolean).filter((f) => fs.existsSync(path.join(root, f)));
   const freq = new Map();
@@ -72,6 +75,7 @@ export function collectUsages(name) {
   for (const file of files) {
     const src = fs.readFileSync(path.join(root, file), 'utf8');
     if (!src.includes(`<${name}`) || importsFromSanityUi(src, name)) continue;
+    if (importedFrom && !importedFrom.test(src)) continue;
     for (const s of findUsages(src, name)) {
       total++;
       hit.add(file);

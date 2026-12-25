@@ -2,7 +2,8 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Table, TableWrap } from './Table';
 
-import { snapshotStory } from '@sugartown/storybook-docs'
+import { ContractPage, snapshotStory } from '@sugartown/storybook-docs'
+import tableContract from './Table.contract.md?raw'
 /**
  * ## Table
  *
@@ -177,3 +178,9 @@ export const StressTestManyColumns: Story = {
 
 // #353: the file's one Chromatic snapshot, built from the stories above.
 export const Snapshot = snapshotStory(meta, { Accent, ResponsiveLabels, Subdued, ChildrenFallback, StressTestLongContent, StressTestManyColumns })
+
+export const Contract: Story = {
+  name: 'Contract',
+  parameters: { layout: 'padded', controls: { disable: true }, actions: { disable: true } },
+  render: () => <ContractPage title="Table" contract={tableContract} />,
+};

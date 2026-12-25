@@ -2,7 +2,7 @@
 
 Contract format: `docs/briefs/design-system/ds-backbone-prd.md` §4. Props and Call sites are generated: run `pnpm validate:contracts -- --write Card`, never edit them by hand.
 
-Last verified: 2026-12-24
+Last verified: 2026-12-25
 
 ## Meaning
 
@@ -29,14 +29,18 @@ Card is the frame for a content surface that summarises one item: a title, an op
 
 Modifiers: `density="compact"` reduces padding and type; `showFolio` moves the eyebrow and badge into a strip above the header.
 
-Slots: `media` (one image, cropped to 16:9 by the frame), `badge` (a Chip badge), `children` (under the excerpt), `footer` (held at the bottom, under a full-width dashed line; with `showFolio`, a tinted strip and no line).
+Slots: `media` (one image: `default` crops it to 16:9, `listing` fills the height of the row), `badge` (a Chip badge), `children` (under the excerpt), `footer` (held at the bottom, under a full-width dashed line; with `showFolio`, a tinted strip and no line). `className` is for placement in the parent grid; no production caller passes it on 2026-12-25.
 
 ## States
 
 | State | Look |
 |---|---|
 | Rest | Per variant |
-| Hover and focus | The whole card responds when `href` is set; the hit area is the title link's `::after`, not a wrapping `<a>` |
+| Hover | Every card, linked or not: the border changes and the image zooms. With `href`, the title is underlined too |
+| Focus | With `href`: a focus ring round the card |
+| Pressed | With `href`: pink border and the pressed shade |
+
+The hit area is the title link's `::after`, not a wrapping `<a>`.
 
 ## Forbidden combinations
 
@@ -71,7 +75,7 @@ Slots: `media` (one image, cropped to 16:9 by the frame), `badge` (a Chip badge)
 ## Call sites
 
 <!-- generated:calls -->
-16 render sites in 5 files, counted by `pnpm ds:usage Card`.
+23 render sites in 6 files, counted by `pnpm ds:usage Card`.
 <!-- /generated:calls -->
 
 ## Sources

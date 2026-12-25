@@ -2,11 +2,11 @@
 
 Contract format: `docs/briefs/design-system/ds-backbone-prd.md` §4. Props and Call sites are generated: run `pnpm validate:contracts -- --write SegmentedControl`, never edit them by hand.
 
-Last verified: 2026-12-21
+Last verified: 2026-12-25
 
 ## Meaning
 
-SegmentedControl is the joined group of options that switches one value or one view, built from Chip or IconButton so each option keeps their states.
+SegmentedControl is the group of options, joined for `chip` and spaced for `icon`, that switches one value or one view, built from Chip or IconButton so each option keeps their states.
 
 ## Use for
 
@@ -27,6 +27,10 @@ SegmentedControl is the joined group of options that switches one value or one v
 | `chip` (default) | Chip `tag`, `sm`, no lift | Text options, optional icon and direction |
 | `icon` | IconButton | Icon-only options; each needs an accessible name |
 
+Options with an `href` and options without can be mixed, as both view switches do: the first are links, the rest are buttons with `aria-pressed`. `onChange` does not run for an option with an `href`.
+
+Without `aria-label` the group is named "View options", so pass one when a page has two. No production caller passes `iconPosition` on 2026-12-25.
+
 ## States
 
 | State | Look |
@@ -41,7 +45,7 @@ SegmentedControl is the joined group of options that switches one value or one v
 |---|---|
 | `activeDirection` or `iconPosition` with `variant="icon"` | unenforced: both apply to `chip` only and are ignored |
 | An option with neither `label` nor `ariaLabel` | unenforced: the option has no accessible name |
-| An `href` on some options but not others | unenforced: allowed, the rest render as buttons with `aria-pressed` |
+| A `value` that matches no option | unenforced: the keyboard cannot reach a radio group (#510) |
 
 ## Props
 
