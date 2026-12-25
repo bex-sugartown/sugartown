@@ -51,7 +51,7 @@ export function Field({
         </p>
       )}
       {errorMessage && (
-        <p id={errorId} role="alert" aria-live="polite" className={styles.errorMessage}>
+        <p id={errorId} role="alert" className={styles.errorMessage}>
           {errorMessage}
         </p>
       )}

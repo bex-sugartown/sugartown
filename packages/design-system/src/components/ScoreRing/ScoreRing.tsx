@@ -11,8 +11,8 @@ export function scoreCategory(score: number): ScoreCategory {
 }
 
 export interface ScoreRingProps {
-  /** 0–100 Lighthouse score */
-  score: number;
+  /** 0–100 Lighthouse score. `null` when it was not measured: a grey ring with a dash, read as "no data" (#510). */
+  score: number | null;
   /** Metric label rendered below the score (e.g. "Performance") */
   label?: string;
   /** Width and height of the ring in px. The type size does not change. */
@@ -45,8 +45,9 @@ export const ScoreRing: React.FC<ScoreRingProps> = ({
   label,
   size = 96,
 }) => {
-  const clampedScore = Math.max(0, Math.min(100, Math.round(score)));
-  const cat = scoreCategory(clampedScore);
+  const hasScore = score != null;
+  const clampedScore = hasScore ? Math.max(0, Math.min(100, Math.round(score))) : 0;
+  const cat = hasScore ? scoreCategory(clampedScore) : 'none';
 
   const radius = size * RADIUS_RATIO;
   const cx = size / 2;
@@ -152,7 +153,7 @@ export const ScoreRing: React.FC<ScoreRingProps> = ({
             className={trackClass}
           />
           {/* Fill arc */}
-          <circle
+          {hasScore && <circle
             cx={cx}
             cy={cy}
             r={radius}
@@ -164,10 +165,11 @@ export const ScoreRing: React.FC<ScoreRingProps> = ({
             transform={transform}
             className={arcClass}
             style={{ transition: animated ? 'stroke-dasharray 0.6s ease-out' : 'none' }}
-          />
+          />}
         </svg>
         <div className={styles.inner}>
-          <span className={scoreClass}>{displayScore}</span>
+          <span className={scoreClass} aria-hidden={hasScore ? undefined : true}>{hasScore ? displayScore : '—'}</span>
+          {!hasScore && <span className={styles.noData}>no data</span>}
         </div>
       </div>
       {label && <span className={styles.label}>{label}</span>}

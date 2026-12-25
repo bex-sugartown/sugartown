@@ -53,7 +53,7 @@ export const SegmentedControl: React.FC<SegmentedControlProps> = ({
       const idx = options.findIndex((o) => o.value === value);
       let next = -1;
       if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (idx + 1) % options.length;
-      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (idx - 1 + options.length) % options.length;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (idx <= 0 ? options.length : idx) - 1;
       if (next < 0) return;
       e.preventDefault();
       onChange(options[next].value);
@@ -62,6 +62,9 @@ export const SegmentedControl: React.FC<SegmentedControlProps> = ({
     },
     [options, value, onChange]
   );
+
+  // The one option Tab reaches: the chosen one, or the first when `value` matches none (#510).
+  const tabStop = options.some((o) => o.value === value) ? value : options[0]?.value;
 
   const groupClass = variant === 'chip' ? styles.group : styles.iconGroup;
 
@@ -92,7 +95,7 @@ export const SegmentedControl: React.FC<SegmentedControlProps> = ({
               selected={isActive}
               aria-label={accessibleName ?? ''}
               onClick={() => onChange(opt.value)}
-              {...(radio ? { role: 'radio', 'aria-checked': isActive, 'aria-pressed': undefined, tabIndex: isActive ? 0 : -1 } : {})}
+              {...(radio ? { role: 'radio', 'aria-checked': isActive, 'aria-pressed': undefined, tabIndex: opt.value === tabStop ? 0 : -1 } : {})}
             >
               {opt.icon}
             </IconButton>
@@ -111,7 +114,7 @@ export const SegmentedControl: React.FC<SegmentedControlProps> = ({
             icon={opt.icon}
             aria-label={accessibleName}
             onClick={() => onChange(opt.value)}
-            {...(radio ? { role: 'radio' as const, 'aria-checked': isActive, tabIndex: isActive ? 0 : -1 } : {})}
+            {...(radio ? { role: 'radio' as const, 'aria-checked': isActive, tabIndex: opt.value === tabStop ? 0 : -1 } : {})}
           >
             {opt.label}
             {showDirection && <span aria-hidden="true">{activeDirection === 'asc' ? '↑' : '↓'}</span>}

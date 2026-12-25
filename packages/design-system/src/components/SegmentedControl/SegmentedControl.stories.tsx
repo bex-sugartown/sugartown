@@ -110,6 +110,19 @@ export const ChipMobileDesktop: Story = {
   ),
 };
 
+/** No option matches the value: none is active, and Tab still reaches the first (#510). */
+export const NoneActive: Story = {
+  args: { 'aria-label': 'Range, none active', defaultValue: 'none', label1: '7d', label2: '28d' },
+  play: async ({ canvasElement }) => {
+    const [first, last] = within(canvasElement).getAllByRole('radio');
+    await expect(first).toHaveAttribute('tabindex', '0');
+    await expect(first).toHaveAttribute('aria-checked', 'false');
+    first.focus();
+    await userEvent.keyboard('{ArrowLeft}');
+    await expect(last).toHaveAttribute('aria-checked', 'true');
+  },
+};
+
 // #50 Phase 1: click selects, arrow keys move selection and wrap, roving tabindex follows it.
 /** Chip variant, three options: click selects, arrow keys move the selection and wrap, the tab stop follows it. */
 export const ChipThreeOptions: Story = {
@@ -284,7 +297,7 @@ export const ChipSortDirection: Story = {
 };
 
 // #353: the file's one Chromatic snapshot, one row per variant (ST-425).
-export const Snapshot = snapshotStory(meta, { Default, ChipMobileDesktop, ChipThreeOptions, IconGridList, IconThreeOptions, ChipSortDirection });
+export const Snapshot = snapshotStory(meta, { Default, ChipMobileDesktop, ChipThreeOptions, NoneActive, IconGridList, IconThreeOptions, ChipSortDirection });
 
 // ─── Contract ─────────────────────────────────────────────────────────────────
 

@@ -26,7 +26,7 @@ No page uses ErrorMessage on 2026-12-25. It is kept for a control placed outside
 
 ## States
 
-Draw it only while there is an error. It is announced when it appears: it has `role="alert"` with `aria-live="polite"`, the same as the error Field draws.
+Draw it only while there is an error. It is announced when it appears: it has `role="alert"`, the same as the error Field draws.
 
 ## Forbidden combinations
 

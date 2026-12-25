@@ -99,10 +99,11 @@
    Rendered when showFolio=true. Eyebrow + badge suppressed from header when active. */
 .cardFolio {
   flex-shrink: 0;
-  display: grid;
-  grid-template-columns: 1fr auto;
+  display: flex;
+  flex-wrap: wrap; /* a long status goes on its own line when there is no room beside the type (#510) */
   align-items: center;
-  gap: var(--st-space-3);
+  justify-content: space-between;
+  gap: var(--st-space-1) var(--st-space-3);
   padding: var(--st-space-1) var(--st-space-3);
   min-height: 2rem;
   background: var(--st-card-label-bg);
@@ -110,6 +111,7 @@
 }
 
 .folioLabel {
+  flex: 1 1 min-content; /* the type wraps in its own column before the status moves down */
   font-family: var(--st-font-family-mono);
   font-size: var(--st-font-size-xs);
   font-weight: 700;

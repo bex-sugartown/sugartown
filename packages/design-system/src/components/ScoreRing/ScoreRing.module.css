@@ -38,6 +38,7 @@
 .goodTrack { stroke: var(--st-cwv-good-track); }
 .warnTrack { stroke: var(--st-cwv-warn-track); }
 .poorTrack { stroke: var(--st-cwv-poor-track); }
+.noneTrack { stroke: var(--st-color-rule-accent); }
 
 /* Score overlay — absolutely centered inside ringWrap */
 .inner {
@@ -60,6 +61,11 @@
 .goodFg  { color: var(--st-cwv-good-fg); }
 .warnFg  { color: var(--st-cwv-warn-fg); }
 .poorFg  { color: var(--st-cwv-poor-fg); }
+.noneFg  { color: var(--st-color-text-muted); }
+
+.noData {
+  composes: visuallyHidden from '../../styles/type.module.css';
+}
 
 /* Label — sits below ringWrap as a flex sibling in .wrapper */
 .label {

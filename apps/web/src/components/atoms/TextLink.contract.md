@@ -45,7 +45,7 @@ The kind of link follows from `url`.
 
 | Combination | Enforced by |
 |---|---|
-| `openInNewTab` without `url` | unenforced: an `<a>` with no address is drawn, which the keyboard cannot reach |
+| `openInNewTab` without `url` | unenforced: ignored, the text alone is drawn |
 | An empty `label` | unenforced: the link has no name |
 
 ## Props

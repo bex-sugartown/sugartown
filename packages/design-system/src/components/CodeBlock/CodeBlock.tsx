@@ -5,6 +5,7 @@ import Prism from 'prismjs';
 import 'prismjs/components/prism-javascript';
 import 'prismjs/components/prism-typescript';
 import 'prismjs/components/prism-css';
+import 'prismjs/components/prism-scss'; // extends css, so it loads after it
 import 'prismjs/components/prism-markup'; // HTML
 import 'prismjs/components/prism-json';
 import 'prismjs/components/prism-bash';
@@ -41,6 +42,7 @@ const LANGUAGE_LABELS: Record<string, string> = {
   jsx: 'JSX',
   tsx: 'TSX',
   css: 'CSS',
+  scss: 'SCSS',
   html: 'HTML',
   markup: 'HTML',
   json: 'JSON',

@@ -26,11 +26,11 @@ Avatar is the round picture that stands for a person, or their initials when the
 | `lg` | 40px | Lists of people |
 | `xl` (default) | 88px | A person's profile page |
 
-With no `src`, the first and last initials of `name` are drawn; a one-word name gives one letter. `name` is always the accessible name.
+With no `src`, or one that does not load, the first and last initials of `name` are drawn; a one-word name gives one letter. `name` is always the accessible name.
 
 ## States
 
-None. An Avatar is not a control. A `src` that fails to load leaves a broken picture: the initials are drawn only when `src` is missing.
+None. An Avatar is not a control. A new `src` is tried again after one that failed (#510).
 
 ## Forbidden combinations
 
@@ -43,8 +43,8 @@ None. An Avatar is not a control. A `src` that fails to load leaves a broken pic
 <!-- generated:props -->
 | Prop | Type | Required | Default | Note |
 |---|---|---|---|---|
-| `src` | `string` | no |  | Image URL — if omitted, initials fallback renders |
-| `name` | `string` | yes |  | Name used to derive initials when src is absent |
+| `src` | `string` | no |  | Image URL. |
+| `name` | `string` | yes |  | The person's name: the accessible name, and the source of the initials. |
 | `size` | `AvatarSize` | no | `'xl'` | `lg` is 40px, for a list of people; `xl` is 88px, for a profile page. |
 <!-- /generated:props -->
 

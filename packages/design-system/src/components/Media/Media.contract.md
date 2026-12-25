@@ -44,6 +44,8 @@ These are the values Studio's `mediaOverlay` offers. The older names were remove
 
 ## States
 
+With a `caption`, the crop and the treatment stop at the image and the caption sits below it (#510).
+
 An image with a treatment zooms in slowly on hover; `hoverScale={false}` stops it, and so does a reader's reduced-motion setting. A `greyscale` image returns to full colour on hover. Media is not a control. It draws nothing without a `src`. The image loads only when it is near the screen.
 
 ## Forbidden combinations
@@ -54,8 +56,6 @@ An image with a treatment zooms in slowly on hover; `hoverScale={false}` stops i
 | `overlayColor` or `overlayOpacity` with any type but `color` | unenforced: ignored |
 | `blendMode` with any type but `color` | unenforced: ignored |
 | `sizes` without `provenance` | unenforced: ignored |
-| `caption` with `aspectRatio` | unenforced: the caption is cut off (#510) |
-| `caption` with a duotone, `dark-scrim` or `color` treatment | unenforced: the treatment covers the caption (#510) |
 
 ## Props
 

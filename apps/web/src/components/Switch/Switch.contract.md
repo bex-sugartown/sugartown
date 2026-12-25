@@ -35,12 +35,12 @@ No page uses Switch on 2026-12-25. It is kept because it is the only control for
 |---|---|
 | Off | Outlined track, square knob on the left |
 | On | Track filled in the focus colour, white knob on the right |
-| Focus | A pale ring around the track, not the site's focus ring (#510) |
-| Disabled | The track at half opacity with the "not allowed" pointer; the label does not change (#510) |
+| Focus | Focus ring |
+| Disabled | The track at half opacity, a muted label, and the "not allowed" pointer over the row |
 
 It is a checkbox with `role="switch"`, so a screen reader says on or off. Space turns it.
 
-In forced colours (Windows high contrast) the knob and the fill are not drawn, so on and off look the same. Seen in Chromium on 2026-12-25 (#510).
+In forced colours (Windows high contrast) the knob and the fill take system colours, so on and off still differ (#510).
 
 ## Forbidden combinations
 

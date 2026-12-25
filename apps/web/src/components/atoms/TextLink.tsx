@@ -22,6 +22,10 @@ export interface TextLinkProps {
  * Named TextLink so it is not confused with the design system's Link or React Router's (#511).
  */
 export default function TextLink({ label, url, openInNewTab, className = '' }: TextLinkProps) {
+  if (!url) {
+    return <span className={`${styles.link} ${className}`}>{label}</span>
+  }
+
   if (isExternalUrl(url) || openInNewTab) {
     return (
       <a
@@ -33,10 +37,6 @@ export default function TextLink({ label, url, openInNewTab, className = '' }: T
         {label}
       </a>
     )
-  }
-
-  if (!url) {
-    return <span className={`${styles.link} ${className}`}>{label}</span>
   }
 
   return (

@@ -272,3 +272,13 @@
     outline-offset: var(--st-focus-ring-offset);
   }
 }
+
+/* A static chip with an aria-label (#510): the name as hidden text, and what is seen kept out of it.
+   `contents` leaves the dot, icon and text as the chip's own flex items. */
+.accessibleName {
+  composes: visuallyHidden from '../../styles/type.module.css';
+}
+
+.visibleContent {
+  display: contents;
+}

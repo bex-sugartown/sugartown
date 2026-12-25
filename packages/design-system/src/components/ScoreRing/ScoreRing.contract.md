@@ -18,7 +18,7 @@ ScoreRing is the dial that shows a score out of 100 and rates it good, fair or p
 - A measure that is not out of 100, or has no good and poor: use Meter.
 - The parts of a total: use Meter with `segments`.
 - A count or an amount: use StatTile.
-- A score that was not measured. A missing score is not a zero: say that there is no data.
+- A zero in place of a score that was not measured: pass `null`.
 
 ## Variants
 
@@ -29,12 +29,13 @@ The rating follows from `score`.
 | `good` | 90 and above | Green |
 | `warn` | 50 to 89 | Amber |
 | `poor` | Below 50 | Maroon, or pink in the dark theme |
+| None | `null`, not measured | An empty grey ring with a dash |
 
 A score is rounded, and held between 0 and 100. `size` sets the ring's width and height; the number and the label keep their type size. No production caller passes `size` on 2026-12-25; it is kept so a ring can fit a narrower column (#511).
 
 ## States
 
-The ring fills and the number counts up the first time it is on screen. A changed score counts up again from 0. Until the ring is on screen its number is 0, for screen readers too. With reduced motion set, both are drawn at once. A ScoreRing is not a control: a screen reader hears the number and then the label, and not the rating.
+The ring fills and the number counts up the first time it is on screen. A changed score counts up again from 0. Until the ring is on screen its number is 0, for screen readers too. With reduced motion set, both are drawn at once. A ScoreRing is not a control: a screen reader hears the number and then the label, and not the rating. With no score it hears "no data" and the label (#510).
 
 ## Forbidden combinations
 
@@ -47,7 +48,7 @@ The ring fills and the number counts up the first time it is on screen. A change
 <!-- generated:props -->
 | Prop | Type | Required | Default | Note |
 |---|---|---|---|---|
-| `score` | `number` | yes |  | 0–100 Lighthouse score |
+| `score` | `number \| null` | yes |  | 0–100 Lighthouse score. |
 | `label` | `string` | no |  | Metric label rendered below the score (e.g. "Performance") |
 | `size` | `number` | no | `96` | Width and height of the ring in px. |
 <!-- /generated:props -->
@@ -55,7 +56,7 @@ The ring fills and the number counts up the first time it is on screen. A change
 ## Call sites
 
 <!-- generated:calls -->
-7 render sites in 2 files, counted by `pnpm ds:usage ScoreRing`.
+8 render sites in 2 files, counted by `pnpm ds:usage ScoreRing`.
 <!-- /generated:calls -->
 
 ## Sources

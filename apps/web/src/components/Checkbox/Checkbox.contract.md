@@ -34,8 +34,8 @@ No page uses Checkbox on 2026-12-25. It is kept because it is the only box for a
 |---|---|
 | Not ticked | Outlined square |
 | Ticked | Pink square with a white tick |
-| Focus | A pale ring around the box, not the site's focus ring (#510) |
-| Disabled | The box at half opacity with the "not allowed" pointer; the label does not change (#510) |
+| Focus | Focus ring |
+| Disabled | The box at half opacity, a muted label, and the "not allowed" pointer over the row |
 
 There is no error look. The box is 16px square.
 

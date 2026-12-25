@@ -24,6 +24,7 @@ const meta: Meta<typeof Accordion> = {
     multi:         { control: 'boolean', description: 'Allow multiple panels open simultaneously' },
     numbered:      { control: 'boolean', description: 'Q.NN prefix column + Cormorant text' },
     numberPrefix:  { control: 'text',    description: 'Prefix character, e.g. Q → Q.01' },
+    headingLevel:  { control: 'inline-radio', options: [2, 3, 4, 5, 6], description: 'Level of the heading around each question' },
     defaultOpen:   { table: { disable: true } },
     items:         { table: { disable: true } },
   },
@@ -130,7 +131,13 @@ export const EmptyItems: Story = {
  *  play function reaches by clicking (#353: snapshotStory does not run play). */
 export const Expanded: Story = {
   name: 'Expanded',
-  args: { items: CS_QUESTIONS, defaultOpen: ['q2'] },
+  args: { items: CS_QUESTIONS, defaultOpen: ['q2', 'q3'] },
+  // #510: single mode opens the first id only, and each question is a heading.
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getAllByRole('button', { expanded: true })).toHaveLength(1);
+    await expect(canvas.getAllByRole('heading', { level: 3 })).toHaveLength(3);
+  },
 };
 
 // #353: the file's one Chromatic snapshot, built from the stories above.

@@ -33,7 +33,7 @@ export default function AlphaFilter({ activeLetters, filterLetter, onSelect }) {
 
         if (!isActive) {
           return (
-            <IndexCell key={letter} state="inactive" as="span" aria-hidden="true">
+            <IndexCell key={letter} state="inactive" as="span" aria-hidden>
               {letter}
             </IndexCell>
           )

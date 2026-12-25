@@ -28,7 +28,7 @@ CodeBlock is the dark panel that shows source code or plain-text output with its
 | Highlighted | `language` | Coloured by Prism, with the language named above the code |
 | With a file name | `filename` | The name above the code |
 
-Prism has rules loaded for JavaScript, TypeScript, JSX, TSX, CSS, HTML, JSON, Bash, Python, Markdown, YAML and SQL, and for their short names such as `js`, `ts`, `py`, `sh`, `md` and `yml`. Any other `language` is named above the code and drawn without colours. Long lines wrap.
+Prism has rules loaded for JavaScript, TypeScript, JSX, TSX, CSS, SCSS, HTML, JSON, Bash, Python, Markdown, YAML and SQL, and for their short names such as `js`, `ts`, `py`, `sh`, `md` and `yml`. Any other `language` is named above the code and drawn without colours. Long lines wrap.
 
 ## States
 

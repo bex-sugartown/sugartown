@@ -28,6 +28,7 @@ const meta: Meta<typeof CodeBlock> = {
         'javascript',
         'typescript',
         'css',
+        'scss',
         'html',
         'json',
         'bash',

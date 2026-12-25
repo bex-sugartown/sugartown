@@ -43,8 +43,8 @@
 }
 
 .checkbox:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--st-color-focus) 30%, transparent);
-  outline-offset: 2px;
+  outline: var(--st-focus-ring);
+  outline-offset: var(--st-focus-ring-offset);
 }
 
 .checkbox:disabled {
@@ -57,4 +57,13 @@
   font-size: var(--st-font-size-sm);
   color: var(--st-color-text-default);
   user-select: none;
+}
+
+/* Disabled (#510): the whole row says so, not the control alone */
+.row:has(:disabled) {
+  cursor: not-allowed;
+}
+
+.checkbox:disabled + .label {
+  color: var(--st-color-text-muted);
 }
