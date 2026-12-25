@@ -29,7 +29,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - #432: a PRD for the design-system backbone (contract per component, change protocol, story set, brief) with rollout order and five open decisions, from the 2026-12-21 post-mortem. (docs/briefs/design-system/ds-backbone-prd.md; Phase 0 claims checked against the MCP tool source and the registry.)
 
 #### Changed
-- #510: 24 small component faults are fixed, among them a platform side menu that stays in view, a grey ring where a score is missing, details-panel labels that wrap, and tighter header rows in compact tables. (68 page views compared before and after, 50 differ, all expected; story tests: 994 passed)
+- #510: 27 small component faults are fixed, among them a platform side menu that stays in view, a grey ring where a score is missing, details-panel labels that wrap, and tighter header rows in compact tables. (68 page views compared before and after, 50 differ, all expected; story tests: 994 passed)
 - #511: settings that no page and no content used are gone from 18 design-system components, and the group filters on `/platform/cms` are now the same chips as the site's other filters. (56 page views compared before and after: no other change to a public page's look)
 - #392: the line above the first question in an accordion shows in the dark theme. (`/ai-ethics`: 1.03:1 against the page before, 3.15:1 after; light unchanged)
 - #500: pressing a large card or number tile shades all of it instead of leaving a pale rectangle in the middle, and its text stays readable. (home, `/articles` and `/platform/governance`, light and dark: lowest text contrast 3.70 before, 4.72 after)
