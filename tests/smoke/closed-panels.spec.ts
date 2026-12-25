@@ -66,4 +66,10 @@ test('a side-menu link to another platform page does not reload the site', async
   await page.getByRole('navigation', { name: 'Platform' }).getByRole('link', { name: 'Build pipeline' }).click()
   await expect(page).toHaveURL(/\/platform\/monorepo#build-pipeline$/)
   expect(await page.evaluate(() => (window as any).__sameDocument)).toBe(true)
+
+  // The registry page has none of the watched sections, so the menu must not keep the last one marked.
+  const menu = page.getByRole('navigation', { name: 'Platform' })
+  await expect(menu.locator('[aria-current="location"]')).toHaveCount(1)
+  await menu.getByRole('link', { name: 'Component registry' }).click()
+  await expect(menu.locator('[aria-current="location"]')).toHaveText('Component registry')
 })
