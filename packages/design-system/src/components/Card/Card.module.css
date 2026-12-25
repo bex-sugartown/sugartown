@@ -130,7 +130,7 @@
   }
 }
 
-/* ── Ledger Tradition layout overrides (folio slot active) ──────────────────── */
+/* ── Athenaeum Tradition layout overrides (folio slot active) ──────────────────── */
 /* Scoped via :has(.cardFolio) — activates when showFolio=true.
    Section hairlines replace the dashed footer divider.
    Footer gains canvas bg. */

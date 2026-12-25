@@ -26,7 +26,7 @@ There is no `Legacy/` category. Delete a deprecated component or file it under i
 
 ## Story pages: what each one shows
 
-**A story page shows one variant of a component, or one state of it. It never shows an implementation.** An implementation is a place the component is used: the project chips on MetadataCard, the category filter on `/glossary`. Those are shown by the consuming component's own stories. (ST-424: Chip's entries followed the file's history and mixed variants, modifiers and a project-chip row.)
+**A story page shows one variant of a component, or one state of it. It never shows an implementation.** An implementation is a place the component is used: the project chips on Ledger, the category filter on `/glossary`. Those are shown by the consuming component's own stories. (ST-424: Chip's entries followed the file's history and mixed variants, modifiers and a project-chip row.)
 
 **The sidebar entries under a component are, in this order:**
 

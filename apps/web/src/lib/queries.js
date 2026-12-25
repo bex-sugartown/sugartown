@@ -96,7 +96,7 @@ const PROJECT_FRAGMENT = `
 
 /**
  * GLOSSARY_TERM_FRAGMENT
- * Compact projection for glossary term references in popovers and MetadataCard chips.
+ * Compact projection for glossary term references in popovers and Ledger chips.
  * Usage: relatedTerms[]->{${GLOSSARY_TERM_FRAGMENT}}
  */
 const GLOSSARY_TERM_FRAGMENT = `
@@ -109,7 +109,7 @@ const GLOSSARY_TERM_FRAGMENT = `
 
 /**
  * INLINE_TERMS_PROJECTION
- * Every glossary term linked inline anywhere in a document's sections, for the MetadataCard
+ * Every glossary term linked inline anywhere in a document's sections, for the Ledger
  * TERMS chips. Reads each place a section holds Portable Text: `content` (text sections),
  * `body` (callouts) and `items[].content` (accordions). A chip is derived from a link, never
  * maintained by hand. Add a path here when a new section type carries rich text.
@@ -688,7 +688,7 @@ export const articleBySlugQuery = `
 
 // ---- RELEASE NOTES (#147) ----
 // `releasedAt` is the canonical date. It is aliased to `publishedAt` so the shared
-// components (MetadataCard, JSON-LD, archive sort and filters) read it unchanged.
+// components (Ledger, JSON-LD, archive sort and filters) read it unchanged.
 
 export const releaseNoteBySlugQuery = `
   *[_type == "releaseNote" && slug.current == $slug][0] {

@@ -9,8 +9,8 @@ One row per box, arrow, badge, and label that asserts something about the system
 | Diagram element | Evidence (file / mechanism) | Class |
 |---|---|---|
 | article/node/caseStudy → categories, tags, tools, projects (solid, displayed) | `apps/web/src/lib/queries.js` `allArticlesQuery`/`articleBySlugQuery` (+ node/caseStudy equivalents) dereference all four; `TaxonomyChips` component renders them — verified directly | measured |
-| article/node/caseStudy → glossaryTerm via relatedTerms (solid) | `articleBySlugQuery` etc. dereference `relatedTerms[]->`; `GlossaryTermPage`/`MetadataCard` render merged with inline PT terms — verified directly | measured |
-| article/node/caseStudy → person via authors (solid) | queried + rendered in MetadataCard byline — verified directly | measured |
+| article/node/caseStudy → glossaryTerm via relatedTerms (solid) | `articleBySlugQuery` etc. dereference `relatedTerms[]->`; `GlossaryTermPage`/`Ledger` render merged with inline PT terms — verified directly | measured |
+| article/node/caseStudy → person via authors (solid) | queried + rendered in Ledger byline — verified directly | measured |
 | page → tools, authors (solid, displayed) | `pageBySlugQuery` (`apps/web/src/lib/queries.js:691` block) projects `authors[]->` and `tools[]->` — read the full query block directly | measured |
 | page → category, tag (dashed, "gap #3") | Same `pageBySlugQuery` block does **not** project `categories`/`tags` — confirmed by reading the full query body, not just grepping nearby lines | measured |
 | page → glossaryTerm (dashed, "gap #2") | `page.related[]`/`page.relatedTerms[]` schema fields exist (`apps/studio/schemas/documents/page.ts`) but are absent from `pageBySlugQuery`; the schema file's own comment names this a known SUG-210 gap | measured |

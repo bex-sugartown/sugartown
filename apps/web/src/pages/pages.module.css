@@ -96,7 +96,7 @@
     gap: 0 var(--st-space-sidebar-gap);
   }
 
-  /* MetadataCard (first aside), page eyebrow, full-span nodes span both columns */
+  /* Ledger (first aside), page eyebrow, full-span nodes span both columns */
   .detailPage[data-has-margin] > aside:first-child,
   .detailPage[data-has-margin] > .pageEyebrow,
   .detailPageFullSpan {
@@ -122,7 +122,7 @@
   }
 }
 
-/* MetadataCard sits outside .detailContext (not covered by flex gap).
+/* Ledger sits outside .detailContext (not covered by flex gap).
    Needs its own bottom margin to separate from the first section. */
 .detailPage > aside:first-child,
 .entityDetailPage > aside:first-of-type {
@@ -138,7 +138,7 @@
   margin-bottom: var(--st-space-section-break-detail);
 }
 
-/* Page-type eyebrow strip — replaces MetadataCard on /:slug root pages.
+/* Page-type eyebrow strip — replaces Ledger on /:slug root pages.
    Mono caps, muted, thin rule above the first section. */
 .pageEyebrow {
   display: flex;

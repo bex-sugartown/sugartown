@@ -26,7 +26,7 @@ The cost of a rename is proportional to how many files reference the token. Rena
 
 ## `--st-card-*` token register
 
-These tokens belong to the Card family of structured surfaces and are available to all components that share the Ledger Tradition aesthetic (Card, MetadataCard, FilterBar, etc.).
+These tokens belong to the Card family of structured surfaces and are available to all components that share the Athenaeum Tradition aesthetic (Card, Ledger, FilterBar, etc.).
 
 | Token | Concept | Dark-pink-moon resolved value |
 |-------|---------|-------------------------------|

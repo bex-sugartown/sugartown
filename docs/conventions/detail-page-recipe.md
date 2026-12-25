@@ -32,7 +32,7 @@ a new class for any row in this table, stop — the row already names the answer
 | Content document card | `<ContentCard item={doc} docType={doc._type} />` | app components |
 | Taxonomy / related-term chips | `<Chip variant="tag" href={getCanonicalPath(...)} />` | DS |
 | Status chip | `<Chip variant="status" status={...} />` (NOT `tone=` — not a prop) | DS |
-| Metadata table | `<MetadataCard />` — canonical, never re-implement | app components |
+| Metadata table | `<Ledger />` — canonical, never re-implement | app components |
 | Empty state | `pageStyles.archiveEmpty` | `pages.module.css` |
 | Page-band header (archive/taxonomy) | `<PageHeader />` | DS pattern |
 
@@ -61,7 +61,7 @@ grids, chips. Structural divergence without justification is drift.
 logo/avatar folio pages: `ToolDetailPage`, `GlossaryTermPage`, `SeriesPage`,
 `TaxonomyDetailPage`. There is a second, distinct family this recipe was never
 scoped to: the **`.detailPage` prose-content** family — `CaseStudyPage`,
-`ArticlePage`, `NodePage`, `RootPage` — which share `PageSidebar`, `MetadataCard`,
+`ArticlePage`, `NodePage`, `RootPage` — which share `PageSidebar`, `Ledger`,
 `extractLeadHero` (`lib/heroUtils.js`), and the `--sidebar-row` grid.
 
 **Close-out rule:** compare a new page against a sibling *from its own family*.

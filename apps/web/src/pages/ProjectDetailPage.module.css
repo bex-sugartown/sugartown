@@ -3,8 +3,8 @@
  * Layout styles for /projects/:slug dedicated project detail pages.
  * Uses --st-* tokens only. No hardcoded hex colors.
  *
- * Structured metadata is rendered by MetadataCard (MetaCard) — all card
- * field/chip styles live in MetadataCard.module.css.
+ * Structured metadata is rendered by Ledger — all card
+ * field/chip styles live in Ledger.module.css.
  *
  * The accent bar uses --project-accent, set inline from colorHex
  * (with var(--st-color-brand-primary) as CSS fallback).
@@ -30,7 +30,7 @@
 }
 
 /* ── Description ─────────────────────────────────────────────────── */
-/* Editorial copy — sits between the h1 and the MetaCard */
+/* Editorial copy — sits between the h1 and the Ledger */
 .projectDescription {
   font-size: 1rem;
   color: var(--st-color-text-muted);

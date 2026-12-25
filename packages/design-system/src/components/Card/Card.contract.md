@@ -16,7 +16,7 @@ Card is the frame for a content surface that summarises one item: a title, an op
 ## Not for
 
 - A label or a count: use Chip.
-- The metadata panel on a detail page: `apps/web/src/components/MetadataCard.jsx` does that job and does not render Card.
+- The metadata panel on a detail page: `apps/web/src/components/Ledger.tsx` does that job and does not render Card.
 - A number with a label: use StatTile.
 - Several links standing for the card: the card has one link, the whole-card `href`. Other links belong in a slot.
 
@@ -78,4 +78,4 @@ Slots: `media` (one image, cropped to 16:9 by the frame), `badge` (a Chip badge)
 
 - Component notes: `packages/design-system/src/components/Card/README.md`.
 - Why the API was cut from 31 props to 12: #472, and `docs/reviews/2026-12-23-card-family-audit.md`.
-- Open work touching cards: #69 (MetadataCard density) and #40 (card image from hero). Neither changes a prop on this contract today; if one does, update this file in the same change.
+- Open work touching cards: #69 (Ledger density) and #40 (card image from hero). Neither changes a prop on this contract today; if one does, update this file in the same change.

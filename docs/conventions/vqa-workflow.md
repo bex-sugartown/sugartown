@@ -52,7 +52,7 @@ Unverified (#156), and the gate cannot clear until the main session renders thos
 
 Examples:
 
-> use the design-reviewer subagent to review the MetadataCard component
+> use the design-reviewer subagent to review the Ledger component
 > use the design-reviewer subagent to review ProjectDetailPage
 
 ### What it reads

@@ -56,11 +56,6 @@
       "reason": "predates #434; clear when the file is next edited"
     },
     {
-      "file": "apps/web/src/components/MetadataCard.stories.tsx",
-      "rule": "default-missing",
-      "reason": "predates #434; clear when the file is next edited"
-    },
-    {
       "file": "apps/web/src/components/PageSections.stories.tsx",
       "rule": "default-missing",
       "reason": "predates #434; clear when the file is next edited"

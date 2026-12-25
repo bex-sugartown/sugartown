@@ -238,7 +238,7 @@ export default function GlossaryTermPage() {
 
             {/* ── Metadata ledger ───────────────────────────────────── */}
             {metadataItems.length > 0 && (
-              <DescriptionList items={metadataItems} columns={2} ledger />
+              <DescriptionList items={metadataItems} columns={2} ruled />
             )}
 
             {/* ── Sequential nav (alphabetical) ─────────────────────── */}

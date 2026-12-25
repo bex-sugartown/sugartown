@@ -77,7 +77,7 @@ reuse audit). New class names must be semantic and pass `pnpm validate:css-names
 
 | Component / behaviour | Storybook path | Notes |
 |---|---|---|
-| `[e.g. DescriptionList ledger, 2-col]` | `Components/DescriptionList/Ledger` | |
+| `[e.g. DescriptionList ruled, 2-col]` | `Components/DescriptionList/Ruled` | |
 | `[e.g. Chip status dot, Evergreen]` | `Components/Chip/StatusEvergreen` | |
 
 ---

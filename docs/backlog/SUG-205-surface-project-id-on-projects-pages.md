@@ -20,20 +20,20 @@ A comment on `projectBySlugQuery` (line ~1447) states `projectId` is "retained a
 
 This surfaced during an alignment-audit session comparing `docs/briefs/` PRDs against the live `project` taxonomy — several PRDs cross-reference a project by its `PROJ-XXX` ID (e.g. `PROJ-005-monorepo-prd.md` → PROJ-005), but a reader following that reference to the live site has no way to confirm which project is which by ID.
 
-A pre-existing visual precedent exists: `docs/drafts/` mock files (`SUG-78-ledger-tradition-mock.html`, `pink-moon-mock-B-sharp-paper.html`, `SUG-96-tile-primitive.html`) show a "call number" pattern (e.g. `PROJ-001` or `PROJ-001 · Sugartown CMS`) as part of the site's established Ledger Tradition visual language. This epic applies that existing pattern to a surface missing it — it is not inventing a new visual format from scratch, but Phase 0 still applies (see below) because the exact placement/treatment on these two specific page templates hasn't been mocked or approved.
+A pre-existing visual precedent exists: `docs/drafts/` mock files (`SUG-78-ledger-tradition-mock.html`, `pink-moon-mock-B-sharp-paper.html`, `SUG-96-tile-primitive.html`) show a "call number" pattern (e.g. `PROJ-001` or `PROJ-001 · Sugartown CMS`) as part of the site's established Athenaeum Tradition visual language. This epic applies that existing pattern to a surface missing it — it is not inventing a new visual format from scratch, but Phase 0 still applies (see below) because the exact placement/treatment on these two specific page templates hasn't been mocked or approved.
 
 ## Objective
 
-After this epic, `/projects` (archive) and `/projects/:slug` (detail) both visibly render each project's `PROJ-XXX` ID as a distinct label, in the Ledger Tradition call-number style already used elsewhere on the site. The stale/inaccurate code comment on `projectBySlugQuery` is corrected to match what the code actually does post-epic. No schema changes — `projectId` already exists and is already projected; this is render-layer only (React components + possibly a small CSS class per the reuse audit below).
+After this epic, `/projects` (archive) and `/projects/:slug` (detail) both visibly render each project's `PROJ-XXX` ID as a distinct label, in the Athenaeum Tradition call-number style already used elsewhere on the site. The stale/inaccurate code comment on `projectBySlugQuery` is corrected to match what the code actually does post-epic. No schema changes — `projectId` already exists and is already projected; this is render-layer only (React components + possibly a small CSS class per the reuse audit below).
 
 ## Rescope, 2026-12-13
 
-The detail half appears done: `ProjectDetailPage.jsx:72` passes `projectId` to `MetadataCard`, which renders it as `.callNumber` (`MetadataCard.jsx:141` and `:225`). This was read from code, not seen rendered; Phase 1 confirms it in the browser. That also makes the `projectBySlugQuery` comment (`queries.js:1438`) true, so the docs item is dropped. `/projects` is `TaxonomyArchivePage` (`App.jsx:155`), which does not read `projectId`.
+The detail half appears done: `ProjectDetailPage.jsx:72` passes `projectId` to `Ledger`, which renders it as the Project field. This was read from code, not seen rendered; Phase 1 confirms it in the browser. That also makes the `projectBySlugQuery` comment (`queries.js:1438`) true, so the docs item is dropped. `/projects` is `TaxonomyArchivePage` (`App.jsx:155`), which does not read `projectId`.
 
 ## Scope
 
 - [ ] Confirm in the browser that `/projects/mini-repo` shows `PROJ-005` as the call number. If it does not, the detail item returns to Scope — layer: QA
-- [ ] Phase 0 mock: call-number placement on the `/projects` archive row, reusing the `.callNumber` treatment `MetadataCard` already uses — layer: design
+- [ ] Phase 0 mock: call-number placement on the `/projects` archive row, reusing the `.callNumber` treatment `Ledger` already uses — layer: design
 - [ ] Frontend: render `projectId` on each `/projects` archive row, per the approved mock (`TaxonomyArchivePage.jsx`) — layer: frontend
 
 ## Phases
@@ -59,7 +59,7 @@ Applicable — this touches a shared list-row component and/or the taxonomy deta
 
 - **No schema changes.** `projectId` already exists, is required, and is already projected in both relevant GROQ queries. This epic is render-layer only.
 - **Activation audit — confirm the exact render surfaces:** read `apps/web/src/pages/TaxonomyArchivePage.jsx` and `apps/web/src/pages/TaxonomyDetailPage.jsx` in full (not just the `projectId` grep hits above) before writing any JSX, to find the exact row/card component that needs the new label and confirm it's project-only (must not render for tags/categories/tools/people, which have no `projectId`).
-- **CSS reuse audit required before any new class:** per `CLAUDE.md` §CSS class pre-implementation reuse audit, check `pages.module.css` for an existing label/badge/eyebrow class (e.g. `detailEyebrow`) before adding anything new. The Ledger Tradition call-number pattern already exists somewhere in production CSS if it's used elsewhere on shipped entity detail pages (e.g. `MetadataCard`) — check there first.
+- **CSS reuse audit required before any new class:** per `CLAUDE.md` §CSS class pre-implementation reuse audit, check `pages.module.css` for an existing label/badge/eyebrow class (e.g. `detailEyebrow`) before adding anything new. The Athenaeum Tradition call-number pattern already exists somewhere in production CSS if it's used elsewhere on shipped entity detail pages (e.g. `Ledger`) — check there first.
 - **Phase 0 hard stop applies.** This is a new visual detail on an existing page template (`CLAUDE.md` §Phase 0 hard-stop: "Phase 0 applies to new blocks on existing pages... The test is: does this block have a visual format that hasn't been reviewed?"). No JSX/CSS until the mock exists and is approved, even though the visual pattern itself is a reuse of an established convention — the specific placement on these two templates hasn't been.
 - **Fix the stale comment**, don't just leave it — a comment that describes intended-but-unimplemented behavior is worse than no comment, since it misleads the next person who greps for "is this displayed anywhere."
 

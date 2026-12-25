@@ -101,7 +101,7 @@ export const Default = {
     },
     showDescriptionList: {
       name: 'Show DescriptionList',
-      description: 'Passes a 2-col ledger DescriptionList into the slot below the identity block — representative of entity detail page usage.',
+      description: 'Passes a 2-column ruled DescriptionList into the slot below the identity block — representative of entity detail page usage.',
       control: { type: 'boolean' },
     },
   },
@@ -128,7 +128,7 @@ export const Default = {
 
     const descriptionList = showDescriptionList ? (
       <DescriptionList
-        ledger
+        ruled
         columns={2}
         items={[
           { label: 'Role', value: 'Design Engineer' },
@@ -404,7 +404,7 @@ function PageHeaderGuidelinesPage() {
 
         <h3 style={s.h3}>metadataCard slot</h3>
         <p style={s.prose}>
-          Pass any structured content node — entity detail pages use a <code style={s.code}>{'<DescriptionList ledger />'}</code>.
+          Pass any structured content node — entity detail pages use a <code style={s.code}>{'<DescriptionList ruled />'}</code>.
           The slot renders it below the identity block with <code style={s.code}>margin-top: var(--st-space-5)</code>.
           Do not wrap the node in any additional container — the slot div provides the only spacing.
         </p>
@@ -539,7 +539,7 @@ function PageHeaderGuidelinesPage() {
           />
           <RelatedCard
             name="DescriptionList"
-            why="Canonical structured content for the metadataCard slot on entity detail pages — ledger variant in 2-col layout."
+            why="Canonical structured content for the metadataCard slot on entity detail pages — ruled, in two columns."
             when="Person, tool, and project detail pages that show structured metadata below the identity block."
           />
           <RelatedCard

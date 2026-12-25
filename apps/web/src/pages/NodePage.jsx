@@ -15,7 +15,7 @@ import { seoShareImageUrl } from '../lib/shareImageUrl'
 import { extractLeadHero } from '../lib/heroUtils'
 import { CitationNote, CitationZone } from '../design-system'
 import SeoHead from '../components/SeoHead'
-import MetadataCard from '../components/MetadataCard'
+import Ledger from '../components/Ledger'
 import ContentNav from '../components/ContentNav'
 import PageSections from '../components/PageSections'
 import DraftBadge from '../components/DraftBadge'
@@ -52,7 +52,7 @@ export default function NodePage() {
       {leadHero && <PageSections sections={[leadHero]} docMeta={{ docType: 'node', date: node.publishedAt, updatedAt: node.updatedAt, status: node.status, readingTime: node.readingTime }} />}
       <div className={styles.detailPage} data-has-margin={showMargin || undefined}>
 
-        <MetadataCard
+        <Ledger
           authors={node.authors}
           contentType="Node"
           contentTypeHref={getArchivePath('node')}

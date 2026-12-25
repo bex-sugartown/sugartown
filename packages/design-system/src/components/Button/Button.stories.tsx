@@ -26,7 +26,7 @@ const meta: Meta<typeof Button> = {
     docs: {
       description: {
         component:
-          'Three-variant button (Pink Moon · Ledger Tradition — SUG-174). ' +
+          'Three-variant button (Pink Moon · Athenaeum Tradition — SUG-174). ' +
           'Primary (pink fill), Secondary (lime fill), Tertiary (ghost: signal colour default, grey hover). ' +
           'Supports `iconBefore` and `iconAfter` for start/end icon slots, `size` (sm / md / lg), and `disabled`. ' +
           'Ghost tertiary: brand pink in light theme, lime in dark theme — via token cascade.',
