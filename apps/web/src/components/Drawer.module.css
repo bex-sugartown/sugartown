@@ -79,13 +79,6 @@
   outline-offset: var(--st-focus-ring-offset);
 }
 
-/* ── Shared divider ──────────────────────────────────────────────────────────── */
-.divider {
-  border: none;
-  border-top: 1px solid var(--st-color-border-subtle);
-  margin: 0;
-}
-
 /* ── Nav list ────────────────────────────────────────────────────────────────── */
 .navList {
   flex: 1;
