@@ -25,10 +25,10 @@ SidebarNav is the short vertical list of links that marks where the reader is no
 
 | Form | Set by | Result |
 |---|---|---|
-| Plain (default) | `collapsible` not set | Always open, in a `<nav>` |
-| Collapsible | `collapsible` | The list opens and closes under its label; no production caller uses it on 2026-12-25 |
+| Region (default) | `label` or `ariaLabel` | The list in its own named `<nav>` |
+| Nested | `nested` | The list only, for a caller that draws its own named `<nav>` around several lists |
 
-An item with `level: 3` is indented. An item with `external` opens in a new tab and shows an arrow.
+A link to another page changes the page without reloading the site. An item with `level: 3` is indented. An item with `external` opens in a new tab and shows an arrow.
 
 Without `activeId`, the list marks the last section whose top has passed a quarter of the way down the window. `activeId={null}` marks nothing. `scrollspyOptions` does not move that line: `rootMargin` changes when the list checks again, and `resetKey` restarts it. No production caller passes it.
 
@@ -45,10 +45,9 @@ Without `activeId`, the list marks the last section whose top has passed a quart
 
 | Combination | Enforced by |
 |---|---|
-| Neither `label` nor `ariaLabel` | unenforced: the navigation region has no name (#509) |
-| `collapsible` without `label` | unenforced: the toggle has no text |
-| `collapsible` with `ariaLabel` | unenforced: ignored, because a collapsible list has no `<nav>` |
-| `defaultOpen` without `collapsible` | unenforced: ignored |
+| None of `label`, `ariaLabel` and `nested` | TypeScript in stories; a `.jsx` caller is unenforced, and its region has no name |
+| `nested` with `label` or `ariaLabel` | TypeScript in stories; a `.jsx` caller is unenforced, and the name is ignored |
+| `nested` outside a named `<nav>` | unenforced: the list is in no navigation region |
 | An `external` item as the current one | unenforced: an external link is never marked |
 
 ## Props
@@ -57,18 +56,17 @@ Without `activeId`, the list marks the last section whose top has passed a quart
 | Prop | Type | Required | Default | Note |
 |---|---|---|---|---|
 | `items` | `SidebarNavItem[]` | no | `[]` | The links, in order. |
-| `label` | `string` | no |  | Heading above the list. |
 | `activeId` | `string \| null` | no |  | The current item, when the caller decides it. |
 | `scrollspyOptions` | `{ rootMargin?: string; resetKey?: string; }` | no |  | Passed to `useScrollspy`. |
-| `collapsible` | `boolean` | no | `false` | Puts the list in a `<details>` element, with the label as its summary. |
-| `defaultOpen` | `boolean` | no | `true` | Whether a collapsible list starts open. |
+| `label` | `string` | no |  | Heading above the list. |
 | `ariaLabel` | `string` | no |  | Accessible name of the `<nav>`. |
+| `nested` | `false \| true` | no | `false` | The list sits inside the caller's own named `<nav>`, so it draws none. |
 <!-- /generated:props -->
 
 ## Call sites
 
 <!-- generated:calls -->
-2 render sites in 2 files, counted by `pnpm ds:usage SidebarNav`.
+3 render sites in 3 files, counted by `pnpm ds:usage SidebarNav`.
 <!-- /generated:calls -->
 
 ## Sources
@@ -76,3 +74,4 @@ Without `activeId`, the list marks the last section whose top has passed a quart
 
 - `apps/web/src/lib/useScrollspy.js`.
 - Moved to Components and split from Sidebar: #484.
+- `nested` added, the collapsible form removed: #509.

@@ -47,6 +47,7 @@ const meta: Meta<typeof IndexCell> = {
     // Pass-through props — kept out of the Controls table to keep the API focused.
     onClick: { table: { disable: true } },
     'aria-pressed': { table: { disable: true } },
+    'aria-current': { table: { disable: true } },
     'aria-label': { table: { disable: true } },
     className: { table: { disable: true } },
   },

@@ -17,6 +17,8 @@ export interface IndexCellProps {
   href?: string;
   onClick?: () => void;
   'aria-pressed'?: boolean;
+  /** Marks the cell for the page being shown, in a pager. */
+  'aria-current'?: 'page';
   'aria-label'?: string;
   children: React.ReactNode;
   className?: string;
@@ -28,6 +30,7 @@ export const IndexCell: React.FC<IndexCellProps> = ({
   href,
   onClick,
   'aria-pressed': ariaPressed,
+  'aria-current': ariaCurrent,
   'aria-label': ariaLabel,
   children,
   className,
@@ -40,7 +43,7 @@ export const IndexCell: React.FC<IndexCellProps> = ({
 
   if (Tag === 'a' && href) {
     return (
-      <Link href={href} className={classNames} aria-label={ariaLabel}>
+      <Link href={href} className={classNames} aria-label={ariaLabel} aria-current={ariaCurrent}>
         {children}
       </Link>
     );
@@ -54,6 +57,7 @@ export const IndexCell: React.FC<IndexCellProps> = ({
         onClick={onClick}
         disabled={state === 'inactive'}
         aria-pressed={ariaPressed}
+        aria-current={ariaCurrent}
         aria-label={ariaLabel}
       >
         {children}

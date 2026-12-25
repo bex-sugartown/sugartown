@@ -11,7 +11,7 @@ IndexCell is the square cell that stands for one step in a row of letters, numbe
 ## Use for
 
 - One letter of an A to Z filter: pass `aria-pressed` with the state.
-- One page number, or the previous or next arrow, of a pager: give an arrow an `aria-label`.
+- One page number, or the previous or next arrow, of a pager: give the current page `aria-current="page"` and an arrow an `aria-label`.
 - One choice in a compact row of single characters.
 
 ## Not for
@@ -49,6 +49,7 @@ An `inactive` button is disabled. The cell is 28px square.
 | `as="a"` without `href` | unenforced: a `<span>` is drawn, which cannot be focused |
 | `onClick` with `as="a"` or `as="span"` | unenforced: it never runs |
 | `aria-pressed` with `as="a"` or `as="span"` | unenforced: it is dropped |
+| `aria-current` with `as="span"` | unenforced: it is dropped |
 | `state="inactive"` with `as="a"` and an `href` | unenforced: it looks unavailable, but the keyboard still reaches the link |
 | A symbol or arrow as `children` without `aria-label` | unenforced: the control has no useful name |
 
@@ -62,6 +63,7 @@ An `inactive` button is disabled. The cell is 28px square.
 | `href` | `string` | no |  |  |
 | `onClick` | `() => void` | no |  |  |
 | `aria-pressed` | `boolean` | no |  |  |
+| `aria-current` | `'page'` | no |  | Marks the cell for the page being shown, in a pager. |
 | `aria-label` | `string` | no |  |  |
 | `children` | `React.ReactNode` | yes |  |  |
 | `className` | `string` | no |  |  |

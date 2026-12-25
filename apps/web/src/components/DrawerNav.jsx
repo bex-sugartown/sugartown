@@ -47,7 +47,7 @@ export default function DrawerNav({
 
   return (
     <>
-      <nav className={styles.navList}>
+      <nav className={styles.navList} aria-label="Main">
         {items?.map((item, index) => {
           const { url, openInNewTab } = resolveNavLink(item)
           const hasChildren = item.children && item.children.length > 0

@@ -57,7 +57,7 @@ Which components get a Storybook entry, and in which category, is decided by the
 | DescriptionList | DescriptionList is the set of labelled values that gives the facts about one thing. | stacked, cells, rows | 14 render sites in 6 files | `packages/ds/DescriptionList/DescriptionList.contract.md` |
 | Avatar | Avatar is the round picture that stands for a person, or their initials when there is no picture. | sm, md, lg, xl | 19 render sites in 7 files | `packages/ds/Avatar/Avatar.contract.md` |
 | Sidebar | Sidebar is the column that runs beside a page's main content. | appendix, strip, drawer | 8 render sites in 3 files | `packages/ds/Sidebar/Sidebar.contract.md` |
-| SidebarNav | SidebarNav is the short vertical list of links that marks where the reader is now. | Plain, Collapsible | 2 render sites in 2 files | `web/design-system/components/sidebar-nav/SidebarNav.contract.md` |
+| SidebarNav | SidebarNav is the short vertical list of links that marks where the reader is now. | Region, Nested | 2 render sites in 2 files | `web/design-system/components/sidebar-nav/SidebarNav.contract.md` |
 | Link | Link is the text that takes the reader to another page, in this site or outside it. | Internal, External, New tab, No address | 2 render sites in 2 files | `web/components/atoms/Link.contract.md` |
 | Divider | Divider is the thin horizontal line that marks a change of subject within a text. | default, subtle | 4 render sites in 3 files | `web/components/Divider.contract.md` |
 | Swatch | Swatch is the small square of colour that sits beside the name of what the colour stands for. | Filled, Empty | 111 render sites in 4 files | `packages/ds/Swatch/Swatch.contract.md` |
