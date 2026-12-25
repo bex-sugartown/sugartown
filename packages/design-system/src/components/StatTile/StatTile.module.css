@@ -126,14 +126,15 @@
   }
 }
 
-/* Pressed (#264): the hover look plus the #251 shade, drawn over the top rule. Muted text fails
+/* Pressed (#264): the hover look plus the #251 shade, drawn over the top rule. The 100vmax spread
+   fills a tile of any size (#500). Muted text fails
    4.5:1 under the shade (3.63 light, 4.23 dark), so small text takes the default text colour. The
    two tokens reach a Meter legend in the bar slot, whose classes this file cannot name. */
 .linked:active {
   --st-tile-label-color: var(--st-color-text-default);
   --st-tile-sub-color: var(--st-color-text-default);
   background: var(--st-tile-bg-hover);
-  box-shadow: inset 0 2px 0 var(--st-color-brand-primary), inset 0 0 0 100px var(--st-state-pressed-shade);
+  box-shadow: inset 0 2px 0 var(--st-color-brand-primary), inset 0 0 0 100vmax var(--st-state-pressed-shade);
 }
 
 .linked:active :is(.labelBrand, .body, .foot) {
