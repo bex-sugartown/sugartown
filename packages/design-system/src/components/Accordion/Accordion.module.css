@@ -12,6 +12,12 @@
   border-top: 2px solid var(--st-color-ink);
 }
 
+/* #392: --st-color-ink is midnight in both themes, so the top line vanished on the dark canvas (1.03:1).
+   Use the strong border tone there, as SectionLabel does (#390). Light stays ink. */
+[data-theme~="dark-pink-moon"] .accordion {
+  border-top-color: var(--st-color-border-strong);
+}
+
 /* ── Item ─────────────────────────────────────────────────────────────────── */
 .item {
   border-bottom: 1px solid var(--st-color-rule-accent);
