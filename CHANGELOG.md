@@ -15,6 +15,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 ### Other
 
 #### Added
+- #506: Storybook now says what the seven form and loading components no page uses are for, and why Checkbox, Radio and Switch are kept. (`pnpm validate:contracts`: 38 of 38, 0 findings)
 - #438: Storybook now says what each of the 22 other components used on the site is for and not for, read from a contract that a check keeps in step with the code; the eight older contracts were reviewed and corrected. (`pnpm validate:contracts`: 31 of 31, 0 findings)
 - #471: a 12-row contract-review checklist, built from an audit of Card, CardListing and CardBuilder and run on all five contracts; corrections to three contracts, fixes filed as #472, #473 and #474. (`pnpm validate:contracts`: 5 of 5, 0 findings)
 - #468: Storybook's own record file is tracked, and a change to it alone skips the visual-test job. (`chromatic.sh` dry run: skips)
@@ -28,6 +29,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - #432: a PRD for the design-system backbone (contract per component, change protocol, story set, brief) with rollout order and five open decisions, from the 2026-12-21 post-mortem. (docs/briefs/design-system/ds-backbone-prd.md; Phase 0 claims checked against the MCP tool source and the registry.)
 
 #### Changed
+- #511: settings that no page and no content used are gone from 18 design-system components, and the group filters on `/platform/cms` are now the same chips as the site's other filters. (56 page views compared before and after: no other change to a public page's look)
 - #392: the line above the first question in an accordion shows in the dark theme. (`/ai-ethics`: 1.03:1 against the page before, 3.15:1 after; light unchanged)
 - #500: pressing a large card or number tile shades all of it instead of leaving a pale rectangle in the middle, and its text stays readable. (home, `/articles` and `/platform/governance`, light and dark: lowest text contrast 3.70 before, 4.72 after)
 - #508: the contact form marks its three required fields with a star and tells screen readers they are required, before anyone presses Send. (/contact in Chromium: 0 of 3 controls marked before, 3 of 3 after; story tests: 50 passed)
