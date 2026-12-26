@@ -66,6 +66,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - #463: a repository setting, `CHROMATIC_PAUSED`, stops every Chromatic build (CI and local) while the free-plan allowance is spent, and `.github/` changes no longer count as visual. (Allowance spent by 2026-12-22; reset 2027-01-14.)
 - #435: changing a design-system component's props, variants or meaning now starts with `pnpm ds:usage` and one written target API, makes illegal combinations type errors and changes every call site in one PR. (Rule in `.claude/rules/react.md` §DS change protocol, diff approved 2026-12-21; `validate:banned-words` 0 hits.)
 - #433: the old Storybook section-rules file no longer names stories by place of use or says to show every export, and defers to `.claude/rules/storybook.md` on entries, names and order; the story template and boilerplate stop teaching the old names. (Diff approved 2026-12-21; `validate:story-titles` and `validate:snapshots` pass; #440 files the stories that still use old names.)
+- #254: sessions are told to rebuild the design system before checking a style change in a browser, and how to spot a stale build. (dev server test: an edited style shows only after the build, and the check lists the edited file)
 
 #### Fixed
 - #382: the AI label stamped into images is the same width whether the script runs on Linux or macOS, and the stamping tests run in CI again. (mark right edge at 480px: 143 on Linux's text engine before, 138 on both after; 23 of 23 tests pass under both engines)

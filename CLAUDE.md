@@ -288,6 +288,10 @@ Before asking the user to test anything in their browser:
    lsof -ti:5173 | xargs -I{} lsof -p {} 2>/dev/null | grep cwd
    ```
    If the `cwd` path does not contain the current worktree name, that server belongs to another tree. Start one from inside the worktree; it binds to `5173`, or the next free port.
+4. **After editing `packages/design-system/src/`, build the package before looking at `apps/web` in a browser**: `pnpm --filter @sugartown/design-system build`, or leave `pnpm --filter @sugartown/design-system dev` running to rebuild on save. The web dev server serves the built `dist/`, and neither it nor `pnpm dev` runs that build. To check for a stale build, run this; any file it lists is newer than the build (#254):
+   ```bash
+   find packages/design-system/src -type f -newer packages/design-system/dist/index.js
+   ```
 
 ### Local-only directories (gitignored)
 
