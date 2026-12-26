@@ -77,28 +77,44 @@ function PageFromTop({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }
 
-// Default renders in the Docs page itself, not in its own frame: a control's change does not reach a
-// framed story, so `open` did nothing there (#530). It keeps its own open state because the Docs page
-// shows Default twice, and Storybook pins the second copy to its starting args.
-type DrawerArgs = { open?: boolean; onClose?: () => void };
+// The examples render in the Docs page itself, not in frames of their own. A control's change does not
+// reach a framed story, so `open` did nothing, and a framed open drawer took focus as it loaded, which
+// opened the page part-way down (#530). In the page, an open drawer must not do what it does on the
+// site: lock the page, take focus on load, or scroll to itself on load.
 const blurActive = () => (document.activeElement as HTMLElement | null)?.blur();
 
-function InDocsPage({ Story, args }: { Story: React.ComponentType<{ args: DrawerArgs }>; args: DrawerArgs }) {
+function InDocsPage({ children }: { children: React.ReactNode }) {
+  useEffect(() => {
+    // Runs after the panel's own request for focus, which was made first.
+    const top = window.scrollY;
+    const frame = requestAnimationFrame(() => {
+      blurActive();
+      window.scrollTo(0, top);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+  return (
+    <>
+      <style>{'body { overflow: visible !important; }'}</style>
+      {children}
+    </>
+  );
+}
+
+const withDocsPage: Decorator = (Story, { viewMode }) =>
+  viewMode === 'docs' ? <InDocsPage><Story /></InDocsPage> : <Story />;
+
+// Default keeps its own open state on the Docs page, because the page shows it twice and Storybook
+// pins the second copy to its starting args.
+type DrawerArgs = { open?: boolean; onClose?: () => void };
+
+function DocsOpenState({ Story, args }: { Story: React.ComponentType<{ args: DrawerArgs }>; args: DrawerArgs }) {
   const [isOpen, setIsOpen] = useState(Boolean(args.open));
   const [lastArg, setLastArg] = useState(args.open);
   if (args.open !== lastArg) {
     setLastArg(args.open);
     setIsOpen(Boolean(args.open));
   }
-  // A parent's effect runs after its children's: this undoes the panel's page lock.
-  useEffect(() => {
-    document.body.style.overflow = '';
-  }, [isOpen]);
-  // And the focus it takes on load.
-  useEffect(() => {
-    const frame = requestAnimationFrame(blurActive);
-    return () => cancelAnimationFrame(frame);
-  }, []);
   const close = () => {
     setIsOpen(false);
     args.onClose?.();
@@ -109,8 +125,8 @@ function InDocsPage({ Story, args }: { Story: React.ComponentType<{ args: Drawer
   return <Story args={{ ...args, open: isOpen, onClose: close }} />;
 }
 
-const withDocsPage: Decorator = (Story, { args, viewMode }) =>
-  viewMode === 'docs' ? <InDocsPage Story={Story as React.ComponentType<{ args: DrawerArgs }>} args={args as DrawerArgs} /> : <Story />;
+const withDocsOpenState: Decorator = (Story, { args, viewMode }) =>
+  viewMode === 'docs' ? <DocsOpenState Story={Story as React.ComponentType<{ args: DrawerArgs }>} args={args as DrawerArgs} /> : <Story />;
 
 // ─── Meta ─────────────────────────────────────────────────────────────────────
 
@@ -125,11 +141,8 @@ const meta: Meta<typeof Drawer> = {
     children: { table: { disable: true }, description: "Panel body content — caller's responsibility" },
   },
   args: { onClose: fn() },
-  decorators: [withOpenControl],
-  parameters: {
-    layout: 'padded',
-    docs: { story: { inline: false, height: '620px' } },
-  },
+  decorators: [withDocsPage, withOpenControl],
+  parameters: { layout: 'padded' },
 };
 
 export default meta;
@@ -137,8 +150,7 @@ type Story = StoryObj<typeof Drawer>;
 
 /** Default, one open drawer driven by the Controls: try label and open. Closing it turns `open` off. */
 export const Default: Story = {
-  decorators: [withFrame(), withDocsPage],
-  parameters: { docs: { story: { inline: true } } },
+  decorators: [withFrame(), withDocsOpenState],
   args: { label: 'Drawer', open: true, children: <p style={{ padding: '16px' }}>Panel content</p> },
 };
 
@@ -300,6 +312,6 @@ export const Snapshot = {
 
 export const Contract: Story = {
   name: 'Contract',
-  parameters: { layout: 'padded', controls: { disable: true }, actions: { disable: true }, docs: { story: { inline: true } } },
+  parameters: { layout: 'padded', controls: { disable: true }, actions: { disable: true } },
   render: () => <ContractPage title="Drawer" contract={drawerContract} />,
 };

@@ -64,7 +64,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - #433: the old Storybook section-rules file no longer names stories by place of use or says to show every export, and defers to `.claude/rules/storybook.md` on entries, names and order; the story template and boilerplate stop teaching the old names. (Diff approved 2026-12-21; `validate:story-titles` and `validate:snapshots` pass; #440 files the stories that still use old names.)
 
 #### Fixed
-- #530: on the Drawer's Storybook page, the `open` switch now opens and closes the panel, and it follows the close button, the overlay and Escape. (switch and panel read together: agree in every case on 3 of 3 Docs page loads and on the Default story)
+- #530: on the Drawer's Storybook page, the `open` switch now opens and closes the panel and follows the close button, the overlay and Escape, and the page opens at the top instead of part-way down. (browser check of 3 Docs page loads: switch and panel agree in every case, scroll position 0; before, 2,190 to 3,842 px)
 
 ---
 
