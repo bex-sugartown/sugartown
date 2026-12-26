@@ -74,6 +74,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - #254: sessions are told to rebuild the design system before checking a style change in a browser, and how to spot a stale build. (dev server test: an edited style shows only after the build, and the check lists the edited file)
 
 #### Fixed
+- #545: a Storybook story taller than the window keeps one background colour in the light themes instead of turning grey below the first screen. (full-page captures of two tall stories in three themes: `#ffffff` or `#0d1226` from top to bottom)
 - #501: the Story coverage figure counts a component whose cases are shown in another component's story, so it reads 100% again. (`/platform/design-system` and `/articles/pink-moon-and-ledger`: 41 of 43 before, 43 of 43 after)
 - #382: the AI label stamped into images is the same width whether the script runs on Linux or macOS, and the stamping tests run in CI again. (mark right edge at 480px: 143 on Linux's text engine before, 138 on both after; 23 of 23 tests pass under both engines)
 - #383: on the knowledge graph, List view and Grid view open the archive in that layout even when nothing is selected, instead of whichever layout was used last. (two new click-path specs: both fail on the live site, both pass with the fix; `pnpm test:smoke`: 109 other specs passed)

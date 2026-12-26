@@ -52,13 +52,16 @@ const THEME_BG: Record<string, string> = {
 
 /**
  * Theme decorator — reads the toolbar global, stamps data-theme on <html>,
- * and imperatively sets document.body background so the Docs page canvas
+ * and imperatively sets the <html> and <body> background so the Docs page canvas
  * always matches the selected theme (no separate backgrounds toolbar needed).
  */
 const withTheme: Decorator = (StoryFn, context) => {
   const theme = (context.globals.theme as string) ?? DEFAULT_THEME
   document.documentElement.setAttribute('data-theme', theme)
-  document.body.style.backgroundColor = THEME_BG[theme] ?? '#0D1226'
+  const background = THEME_BG[theme] ?? '#0D1226'
+  // Both: body is one screen tall, so <html> shows below it on a taller story (#545).
+  document.documentElement.style.backgroundColor = background
+  document.body.style.backgroundColor = background
   return createElement(StoryFn)
 }
 
@@ -114,7 +117,7 @@ const preview: Preview = {
     },
     // Disable the built-in backgrounds addon overlay.
     // Canvas background is owned entirely by the withTheme decorator
-    // (document.body.style.backgroundColor), so it always tracks the
+    // (backgroundColor on <html> and <body>), so it always tracks the
     // theme toolbar selection. The addon overlay would otherwise sit on top
     // and show a hardcoded white regardless of the chosen theme.
     backgrounds: { disable: true },
