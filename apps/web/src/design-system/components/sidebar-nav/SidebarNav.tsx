@@ -15,7 +15,7 @@ import { Link } from '@sugartown/design-system'
 import useScrollspy from '../../../lib/useScrollspy'
 import styles from './SidebarNav.module.css'
 
-export interface SidebarNavItem {
+interface SidebarNavItem {
   /** DOM id of the section to watch, when the list tracks scrolling. Matched against `activeId`. */
   id: string
   label: string
