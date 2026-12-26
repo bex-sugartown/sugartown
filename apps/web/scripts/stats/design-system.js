@@ -7,12 +7,16 @@
 
 import { readFileSync, readdirSync, statSync } from 'fs'
 import { resolve, join } from 'path'
+import { storyFiles } from './storybook.js'
 
 const TOKENS_PATH = resolve(process.cwd(), 'src/design-system/styles/tokens.css')
 
 // DS package primitives vs web adapter layer — tracked separately for the dashboard
 const DS_PKG_DIR    = resolve(process.cwd(), '../../packages/design-system/src/components')
 const WEB_ADAPT_DIR = resolve(process.cwd(), 'src/design-system/components')
+
+// Its Storybook column names the parent story of a component that has none of its own
+const REGISTRY_PATH = resolve(process.cwd(), '../../docs/conventions/component-registry.md')
 
 // All CSS dirs scanned for token compliance audit
 const TOKEN_SCAN_DIRS = [
@@ -45,18 +49,37 @@ function countComponentDirs(dir) {
   } catch { return 0 }
 }
 
-// Count DS package component dirs that have at least one story file
+/**
+ * Names of the components that are seen in Storybook: their folder holds a story file, or
+ * their registry row says "no story, see {parent story title}" and that story exists (#501).
+ */
+export function componentsWithStories(components, registry, storyTitles) {
+  const covered = new Set(components.filter((c) => c.hasStory).map((c) => c.name))
+  const names = new Set(components.map((c) => c.name))
+  for (const line of registry.split('\n')) {
+    if (!line.startsWith('|')) continue
+    const cells = line.split('|').map((c) => c.trim())
+    const name = cells[2]?.match(/`packages\/ds\/(\w+)\/`/)?.[1]
+    if (!names.has(name)) continue
+    const parents = cells.find((c) => /^no story, see /i.test(c))?.match(/[A-Z]\w+(?:\/\w+)+/g) ?? []
+    if (parents.some((title) => storyTitles.has(title))) covered.add(name)
+  }
+  return covered
+}
+
 function countDsComponentsWithStories(dir) {
-  try {
-    return readdirSync(dir).filter(e => {
-      if (e.startsWith('.')) return false
-      const full = join(dir, e)
-      try {
-        if (!statSync(full).isDirectory()) return false
-        return readdirSync(full).some(f => f.includes('.stories.'))
-      } catch { return false }
-    }).length
-  } catch { return 0 }
+  const components = readdirSync(dir, { withFileTypes: true })
+    .filter((e) => e.isDirectory() && !e.name.startsWith('.'))
+    .map((e) => ({
+      name: e.name,
+      hasStory: readdirSync(join(dir, e.name)).some((f) => f.includes('.stories.')),
+    }))
+  const storyTitles = new Set(
+    storyFiles()
+      .map((f) => readFileSync(f, 'utf-8').match(/^\s*title:\s*['"]([^'"]+)['"]/m)?.[1])
+      .filter(Boolean),
+  )
+  return componentsWithStories(components, readFileSync(REGISTRY_PATH, 'utf-8'), storyTitles).size
 }
 
 function computeTokenCompliance() {

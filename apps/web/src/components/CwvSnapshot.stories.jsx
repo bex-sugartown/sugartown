@@ -1,5 +1,11 @@
 import CwvSnapshot from './CwvSnapshot'
-import { snapshotStory } from '@sugartown/storybook-docs'
+import { example, examples, snapshotStory } from '@sugartown/storybook-docs'
+
+const SECTIONS = {
+  Desktop: { defaultFormFactor: 'desktop', cwvUrl: 'https://sugartown.io' },
+  Mobile: { defaultFormFactor: 'mobile', cwvUrl: 'https://sugartown.io' },
+  'No Lighthouse run': { defaultFormFactor: 'desktop', cwvUrl: 'https://sugartown.io/not-measured' },
+}
 
 /**
  * ## CwvSnapshot
@@ -18,21 +24,18 @@ const meta = {
   // full-page capture. Reduced motion shows the final score at once.
   parameters: { layout: 'padded', chromatic: { prefersReducedMotion: 'reduce' } },
   argTypes: {
-    section: {
-      control: 'object',
-      description: 'The section block: defaultFormFactor ("mobile" or "desktop") and cwvUrl, the page the figures belong to.',
-    },
+    section: examples(SECTIONS, 'The section block: defaultFormFactor ("mobile" or "desktop") and cwvUrl, the page the figures belong to.'),
   },
 }
 export default meta
 
-/** Default, one CwvSnapshot driven by the Controls: try defaultFormFactor and cwvUrl in the section object. */
-export const Default = { args: { section: { defaultFormFactor: 'desktop', cwvUrl: 'https://sugartown.io' } } }
+/** Default, one CwvSnapshot driven by the Controls: try each section. */
+export const Default = { args: { section: example('Desktop') } }
 
 /** Mobile: field sample under the minimum, so the low-sample note shows. */
-export const Mobile = { args: { section: { defaultFormFactor: 'mobile', cwvUrl: 'https://sugartown.io' } } }
+export const Mobile = { args: { section: example('Mobile') } }
 
 /** Edge case: a URL with no Lighthouse run shows the data-unavailable state. */
-export const NoLabRun = { args: { section: { defaultFormFactor: 'desktop', cwvUrl: 'https://sugartown.io/not-measured' } } }
+export const NoLabRun = { args: { section: example('No Lighthouse run') } }
 
 export const Snapshot = snapshotStory(meta, { Default, Mobile, NoLabRun }, { gap: 56 })

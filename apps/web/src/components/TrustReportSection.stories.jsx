@@ -3,7 +3,7 @@ import { MemoryRouter } from 'react-router-dom'
 import TrustReportSection from './TrustReportSection'
 // @ts-expect-error -- Storybook aliases lib/sanity to .storybook/mocks/sanity.js, which adds both names
 import { __setClientFetch, __resetClientFetch } from '../lib/sanity'
-import { snapshotStory } from '@sugartown/storybook-docs'
+import { example, examples, snapshotStory } from '@sugartown/storybook-docs'
 
 /**
  * ## TrustReportSection
@@ -27,6 +27,13 @@ const meta = {
   // full-page capture. Reduced motion shows the final score at once.
   parameters: { layout: 'padded', chromatic: { prefersReducedMotion: 'reduce' } },
   decorators: [withRouter],
+  argTypes: {
+    section: examples({
+      'One report': { heading: 'Design system', reports: ['design-system-stats'] },
+      'Several reports': { heading: 'Trust report', reports: ['recent-releases', 'recently-shipped', 'mini-releases', 'design-system-stats'] },
+      'CWV report': { heading: 'Site performance', reports: ['cwv-snapshot'] },
+    }, 'The heading, and which reports to draw'),
+  },
   beforeEach: () => {
     __setClientFetch((query) => {
       if (query.includes('"releaseNote"')) return Promise.resolve([])
@@ -39,15 +46,13 @@ const meta = {
 }
 export default meta
 
+/** Default, one report under a plain h2, driven by the Controls: `section` picks the reports. */
+export const Default = { args: { section: example('One report') } }
+
 /** Several reports in one section, each under its own label; recently shipped always first. */
-export const MultipleReports = {
-  args: { section: { heading: 'Trust report', reports: ['recent-releases', 'recently-shipped', 'mini-releases', 'design-system-stats'] } },
-}
+export const MultipleReports = { args: { section: example('Several reports') } }
 
 /** A single CWV report: SectionLabel with the "Lab · measured" kicker. */
-export const CwvOnly = { args: { section: { heading: 'Site performance', reports: ['cwv-snapshot'] } } }
+export const CwvOnly = { args: { section: example('CWV report') } }
 
-/** A single report of another kind: plain h2 heading. */
-export const DesignSystemOnly = { args: { section: { heading: 'Design system', reports: ['design-system-stats'] } } }
-
-export const Snapshot = snapshotStory(meta, { MultipleReports, CwvOnly, DesignSystemOnly }, { gap: 64 })
+export const Snapshot = snapshotStory(meta, { Default, MultipleReports, CwvOnly }, { gap: 64 })

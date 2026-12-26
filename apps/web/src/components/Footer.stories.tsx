@@ -9,13 +9,8 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { MemoryRouter } from 'react-router-dom';
 import Footer from './Footer';
-import {
-  SITE_SETTINGS,
-  FOOTER_COLUMNS,
-  FOOTER_TOOLCHAIN,
-  SOCIAL_LINKS,
-  MOCK_LOGO,
-} from './__fixtures__/siteSettings';
+import { example, examples, snapshotStory } from '@sugartown/storybook-docs';
+import { SITE_SETTINGS, MOCK_LOGO } from './__fixtures__/siteSettings';
 
 const withRouter = (Story: React.ComponentType) => (
   <MemoryRouter>
@@ -28,6 +23,15 @@ const meta: Meta<typeof Footer> = {
   component: Footer,
   tags: ['autodocs'],
   decorators: [withRouter],
+  argTypes: {
+    siteSettings: examples({
+      'Every part': SITE_SETTINGS,
+      'License link': { ...SITE_SETTINGS, licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/' },
+      'No toolchain': { ...SITE_SETTINGS, footerToolchain: [] },
+      'No social links': { ...SITE_SETTINGS, socialLinks: [] },
+      Minimal: { siteLogo: MOCK_LOGO, siteTitle: 'Sugartown Digital', copyrightText: 'All rights reserved.' },
+    }, 'The site settings the footer draws: logo, title, tagline, columns, social links, copyright, license and toolchain'),
+  },
   parameters: {
     layout: 'fullscreen',
   },
@@ -36,69 +40,20 @@ const meta: Meta<typeof Footer> = {
 export default meta;
 type Story = StoryObj<typeof Footer>;
 
-/** Full footer — all zones populated: brand, 3-col nav, utility row, colophon. */
-export const Full: Story = {
-  args: {
-    siteSettings: SITE_SETTINGS,
-  },
-};
+/** Default, one footer driven by the Controls: `siteSettings` picks which parts are present. */
+export const Default: Story = { args: { siteSettings: example('Every part') } };
 
-/** With a license URL — license label becomes a link. */
-export const WithLicenseLink: Story = {
-  name: 'License Link',
-  args: {
-    siteSettings: {
-      ...SITE_SETTINGS,
-      licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
-    },
-  },
-};
+/** License link: the license label is a link when a license URL is set. */
+export const WithLicenseLink: Story = { name: 'License link', args: { siteSettings: example('License link') } };
 
-/** Without toolchain chips — built date moves to first colophon row. */
-export const NoToolchain: Story = {
-  name: 'No Toolchain',
-  args: {
-    siteSettings: {
-      ...SITE_SETTINGS,
-      footerToolchain: [],
-    },
-  },
-};
+/** No toolchain: the built date moves to the first colophon row. */
+export const NoToolchain: Story = { name: 'No toolchain', args: { siteSettings: example('No toolchain') } };
 
-/** Without social links — social icon strip absent from brand zone. */
-export const NoSocial: Story = {
-  name: 'No Social Links',
-  args: {
-    siteSettings: {
-      ...SITE_SETTINGS,
-      socialLinks: [],
-    },
-  },
-};
+/** No social links: the icon strip is absent from the brand zone. */
+export const NoSocial: Story = { name: 'No social links', args: { siteSettings: example('No social links') } };
 
-/** Minimal — logo and copyright only; no columns, social, or colophon data. */
-export const Minimal: Story = {
-  name: 'Minimal',
-  args: {
-    siteSettings: {
-      siteLogo: MOCK_LOGO,
-      siteTitle: 'Sugartown Digital',
-      copyrightText: 'All rights reserved.',
-    },
-  },
-};
+/** Minimal: logo and copyright, with no columns, social links or colophon. */
+export const Minimal: Story = { args: { siteSettings: example('Minimal') } };
 
-/** Snapshot composite — all major states stacked for Chromatic VRT.
-    Router wrap comes from the meta-level `withRouter` decorator; wrapping
-    again here would nest Routers and crash the snapshot. */
-export const Snapshot: Story = {
-  name: 'Snapshot (Chromatic)',
-  parameters: { chromatic: { disableSnapshot: false } },
-  render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', background: '#eee' }}>
-      <Footer siteSettings={SITE_SETTINGS} />
-      <Footer siteSettings={{ ...SITE_SETTINGS, footerToolchain: [] }} />
-      <Footer siteSettings={{ siteLogo: MOCK_LOGO, siteTitle: 'Sugartown Digital', copyrightText: 'All rights reserved.' }} />
-    </div>
-  ),
-};
+// #353: the file's one Chromatic snapshot, built from the stories above.
+export const Snapshot = snapshotStory(meta, { Default, WithLicenseLink, NoToolchain, NoSocial, Minimal });

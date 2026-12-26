@@ -2,10 +2,11 @@ import React from 'react'
 /**
  * Pages/ContentDetailPage — content item detail page templates.
  *
- * Documents the shared shell layout used by ArticlePage, NodePage, and
- * CaseStudyPage. Each story shows the structural anatomy: Ledger
- * in the left sidebar position, PortableText body in the main column,
- * and PageSidebar (TOC + related) in the right rail.
+ * Documents the shared shell layout used by ArticlePage, NodePage,
+ * CaseStudyPage and ReleaseNotePage. Each story shows the structural
+ * anatomy: a hero whose heading is the page title and whose eyebrow links
+ * to the type's archive (#393), then the Ledger, the body in the main
+ * column and PageSidebar (TOC + related) in the right rail.
  *
  * These are layout documentation stories. They use static fixtures to
  * demonstrate the shell — not live Sanity data.
@@ -14,9 +15,10 @@ import React from 'react'
  *   /articles/:slug      → ArticlePage.jsx
  *   /nodes/:slug         → NodePage.jsx
  *   /case-studies/:slug  → CaseStudyPage.jsx
+ *   /releases/:slug      → ReleaseNotePage.jsx
  */
 import { MemoryRouter } from 'react-router-dom'
-import { PageHeader } from '../design-system'
+import { HeroSection } from './PageSections'
 import Ledger from './Ledger'
 import PageSidebar from './PageSidebar'
 import pageStyles from '../pages/pages.module.css'
@@ -32,6 +34,22 @@ const meta = {
   decorators: [withRouter],
 };
 export default meta;
+
+// The lead hero every content page opens with. `docType` sets the eyebrow: the type label, linked to its archive.
+/** @param {{ docType: string, date: string, heading: string, subheading?: string }} props */
+const LeadHero = ({ docType, date, heading, subheading }) => (
+  <HeroSection
+    section={{
+      _type: 'heroSection',
+      heading,
+      subheading,
+      imageWidth: 'full-width',
+      backgroundImage: { asset: { _id: 'image-hero-platform-mock' }, hotspot: { x: 0.5, y: 0.4 }, alt: '' },
+      imageTreatment: { type: 'duotone-extreme', panel: true },
+      _meta: { docType, date },
+    }}
+  />
+)
 
 // ─── Fixtures ─────────────────────────────────────────────────────────────────
 
@@ -83,14 +101,31 @@ const CaseStudyBody = () => (
   </div>
 )
 
+const ReleaseNoteBody = () => (
+  <div className={pageStyles.detailContent}>
+    <h2>What changed</h2>
+    <p>Archive pages share one width. Every list opens and closes with the same line, and the filter panel keeps its place while results change.</p>
+    <h2>Fixes</h2>
+    <p>The table of contents marks the section on screen again after a jump. Images load at the size they are drawn.</p>
+  </div>
+)
+
+// The sections the contents list is built from: a release note keeps its body in sections, not in `content`
+const mockReleaseSections = [
+  { _type: 'textSection', _key: 'r1', heading: 'What changed', content: [] },
+  { _type: 'textSection', _key: 'r2', heading: 'Fixes', content: [] },
+]
+
 // ─── Article Shell ────────────────────────────────────────────────────────────
 
 export const ArticleShell = {
   name: 'Article Shell (/articles/:slug)',
   render: () => (
     <main>
-      <PageHeader
-        title="What Structured Content Actually Means for Designers"
+      <LeadHero
+        docType="article"
+        date="2026-05-15"
+        heading="What Structured Content Actually Means for Designers"
       />
       <div className={pageStyles.detailPage} data-has-margin>
         <Ledger
@@ -116,13 +151,15 @@ export const NodeShell = {
   name: 'Node Shell (/nodes/:slug)',
   render: () => (
     <main>
-      <PageHeader
-        title="The Validator Said Zero Errors. It Was Watching the Wrong Door."
+      <LeadHero
+        docType="node"
+        date="2026-04-10"
+        heading="The Validator Said Zero Errors. It Was Watching the Wrong Door."
       />
       <div className={pageStyles.detailPage} data-has-margin>
         <Ledger
           contentType="Node"
-          contentTypeHref="/knowledge-graph"
+          contentTypeHref="/nodes"
           publishedAt="2026-04-10T10:00:00Z"
           status="evergreen"
           categories={[{ _id: 'c2', name: 'Design Engineering', slug: 'design-engineering' }]}
@@ -142,8 +179,10 @@ export const CaseStudyShell = {
   name: 'Case Study Shell (/case-studies/:slug)',
   render: () => (
     <main>
-      <PageHeader
-        title="Rebuilding the Content Model for a Global Media Brand"
+      <LeadHero
+        docType="caseStudy"
+        date="2026-02-02"
+        heading="Rebuilding the Content Model for a Global Media Brand"
       />
       <div className={pageStyles.detailPage} data-has-margin>
         <Ledger
@@ -162,5 +201,32 @@ export const CaseStudyShell = {
   ),
 }
 
+// ─── Release Note Shell ───────────────────────────────────────────────────────
+
+export const ReleaseNoteShell = {
+  name: 'Release Note Shell (/releases/:slug)',
+  render: () => (
+    <main>
+      <LeadHero
+        docType="releaseNote"
+        date="2026-09-19"
+        heading="v0.36.0"
+        subheading="One width for every archive, and a contents list that keeps its place."
+      />
+      <div className={pageStyles.detailPage} data-has-margin>
+        <Ledger
+          authors={mockAuthors}
+          contentType="Release note"
+          contentTypeHref="/releases"
+          version="0.36.0"
+          publishedAt="2026-09-19T09:00:00Z"
+        />
+        <ReleaseNoteBody />
+        <PageSidebar sections={mockReleaseSections} authors={mockAuthors} />
+      </div>
+    </main>
+  ),
+}
+
 // #353: the file's one Chromatic snapshot, built from the stories above.
-export const Snapshot = snapshotStory(meta, { ArticleShell, NodeShell, CaseStudyShell })
+export const Snapshot = snapshotStory(meta, { ArticleShell, NodeShell, CaseStudyShell, ReleaseNoteShell })

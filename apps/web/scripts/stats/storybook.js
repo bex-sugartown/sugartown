@@ -32,8 +32,12 @@ function walkStories(dir) {
   return results
 }
 
+export function storyFiles() {
+  return STORY_ROOTS.flatMap(walkStories)
+}
+
 export function collectStorybook() {
-  const files = STORY_ROOTS.flatMap(walkStories)
+  const files = storyFiles()
   const components = files.length
 
   let stories = 0

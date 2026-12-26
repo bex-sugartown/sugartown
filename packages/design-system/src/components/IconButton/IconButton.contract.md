@@ -2,7 +2,7 @@
 
 Contract format: `docs/briefs/design-system/ds-backbone-prd.md` §4. Props and Call sites are generated: run `pnpm validate:contracts -- --write IconButton`, never edit them by hand.
 
-Last verified: 2026-12-25
+Last verified: 2026-12-26
 
 ## Meaning
 
@@ -70,7 +70,7 @@ Any other prop passes straight to the element, such as `title` or `aria-expanded
 ## Call sites
 
 <!-- generated:calls -->
-30 render sites in 5 files, counted by `pnpm ds:usage IconButton`.
+32 render sites in 7 files, counted by `pnpm ds:usage IconButton`.
 <!-- /generated:calls -->
 
 ## Sources

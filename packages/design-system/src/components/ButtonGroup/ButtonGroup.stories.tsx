@@ -11,7 +11,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import ButtonGroup from './ButtonGroup';
 import { Button } from '../Button/Button';
 
-import { ContractPage, snapshotStory } from '@sugartown/storybook-docs'
+import { ContractPage, noControl, snapshotStory } from '@sugartown/storybook-docs'
 import buttonGroupContract from './ButtonGroup.contract.md?raw'
 const meta: Meta<typeof ButtonGroup> = {
   title: 'Components/ButtonGroup',
@@ -20,6 +20,8 @@ const meta: Meta<typeof ButtonGroup> = {
   argTypes: {
     align: { control: { type: 'select' }, options: ['start', 'center', 'end'] },
     wrap: { control: 'boolean' },
+    children: noControl('The Buttons.'),
+    className: noControl('Extra class on the outermost element.'),
   },
   parameters: { layout: 'padded' },
 };
@@ -27,6 +29,7 @@ const meta: Meta<typeof ButtonGroup> = {
 export default meta;
 type Story = StoryObj<typeof ButtonGroup>;
 
+/** Default, three buttons driven by the Controls: try align and wrap. */
 export const Default: Story = {
   args: { align: 'start', wrap: true },
   render: (args) => (
@@ -38,6 +41,7 @@ export const Default: Story = {
   ),
 };
 
+/** Centred, `align="center"`. */
 export const Centered: Story = {
   args: { align: 'center', wrap: true },
   render: (args) => (
@@ -48,28 +52,8 @@ export const Centered: Story = {
   ),
 };
 
-export const HeroPattern: Story = {
-  name: 'Hero pattern (center, primary + secondary)',
-  render: () => (
-    <ButtonGroup align="center">
-      <Button variant="primary" href="/contact">Book a call</Button>
-      <Button variant="secondary" href="/case-studies">See the work</Button>
-    </ButtonGroup>
-  ),
-};
-
-export const CTASectionPattern: Story = {
-  name: 'CTASection pattern (center, wrapping)',
-  render: () => (
-    <ButtonGroup align="center" wrap>
-      <Button variant="primary">Get started</Button>
-      <Button variant="tertiary">Learn more</Button>
-    </ButtonGroup>
-  ),
-};
-
 // #353: the file's one Chromatic snapshot, built from the stories above.
-export const Snapshot = snapshotStory(meta, { Default, Centered, HeroPattern, CTASectionPattern })
+export const Snapshot = snapshotStory(meta, { Default, Centered })
 
 export const Contract: Story = {
   name: 'Contract',

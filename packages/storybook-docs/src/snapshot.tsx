@@ -29,6 +29,7 @@ interface MetaLike {
   component?: ComponentType<AnyArgs>
   args?: AnyArgs
   render?: RenderFn
+  argTypes?: Record<string, { mapping?: AnyArgs } | undefined>
 }
 
 const labelStyle = {
@@ -42,6 +43,12 @@ const labelStyle = {
 
 function mergedArgs(meta: MetaLike, story: StoryLike, key: string): AnyArgs {
   const args = { ...(meta.args || {}), ...(story.args || {}) }
+  // Storybook swaps a named example for its value (argTypes `mapping`) before it renders a story; these
+  // entries render outside it, so do the same swap here (#515).
+  for (const [name, value] of Object.entries(args)) {
+    const mapping = meta.argTypes?.[name]?.mapping
+    if (mapping && typeof value === 'string' && value in mapping) args[name] = mapping[value]
+  }
   // Stories in one file often share an `id` (and a label wired to it in a meta decorator that
   // sees only one). Give each entry its own id; its caption becomes that control's <label>.
   if (typeof args.id === 'string') args.id = `${args.id}-${key}`

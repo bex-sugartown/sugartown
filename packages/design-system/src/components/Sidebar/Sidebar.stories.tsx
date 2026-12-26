@@ -11,7 +11,7 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, within } from 'storybook/test';
 import { Sidebar } from './Sidebar';
-import { ContractPage, snapshotStory } from '@sugartown/storybook-docs';
+import { ContractPage, noControl, snapshotStory } from '@sugartown/storybook-docs';
 import sidebarContract from './Sidebar.contract.md?raw';
 
 const meta: Meta<typeof Sidebar> = {
@@ -21,7 +21,7 @@ const meta: Meta<typeof Sidebar> = {
   parameters: { layout: 'padded' },
   argTypes: {
     side: { control: 'radio', options: ['left', 'right'], description: 'Which side of the content the column is on.' },
-    'aria-label': { control: 'text', description: 'Names the column for screen readers.' },
+    'aria-label': noControl('Names the column for screen readers.'),
     children: { control: false },
   },
   args: { 'aria-label': 'Page details' },

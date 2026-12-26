@@ -10,7 +10,7 @@ import pageStyles from '../pages/pages.module.css'
  * This renders the fallback in the route's slot instead; the header and footer sit outside it.
  * `resetKey` is the pathname: moving to another route clears the error.
  */
-export function RouteErrorFallback() {
+function RouteErrorFallback() {
   return (
     <main className={pageStyles.placeholderPage}>
       {/* role=alert on the inner block, not <main>, so the main landmark survives */}

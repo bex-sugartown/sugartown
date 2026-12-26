@@ -8,6 +8,7 @@
  */
 import { useEffect, useRef, useState, useMemo, useCallback } from 'react'
 import { useSearchParams, Link } from 'react-router-dom'
+import { X } from 'lucide-react'
 import { PortableText } from '@portabletext/react'
 import { client } from '../lib/sanity'
 import { allSiteItemsQuery, archivePageBySlugQuery } from '../lib/queries'
@@ -21,7 +22,7 @@ import { fromContentItem } from '../lib/cardModel'
 import FilterStrip from '../components/FilterStrip'
 import portableTextComponents from '../lib/portableTextComponents'
 import statsJson from '../generated/stats.json'
-import { Breadcrumb, PageHeader } from '../design-system'
+import { Breadcrumb, IconButton, PageHeader } from '../design-system'
 import ViewToggle from '../components/ViewToggle'
 import styles from './SiteGraphPage.module.css'
 import pageStyles from './pages.module.css'
@@ -51,17 +52,15 @@ const COLOR_TOKENS = {
 const HUB_TYPE_LABELS = { project: 'Project', category: 'Category' }
 
 /**
- * Grid and list targets for the view toggle. With a category or project hub selected, both carry
- * it as the archive's own filter param (useFilterState FACET_IDS) and name the layout, because the
- * archive otherwise picks its layout from sessionStorage. With nothing selected, both are the bare
- * archive href, as before. Tags and items carry nothing (ST-321 Non-Goals).
+ * Grid and list targets for the view toggle. Both always name the layout, because the archive
+ * otherwise picks it from sessionStorage and List could open in grid (#383). A selected category or
+ * project hub is carried as the archive's own filter param (useFilterState FACET_IDS). Tags and
+ * items carry nothing (ST-321 Non-Goals).
  */
 function archiveViewHrefs(archiveHref, selectedNode) {
-  if (selectedNode?.type !== 'category' && selectedNode?.type !== 'project') {
-    return { gridHref: archiveHref, listHref: archiveHref }
-  }
-  const slug = selectedNode.id.slice(selectedNode.type.length + 1)
-  const build = layout => `${archiveHref}?${new URLSearchParams({ [selectedNode.type]: slug, layout })}`
+  const isHub = selectedNode?.type === 'category' || selectedNode?.type === 'project'
+  const filter = isHub ? { [selectedNode.type]: selectedNode.id.slice(selectedNode.type.length + 1) } : {}
+  const build = layout => `${archiveHref}?${new URLSearchParams({ ...filter, layout })}`
   return { gridHref: build('grid'), listHref: build('list') }
 }
 
@@ -317,7 +316,9 @@ export default function SiteGraphPage() {
               count={filterCount}
               className={styles.fsFilterStrip}
             />
-            <button type="button" className={styles.fsClose} onClick={handleClose} aria-label="Exit fullscreen">✕</button>
+            <IconButton onClick={handleClose} aria-label="Exit fullscreen">
+              <X size={16} aria-hidden="true" />
+            </IconButton>
           </div>
           <div className={styles.fsBody}>
             <div className={styles.fsGraph}>

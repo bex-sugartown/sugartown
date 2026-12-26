@@ -25,8 +25,9 @@
   margin-top: 0.7rem;
 }
 
-/* AlphaFilter wrapper — consistent bottom spacing before letter groups */
+/* AlphaFilter section: space above its label (#73) and before the letter groups */
 .alphaFilterRow {
+  margin-top: var(--st-space-6);
   margin-bottom: 2rem;
 }
 

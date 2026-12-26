@@ -6,6 +6,7 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Grid } from './Grid';
+import { noControl } from '@sugartown/storybook-docs';
 
 type AccentPreset = 'none' | 'brand' | 'ink';
 
@@ -22,17 +23,17 @@ const meta: Meta<typeof Grid> = {
     spacing:      { control: { type: 'radio' }, options: ['lg', '0'] },
     columns:      { control: { type: 'select' }, options: [1, 2, 3, 4], description: 'Fixed column count. Omit for auto-fit.' },
     accentPreset: {
-      name: 'accentTop',
+      name: 'accent rule',
       control: { type: 'select' },
       options: ['none', 'brand', 'ink'] as AccentPreset[],
       description: 'Top-edge 2px rule. `brand` = pink, `ink` = dark neutral.',
       table: { category: 'Accent' },
     },
-    tabletColumns:{ table: { disable: true } },
-    accentTop:    { table: { disable: true } },
-    accentColor:  { table: { disable: true } },
-    className:    { table: { disable: true } },
-    children:     { table: { disable: true } },
+    tabletColumns: noControl('Columns at 900px and below. Defaults to 2 when columns is 3 or more.'),
+    accentTop: noControl('Draws the rule. Set by the accent rule control.'),
+    accentColor: noControl('"brand" or "ink". Set by the accent rule control.'),
+    className: noControl('Extra class on the outermost element.'),
+    children: noControl('The tiles or cards.'),
   },
 };
 

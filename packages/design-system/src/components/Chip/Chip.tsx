@@ -6,10 +6,10 @@ import { Link } from '../../link/Link';
 export type ChipColor = 'pink' | 'seafoam' | 'lime' | 'violet' | 'amber' | 'grey';
 
 /** How a colour dot is drawn: a filled dot (default) or a hollow ring. */
-export type ChipDotStyle = 'solid' | 'outline';
+type ChipDotStyle = 'solid' | 'outline';
 
 /** Where an icon sits beside the label. */
-export type ChipIconPosition = 'start' | 'end';
+type ChipIconPosition = 'start' | 'end';
 
 const COLOR_PRESETS: readonly string[] = ['pink', 'seafoam', 'lime', 'violet', 'amber', 'grey'];
 

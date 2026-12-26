@@ -2,7 +2,7 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Surface } from './Surface';
 
-import { snapshotStory } from '@sugartown/storybook-docs'
+import { noControl, snapshotStory } from '@sugartown/storybook-docs'
 const meta: Meta<typeof Surface> = {
   title: 'Foundations/Layout/Surface',
   component: Surface,
@@ -10,8 +10,8 @@ const meta: Meta<typeof Surface> = {
   argTypes: {
     elevation: { control: 'inline-radio', options: [0, 1, 2, 3], description: 'Shadow depth. 0 flat, 1 subtle, 2 raised, 3 floating.' },
     as: { control: 'select', options: ['div', 'section', 'article', 'aside'], description: 'Element the surface renders as.' },
-    children: { table: { disable: true } },
-    className: { table: { disable: true } },
+    children: noControl('The content on the surface.'),
+    className: noControl('Extra class on the outermost element.'),
   },
 };
 export default meta;

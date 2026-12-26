@@ -1,6 +1,6 @@
 import React, { Fragment } from 'react'
 import type { Meta, StoryObj } from '@storybook/react'
-import { ContractPage } from '@sugartown/storybook-docs'
+import { ContractPage, noControl } from '@sugartown/storybook-docs'
 import Checkbox from './Checkbox'
 import checkboxContract from './Checkbox.contract.md?raw'
 
@@ -19,8 +19,8 @@ const meta: Meta = {
   decorators: [(Story, ctx) => <Fragment key={String(ctx.args.defaultChecked)}><Story /></Fragment>],
   argTypes: {
     label: { control: 'text', description: 'Text beside the box.' },
-    id: { control: 'text' },
-    className: { table: { disable: true } },
+    id: noControl('Links the control to its label. Made up when left out.'),
+    className: noControl('Extra class on the outermost element.'),
     disabled: { control: 'boolean' },
     defaultChecked: { control: 'boolean', description: 'Checked at the start (uncontrolled).' },
   },

@@ -264,8 +264,9 @@ export function getArchivePath(docType) {
 /**
  * TYPE_LABELS — the singular label each content type shows as its hero eyebrow (#393).
  * The eyebrow names the type and links to getArchivePath(docType); it is not a breadcrumb.
+ * ContentList shows the same label on lists that mix types (#73).
  */
-const TYPE_LABELS = {
+export const TYPE_LABELS = {
   article: 'Article',
   caseStudy: 'Case Study',
   releaseNote: 'Release Note',

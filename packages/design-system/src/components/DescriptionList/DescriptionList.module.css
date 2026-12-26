@@ -129,15 +129,19 @@
 
 .cells {
   display: grid;
+  overflow-x: clip; /* cuts off the leftmost items' line and the last label's band, see below */
   grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
 }
 
+/* Label and value sit on the list's own rows, so a label that wraps makes every label beside it
+   the same height, and the values start on one line. The line between columns is on the left,
+   moved 1px out, so a full row does not draw one beside the frame's own border. */
 .cells .item {
-  border-right: 1px solid var(--st-color-rule-accent);
-}
-
-.cells .item:last-child {
-  border-right: none;
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  margin-left: -1px;
+  border-left: 1px solid var(--st-color-rule-accent);
 }
 
 .cells .term,
@@ -150,6 +154,22 @@
 .cells .term {
   padding: var(--st-metadata-density-row-pad) 0.625rem;
   border-bottom: 1px solid var(--st-color-rule-accent);
+}
+
+/* The last label's band runs on to the right edge, so a last row with fewer items than columns
+   still reads as a row. In a full row all of it is cut off. */
+.cells .item:last-child .term {
+  position: relative;
+}
+
+.cells .item:last-child .term::after {
+  content: '';
+  position: absolute;
+  inset-block: 0 -1px; /* takes in the label's bottom line */
+  left: 100%;
+  width: 100vw;
+  background: inherit;
+  border-bottom: inherit;
 }
 
 .cells .detail {

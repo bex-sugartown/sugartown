@@ -3,6 +3,7 @@
 
 .ledger {
   position: relative;
+  isolation: isolate; /* keeps the draft badge's z-index inside the frame */
   overflow: hidden;
   background: var(--st-metadata-body-bg);
   border: 1px solid var(--st-card-border);
@@ -48,6 +49,7 @@
 /* Draft badge, over the upper-right corner */
 .draftSlot {
   position: absolute;
+  z-index: 1; /* above the last field's label, which is positioned too */
   top: 0.5rem;
   right: 0.5rem;
 }

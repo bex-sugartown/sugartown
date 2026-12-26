@@ -14,7 +14,7 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Callout } from './Callout';
-import { ContractPage } from '@sugartown/storybook-docs';
+import { ContractPage, noControl } from '@sugartown/storybook-docs';
 import calloutContract from './Callout.contract.md?raw';
 
 const meta: Meta<typeof Callout> = {
@@ -30,10 +30,10 @@ const meta: Meta<typeof Callout> = {
     },
     title:   { control: 'text', description: 'Bold label shown in the label column (or inline for banner)' },
     number:  { control: 'text', description: 'Folio number shown above the title (e.g. § 01)' },
-    role:    { control: 'text', description: 'ARIA role override. Defaults: status (banner), note (others).' },
-    ariaLabel: { control: 'text', description: 'Accessible name, e.g. with role="region".' },
+    role: noControl('ARIA role override. Defaults: status (banner), note (others).'),
+    ariaLabel: noControl('Accessible name, for example with role="region".'),
     children: { control: false, description: 'The body: one or more paragraphs.' },
-    className: { table: { disable: true } },
+    className: noControl('Extra class on the outermost element.'),
   },
   args: {
     title: 'The Challenge',

@@ -1,13 +1,7 @@
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import Form from './Form'
 
-import { snapshotStory } from '@sugartown/storybook-docs'
-const meta = {
-  title: 'Patterns/Form',
-  component: Form,
-};
-export default meta;
-
+import { example, examples, noControl, snapshotStory } from '@sugartown/storybook-docs'
 /** @type {import('./Form').FieldSchema[]} */
 const contactFields = [
   { name: 'name',    label: 'Name',    type: 'text',  required: true,  autoComplete: 'name' },
@@ -20,8 +14,24 @@ const singleEmailField = [
   { name: 'email', label: 'Email address', type: 'email', required: true, autoComplete: 'email' },
 ]
 
+const meta = {
+  title: 'Patterns/Form',
+  component: Form,
+  tags: ['autodocs'],
+  args: { onSubmit: fn(async () => {}) },
+  argTypes: {
+    fields: examples({ 'One field': singleEmailField, 'Several fields': contactFields }, 'The fields, in order: name, label, type and whether each is required'),
+    onSubmit: noControl('Called with the values once every required field is filled'),
+  },
+}
+export default meta
+
+/** Default, one form driven by the Controls: change `fields` and `submitLabel`. */
+export const Default = { args: { fields: example('One field'), submitLabel: 'Subscribe' } }
+
+/** Several fields: text, email and textarea, each marked as required. */
 // #508: every required field says so in its label and on its control before anything is submitted.
-export const ContactForm = {
+export const SeveralFields = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     for (const name of ['Name', 'Email', 'Message']) {
@@ -30,19 +40,18 @@ export const ContactForm = {
     }
   },
   args: {
-    fields: contactFields,
+    fields: example('Several fields'),
     submitLabel: 'Send message',
-    onSubmit: async (values) => { alert(JSON.stringify(values, null, 2)) },
   },
 }
 
+/** Submitted: an empty required field shows an error, then a filled form shows the success message. */
 // #50 Phase 1: submitting an empty required field shows an error and does not call onSubmit;
 // a filled form calls onSubmit with its values and shows the success message.
-export const SingleEmail = {
+export const Submitted = {
   args: {
-    fields: singleEmailField,
+    fields: example('One field'),
     submitLabel: 'Subscribe',
-    onSubmit: fn(async () => {}),
   },
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement)
@@ -60,7 +69,8 @@ export const SingleEmail = {
 }
 
 // #353: the file's one Chromatic snapshot, built from the stories above.
-export const Snapshot = snapshotStory(meta, { ContactForm, SingleEmail })
+// Submitted needs its play function, so SubmitStates below captures it.
+export const Snapshot = snapshotStory(meta, { Default, SeveralFields })
 
 // Form holds its error and success states internally, so only a play function reaches them, and
 // snapshotStory does not run play. This second snapshot (allowlisted) shows both after submitting.

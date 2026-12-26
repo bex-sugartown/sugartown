@@ -2,7 +2,7 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Table, TableWrap } from './Table';
 
-import { ContractPage, snapshotStory } from '@sugartown/storybook-docs'
+import { ContractPage, noControl, snapshotStory } from '@sugartown/storybook-docs'
 import tableContract from './Table.contract.md?raw'
 /**
  * ## Table
@@ -34,9 +34,9 @@ const meta: Meta<typeof Table> = {
     },
     density: { control: { type: 'select' }, options: ['comfortable', 'compact'] },
     variant: { control: { type: 'select' }, options: ['default', 'responsive'], description: '`responsive`: rows become cards at 860px and below.' },
-    columns:   { table: { disable: true } },
-    rows:      { table: { disable: true } },
-    children:  { table: { disable: true } },
+    columns: noControl('Column headings and keys, with rows. Leave out to pass table markup as children.'),
+    rows: noControl('The data, one object per row.'),
+    children: noControl('Table markup, in place of columns and rows.'),
   },
 };
 

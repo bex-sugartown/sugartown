@@ -1,7 +1,7 @@
 import type { ComponentType } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { MemoryRouter } from 'react-router-dom';
-import { ContractPage, snapshotStory } from '@sugartown/storybook-docs';
+import { ContractPage, example, examples, noControl, snapshotStory } from '@sugartown/storybook-docs';
 import Ledger from './Ledger';
 import ledgerContract from './Ledger.contract.md?raw';
 
@@ -86,7 +86,10 @@ const PROJECTS = {
 
 // ─── Meta ───────────────────────────────────────────────────────────────────
 
-const objectControl = { control: { type: 'object' as const } };
+const NODE_TAGS = [
+  TAGS.promptEng, TAGS.aiWorkflows, TAGS.humanInLoop, TAGS.llmWorkflows, TAGS.waysWorking,
+  TAGS.claudeCode, TAGS.processInsight, TAGS.postMortem, TAGS.contextEng,
+];
 
 const meta: Meta<typeof Ledger> = {
   title: 'Patterns/Ledger',
@@ -118,15 +121,15 @@ const meta: Meta<typeof Ledger> = {
     role: { control: 'text' },
     readingTime: { control: 'number' },
     projectId: { control: 'text' },
-    authors: objectControl,
-    industry: objectControl,
-    dateRange: objectControl,
-    tools: objectControl,
-    categories: objectControl,
-    tags: objectControl,
-    inlineTerms: objectControl,
-    projects: objectControl,
-    draftBadge: { table: { disable: true } },
+    authors: examples({ None: undefined, 'One author': [PERSON_BEX] }, 'People: name, shortName and slug.'),
+    industry: noControl('A list of industry names. Shown in Every Field.'),
+    dateRange: noControl('The start and end dates of the work. Shown in Every Field.'),
+    tools: examples({ None: undefined, 'Two tools': [TOOLS.claudeCode, TOOLS.sanity] }, 'Tool chips: name and slug.'),
+    categories: examples({ None: undefined, 'Two categories': [CATEGORIES.aiCollab, CATEGORIES.waysWorking] }, 'Category chips: name, slug and an optional colorHex for the dot.'),
+    tags: examples({ None: undefined, 'Two tags': NODE_TAGS.slice(0, 2), 'Nine tags': NODE_TAGS }, 'Tag chips: name and slug.'),
+    inlineTerms: examples({ None: undefined, 'Two terms': [GLOSSARY_TERMS.ascii, GLOSSARY_TERMS.headlessCms] }, 'Glossary term chips: term, slug and an optional abbreviation, shown in place of the term.'),
+    projects: examples({ None: undefined, 'One project': [PROJECTS.sugartown], 'Two projects': [PROJECTS.sugartown, PROJECTS.knowledgePlatform] }, 'Projects: name, slug, projectId and colorHex.'),
+    draftBadge: noControl('A badge slot for draft previews.'),
   },
 };
 
@@ -136,19 +139,16 @@ type Story = StoryObj<typeof Ledger>;
 /** Default, one Ledger driven by the Controls: try clearing a field, `projects` or `inlineTerms`. */
 export const Default: Story = {
   args: {
-    authors: [PERSON_BEX],
+    authors: example('One author'),
     contentType: 'Node',
     contentTypeHref: '/nodes',
     publishedAt: '2026-02-28',
     status: 'evergreen',
-    tools: [TOOLS.claudeCode, TOOLS.sanity],
-    categories: [CATEGORIES.aiCollab, CATEGORIES.waysWorking],
-    tags: [
-      TAGS.promptEng, TAGS.aiWorkflows, TAGS.humanInLoop, TAGS.llmWorkflows, TAGS.waysWorking,
-      TAGS.claudeCode, TAGS.processInsight, TAGS.postMortem, TAGS.contextEng,
-    ],
-    inlineTerms: [GLOSSARY_TERMS.ascii, GLOSSARY_TERMS.headlessCms],
-    projects: [PROJECTS.sugartown],
+    tools: example('Two tools'),
+    categories: example('Two categories'),
+    tags: example('Nine tags'),
+    inlineTerms: example('Two terms'),
+    projects: example('One project'),
   },
 };
 

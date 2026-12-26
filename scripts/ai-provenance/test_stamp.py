@@ -158,6 +158,10 @@ class Rendering(unittest.TestCase):
         """ST-204: the baked mark uses IBM Plex Mono Bold, the font the Function bundles and the site label uses."""
         self.assertEqual(stamp.load_font(14, stamp.load_spec()).getname(), ("IBM Plex Mono", "Bold"))
 
+    def test_layout_engine_is_basic(self):
+        """#382: the default engine differs by platform and changes the mark's width."""
+        self.assertEqual(stamp.load_font(14, stamp.load_spec()).layout_engine, stamp.BASIC)
+
     def test_mark_is_inside_the_image(self):
         with tempfile.TemporaryDirectory() as d:
             for w in (200, 480, 1920):

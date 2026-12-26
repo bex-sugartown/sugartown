@@ -2,17 +2,17 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Page } from './Page';
 
-import { snapshotStory } from '@sugartown/storybook-docs'
+import { noControl, snapshotStory } from '@sugartown/storybook-docs'
 const meta: Meta<typeof Page> = {
   title: 'Foundations/Layout/Page',
   component: Page,
   parameters: { layout: 'fullscreen' },
   argTypes: {
     size: { control: 'select', options: ['reading', 'detail', 'archive', 'site', 'bleed'], description: 'Container size for the main content region.' },
-    header: { table: { disable: true } },
-    footer: { table: { disable: true } },
-    children: { table: { disable: true } },
-    className: { table: { disable: true } },
+    header: noControl('Full-width region above the container.'),
+    footer: noControl('Full-width region below the container.'),
+    children: noControl('The main content.'),
+    className: noControl('Extra class on the outermost element.'),
   },
 };
 export default meta;

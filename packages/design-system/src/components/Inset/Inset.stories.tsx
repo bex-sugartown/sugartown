@@ -14,7 +14,7 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Inset } from './Inset';
 import { Callout } from '../Callout';
-import { ContractPage, snapshotStory } from '@sugartown/storybook-docs';
+import { ContractPage, noControl, snapshotStory } from '@sugartown/storybook-docs';
 import insetContract from './Inset.contract.md?raw'
 
 const meta: Meta<typeof Inset> = {
@@ -25,8 +25,8 @@ const meta: Meta<typeof Inset> = {
   argTypes: {
     variant: { control: { type: 'select' }, options: ['quote', 'summary'] },
     label: { control: 'text', description: 'Summary only. Visible label and region name. Default "TL;DR".' },
-    children: { table: { disable: true } },
-    className: { table: { disable: true } },
+    children: noControl('The quoted or summarised text.'),
+    className: noControl('Extra class on the outermost element.'),
   },
   args: {
     variant: 'quote',

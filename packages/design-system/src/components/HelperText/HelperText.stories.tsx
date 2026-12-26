@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, within } from 'storybook/test';
 import { HelperText } from './HelperText';
-import { ContractPage, snapshotStory } from '@sugartown/storybook-docs';
+import { ContractPage, noControl, snapshotStory } from '@sugartown/storybook-docs';
 import helperTextContract from './HelperText.contract.md?raw';
 
 const meta: Meta<typeof HelperText> = {
@@ -11,7 +11,8 @@ const meta: Meta<typeof HelperText> = {
   parameters: { layout: 'padded' },
   argTypes: {
     children: { control: 'text', description: 'The text.' },
-    className: { table: { disable: true } },
+    className: noControl('Extra class on the outermost element.'),
+    id: noControl('The control points at this id with aria-describedby.'),
   },
 };
 export default meta;

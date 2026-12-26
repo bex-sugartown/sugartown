@@ -2,15 +2,15 @@
  * ContentList — app adapter that maps content items to the DS List (register).
  *
  * The DS List/ListItem primitive is content-agnostic; this adapter owns the
- * content concerns: which field becomes the gutter tag (node → status, else
- * category), the status→dot-colour map, date formatting, and href construction
+ * content concerns: which field becomes the gutter tag (see toRow), the
+ * status→dot-colour map, date formatting, and href construction
  * via getCanonicalPath (URL Authority Rule). Replaces the old card-as-list-row
  * (ContentCard variant="listing") in list mode.
  *
  * SUG-167.
  */
 import { List } from '../design-system'
-import { getCanonicalPath } from '../lib/routes'
+import { getCanonicalPath, TYPE_LABELS } from '../lib/routes'
 import { formatDate } from '../lib/formatDate'
 import styles from './ContentList.module.css'
 
@@ -27,16 +27,16 @@ const STATUS_LABELS = {
 function toRow(item, fallbackDocType, dateField) {
   const docType = fallbackDocType ?? item._type
   const status = item.status?.toLowerCase()
-  // Node rows show status (+ dot); others show their first category. The type
-  // check honours the passed docType (entity sections) or the item's own _type
-  // (mixed archives). Category projections alias name↔title across queries.
-  const isNode = docType === 'node' || item._type === 'node'
-  const useStatus = isNode && status && STATUS_LABELS[status]
+  // One meaning per list (#73). No docType means the list mixes types, so every row shows its
+  // type. A list of one type shows what tells its rows apart: status (+ dot) for nodes, version
+  // for release notes, first category for the rest. Category projections alias name↔title.
+  const isMixed = !fallbackDocType
+  const useStatus = !isMixed && docType === 'node' && status && STATUS_LABELS[status]
   const cat = item.categories?.[0]
-  const isRelease = docType === 'releaseNote' || item._type === 'releaseNote'
-  const tag = isRelease && item.version
-    ? `v${item.version}`
-    : useStatus ? STATUS_LABELS[status] : (cat?.name ?? cat?.title)
+  let tag = cat?.name ?? cat?.title
+  if (isMixed) tag = TYPE_LABELS[docType]
+  else if (useStatus) tag = STATUS_LABELS[status]
+  else if (docType === 'releaseNote' && item.version) tag = `v${item.version}`
   return {
     key: item._id,
     tag,
@@ -47,6 +47,7 @@ function toRow(item, fallbackDocType, dateField) {
   }
 }
 
+// docType: the type of every row; leave it out when the list mixes types.
 // dateField: which item field the date column shows (publishedAt by default; ST-275 archives
 // pass the field that follows the sort). columnHeads: optional header row for the three columns.
 /** @param {{ items?: any[], docType?: string, title?: string, count?: number, dateField?: string, columnHeads?: any }} props */

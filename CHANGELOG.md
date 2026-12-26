@@ -15,6 +15,10 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 ### Other
 
 #### Added
+- #515: every Storybook Controls panel now holds only choices that change what you see: lists and objects are dropdowns of named examples, and a check blocks a commit that adds a raw editor or a box that does nothing. (`pnpm validate:story-structure`: 93 files, 0 breaks)
+- #450: every component in Storybook opens on one example you can change from the Controls, and List has a written contract. (`pnpm validate:story-structure`: 17 known gaps before, 0 after)
+- #395: Storybook's page templates match the live pages, with release notes, the release archive and categories added. (13 page stories measured at 1440px against sugartown.io: same breadcrumb, eyebrow and widths)
+- #537: `/st-p0` puts the next 10 issues (or 20) in order on the board, by dependency and then urgency, and says which get their own pull request and which share one. (update script run against a stand-in for `gh`: 3 issues ordered, an unknown number reported)
 - #514: the Divider line comes in grey as well as pink, each solid or subtle, and the phone menu now uses it, so the menu's lines are slightly darker in the light theme. (menu line contrast in light: 1.07:1 before, 1.20:1 after; article lines measured unchanged in both themes)
 - #503: a type error anywhere in the site's code, `.jsx` files included, now fails the commit and CI; the 378 that existed are fixed and nothing looks or behaves differently. (`pnpm typecheck`: 0 errors; built site compared before and after; `pnpm test:smoke`: 109 passed)
 - #506: Storybook now says what the seven form and loading components no page uses are for, and why Checkbox, Radio and Switch are kept. (`pnpm validate:contracts`: 38 of 38, 0 findings)
@@ -31,6 +35,11 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - #432: a PRD for the design-system backbone (contract per component, change protocol, story set, brief) with rollout order and five open decisions, from the 2026-12-21 post-mortem. (docs/briefs/design-system/ds-backbone-prd.md; Phase 0 claims checked against the MCP tool source and the registry.)
 
 #### Changed
+- #73: the glossary's letter filter has its own label, mixed lists such as tag pages and the library show each item's type, and a tag that shares a glossary term's name says how many items it leads to. (six same-name tags checked: five kept, monorepo to be retired)
+- #440: Storybook stories are named for what they show, not for the page that uses them. (`pnpm validate:story-titles` and `validate:registry-stories` pass)
+- #486: the close buttons on the phone menu, the filter panel and the fullscreen knowledge graph now match the site's other icon buttons, in place of two hand-built ones; the phone menu's is smaller, with a border. (measured in light and dark: 32px, was 40px and 28px; focus moves to the menu's close button on open; `pnpm test:smoke`: 109 passed)
+- #453: Dependabot PRs can reach green checks without a person pushing to them, through three secrets stored in GitHub's Dependabot store, and they skip Chromatic. (config only; proved by the next Dependabot PR after the secrets are added)
+- #527: the unused-code check starts failing pull requests on 2027-01-04 with nothing new outstanding; one unused component file is deleted, six unused exports are now private, and nine files that knip cannot see being used are listed with the reason. (`pnpm knip:check`: 16 findings outside the baseline before, 0 after)
 - #510: 27 small component faults are fixed, among them a platform side menu that stays in view, a grey ring where a score is missing, details-panel labels that wrap, and tighter header rows in compact tables. (68 page views compared before and after, 50 differ, all expected; story tests: 994 passed)
 - #511: settings that no page and no content used are gone from 18 design-system components, and the group filters on `/platform/cms` are now the same chips as the site's other filters. (56 page views compared before and after: no other change to a public page's look)
 - #392: the line above the first question in an accordion shows in the dark theme. (`/ai-ethics`: 1.03:1 against the page before, 3.15:1 after; light unchanged)
@@ -62,6 +71,17 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - #463: a repository setting, `CHROMATIC_PAUSED`, stops every Chromatic build (CI and local) while the free-plan allowance is spent, and `.github/` changes no longer count as visual. (Allowance spent by 2026-12-22; reset 2027-01-14.)
 - #435: changing a design-system component's props, variants or meaning now starts with `pnpm ds:usage` and one written target API, makes illegal combinations type errors and changes every call site in one PR. (Rule in `.claude/rules/react.md` §DS change protocol, diff approved 2026-12-21; `validate:banned-words` 0 hits.)
 - #433: the old Storybook section-rules file no longer names stories by place of use or says to show every export, and defers to `.claude/rules/storybook.md` on entries, names and order; the story template and boilerplate stop teaching the old names. (Diff approved 2026-12-21; `validate:story-titles` and `validate:snapshots` pass; #440 files the stories that still use old names.)
+- #254: sessions are told to rebuild the design system before checking a style change in a browser, and how to spot a stale build. (dev server test: an edited style shows only after the build, and the check lists the edited file)
+
+#### Fixed
+- #477: the details table at the top of articles, nodes and case studies lines its values up in every row, runs the last row's label band to the edge, and no longer doubles its right border. (Ledger story rendered at 1200px and 375px, light and dark)
+- #545: a Storybook story taller than the window keeps one background colour in the light themes instead of turning grey below the first screen. (full-page captures of two tall stories in three themes: `#ffffff` or `#0d1226` from top to bottom)
+- #501: the Story coverage figure counts a component whose cases are shown in another component's story, so it reads 100% again. (`/platform/design-system` and `/articles/pink-moon-and-ledger`: 41 of 43 before, 43 of 43 after)
+- #382: the AI label stamped into images is the same width whether the script runs on Linux or macOS, and the stamping tests run in CI again. (mark right edge at 480px: 143 on Linux's text engine before, 138 on both after; 23 of 23 tests pass under both engines)
+- #383: on the knowledge graph, List view and Grid view open the archive in that layout even when nothing is selected, instead of whichever layout was used last. (two new click-path specs: both fail on the live site, both pass with the fix; `pnpm test:smoke`: 109 other specs passed)
+- #525: on phones in the dark theme, the menu and filter panels have a solid background, so the page no longer shows through their text. (`/articles` at 375px, menu and filters open: panel 6% opaque before, solid after; lowest text contrast 6.81:1 in the menu and 4.80:1 in the filters; light unchanged)
+- #530: on the Drawer's Storybook page, the `open` switch now opens and closes the panel and follows the close button, the overlay and Escape, and the page opens at the top instead of part-way down. (browser check of 3 Docs page loads: switch and panel agree in every case, scroll position 0; before, 2,190 to 3,842 px)
+- #452: in Studio, the Brand Color picker on a category or project offers the eight Sugartown colours as swatches, where the list was empty. (colour plugin's own check: 0 of 8 accepted before, 8 of 8 after)
 
 ---
 

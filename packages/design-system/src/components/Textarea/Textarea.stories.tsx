@@ -1,8 +1,9 @@
 import type React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
+import { fn } from 'storybook/test';
 import { Textarea } from './Textarea';
 
-import { ContractPage, snapshotStory } from '@sugartown/storybook-docs'
+import { ContractPage, noControl, snapshotStory } from '@sugartown/storybook-docs'
 import textareaContract from './Textarea.contract.md?raw'
 // Textarea has no label of its own: in use it sits inside Field, which supplies one. A bare
 // Textarea story would fail the axe 'label' rule (#50), so each story gets a visually hidden
@@ -15,8 +16,16 @@ const visuallyHidden: React.CSSProperties = {
 const meta: Meta<typeof Textarea> = {
   title: 'Components/Form/Textarea',
   component: Textarea,
+  argTypes: {
+    id: noControl('Links the control to its label, and to helper or error text.'),
+    name: noControl("The field's name when the form is submitted."),
+    'aria-describedby': noControl('The ids of the helper and error text.'),
+    onChange: noControl('Called on every edit.'),
+    onBlur: noControl('Called when focus leaves the control.'),
+  },
   tags: ['autodocs'],
   parameters: { layout: 'padded' },
+  args: { onChange: fn(), onBlur: fn() },
   decorators: [
     (Story, context) => context.name === 'Contract' ? <Story /> : (
       <>

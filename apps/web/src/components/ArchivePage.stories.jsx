@@ -11,16 +11,18 @@
  *   /articles          → contentType: article
  *   /case-studies      → contentType: caseStudy
  *   /nodes             → contentType: node  (was /knowledge-graph)
+ *   /releases          → contentType: releaseNote (list only, no filter panel, no graph link)
  *   /library           → contentType: multi (article + node + caseStudy)
  */
 import { MemoryRouter } from 'react-router-dom'
-import { FilterBar, Breadcrumb, PageHeader } from '../design-system'
+import { FilterBar, Breadcrumb, PageHeader, SegmentedControl } from '../design-system'
 import ContentCard from './ContentCard'
 import { fromContentItem } from '../lib/cardModel'
+import { SORT_OPTIONS } from '../lib/archiveSort'
 import ViewToggle from './ViewToggle'
 import ContentList from './ContentList'
 import Pagination from './Pagination'
-import { mockArticles, mockNodes, mockCaseStudies, allMockItems } from './__fixtures__/mockContentCards'
+import { mockArticles, mockNodes, mockCaseStudies, mockReleaseNotes, allMockItems } from './__fixtures__/mockContentCards'
 import { mockFilterModel, mockActiveFilters } from './__fixtures__/mockFilterModel'
 import React from 'react'
 import pageStyles from '../pages/pages.module.css'
@@ -37,40 +39,6 @@ const meta = {
   decorators: [withRouter],
 };
 export default meta;
-
-// ─── SVG icons (inline — no icon library dependency in stories) ───────────────
-
-const GridIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-    <rect x="1" y="1" width="6" height="6" rx="1" fill="currentColor" />
-    <rect x="9" y="1" width="6" height="6" rx="1" fill="currentColor" />
-    <rect x="1" y="9" width="6" height="6" rx="1" fill="currentColor" />
-    <rect x="9" y="9" width="6" height="6" rx="1" fill="currentColor" />
-  </svg>
-)
-
-const ListIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-    <rect x="1" y="2" width="14" height="2.5" rx="1" fill="currentColor" />
-    <rect x="1" y="6.75" width="14" height="2.5" rx="1" fill="currentColor" />
-    <rect x="1" y="11.5" width="14" height="2.5" rx="1" fill="currentColor" />
-  </svg>
-)
-
-const GraphIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-    <line x1="8" y1="8" x2="2.5" y2="3.5" stroke="currentColor" strokeWidth="1" strokeOpacity="0.7"/>
-    <line x1="8" y1="8" x2="13.5" y2="3.5" stroke="currentColor" strokeWidth="1" strokeOpacity="0.7"/>
-    <line x1="8" y1="8" x2="2.5" y2="12.5" stroke="currentColor" strokeWidth="1" strokeOpacity="0.7"/>
-    <line x1="8" y1="8" x2="13.5" y2="12.5" stroke="currentColor" strokeWidth="1" strokeOpacity="0.7"/>
-    <line x1="2.5" y1="3.5" x2="13.5" y2="12.5" stroke="currentColor" strokeWidth="0.75" strokeOpacity="0.35"/>
-    <circle cx="8" cy="8" r="2.5" fill="currentColor"/>
-    <circle cx="2.5" cy="3.5" r="1.5" fill="currentColor"/>
-    <circle cx="13.5" cy="3.5" r="1.5" fill="currentColor"/>
-    <circle cx="2.5" cy="12.5" r="1.5" fill="currentColor"/>
-    <circle cx="13.5" cy="12.5" r="1.5" fill="currentColor"/>
-  </svg>
-)
 
 // ─── Shared archive shell — mirrors ArchivePage.jsx render structure ───────────
 //
@@ -98,14 +66,23 @@ function ArchiveShell({
       <PageHeader
         breadcrumb={breadcrumbs?.length ? <Breadcrumb items={breadcrumbs} /> : undefined}
         title={title}
-        count={items.length}
         description={description}
         italic
       />
       <div className={pageStyles.archiveSection}>
         <div className={pageStyles.archiveToolbar}>
-          <ViewToggle value={layout} onChange={() => {}} graphHref="/knowledge-graph" graphLabel="View in knowledge graph" />
+          <ViewToggle value={layout} onChange={() => {}} showGraph={docType !== 'releaseNote'} graphHref="/knowledge-graph" graphLabel="View in knowledge graph" />
           <span className={pageStyles.archiveToolbarKicker}>{kicker}</span>
+          <div className={pageStyles.archiveSort}>
+            <span className={pageStyles.archiveToolbarKicker}>Sort by</span>
+            <SegmentedControl
+              options={SORT_OPTIONS.map((o) => ({ value: o.key, label: o.label }))}
+              value="published"
+              onChange={() => {}}
+              aria-label="Sort by"
+              activeDirection="desc"
+            />
+          </div>
         </div>
 
         <div className={pageStyles.archiveSectionContent}>
@@ -122,7 +99,11 @@ function ArchiveShell({
               {empty ? (
                 <p className={pageStyles.archiveEmpty}>No results found. Try adjusting your filters.</p>
               ) : layout === 'list' ? (
-                <ContentList items={items} docType={docType} />
+                <ContentList
+                  items={items}
+                  docType={docType}
+                  columnHeads={{ tag: !docType ? 'Type' : docType === 'releaseNote' ? 'Version' : 'Category', title: 'Title', date: 'Published' }}
+                />
               ) : (
                 <div className={pageStyles.archiveGrid} data-layout={layout}>
                   {items.map((item) => (
@@ -189,8 +170,8 @@ export const NodesArchive = {
   name: 'Nodes Archive (/nodes)',
   render: () => (
     <ArchiveShell
-      title="Knowledge Graph"
-      description="A living map of AI collaboration experiments, insights, and patterns."
+      title="Agentic Caucus Nodes"
+      description="Structured notes from working sessions with the Agentic Caucus."
       kicker={`${mockNodes.length} NODES`}
       breadcrumbs={[{ label: 'Library', href: '/library' }]}
       items={mockNodes}
@@ -217,6 +198,22 @@ export const CaseStudiesArchive = {
       layout="grid"
       hasFilterBar
       totalPages={1}
+    />
+  ),
+}
+
+// ─── Releases Archive ─────────────────────────────────────────────────────────
+
+export const ReleasesArchive = {
+  name: 'Releases Archive (/releases)',
+  render: () => (
+    <ArchiveShell
+      title="Release notes"
+      kicker={`${mockReleaseNotes.length} RELEASES`}
+      breadcrumbs={[{ label: 'Library', href: '/library' }]}
+      items={mockReleaseNotes}
+      docType="releaseNote"
+      layout="list"
     />
   ),
 }
@@ -256,4 +253,4 @@ export const EmptyState = {
 }
 
 // #353: the file's one Chromatic snapshot, built from the stories above.
-export const Snapshot = snapshotStory(meta, { ArticlesArchive, ArticlesArchiveList, NodesArchive, CaseStudiesArchive, LibraryArchive, EmptyState })
+export const Snapshot = snapshotStory(meta, { ArticlesArchive, ArticlesArchiveList, NodesArchive, CaseStudiesArchive, ReleasesArchive, LibraryArchive, EmptyState })

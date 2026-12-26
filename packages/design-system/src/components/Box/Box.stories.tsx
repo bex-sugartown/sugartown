@@ -2,10 +2,16 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Box } from './Box';
 
-import { snapshotStory } from '@sugartown/storybook-docs'
+import { noControl, snapshotStory } from '@sugartown/storybook-docs'
 const meta: Meta<typeof Box> = {
   title: 'Foundations/Layout/Box',
   component: Box,
+  argTypes: {
+    className: noControl('Extra class on the outermost element.'),
+    style: noControl('Inline styles on the outermost element.'),
+    as: { control: 'select', options: ['div', 'section', 'article', 'aside', 'span'], description: 'Element the box renders as.' },
+    children: { control: 'text', description: 'The content.' },
+  },
   tags: ['autodocs'],
   parameters: {
     layout: 'padded',

@@ -1,6 +1,6 @@
 import React, { Fragment } from 'react'
 import type { Meta, StoryObj } from '@storybook/react'
-import { ContractPage } from '@sugartown/storybook-docs'
+import { ContractPage, noControl } from '@sugartown/storybook-docs'
 import Radio from './Radio'
 import radioContract from './Radio.contract.md?raw'
 
@@ -19,9 +19,9 @@ const meta: Meta = {
   decorators: [(Story, ctx) => <Fragment key={String(ctx.args.defaultChecked)}><Story /></Fragment>],
   argTypes: {
     label: { control: 'text', description: 'Text beside the radio.' },
-    id: { control: 'text' },
+    id: noControl('Links the control to its label. Made up when left out.'),
     name: { control: 'text', description: 'Radios sharing a name form a group.' },
-    className: { table: { disable: true } },
+    className: noControl('Extra class on the outermost element.'),
     disabled: { control: 'boolean' },
     defaultChecked: { control: 'boolean', description: 'Checked at the start (uncontrolled).' },
   },
