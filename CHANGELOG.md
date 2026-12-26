@@ -74,6 +74,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - #383: on the knowledge graph, List view and Grid view open the archive in that layout even when nothing is selected, instead of whichever layout was used last. (two new click-path specs: both fail on the live site, both pass with the fix; `pnpm test:smoke`: 109 other specs passed)
 - #525: on phones in the dark theme, the menu and filter panels have a solid background, so the page no longer shows through their text. (`/articles` at 375px, menu and filters open: panel 6% opaque before, solid after; lowest text contrast 6.81:1 in the menu and 4.80:1 in the filters; light unchanged)
 - #530: on the Drawer's Storybook page, the `open` switch now opens and closes the panel and follows the close button, the overlay and Escape, and the page opens at the top instead of part-way down. (browser check of 3 Docs page loads: switch and panel agree in every case, scroll position 0; before, 2,190 to 3,842 px)
+- #452: in Studio, the Brand Color picker on a category or project offers the eight Sugartown colours as swatches, where the list was empty. (colour plugin's own check: 0 of 8 accepted before, 8 of 8 after)
 
 ---
 

@@ -137,18 +137,16 @@ export default defineType({
       group: 'basics',
       options: {
         disableAlpha: true,
-        // #452: color-input never rendered {title, value} items (the list is empty in
-        // Studio); 6.1 types reject them. Cast keeps the deployed schema unchanged until #452.
         colorList: [
-          {title: 'Sugartown Pink',  value: '#FF247D'},
-          {title: 'Maroon',          value: '#b91c68'},
-          {title: 'Lime',            value: '#D1FF1D'},
-          {title: 'Seafoam',         value: '#2BD4AA'},
-          {title: 'Midnight',        value: '#0D1226'},
-          {title: 'Charcoal',        value: '#1e1e1e'},
-          {title: 'Softgrey',        value: '#94A3B8'},
-          {title: 'Blue',            value: '#0066CC'},
-        ] as unknown as string[],
+          '#FF247D', // Sugartown Pink
+          '#b91c68', // Maroon
+          '#D1FF1D', // Lime
+          '#2BD4AA', // Seafoam
+          '#0D1226', // Midnight
+          '#1e1e1e', // Charcoal
+          '#94A3B8', // Softgrey
+          '#0066CC', // Blue
+        ],
       },
     }),
 
