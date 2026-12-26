@@ -12,7 +12,7 @@ path below exists; re-check with `ls` before adding one.
 | Monorepo | root | pnpm workspaces + Turbo; `pnpm <task>` at root fans out |
 | Web app | `apps/web` | React 19, Vite 7, react-router-dom 7 (BrowserRouter, SPA); deployed by Netlify from `main` |
 | CMS | `apps/studio` | Sanity Studio v5; project `poalmzla`, dataset `production` |
-| Design system | `packages/design-system` | tokens, primitives, patterns; consumed by `apps/web` |
+| Design system | `packages/design-system` | tokens, primitives, patterns; `apps/web` imports the built `dist/`, so rebuild after an edit (`CLAUDE.md` §Browser testing pre-flight, step 4) |
 | Storybook | `apps/storybook`, `packages/storybook-docs` | component stories and Guidelines docs; Chromatic VRT |
 | Contentful POC | `apps/contentful-poc` | Next.js proof of concept, separate from the Sanity site |
 | MCP server | `packages/mcp-server` | local tools: schema, tokens, component, boundary, rule, field, epic, changelog |

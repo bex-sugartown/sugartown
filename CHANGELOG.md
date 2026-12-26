@@ -66,6 +66,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - #463: a repository setting, `CHROMATIC_PAUSED`, stops every Chromatic build (CI and local) while the free-plan allowance is spent, and `.github/` changes no longer count as visual. (Allowance spent by 2026-12-22; reset 2027-01-14.)
 - #435: changing a design-system component's props, variants or meaning now starts with `pnpm ds:usage` and one written target API, makes illegal combinations type errors and changes every call site in one PR. (Rule in `.claude/rules/react.md` §DS change protocol, diff approved 2026-12-21; `validate:banned-words` 0 hits.)
 - #433: the old Storybook section-rules file no longer names stories by place of use or says to show every export, and defers to `.claude/rules/storybook.md` on entries, names and order; the story template and boilerplate stop teaching the old names. (Diff approved 2026-12-21; `validate:story-titles` and `validate:snapshots` pass; #440 files the stories that still use old names.)
+- #254: sessions are told to rebuild the design system before checking a style change in a browser, and how to spot a stale build. (dev server test: an edited style shows only after the build, and the check lists the edited file)
 
 #### Fixed
 - #501: the Story coverage figure counts a component whose cases are shown in another component's story, so it reads 100% again. (`/platform/design-system` and `/articles/pink-moon-and-ledger`: 41 of 43 before, 43 of 43 after)
