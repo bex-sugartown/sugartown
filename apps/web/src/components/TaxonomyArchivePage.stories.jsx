@@ -2,16 +2,15 @@ import React from 'react'
 /**
  * Pages/TaxonomyArchivePage — taxonomy listing page template.
  *
- * Documents the four layout variants of TaxonomyArchivePage.jsx:
- *   - RowLayout      — /tags, /categories (row list with count)
- *   - AlphaBucketLayout — /tools (A–Z grouped grid with AlphaFilter)
- *   - PeopleLayout   — /people (row list with avatar)
- *   - ProjectsLayout — /projects (flat-grid, wide layout)
- *
- * Production routes: /tags, /categories, /tools, /people, /projects
+ * Documents the layouts of TaxonomyArchivePage.jsx, one story per route:
+ *   - /categories — rows with a colour dot and a count, under a lede
+ *   - /tags       — A to Z filter over a three-column grid
+ *   - /tools      — rows with a count
+ *   - /people     — rows with an avatar, and no breadcrumb
+ *   - /projects   — rows with a colour dot and a count
  */
 import { MemoryRouter } from 'react-router-dom'
-import { Container, Breadcrumb, PageHeader, Avatar } from '../design-system'
+import { Breadcrumb, PageHeader, Avatar } from '../design-system'
 import AlphaFilter from './AlphaFilter'
 import styles from '../pages/TaxonomyArchivePage.module.css'
 
@@ -29,186 +28,170 @@ export default meta;
 
 // ─── Fixtures ─────────────────────────────────────────────────────────────────
 
+const mockCategories = [
+  { slug: 'ai-collaboration', name: 'AI Collaboration', colorHex: '#FF247D', count: 31 },
+  { slug: 'content-architecture', name: 'Content Architecture', colorHex: '#2BD4AA', count: 14 },
+  { slug: 'design-systems', name: 'Design Systems', colorHex: '#7C3AED', count: 22 },
+  { slug: 'ways-of-working', name: 'Ways of Working', colorHex: '#D97706', count: 9 },
+]
+
 const mockTags = [
-  { _id: 't1', name: 'Design Systems', slug: { current: 'design-systems' }, count: 12 },
-  { _id: 't2', name: 'Content Strategy', slug: { current: 'content-strategy' }, count: 8 },
-  { _id: 't3', name: 'CSS', slug: { current: 'css' }, count: 7 },
-  { _id: 't4', name: 'AI', slug: { current: 'ai' }, count: 15 },
-  { _id: 't5', name: 'Workflow', slug: { current: 'workflow' }, count: 4 },
-  { _id: 't6', name: 'Typography', slug: { current: 'typography' }, count: 3 },
-  { _id: 't7', name: 'CMS', slug: { current: 'cms' }, count: 6 },
-  { _id: 't8', name: 'Sanity', slug: { current: 'sanity' }, count: 9 },
+  { slug: 'accessibility', name: 'accessibility', sublabel: 'Work that keeps pages usable by everyone', count: 9 },
+  { slug: 'ai-workflows', name: 'ai workflows', count: 15 },
+  { slug: 'cms', name: 'cms', count: 6 },
+  { slug: 'composable', name: 'composable', count: 4 },
+  { slug: 'css', name: 'css', count: 7 },
+  { slug: 'design-tokens', name: 'design tokens', sublabel: 'Named values shared by design and code', count: 12 },
+  { slug: 'governance', name: 'governance', count: 8 },
+  { slug: 'typography', name: 'typography', count: 3 },
+  { slug: 'workflow', name: 'workflow', count: 4 },
+]
+
+const mockTools = [
+  { slug: 'claude-code', name: 'Claude Code', count: 22 },
+  { slug: 'contentful', name: 'Contentful', count: 4 },
+  { slug: 'figma', name: 'Figma', count: 18 },
+  { slug: 'sanity', name: 'Sanity', count: 31 },
+  { slug: 'storybook', name: 'Storybook', count: 9 },
+  { slug: 'vite', name: 'Vite', count: 7 },
 ]
 
 const mockPeople = [
-  { _id: 'p1', name: 'Bex Walton', slug: { current: 'bex-walton' }, role: 'Design Engineer', count: 34 },
-  { _id: 'p2', name: 'Ada Lovelace', slug: { current: 'ada-lovelace' }, role: 'Mathematician', count: 5 },
-  { _id: 'p3', name: 'Grace Hopper', slug: { current: 'grace-hopper' }, role: 'Computer Scientist', count: 3 },
+  { slug: 'bex-walton', name: 'Bex Walton', sublabel: 'Design Engineer' },
+  { slug: 'ada-lovelace', name: 'Ada Lovelace', sublabel: 'Mathematician' },
+  { slug: 'grace-hopper', name: 'Grace Hopper', sublabel: 'Computer Scientist' },
 ]
-
-const mockTools = {
-  C: [
-    { _id: 'tool-1', name: 'Claude Code', slug: { current: 'claude-code' }, count: 22 },
-    { _id: 'tool-2', name: 'Contentful', slug: { current: 'contentful' }, count: 4 },
-  ],
-  F: [
-    { _id: 'tool-3', name: 'Figma', slug: { current: 'figma' }, count: 18 },
-  ],
-  S: [
-    { _id: 'tool-4', name: 'Sanity', slug: { current: 'sanity' }, count: 31 },
-    { _id: 'tool-5', name: 'Storybook', slug: { current: 'storybook' }, count: 9 },
-  ],
-  V: [
-    { _id: 'tool-6', name: 'Vite', slug: { current: 'vite' }, count: 7 },
-  ],
-}
 
 const mockProjects = [
-  { _id: 'proj-1', name: 'Sugartown Digital', slug: { current: 'sugartown-digital' }, colorHex: '#FF247D', count: 45 },
-  { _id: 'proj-2', name: 'Media Rebuild', slug: { current: 'media-rebuild' }, colorHex: '#D4A853', count: 12 },
-  { _id: 'proj-3', name: 'Knowledge Graph', slug: { current: 'knowledge-graph' }, colorHex: '#4A90D9', count: 8 },
+  { slug: 'sugartown-digital', name: 'Sugartown Digital', colorHex: '#FF247D', count: 45 },
+  { slug: 'media-rebuild', name: 'Media Rebuild', colorHex: '#D4A853', count: 12 },
+  { slug: 'knowledge-graph', name: 'Knowledge Graph', colorHex: '#4A90D9', count: 8 },
 ]
 
-// ─── Row Layout — Tags / Categories ──────────────────────────────────────────
+// ─── Shared shells — mirror TaxonomyArchivePage.jsx ───────────────────────────
 
-export const RowLayout = {
-  name: 'Row Layout (/tags, /categories)',
-  render: () => (
+/** @param {{ title: string, lede?: string, count: number, breadcrumb?: boolean, children: React.ReactNode }} props */
+function TaxonomyShell({ title, lede, count, breadcrumb = true, children }) {
+  return (
     <main className={styles.archivePage}>
       <PageHeader
-        breadcrumb={<Breadcrumb items={[{ label: 'Library', href: '/library' }]} />}
-        title="Tags"
-        count={mockTags.length}
+        breadcrumb={breadcrumb ? <Breadcrumb items={[{ label: 'Library', href: '/library' }]} /> : undefined}
+        title={title}
+        count={count}
+        description={lede}
         italic
       />
-      <Container>
-        <ul className={styles.itemList}>
-          {mockTags.map((tag) => (
-            <li key={tag._id} className={styles.item}>
-              <a href={`/tags/${tag.slug.current}`} className={styles.itemLink}>
-                <span className={styles.itemText}>
-                  <span className={styles.itemLabel}>{tag.name}</span>
-                </span>
-                <span className={styles.itemCount}>{tag.count}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </Container>
+      {children}
     </main>
+  )
+}
+
+/** @param {{ base: string, items: { slug: string, name: string, sublabel?: string, colorHex?: string, count?: number }[], avatars?: boolean }} props */
+function Rows({ base, items, avatars = false }) {
+  return (
+    <ul className={styles.itemList}>
+      {items.map((item) => (
+        <li key={item.slug} className={styles.item}>
+          <a href={`${base}/${item.slug}`} className={styles.itemLink}>
+            {item.colorHex && <span className={styles.itemColorDot} style={{ backgroundColor: item.colorHex }} aria-hidden="true" />}
+            {avatars && <Avatar name={item.name} size="lg" />}
+            <span className={styles.itemText}>
+              <span className={styles.itemLabel}>{item.name}</span>
+              {item.sublabel && <span className={styles.itemSublabel}>{item.sublabel}</span>}
+            </span>
+            {item.count && <span className={styles.itemCount}>{item.count}</span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+// ─── Categories — /categories ─────────────────────────────────────────────────
+
+export const CategoriesLayout = {
+  name: 'Categories Layout (/categories)',
+  render: () => (
+    <TaxonomyShell
+      title="Categories"
+      count={mockCategories.length}
+      lede="The top-level taxonomy. Each category gathers articles and knowledge nodes that share a working domain."
+    >
+      <Rows base="/categories" items={mockCategories} />
+    </TaxonomyShell>
   ),
 }
 
-// ─── Alpha Bucket Layout — Tools ──────────────────────────────────────────────
+// ─── Tags — /tags ─────────────────────────────────────────────────────────────
 
-export const AlphaBucketLayout = {
-  name: 'Alpha Bucket Layout (/tools)',
-  render: () => {
-    const activeLetters = new Set(Object.keys(mockTools))
-    return (
-      <main className={styles.archivePage}>
-        <PageHeader
-          breadcrumb={<Breadcrumb items={[{ label: 'Library', href: '/library' }]} />}
-          title="Tools & Platforms"
-          count={Object.values(mockTools).flat().length}
-          italic
+export const TagsLayout = {
+  name: 'Tags Layout (/tags)',
+  render: () => (
+    <TaxonomyShell
+      title="Tags"
+      count={mockTags.length}
+      lede="Free-form descriptors. Tags cross-cut categories: a piece can belong to one category and many tags."
+    >
+      <div className={styles.indexGroup}>
+        <AlphaFilter
+          activeLetters={new Set(mockTags.map((tag) => tag.name[0].toUpperCase()))}
+          filterLetter={null}
+          onSelect={() => {}}
         />
-        <Container>
-          <AlphaFilter
-            activeLetters={activeLetters}
-            filterLetter={null}
-            onSelect={() => {}}
-          />
-          <div className={styles.indexGroup}>
-            <div className={styles.indexGrid}>
-              {Object.entries(mockTools).map(([letter, items]) => (
-                <div key={letter}>
-                  <h2>{letter}</h2>
-                  <ul>
-                    {items.map((tool) => (
-                      <li key={tool._id} className={styles.listItem}>
-                        <span className={styles.listItemInner}>
-                          <span className={styles.listItemLabel}>{tool.name}</span>
-                          <span className={styles.listItemCount}>{tool.count}</span>
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-        </Container>
-      </main>
-    )
-  },
+      </div>
+      <div className={styles.indexGrid}>
+        {[0, 3, 6].map((start) => (
+          <ul key={start} className={styles.indexList}>
+            {mockTags.slice(start, start + 3).map((tag) => (
+              <li key={tag.slug}>
+                <a href={`/tags/${tag.slug}`} className={styles.listItem}>
+                  <span className={styles.listItemInner}>
+                    <span className={styles.listItemLabel}>{tag.name}</span>
+                    {tag.sublabel && <span className={styles.listItemSub}>{tag.sublabel}</span>}
+                  </span>
+                  <span className={styles.listItemCount}>{tag.count}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </TaxonomyShell>
+  ),
 }
 
-// ─── People Layout — /people ──────────────────────────────────────────────────
+// ─── Tools — /tools ───────────────────────────────────────────────────────────
+
+export const ToolsLayout = {
+  name: 'Tools Layout (/tools)',
+  render: () => (
+    <TaxonomyShell title="Tools & Platforms" count={mockTools.length}>
+      <Rows base="/tools" items={mockTools} />
+    </TaxonomyShell>
+  ),
+}
+
+// ─── People — /people ─────────────────────────────────────────────────────────
 
 export const PeopleLayout = {
   name: 'People Layout (/people)',
   render: () => (
-    <main className={styles.archivePage}>
-      <PageHeader
-        title="People"
-        count={mockPeople.length}
-      />
-      <Container>
-        <ul className={styles.itemList}>
-          {mockPeople.map((person) => (
-            <li key={person._id} className={styles.item}>
-              <a href={`/people/${person.slug.current}`} className={styles.itemLink}>
-                <Avatar name={person.name} size="lg" />
-                <span className={styles.itemText}>
-                  <span className={styles.itemLabel}>{person.name}</span>
-                  {person.role && <span className={styles.itemSublabel}>{person.role}</span>}
-                </span>
-                <span className={styles.itemCount}>{person.count}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </Container>
-    </main>
+    <TaxonomyShell title="People" count={mockPeople.length} breadcrumb={false}>
+      <Rows base="/people" items={mockPeople} avatars />
+    </TaxonomyShell>
   ),
 }
 
-// ─── Projects Layout — /projects ──────────────────────────────────────────────
+// ─── Projects — /projects ─────────────────────────────────────────────────────
 
 export const ProjectsLayout = {
   name: 'Projects Layout (/projects)',
   render: () => (
-    <main className={styles.archivePage}>
-      <PageHeader
-        breadcrumb={<Breadcrumb items={[{ label: 'Library', href: '/library' }]} />}
-        title="Projects"
-        count={mockProjects.length}
-      />
-      <Container>
-        <ul className={styles.itemList}>
-          {mockProjects.map((project) => (
-            <li key={project._id} className={styles.item}>
-              <a href={`/projects/${project.slug.current}`} className={styles.itemLink}>
-                {project.colorHex && (
-                  <span
-                    className={styles.itemColorDot}
-                    style={{ backgroundColor: project.colorHex }}
-                    aria-hidden="true"
-                  />
-                )}
-                <span className={styles.itemText}>
-                  <span className={styles.itemLabel}>{project.name}</span>
-                </span>
-                <span className={styles.itemCount}>{project.count}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </Container>
-    </main>
+    <TaxonomyShell title="Projects" count={mockProjects.length}>
+      <Rows base="/projects" items={mockProjects} />
+    </TaxonomyShell>
   ),
 }
 
 // #353: the file's one Chromatic snapshot, built from the stories above.
-export const Snapshot = snapshotStory(meta, { RowLayout, AlphaBucketLayout, PeopleLayout, ProjectsLayout })
+export const Snapshot = snapshotStory(meta, { CategoriesLayout, TagsLayout, ToolsLayout, PeopleLayout, ProjectsLayout })
