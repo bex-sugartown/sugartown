@@ -4,6 +4,11 @@
 # #455: version-update PRs target next, so a merge costs no deploy; the next /st-ship takes
 # them live. Security-update PRs ignore target-branch and always open against main (GitHub
 # docs, target-branch). Retarget each before merging: gh pr edit <n> --base next (#461).
+# #453: runs started by dependabot[bot] get Dependabot secrets, not Actions secrets, so three
+# secrets live in both stores (Settings, Secrets and variables, Dependabot): SANITY_SCHEMA_PARITY
+# (schema parity), CONTENTFUL_SPACE_ID and CONTENTFUL_ACCESS_TOKEN (build). With them a Dependabot
+# PR gets to green with no push from a person. Rotate each in both stores. Chromatic is skipped on
+# Dependabot PRs; the ship PR runs it.
 # Kill criterion: three monthly PRs in a row unmerged past the next ship → turn it off.
 version: 2
 updates:

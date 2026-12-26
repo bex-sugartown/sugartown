@@ -294,7 +294,8 @@ jobs:
     # (#366), and the head is a parent of the merge commit, so the baseline carries forward.
     # #463: CHROMATIC_PAUSED (repository variable) stops every Chromatic run while the free-plan
     # allowance is spent. Turn it off in GitHub Settings > Secrets and variables > Actions.
-    if: github.event_name == 'pull_request' && github.base_ref == 'main' && vars.CHROMATIC_PAUSED != 'true'
+    # #453: a Dependabot run has no CHROMATIC_PROJECT_TOKEN, and its security PRs open against main.
+    if: github.event_name == 'pull_request' && github.base_ref == 'main' && github.actor != 'dependabot[bot]' && vars.CHROMATIC_PAUSED != 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
