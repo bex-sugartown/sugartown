@@ -17,9 +17,9 @@ const POPOVER_WIDTH = 280 // matches .glossaryPopover in GlossaryPage.module.css
 const EDGE_GAP = 8
 
 export default function GlossaryTermChip({ term }) {
-  const [pos, setPos] = useState(null)
-  const wrapRef = useRef(null)
-  const popRef = useRef(null)
+  const [pos, setPos] = useState(/** @type {{ left: number, top: number } | null} */ (null))
+  const wrapRef = useRef(/** @type {HTMLSpanElement | null} */ (null))
+  const popRef = useRef(/** @type {HTMLSpanElement | null} */ (null))
   const popoverId = useId()
   const shown = pos !== null
 

@@ -1,6 +1,7 @@
 import React from 'react'
 import { MemoryRouter } from 'react-router-dom'
 import TrustReportSection from './TrustReportSection'
+// @ts-expect-error -- Storybook aliases lib/sanity to .storybook/mocks/sanity.js, which adds both names
 import { __setClientFetch, __resetClientFetch } from '../lib/sanity'
 import { snapshotStory } from '@sugartown/storybook-docs'
 

@@ -1,5 +1,5 @@
 /* PageSidebar.module.css — slot styles only.
- * Container (sticky shell, mobile disclosure, border) is owned by Sidebar primitive.
+ * Container (sticky column, border, hidden below 1024px) is owned by Sidebar primitive.
  */
 
 .blocks { }

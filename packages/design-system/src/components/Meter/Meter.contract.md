@@ -2,7 +2,7 @@
 
 Contract format: `docs/briefs/design-system/ds-backbone-prd.md` §4. Props and Call sites are generated: run `pnpm validate:contracts -- --write Meter`, never edit them by hand.
 
-Last verified: 2026-12-24
+Last verified: 2026-12-25
 
 ## Meaning
 
@@ -47,7 +47,7 @@ None. A Meter is not a control. A value outside its range is drawn at the neares
 | Two segments with the same `label` | unenforced: a reader cannot tell them apart |
 | `min` equal to `max` | unenforced: the percentage cannot be worked out |
 
-`tsc:` rows protect TypeScript callers only. The production callers in `apps/web` are `.jsx` and are not type-checked (#473); checked by `pnpm ds:usage Meter` on 2026-12-24.
+`tsc:` rows reach the components in this package and every render site in `apps/web`, `.jsx` included (`pnpm typecheck`, #503). They do not reach this package's own story files, or a prop passed through an untyped spread.
 
 ## Props
 

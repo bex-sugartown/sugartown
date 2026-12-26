@@ -80,6 +80,7 @@ const GraphIcon = () => (
 //
 // This is the production component tree — stories must reflect it, not <Grid>.
 
+/** @param {{ title?: string, description?: string, kicker: string, breadcrumbs: any[], items: any[], docType?: string, layout?: string, hasFilterBar?: boolean, totalPages?: number, empty?: boolean }} props */
 function ArchiveShell({
   title,
   description,

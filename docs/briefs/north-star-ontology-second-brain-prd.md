@@ -124,7 +124,7 @@ Not applicable as a field table yet. The first decision is whether definitions g
 | SUG-225 | MCP server v1, read-only repo tools | Referee tooling; model for a content tool |
 | SUG-210 | Content pipeline rules, added `page.related` | Ontology; feeds SUG-236 |
 | SUG-189, SUG-190 | Content taxonomy audit, vocabulary audit | One governed ontology |
-| SUG-186, SUG-193, SUG-211, SUG-216, #136 | Glossary and term-display work in related sections, MetadataCard, citations | Term fidelity (US-003) |
+| SUG-186, SUG-193, SUG-211, SUG-216, #136 | Glossary and term-display work in related sections, Ledger, citations | Term fidelity (US-003) |
 | #21 (SUG-73 lineage) | Knowledge-graph node renderer | Graph participation |
 | SUG-93 and `apps/web/public/llms.txt` | AEO/GEO content layer, first machine-readable entry point | Ask the site a question |
 | #95, #96, #97, SUG-256 | Liveness probes, claim honesty for published statistics | Drift is catchable |
@@ -156,7 +156,7 @@ Medium effort. Each makes the graph complete and consistent enough to cite.
 | #47 (SUG-107) Client taxonomy: string to reference | A free-text field standing in for a node | One governed ontology |
 | #42 (SUG-056) Computed enrichments, industry taxonomy, audience enum | Missing classification dimensions | One governed ontology |
 | #73 (SUG-228) Taxonomy and glossary browsing UX audit, naming collisions | Two names for one thing, found in the audit | Term fidelity |
-| #69 (SUG-208) MetadataCard max density and page-type metadata audit | Which metadata is display and which is data only | Graph participation |
+| #69 (SUG-208) Ledger max density and page-type metadata audit | Which metadata is display and which is data only | Graph participation |
 | #64 (SUG-200) AI governance vocabulary terms | Vocabulary the answers will be asked about | Term fidelity |
 | #138 Schema deployed from a branch turns main CI red | Ontology changes need a safe deploy path | Drift is catchable |
 | #105 `component-registry.json` generated but never regenerated | A register that is not regenerated is stale by the repo's own rule | Second brain with a referee |

@@ -6,8 +6,7 @@ import {summaryPortableText} from '../objects/portableTextConfig'
  * calloutSection — section builder block for highlighted callouts.
  *
  * Renders via the DS Callout component. Four variants:
- *   info (pink), tip (seafoam/Lightbulb), warn (amber/AlertTriangle),
- *   danger (red/AlertOctagon).
+ *   info (pink), tip (violet), warn (orange), danger (maroon). No icons.
  *
  * Body uses summaryPortableText (inline links, bold, italic — no headings,
  * no lists, no images). Upgraded from plain text in EPIC-0173.

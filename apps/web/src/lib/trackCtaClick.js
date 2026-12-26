@@ -5,8 +5,8 @@
  * nothing is pushed to dataLayer, and nothing is queued to replay after a
  * later accept. Never calls preventDefault, so navigation is never delayed.
  *
- * Usage (call site passes it through Button's rest props):
- *   <Button onClickCapture={() => trackCtaClick({ label, style, section: 'hero', url })} />
+ * Usage:
+ *   <Button onClick={() => trackCtaClick({ label, style, section: 'hero', url })} />
  *
  * #145
  */

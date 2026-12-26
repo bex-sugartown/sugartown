@@ -25,14 +25,14 @@ function ComponentContractsPage() {
         <tbody>
           <tr><td style={s.td}><strong>DS Card</strong></td><td style={s.td}><code style={s.code}>packages/design-system/</code></td><td style={s.td}>Named-prop API, pure presentation</td></tr>
           <tr><td style={s.td}><strong>Web Card</strong></td><td style={s.td}><code style={s.code}>apps/web/src/design-system/</code></td><td style={s.td}>SPA navigation, CSS sync</td></tr>
-          <tr><td style={s.td}><strong>ContentCard / MetadataCard</strong></td><td style={s.td}><code style={s.code}>apps/web/src/components/</code></td><td style={s.td}>Sanity data mapping to Card props</td></tr>
+          <tr><td style={s.td}><strong>ContentCard / Ledger</strong></td><td style={s.td}><code style={s.code}>apps/web/src/components/</code></td><td style={s.td}>Sanity data mapping to Card props</td></tr>
         </tbody>
       </table>
 
       <h3 style={s.h3}>When to Use Which</h3>
       <ul style={{ paddingLeft: '1.5rem' }}>
         <li><strong>ContentCard</strong> &mdash; archive pages and listings. Maps docType to card variant.</li>
-        <li><strong>MetadataCard</strong> &mdash; detail page metadata sidebars. Field grid via children.</li>
+        <li><strong>Ledger</strong> &mdash; the record of a page&rsquo;s content on every detail page: fields and linked chips, drawn by DescriptionList.</li>
         <li><strong>DS Card</strong> &mdash; only in Storybook stories or the DS package. Never import directly in web pages.</li>
       </ul>
 

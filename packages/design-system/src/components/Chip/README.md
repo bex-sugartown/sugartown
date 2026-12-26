@@ -30,7 +30,7 @@ Modifiers on a Tag or Badge: a colour dot (`color`, `dotStyle`) and an icon (`ic
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `variant` | `'badge' \| 'tag'` | none | The job. Omit for the plain neutral chip; pass `tag` for a new one. |
+| `variant` | `'badge' \| 'tag'` | required | The job: `badge` is a static status, `tag` a label or anything selectable. |
 | `label` | `string` | none | Visible text. `children` wins when both are set. |
 | `children` | `ReactNode` | none | Takes precedence over `label`. |
 | `href` | `string` | none | Renders `<a>` through the DS link seam. Not allowed on `variant="badge"`. |

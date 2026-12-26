@@ -1,6 +1,8 @@
 import React, { Fragment } from 'react'
 import type { Meta, StoryObj } from '@storybook/react'
+import { ContractPage } from '@sugartown/storybook-docs'
 import Checkbox from './Checkbox'
+import checkboxContract from './Checkbox.contract.md?raw'
 
 const meta: Meta = {
   title: 'Components/Form/Checkbox',
@@ -18,7 +20,7 @@ const meta: Meta = {
   argTypes: {
     label: { control: 'text', description: 'Text beside the box.' },
     id: { control: 'text' },
-    className: { control: 'text' },
+    className: { table: { disable: true } },
     disabled: { control: 'boolean' },
     defaultChecked: { control: 'boolean', description: 'Checked at the start (uncontrolled).' },
   },
@@ -31,19 +33,23 @@ export const Default: Story = {
   args: { label: 'Enable notifications' },
 }
 
+/** Ticked: the box is filled pink with a white tick. */
 export const Checked: Story = {
   render: () => <Checkbox label="Checked by default" defaultChecked />,
 }
 
+/** Disabled: the box is at half opacity and cannot be ticked. */
 export const Disabled: Story = {
   render: () => <Checkbox label="Disabled unchecked" disabled />,
 }
 
+/** Disabled and ticked: half opacity over the filled box. */
 export const DisabledChecked: Story = {
   name: 'Disabled + checked',
   render: () => <Checkbox label="Disabled checked" disabled defaultChecked />,
 }
 
+/** Group: several boxes, any number of them ticked. */
 export const Group: Story = {
   name: 'Checkbox group',
   render: () => (
@@ -66,4 +72,11 @@ export const Snapshot: Story = {
       <Checkbox label="Disabled checked" disabled defaultChecked />
     </div>
   ),
+}
+
+/** The contract, rendered from Checkbox.contract.md. Not a snapshot. */
+export const Contract: Story = {
+  name: 'Contract',
+  parameters: { layout: 'padded', controls: { disable: true }, actions: { disable: true } },
+  render: () => <ContractPage title="Checkbox" contract={checkboxContract} />,
 }

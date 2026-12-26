@@ -1063,6 +1063,55 @@ const PROBES = [
   },
 
   {
+    gate: 'typecheck (apps/web)',
+    // The tag name is a regex group so `ds:usage` does not count this file as a render site.
+    why: 'a prop a design-system component does not declare must be caught in a .jsx caller (#473, #503)',
+    run: () =>
+      gateProbe({
+        cmd: 'pnpm',
+        args: ['--filter', 'web', 'typecheck'],
+        success: 'caught the undeclared prop on Button',
+        breakIt: () =>
+          mutateFile(
+            'apps/web/src/components/RouteErrorBoundary.jsx',
+            (src) => src.replace(/<(Button) /, '<$1 notAProp="x" ')
+          ),
+      }),
+  },
+
+  {
+    gate: 'validate:ds-props (undeclared aria attribute)',
+    why: 'an aria-* attribute the component drops must be caught, because TypeScript skips hyphenated names (#510)',
+    run: () =>
+      gateProbe({
+        cmd: 'node',
+        args: ['scripts/validate-ds-props.js'],
+        success: 'caught the undeclared aria attribute on Button',
+        breakIt: () =>
+          mutateFile(
+            'apps/web/src/components/RouteErrorBoundary.jsx',
+            (src) => src.replace(/<(Button) /, '<$1 aria-notaprop="x" ')
+          ),
+      }),
+  },
+
+  {
+    gate: 'validate:ds-props (untyped forbidden prop)',
+    why: 'a badge Chip given an untyped href, as Sanity data is, must be caught (#473)',
+    run: () =>
+      gateProbe({
+        cmd: 'node',
+        args: ['scripts/validate-ds-props.js'],
+        success: 'caught the untyped href on a badge',
+        breakIt: () =>
+          mutateFile(
+            'apps/web/src/components/ContentCard.jsx',
+            (src) => src.replace(/<(Chip) variant="badge" /, '<$1 variant="badge" href={card.href} ')
+          ),
+      }),
+  },
+
+  {
     gate: 'validate:story-structure',
     why: 'a component story file with no Default must be caught (#434)',
     run: () =>

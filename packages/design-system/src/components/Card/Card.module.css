@@ -99,10 +99,11 @@
    Rendered when showFolio=true. Eyebrow + badge suppressed from header when active. */
 .cardFolio {
   flex-shrink: 0;
-  display: grid;
-  grid-template-columns: 1fr auto;
+  display: flex;
+  flex-wrap: wrap; /* a long status goes on its own line when there is no room beside the type (#510) */
   align-items: center;
-  gap: var(--st-space-3);
+  justify-content: space-between;
+  gap: var(--st-space-1) var(--st-space-3);
   padding: var(--st-space-1) var(--st-space-3);
   min-height: 2rem;
   background: var(--st-card-label-bg);
@@ -110,6 +111,7 @@
 }
 
 .folioLabel {
+  flex: 1 1 min-content; /* the type wraps in its own column before the status moves down */
   font-family: var(--st-font-family-mono);
   font-size: var(--st-font-size-xs);
   font-weight: 700;
@@ -130,7 +132,7 @@
   }
 }
 
-/* ── Ledger Tradition layout overrides (folio slot active) ──────────────────── */
+/* ── Athenaeum Tradition layout overrides (folio slot active) ──────────────────── */
 /* Scoped via :has(.cardFolio) — activates when showFolio=true.
    Section hairlines replace the dashed footer divider.
    Footer gains canvas bg. */
@@ -348,11 +350,21 @@
   font-size: var(--st-font-size-xs);
 }
 
-/* Pressed (ST-252): hover look without the lift, pink border and the #251 shade. The title link's ::after covers the card, so :active reaches the card through :has(). */
+/* Pressed (ST-252): hover look without the lift, pink border and the #251 shade. The title link's ::after covers the card, so :active reaches the card through :has().
+   The 100vmax spread fills a card of any size (#500). Muted text and pink links fail 4.5:1 under the shade (4.04 light;
+   4.47 and 3.70 dark), so they take the default text colour, as StatTile's do. They are set as tokens because they reach
+   the text in the slots, whose classes this file cannot name. */
 .card:has(.titleLink:active) {
+  --st-color-text-secondary: var(--st-color-text-default);
+  --st-color-text-muted: var(--st-color-text-default);
+  --st-color-text-brand: var(--st-color-text-default);
+  --st-color-link-default: var(--st-color-text-default);
+  --st-citation-color: var(--st-color-text-default);
+  --st-citation-index-color: var(--st-color-text-default);
+  --st-citation-marker-color: var(--st-color-text-default);
   transform: none;
   border-color: var(--st-color-pink);
-  box-shadow: inset 0 0 0 100px var(--st-state-pressed-shade);
+  box-shadow: inset 0 0 0 100vmax var(--st-state-pressed-shade);
 }
 
 /* Forced colours (#262): the browser removes box-shadow and replaces colours, so pressed matched hover and

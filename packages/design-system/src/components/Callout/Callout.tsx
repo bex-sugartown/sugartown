@@ -22,8 +22,6 @@ import styles from './Callout.module.css';
  * sourced from `artifacts/style 260118.css`, and had no Storybook story — which
  * is why the drift went unseen. The `icon` prop and the `default` variant were
  * removed here; see the epic doc for the recorded canonical decision.
- *
- * Mirrors: apps/web/src/design-system/components/callout/Callout.jsx
  */
 
 export type CalloutVariant = 'info' | 'tip' | 'warn' | 'danger' | 'banner';
@@ -35,9 +33,7 @@ export interface CalloutProps {
   number?: React.ReactNode;
   /** Label text. Defaults to the variant name. For `banner`, the inline label. */
   title?: string;
-  /** Body text convenience — wrapped in a <p>. Takes precedence over children. */
-  content?: React.ReactNode;
-  /** Body content. Used when `content` is not supplied. */
+  /** Body content. */
   children?: React.ReactNode;
   /** ARIA role override. Defaults: `status` for banner, `note` otherwise. */
   role?: string;
@@ -49,19 +45,17 @@ export function Callout({
   variant = 'info',
   number,
   title,
-  content,
   children,
   role,
   ariaLabel,
 }: CalloutProps) {
-  const body = content ? <p>{content}</p> : children;
   const classNames = [styles.callout, styles[variant] ?? ''].filter(Boolean).join(' ');
 
   if (variant === 'banner') {
     return (
       <div className={classNames} role={role ?? 'status'} aria-label={ariaLabel}>
         {title && <span className={styles.bannerLabel}>{title}</span>}
-        <div className={styles.bannerBody}>{body}</div>
+        <div className={styles.bannerBody}>{children}</div>
       </div>
     );
   }
@@ -74,7 +68,7 @@ export function Callout({
         {number && <span className={styles.number}>{number}</span>}
         <span className={styles.label}>{label}</span>
       </div>
-      <div className={styles.body}>{body}</div>
+      <div className={styles.body}>{children}</div>
     </aside>
   );
 }

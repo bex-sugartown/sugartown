@@ -15,6 +15,13 @@
   border-radius: var(--st-radius-xs);
 }
 
+/* The global rule only shortens an animation, and this one repeats without end (#510) */
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
+
 .text {
   height: 1em;
   width: 100%;

@@ -34,7 +34,6 @@ const meta: Meta<typeof Controlled> = {
     'aria-label': { control: 'text', description: 'Accessible name for the group' },
     defaultValue: { control: 'inline-radio', options: ['one', 'two', 'three'], description: 'Which option starts selected: the first, second or third.' },
     activeDirection: { control: 'inline-radio', options: [undefined, 'asc', 'desc'], description: 'Sort arrow on the active option (chip variant only)' },
-    iconPosition: { control: 'inline-radio', options: ['start', 'end'], description: 'Which side of the label an icon sits on (chip variant only). Same as Chip.' },
     label1: { control: 'text', description: 'Label of option 1 (chip variant; the icon variant uses it as the accessible name)' },
     label2: { control: 'text', description: 'Label of option 2' },
     label3: { control: 'text', description: 'Label of option 3. Leave empty for a two-option group.' },
@@ -78,14 +77,13 @@ function Controlled({ options, defaultValue, label1, label2, label3, icon1, icon
 
 /**
  * Default, one SegmentedControl driven by the Controls: try `variant` (chip or icon), the three labels and icons,
- * `iconPosition`, `activeDirection` and `defaultValue`.
+ * `activeDirection` and `defaultValue`.
  */
 export const Default: Story = {
   args: {
     variant: 'chip',
     'aria-label': 'View',
     defaultValue: 'one',
-    iconPosition: 'start',
     label1: 'Grid',
     label2: 'List',
     label3: '',
@@ -110,6 +108,19 @@ export const ChipMobileDesktop: Story = {
       ]}
     />
   ),
+};
+
+/** No option matches the value: none is active, and Tab still reaches the first (#510). */
+export const NoneActive: Story = {
+  args: { 'aria-label': 'Range, none active', defaultValue: 'none', label1: '7d', label2: '28d' },
+  play: async ({ canvasElement }) => {
+    const [first, last] = within(canvasElement).getAllByRole('radio');
+    await expect(first).toHaveAttribute('tabindex', '0');
+    await expect(first).toHaveAttribute('aria-checked', 'false');
+    first.focus();
+    await userEvent.keyboard('{ArrowLeft}');
+    await expect(last).toHaveAttribute('aria-checked', 'true');
+  },
 };
 
 // #50 Phase 1: click selects, arrow keys move selection and wrap, roving tabindex follows it.
@@ -286,7 +297,7 @@ export const ChipSortDirection: Story = {
 };
 
 // #353: the file's one Chromatic snapshot, one row per variant (ST-425).
-export const Snapshot = snapshotStory(meta, { Default, ChipMobileDesktop, ChipThreeOptions, IconGridList, IconThreeOptions, ChipSortDirection });
+export const Snapshot = snapshotStory(meta, { Default, ChipMobileDesktop, ChipThreeOptions, NoneActive, IconGridList, IconThreeOptions, ChipSortDirection });
 
 // ─── Contract ─────────────────────────────────────────────────────────────────
 

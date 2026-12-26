@@ -23,6 +23,7 @@ import styles from './pages.module.css'
 import { withTldr } from '../lib/tldr'
 import { formatDate } from '../lib/formatDate'
 
+/** @type {import('../components/Form').FieldSchema[]} */
 const contactFormFields = [
   { name: 'name',    label: 'Name',    type: 'text',     required: true,  autoComplete: 'name' },
   { name: 'email',   label: 'Email',   type: 'email',    required: true,  autoComplete: 'email',
@@ -30,6 +31,7 @@ const contactFormFields = [
   { name: 'message', label: 'Message', type: 'textarea', required: true },
 ]
 
+/** @param {{ slugOverride?: string, hideSidebar?: boolean }} [props] */
 export default function RootPage({ slugOverride, hideSidebar = false } = {}) {
   const { slug: slugParam } = useParams()
   const slug = slugOverride ?? slugParam
@@ -45,7 +47,7 @@ export default function RootPage({ slugOverride, hideSidebar = false } = {}) {
 
   // When inside PlatformLayout (hideSidebar=true), hoist the hero above the
   // two-column shell via the setHeroSlot context passed through <Outlet>.
-  const { setHeroSlot } = useOutletContext() ?? {}
+  const { setHeroSlot } = /** @type {any} */ (useOutletContext()) ?? {}
 
   // Detail layout — with optional page sidebar
   const { leadHero, restSections: bodySections, heroImageUrl } = extractLeadHero(page?.sections)
@@ -81,7 +83,7 @@ export default function RootPage({ slugOverride, hideSidebar = false } = {}) {
   // plugin), or publishedAt when that is later or updatedAt is empty (#344).
   const updatedSource = [page.updatedAt, page.publishedAt]
     .filter(Boolean)
-    .sort((a, b) => new Date(b) - new Date(a))[0]
+    .sort((a, b) => new Date(b).getTime() - new Date(a).getTime())[0]
   const updatedLabel = !heroShowsDate && updatedSource
     ? formatDate(updatedSource, { month: 'short', year: 'numeric' }, 'en-US')?.toUpperCase() ?? null
     : null

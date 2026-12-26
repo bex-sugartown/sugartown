@@ -12,9 +12,21 @@
   border-top: 2px solid var(--st-color-ink);
 }
 
+/* #392: --st-color-ink is midnight in both themes, so the top line vanished on the dark canvas (1.03:1).
+   Use the strong border tone there, as SectionLabel does (#390). Light stays ink. */
+[data-theme~="dark-pink-moon"] .accordion {
+  border-top-color: var(--st-color-border-strong);
+}
+
 /* ── Item ─────────────────────────────────────────────────────────────────── */
 .item {
   border-bottom: 1px solid var(--st-color-rule-accent);
+}
+
+/* ── Heading around the trigger (#510): no look of its own. Two classes outrank a page's h3 rules. ── */
+.item > .heading {
+  margin: 0;
+  font: inherit;
 }
 
 /* ── Trigger button ──────────────────────────────────────────────────────── */
@@ -90,11 +102,16 @@
 .panel {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 200ms ease;
+  /* Hidden once the panel has closed, so its links leave the Tab order (#507) */
+  visibility: hidden;
+  transition: grid-template-rows 200ms ease, visibility 0s linear 200ms;
 }
 
 .panelOpen {
   grid-template-rows: 1fr;
+  /* inherit, not visible: an open panel must not show through a hidden parent */
+  visibility: inherit;
+  transition: grid-template-rows 200ms ease, visibility 0s;
 }
 
 .panelInner {
@@ -105,19 +122,6 @@
    grid-template-rows collapses to 0fr. */
 .panelOpen .panelInner {
   padding-bottom: var(--st-space-5);
-}
-
-/* ── Light theme ─────────────────────────────────────────────────────────── */
-[data-theme="light-pink-moon"] .item {
-  border-color: var(--st-color-rule-accent);
-}
-
-[data-theme="light-pink-moon"] .trigger {
-  color: var(--st-color-text-primary);
-}
-
-[data-theme="light-pink-moon"] .chevron {
-  color: var(--st-color-text-secondary);
 }
 
 /* ── Numbered variant — Q.NN column + Cormorant text ─────────────────────── */
@@ -140,8 +144,8 @@
   line-height: 1;
 }
 
-/* Open state (ST-252): pink bottom rule; the pink rotated chevron is .chevronOpen. Two classes so it outranks the light-theme .item rule. */
-.item.itemOpen {
+/* Open state (ST-252): pink bottom rule; the pink rotated chevron is .chevronOpen. */
+.itemOpen {
   border-bottom-color: var(--st-color-pink);
 }
 

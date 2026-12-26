@@ -14,7 +14,7 @@ import styles from './ContentsStrip.module.css'
  * the top of the viewport (#266).
  */
 export default function ContentsStrip({ label, open, onOpen, breakpoint = 'lg' }) {
-  const ref = useRef(null)
+  const ref = useRef(/** @type {HTMLDivElement | null} */ (null))
 
   useEffect(() => {
     const header = document.querySelector('header')

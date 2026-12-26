@@ -372,7 +372,7 @@ Activate the migration analysis if any of these conditions are true:
 - Multi-brand theme files follow the same mirroring rule as `theme.pink-moon.css`: if a theme file must exist in both `apps/web/src/design-system/styles/` and `packages/design-system/src/styles/`, it is registered in the Mirrored File Registry and enforced by `validate:style-mirror`.
 - Stage 3 product UI: DS Card, Button, Grid, Chip are the layout primitives. No new "commerce-specific" component forks unless the component genuinely requires commerce-specific logic that cannot be expressed as props on an existing primitive.
 - Shopify Stage 2 Liquid themes: token values are injected via a Style Dictionary transform output, not manually maintained. If the transform is not in place, Stage 2 does not ship.
-- Typography: IBM Plex Mono + DM Sans + Cormorant Garamond (Ledger Tradition stack). No substitutions in any new app.
+- Typography: IBM Plex Mono + DM Sans + Cormorant Garamond (Athenaeum Tradition stack). No substitutions in any new app.
 
 ---
 

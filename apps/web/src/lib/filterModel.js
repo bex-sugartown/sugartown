@@ -37,7 +37,7 @@
  * @property {boolean} [grouped]  - True if groupByParent was applied (category facet only)
  *
  * @typedef {Object} FilterModel
- * @property {{ id: string, slug: string, title: string, contentTypes: string[] }} archive
+ * @property {{ id: string, slug: string, title: string, contentTypes: string[] }|null} archive  - null when archivePage is null
  * @property {FilterModelFacet[]} facets
  * @property {string}  [_error]   - Present only if something went wrong (archivePage null, etc.)
  *
@@ -171,7 +171,7 @@ function extractFacetItems(item, facetId) {
  *
  * @param {object} raw
  * @param {string} facetId
- * @returns {FilterModelOption|null}
+ * @returns {(Omit<FilterModelOption, 'count'> & { count?: number })|null} the caller adds `count`
  */
 function normalizeTaxonomyItem(raw, facetId) {
   if (!raw || !raw._id) return null
@@ -189,6 +189,7 @@ function normalizeTaxonomyItem(raw, facetId) {
   // Reference types require a slug
   if (!raw.slug) return null
 
+  /** @type {Omit<FilterModelOption, 'count'>} */
   const base = {
     id:    raw._id,
     label: raw.name ?? raw.title ?? '(unnamed)',

@@ -15,7 +15,7 @@ session decides and acts.
 
 ## What you are given
 
-An invocation names a component or page to review, e.g. "review the MetadataCard
+An invocation names a component or page to review, e.g. "review the Ledger
 component" or "review ProjectDetailPage". Resolve it to its files:
 
 - CSS module: `*.module.css` next to the component, or shared `pages.module.css`
@@ -54,7 +54,7 @@ Review against these dimensions in order. Each maps to a CLAUDE.md rule.
 
 3. **Component choice.** Verify DS-primitive reuse. A raw `<table>` not wrapping
    the DS `<Table>`, a raw `<button>` not wrapping `<Button>`, an inline
-   metadata layout instead of `<MetadataCard>`, or a re-implemented primitive
+   metadata layout instead of `<Ledger>`, or a re-implemented primitive
    instead of a prop variant is a Drift. A visual variation of an existing
    primitive must be a prop on that primitive, never a new component.
 

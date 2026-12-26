@@ -1,0 +1,53 @@
+/* Ledger: the frame, the lines between sections, and the links and chips inside.
+   DescriptionList (design system) owns the label and value layout. */
+
+.ledger {
+  position: relative;
+  overflow: hidden;
+  background: var(--st-metadata-body-bg);
+  border: 1px solid var(--st-card-border);
+}
+
+.section + .section {
+  border-top: 1px solid var(--st-color-rule-accent);
+}
+
+.valueLink {
+  color: var(--st-color-text-default);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.labelLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .valueLink:hover {
+    color: var(--st-color-brand-primary);
+  }
+
+  .labelLink:hover {
+    color: var(--st-color-brand-primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+
+.chipList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--st-metadata-density-chip-gap);
+  list-style: none;
+  font-size: var(--st-font-size-md); /* sets each chip row's line height */
+  margin: 0;
+  padding: 0;
+}
+
+/* Draft badge, over the upper-right corner */
+.draftSlot {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+}

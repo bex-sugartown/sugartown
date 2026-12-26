@@ -19,8 +19,9 @@
  * Returns the original value unchanged if str is falsy or not a string,
  * or if called outside a browser context (e.g. test environments without DOM).
  *
- * @param {string|null|undefined} str
- * @returns {string}
+ * @template T
+ * @param {T} str
+ * @returns {T}
  */
 export function decodeHtml(str) {
   if (!str || typeof str !== 'string') return str
@@ -28,7 +29,7 @@ export function decodeHtml(str) {
   if (typeof document === 'undefined') return str  // SSR guard (future-proof)
   const el = document.createElement('textarea')
   el.innerHTML = str
-  return el.value
+  return /** @type {T} */ (el.value)
 }
 
 /**
@@ -44,7 +45,7 @@ export function decodeHtml(str) {
  * All other block types (richImage, code, etc.) are returned unchanged.
  *
  * @param {Array|null|undefined} blocks  — Portable Text value array
- * @returns {Array}
+ * @returns {Array|null|undefined}
  */
 export function decodePortableText(blocks) {
   if (!blocks || !Array.isArray(blocks)) return blocks

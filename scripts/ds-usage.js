@@ -61,7 +61,9 @@ export function importsFromSanityUi(src, name) {
   return new RegExp(`import\\s*\\{[^}]*\\b${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b[^}]*\\}\\s*from\\s*['"]@sanity/ui['"]`).test(src);
 }
 
-/** Every render site of `name` in tracked source: { total, files, lines, freq }. Shared with ds-contract.js. */
+/**
+ * Every render site of `name` in tracked source: { total, files, lines, freq }. Shared with ds-contract.js.
+ */
 export function collectUsages(name) {
   const files = execSync("git ls-files '*.jsx' '*.tsx' '*.js' '*.ts' '*.mdx'", { cwd: root, encoding: 'utf8' })
     .split('\n').filter(Boolean).filter((f) => fs.existsSync(path.join(root, f)));

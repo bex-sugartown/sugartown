@@ -10,10 +10,11 @@
 
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { Accordion } from './Accordion';
 
-import { snapshotStory } from '@sugartown/storybook-docs'
+import { ContractPage, snapshotStory } from '@sugartown/storybook-docs'
+import accordionContract from './Accordion.contract.md?raw'
 const meta: Meta<typeof Accordion> = {
   title: 'Components/Accordion',
   component: Accordion,
@@ -23,12 +24,12 @@ const meta: Meta<typeof Accordion> = {
     multi:         { control: 'boolean', description: 'Allow multiple panels open simultaneously' },
     numbered:      { control: 'boolean', description: 'Q.NN prefix column + Cormorant text' },
     numberPrefix:  { control: 'text',    description: 'Prefix character, e.g. Q → Q.01' },
+    headingLevel:  { control: 'inline-radio', options: [2, 3, 4, 5, 6], description: 'Level of the heading around each question' },
     defaultOpen:   { table: { disable: true } },
     items:         { table: { disable: true } },
-    className:     { table: { disable: true } },
   },
   decorators: [
-    (Story) => <div style={{ maxWidth: '640px' }}><Story /></div>,
+    (Story, context) => context.name === 'Contract' ? <Story /> : <div style={{ maxWidth: '640px' }}><Story /></div>,
   ],
 };
 
@@ -82,6 +83,8 @@ export const Default: Story = {
     const second = canvas.getByRole('button', { name: /taxonomy system/ });
 
     await expect(first).toHaveAttribute('aria-expanded', 'false');
+    // #507: a closed panel is hidden, so no region is exposed and nothing in it takes focus.
+    await expect(canvas.queryByRole('region')).toBeNull();
     await userEvent.click(first);
     await expect(first).toHaveAttribute('aria-expanded', 'true');
     await expect(canvas.getByRole('region', { name: /core challenge/ })).toBeVisible();
@@ -89,6 +92,7 @@ export const Default: Story = {
     await userEvent.click(second);
     await expect(second).toHaveAttribute('aria-expanded', 'true');
     await expect(first).toHaveAttribute('aria-expanded', 'false');
+    await waitFor(() => expect(canvas.queryByRole('region', { name: /core challenge/ })).toBeNull());
 
     second.focus();
     await userEvent.keyboard('{Enter}');
@@ -127,8 +131,20 @@ export const EmptyItems: Story = {
  *  play function reaches by clicking (#353: snapshotStory does not run play). */
 export const Expanded: Story = {
   name: 'Expanded',
-  args: { items: CS_QUESTIONS, defaultOpen: ['q2'] },
+  args: { items: CS_QUESTIONS, defaultOpen: ['q2', 'q3'] },
+  // #510: single mode opens the first id only, and each question is a heading.
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getAllByRole('button', { expanded: true })).toHaveLength(1);
+    await expect(canvas.getAllByRole('heading', { level: 3 })).toHaveLength(3);
+  },
 };
 
 // #353: the file's one Chromatic snapshot, built from the stories above.
 export const Snapshot = snapshotStory(meta, { Default, Expanded, Numbered, EmptyItems })
+
+export const Contract: Story = {
+  name: 'Contract',
+  parameters: { layout: 'padded', controls: { disable: true }, actions: { disable: true } },
+  render: () => <ContractPage title="Accordion" contract={accordionContract} />,
+};

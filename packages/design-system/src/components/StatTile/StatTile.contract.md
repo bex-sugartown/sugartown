@@ -2,7 +2,7 @@
 
 Contract format: `docs/briefs/design-system/ds-backbone-prd.md` §4. Props and Call sites are generated: run `pnpm validate:contracts -- --write StatTile`, never edit them by hand.
 
-Last verified: 2026-12-24
+Last verified: 2026-12-25
 
 ## Meaning
 
@@ -58,6 +58,8 @@ Forced colours replace the hover rule and pressed shade with 1px and 3px outline
 | `loading` with `href` | unenforced: allowed, the link appears once loading ends |
 | A link inside `chip`, `bar` or `foot` when `href` is set | unenforced: it nests one link in another, which is invalid HTML |
 | A `value` with no `label` | unenforced: the number has no name |
+
+`pnpm typecheck` checks the props of every render site in `apps/web` except `StatTileSection.jsx`, which passes them through an untyped spread.
 
 ## Props
 

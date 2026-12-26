@@ -10,9 +10,9 @@ import styles from './Table.module.css';
 export interface TableWrapProps {
   caption?: React.ReactNode;
   captionMeta?: React.ReactNode;
+  /** `wide` breaks out of the text column to the full window width. */
   variant?: 'default' | 'wide';
   children: React.ReactNode;
-  className?: string;
   /** Accessible name for the scroll region. Defaults to the caption when it is a string. */
   label?: string;
 }
@@ -35,7 +35,7 @@ function useOverflowsX(ref: React.RefObject<HTMLDivElement | null>) {
   return overflows;
 }
 
-export function TableWrap({ caption, captionMeta, variant, children, className, label }: TableWrapProps) {
+export function TableWrap({ caption, captionMeta, variant, children, label }: TableWrapProps) {
   const hasCaption = !!(caption || captionMeta);
   const wrapRef = useRef<HTMLDivElement>(null);
   const overflows = useOverflowsX(wrapRef);
@@ -45,7 +45,6 @@ export function TableWrap({ caption, captionMeta, variant, children, className, 
     styles.tableWrap,
     hasCaption ? styles.hasCaption : '',
     variant === 'wide' ? styles.wrapWide : '',
-    className ?? '',
   ]
     .filter(Boolean)
     .join(' ');
@@ -78,7 +77,7 @@ export interface Column {
 export type Row = Record<string, unknown>;
 
 /* ── Table ────────────────────────────────────────────────────────────────────
- * Semantic <table> primitive with tone, zebra, layout, and density props.
+ * Semantic <table> primitive with tone, zebra and density props.
  *
  * tone:
  *   accent  — pink accent header, zebra on by default
@@ -91,15 +90,13 @@ export type Row = Record<string, unknown>;
  */
 export interface TableProps {
   tone?: 'accent' | 'subdued';
-  variant?: 'default' | 'responsive' | 'wide';
+  /** `responsive` turns rows into cards at 860px and below. `wide` is set on TableWrap. */
+  variant?: 'default' | 'responsive';
   zebra?: boolean;
   columns?: Column[];
   rows?: Row[];
-  layout?: 'auto' | 'fixed';
   density?: 'comfortable' | 'compact';
   children?: React.ReactNode;
-  className?: string;
-  style?: React.CSSProperties;
 }
 
 export function Table({
@@ -108,11 +105,8 @@ export function Table({
   zebra,
   columns,
   rows,
-  layout = 'auto',
   density = 'comfortable',
   children,
-  className,
-  style,
 }: TableProps) {
   const zebraOn = zebra ?? (tone === 'accent');
 
@@ -121,21 +115,14 @@ export function Table({
     tone === 'subdued'        ? styles.toneSubdued  : styles.toneAccent,
     zebraOn && tone === 'subdued' ? styles.zebra    : '',
     variant === 'responsive'  ? styles.responsive   : '',
-    // No `.wide` class on the <table> itself: `variant="wide"` is implemented
-    // entirely by `.wrapWide` on TableWrap (full-bleed 100vw + overflow-x).
-    // A `styles.wide` reference lived here with nothing behind it in either
-    // stylesheet — it resolved to undefined and was silently dropped by the
-    // filter below, so removing it changes no rendered output. SUG-231.
-    layout === 'fixed'        ? styles.layoutFixed  : '',
     density === 'compact'     ? styles.compact      : '',
     !zebraOn                  ? styles.noZebra      : '',
-    className ?? '',
   ]
     .filter(Boolean)
     .join(' ');
 
   return (
-    <table className={classNames} style={style}>
+    <table className={classNames}>
       {columns && rows ? (
         <>
           <thead>

@@ -2,11 +2,11 @@
 
 Contract format: `docs/briefs/design-system/ds-backbone-prd.md` §4. Props and Call sites are generated: run `pnpm validate:contracts -- --write SegmentedControl`, never edit them by hand.
 
-Last verified: 2026-12-21
+Last verified: 2026-12-25
 
 ## Meaning
 
-SegmentedControl is the joined group of options that switches one value or one view, built from Chip or IconButton so each option keeps their states.
+SegmentedControl is the group of options, joined for `chip` and spaced for `icon`, that switches one value or one view, built from Chip or IconButton so each option keeps their states.
 
 ## Use for
 
@@ -27,21 +27,25 @@ SegmentedControl is the joined group of options that switches one value or one v
 | `chip` (default) | Chip `tag`, `sm`, no lift | Text options, optional icon and direction |
 | `icon` | IconButton | Icon-only options; each needs an accessible name |
 
+Options with an `href` and options without can be mixed, as both view switches do: the first are links, the rest are buttons with `aria-pressed`. `onChange` does not run for an option with an `href`.
+
+Without `aria-label` the group is named "View options", so pass one when a page has two.
+
 ## States
 
 | State | Look |
 |---|---|
 | Option at rest | The Chip or IconButton at rest |
 | Active option | `isActive` on a Chip, `selected` on an IconButton; a radio reports `aria-checked`, a link `aria-current="page"` |
-| Keyboard | Radio groups: arrow keys select and move focus, with a roving tabindex. Link groups: arrows are off |
+| Keyboard | Radio groups: arrow keys select and move focus, with a roving tabindex. Tab reaches the active option, or the first when none is active (#510). Link groups: arrows are off |
 
 ## Forbidden combinations
 
 | Combination | Enforced by |
 |---|---|
-| `activeDirection` or `iconPosition` with `variant="icon"` | unenforced: both apply to `chip` only and are ignored |
+| `activeDirection` with `variant="icon"` | unenforced: ignored |
 | An option with neither `label` nor `ariaLabel` | unenforced: the option has no accessible name |
-| An `href` on some options but not others | unenforced: allowed, the rest render as buttons with `aria-pressed` |
+| A `value` that matches no option | unenforced: no option is drawn as active |
 
 ## Props
 
@@ -54,7 +58,6 @@ SegmentedControl is the joined group of options that switches one value or one v
 | `variant` | `'chip' \| 'icon'` | no | `'chip'` | "chip" — joined Chips with text labels (default; CWV mobile/desktop toggle, archive sort) "icon" — spaced IconButtons (archive grid/list/graph toggle) |
 | `aria-label` | `string` | no | `'View options'` | Accessible label for the control group |
 | `activeDirection` | `'asc' \| 'desc'` | no |  | Sort direction of the active option ("chip" only). |
-| `iconPosition` | `'start' \| 'end'` | no | `'start'` | Which side of the label an option's icon sits on ("chip" only). |
 <!-- /generated:props -->
 
 ## Call sites
