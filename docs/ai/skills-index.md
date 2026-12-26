@@ -1,7 +1,7 @@
 # Skills Index
 
 **Version:** v1.1
-**Last updated:** 2026-12-03 (generated block)
+**Last updated:** 2026-12-26 (generated block)
 **Owner:** Bex Head
 
 ---
@@ -36,6 +36,7 @@ not the table. `pnpm docs:skills-index --check` fails when it is stale.
 | `st-morning` | `/st-morning` | `skills/` | Run the Sugartown morning housekeeping check — git health, service status, branch briefing and recommended actions |
 | `st-new-epic` | `/st-new-epic` | `skills/` | Create a new Sugartown epic — GitHub issue + backlog stub + commit |
 | `st-new-tool` | `/st-new-tool` | `skills/` | File a new Sugartown tool — validator, gate, hook, script, generator, command or skill. |
+| `st-p0` | `/st-p0` | `skills/` | Prioritize the Sugartown board. |
 | `st-post-mortem` | `/st-post-mortem` | `commands/` | Thin command. Prompt: `docs/post-mortem-prompt.md` |
 | `st-prd-ai-writer` | `/st-prd-ai-writer` | `skills/` | Write the AI-facing requirements document for Sugartown work: a PRD in agent-executable form, sitting between the human PRD (st-prd-writer) and the epic (st-epic-writer). |
 | `st-prd-writer` | `/st-prd-writer` | `skills/` | Write a human-facing Product Requirements Document for CMS/headless architecture, design system governance, or ecommerce/platform implementation work. |

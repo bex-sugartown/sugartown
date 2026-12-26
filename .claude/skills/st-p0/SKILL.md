@@ -1,0 +1,146 @@
+---
+name: st-p0
+description: Prioritize the Sugartown board. Builds an ordered Todo queue of 10 issues (or 20, "/st-p0 20"), starting from what is already Todo or High, grouped by dependency, then ranked by urgency, and says which issues get their own PR and which share a batched PR. Updates the board after one approval. Use when Bex says "prioritize the backlog", "what's next", "re-order Todo", "which issues can be batched", or "/st-p0".
+---
+
+# /st-p0: prioritize the queue
+
+Produce one ordered queue and its PR plan, get one approval, then update the board. Never start
+work on an issue: Bex starts it with "execute #N" or "execute batch A".
+
+## Arguments
+
+| Argument | Meaning | Default |
+|---|---|---|
+| a number, `10` or `20` | size of the finished Todo queue, issues already in Todo included | 10 |
+| `content` | include issues labelled `content` | left where they are |
+| any other words | a filter, such as "no chromatic" or "storybook only" | none |
+
+## Step 1: Read the board
+
+Read only. `$S` is this session's scratchpad directory; write the path out in each command.
+
+```bash
+gh project item-list 1 --owner bex-sugartown --limit 1000 --format json > $S/board.json
+gh api graphql --paginate -f query='query($endCursor:String){repository(owner:"bex-sugartown",name:"sugartown"){issues(states:OPEN,first:50,after:$endCursor){pageInfo{hasNextPage endCursor} nodes{number title body createdAt labels(first:15){nodes{name}} blockedBy(first:10){nodes{number state}} blocking(first:10){nodes{number state}} relatesTo(first:20){nodes{number state}} parent{number state}}}}}' \
+  | jq -s '[.[].data.repository.issues.nodes[]]' > $S/open.json
+gh pr list --state open --json number,title,body,baseRefName > $S/prs.json
+git fetch -q origin
+```
+
+`board.json` lists items in board order, so it also gives the current Todo order.
+
+## Step 2: Choose the issues
+
+1. **Start with every open issue that is `Todo`, or `High` or `Urgent` at any status except
+   `On Hold`, `In Progress` and `Done`.** Read each body and its comments in full.
+2. **Check each one is still needed.** Compare it with `origin/next`, the `[Unreleased]` section
+   of `CHANGELOG.md` and the open PRs. List any that are finished, duplicated or out of date.
+3. **Fill the free places from `Backlog`:** first issues related to one already chosen, then the
+   most urgent of the rest. Read the body of each issue before choosing it, not only its title.
+4. **Leave out an issue with no objective or acceptance criteria**, in its body or in the
+   `docs/backlog/` doc the body links to. Name it and what is missing.
+   An issue gets no Priority and does not leave `Backlog` until its scope is complete.
+
+If the starting set is already larger than the number asked for, promote nothing. Show the extra
+issues below a line in the queue. Do not demote them without asking.
+
+`In Progress` and `On Hold` issues are not counted and not moved. Name any that a queued issue
+waits for.
+
+## Step 3: Order them
+
+**Group first, then rank the groups.** Two issues are in one group when one blocks the other,
+they are linked as related, or they change the same files. Find links in `blockedBy`, `blocking`,
+`relatesTo` and `parent`, and in body text: most dependencies are written only as prose ("after
+#N", "blocked on #N", "depends on #N"). Confirm shared files with `git grep`.
+
+Inside a group, the issue that others wait for goes first. This beats urgency.
+
+Rank the groups by their most urgent issue:
+
+| Rank | Urgency |
+|---|---|
+| 1 | a dated deadline, a security problem, or something blocking every PR |
+| 2 | a bug visitors see on the live site, accessibility included |
+| 3 | a wrong public number or claim |
+| 4 | a check that is switched off or passes wrongly |
+| 5 | a fault only editors or sessions see |
+| 6 | cleanup, stories and docs |
+| 7 | large work that needs a design decision from Bex first |
+
+On a tie, the smaller issue goes first. A batch sits together in the queue.
+
+## Step 4: Plan the PRs
+
+Apply `docs/workflows/ship-and-close-out.md` §2b to every group. A group that passes all of its
+conditions is a batch, one PR. Everything else is one PR per issue. Being related is not enough:
+two visitor-facing fixes stay in separate PRs, even in the same component.
+
+- Name batches A, B, C in queue order, and give each issue's order inside the batch.
+- If a batch depends on a choice Bex has not made, say which choice splits it.
+- If one issue has a deadline, say when to split the batch rather than wait.
+
+## Step 5: Show the plan in chat
+
+Link every issue. Keep "Why here" to one short sentence. Leave out a section that is empty.
+
+1. **One line:** how many issues, how many PRs, how many are newly promoted.
+2. **Queue:** `# | Issue | Why here | PR`. The PR column says `own` or `Batch A`. Mark promoted
+   issues **new**.
+3. **Batches:** one entry each, always printed: its issues in order, why they can share a PR, and
+   the words to start it ("execute batch A in a single PR").
+4. **Order that matters:** only real dependencies, one line each ("#486 after #525: both change
+   the Drawer").
+5. **Needs you:** decisions, vspec sign-offs and rule-file diffs, by issue.
+6. **Left out:** issues that were close, with the reason, and any that look finished or duplicated.
+
+## Step 6: Ask once
+
+One `AskUserQuestion` call. Put the ordered list and batches in the recommended option's `preview`,
+because the popup can cover the chat.
+
+- **Board:** "Apply this order and promote N issues (Recommended)" / "Re-order only, promote
+  nothing" / "Change nothing, I have edits". Drop the second option when nothing is promoted.
+- **Finished or duplicate issues:** a second question, only when Step 2 found some. Closing an
+  issue and commenting on it are public.
+
+With no popup tool (a scheduled run), stop after Step 5 and change nothing.
+
+## Step 7: Update the board
+
+Run only what was approved. List the issue numbers in queue order:
+
+```bash
+cat > $S/apply.sh <<'SH'
+S=$1; shift
+P=PVT_kwHODqg2Fc4BP7M2; STATUS=PVTSSF_lAHODqg2Fc4BP7M2zg-MUFI; PRIORITY=PVTSSF_lAHODqg2Fc4BP7M2zhdTuD8
+TODO=9daaa907; HIGH=87e13e6c
+prev=""
+for n in "$@"; do
+  read -r id st pr < <(jq -r --argjson n "$n" '.items[]|select(.content.number==$n)|"\(.id) \(.status//"none"|gsub(" ";"_")) \(.priority//"none")"' "$S/board.json")
+  [ -n "$id" ] || { echo "NOT ON BOARD $n"; continue; }
+  [ "$st" = Todo ] || gh project item-edit --id "$id" --project-id $P --field-id $STATUS --single-select-option-id $TODO >/dev/null || echo "FAILED status $n"
+  case "$pr" in High|Urgent) ;; *) gh project item-edit --id "$id" --project-id $P --field-id $PRIORITY --single-select-option-id $HIGH >/dev/null || echo "FAILED priority $n";; esac
+  if [ -z "$prev" ]; then
+    gh api graphql -f query='mutation($p:ID!,$i:ID!){updateProjectV2ItemPosition(input:{projectId:$p,itemId:$i}){clientMutationId}}' -f p=$P -f i="$id" >/dev/null || echo "FAILED move $n"
+  else
+    gh api graphql -f query='mutation($p:ID!,$i:ID!,$a:ID!){updateProjectV2ItemPosition(input:{projectId:$p,itemId:$i,afterId:$a}){clientMutationId}}' -f p=$P -f i="$id" -f a="$prev" >/dev/null || echo "FAILED move $n"
+  fi
+  prev=$id
+done
+SH
+bash $S/apply.sh $S 499 507 509
+```
+
+An issue that is already `Urgent` keeps it. Never set `In Progress` or `Done` here.
+
+Then read the board again and compare the Todo order with the approved queue:
+
+```bash
+gh project item-list 1 --owner bex-sugartown --limit 1000 --format json \
+  | jq -r '.items[]|select(.status=="Todo")|"\(.content.number) \(.priority) \(.title)"'
+```
+
+Report only what changed, any `FAILED` or `NOT ON BOARD` line, and the first issue or batch to
+start. Do not print the queue a second time.

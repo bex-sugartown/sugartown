@@ -59,6 +59,7 @@ Frequently used:
 - `/st-write-blog` — draft an article locally, then as a Sanity draft
 - `/st-write-node` — draft a Knowledge Graph node locally, then as a Sanity draft
 - `/st-glossy` — add a glossary term to sugartown.io
+- `/st-p0` — prioritize the board: an ordered Todo queue and which issues share a PR
 - `/st-morning` — morning housekeeping (git health, branch map, board status)
 
 ### Agentic Caucus
