@@ -360,6 +360,12 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       # stamp-ai-image's tests compare the Function with scripts/ai-provenance/stamp.py (#382).
+      # Python is pinned with Pillow, so a new runner image cannot leave it without a wheel.
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
       - name: Install Pillow
         run: python3 -m pip install pillow==11.1.0
 
