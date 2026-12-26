@@ -47,8 +47,9 @@ export const CustomSize: Story = {
   args: { variant: 'block', width: '200px', height: '120px' },
 };
 
-/** A whole card: a picture and four lines of text. */
-export const ArticlePreview: Story = {
+/** Combined shapes: one block and four text lines of different widths. */
+export const CombinedShapes: Story = {
+  name: 'Combined shapes',
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', maxWidth: '400px' }}>
       <Skeleton variant="block" height="180px" />
@@ -61,7 +62,7 @@ export const ArticlePreview: Story = {
 };
 
 // #353: the file's one Chromatic snapshot, built from the stories above.
-export const Snapshot = snapshotStory(meta, { Default, TextLine, Block, Circle, CustomSize, ArticlePreview })
+export const Snapshot = snapshotStory(meta, { Default, TextLine, Block, Circle, CustomSize, CombinedShapes })
 
 /** The contract, rendered from Skeleton.contract.md. Not a snapshot. */
 export const Contract: Story = {

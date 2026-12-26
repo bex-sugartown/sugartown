@@ -8,9 +8,7 @@ import { snapshotStory } from '@sugartown/storybook-docs'
 /**
  * ## FilterBar
  *
- * No variant prop — FilterBar has a single visual form. `In Drawer` below
- * shows the same component rendered inside the mobile archive drawer
- * context (SUG-173); that's a usage context, not a component variant.
+ * No variant prop: FilterBar has a single visual form, so Default is its only story (#440).
  *
  * Each facet (`filterModel.facets[]`) renders as a `<fieldset>` of
  * checkboxes — every facet supports selecting more than one option at
@@ -143,72 +141,5 @@ export const Default: Story = {
   },
 };
 
-/**
- * In Drawer — simulates the mobile archive drawer context (SUG-173).
- * FilterBar fills the scrollable body of a 320px panel; footer buttons sit below.
- */
-export const InDrawer: Story = {
-  name: 'In Drawer (mobile archive)',
-  decorators: [
-    (Story) => (
-      <div
-        style={{
-          width: '320px',
-          height: '540px',
-          display: 'flex',
-          flexDirection: 'column',
-          border: '1px solid #e5e5e5',
-          borderRadius: '4px',
-          overflow: 'hidden',
-          background: '#fff',
-        }}
-      >
-        <div style={{ flex: 1, overflowY: 'auto' }}>
-          <Story />
-        </div>
-        <div
-          style={{
-            borderTop: '1px solid #e5e5e5',
-            padding: '12px 16px',
-            display: 'flex',
-            gap: '8px',
-          }}
-        >
-          <button
-            type="button"
-            style={{
-              flex: 1,
-              padding: '8px 12px',
-              border: '1px solid #aaa',
-              background: 'transparent',
-              cursor: 'pointer',
-              fontSize: '0.8125rem',
-              color: '#666',
-            }}
-          >
-            Clear all
-          </button>
-          <button
-            type="button"
-            style={{
-              flex: 2,
-              padding: '8px 12px',
-              background: 'var(--st-color-pink-600)',
-              border: 'none',
-              color: '#fff',
-              cursor: 'pointer',
-              fontSize: '0.8125rem',
-              fontWeight: 600,
-            }}
-          >
-            Done
-          </button>
-        </div>
-      </div>
-    ),
-  ],
-  render: () => <FilterBarStory />,
-};
-
 // #353: the file's one Chromatic snapshot, built from the stories above.
-export const Snapshot = snapshotStory(meta, { Default, InDrawer })
+export const Snapshot = snapshotStory(meta, { Default })

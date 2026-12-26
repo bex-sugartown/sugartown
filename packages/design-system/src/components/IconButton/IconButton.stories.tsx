@@ -128,10 +128,11 @@ export const Disabled: Story = {
   render: (args) => <IconButton {...args}><X size={16} aria-hidden="true" /></IconButton>,
 }
 
-/* ── Use cases ────────────────────────────────────────────────────────────── */
+/* ── Icons ────────────────────────────────────────────────────────────────── */
 
-export const ArchiveLayoutToggle: Story = {
-  name: 'Archive layout toggle (non-Lucide)',
+/** Custom SVG icons, drawn at the call site and not from Lucide: they take the button's colour. */
+export const CustomIcons: Story = {
+  name: 'Custom SVG icons',
   parameters: { controls: { disable: true } },
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', alignItems: 'flex-start' }}>

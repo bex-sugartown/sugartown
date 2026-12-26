@@ -27,6 +27,7 @@ const meta: Meta<typeof ButtonGroup> = {
 export default meta;
 type Story = StoryObj<typeof ButtonGroup>;
 
+/** Default, three buttons driven by the Controls: try align and wrap. */
 export const Default: Story = {
   args: { align: 'start', wrap: true },
   render: (args) => (
@@ -38,6 +39,7 @@ export const Default: Story = {
   ),
 };
 
+/** Centred, `align="center"`. */
 export const Centered: Story = {
   args: { align: 'center', wrap: true },
   render: (args) => (
@@ -48,28 +50,8 @@ export const Centered: Story = {
   ),
 };
 
-export const HeroPattern: Story = {
-  name: 'Hero pattern (center, primary + secondary)',
-  render: () => (
-    <ButtonGroup align="center">
-      <Button variant="primary" href="/contact">Book a call</Button>
-      <Button variant="secondary" href="/case-studies">See the work</Button>
-    </ButtonGroup>
-  ),
-};
-
-export const CTASectionPattern: Story = {
-  name: 'CTASection pattern (center, wrapping)',
-  render: () => (
-    <ButtonGroup align="center" wrap>
-      <Button variant="primary">Get started</Button>
-      <Button variant="tertiary">Learn more</Button>
-    </ButtonGroup>
-  ),
-};
-
 // #353: the file's one Chromatic snapshot, built from the stories above.
-export const Snapshot = snapshotStory(meta, { Default, Centered, HeroPattern, CTASectionPattern })
+export const Snapshot = snapshotStory(meta, { Default, Centered })
 
 export const Contract: Story = {
   name: 'Contract',

@@ -84,12 +84,12 @@ export const Multiple: Story = {
 
 
 /* ══════════════════════════════════════════════════════
-   ③ In-prose — Citation inside long-form article body
-   NOT inside a card — validates typography layer ownership
+   ③ Relaxed line height — markers must not push the lines
+   apart in text set with more leading
    ══════════════════════════════════════════════════════ */
 
-export const InProse: Story = {
-  name: 'In-Prose — Article Body',
+export const RelaxedLineHeight: Story = {
+  name: 'Relaxed line height',
   render: () => (
     <div style={{ maxWidth: 640, lineHeight: 'var(--st-line-height-relaxed)' }}>
       <h2 style={{
@@ -255,7 +255,7 @@ export const TwoLists: Story = {
   },
 };
 
-export const Snapshot = snapshotStory(meta, { Default, Multiple, InProse, Stress, TokenAudit, TwoLists })
+export const Snapshot = snapshotStory(meta, { Default, Multiple, RelaxedLineHeight, Stress, TokenAudit, TwoLists })
 
 export const Contract: Story = {
   name: 'Contract',

@@ -41,8 +41,8 @@ export const Default = {
   },
 }
 
-/** Latest items, three linked titles, one of them still loading. */
-export const LatestItems = {
+/** Linked tiles, three in a row, the last one still loading. */
+export const LinkedTiles = {
   args: {
     name: 'Recently shipped',
     columns: 3,
@@ -67,4 +67,4 @@ export const NoLabel = {
   },
 }
 
-export const Snapshot = snapshotStory(meta, { Default, LatestItems, NoLabel }, { gap: 48 })
+export const Snapshot = snapshotStory(meta, { Default, LinkedTiles, NoLabel }, { gap: 48 })

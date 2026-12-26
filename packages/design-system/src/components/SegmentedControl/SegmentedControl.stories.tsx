@@ -95,8 +95,8 @@ export const Default: Story = {
 };
 
 /** Chip variant, two options: joined Chips with labels, as the CWV Mobile and Desktop toggle. */
-export const ChipMobileDesktop: Story = {
-  name: 'Chip, Mobile / Desktop',
+export const ChipTwoOptions: Story = {
+  name: 'Chip, two options',
   args: { 'aria-label': 'Form factor', defaultValue: 'mobile' },
   render: (args) => (
     <Controlled
@@ -126,7 +126,7 @@ export const NoneActive: Story = {
 // #50 Phase 1: click selects, arrow keys move selection and wrap, roving tabindex follows it.
 /** Chip variant, three options: click selects, arrow keys move the selection and wrap, the tab stop follows it. */
 export const ChipThreeOptions: Story = {
-  name: 'Chip, Three options',
+  name: 'Chip, three options',
   args: { 'aria-label': 'Time range', defaultValue: '28d' },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -200,8 +200,8 @@ const GraphIcon = () => (
 );
 
 /** Icon variant, two options: spaced IconButtons, as the archive Grid and List toggle. */
-export const IconGridList: Story = {
-  name: 'Icon, Grid / List',
+export const IconTwoOptions: Story = {
+  name: 'Icon, two options',
   args: { 'aria-label': 'Layout', defaultValue: 'grid' },
   render: (args) => (
     <Controlled
@@ -215,9 +215,9 @@ export const IconGridList: Story = {
   ),
 };
 
-/** Icon variant, three options: the archive toggle with the Graph view added. */
+/** Icon variant, three options. */
 export const IconThreeOptions: Story = {
-  name: 'Icon, Grid / List / Graph',
+  name: 'Icon, three options',
   args: { 'aria-label': 'View', defaultValue: 'grid' },
   play: async ({ canvasElement }) => {
     const group = within(canvasElement).getByRole('radiogroup', { name: 'View' });
@@ -271,9 +271,9 @@ function SortDemo({ start }: { start: { value: string; dir: 'asc' | 'desc' } }) 
   );
 }
 
-/** Chip variant, sort direction: the active option shows an arrow and its accessible name carries the direction. */
+/** Chip variant with `activeDirection`: the active option shows an arrow and its accessible name carries the direction. */
 export const ChipSortDirection: Story = {
-  name: 'Chip, Sort direction',
+  name: 'Chip, with a direction arrow',
   parameters: { layout: 'padded' },
   render: () => (
     <div style={{ display: 'grid', gap: '1rem' }}>
@@ -297,7 +297,7 @@ export const ChipSortDirection: Story = {
 };
 
 // #353: the file's one Chromatic snapshot, one row per variant (ST-425).
-export const Snapshot = snapshotStory(meta, { Default, ChipMobileDesktop, ChipThreeOptions, NoneActive, IconGridList, IconThreeOptions, ChipSortDirection });
+export const Snapshot = snapshotStory(meta, { Default, ChipTwoOptions, ChipThreeOptions, NoneActive, IconTwoOptions, IconThreeOptions, ChipSortDirection });
 
 // ─── Contract ─────────────────────────────────────────────────────────────────
 

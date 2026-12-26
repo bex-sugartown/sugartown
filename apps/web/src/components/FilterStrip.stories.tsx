@@ -51,22 +51,14 @@ export const Default: Story = {
   args: { filters: GRAPH_FILTERS, defaultKey: 'all' },
 }
 
-export const ArticleActive: Story = {
+/** Active chip, a chip other than the first selected. */
+export const ActiveChip: Story = {
   render: () => <Controlled defaultKey="article" />,
-  name: 'Article chip active',
+  name: 'Active chip',
 }
 
-export const CaseStudyActive: Story = {
-  render: () => <Controlled defaultKey="caseStudy" />,
-  name: 'Case Study chip active',
-}
-
-export const NodeActive: Story = {
-  render: () => <Controlled defaultKey="node" />,
-  name: 'Node chip active — dark ledger pill',
-}
-
-export const NoChipTokens: Story = {
+/** No colour dots, filters without a `dotToken`. */
+export const NoDots: Story = {
   render: () => (
     <Controlled
       filters={[
@@ -77,8 +69,8 @@ export const NoChipTokens: Story = {
       count="12 items visible"
     />
   ),
-  name: 'No chip tokens — neutral active fallback',
+  name: 'No colour dots',
 }
 
 // #353: the file's one Chromatic snapshot, built from the stories above.
-export const Snapshot = snapshotStory(meta, { Default, ArticleActive, CaseStudyActive, NodeActive, NoChipTokens })
+export const Snapshot = snapshotStory(meta, { Default, ActiveChip, NoDots })

@@ -71,7 +71,8 @@ export const Default: Story = {
   },
 };
 
-export const Architecture: Story = {
+/** Subgraphs, two groups drawn top to bottom. */
+export const Subgraphs: Story = {
   args: {
     code: ARCHITECTURE_FLOW,
     caption: 'Design system layer architecture',
@@ -80,4 +81,4 @@ export const Architecture: Story = {
 };
 
 // #353: the file's one Chromatic snapshot, built from the stories above.
-export const Snapshot = snapshotStory(meta, { Default, Architecture })
+export const Snapshot = snapshotStory(meta, { Default, Subgraphs })

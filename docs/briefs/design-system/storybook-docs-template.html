@@ -294,11 +294,12 @@ kbd{font-family:var(--st-font-family-mono);font-size:.7rem;padding:2px 7px;backg
   <div class="nav-cat">Patterns</div>
   <div class="nav-group">PageHeader</div>
   <a class="nav-item active">Docs</a>
-  <a class="nav-item story">Archive — Articles</a>
-  <a class="nav-item story">Entity — Person Folio</a>
-  <a class="nav-item story">Entity — Tool Folio</a>
-  <a class="nav-item story">Taxonomy — Tag Detail</a>
-  <a class="nav-item story">With Actions</a>
+  <a class="nav-item story">Default</a>
+  <a class="nav-item story">With count, italic title</a>
+  <a class="nav-item story">With media, tint and eyebrow, italic title</a>
+  <a class="nav-item story">With actions</a>
+  <a class="nav-item story">Snapshot (Chromatic)</a>
+  <a class="nav-item story">Guidelines</a>
   <div class="nav-group">Ledger</div>
   <div class="nav-group">ContentCard</div>
   <div class="nav-cat">Pages</div>
@@ -369,7 +370,7 @@ kbd{font-family:var(--st-font-family-mono);font-size:.7rem;padding:2px 7px;backg
       <div class="preview-wrap">
         <div class="preview-tbar">
           <span class="preview-label">Preview</span>
-          <span class="preview-story-name">Entity — Person Folio</span>
+          <span class="preview-story-name">Default</span>
         </div>
         <div id="live-mount"></div>
       </div>
@@ -482,12 +483,12 @@ kbd{font-family:var(--st-font-family-mono);font-size:.7rem;padding:2px 7px;backg
         <span class="p-must">Must Have</span><span class="cov pm-y">PM ✓</span><span class="cov sb-y">SB ✓</span>
         <span class="sec-rule"></span>
       </div>
-      <div class="anote">RULES — One block per named story export. Order matches export order in the .stories.tsx file. Story name is verbatim from the display name. Preview tab is default. Code tab shows the render() source. Show all named exports; do not cherry-pick. The Controls panel in section 02 covers individual prop exploration — stories here show usage context.</div>
+      <div class="anote">RULES — One block per named story export. Order matches export order in the .stories.tsx file. Story name is verbatim from the display name. Preview tab is default. Code tab shows the render() source. Show all named exports; do not cherry-pick. The Controls panel in section 02 covers individual prop exploration — each story here shows one variant or one state, never a place the component is used.</div>
 
-      <!-- Story: Archive -->
+      <!-- Story: With count -->
       <div class="story-block">
         <div class="story-hd">
-          <span class="story-name">Archive — Articles</span>
+          <span class="story-name">With count, italic title</span>
           <div class="story-btns">
             <button class="s-btn on" onclick="stab(this,'sp1','sc1')">Preview</button>
             <button class="s-btn" onclick="stab(this,'sc1','sp1')">Code</button>
@@ -496,8 +497,8 @@ kbd{font-family:var(--st-font-family-mono);font-size:.7rem;padding:2px 7px;backg
         <div class="story-canvas" id="sp1"><div class="m-ph"><div class="m-ph-inner"><div class="m-top"><span class="m-bc">← Articles</span></div><div class="m-body"><div><div class="m-title">Articles <span class="m-count">24</span></div><div class="m-desc">Writing on design engineering, content strategy, and the systems that hold them together.</div></div></div></div></div></div>
         <div class="story-code" id="sc1">
           <div class="code-hd"><span class="code-lang">TSX</span><button class="copy-btn" onclick="cp(this,'csc1')">Copy</button></div>
-<pre class="code" id="csc1"><span class="t-kw">export const</span> ArchiveDefault: Story = <span class="t-br">{</span>
-  name: <span class="t-st">'Archive — Articles'</span>,
+<pre class="code" id="csc1"><span class="t-kw">export const</span> WithCount: Story = <span class="t-br">{</span>
+  name: <span class="t-st">'With count, italic title'</span>,
   render: () <span class="t-kw">=></span> (
     <span class="t-br">&lt;</span><span class="t-cp">PageHeader</span>
       <span class="t-pr">breadcrumb</span>=<span class="t-br">{</span>&lt;<span class="t-cp">Breadcrumb</span> <span class="t-pr">items</span>=<span class="t-br">{[{</span><span class="t-pr">label</span>:<span class="t-st">'Articles'</span><span class="t-br">}]}</span> /&gt;<span class="t-br">}</span>
@@ -510,10 +511,10 @@ kbd{font-family:var(--st-font-family-mono);font-size:.7rem;padding:2px 7px;backg
         </div>
       </div>
 
-      <!-- Story: Entity -->
+      <!-- Story: With media and tint -->
       <div class="story-block">
         <div class="story-hd">
-          <span class="story-name">Entity — Person Folio</span>
+          <span class="story-name">With media, tint and eyebrow, italic title</span>
           <div class="story-btns">
             <button class="s-btn on" onclick="stab(this,'sp2','sc2')">Preview</button>
             <button class="s-btn" onclick="stab(this,'sc2','sp2')">Code</button>
@@ -522,8 +523,8 @@ kbd{font-family:var(--st-font-family-mono);font-size:.7rem;padding:2px 7px;backg
         <div class="story-canvas" id="sp2"><div class="m-ph" style="background:color-mix(in srgb,#72d9c6 10%,#fff)"><div class="m-ph-inner"><div class="m-top"><span class="m-bc">← People</span></div><div class="m-body"><div class="m-av">B</div><div><div class="m-ey">Design Engineer</div><div class="m-title">Bex Walton</div><div class="m-desc">Design engineer and content strategist. Builds systems that make the gap between design intent and implementation reality smaller.</div><div class="m-meta"><div class="m-meta-row"><div class="m-ml">Type</div><div class="m-mv">Person</div></div><div class="m-meta-row"><div class="m-ml">Category</div><div class="m-mv">Design Engineering</div></div><div class="m-meta-row"><div class="m-ml">Tags</div><div class="m-mv">Design Systems · CSS</div></div></div></div></div></div></div></div>
         <div class="story-code" id="sc2">
           <div class="code-hd"><span class="code-lang">TSX</span><button class="copy-btn" onclick="cp(this,'csc2')">Copy</button></div>
-<pre class="code" id="csc2"><span class="t-kw">export const</span> EntityPersonFolio: Story = <span class="t-br">{</span>
-  name: <span class="t-st">'Entity — Person Folio'</span>,
+<pre class="code" id="csc2"><span class="t-kw">export const</span> WithMediaAndTint: Story = <span class="t-br">{</span>
+  name: <span class="t-st">'With media, tint and eyebrow, italic title'</span>,
   render: () <span class="t-kw">=></span> (
     <span class="t-br">&lt;</span><span class="t-cp">PageHeader</span>
       <span class="t-pr">breadcrumb</span>=<span class="t-br">{</span>&lt;<span class="t-cp">Breadcrumb</span> <span class="t-pr">items</span>=<span class="t-br">{[{</span><span class="t-pr">label</span>:<span class="t-st">'People'</span>,<span class="t-pr">href</span>:<span class="t-st">'/people'</span><span class="t-br">}]}</span> /&gt;<span class="t-br">}</span>
