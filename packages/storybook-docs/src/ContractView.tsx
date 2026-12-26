@@ -15,7 +15,7 @@ type Block =
 
 interface Section { title: string; blocks: Block[] }
 
-export function parseContract(md: string): { sections: Section[] } {
+function parseContract(md: string): { sections: Section[] } {
   const sections: Section[] = [];
   let cur: Section | null = null;
   const lines = md.split('\n');
@@ -80,7 +80,7 @@ function BlockView({ block }: { block: Block }) {
   );
 }
 
-export function ContractView({ contract }: { contract: string }) {
+function ContractView({ contract }: { contract: string }) {
   const { sections } = parseContract(contract);
   return (
     <>

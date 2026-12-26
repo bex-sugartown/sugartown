@@ -22,7 +22,8 @@
     "apps/storybook": {
       // mocks: swapped in by main.ts resolveId. _*.tsx and boilerplate: copy-from templates
       // named in docs/conventions/usage-doc-style-guide.md.
-      "entry": [".storybook/mocks/*.js", ".storybook/stories/_*.tsx", ".storybook/stories/stories.boilerplate.tsx"],
+      // story-reach.mjs: run by scripts/chromatic.sh, which knip does not parse (#527).
+      "entry": ["scripts/story-reach.mjs", ".storybook/mocks/*.js", ".storybook/stories/_*.tsx", ".storybook/stories/stories.boilerplate.tsx"],
       // chromatic: run by scripts/chromatic.sh, which knip does not parse.
       // react-router-dom, @portabletext/react: named in main.ts dedupe and alias so stories
       // share apps/web's single copy; nothing imports them directly.
@@ -31,6 +32,10 @@
     "apps/studio": {
       // migrations: run by hand with `sanity exec`.
       "entry": ["scripts/**/*.{js,mjs,ts}", "migrations/**/*.{js,ts}"]
+    },
+    "packages/design-system": {
+      // *.typetest.tsx: checked by `tsc -p tsconfig.typetest.json`; nothing imports them (#527).
+      "entry": ["src/**/*.typetest.tsx"]
     },
     "apps/contentful-poc": {
       "entry": ["scripts/**/*.{js,mjs,ts}"]
