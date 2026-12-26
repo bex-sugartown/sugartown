@@ -68,6 +68,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - #433: the old Storybook section-rules file no longer names stories by place of use or says to show every export, and defers to `.claude/rules/storybook.md` on entries, names and order; the story template and boilerplate stop teaching the old names. (Diff approved 2026-12-21; `validate:story-titles` and `validate:snapshots` pass; #440 files the stories that still use old names.)
 
 #### Fixed
+- #501: the Story coverage figure counts a component whose cases are shown in another component's story, so it reads 100% again. (`/platform/design-system` and `/articles/pink-moon-and-ledger`: 41 of 43 before, 43 of 43 after)
 - #382: the AI label stamped into images is the same width whether the script runs on Linux or macOS, and the stamping tests run in CI again. (mark right edge at 480px: 143 on Linux's text engine before, 138 on both after; 23 of 23 tests pass under both engines)
 - #383: on the knowledge graph, List view and Grid view open the archive in that layout even when nothing is selected, instead of whichever layout was used last. (two new click-path specs: both fail on the live site, both pass with the fix; `pnpm test:smoke`: 109 other specs passed)
 - #525: on phones in the dark theme, the menu and filter panels have a solid background, so the page no longer shows through their text. (`/articles` at 375px, menu and filters open: panel 6% opaque before, solid after; lowest text contrast 6.81:1 in the menu and 4.80:1 in the filters; light unchanged)
