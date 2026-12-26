@@ -43,6 +43,15 @@ function formatPronunciation(value) {
   return bare ? `/ ${bare} /` : null
 }
 
+// A tag named like the term would read as the term linking to itself, so its chip says what it
+// leads to (#73).
+function relatedTagLabel(tag, term) {
+  const name = tag.name.toLowerCase()
+  const isSameName = [term.term, term.abbreviation].some((v) => v?.toLowerCase() === name)
+  if (!isSameName || !tag.itemCount) return tag.name
+  return `${tag.itemCount} item${tag.itemCount === 1 ? '' : 's'} tagged ${tag.name}`
+}
+
 function RefRows({ docs }) {
   return (
     <ul className={styles.refList}>
@@ -116,7 +125,7 @@ export default function GlossaryTermPage() {
               {term.relatedTags.map((tag) => (
                 <Chip
                   key={tag._id}
-                  label={tag.name}
+                  label={relatedTagLabel(tag, term)}
                   href={getCanonicalPath({ docType: 'tag', slug: tag.slug })}
                   variant="tag"
                 />

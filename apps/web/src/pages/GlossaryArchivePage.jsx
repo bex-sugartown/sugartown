@@ -135,13 +135,15 @@ export default function GlossaryArchivePage() {
         )}
 
         {/* A-Z filter */}
-        <div className={styles.alphaFilterRow}>
+        <section className={styles.alphaFilterRow}>
+          {/* #73: names the row, so its "All" does not read as a repeat of the category "All" */}
+          <SectionLabel name="A to Z" />
           <AlphaFilter
             activeLetters={lettersWithTerms}
             filterLetter={filterLetter}
             onSelect={(l) => setFilterLetter(l === filterLetter ? null : l)}
           />
-        </div>
+        </section>
 
         {loading && <p className={styles.empty}>Loading…</p>}
 

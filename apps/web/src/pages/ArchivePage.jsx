@@ -495,7 +495,7 @@ function ArchiveListing({ contentType, archiveDoc, archiveSlug }) {
                 items={pageItems}
                 docType={isMultiType ? undefined : docType}
                 dateField={dateFieldFor(sort.key)}
-                columnHeads={{ tag: contentType === 'releaseNote' ? 'Version' : 'Category', title: 'Title', date: getSortOption(sort.key).columnHead }}
+                columnHeads={{ tag: isMultiType ? 'Type' : contentType === 'releaseNote' ? 'Version' : 'Category', title: 'Title', date: getSortOption(sort.key).columnHead }}
               />
             ) : (
               <div className={styles.archiveGrid} data-layout={layout}>

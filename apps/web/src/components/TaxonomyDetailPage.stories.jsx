@@ -28,8 +28,8 @@ const meta = {
 };
 export default meta;
 
-/** @param {{ name: string, description?: string, breadcrumbs: any[], items: any[], docType?: string }} props */
-function TaxonomyDetailShell({ name, description, breadcrumbs, items, docType }) {
+/** @param {{ name: string, description?: string, breadcrumbs: any[], items: any[] }} props */
+function TaxonomyDetailShell({ name, description, breadcrumbs, items }) {
   return (
     <main className={pageStyles.entityDetailPage}>
       <PageHeader
@@ -43,7 +43,7 @@ function TaxonomyDetailShell({ name, description, breadcrumbs, items, docType })
         <p className={pageStyles.archiveResultCount}>
           {items.length} item{items.length === 1 ? '' : 's'}
         </p>
-        <ContentList items={items} docType={docType} />
+        <ContentList items={items} />
         <Pagination currentPage={1} totalPages={1} onPageChange={() => {}} />
       </section>
     </main>
@@ -58,7 +58,6 @@ export const TagDetail = {
       description="Explorations into component libraries, token pipelines, and the organisational challenges of maintaining shared UI at scale."
       breadcrumbs={[{ label: 'Library', href: '/library' }, { label: 'Tags', href: '/tags' }]}
       items={mockArticles}
-      docType="article"
     />
   ),
 }
