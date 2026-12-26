@@ -63,6 +63,9 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - #435: changing a design-system component's props, variants or meaning now starts with `pnpm ds:usage` and one written target API, makes illegal combinations type errors and changes every call site in one PR. (Rule in `.claude/rules/react.md` §DS change protocol, diff approved 2026-12-21; `validate:banned-words` 0 hits.)
 - #433: the old Storybook section-rules file no longer names stories by place of use or says to show every export, and defers to `.claude/rules/storybook.md` on entries, names and order; the story template and boilerplate stop teaching the old names. (Diff approved 2026-12-21; `validate:story-titles` and `validate:snapshots` pass; #440 files the stories that still use old names.)
 
+#### Fixed
+- #530: on the Drawer's Storybook page, the `open` switch now opens and closes the panel, and it follows the close button, the overlay and Escape. (switch and panel read together: agree in every case on 3 of 3 Docs page loads and on the Default story)
+
 ---
 
 ## [0.44.0] — 2026-12-20
