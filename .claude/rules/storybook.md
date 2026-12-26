@@ -54,12 +54,27 @@ There is no `Legacy/` category. Delete a deprecated component or file it under i
 | Position | The first story export in the file. Autodocs takes the first story as its primary story. |
 | Content | `args` only, with no `render` function and no sections. The component renders from `args`, so the Controls act on it. |
 | Starting args | The smallest working instance: the label or children, the most common variant, the default size. Chip: `{ label: 'Chip', variant: 'tag', size: 'md' }`. |
-| Controls | `argTypes` gives every prop a control. A prop that takes a node, such as `icon`, uses a `select` of a short named list with `mapping` to the nodes: the icons already in production code (Chip: AlignLeft, ListFilter, Check, X, ChevronDown). A prop with a closed set of values lists them all in `options`. |
+| Controls | Every control shows a visible result when it changes: §Which props get a control, below. |
 | Subtitle | "Default, one {component} driven by the Controls: ..." naming the props to try. |
 | Snapshot | One row labelled "Default", before the variant rows. |
 | Layout | `layout: 'centered'`. |
 
 A component with no variants still has Default, and Default is then its only story before Snapshot and Guidelines.
+
+### Which props get a control
+
+**A Controls panel holds only choices that change what the reader sees: no raw object editors, and no text box for a value that changes nothing.** This covers every story, not only Default. Set it in `argTypes` with the helpers from `@sugartown/storybook-docs`. (#515)
+
+| Kind of prop | Control | How |
+|---|---|---|
+| A closed set of values | Dropdown or radio listing them all | `options` |
+| Text, numbers, booleans that show | Text box, number, toggle | Storybook's own default |
+| Lists and data objects | Dropdown of named examples | `examples({ 'Three links': [...] }, 'description')`; the starting arg is `example('Three links')` |
+| Icons and other content slots | Dropdown of named examples, icons taken from production code | the same (Chip: AlignLeft, ListFilter, Check, X, ChevronDown) |
+| Functions (`onChange`, `onBlur`, `onClose`) | None; the call is logged in the Actions panel | `noControl('description')`, and `fn()` in `args` |
+| `className`, `style`, `id`, `name`, `aria-*` | None; the row stays in the props table with its description | `noControl('description')` |
+
+A list or object prop that Default does not need gets `noControl` with a description, and its own story shows it.
 
 ### The variant test: when a component gets no story file
 

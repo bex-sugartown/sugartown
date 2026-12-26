@@ -46,6 +46,7 @@ export { ChipDeprecationNotes } from './ChipDocs'
 export { ContractPage } from './ContractView'
 
 export { snapshotStory } from './snapshot'
+export { example, examples, noControl } from './controls'
 
 export { VIEWPORTS, captureWidth } from './viewports'
 export type { ViewportKey } from './viewports'
