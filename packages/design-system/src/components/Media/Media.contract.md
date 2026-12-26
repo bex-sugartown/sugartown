@@ -2,7 +2,7 @@
 
 Contract format: `docs/briefs/design-system/ds-backbone-prd.md` §4. Props and Call sites are generated: run `pnpm validate:contracts -- --write Media`, never edit them by hand.
 
-Last verified: 2026-12-25
+Last verified: 2026-12-26
 
 ## Meaning
 
@@ -80,7 +80,7 @@ An image with a treatment zooms in slowly on hover; `hoverScale={false}` stops i
 ## Call sites
 
 <!-- generated:calls -->
-24 render sites in 5 files, counted by `pnpm ds:usage Media`.
+23 render sites in 4 files, counted by `pnpm ds:usage Media`.
 <!-- /generated:calls -->
 
 ## Sources

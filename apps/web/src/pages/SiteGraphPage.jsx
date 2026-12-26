@@ -8,6 +8,7 @@
  */
 import { useEffect, useRef, useState, useMemo, useCallback } from 'react'
 import { useSearchParams, Link } from 'react-router-dom'
+import { X } from 'lucide-react'
 import { PortableText } from '@portabletext/react'
 import { client } from '../lib/sanity'
 import { allSiteItemsQuery, archivePageBySlugQuery } from '../lib/queries'
@@ -21,7 +22,7 @@ import { fromContentItem } from '../lib/cardModel'
 import FilterStrip from '../components/FilterStrip'
 import portableTextComponents from '../lib/portableTextComponents'
 import statsJson from '../generated/stats.json'
-import { Breadcrumb, PageHeader } from '../design-system'
+import { Breadcrumb, IconButton, PageHeader } from '../design-system'
 import ViewToggle from '../components/ViewToggle'
 import styles from './SiteGraphPage.module.css'
 import pageStyles from './pages.module.css'
@@ -315,7 +316,9 @@ export default function SiteGraphPage() {
               count={filterCount}
               className={styles.fsFilterStrip}
             />
-            <button type="button" className={styles.fsClose} onClick={handleClose} aria-label="Exit fullscreen">✕</button>
+            <IconButton onClick={handleClose} aria-label="Exit fullscreen">
+              <X size={16} aria-hidden="true" />
+            </IconButton>
           </div>
           <div className={styles.fsBody}>
             <div className={styles.fsGraph}>

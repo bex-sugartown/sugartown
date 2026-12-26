@@ -1,6 +1,7 @@
 import { useEffect, useRef, useCallback } from 'react'
 import type { KeyboardEvent as ReactKeyboardEvent, ReactNode } from 'react'
 import { X } from 'lucide-react'
+import { IconButton } from '@sugartown/design-system'
 import { useBodyScrollLock } from '../lib/useBodyScrollLock'
 import styles from './Drawer.module.css'
 
@@ -84,14 +85,9 @@ export default function Drawer({ children, label, open, onClose }: DrawerProps) 
       >
         <div className={styles.drawerHeader}>
           <p className={styles.drawerLabel}>{label}</p>
-          <button
-            ref={closeButtonRef}
-            className={styles.closeButton}
-            onClick={onClose}
-            aria-label="Close"
-          >
-            <X size={24} aria-hidden="true" />
-          </button>
+          <IconButton ref={closeButtonRef} onClick={onClose} aria-label="Close">
+            <X size={16} aria-hidden="true" />
+          </IconButton>
         </div>
         {children}
       </div>

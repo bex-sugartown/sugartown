@@ -257,30 +257,6 @@
   margin-bottom: 0;
 }
 
-.fsClose {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  padding: 0;
-  border: 1px solid var(--st-color-rule-accent);
-  background: transparent;
-  color: var(--st-color-text-muted);
-  cursor: pointer;
-  font-family: var(--st-font-family-mono);
-  font-size: 13px;
-  flex-shrink: 0;
-  transition: color 80ms, border-color 80ms;
-}
-
-@media (hover: hover) {
-  .fsClose:hover {
-    color: var(--st-color-text-primary);
-    border-color: var(--st-color-border-medium);
-  }
-}
-
 .fsBody {
   display: grid;
   grid-template-columns: 1fr var(--st-space-sidebar);
