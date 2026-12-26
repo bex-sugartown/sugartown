@@ -4,28 +4,12 @@ import { MemoryRouter } from 'react-router-dom';
 import CardBuilderSection from './CardBuilderSection';
 import { bodyWithCitation, simpleParagraph } from './__fixtures__/portableText';
 
-import { snapshotStory } from '@sugartown/storybook-docs'
+import { example, examples, snapshotStory } from '@sugartown/storybook-docs'
 const withRouter = (Story: React.ComponentType) => (
   <MemoryRouter>
     <Story />
   </MemoryRouter>
 );
-
-const meta: Meta<typeof CardBuilderSection> = {
-  title: 'Patterns/CardBuilder',
-  component: CardBuilderSection,
-  tags: ['autodocs'],
-  decorators: [withRouter],
-  argTypes: {
-    section: { control: { type: 'object' }, description: 'CardBuilderSection data: cards[], each with title, body, tags, citations, image, overlay' },
-  },
-  parameters: {
-    layout: 'padded',
-  },
-};
-
-export default meta;
-type Story = StoryObj<typeof CardBuilderSection>;
 
 // ─── Shared fixtures ───────────────────────────────────────
 
@@ -65,28 +49,209 @@ const CITATION_EXTERNAL = [
   },
 ];
 
+const SECTIONS = {
+  'Grid': {
+    _type: 'cardBuilderSection',
+    _key: 'cbs-gmin',
+    layout: 'grid',
+    cards: [
+      {
+        _key: 'card-1',
+        title: 'Fractional Product Leadership',
+        body: simpleParagraph,
+      },
+      {
+        _key: 'card-2',
+        title: 'Platform Architecture & Migration',
+        body: simpleParagraph,
+      },
+    ],
+  },
+  'Grid, every field': {
+    _type: 'cardBuilderSection',
+    _key: 'cbs-gfull',
+    layout: 'grid',
+    heading: 'Card Builder',
+    cards: [
+      {
+        _key: 'card-1',
+        eyebrow: 'EYEBROW',
+        title: 'Card Heading',
+        subtitle: 'Subtitle',
+        titleLink: {
+          type: 'external',
+          externalUrl: 'https://www.sanity.io/docs/content-modelling',
+        },
+        body: bodyWithCitation,
+        citations: CITATION_EXTERNAL,
+        tags: TAGS_LONG,
+      },
+      {
+        _key: 'card-2',
+        eyebrow: 'EYEBROW',
+        title: 'Card Heading 2',
+        subtitle: 'Subtitle',
+        body: bodyWithCitation,
+        citations: CITATION_EXTERNAL,
+        tags: [{ title: 'Post Mortem', slug: { current: 'post-mortem' } }],
+        tools: TOOLS_ROW,
+      },
+    ],
+  },
+  'List': {
+    _type: 'cardBuilderSection',
+    _key: 'cbs-lmin',
+    layout: 'list',
+    cards: [
+      {
+        _key: 'card-1',
+        title: 'Fractional Product Leadership',
+        body: simpleParagraph,
+      },
+      {
+        _key: 'card-2',
+        title: 'Platform Architecture & Migration',
+        body: simpleParagraph,
+      },
+      {
+        _key: 'card-3',
+        title: 'Content Modelling & Governance',
+        body: simpleParagraph,
+      },
+    ],
+  },
+  'List, every field': {
+    _type: 'cardBuilderSection',
+    _key: 'cbs-lfull',
+    layout: 'list',
+    cards: [
+      {
+        _key: 'card-1',
+        eyebrow: 'CASE STUDIES',
+        title: 'Selected Work',
+        subtitle: 'CMS migrations, design systems, and the product strategy that connects them.',
+        titleLink: {
+          type: 'external',
+          externalUrl: 'https://sugartown.io/case-studies',
+        },
+        body: bodyWithCitation,
+        citations: CITATION_EXTERNAL,
+        tags: [
+          { title: 'customer journey', slug: { current: 'customer-journey' } },
+          { title: 'accessibility',    slug: { current: 'accessibility' } },
+          { title: 'process insight',  slug: { current: 'process-insight' } },
+        ],
+      },
+      {
+        _key: 'card-2',
+        eyebrow: 'PLATFORM',
+        title: 'This site ships versions.',
+        subtitle: 'How this site is actually built.',
+        body: bodyWithCitation,
+        citations: CITATION_EXTERNAL,
+        tags: TAGS_SHORT,
+        tools: TOOLS_ROW,
+      },
+      {
+        _key: 'card-3',
+        eyebrow: 'SERVICES',
+        title: "Let's work together",
+        body: simpleParagraph,
+        tags: [
+          { title: 'platform strategy',    slug: { current: 'platform-strategy' } },
+          { title: 'content architecture', slug: { current: 'content-architecture' } },
+        ],
+      },
+    ],
+  },
+  'Grid with images': {
+    _type: 'cardBuilderSection',
+    _key: 'cbs-gimg',
+    layout: 'grid',
+    heading: 'Card Builder',
+    cards: [
+      {
+        _key: 'card-1',
+        eyebrow: 'EYEBROW',
+        title: 'Card Heading',
+        subtitle: 'Subtitle',
+        image: IMAGE_A,
+        overlay: { type: 'duotone-subtle' },
+        body: bodyWithCitation,
+        citations: CITATION_EXTERNAL,
+        tags: TAGS_LONG,
+      },
+      {
+        _key: 'card-2',
+        eyebrow: 'EYEBROW',
+        title: 'Card Heading 2',
+        subtitle: 'Subtitle',
+        image: IMAGE_B,
+        overlay: { type: 'duotone-featured' },
+        body: bodyWithCitation,
+        citations: CITATION_EXTERNAL,
+        tags: [{ title: 'Post Mortem', slug: { current: 'post-mortem' } }],
+        tools: TOOLS_ROW,
+      },
+    ],
+  },
+  'List with images': {
+    _type: 'cardBuilderSection',
+    _key: 'cbs-limg',
+    layout: 'list',
+    cards: [
+      {
+        _key: 'card-1',
+        eyebrow: 'CASE STUDIES',
+        title: 'Selected Work',
+        subtitle: 'CMS migrations, design systems, and the product strategy that connects them.',
+        image: IMAGE_A,
+        overlay: { type: 'duotone-subtle' },
+        body: bodyWithCitation,
+        citations: CITATION_EXTERNAL,
+        tags: [
+          { title: 'customer journey', slug: { current: 'customer-journey' } },
+          { title: 'accessibility',    slug: { current: 'accessibility' } },
+        ],
+      },
+      {
+        _key: 'card-2',
+        eyebrow: 'PLATFORM',
+        title: 'This site ships versions.',
+        subtitle: 'How this site is actually built.',
+        image: IMAGE_B,
+        overlay: { type: 'duotone-featured' },
+        body: bodyWithCitation,
+        citations: CITATION_EXTERNAL,
+        tags: TAGS_SHORT,
+        tools: TOOLS_ROW,
+      },
+    ],
+  },
+};
+
+const meta: Meta<typeof CardBuilderSection> = {
+  title: 'Patterns/CardBuilder',
+  component: CardBuilderSection,
+  tags: ['autodocs'],
+  decorators: [withRouter],
+  argTypes: {
+    section: examples(SECTIONS, 'CardBuilderSection data: layout, and cards[], each with title, body, tags, citations, image and overlay.'),
+  },
+  parameters: {
+    layout: 'padded',
+  },
+};
+
+export default meta;
+type Story = StoryObj<typeof CardBuilderSection>;
+
 // ─── Grid — minimal ────────────────────────────────────────
 
-/** Default, one CardBuilder driven by the Controls: edit section. A two-column grid, title and body only. */
+/** Default, one CardBuilder driven by the Controls: try each layout in section. A two-column grid, title and body only. */
 export const Default: Story = {
   args: {
-    section: {
-      _type: 'cardBuilderSection',
-      _key: 'cbs-gmin',
-      layout: 'grid',
-      cards: [
-        {
-          _key: 'card-1',
-          title: 'Fractional Product Leadership',
-          body: simpleParagraph,
-        },
-        {
-          _key: 'card-2',
-          title: 'Platform Architecture & Migration',
-          body: simpleParagraph,
-        },
-      ],
-    },
+    section: example('Grid'),
   },
 };
 
@@ -96,37 +261,7 @@ export const Default: Story = {
 export const GridFull: Story = {
   name: 'Grid · Full Options',
   args: {
-    section: {
-      _type: 'cardBuilderSection',
-      _key: 'cbs-gfull',
-      layout: 'grid',
-      heading: 'Card Builder',
-      cards: [
-        {
-          _key: 'card-1',
-          eyebrow: 'EYEBROW',
-          title: 'Card Heading',
-          subtitle: 'Subtitle',
-          titleLink: {
-            type: 'external',
-            externalUrl: 'https://www.sanity.io/docs/content-modelling',
-          },
-          body: bodyWithCitation,
-          citations: CITATION_EXTERNAL,
-          tags: TAGS_LONG,
-        },
-        {
-          _key: 'card-2',
-          eyebrow: 'EYEBROW',
-          title: 'Card Heading 2',
-          subtitle: 'Subtitle',
-          body: bodyWithCitation,
-          citations: CITATION_EXTERNAL,
-          tags: [{ title: 'Post Mortem', slug: { current: 'post-mortem' } }],
-          tools: TOOLS_ROW,
-        },
-      ],
-    },
+    section: example('Grid, every field'),
   },
 };
 
@@ -136,28 +271,7 @@ export const GridFull: Story = {
 export const ListMinimal: Story = {
   name: 'List · Minimal',
   args: {
-    section: {
-      _type: 'cardBuilderSection',
-      _key: 'cbs-lmin',
-      layout: 'list',
-      cards: [
-        {
-          _key: 'card-1',
-          title: 'Fractional Product Leadership',
-          body: simpleParagraph,
-        },
-        {
-          _key: 'card-2',
-          title: 'Platform Architecture & Migration',
-          body: simpleParagraph,
-        },
-        {
-          _key: 'card-3',
-          title: 'Content Modelling & Governance',
-          body: simpleParagraph,
-        },
-      ],
-    },
+    section: example('List'),
   },
 };
 
@@ -167,50 +281,7 @@ export const ListMinimal: Story = {
 export const ListFull: Story = {
   name: 'List · Full Options',
   args: {
-    section: {
-      _type: 'cardBuilderSection',
-      _key: 'cbs-lfull',
-      layout: 'list',
-      cards: [
-        {
-          _key: 'card-1',
-          eyebrow: 'CASE STUDIES',
-          title: 'Selected Work',
-          subtitle: 'CMS migrations, design systems, and the product strategy that connects them.',
-          titleLink: {
-            type: 'external',
-            externalUrl: 'https://sugartown.io/case-studies',
-          },
-          body: bodyWithCitation,
-          citations: CITATION_EXTERNAL,
-          tags: [
-            { title: 'customer journey', slug: { current: 'customer-journey' } },
-            { title: 'accessibility',    slug: { current: 'accessibility' } },
-            { title: 'process insight',  slug: { current: 'process-insight' } },
-          ],
-        },
-        {
-          _key: 'card-2',
-          eyebrow: 'PLATFORM',
-          title: 'This site ships versions.',
-          subtitle: 'How this site is actually built.',
-          body: bodyWithCitation,
-          citations: CITATION_EXTERNAL,
-          tags: TAGS_SHORT,
-          tools: TOOLS_ROW,
-        },
-        {
-          _key: 'card-3',
-          eyebrow: 'SERVICES',
-          title: "Let's work together",
-          body: simpleParagraph,
-          tags: [
-            { title: 'platform strategy',    slug: { current: 'platform-strategy' } },
-            { title: 'content architecture', slug: { current: 'content-architecture' } },
-          ],
-        },
-      ],
-    },
+    section: example('List, every field'),
   },
 };
 
@@ -220,37 +291,7 @@ export const ListFull: Story = {
 export const GridImages: Story = {
   name: 'Grid · With Images',
   args: {
-    section: {
-      _type: 'cardBuilderSection',
-      _key: 'cbs-gimg',
-      layout: 'grid',
-      heading: 'Card Builder',
-      cards: [
-        {
-          _key: 'card-1',
-          eyebrow: 'EYEBROW',
-          title: 'Card Heading',
-          subtitle: 'Subtitle',
-          image: IMAGE_A,
-          overlay: { type: 'duotone-subtle' },
-          body: bodyWithCitation,
-          citations: CITATION_EXTERNAL,
-          tags: TAGS_LONG,
-        },
-        {
-          _key: 'card-2',
-          eyebrow: 'EYEBROW',
-          title: 'Card Heading 2',
-          subtitle: 'Subtitle',
-          image: IMAGE_B,
-          overlay: { type: 'duotone-featured' },
-          body: bodyWithCitation,
-          citations: CITATION_EXTERNAL,
-          tags: [{ title: 'Post Mortem', slug: { current: 'post-mortem' } }],
-          tools: TOOLS_ROW,
-        },
-      ],
-    },
+    section: example('Grid with images'),
   },
 };
 
@@ -260,39 +301,7 @@ export const GridImages: Story = {
 export const ListImages: Story = {
   name: 'List · With Images',
   args: {
-    section: {
-      _type: 'cardBuilderSection',
-      _key: 'cbs-limg',
-      layout: 'list',
-      cards: [
-        {
-          _key: 'card-1',
-          eyebrow: 'CASE STUDIES',
-          title: 'Selected Work',
-          subtitle: 'CMS migrations, design systems, and the product strategy that connects them.',
-          image: IMAGE_A,
-          overlay: { type: 'duotone-subtle' },
-          body: bodyWithCitation,
-          citations: CITATION_EXTERNAL,
-          tags: [
-            { title: 'customer journey', slug: { current: 'customer-journey' } },
-            { title: 'accessibility',    slug: { current: 'accessibility' } },
-          ],
-        },
-        {
-          _key: 'card-2',
-          eyebrow: 'PLATFORM',
-          title: 'This site ships versions.',
-          subtitle: 'How this site is actually built.',
-          image: IMAGE_B,
-          overlay: { type: 'duotone-featured' },
-          body: bodyWithCitation,
-          citations: CITATION_EXTERNAL,
-          tags: TAGS_SHORT,
-          tools: TOOLS_ROW,
-        },
-      ],
-    },
+    section: example('List with images'),
   },
 };
 

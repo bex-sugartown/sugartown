@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Skeleton } from './Skeleton';
-import { ContractPage, snapshotStory } from '@sugartown/storybook-docs';
+import { ContractPage, noControl, snapshotStory } from '@sugartown/storybook-docs';
 import skeletonContract from './Skeleton.contract.md?raw';
 
 const meta: Meta<typeof Skeleton> = {
@@ -15,7 +15,7 @@ const meta: Meta<typeof Skeleton> = {
     variant: { control: 'inline-radio', options: ['text', 'block', 'circle'], description: 'The shape of what is loading.' },
     width: { control: 'text', description: 'Any CSS length.' },
     height: { control: 'text', description: 'Any CSS length.' },
-    className: { table: { disable: true } },
+    className: noControl('Extra class on the outermost element.'),
   },
 };
 

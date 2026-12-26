@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { MemoryRouter } from 'react-router-dom';
 import ImageLightbox from './ImageLightbox';
 
-import { snapshotStory } from '@sugartown/storybook-docs'
+import { example, examples, snapshotStory } from '@sugartown/storybook-docs'
 /**
  * Mock images — use placeholder URLs since urlFor() isn't available in stories.
  * The component calls urlFor(image.asset) internally, but for stories we
@@ -73,7 +73,7 @@ const meta: Meta<typeof LightboxDemo> = {
     layout: 'fullscreen',
   },
   argTypes: {
-    images: { control: 'object', description: 'Images: asset, alt, caption, and an optional link (url, label, openInNewTab).' },
+    images: examples({ 'Three images': mockImages, 'One image': mockImages.slice(0, 1) }, 'Images: asset, alt, caption, and an optional link (url, label, openInNewTab).'),
     initialIndex: { control: { type: 'number', min: 0, step: 1 }, description: 'The image shown first (zero-based).' },
   },
 };
@@ -83,7 +83,7 @@ type Story = StoryObj<typeof LightboxDemo>;
 
 /** Default, one ImageLightbox driven by the Controls: try the images list and the starting index, then use prev and next. */
 export const Default: Story = {
-  args: { images: mockImages, initialIndex: 0 },
+  args: { images: example('Three images'), initialIndex: 0 },
 };
 
 /** Gallery lightbox — multiple images with prev/next navigation. */

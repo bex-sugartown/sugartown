@@ -4,7 +4,7 @@
  */
 
 import React from 'react';
-import { snapshotStory, ContractPage } from '@sugartown/storybook-docs';
+import { ContractPage, noControl, snapshotStory } from '@sugartown/storybook-docs';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Card } from './Card';
 import { Chip } from '../Chip/Chip';
@@ -51,7 +51,7 @@ const meta: Meta<typeof Card> = {
     media: { control: 'select', options: ['none', 'image', 'image with label'], mapping: { none: undefined, image: IMAGE, 'image with label': IMAGE_WITH_LABEL } },
     children: { control: 'select', options: ['none', 'chips'], mapping: { none: undefined, chips: CHIPS } },
     footer: { control: 'select', options: ['none', 'text'], mapping: { none: undefined, text: FOOTER } },
-    className: { table: { disable: true } },
+    className: noControl('Extra class on the outermost element.'),
   },
 };
 

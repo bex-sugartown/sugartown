@@ -1,15 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import KnowledgeGraph from './KnowledgeGraph'
 
-import { snapshotStory } from '@sugartown/storybook-docs'
-const meta: Meta<typeof KnowledgeGraph> = {
-  title: 'Patterns/KnowledgeGraph',
-  component: KnowledgeGraph,
-  parameters: { layout: 'padded' },
-}
-export default meta
-type Story = StoryObj<typeof KnowledgeGraph>
-
+import { example, examples, noControl, snapshotStory } from '@sugartown/storybook-docs'
 const COLOR_TOKENS = {
   article:   '--st-kg-node-article',
   caseStudy: '--st-kg-node-case',
@@ -47,18 +39,33 @@ const FIXTURE_FILTERED = {
   ],
 }
 
+const meta: Meta<typeof KnowledgeGraph> = {
+  title: 'Patterns/KnowledgeGraph',
+  component: KnowledgeGraph,
+  argTypes: {
+    graphData: examples({ 'Content types': FIXTURE_GRAPH, 'With tag nodes': FIXTURE_FILTERED }, 'The graph: nodes (id, type, label, href, size) and edges (source, target, kind).'),
+    colorTokens: noControl('Maps a content type to the CSS custom property that colours its nodes.'),
+    onNodeClick: noControl('Called with the node when one is selected, and with null when it is cleared.'),
+    onEmbiggen: noControl('Called by the Fullscreen button, which is drawn only when this is set.'),
+    className: noControl('Extra class on the outermost element.'),
+  },
+  parameters: { layout: 'padded' },
+}
+export default meta
+type Story = StoryObj<typeof KnowledgeGraph>
+
 export const Default: Story = {
-  args: { graphData: FIXTURE_GRAPH, colorTokens: COLOR_TOKENS, showLegend: true },
+  args: { graphData: example('Content types'), colorTokens: COLOR_TOKENS, showLegend: true },
   name: 'All types — cross-type graph',
 }
 
 export const WithTagNodes: Story = {
-  args: { graphData: FIXTURE_FILTERED, colorTokens: COLOR_TOKENS, showLegend: true },
+  args: { graphData: example('With tag nodes'), colorTokens: COLOR_TOKENS, showLegend: true },
   name: 'Filtered view — with tag nodes',
 }
 
 export const NoLegend: Story = {
-  args: { graphData: FIXTURE_GRAPH, colorTokens: COLOR_TOKENS, showLegend: false },
+  args: { graphData: example('Content types'), colorTokens: COLOR_TOKENS, showLegend: false },
   name: 'No legend',
 }
 

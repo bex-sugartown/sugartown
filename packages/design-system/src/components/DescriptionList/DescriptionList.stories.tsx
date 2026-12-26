@@ -3,8 +3,15 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { DescriptionList } from './DescriptionList';
 import { Chip } from '../Chip/Chip';
 
-import { ContractPage, snapshotStory } from '@sugartown/storybook-docs'
+import { ContractPage, example, examples, noControl, snapshotStory } from '@sugartown/storybook-docs'
 import descriptionListContract from './DescriptionList.contract.md?raw'
+const FACTS = [
+  { label: 'Status', value: 'Published' },
+  { label: 'Author', value: 'Bex' },
+  { label: 'Date', value: '4 June 2026' },
+  { label: 'Reading time', value: '5 min' },
+];
+
 const meta: Meta<typeof DescriptionList> = {
   title: 'Components/DescriptionList',
   component: DescriptionList,
@@ -14,7 +21,8 @@ const meta: Meta<typeof DescriptionList> = {
     layout: { control: 'select', options: ['stacked', 'cells', 'rows'] },
     columns: { control: 'select', options: [1, 2] },
     ruled: { control: 'boolean' },
-    className: { table: { disable: true } },
+    className: noControl('Extra class on the outermost element.'),
+    items: examples({ 'Four items': FACTS, 'Two items': FACTS.slice(0, 2) }, 'The pairs: label and value each. A value can be text or components.'),
   },
 };
 
@@ -23,12 +31,7 @@ type Story = StoryObj<typeof DescriptionList>;
 
 export const Default: Story = {
   args: {
-    items: [
-      { label: 'Status', value: 'Published' },
-      { label: 'Author', value: 'Bex' },
-      { label: 'Date', value: '4 June 2026' },
-      { label: 'Reading time', value: '5 min' },
-    ],
+    items: example('Four items'),
     columns: 1,
   },
 };

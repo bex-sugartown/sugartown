@@ -33,6 +33,8 @@ const meta = {
     footerColumns: examples({ 'Footer columns': FOOTER_COLUMNS, None: undefined }, 'Link columns below the menu'),
     socialLinks: examples({ 'Social links': SOCIAL_LINKS, None: undefined }, 'Social icons'),
     onClose: noControl('Called when a link is followed, so the drawer can close'),
+    siteTitle: { control: 'text', description: 'The site name, in the copyright line.' },
+    copyrightText: { control: 'text', description: 'The text after the year and site name. Empty hides the whole line.' },
   },
 }
 export default meta

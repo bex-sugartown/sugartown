@@ -1,6 +1,6 @@
 import React from 'react'
 import { MemoryRouter } from 'react-router-dom'
-import { snapshotStory } from '@sugartown/storybook-docs'
+import { example, examples, noControl, snapshotStory } from '@sugartown/storybook-docs'
 import StatTileSection from './StatTileSection'
 
 /**
@@ -11,6 +11,24 @@ import StatTileSection from './StatTileSection'
  */
 function withRouter(StoryFn) { return React.createElement(MemoryRouter, null, React.createElement(StoryFn)) }
 
+const TILES = {
+  'Four results': [
+    { label: 'Accessibility score', value: '98', sub: '71', body: 'Every template passes at AA.', foot: 'measured' },
+    { label: 'Page weight', value: '−42%', body: 'Images now load at the size they are drawn.', foot: 'measured' },
+    { label: 'Deploy time', value: '4 min', sub: '18 min', foot: 'observed' },
+    { label: 'Lighthouse score', value: '100', sub: '84', foot: 'measured' },
+  ],
+  'Three linked tiles': [
+    { label: 'Release', labelColor: 'brand', valueSize: 'lg', value: 'v0.44.0', body: 'Chip and SegmentedControl rebuilt as one family with a single set of props, and archive and glossary pages aligned to one shell.', clampBody: true, foot: '2026-12-20 · ST-321', href: '/releases' },
+    { label: 'Article', labelColor: 'brand', valueSize: 'lg', value: 'Badges, chips and tags', foot: 'Design Systems · Jan 1, 2026', href: '/articles/badges-chips-tags' },
+    { label: 'Node', labelColor: 'brand', valueSize: 'lg', loading: true },
+  ],
+  'Two large figures': [
+    { label: 'Components', valueSize: 'display', value: '43' },
+    { label: 'Story coverage', valueSize: 'display', value: '100', unit: '%' },
+  ],
+}
+
 const meta = {
   title: 'Patterns/StatTileSection',
   component: StatTileSection,
@@ -20,9 +38,14 @@ const meta = {
   argTypes: {
     accentColor: { control: { type: 'inline-radio' }, options: ['ink', 'brand'] },
     columns:     { control: { type: 'number', min: 1, max: 4 } },
-    footer:      { table: { disable: true } },
-    id:          { table: { disable: true } },
-    className:   { table: { disable: true } },
+    footer: noControl('Drawn under the grid, such as a row of links. Shown in No Label.'),
+    id: noControl('The anchor id of the section.'),
+    className: noControl('Extra class on the outermost element.'),
+    tiles: examples(TILES, 'StatTile props for each tile, plus an optional key.'),
+    number: { control: 'text', description: 'Section number, such as "§ 03".' },
+    name: { control: 'text', description: 'Short section name, beside the number.' },
+    title: { control: 'text', description: 'The section heading.' },
+    kicker: { control: 'text', description: 'A short note on the right of the label row.' },
   },
 }
 export default meta
@@ -32,12 +55,7 @@ export const Default = {
   args: {
     name: 'Outcomes',
     kicker: 'Measured 90 days post-launch',
-    tiles: [
-      { label: 'Accessibility score', value: '98', sub: '71', body: 'Every template passes at AA.', foot: 'measured' },
-      { label: 'Page weight', value: '−42%', body: 'Images now load at the size they are drawn.', foot: 'measured' },
-      { label: 'Deploy time', value: '4 min', sub: '18 min', foot: 'observed' },
-      { label: 'Lighthouse score', value: '100', sub: '84', foot: 'measured' },
-    ],
+    tiles: example('Four results'),
   },
 }
 
@@ -46,11 +64,7 @@ export const LinkedTiles = {
   args: {
     name: 'Recently shipped',
     columns: 3,
-    tiles: [
-      { label: 'Release', labelColor: 'brand', valueSize: 'lg', value: 'v0.44.0', body: 'Chip and SegmentedControl rebuilt as one family with a single set of props, and archive and glossary pages aligned to one shell.', clampBody: true, foot: '2026-12-20 · ST-321', href: '/releases' },
-      { label: 'Article', labelColor: 'brand', valueSize: 'lg', value: 'Badges, chips and tags', foot: 'Design Systems · Jan 1, 2026', href: '/articles/badges-chips-tags' },
-      { label: 'Node', labelColor: 'brand', valueSize: 'lg', loading: true },
-    ],
+    tiles: example('Three linked tiles'),
   },
 }
 
@@ -59,10 +73,7 @@ export const NoLabel = {
   args: {
     accentColor: 'brand',
     columns: 2,
-    tiles: [
-      { label: 'Components', valueSize: 'display', value: '43' },
-      { label: 'Story coverage', valueSize: 'display', value: '100', unit: '%' },
-    ],
+    tiles: example('Two large figures'),
     footer: <p>Footer</p>,
   },
 }

@@ -5,7 +5,7 @@ import { Field } from './Field';
 import { Input } from '../Input/Input';
 import { Textarea } from '../Textarea/Textarea';
 
-import { ContractPage, snapshotStory } from '@sugartown/storybook-docs'
+import { ContractPage, noControl, snapshotStory } from '@sugartown/storybook-docs'
 import fieldContract from './Field.contract.md?raw'
 const meta: Meta<typeof Field> = {
   title: 'Components/Form/Field',
@@ -14,11 +14,11 @@ const meta: Meta<typeof Field> = {
   parameters: { layout: 'padded' },
   argTypes: {
     label: { control: 'text', description: 'Label text.' },
-    htmlFor: { control: 'text', description: "Must match the control's id." },
+    htmlFor: noControl("Must match the control's id."),
     helperText: { control: 'text', description: 'Guidance text below the control.' },
     errorMessage: { control: 'text', description: 'Validation error, shown below the helper text.' },
     required: { control: 'boolean' },
-    children: { table: { disable: true } },
+    children: noControl('The control: Input, Textarea or another form control.'),
   },
 };
 export default meta;

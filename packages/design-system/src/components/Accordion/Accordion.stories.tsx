@@ -13,7 +13,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { Accordion } from './Accordion';
 
-import { ContractPage, snapshotStory } from '@sugartown/storybook-docs'
+import { ContractPage, noControl, snapshotStory } from '@sugartown/storybook-docs'
 import accordionContract from './Accordion.contract.md?raw'
 const meta: Meta<typeof Accordion> = {
   title: 'Components/Accordion',
@@ -25,8 +25,8 @@ const meta: Meta<typeof Accordion> = {
     numbered:      { control: 'boolean', description: 'Q.NN prefix column + Cormorant text' },
     numberPrefix:  { control: 'text',    description: 'Prefix character, e.g. Q → Q.01' },
     headingLevel:  { control: 'inline-radio', options: [2, 3, 4, 5, 6], description: 'Level of the heading around each question' },
-    defaultOpen:   { table: { disable: true } },
-    items:         { table: { disable: true } },
+    defaultOpen: noControl('Ids of the items open at the start. Without multi, only the first one opens.'),
+    items: noControl('The questions: id, title and content each.'),
   },
   decorators: [
     (Story, context) => context.name === 'Contract' ? <Story /> : <div style={{ maxWidth: '640px' }}><Story /></div>,

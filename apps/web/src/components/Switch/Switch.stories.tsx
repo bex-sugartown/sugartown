@@ -1,6 +1,6 @@
 import React, { Fragment } from 'react'
 import type { Meta, StoryObj } from '@storybook/react'
-import { ContractPage } from '@sugartown/storybook-docs'
+import { ContractPage, noControl } from '@sugartown/storybook-docs'
 import Switch from './Switch'
 import switchContract from './Switch.contract.md?raw'
 
@@ -20,7 +20,7 @@ const meta: Meta = {
   argTypes: {
     label: { control: 'text', description: 'Text on the left.' },
     hint: { control: 'text', description: 'Optional mono hint line under the label.' },
-    className: { table: { disable: true } },
+    className: noControl('Extra class on the outermost element.'),
     disabled: { control: 'boolean' },
     defaultChecked: { control: 'boolean', description: 'On at the start (uncontrolled).' },
   },

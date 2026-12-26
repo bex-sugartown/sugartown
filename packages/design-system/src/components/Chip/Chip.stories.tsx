@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { expect, fn, userEvent, within } from 'storybook/test';
 import { AlignLeft, Check, ChevronDown, ListFilter, X } from 'lucide-react';
 import { Chip } from './Chip';
-import { ContractPage, ChipDeprecationNotes } from '@sugartown/storybook-docs';
+import { ChipDeprecationNotes, ContractPage, noControl } from '@sugartown/storybook-docs';
 import chipContract from './Chip.contract.md?raw';
 
 const meta: Meta<typeof Chip> = {
@@ -52,11 +52,17 @@ const meta: Meta<typeof Chip> = {
       description: 'An icon beside the label, sized to the text. Pass a node, such as a lucide icon. The dropdown lists the five chip icons in use: the Contents and Filters triggers (AlignLeft, ListFilter), Check, X and ChevronDown.',
     },
     iconPosition: { control: { type: 'inline-radio' }, options: ['start', 'end'], description: 'Which side of the label the icon sits on. Defaults to `start`.' },
-    children: { table: { disable: true } },
+    children: noControl('Not drawn: the text comes from label.'),
     
-    onClick:  { table: { disable: true } },
-    className:{ table: { disable: true } },
-    'aria-label': { table: { disable: true } },
+    onClick: noControl('Makes the chip a toggle button. Called when it is clicked.'),
+    className: noControl('Extra class on the outermost element.'),
+    'aria-label': noControl('Accessible name, when label is not enough.'),
+    role: noControl('ARIA role, set by a parent such as SegmentedControl.'),
+    tabIndex: noControl('Tab order, set by a parent such as SegmentedControl.'),
+    'aria-checked': noControl('Selected state for assistive tech when the role is radio.'),
+    'aria-current': noControl('Marks a link to the current page or section.'),
+    'aria-controls': noControl('The id of the element the chip opens.'),
+    'aria-expanded': noControl('Whether that element is open.'),
   },
 };
 

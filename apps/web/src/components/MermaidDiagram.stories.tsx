@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { MemoryRouter } from 'react-router-dom';
 import { MermaidDiagram } from './PageSections';
 
-import { snapshotStory } from '@sugartown/storybook-docs'
+import { noControl, snapshotStory } from '@sugartown/storybook-docs'
 /**
  * ## MermaidDiagram
  *
@@ -40,9 +40,9 @@ const meta: Meta<typeof MermaidDiagram> = {
       control: 'text',
       description: 'Optional caption displayed below the diagram',
     },
-    className: { table: { disable: true } },
-    sectionId: { table: { disable: true } },
-    _key: { table: { disable: true } },
+    className: noControl('Extra class on the outermost element.'),
+    sectionId: noControl('The id of the page section, for anchor links.'),
+    _key: noControl('The Sanity block key. It keeps diagram ids unique on a page.'),
   },
 };
 

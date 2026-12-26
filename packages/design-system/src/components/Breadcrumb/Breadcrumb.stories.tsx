@@ -10,8 +10,14 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import Breadcrumb from './Breadcrumb';
 
-import { ContractPage, snapshotStory } from '@sugartown/storybook-docs'
+import { ContractPage, example, examples, snapshotStory } from '@sugartown/storybook-docs'
 import breadcrumbContract from './Breadcrumb.contract.md?raw'
+const TRAILS = {
+  'One level': [{ label: 'Library', href: '/library' }],
+  'Two levels': [{ label: 'Library', href: '/library' }, { label: 'Knowledge Graph' }],
+  'Three levels': [{ label: 'Library', href: '/library' }, { label: 'Tools & Platforms', href: '/tools' }, { label: 'Vercel' }],
+};
+
 const meta: Meta<typeof Breadcrumb> = {
   title: 'Components/Breadcrumb',
   component: Breadcrumb,
@@ -20,21 +26,16 @@ const meta: Meta<typeof Breadcrumb> = {
     layout: 'padded',
   },
   argTypes: {
-    items: { control: 'object', description: 'The trail, in order: label and href each. The last item with no href is the current page.' },
+    items: examples(TRAILS, 'The trail, in order: label and href each. The last item with no href is the current page.'),
   },
 };
 
 export default meta;
 type Story = StoryObj<typeof Breadcrumb>;
 
-/** Default, one Breadcrumb driven by the Controls: edit items. */
+/** Default, one Breadcrumb driven by the Controls: try a longer or shorter trail. */
 export const Default: Story = {
-  args: {
-    items: [
-      { label: 'Library', href: '/library' },
-      { label: 'Knowledge Graph' },
-    ],
-  },
+  args: { items: example('Two levels') },
 };
 
 /** Single back-link — no current crumb. Used on archive pages that are the terminal destination. */

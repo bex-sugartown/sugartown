@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, userEvent, within } from 'storybook/test';
 import { AlignLeft, Check, ChevronDown, LayoutGrid, List, ListFilter, X } from 'lucide-react';
-import { snapshotStory, ContractPage } from '@sugartown/storybook-docs';
+import { ContractPage, examples, noControl, snapshotStory } from '@sugartown/storybook-docs';
 import { SegmentedControl } from './SegmentedControl';
 import segmentedControlContract from './SegmentedControl.contract.md?raw';
 
@@ -16,13 +16,7 @@ const ICONS: Record<string, React.ReactNode> = {
   X: <X size={14} aria-hidden="true" />,
   ChevronDown: <ChevronDown size={14} aria-hidden="true" />,
 };
-const ICON_NAMES = Object.keys(ICONS);
-const iconControl = (n: number) => ({
-  control: 'select' as const,
-  options: ICON_NAMES,
-  mapping: ICONS,
-  description: `Icon on option ${n}. The icon variant needs one on every option. The list holds the icons in production use.`,
-});
+const iconNote = (n: number) => `Icon on option ${n}. The icon variant needs one on every option. The list holds the icons in production use.`;
 
 const meta: Meta<typeof Controlled> = {
   title: 'Components/SegmentedControl',
@@ -31,18 +25,18 @@ const meta: Meta<typeof Controlled> = {
   parameters: { layout: 'centered' },
   argTypes: {
     variant: { control: 'inline-radio', options: ['chip', 'icon'], description: 'chip: joined Chips with labels. icon: spaced IconButtons that show only the icon.' },
-    'aria-label': { control: 'text', description: 'Accessible name for the group' },
+    'aria-label': noControl('Accessible name for the group.'),
     defaultValue: { control: 'inline-radio', options: ['one', 'two', 'three'], description: 'Which option starts selected: the first, second or third.' },
     activeDirection: { control: 'inline-radio', options: [undefined, 'asc', 'desc'], description: 'Sort arrow on the active option (chip variant only)' },
     label1: { control: 'text', description: 'Label of option 1 (chip variant; the icon variant uses it as the accessible name)' },
     label2: { control: 'text', description: 'Label of option 2' },
     label3: { control: 'text', description: 'Label of option 3. Leave empty for a two-option group.' },
-    icon1: iconControl(1),
-    icon2: iconControl(2),
-    icon3: iconControl(3),
-    options: { table: { disable: true } },
-    value: { table: { disable: true } },
-    onChange: { table: { disable: true } },
+    icon1: examples(ICONS, iconNote(1)),
+    icon2: examples(ICONS, iconNote(2)),
+    icon3: examples(ICONS, iconNote(3)),
+    options: noControl('The options: value, label, icon and ariaLabel each. Built here from the label and icon controls.'),
+    value: noControl('The selected option. The story holds it, starting from defaultValue.'),
+    onChange: noControl('Called with the value of the option chosen.'),
   },
 };
 

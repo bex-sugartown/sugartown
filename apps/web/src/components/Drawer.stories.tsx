@@ -14,7 +14,7 @@ import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import Drawer from './Drawer';
 import { Button } from '../design-system';
 
-import { ContractPage, snapshotStory } from '@sugartown/storybook-docs'
+import { ContractPage, noControl, snapshotStory } from '@sugartown/storybook-docs'
 import drawerContract from './Drawer.contract.md?raw'
 // ─── Shared decorator ─────────────────────────────────────────────────────────
 // transform: translateZ(0) makes this div a containing block for position:fixed
@@ -128,7 +128,7 @@ const meta: Meta<typeof Drawer> = {
     label:   { control: 'text',    description: 'Visible heading + aria-label for the panel' },
     open:    { control: 'boolean', description: 'Controls open/closed state' },
     onClose: { control: false, description: 'Called on overlay click, close button, or Escape' },
-    children: { table: { disable: true }, description: "Panel body content — caller's responsibility" },
+    children: noControl('The panel body: whatever the caller puts in it.'),
   },
   args: { onClose: fn() },
   decorators: [withDocsPage, withOpenControl],

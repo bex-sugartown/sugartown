@@ -11,7 +11,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import ButtonGroup from './ButtonGroup';
 import { Button } from '../Button/Button';
 
-import { ContractPage, snapshotStory } from '@sugartown/storybook-docs'
+import { ContractPage, noControl, snapshotStory } from '@sugartown/storybook-docs'
 import buttonGroupContract from './ButtonGroup.contract.md?raw'
 const meta: Meta<typeof ButtonGroup> = {
   title: 'Components/ButtonGroup',
@@ -20,6 +20,8 @@ const meta: Meta<typeof ButtonGroup> = {
   argTypes: {
     align: { control: { type: 'select' }, options: ['start', 'center', 'end'] },
     wrap: { control: 'boolean' },
+    children: noControl('The Buttons.'),
+    className: noControl('Extra class on the outermost element.'),
   },
   parameters: { layout: 'padded' },
 };

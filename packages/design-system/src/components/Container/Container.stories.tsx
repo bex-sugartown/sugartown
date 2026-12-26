@@ -2,7 +2,7 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Container } from './Container';
 
-import { snapshotStory } from '@sugartown/storybook-docs'
+import { noControl, snapshotStory } from '@sugartown/storybook-docs'
 const meta: Meta<typeof Container> = {
   title: 'Foundations/Layout/Container',
   component: Container,
@@ -10,9 +10,9 @@ const meta: Meta<typeof Container> = {
   argTypes: {
     size: { control: 'select', options: ['reading', 'detail', 'archive', 'site', 'bleed'], description: 'Max-width constraint. reading 760px, detail 1080px, archive 960px, bleed unconstrained.' },
     as: { control: 'select', options: ['div', 'section', 'article', 'main'], description: 'Element the container renders as.' },
-    children: { table: { disable: true } },
-    className: { table: { disable: true } },
-    style: { table: { disable: true } },
+    children: noControl('The content.'),
+    className: noControl('Extra class on the outermost element.'),
+    style: noControl('Inline styles on the outermost element.'),
   },
 };
 export default meta;
