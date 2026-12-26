@@ -61,30 +61,6 @@
   margin: 0;
 }
 
-.closeButton {
-  background: none;
-  border: none;
-  color: var(--st-color-text-primary);
-  cursor: pointer;
-  padding: 8px;
-  border-radius: var(--st-radius-sm);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: color 150ms ease;
-}
-
-@media (hover: hover) {
-  .closeButton:hover {
-    color: var(--st-color-brand-primary);
-  }
-}
-
-.closeButton:focus-visible {
-  outline: var(--st-focus-ring);
-  outline-offset: var(--st-focus-ring-offset);
-}
-
 /* ── Nav list ────────────────────────────────────────────────────────────────── */
 .navList {
   flex: 1;
