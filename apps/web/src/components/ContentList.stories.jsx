@@ -6,9 +6,9 @@ import { example, examples, snapshotStory } from '@sugartown/storybook-docs'
 /**
  * ## ContentList
  *
- * App adapter that maps content items to the DS List (register). Node rows show their status
- * with a coloured dot; release notes show their version; everything else shows its first
- * category. Hrefs come from getCanonicalPath.
+ * App adapter that maps content items to the DS List (register). A list that mixes types
+ * (no docType) shows each row's type. A list of one type shows status with a coloured dot for
+ * nodes, version for release notes and first category for the rest. Hrefs come from getCanonicalPath.
  */
 function withRouter(StoryFn) { return React.createElement(MemoryRouter, null, React.createElement(StoryFn)) }
 
@@ -38,7 +38,7 @@ const meta = {
     docType: {
       control: 'select',
       options: [undefined, 'article', 'caseStudy', 'node', 'releaseNote', 'series', 'glossaryTerm'],
-      description: 'Sanity _type for every row. Leave empty to use each item\'s own _type.',
+      description: 'Sanity _type for every row. Leave empty for a list that mixes types: each row then shows its type.',
     },
     title: { control: 'text' },
     count: { control: 'number' },
@@ -54,7 +54,7 @@ export const Default = { args: { items: example('Two nodes'), docType: 'node', t
 /** Nodes: status and dot in the gutter. */
 export const Nodes = { args: { items: example('Four nodes'), docType: 'node', title: 'Nodes', count: NODES.length } }
 
-/** Mixed archive: category, version or status by each item's own type; one item has no category. */
+/** A list that mixes types: every row shows its own type. */
 export const Mixed = { args: { items: example('Mixed types'), title: 'Latest', count: MIXED.length, columnHeads: example('Type, title and date') } }
 
 /** Edge case: no items. */

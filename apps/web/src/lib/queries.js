@@ -1672,7 +1672,10 @@ export const glossaryTermBySlugQuery = `
       "slug": slug.current
     },
     "relatedTags": relatedTags[]-> {
-      _id, name, "slug": slug.current
+      _id, name, "slug": slug.current,
+      "itemCount": count(*[
+        _type in ["article", "caseStudy", "node"] && defined(slug.current) && ^._id in tags[]._ref
+      ])
     },
     "relatedTools": relatedTools[]-> {
       _id, name, "slug": slug.current

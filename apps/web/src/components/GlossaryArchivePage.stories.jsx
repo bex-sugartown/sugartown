@@ -81,13 +81,14 @@ function ArchiveShell({ filterLetter: initialLetter = null }) {
         </div>
       </section>
 
-      <div className={styles.alphaFilterRow}>
+      <section className={styles.alphaFilterRow}>
+        <SectionLabel name="A to Z" />
         <AlphaFilter
           activeLetters={new Set(LETTERS)}
           filterLetter={filterLetter}
           onSelect={(l) => setFilterLetter(l === filterLetter ? null : l)}
         />
-      </div>
+      </section>
 
       {visibleLetters.map((letter) => (
         <div key={letter} className={styles.letterGroup}>

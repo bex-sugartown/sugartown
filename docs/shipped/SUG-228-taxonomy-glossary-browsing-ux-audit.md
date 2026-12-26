@@ -2,7 +2,12 @@
 **Epic:** SUG-228 — Taxonomy & Glossary Browsing UX Audit — chip colors, duplicate views, naming collisions
 **Issue:** [#73](https://github.com/bex-sugartown/sugartown/issues/73) (ST-73; GitHub is the tracker, the Linear link below is historical)
 **Linear Issue:** [SUG-228](https://linear.app/sugartown/issue/SUG-228/taxonomy-and-glossary-browsing-ux-audit-chip-colors-duplicate-views)
-**Status:** Backlog
+**Status:** Done
+**Visual:** yes
+**Vspec:** `docs/shipped/SUG-228-taxonomy-glossary-browsing-ux-audit.vspec.html` (approved by Bex, 2026-12-26)
+<!-- Chromatic: pending -->
+**Chromatic:** pending ship (stories changed: ArchivePage, ContentList, GlossaryArchivePage, TaxonomyDetailPage)
+**Visual QA:** pending ship
 **Priority:** 🟣 Soon
 **Merge strategy:** (b) Single close-out — one long-lived branch, one mini-release at the end
 ---
@@ -28,14 +33,41 @@ Reference surfaces: `apps/web/src/pages/GlossaryArchivePage.jsx`, `GlossaryTermP
 
 After this epic: every item above except item 1 (moved to #361) has an explicit, documented resolution (not left ambiguous) — no duplicate/confusing reset controls on `/glossary`, a deliberate (not accidental) relationship between the two Bextionary browsing views, zero tag/glossaryTerm naming collisions, one documented `ContentList` column convention applied consistently, and a term-page "Used In" section that either matches the site's established content-list pattern or has a stated reason not to. Layers touched: frontend (chip CSS, breadcrumb/heading markup, `ContentList.jsx`, `GlossaryTermPage.jsx`), content/taxonomy (tag rename or retirement per the naming-collision audit), and design (Phase 0 decisions for every visual change, per the CLAUDE.md mock gate). No Sanity schema changes are anticipated, but Phase 0 may surface one (e.g. distinguishing Bextionary-coined tags at the schema level) — not assumed here.
 
+## Decisions (Bex, 2026-12-26)
+
+| Item | Decision |
+|---|---|
+| 2. `/glossary` labels and reset controls | The letter filter gets its own "A to Z" label, matching "Categories" above it, so each "All" belongs to a named row. The breadcrumb reads "Library" today, not "Glossary", so that half needed no change. |
+| 3. Two views of one category | Both stay. A category page is a quick list of names; `/glossary` filtered by category is the reading view with full definitions. Known cost: a category page has no link to the definitions view. |
+| 4. Tags named like a glossary term | Retire `monorepo`; keep the other five. On a term page, a tag with the term's own name or abbreviation reads "N items tagged X". |
+| 5. `ContentList` left column | A list that mixes types shows the type. A single-type list keeps node status, release version or first category. The `/library` column head reads "Type". |
+| 6. Term page "Used In" | Stays as it is. It is one row of the term's record, beside Related Terms and Sources, not a page of results. |
+
+### Tags that share a name with a glossary term
+
+Counts are published content, 2026-12-26, from a GROQ query on each tag and term. The last column
+is how many items the term page's "Used In" row lists.
+
+| Tag | Items on the tag page | Items in "Used In" | Resolution |
+|---|---|---|---|
+| agentic caucus | 14 | 11 | keep, chip reworded |
+| Design Tokens | 13 | 7 | keep, chip reworded |
+| RFP | 3 | 1 | keep, chip reworded |
+| POC | 3 | 1 | keep, chip reworded |
+| ATS | 2 | 1 | keep, chip reworded |
+| monorepo | 0 | 7 | retire, redirect to `/glossary/monorepo` |
+
+**Exception to SUG-190.** That audit's rule is that the glossary term wins and the tag is retired.
+The five kept tags are exempt because each tag page lists content the term page does not.
+
 ## Scope
 
 - [~] **Moved to #361, 2026-12-16 (not tracked here): chip color decision — abbreviation badges vs. inline glossary annotations** — layer: design/frontend. Decide whether `.termAbbr` should adopt the lime treatment used by inline glossary annotations (SUG-211 Option E), or whether the current pink/maroon accent is intentional for the archive-list context. Document the decision; update the class/token reference if changed.
-- [ ] **De-duplicate `/glossary` breadcrumb/heading and reset-control adjacency** — layer: frontend. Resolve the "GLOSSARY" breadcrumb / "Glossary" H1 redundancy and the stacked "All" (category filter) / "ALL" (A-Z filter) control adjacency. Options include removing/hiding one, visually differentiating them, or combining into a single row — decide at Phase 0.
-- [ ] **Reconcile or justify the two Bextionary browsing views** — layer: UX/frontend. Decide whether `/categories/:slug`'s Glossary Terms chip section and `/glossary`'s category-filtered alphabetized list should converge on one presentation, cross-link to each other (e.g. a "view full definitions" link from the category page), or remain deliberately distinct for different use cases. Document the reasoning either way.
-- [ ] **Tag/glossaryTerm naming collision audit** — layer: content/taxonomy. Activation audit: query every `tag` document whose `name` case-insensitively matches an existing `glossaryTerm.term` or `.abbreviation`. For each collision found, decide per SUG-190's existing glossary-vs-tag distinction convention whether the tag should be retired, renamed, or the term's "Related Tags" self-reference suppressed at render time.
-- [ ] **`ContentList` column-semantics decision** — layer: frontend/design. Decide the `toRow()` left-column convention going forward: always page-type, always category (where present, fallback otherwise), or grouped-by-type sections instead of a flat mixed list. Document the decision and update `ContentList.jsx` accordingly.
-- [ ] **Term-page "Used In" section — align to `ContentList` pattern or justify divergence** — layer: frontend. Decide whether `GlossaryTermPage.jsx`'s "Used In" block should be re-implemented using the shared `ContentList` component (matching `TaxonomyDetailPage`/`ProjectDetailPage`/`ToolDetailPage`) or remain its own bespoke layout. Document the reasoning.
+- [x] **De-duplicate `/glossary` breadcrumb/heading and reset-control adjacency** — layer: frontend. Resolve the "GLOSSARY" breadcrumb / "Glossary" H1 redundancy and the stacked "All" (category filter) / "ALL" (A-Z filter) control adjacency. Options include removing/hiding one, visually differentiating them, or combining into a single row — decide at Phase 0.
+- [x] **Reconcile or justify the two Bextionary browsing views** — layer: UX/frontend. Decide whether `/categories/:slug`'s Glossary Terms chip section and `/glossary`'s category-filtered alphabetized list should converge on one presentation, cross-link to each other (e.g. a "view full definitions" link from the category page), or remain deliberately distinct for different use cases. Document the reasoning either way.
+- [x] **Tag/glossaryTerm naming collision audit** — layer: content/taxonomy. Activation audit: query every `tag` document whose `name` case-insensitively matches an existing `glossaryTerm.term` or `.abbreviation`. For each collision found, decide per SUG-190's existing glossary-vs-tag distinction convention whether the tag should be retired, renamed, or the term's "Related Tags" self-reference suppressed at render time.
+- [x] **`ContentList` column-semantics decision** — layer: frontend/design. Decide the `toRow()` left-column convention going forward: always page-type, always category (where present, fallback otherwise), or grouped-by-type sections instead of a flat mixed list. Document the decision and update `ContentList.jsx` accordingly.
+- [x] **Term-page "Used In" section — align to `ContentList` pattern or justify divergence** — layer: frontend. Decide whether `GlossaryTermPage.jsx`'s "Used In" block should be re-implemented using the shared `ContentList` component (matching `TaxonomyDetailPage`/`ProjectDetailPage`/`ToolDetailPage`) or remain its own bespoke layout. Document the reasoning.
 
 ## Phases
 
@@ -47,12 +79,12 @@ Provisional — confirm at Phase 0 once the naming-collision audit's scale is kn
 
 ## Acceptance criteria
 
-- [ ] Each of the 5 remaining scope items (item 1 moved to #361) has an explicit, documented decision recorded in this epic doc before any code ships — no item left ambiguous or silently decided in a commit message
-- [ ] Any visual/layout change (chip color, duplicate-control resolution, `ContentList` column convention, "Used In" pattern) has an approved Phase 0 mock before implementation, per CLAUDE.md's mock gate
-- [ ] Tag/glossaryTerm naming collision audit completed: full list of collisions found, with a per-collision resolution (retire/rename/suppress), cross-referenced against SUG-190's original glossary-vs-tag distinction convention
-- [ ] No content-type-named or ad hoc CSS classes introduced without the CSS pre-implementation reuse audit and proposal-table gate
-- [ ] If any tag document is renamed or retired: Content Write Gate proposal presented and approved before patching
-- [ ] `ContentList.jsx` changes (if any) verified regression-safe on every page type that currently consumes it (tag/category/project/person/tool detail pages) — not just the surface that motivated the change
+- [x] Each of the 5 remaining scope items (item 1 moved to #361) has an explicit, documented decision recorded in this epic doc before any code ships — no item left ambiguous or silently decided in a commit message. **Evidence:** §Decisions. Bex decided them by popup before the first code edit; they were written into this doc at close-out
+- [x] Any visual/layout change (chip color, duplicate-control resolution, `ContentList` column convention, "Used In" pattern) has an approved Phase 0 mock before implementation, per CLAUDE.md's mock gate. **Evidence:** the vspec, approved 2026-12-26
+- [x] Tag/glossaryTerm naming collision audit completed: full list of collisions found, with a per-collision resolution (retire/rename/suppress), cross-referenced against SUG-190's original glossary-vs-tag distinction convention. **Evidence:** six collisions, table in §Decisions
+- [x] No content-type-named or ad hoc CSS classes introduced without the CSS pre-implementation reuse audit and proposal-table gate. **Evidence:** no new class; `.alphaFilterRow` gained one margin
+- [x] If any tag document is renamed or retired: Content Write Gate proposal presented and approved before patching. **Evidence:** approved by popup 2026-12-26; two redirect drafts written, nothing published by the session
+- [x] `ContentList.jsx` changes (if any) verified regression-safe on every page type that currently consumes it (tag/category/project/person/tool detail pages) — not just the surface that motivated the change. **Evidence:** opened on localhost with 0 page errors: `/tags/agentic-caucus`, `/categories/ai`, `/library`, `/nodes`, `/articles`, `/releases`, `/tools/vercel`. Project and person pages were not opened
 
 ## Human QA Walkthrough — example local pages
 
@@ -94,3 +126,38 @@ Provisional — confirm at Phase 0 once the naming-collision audit's scale is kn
 - **Upstream:** SUG-222 (`docs/shipped/SUG-222-glossary-category-display.md`) — shipped 2026-07-19, this epic's trigger
 - **Prior art:** SUG-190 (`docs/shipped/SUG-190-taxonomy-vocabulary-audit.md`) — re-check its glossary-vs-tag distinction convention before deciding item 4
 - **Epic template:** `docs/epic-template.md` — complete Doc Type Coverage, Query Layer Checklist, Schema Enum Audit, and Files to Modify at activation time
+
+## Close-out review
+
+| **Collaboration** | 10h 32m active across 5 days, 2026-12-13 to 2026-12-26 · 89 messages from Bex · measured 2026-12-26 by `pnpm collab:time 73` |
+
+`Reviewed: code-review medium aad57c8d^..aad57c8d; found 1, fixed 1, declined 0`. The finding: a
+related tag with no name would crash the term page. Guarded.
+
+### Acceptance criteria
+
+All six are ticked above with their evidence. Two limits: project and person pages were not opened
+in a browser, and the `monorepo` tag is still published until its redirects are live.
+
+### What didn't work
+
+- The vspec first said the type label would also reach project and tool pages. Those pass a
+  `docType`, so they are single-type lists and do not change. Corrected before Bex was asked.
+
+### Follow-ups
+
+| Follow-up | Kind | Where it went |
+|---|---|---|
+| Delete the `monorepo` tag once its redirects are live, and its line in `graph-orphans-allowlist.json` at the same time. `validate:links` fails in CI if only one of the two is done. | implementation | #384, comment added |
+
+### Friction line
+
+The spec claimed an effect on two page types without checking which props those pages pass.
+
+## Post-ship checks
+
+- [ ] `/glossary` shows "Categories" and "A to Z" above the two filter rows: person, open `https://sugartown.io/glossary`
+- [ ] `/tags/agentic-caucus` rows show Article, Node or Case Study in the left column: person, open `https://sugartown.io/tags/agentic-caucus`
+- [ ] `/library` in list view heads that column "Type": person, open `https://sugartown.io/library?layout=list`
+- [ ] The tag chip on `/glossary/agentic-caucus` reads "N items tagged agentic caucus": person, open `https://sugartown.io/glossary/agentic-caucus`
+- [ ] The old tag address redirects, if Bex has published the two redirects: `curl -sI https://sugartown.io/tags/monorepo` returns 301 to `/glossary/monorepo`

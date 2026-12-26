@@ -102,7 +102,7 @@ function ArchiveShell({
                 <ContentList
                   items={items}
                   docType={docType}
-                  columnHeads={{ tag: docType === 'releaseNote' ? 'Version' : 'Category', title: 'Title', date: 'Published' }}
+                  columnHeads={{ tag: !docType ? 'Type' : docType === 'releaseNote' ? 'Version' : 'Category', title: 'Title', date: 'Published' }}
                 />
               ) : (
                 <div className={pageStyles.archiveGrid} data-layout={layout}>
