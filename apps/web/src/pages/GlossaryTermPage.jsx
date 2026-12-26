@@ -46,8 +46,8 @@ function formatPronunciation(value) {
 // A tag named like the term would read as the term linking to itself, so its chip says what it
 // leads to (#73).
 function relatedTagLabel(tag, term) {
-  const name = tag.name.toLowerCase()
-  const isSameName = [term.term, term.abbreviation].some((v) => v?.toLowerCase() === name)
+  const name = tag.name?.toLowerCase()
+  const isSameName = name && [term.term, term.abbreviation].some((v) => v?.toLowerCase() === name)
   if (!isSameName || !tag.itemCount) return tag.name
   return `${tag.itemCount} item${tag.itemCount === 1 ? '' : 's'} tagged ${tag.name}`
 }

@@ -35,6 +35,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - #432: a PRD for the design-system backbone (contract per component, change protocol, story set, brief) with rollout order and five open decisions, from the 2026-12-21 post-mortem. (docs/briefs/design-system/ds-backbone-prd.md; Phase 0 claims checked against the MCP tool source and the registry.)
 
 #### Changed
+- #73: the glossary's letter filter has its own label, mixed lists such as tag pages and the library show each item's type, and a tag that shares a glossary term's name says how many items it leads to. (six same-name tags checked: five kept, monorepo to be retired)
 - #440: Storybook stories are named for what they show, not for the page that uses them. (`pnpm validate:story-titles` and `validate:registry-stories` pass)
 - #486: the close buttons on the phone menu, the filter panel and the fullscreen knowledge graph now match the site's other icon buttons, in place of two hand-built ones; the phone menu's is smaller, with a border. (measured in light and dark: 32px, was 40px and 28px; focus moves to the menu's close button on open; `pnpm test:smoke`: 109 passed)
 - #453: Dependabot PRs can reach green checks without a person pushing to them, through three secrets stored in GitHub's Dependabot store, and they skip Chromatic. (config only; proved by the next Dependabot PR after the secrets are added)
