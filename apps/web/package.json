@@ -50,7 +50,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
-    "@storybook/react": "^11.0.7",
+    "@storybook/react": "^11.1.0",
     "@sugartown/eslint-config": "workspace:*",
     "@sugartown/storybook-docs": "workspace:*",
     "@sugartown/tsconfig": "workspace:*",
@@ -63,7 +63,7 @@
     "globals": "^16.5.0",
     "storybook": "11.0.7",
     "typescript": "^5.9.3",
-    "typescript-eslint": "^8.76.0",
+    "typescript-eslint": "^8.77.0",
     "vite": "^7.3.8"
   }
 }
