@@ -39,6 +39,12 @@
   transition: transform 300ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s;
 }
 
+/* Dark: --st-color-bg-surface is a 6% tint, so the page showed through the panel (#525).
+   Same solid surface as NavigationItem's dropdown menu. */
+:global([data-theme="dark-pink-moon"]) .drawer {
+  background-color: var(--st-color-midnight-800);
+}
+
 /* ── Drawer header (close button) ────────────────────────────────────────────── */
 .drawerHeader {
   display: flex;
