@@ -77,6 +77,41 @@ function PageFromTop({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }
 
+// Default renders in the Docs page itself, not in its own frame: a control's change does not reach a
+// framed story, so `open` did nothing there (#530). It keeps its own open state because the Docs page
+// shows Default twice, and Storybook pins the second copy to its starting args.
+type DrawerArgs = { open?: boolean; onClose?: () => void };
+const blurActive = () => (document.activeElement as HTMLElement | null)?.blur();
+
+function InDocsPage({ Story, args }: { Story: React.ComponentType<{ args: DrawerArgs }>; args: DrawerArgs }) {
+  const [isOpen, setIsOpen] = useState(Boolean(args.open));
+  const [lastArg, setLastArg] = useState(args.open);
+  if (args.open !== lastArg) {
+    setLastArg(args.open);
+    setIsOpen(Boolean(args.open));
+  }
+  // A parent's effect runs after its children's: this undoes the panel's page lock.
+  useEffect(() => {
+    document.body.style.overflow = '';
+  }, [isOpen]);
+  // And the focus it takes on load.
+  useEffect(() => {
+    const frame = requestAnimationFrame(blurActive);
+    return () => cancelAnimationFrame(frame);
+  }, []);
+  const close = () => {
+    setIsOpen(false);
+    args.onClose?.();
+    // The panel hands focus back to the `open` control, and Storybook does not refresh a focused
+    // control: it kept reading True.
+    requestAnimationFrame(blurActive);
+  };
+  return <Story args={{ ...args, open: isOpen, onClose: close }} />;
+}
+
+const withDocsPage: Decorator = (Story, { args, viewMode }) =>
+  viewMode === 'docs' ? <InDocsPage Story={Story as React.ComponentType<{ args: DrawerArgs }>} args={args as DrawerArgs} /> : <Story />;
+
 // ─── Meta ─────────────────────────────────────────────────────────────────────
 
 const meta: Meta<typeof Drawer> = {
@@ -102,7 +137,8 @@ type Story = StoryObj<typeof Drawer>;
 
 /** Default, one open drawer driven by the Controls: try label and open. Closing it turns `open` off. */
 export const Default: Story = {
-  decorators: [withFrame()],
+  decorators: [withFrame(), withDocsPage],
+  parameters: { docs: { story: { inline: true } } },
   args: { label: 'Drawer', open: true, children: <p style={{ padding: '16px' }}>Panel content</p> },
 };
 
