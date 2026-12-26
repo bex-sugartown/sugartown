@@ -77,6 +77,12 @@ def type_px(width, spec):
     return max(1, round(min(width * spec["sizePct"] / 100, spec["capPx"])))
 
 
+# #382: Pillow uses the Raqm layout engine where it is installed (the Linux wheels) and Basic elsewhere
+# (this Mac). Raqm keeps fractional advances, 8.4px a letter at 14px where Basic rounds to 8, so the
+# mark came out 5px wider on Linux. Basic everywhere gives one mark, and it is what stamp-core.js ports.
+BASIC = ImageFont.Layout.BASIC
+
+
 def load_font(px, spec):
     # ST-204: the first entry is IBM Plex Mono Bold (the site's label font), relative to the repo root,
     # the same file the stamping Function reads. Menlo and Courier New are fallbacks.
@@ -84,10 +90,10 @@ def load_font(px, spec):
         path = path if os.path.isabs(path) else os.path.join(ROOT, path)
         if os.path.exists(path):
             try:
-                return ImageFont.truetype(path, px, index=1) if path.endswith(".ttc") else ImageFont.truetype(path, px)
+                return ImageFont.truetype(path, px, index=1, layout_engine=BASIC) if path.endswith(".ttc") else ImageFont.truetype(path, px, layout_engine=BASIC)
             except Exception:
                 try:
-                    return ImageFont.truetype(path, px)
+                    return ImageFont.truetype(path, px, layout_engine=BASIC)
                 except Exception:
                     pass
     return ImageFont.load_default(px)
