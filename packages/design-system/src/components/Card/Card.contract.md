@@ -2,7 +2,7 @@
 
 Contract format: `docs/briefs/design-system/ds-backbone-prd.md` §4. Props and Call sites are generated: run `pnpm validate:contracts -- --write Card`, never edit them by hand.
 
-Last verified: 2026-12-24
+Last verified: 2026-12-25
 
 ## Meaning
 
@@ -16,7 +16,7 @@ Card is the frame for a content surface that summarises one item: a title, an op
 ## Not for
 
 - A label or a count: use Chip.
-- The metadata panel on a detail page: `apps/web/src/components/MetadataCard.jsx` does that job and does not render Card.
+- The metadata panel on a detail page: `apps/web/src/components/Ledger.tsx` does that job and does not render Card.
 - A number with a label: use StatTile.
 - Several links standing for the card: the card has one link, the whole-card `href`. Other links belong in a slot.
 
@@ -27,25 +27,31 @@ Card is the frame for a content surface that summarises one item: a title, an op
 | `default` | Media above the text |
 | `listing` | Media at the left of the text; the excerpt stops at three lines |
 
-Modifiers: `density="compact"` reduces padding and type; `showFolio` moves the eyebrow and badge into a strip above the header.
+Modifiers: `density="compact"` reduces padding and type; `showFolio` moves the eyebrow and badge into a strip above the header, where a badge with no room beside the eyebrow goes on its own line (#510).
 
-Slots: `media` (one image, cropped to 16:9 by the frame), `badge` (a Chip badge), `children` (under the excerpt), `footer` (held at the bottom, under a full-width dashed line; with `showFolio`, a tinted strip and no line).
+Slots: `media` (one image: `default` crops it to 16:9, `listing` fills the height of the row), `badge` (a Chip badge), `children` (under the excerpt), `footer` (held at the bottom, under a full-width dashed line; with `showFolio`, a tinted strip and no line). `className` is for placement in the parent grid; no production caller passes it on 2026-12-25.
 
 ## States
 
 | State | Look |
 |---|---|
 | Rest | Per variant |
-| Hover and focus | The whole card responds when `href` is set; the hit area is the title link's `::after`, not a wrapping `<a>` |
+| Hover | Every card, linked or not: the border changes and the image zooms. With `href`, the title is underlined too |
+| Focus | With `href`: a focus ring round the card |
+| Pressed | With `href`: pink border and the pressed shade over the card's background, at any size. Images, chips, the folio strip and its footer keep their own. Muted text and links take the default text colour to keep 4.5:1 |
+
+The hit area is the title link's `::after`, not a wrapping `<a>`.
 
 ## Forbidden combinations
 
 | Combination | Enforced by |
 |---|---|
-| A content prop on Card (`tags`, `status`, `date`, `thumbnailUrl` and the others removed by #472) | type error: the prop does not exist. Put the content in a slot |
-| A variant other than `default` and `listing` | type error |
+| A content prop on Card (`tags`, `status`, `date`, `thumbnailUrl` and the others removed by #472). Put the content in a slot | `tsc: Card.typetest.tsx` |
+| A variant other than `default` and `listing` | `tsc: Card.typetest.tsx` |
 | A link in a slot without `position: relative; z-index: 1`, on a card with `href` | unenforced: the whole-card link covers it, so it cannot be clicked |
 | A wrapping link around a Card | unenforced: breaks the single whole-card link |
+
+`tsc:` rows reach the components in this package and every render site in `apps/web`, `.jsx` included (`pnpm typecheck`, #503). They do not reach this package's own story files, or a prop passed through an untyped spread.
 
 ## Props
 
@@ -69,11 +75,11 @@ Slots: `media` (one image, cropped to 16:9 by the frame), `badge` (a Chip badge)
 ## Call sites
 
 <!-- generated:calls -->
-16 render sites in 5 files, counted by `pnpm ds:usage Card`.
+24 render sites in 6 files, counted by `pnpm ds:usage Card`.
 <!-- /generated:calls -->
 
 ## Sources
 
 - Component notes: `packages/design-system/src/components/Card/README.md`.
 - Why the API was cut from 31 props to 12: #472, and `docs/reviews/2026-12-23-card-family-audit.md`.
-- Open work touching cards: #69 (MetadataCard density) and #40 (card image from hero). Neither changes a prop on this contract today; if one does, update this file in the same change.
+- Open work touching cards: #69 (Ledger density) and #40 (card image from hero). Neither changes a prop on this contract today; if one does, update this file in the same change.

@@ -41,8 +41,8 @@
 }
 
 .radio:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--st-color-focus) 30%, transparent);
-  outline-offset: 2px;
+  outline: var(--st-focus-ring);
+  outline-offset: var(--st-focus-ring-offset);
 }
 
 .radio:disabled {
@@ -55,4 +55,23 @@
   font-size: var(--st-font-size-sm);
   color: var(--st-color-text-default);
   user-select: none;
+}
+
+/* Disabled (#510): the whole row says so, not the control alone */
+.row:has(:disabled) {
+  cursor: not-allowed;
+}
+
+.radio:disabled + .label {
+  color: var(--st-color-text-muted);
+}
+
+/* Forced colours (#510): the browser drops the dot's fill, so a chosen radio looked the same as the rest */
+@media (forced-colors: active) {
+  .radio:checked::after {
+    background: Highlight;
+  }
+  .radio:checked:disabled::after {
+    background: GrayText;
+  }
 }

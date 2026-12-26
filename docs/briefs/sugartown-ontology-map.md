@@ -48,12 +48,12 @@ Every edge below was sourced directly from `apps/studio/schemas/documents/*.ts`,
 ### article
 - `series` → series · single · 🟢 displayed (PageSidebar series nav)
 - `related[]` → node \| article \| caseStudy · array · 🟢 displayed (PageSidebar "Related")
-- `authors[]` → person · array · 🟢 displayed (MetadataCard byline)
+- `authors[]` → person · array · 🟢 displayed (Ledger byline)
 - `projects[]` → project · array · 🟢 displayed (TaxonomyChips)
-- `tools[]` → tool · array · 🟢 displayed (MetadataCard/TaxonomyChips, AI-disclosure assembly)
+- `tools[]` → tool · array · 🟢 displayed (Ledger/TaxonomyChips, AI-disclosure assembly)
 - `categories[]` → category · array · 🟢 displayed (TaxonomyChips, featured category)
 - `tags[]` → tag · array · 🟢 displayed (first tag = featured-tag rubric)
-- `relatedTerms[]` → glossaryTerm · array · 🟢 displayed (merged with inline PT terms in MetadataCard)
+- `relatedTerms[]` → glossaryTerm · array · 🟢 displayed (merged with inline PT terms in Ledger)
 - `relatedProjects[]` → project · array · 🟡 query-supported — deprecated, superseded by `projects[]`, queried but not distinctly consumed
 
 ### caseStudy

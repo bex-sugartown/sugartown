@@ -82,8 +82,7 @@
         "index": "packages/design-system/src/components/Button/index.ts",
         "stories": [
           "packages/design-system/src/components/Button/Button.stories.tsx"
-        ],
-        "spec": "packages/design-system/src/components/Button/BUTTON_SPEC.md"
+        ]
       },
       "webAdapter": {
         "component": "apps/web/src/design-system/components/button/Button.jsx",

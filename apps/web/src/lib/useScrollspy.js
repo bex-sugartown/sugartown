@@ -16,7 +16,7 @@ import { useState, useEffect } from 'react'
  * @returns {string|null}
  */
 export default function useScrollspy(ids, { rootMargin = '0px 0px -75% 0px', resetKey } = {}) {
-  const [activeId, setActiveId] = useState(null)
+  const [activeId, setActiveId] = useState(/** @type {string | null} */ (null))
   // Stable string dep so a fresh array ref each render doesn't re-run the effect
   const idsKey = ids.join(',')
 
@@ -24,11 +24,16 @@ export default function useScrollspy(ids, { rootMargin = '0px 0px -75% 0px', res
     if (!ids.length) return
     if (typeof IntersectionObserver === 'undefined') return
 
-    const targets = ids.map((id) => document.getElementById(id)).filter(Boolean)
-    if (!targets.length) return
+    const targets = /** @type {HTMLElement[]} */ (ids.map((id) => document.getElementById(id)).filter(Boolean))
+    if (!targets.length) {
+      // The page has none of these sections: drop the id carried over from the page before (#509)
+      setActiveId(null)
+      return
+    }
 
     const update = () => {
       const triggerLine = window.innerHeight * 0.25
+      /** @type {string | null} */
       let active = null
       for (const t of targets) {
         if (t.getBoundingClientRect().top <= triggerLine) active = t.id

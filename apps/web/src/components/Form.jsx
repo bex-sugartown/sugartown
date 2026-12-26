@@ -9,6 +9,7 @@ const encode = (data) =>
     .map((key) => encodeURIComponent(key) + '=' + encodeURIComponent(data[key]))
     .join('&')
 
+/** @returns {Promise<void>} */
 function loadRecaptchaScript() {
   if (window.grecaptcha?.execute) return Promise.resolve()
   return new Promise((resolve, reject) => {
@@ -44,11 +45,17 @@ function validateFields(fields, schema) {
 /**
  * Form — generic form pattern. Renders Field[] from a field schema.
  *
- * Field schema entry: { name, label, type, rows?, required?, validate?, autoComplete? }
+ * Field schema entry: `FieldSchema` below.
  *
  * Submission:
  * - `action` (string): Netlify form name — submits to `/` with `form-name` + reCAPTCHA
  * - `onSubmit` (function): called with field values; handles submission externally
+ *
+ * @typedef {{
+ *   name: string, label: string, type?: import('@sugartown/design-system').InputType | 'textarea',
+ *   rows?: number, required?: boolean, validate?: (value: string) => string | undefined | null, autoComplete?: string,
+ * }} FieldSchema
+ * @param {{ fields: FieldSchema[], action?: string, onSubmit?: (values: Record<string, string>) => void | Promise<void>, submitLabel?: string }} props
  */
 export default function Form({ fields: fieldSchema, action, onSubmit: onSubmitProp, submitLabel = 'Submit' }) {
   const initialValues = Object.fromEntries(fieldSchema.map(({ name }) => [name, '']))
@@ -105,8 +112,8 @@ export default function Form({ fields: fieldSchema, action, onSubmit: onSubmitPr
 
   return (
     <form className={styles.form} onSubmit={handleSubmit} noValidate>
-      {fieldSchema.map(({ name, label, type = 'text', rows, autoComplete }) => (
-        <Field key={name} label={label} htmlFor={`form-${name}`} errorMessage={errors[name]}>
+      {fieldSchema.map(({ name, label, type = 'text', rows, required, autoComplete }) => (
+        <Field key={name} label={label} htmlFor={`form-${name}`} required={required} errorMessage={errors[name]}>
           {type === 'textarea' ? (
             <Textarea
               id={`form-${name}`}

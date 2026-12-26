@@ -29,6 +29,15 @@
   border-top-color: var(--st-color-pt-divider-dark-2x);
 }
 
+/* Two classes: outranks the light-theme rule above, which a single class does not. */
+.divider.dividerGrey {
+  border-top-color: var(--st-color-rule-accent);
+}
+
+.divider.dividerFlush {
+  margin-block: 0;
+}
+
 .dividerSubtle {
   opacity: 0.4;
 }

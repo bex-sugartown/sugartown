@@ -13,7 +13,7 @@ export type { StackProps, StackGap, StackDirection, StackAlign, StackJustify } f
 export { Grid } from './components/Grid';
 export type { GridProps, GridSpacing, GridAccentColor } from './components/Grid';
 export { Sidebar } from './components/Sidebar';
-export type { SidebarProps, SidebarSide, SidebarBreakpoint, SidebarMobileStyle } from './components/Sidebar';
+export type { SidebarProps, SidebarSide } from './components/Sidebar';
 export { Columns } from './components/Columns';
 export type { ColumnsProps, ColumnsGap, ColumnsBreakpoint } from './components/Columns';
 export { Surface } from './components/Surface';
@@ -102,8 +102,8 @@ export { Callout } from './components/Callout';
 export type { CalloutProps } from './components/Callout';
 
 // ── CodeBlock ────────────────────────────────────────────────────────────────
-export { CodeBlock, InlineCode } from './components/CodeBlock';
-export type { CodeBlockProps, InlineCodeProps } from './components/CodeBlock';
+export { CodeBlock } from './components/CodeBlock';
+export type { CodeBlockProps } from './components/CodeBlock';
 
 // ── Accordion ────────────────────────────────────────────────────────────────
 export { Accordion } from './components/Accordion';
@@ -111,7 +111,7 @@ export type { AccordionProps, AccordionItem } from './components/Accordion';
 
 // ── Media ────────────────────────────────────────────────────────────────────
 export { Media, parseOverlay, getOverlayStyles, ensureSvgFilter } from './components/Media';
-export type { MediaProps, OverlayConfig, DuotonePreset } from './components/Media';
+export type { MediaProps, OverlayConfig } from './components/Media';
 export { MediaLabel } from './components/MediaLabel';
 export type { MediaLabelProps } from './components/MediaLabel';
 

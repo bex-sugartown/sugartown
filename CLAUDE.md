@@ -560,7 +560,7 @@ All images uploaded to Sanity must follow the naming convention in `docs/convent
 Before creating any new **schema object** or **shared utility** (`lib/` function, cross-cutting helper), answer these questions **in writing** (in the epic doc, commit message, or inline comment):
 
 1. **Does this pattern already exist?** — Search all 5 layers. If one covers 80% or more of the use case, extend it by props or parameters — do not fork or duplicate.
-   - `apps/web/src/components/`: app components (MetadataCard, ContentCard, TaxonomyChips)
+   - `apps/web/src/components/`: app components (Ledger, ContentCard)
    - `apps/web/src/design-system/components/`: web adapter layer (Card, Button, Chip)
    - `packages/design-system/src/components/`: DS primitives, including those with no page using them yet (check the Storybook sidebar)
    - `apps/web/src/lib/`: shared utilities (routes, queries, link resolution, filter model)

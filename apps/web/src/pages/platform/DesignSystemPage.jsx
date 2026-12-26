@@ -31,7 +31,7 @@ const ARTIFACTS = [
   {
     eyebrow: 'Brand',
     title: 'Pink Moon Manifesto',
-    body: 'Visual direction, typographic voice, and colour philosophy for the Ledger Tradition aesthetic.',
+    body: 'Visual direction, typographic voice, and colour philosophy for the Athenaeum Tradition aesthetic.',
     href: 'https://github.com/bex-sugartown/sugartown/blob/main/docs/briefs/design-system/PROJ-003-pink-moon-manifesto.md',
   },
   {
@@ -55,7 +55,7 @@ const TOKEN_DIAGRAM = {
 export default function DesignSystemPage() {
   usePlatformHero({
     title: 'Design System',
-    subtitle: 'Pink Moon — sharp neutral surfaces, hot colour signal, and a Ledger Tradition typographic identity. Three packages, two themes, one token pipeline.',
+    subtitle: 'Pink Moon — sharp neutral surfaces, hot colour signal, and an Athenaeum Tradition typographic identity. Three packages, two themes, one token pipeline.',
   })
   return (
     <>

@@ -2,7 +2,8 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Table, TableWrap } from './Table';
 
-import { snapshotStory } from '@sugartown/storybook-docs'
+import { ContractPage, snapshotStory } from '@sugartown/storybook-docs'
+import tableContract from './Table.contract.md?raw'
 /**
  * ## Table
  *
@@ -32,13 +33,10 @@ const meta: Meta<typeof Table> = {
       description: 'Alternate row shading. Defaults to on for `accent`, off for `subdued`.',
     },
     density: { control: { type: 'select' }, options: ['comfortable', 'compact'] },
-    layout:  { control: { type: 'select' }, options: ['auto', 'fixed'] },
-    variant: { control: { type: 'select' }, options: ['default', 'responsive', 'wide'] },
+    variant: { control: { type: 'select' }, options: ['default', 'responsive'], description: '`responsive`: rows become cards at 860px and below.' },
     columns:   { table: { disable: true } },
     rows:      { table: { disable: true } },
     children:  { table: { disable: true } },
-    className: { table: { disable: true } },
-    style:     { table: { disable: true } },
   },
 };
 
@@ -60,6 +58,16 @@ const ROWS = [
   { component: 'Table',    status: 'New',    version: '2.0.0' },
   { component: 'Callout',  status: 'New',    version: '0.1.0' },
 ];
+
+/** Default, one Table driven by the Controls: try tone, variant, zebra and density. */
+export const Default: Story = {
+  args: { columns: COLUMNS, rows: ROWS },
+  render: (args) => (
+    <TableWrap>
+      <Table {...args} />
+    </TableWrap>
+  ),
+};
 
 // ── Accent (default) ──────────────────────────────────────────────────────────
 
@@ -93,6 +101,33 @@ export const Subdued: Story = {
     <TableWrap caption="Component registry" captionMeta="5 components">
       <Table columns={COLUMNS} rows={ROWS} {...args} />
     </TableWrap>
+  ),
+};
+
+// ── Compact ───────────────────────────────────────────────────────────────────
+
+/** Compact density: less space above and below the text in body cells. */
+export const Compact: Story = {
+  args: { density: 'compact' },
+  render: (args) => (
+    <TableWrap>
+      <Table columns={COLUMNS} rows={ROWS} {...args} />
+    </TableWrap>
+  ),
+};
+
+// ── Wide wrap ─────────────────────────────────────────────────────────────────
+
+/** Wide wrap: `variant="wide"` on TableWrap breaks out of the text column to the full window width. */
+export const WideWrap: Story = {
+  name: 'Wide wrap',
+  render: (args) => (
+    <div style={{ maxWidth: 480, margin: '0 auto' }}>
+      <p style={{ marginTop: 0 }}>This text column is 480px wide. The table below it is not held to it.</p>
+      <TableWrap variant="wide">
+        <Table columns={COLUMNS} rows={ROWS} {...args} />
+      </TableWrap>
+    </div>
   ),
 };
 
@@ -176,4 +211,10 @@ export const StressTestManyColumns: Story = {
 };
 
 // #353: the file's one Chromatic snapshot, built from the stories above.
-export const Snapshot = snapshotStory(meta, { Accent, ResponsiveLabels, Subdued, ChildrenFallback, StressTestLongContent, StressTestManyColumns })
+export const Snapshot = snapshotStory(meta, { Default, Accent, ResponsiveLabels, Subdued, Compact, WideWrap, ChildrenFallback, StressTestLongContent, StressTestManyColumns })
+
+export const Contract: Story = {
+  name: 'Contract',
+  parameters: { layout: 'padded', controls: { disable: true }, actions: { disable: true } },
+  render: () => <ContractPage title="Table" contract={tableContract} />,
+};

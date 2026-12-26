@@ -18,7 +18,7 @@ This is not a simplification. It is a commitment.
 
 ---
 
-## Part II: The Ledger Tradition
+## Part II: The Athenaeum Tradition
 
 Pink Moon has a historical argument behind it. The visual language is not borrowed from general "academic aesthetics" or a vague sense of seriousness. It comes from a specific genealogy: eight hundred years of humans solving the problem of **rendering structured content legibly at scale, across many hands, with the metadata intact.**
 
@@ -32,7 +32,7 @@ Scribes, accountants, cataloguers, and statisticians all arrived at the same ans
 
 These were not aesthetic choices. They were governance. Rules enforce correctness; when the visible structure of a page makes a missing field obvious, the system polices itself.
 
-The Ledger Tradition (AB-001) names this genealogy explicitly:
+The Athenaeum Tradition (AB-001) names this genealogy explicitly:
 
 | Reference | Period | What It Established |
 |-----------|--------|---------------------|
@@ -47,9 +47,9 @@ The North Star is design for the reader who is *looking something up*, not the v
 
 ### Why this matters for Sugartown specifically
 
-Sugartown is not a portfolio site that happens to have taxonomy. It is a knowledge platform whose visual identity is built to expose its own ontology. The structured content is the point. The card is the direct descendant of the library card. The Knowledge Graph is the direct descendant of the Mundaneum. The MetadataCard is the direct descendant of Pacioli's ledger: every field has a place, and a missing field leaves a visible gap.
+Sugartown is not a portfolio site that happens to have taxonomy. It is a knowledge platform whose visual identity is built to expose its own ontology. The structured content is the point. The card is the direct descendant of the library card. The Knowledge Graph is the direct descendant of the Mundaneum. The Ledger is the direct descendant of Pacioli's ledger: every field has a place, and a missing field leaves a visible gap.
 
-The Ledger Tradition layer makes this lineage legible inside the design system itself. It is not atmosphere. It is provenance.
+The Athenaeum Tradition layer makes this lineage legible inside the design system itself. It is not atmosphere. It is provenance.
 
 ---
 
@@ -78,7 +78,7 @@ Zero radius on chips, cards, blockquotes, code blocks, metadata cards, buttons. 
 
 `softgrey-400` in light mode. Visible enough to define structure, not heavy enough to dominate. In dark mode, `rgba(255,255,255,0.12)`. The darker light-mode outlines make the zero-radius edges read as intentional rather than unfinished.
 
-The Ledger Tradition introduced hairline section dividers inside cards (the folio variant). The 2px ink column rule on MetadataCard. The `--st-color-rule-accent` neutral scale that sits between surfaces without competing with signal colours.
+The Athenaeum Tradition introduced hairline section dividers inside cards (the folio variant). The 2px ink column rule on Ledger. The `--st-color-rule-accent` neutral scale that sits between surfaces without competing with signal colours.
 
 ### The Signal Rule
 
@@ -88,7 +88,7 @@ A colour must *do something*. If it is not communicating hierarchy, state, categ
 
 ## Part IV: Typography
 
-The font stack changed in the Ledger Tradition update. The full Ledger stack:
+The font stack changed in the Athenaeum Tradition update. The full Ledger stack:
 
 | Role | Font | Use |
 |------|------|-----|
@@ -96,7 +96,7 @@ The font stack changed in the Ledger Tradition update. The full Ledger stack:
 | **UI / Body** | DM Sans | Body text, subtitles, UI prose, labels. Replaces Fira Sans. Cleaner optical spacing at body sizes. |
 | **Catalogue / Metadata / Code** | IBM Plex Mono | Chips, eyebrows, metadata labels, call numbers, hero meta, colophon, code blocks. Replaces Courier Prime. Ships 400/500/600/700 natively — `--st-label-weight: 600` is now a real weight, not synthesized. |
 
-Cormorant Garamond runs at 18px on card titles (up from 16px). The italic variants are loaded and used intentionally for editorial lede text and section headings in the Ledger Tradition layer.
+Cormorant Garamond runs at 18px on card titles (up from 16px). The italic variants are loaded and used intentionally for editorial lede text and section headings in the Athenaeum Tradition layer.
 
 IBM Plex Mono is narrower than Courier Prime and handles dense chip rows without layout strain. The monospace voice is unified across all labelling surfaces: one font, one register, one association with structured data.
 
@@ -114,7 +114,7 @@ Into this quietness: pink (`#FF247D`), seafoam (`#2BD4AA`), lime (`#D1FF1D`), ma
 
 In dark mode, the canvas inverts to midnight (`--st-color-void-900`) and the accent colours keep their intensity against the dark ground.
 
-The Ledger Tradition neutral scale (no blue cast) now underpins the component layer:
+The Athenaeum Tradition neutral scale (no blue cast) now underpins the component layer:
 
 | Token | Value | Purpose |
 |-------|-------|---------|
@@ -128,7 +128,7 @@ The Ledger Tradition neutral scale (no blue cast) now underpins the component la
 
 The signal colour discipline feeds directly into the Knowledge Graph colour system. When taxonomy chips carry project / category / tag colours, those colours need neutral ground to be readable. If the surfaces are already tinted, the chip colours compete. On white paper, they sing.
 
-This is not an accidental relationship. The Ledger Tradition establishes neutral ground precisely so the taxonomy layer can carry meaning through colour without assistance from the surface it sits on.
+This is not an accidental relationship. The Athenaeum Tradition establishes neutral ground precisely so the taxonomy layer can carry meaning through colour without assistance from the surface it sits on.
 
 ### WCAG AA: Non-Negotiable
 
@@ -145,7 +145,7 @@ This is not an accidental relationship. The Ledger Tradition establishes neutral
 
 ## Part VI: The Ledger Layer in the DS
 
-The Ledger Tradition is not a separate theme. It is a structural layer applied inside Pink Moon Light. The components it touches are the content-rendering surfaces: cards, metadata, chips, section labels.
+The Athenaeum Tradition is not a separate theme. It is a structural layer applied inside Pink Moon Light. The components it touches are the content-rendering surfaces: cards, metadata, chips, section labels.
 
 ### What shipped in SUG-78 / SUG-82 / SUG-80
 
@@ -153,7 +153,7 @@ The Ledger Tradition is not a separate theme. It is a structural layer applied i
 
 **Card folio variant:** hairline section dividers using the `background-color + gap: 1px` technique so the parent's `--st-color-rule-accent` shows through as a hairline between regions. Canvas footer row with category in the footer zone. Pink border on hover via `--st-card-hover-border`.
 
-**MetadataCard:** the fully realized ledger entry. 2px ink column rule on the left. Scalar field grid for label/value pairs. Chip container with correct padding. Call-number alignment. The MetadataCard is the Ledger Tradition's clearest expression in the DS: it is what Pacioli's double-entry looks like when rendered as a React component with structured Sanity data behind it.
+**Ledger:** the fully realized ledger entry. 2px ink column rule on the left. Scalar field grid for label/value pairs. Chip container with correct padding. Call-number alignment. The Ledger is the Athenaeum Tradition's clearest expression in the DS: it is what Pacioli's double-entry looks like when rendered as a React component with structured Sanity data behind it.
 
 **Chip and release ticker:** Cormorant Garamond in specific slots. IBM Plex Mono for labels. The typographic register of "structured data surface" is consistent.
 
@@ -181,13 +181,13 @@ Detail pages (articles, nodes, case studies) follow five rules enforced at the s
 4. **Component margin zero.** Components with their own `margin-block` need it zeroed in detail context.
 5. **Boundary elements.** Elements sitting between two spacing contexts get explicit margin.
 
-These rules exist because the Ledger Tradition is about structured density, not about adding whitespace. The wrong answer to "this is too dense" is "remove spacing rules." The right answer is to layer information correctly so each region earns its space.
+These rules exist because the Athenaeum Tradition is about structured density, not about adding whitespace. The wrong answer to "this is too dense" is "remove spacing rules." The right answer is to layer information correctly so each region earns its space.
 
 ### Academic Patterns (current and planned)
 
 | Pattern | Status | Description |
 |---------|--------|-------------|
-| **MetadataCard** | Shipped | Catalogue card between hero and body. Label/value grid + chip rows. Zero radius. |
+| **Ledger** | Shipped | Catalogue card between hero and body. Label/value grid + chip rows. Zero radius. |
 | **Citation marks** | Shipped | IBM Plex Mono superscript numerals in pink. Endnote list at bottom. |
 | **Taxonomy chips** | Shipped | IBM Plex Mono. `color-mix()` colour system. Knowledge graph signal colours. |
 | **Colophon footer** | Planned | Publication footer. Dark ground. Edition metadata strip. |
@@ -227,7 +227,7 @@ Three-tier CSS custom property system. All tokens under `--st-`.
 - Classic dark/light modes retired. Pink Moon Light + Dark are the only modes (SUG-83).
 - Token coverage complete: 0 hardcoded hex/rgba values in component CSS. `validate:tokens --strict-colors` passes (SUG-68, SUG-85).
 - Style Dictionary pipeline (SUG-86): both token files generated from `tokens/source/tokens.json`. Pre-commit gate active.
-- Ledger Tradition structural pass (SUG-78, SUG-82, SUG-80): card titles, folio variant, MetadataCard, chip/ticker, FilterBar compact density, WCAG correction.
+- Athenaeum Tradition structural pass (SUG-78, SUG-82, SUG-80): card titles, folio variant, Ledger, chip/ticker, FilterBar compact density, WCAG correction.
 - Component cleanup: `EditorialCard` deleted. `CardGrid` web-adapter deleted. `DraftBadge` uses `Chip` internally. Legacy `aiTool` and `categoryPosition` Card props removed.
 - SchemaERD refactored to DS primitives (SUG-20): no hardcoded radius, color, or background values.
 - Storybook: Cormorant Garamond self-hosted in `apps/storybook/public/fonts/`. `@storybook/addon-a11y` active. Machine-readable component registry.
@@ -265,7 +265,7 @@ Pink Moon Light is the default mode. The reasons:
 
 2. **Margin column breakpoint** — sidenotes need ~250px margin + ~700px main column. 1200px or 1400px?
 
-3. **Print stylesheet** — the Ledger Tradition invites printing. Should Pink Moon Light have a dedicated print stylesheet that reproduces the ruled-page aesthetic in ink?
+3. **Print stylesheet** — the Athenaeum Tradition invites printing. Should Pink Moon Light have a dedicated print stylesheet that reproduces the ruled-page aesthetic in ink?
 
 4. **Folio numbers in component library** — should the folio / call-number pattern be formalized as a DS primitive (e.g. a `Folio` or `CallNumber` component), or remain a CSS class applied in context?
 
@@ -273,7 +273,7 @@ Pink Moon Light is the default mode. The reasons:
 
 ## Resolved
 
-1. **Monospace font** — IBM Plex Mono. Narrower than Courier Prime, ships real weights, handles dense chip rows without layout strain. *Resolved: Ledger Tradition update (2026-04-24).*
+1. **Monospace font** — IBM Plex Mono. Narrower than Courier Prime, ships real weights, handles dense chip rows without layout strain. *Resolved: Athenaeum Tradition update (2026-04-24).*
 
 2. **Narrative serif** — Cormorant Garamond. Stronger editorial weight and italic register than EB Garamond. Used at 18px on card titles. *Resolved: AB-001 v2.*
 

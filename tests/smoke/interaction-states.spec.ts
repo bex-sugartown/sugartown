@@ -80,6 +80,7 @@ const SURFACES_252: Surface252[] = [
   { name: 'Breadcrumb link', path: '/tools/aem', selector: 'a[class*="Breadcrumb-module__link"]', pressed: 'underline' },
   { name: 'List row', path: '/tools/aem-assets', selector: 'a[class*="List-module__rowLink"]', pressed: 'shade' },
   { name: 'Card', path: '/articles', selector: 'a[class*="Card-module__titleLink"]', box: '[class*="Card-module__card"]', pressed: 'shade' },
+  { name: 'StatTile', path: '/platform/governance', selector: 'a[class*="StatTile-module__linked"]', pressed: 'shade' },
   { name: 'IndexCell', path: '/glossary', selector: '[class*="IndexCell-module__cell"]', pressed: 'shade' },
 ]
 
@@ -108,6 +109,15 @@ for (const theme of ['light', 'dark'] as Theme[]) {
       const hover = await snap(box)
       await page.mouse.down()
       if (s.pressed === 'shade') await expect.poll(async () => (await snap(box)).boxShadow, { message: 'pressed shade' }).toMatch(/inset/)
+      // #500: the shade is an inner shadow, so its spread must reach the middle of the box or a hole shows.
+      // Polled: on a surface that fades its shadow in, the spread grows from 0.
+      const shadeGap = () =>
+        box.evaluate((e) => {
+          const spreads = [...getComputedStyle(e).boxShadow.matchAll(/0px 0px 0px ([\d.]+)px inset/g)].map((m) => Number(m[1]))
+          const r = e.getBoundingClientRect()
+          return Math.min(r.width, r.height) / 2 - Math.max(0, ...spreads)
+        })
+      if (s.pressed === 'shade') await expect.poll(shadeGap, { message: 'pixels between the shade and the middle of the box' }).toBeLessThanOrEqual(0)
       if (s.pressed === 'underline') await expect.poll(async () => (await snap(el)).thickness, { message: 'pressed underline' }).not.toBe(hover.thickness)
       // Release away from the element: a click would navigate or toggle.
       await page.mouse.move(0, 0)

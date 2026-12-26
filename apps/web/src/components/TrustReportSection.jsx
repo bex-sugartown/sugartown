@@ -213,6 +213,7 @@ const REPORT_LABELS = {
 }
 
 // One report under its label. `label` holds SectionLabel props; without it the report draws no label.
+/** @param {{ reportKey: string, section: any, label?: any, className?: string }} props */
 function ReportBlock({ reportKey, section, label, className }) {
   if (reportKey === 'recently-shipped')    return <RecentlyShippedReport label={label} className={className} />
   if (reportKey === 'design-system-stats') return <DesignSystemStatsReport label={label} className={className} />

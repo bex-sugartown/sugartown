@@ -87,6 +87,7 @@ export const DefaultVariant: Story = {
       <Case label="Media slot with a label"><Card title={TITLE} media={IMAGE_WITH_LABEL} excerpt={EXCERPT} /></Case>
       <Case label="Folio strip"><Card title={TITLE} showFolio eyebrow="Case Study" badge={BADGE} excerpt={EXCERPT} footer={FOOTER}>{CHIPS}</Card></Case>
       <Case label="Compact" width={230}><Card title={TITLE} density="compact" showFolio eyebrow="Node" badge={BADGE} footer={FOOTER}>{CHIPS}</Card></Case>
+      <Case label="Folio strip, status with no room beside the type" width={220}><Card title={TITLE} showFolio eyebrow="Knowledge Node" badge={<Chip variant="badge" color="pink" size="sm">operationalized</Chip>} /></Case>
       <Case label="External link, opens in a new tab"><Card title={TITLE} href="https://example.com/case-study" excerpt={EXCERPT} /></Case>
     </div>
   ),

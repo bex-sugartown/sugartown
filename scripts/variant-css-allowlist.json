@@ -32,39 +32,9 @@
       "reason": "layout wrapper for Chip elements (gap, wrap); sets no chip look"
     },
     {
-      "file": "apps/web/src/components/MetadataCard.module.css",
-      "class": "chipColumns",
-      "reason": "MetadataCard layout and labels around Chip rows; sets no chip look"
-    },
-    {
-      "file": "apps/web/src/components/MetadataCard.module.css",
-      "class": "chipLabel",
-      "reason": "MetadataCard layout and labels around Chip rows; sets no chip look"
-    },
-    {
-      "file": "apps/web/src/components/MetadataCard.module.css",
-      "class": "chipLabelLink",
-      "reason": "MetadataCard layout and labels around Chip rows; sets no chip look"
-    },
-    {
-      "file": "apps/web/src/components/MetadataCard.module.css",
+      "file": "apps/web/src/components/Ledger.module.css",
       "class": "chipList",
-      "reason": "MetadataCard layout and labels around Chip rows; sets no chip look"
-    },
-    {
-      "file": "apps/web/src/components/MetadataCard.module.css",
-      "class": "chipRow",
-      "reason": "MetadataCard layout and labels around Chip rows; sets no chip look"
-    },
-    {
-      "file": "apps/web/src/components/MetadataCard.module.css",
-      "class": "chipRowPair",
-      "reason": "MetadataCard layout and labels around Chip rows; sets no chip look"
-    },
-    {
-      "file": "apps/web/src/components/MetadataCard.module.css",
-      "class": "draftBadgeSlot",
-      "reason": "absolute position of the draft Chip badge; sets no chip look"
+      "reason": "layout wrapper for Chip elements (gap, wrap); sets no chip look"
     },
     {
       "file": "apps/web/src/components/SchemaERD/SchemaERD.module.css",
@@ -105,11 +75,6 @@
       "file": "apps/web/src/pages/platform/PlatformHubPage.module.css",
       "class": "labelChips",
       "reason": "layout wrapper for Chip elements (gap, wrap); sets no chip look"
-    },
-    {
-      "file": "apps/web/src/components/MetadataCard.module.css",
-      "class": "noChipsBelow",
-      "reason": "modifier that removes a row's bottom rule when no Chip section follows; sets no chip look"
     },
     {
       "file": "packages/design-system/src/components/Card/Card.module.css",

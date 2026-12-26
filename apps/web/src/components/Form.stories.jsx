@@ -8,17 +8,27 @@ const meta = {
 };
 export default meta;
 
+/** @type {import('./Form').FieldSchema[]} */
 const contactFields = [
   { name: 'name',    label: 'Name',    type: 'text',  required: true,  autoComplete: 'name' },
   { name: 'email',   label: 'Email',   type: 'email', required: true,  autoComplete: 'email' },
   { name: 'message', label: 'Message', type: 'textarea', required: true },
 ]
 
+/** @type {import('./Form').FieldSchema[]} */
 const singleEmailField = [
   { name: 'email', label: 'Email address', type: 'email', required: true, autoComplete: 'email' },
 ]
 
+// #508: every required field says so in its label and on its control before anything is submitted.
 export const ContactForm = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    for (const name of ['Name', 'Email', 'Message']) {
+      await expect(canvas.getByRole('textbox', { name })).toBeRequired()
+      await expect(canvas.getByText(name, { selector: 'label' })).toHaveTextContent(`${name} *`)
+    }
+  },
   args: {
     fields: contactFields,
     submitLabel: 'Send message',

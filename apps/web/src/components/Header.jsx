@@ -16,7 +16,7 @@ import { mapCtaStyle } from '../lib/ctaVariant'
 export default function Header({ siteSettings }) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const headerRef = useRef(null)
+  const headerRef = useRef(/** @type {HTMLElement | null} */ (null))
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 4)
@@ -71,7 +71,7 @@ export default function Header({ siteSettings }) {
 
           {/* Desktop nav */}
           {primaryNav?.items && primaryNav.items.length > 0 && (
-            <nav className={styles.nav}>
+            <nav className={styles.nav} aria-label="Main">
               {primaryNav.items.map((item, index) => {
                 const {url, openInNewTab} = resolveNavLink(item)
                 return (

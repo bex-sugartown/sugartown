@@ -49,6 +49,8 @@ function rRect(ctx, x, y, w, h, r) {
   ctx.closePath()
 }
 
+/** @param {{ graphData: any, onNodeClick?: (node: any) => void, colorTokens?: Record<string, string>, showLegend?: boolean,
+ *   selectedId?: string | null, onEmbiggen?: () => void, className?: string, fillHeight?: boolean, legendTop?: boolean }} props */
 export default function KnowledgeGraph({
   graphData,
   onNodeClick,
@@ -60,13 +62,13 @@ export default function KnowledgeGraph({
   fillHeight = false,  // when true, canvas height tracks container instead of fixed 520
   legendTop = false,   // when true, legend anchors to top-left instead of bottom-left
 }) {
-  const [FG, setFG]             = useState(null)
-  const [colors, setColors]     = useState(null)
-  const [selected, setSelected] = useState(null)
+  const [FG, setFG]             = useState(/** @type {any} */ (null))
+  const [colors, setColors]     = useState(/** @type {Record<string, string> | null} */ (null))
+  const [selected, setSelected] = useState(/** @type {any} */ (null))
   const [dims, setDims]         = useState({ width: 800, height: 520 })
-  const containerRef            = useRef(null)
-  const hoveredRef              = useRef(null)
-  const fgRef                   = useRef(null)
+  const containerRef            = useRef(/** @type {any} */ (null))
+  const hoveredRef              = useRef(/** @type {any} */ (null))
+  const fgRef                   = useRef(/** @type {any} */ (null))
   const zoomRef                 = useRef(1)
 
   // SSR-safe dynamic import — react-force-graph-2d accesses window at module level

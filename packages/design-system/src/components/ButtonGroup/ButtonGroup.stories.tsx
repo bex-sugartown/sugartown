@@ -11,7 +11,8 @@ import type { Meta, StoryObj } from '@storybook/react';
 import ButtonGroup from './ButtonGroup';
 import { Button } from '../Button/Button';
 
-import { snapshotStory } from '@sugartown/storybook-docs'
+import { ContractPage, snapshotStory } from '@sugartown/storybook-docs'
+import buttonGroupContract from './ButtonGroup.contract.md?raw'
 const meta: Meta<typeof ButtonGroup> = {
   title: 'Components/ButtonGroup',
   component: ButtonGroup,
@@ -69,3 +70,9 @@ export const CTASectionPattern: Story = {
 
 // #353: the file's one Chromatic snapshot, built from the stories above.
 export const Snapshot = snapshotStory(meta, { Default, Centered, HeroPattern, CTASectionPattern })
+
+export const Contract: Story = {
+  name: 'Contract',
+  parameters: { layout: 'padded', controls: { disable: true }, actions: { disable: true } },
+  render: () => <ContractPage title="ButtonGroup" contract={buttonGroupContract} />,
+};

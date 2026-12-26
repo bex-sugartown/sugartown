@@ -10,7 +10,7 @@ import {RocketIcon} from '@sanity/icons'
  *
  * Reuses the article `sections` array so the existing section renderer applies.
  * `releasedAt` is the canonical date; queries alias it to `publishedAt` so shared
- * components (MetadataCard, JSON-LD) keep working.
+ * components (Ledger, JSON-LD) keep working.
  */
 export default defineType({
   name: 'releaseNote',

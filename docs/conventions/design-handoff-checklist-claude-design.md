@@ -73,7 +73,7 @@ CSS system:       CSS Modules + --st-* design tokens — no inline styles, no Ta
 
 ### 5. Components — cite, don't reinvent
 
-- [ ] Before proposing a new component or container, check whether an existing one covers the use case. Known DS primitives (from `SYNC.md` / `_ds_manifest.json`): `Card`, `Chip`, `Button`, `DescriptionList`, `Table`, `Grid`, `SectionLabel`, `Callout`, `List` / `ListItem`, `MetadataCard`, `ContentCard`, `TaxonomyChips`.
+- [ ] Before proposing a new component or container, check whether an existing one covers the use case. Known DS primitives (from `SYNC.md` / `_ds_manifest.json`): `Card`, `Chip`, `Button`, `DescriptionList`, `Table`, `Grid`, `SectionLabel`, `Callout`, `List` / `ListItem`, `Ledger`, `ContentCard`, `TaxonomyChips`.
 - [ ] If an existing component covers 80%+ of the use case, propose extending it via a new prop — not forking it into a new component.
 - [ ] Reference existing components by citing their **Storybook path**, not by pasting CSS or describing their appearance in prose.
   - Good: `Components/List/Register`

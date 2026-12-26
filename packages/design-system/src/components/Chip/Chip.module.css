@@ -51,9 +51,8 @@
 }
 
 /* ST-361 resting cue: an interactive chip rests on a text-colour border, a static chip keeps the hairline
-   (--st-chip-border), so the two differ with hover off and on touch. Two classes outrank .ruleDot and the
-   :where() neutral rule below; it sits before the hover rules so they still win. Selected chips are
-   already text-colour. Vspec: docs/drafts/ST-361/. */
+   (--st-chip-border), so the two differ with hover off and on touch. Two classes outrank .ruleDot
+   below; it sits before the hover rules so they still win. Selected chips are already text-colour. Vspec: docs/drafts/ST-361/. */
 .chip.interactive:where(:not(.toneInverse)) {
   border-color: var(--st-color-text-default);
 }
@@ -137,22 +136,10 @@
 .amber   { --chip-color: var(--st-color-amber); }
 .grey    { --chip-color: var(--st-color-softgrey-700); }
 
-/* ── Neutral chips (ST-150) ───────────────────────────────
-   Pink is the one hot colour. A chip with no `color` is neutral: bg, border
-   and text come from the tag chip tokens.
-   :where() keeps this at the lowest specificity so .interactive:hover
-   and .active (declared earlier) still win.
-   ──────────────────────────────────────────────────────── */
-.chip:where(:not(.ruleDot):not(.active)) {
-  background: var(--st-chip-tag-bg);
-  border-color: var(--st-chip-border);
-  color: var(--st-chip-fg);
-}
-
 /* ══════════════════════════════════════════════════════
    RULE-DOT CHIP SYSTEM (SUG-88 Direction B)
-   Activated by variant="badge" or "tag".
-   A chip with no variant (the menu chip) uses the neutral rule above.
+   Every chip has one of the two variants, so every chip takes this rule.
+   Pink is the one hot colour: a chip is neutral, and `color` only colours its dot.
    ══════════════════════════════════════════════════════ */
 
 .ruleDot {
@@ -162,8 +149,7 @@
   gap: 5px;
 }
 
-/* ST-181: inverse tone, a dark chip for use over an image. Two classes outrank .ruleDot and the
-   :where() neutral rule above. */
+/* ST-181: inverse tone, a dark chip for use over an image. Two classes outrank .ruleDot. */
 .chip.toneInverse {
   background: var(--st-chip-inverse-bg);
   color: var(--st-chip-inverse-fg);
@@ -285,4 +271,14 @@
     outline: var(--st-focus-ring);
     outline-offset: var(--st-focus-ring-offset);
   }
+}
+
+/* A static chip with an aria-label (#510): the name as hidden text, and what is seen kept out of it.
+   `contents` leaves the dot, icon and text as the chip's own flex items. */
+.accessibleName {
+  composes: visuallyHidden from '../../styles/type.module.css';
+}
+
+.visibleContent {
+  display: contents;
 }

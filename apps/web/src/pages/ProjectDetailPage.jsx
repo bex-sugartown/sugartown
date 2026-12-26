@@ -3,7 +3,7 @@
  * Route: /projects/:slug
  *
  * EPIC-0145: replaces TaxonomyPlaceholderPage for /projects/:slug.
- * Shows a colour-accented header, description, and a MetaCard (MetadataCard)
+ * Shows a colour-accented header, description, and a Ledger
  * with status / ID / priority / categories / tags / KPIs, then a unified
  * content timeline (articles + nodes + caseStudies) using ContentCard.
  */
@@ -17,7 +17,7 @@ import { useSiteSettings } from '../lib/SiteSettingsContext'
 import { generateJsonLd } from '../lib/jsonLd'
 import SeoHead from '../components/SeoHead'
 import ContentList from '../components/ContentList'
-import MetadataCard from '../components/MetadataCard'
+import Ledger from '../components/Ledger'
 import NotFoundPage from './NotFoundPage'
 import styles from './ProjectDetailPage.module.css'
 import pageStyles from './pages.module.css'
@@ -67,8 +67,8 @@ export default function ProjectDetailPage() {
         tint={project.colorHex ?? undefined}
       />
 
-      {/* ── MetaCard — structured metadata (status, ID, taxonomy) */}
-      <MetadataCard
+      {/* ── Ledger — structured metadata (status, ID, taxonomy) */}
+      <Ledger
         projectId={project.projectId}
         status={project.status}
         categories={project.categories}

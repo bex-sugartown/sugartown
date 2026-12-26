@@ -424,15 +424,6 @@
   color: var(--st-color-text-default);
 }
 
-/* Canonical blockquote — matches DS Inset quote variant */
-.blockquote {
-  border-left: var(--st-blockquote-border-width) solid var(--st-blockquote-border-color);
-  padding-left: var(--st-blockquote-padding-left);
-  margin: var(--st-blockquote-margin-block) 0;
-  font-style: italic;
-  color: var(--st-blockquote-color);
-}
-
 .link {
   color: var(--st-color-link-default);
   text-decoration: underline;
@@ -459,7 +450,7 @@
   font-style: italic;
 }
 
-/* Inline code — matches DS InlineCode component */
+/* Inline code */
 .code {
   font-family: var(--st-font-family-mono);
   font-size: 0.85em;
@@ -1109,7 +1100,7 @@
   border-radius: 0;
 }
 
-/* ── Code (inline, NOT inside pre) — matches DS InlineCode component ─────── */
+/* ── Code (inline, NOT inside pre) ─────────────────────────────────────── */
 :global(.st-html-section) :not(pre) > code {
   font-family: var(--st-font-family-mono);
   font-size: 0.85em;

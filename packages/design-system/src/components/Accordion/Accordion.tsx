@@ -27,13 +27,14 @@ export interface AccordionProps {
   items?: AccordionItem[];
   /** Allow multiple items open at once (default: false — single-expand) */
   multi?: boolean;
-  /** IDs of items that should be open initially */
+  /** Ids of the items open at the start. Without `multi`, only the first one opens. */
   defaultOpen?: string[];
   /** Render Q.NN prefix column with Cormorant question text */
   numbered?: boolean;
   /** Prefix character for numbered items, e.g. 'Q' → Q.01 */
   numberPrefix?: string;
-  className?: string;
+  /** Level of the heading around each question: one below the heading above the accordion. */
+  headingLevel?: 2 | 3 | 4 | 5 | 6;
 }
 
 export function Accordion({
@@ -42,9 +43,10 @@ export function Accordion({
   defaultOpen = [],
   numbered = false,
   numberPrefix = 'Q',
-  className,
+  headingLevel = 3,
 }: AccordionProps) {
-  const [openIds, setOpenIds] = useState<Set<string>>(new Set(defaultOpen));
+  const [openIds, setOpenIds] = useState<Set<string>>(new Set(multi ? defaultOpen : defaultOpen.slice(0, 1)));
+  const Heading = `h${headingLevel}` as const;
   const baseId = useId();
 
   const toggle = (id: string) => {
@@ -59,8 +61,6 @@ export function Accordion({
     });
   };
 
-  const classNames = [styles.accordion, className].filter(Boolean).join(' ');
-
   // Empty/absent collections render nothing rather than throwing on items.map.
   // Deliberately below the hooks — an early return above useState/useId would
   // break the Rules of Hooks. Matches the web copy, which is canonical here
@@ -68,7 +68,7 @@ export function Accordion({
   if (!items || items.length === 0) return null;
 
   return (
-    <div className={classNames}>
+    <div className={styles.accordion}>
       {items.map((item, index) => {
         const isOpen = openIds.has(item.id);
         const triggerId = `${baseId}-trigger-${item.id}`;
@@ -79,26 +79,28 @@ export function Accordion({
             key={item.id}
             className={`${styles.item} ${isOpen ? styles.itemOpen : ''}`}
           >
-            <button
-              id={triggerId}
-              type="button"
-              className={`${styles.trigger} ${numbered ? styles.triggerNumbered : ''}`}
-              aria-expanded={isOpen}
-              aria-controls={panelId}
-              onClick={() => toggle(item.id)}
-            >
-              {numbered && (
-                <span className={styles.qNumber}>
-                  {numberPrefix}.{String(index + 1).padStart(2, '0')}
-                </span>
-              )}
-              <span className={styles.triggerLabel}>{item.trigger}</span>
-              <ChevronDown
-                size={20}
-                className={`${styles.chevron} ${isOpen ? styles.chevronOpen : ''}`}
-                aria-hidden="true"
-              />
-            </button>
+            <Heading className={styles.heading}>
+              <button
+                id={triggerId}
+                type="button"
+                className={`${styles.trigger} ${numbered ? styles.triggerNumbered : ''}`}
+                aria-expanded={isOpen}
+                aria-controls={panelId}
+                onClick={() => toggle(item.id)}
+              >
+                {numbered && (
+                  <span className={styles.qNumber}>
+                    {numberPrefix}.{String(index + 1).padStart(2, '0')}
+                  </span>
+                )}
+                <span className={styles.triggerLabel}>{item.trigger}</span>
+                <ChevronDown
+                  size={20}
+                  className={`${styles.chevron} ${isOpen ? styles.chevronOpen : ''}`}
+                  aria-hidden="true"
+                />
+              </button>
+            </Heading>
             <div
               id={panelId}
               role="region"

@@ -6,23 +6,14 @@ export interface SwatchProps {
   color: string | null;
   /** Text label rendered beside the swatch. */
   label: string;
-  /** Swatch square size in px. Default: 8. */
-  size?: number;
-  className?: string;
 }
 
-export const Swatch: React.FC<SwatchProps> = ({ color, label, size = 8, className }) => {
-  const dotStyle: React.CSSProperties = {
-    width: size,
-    height: size,
-    ...(color ? { background: color } : {}),
-  }
-
+export const Swatch: React.FC<SwatchProps> = ({ color, label }) => {
   return (
-    <span className={[styles.swatch, className].filter(Boolean).join(' ')}>
+    <span className={styles.swatch}>
       <span
         className={color ? styles.dot : `${styles.dot} ${styles.dotOutlined}`}
-        style={dotStyle}
+        style={color ? { background: color } : undefined}
         aria-hidden="true"
       />
       {label}

@@ -1,6 +1,8 @@
 import React, { Fragment } from 'react'
 import type { Meta, StoryObj } from '@storybook/react'
+import { ContractPage } from '@sugartown/storybook-docs'
 import Radio from './Radio'
+import radioContract from './Radio.contract.md?raw'
 
 const meta: Meta = {
   title: 'Components/Form/Radio',
@@ -19,7 +21,7 @@ const meta: Meta = {
     label: { control: 'text', description: 'Text beside the radio.' },
     id: { control: 'text' },
     name: { control: 'text', description: 'Radios sharing a name form a group.' },
-    className: { control: 'text' },
+    className: { table: { disable: true } },
     disabled: { control: 'boolean' },
     defaultChecked: { control: 'boolean', description: 'Checked at the start (uncontrolled).' },
   },
@@ -32,14 +34,17 @@ export const Default: Story = {
   args: { label: 'Option A', name: 'demo' },
 }
 
+/** Chosen: a dot in the middle, with a border to match. */
 export const Checked: Story = {
   render: () => <Radio label="Selected" name="checked-demo" defaultChecked />,
 }
 
+/** Disabled: the button is at half opacity and cannot be chosen. */
 export const Disabled: Story = {
   render: () => <Radio label="Disabled" name="disabled-demo" disabled />,
 }
 
+/** Group: radios with one name, where choosing one clears the others. */
 export const Group: Story = {
   name: 'Radio group',
   render: () => (
@@ -61,4 +66,11 @@ export const Snapshot: Story = {
       <Radio label="Disabled" name="snap-c" disabled />
     </div>
   ),
+}
+
+/** The contract, rendered from Radio.contract.md. Not a snapshot. */
+export const Contract: Story = {
+  name: 'Contract',
+  parameters: { layout: 'padded', controls: { disable: true }, actions: { disable: true } },
+  render: () => <ContractPage title="Radio" contract={radioContract} />,
 }

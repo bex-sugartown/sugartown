@@ -3,13 +3,16 @@ import { NavLink } from 'react-router-dom'
 import { ChevronDown } from 'lucide-react'
 import { resolveNavLink } from '../lib/resolveNavUrl'
 import { isExternalUrl } from '../lib/linkUtils'
+import Divider from './Divider'
 import SocialLink from './atoms/SocialLink'
 import styles from './Drawer.module.css'
+
+const MENU_LINE = <Divider color="grey" spacing="none" value={{ style: 'subtle' }} />
 
 /**
  * DrawerNav — nav-specific content for the mobile Drawer.
  *
- * Extracted from Drawer.jsx so the Drawer shell can accept arbitrary children.
+ * Extracted from Drawer so the Drawer shell can accept arbitrary children.
  * Rendered by Header.jsx inside <Drawer>.
  */
 export default function DrawerNav({
@@ -47,7 +50,7 @@ export default function DrawerNav({
 
   return (
     <>
-      <nav className={styles.navList}>
+      <nav className={styles.navList} aria-label="Main">
         {items?.map((item, index) => {
           const { url, openInNewTab } = resolveNavLink(item)
           const hasChildren = item.children && item.children.length > 0
@@ -60,7 +63,7 @@ export default function DrawerNav({
                 <div className={styles.navItemRow}>
                   {renderLink(url, item.label, openInNewTab, styles.navItem)}
                 </div>
-                {!isLast && <hr className={styles.divider} />}
+                {!isLast && MENU_LINE}
               </div>
             )
           }
@@ -97,7 +100,7 @@ export default function DrawerNav({
                   </div>
                 </div>
               </div>
-              {!isLast && <hr className={styles.divider} />}
+              {!isLast && MENU_LINE}
             </div>
           )
         })}
@@ -105,7 +108,7 @@ export default function DrawerNav({
 
       <div className={styles.drawerFooter}>
         {cta && <div className={styles.footerCta}>{cta}</div>}
-        <hr className={styles.divider} />
+        {MENU_LINE}
         {footerColumns && footerColumns.length > 0 && (
           <div className={styles.footerLinks}>
             {footerColumns.flatMap((column, colIndex) =>
@@ -130,7 +133,7 @@ export default function DrawerNav({
             </div>
           </div>
         )}
-        <hr className={styles.divider} />
+        {MENU_LINE}
         <div className={styles.footerBottom}>
           {themeToggle}
           {copyrightText && (

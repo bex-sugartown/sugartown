@@ -2,7 +2,7 @@
 // validate:registry-stories (#421) — the Storybook column of the web-component rows in
 // docs/conventions/component-registry.md agrees with the story files on disk.
 //
-// A row whose File cell is `web/components/<Name>.jsx` must say "no story" when
+// A row whose File cell is `web/components/<Name>.jsx` (or `.tsx`) must say "no story" when
 // apps/web/src/components/<Name>.stories.* does not exist, and must not say it when it does.
 // Struck-through (~~Name~~) and "retired" rows are skipped.
 //
@@ -25,7 +25,7 @@ export function judge(markdown, storyNames) {
   for (const line of markdown.split('\n')) {
     if (!line.startsWith('|')) continue;
     const cells = line.split('|').map((c) => c.trim());
-    const file = cells[2]?.match(/^`web\/components\/([A-Za-z0-9]+)\.jsx`$/);
+    const file = cells[2]?.match(/^`web\/components\/([A-Za-z0-9]+)\.[jt]sx`$/);
     if (!file || cells[1].startsWith('~~') || /retired/i.test(cells[3] ?? '')) continue;
     const name = file[1];
     const says = /no story/i.test(cells[3] ?? '');

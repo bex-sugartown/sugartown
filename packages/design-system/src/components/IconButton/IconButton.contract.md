@@ -2,7 +2,7 @@
 
 Contract format: `docs/briefs/design-system/ds-backbone-prd.md` §4. Props and Call sites are generated: run `pnpm validate:contracts -- --write IconButton`, never edit them by hand.
 
-Last verified: 2026-12-21
+Last verified: 2026-12-25
 
 ## Meaning
 
@@ -30,12 +30,15 @@ IconButton is the square or round control that holds one icon and no visible tex
 
 Selected adds a solid fill. The element is a `<button type="button">`, or a link when `href` is set.
 
+Any other prop passes straight to the element, such as `title` or `aria-expanded`, and TypeScript does not check it. `className` is for placement in a parent layout. No production caller passes `disabled` on 2026-12-25; it is kept because a button can be unavailable (#511).
+
 ## States
 
 | State | Look |
 |---|---|
-| Rest | Hairline border, icon in text colour |
+| Rest | Hairline border, muted icon |
 | Hover and focus | The ST-251 interaction contract (`docs/shipped/ST-251-ds-interaction-state-contract.md`) |
+| Pressed | Pink border and the pressed shade |
 | Selected | Solid fill; `aria-pressed` on a button, `aria-current="page"` on a link |
 | Disabled | Button only; a link ignores `disabled` and `onClick` |
 
@@ -47,7 +50,7 @@ Selected adds a solid fill. The element is a `<button type="button">`, or a link
 | `disabled` or `onClick` with `href` | unenforced: both are ignored on a link |
 | `selected` on a link without being the current page | unenforced: a link reports `aria-current` only when `selected` |
 
-`tsc:` rows protect TypeScript callers only. The production callers in `apps/web` are `.jsx` and are not type-checked (#473); checked by `pnpm ds:usage IconButton` on 2026-12-23.
+`tsc:` rows reach the components in this package and every render site in `apps/web`, `.jsx` included (`pnpm typecheck`, #503). They do not reach this package's own story files, or a prop passed through an untyped spread.
 
 ## Props
 
@@ -67,7 +70,7 @@ Selected adds a solid fill. The element is a `<button type="button">`, or a link
 ## Call sites
 
 <!-- generated:calls -->
-29 render sites in 5 files, counted by `pnpm ds:usage IconButton`.
+30 render sites in 5 files, counted by `pnpm ds:usage IconButton`.
 <!-- /generated:calls -->
 
 ## Sources

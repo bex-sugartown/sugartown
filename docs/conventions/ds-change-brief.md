@@ -9,7 +9,7 @@ DS change brief: <Component>
 2. Intended meaning: <one sentence, the same form as the contract's Meaning: "<Name> is the ...">
 3. Target API: <every prop, variant or default added, renamed or removed, on one list>
 4. Must not change: <props, variants, looks and call sites that stay exactly as they are>
-5. Contract: packages/design-system/src/components/<Name>/<Name>.contract.md (read it first; update it in the same PR)
+5. Contract: packages/design-system/src/components/<Name>/<Name>.contract.md, or apps/web/src/components/<Name>.contract.md for an app component (read it first; update it in the same PR)
 6. Usage today: <paste the output of `pnpm ds:usage <Name>`: render-site count and prop table>
 7. Illegal combinations: <each one, and the type error that rejects it>
 8. Evidence expected: <before and after computed styles per variant, size and surface; `pnpm validate:contracts`; `pnpm --filter @sugartown/design-system typecheck`>

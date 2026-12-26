@@ -207,14 +207,13 @@ function normaliseDescription(raw, maxLength = 160) {
 // ─── SEO resolver ─────────────────────────────────────────────────────────────
 
 /**
- * resolveSeo(doc, siteSettings) → SeoResolved
+ * resolveSeo(doc, siteSettings) → { title, description, canonicalUrl, robots, openGraph }
  *
  * Derives a fully resolved SEO object from a Sanity document + site defaults.
  * All page renderers call this before rendering <SeoHead />.
  *
  * @param {object|null} doc          — full Sanity document (has .title, .seo, .excerpt, .body)
  * @param {object|null} siteSettings — from siteSettingsQuery (has .siteTitle, .siteUrl, etc.)
- * @returns {SeoResolved}
  */
 export function resolveSeo(doc, siteSettings) {
   const site = siteSettings ?? {}

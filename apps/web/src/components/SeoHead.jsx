@@ -64,6 +64,8 @@ function removeEl(el) {
 
 // ─── component ────────────────────────────────────────────────────────────────
 
+/** Pass `seo`, or the `title` and `description` shorthand.
+ * @param {{ seo?: any, title?: string, description?: string, heroImageUrl?: string, jsonLd?: any }} props */
 export default function SeoHead({ seo: seoProp, title: titleProp, description: descProp, heroImageUrl, jsonLd }) {
   // Shorthand: if no seo object, build a stable minimal one from title/description props.
   // useMemo prevents a new object reference on every render, keeping the useEffect dependency stable.

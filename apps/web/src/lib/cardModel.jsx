@@ -46,6 +46,10 @@ const inCardLink = (to, label) => (
 /**
  * A content document as a card.
  * First project goes in the eyebrow, later ones lead the tag chips; every category goes in the footer.
+ *
+ * @param {any} item
+ * @param {{ docType?: any, showExcerpt?: boolean, showHeroImage?: boolean, imageOverride?: any, draftIds?: Set<string>,
+ *   suppressStatus?: boolean, dateField?: string, dateLabel?: string, maxChips?: number }} [options]
  */
 export function fromContentItem(item, {
   docType = item._type,

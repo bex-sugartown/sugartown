@@ -1,2 +1,2 @@
-export { CodeBlock, InlineCode } from './CodeBlock';
-export type { CodeBlockProps, InlineCodeProps } from './CodeBlock';
+export { CodeBlock } from './CodeBlock';
+export type { CodeBlockProps } from './CodeBlock';

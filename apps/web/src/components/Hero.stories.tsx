@@ -10,18 +10,13 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { MemoryRouter } from 'react-router-dom';
 import { HeroSection } from './PageSections';
 
-type OverlayPreset = 'none' | 'duotone' | 'duotone-subtle' | 'duotone-extreme' | 'dark-scrim' | 'greyscale' | 'color';
+type OverlayPreset = 'none' | 'duotone-featured' | 'duotone-subtle' | 'duotone-extreme' | 'dark-scrim' | 'greyscale' | 'color';
 
 // Mirrors buildOverlay from Media.stories — produces the imageTreatment object HeroSection expects
 function buildOverlay(type: OverlayPreset, panel: boolean, color = '#ff247d', opacity = 40) {
   if (type === 'none' || !type) return panel ? { type: 'none' as const, panel } : undefined;
-  if (type === 'duotone')         return { type: 'duotone' as const,         duotonePreset: 'standard' as const, panel };
-  if (type === 'duotone-subtle')  return { type: 'duotone' as const,         duotonePreset: 'subtle' as const,   panel };
-  if (type === 'duotone-extreme') return { type: 'duotone-extreme' as const,                                     panel };
-  if (type === 'dark-scrim')      return { type: 'dark-scrim' as const,                                          panel };
-  if (type === 'greyscale')       return { type: 'greyscale' as const,                                           panel };
-  if (type === 'color')           return { type: 'color' as const, color, opacity,                               panel };
-  return undefined;
+  if (type === 'color') return { type, overlayColor: color, overlayOpacity: opacity, panel };
+  return { type, panel };
 }
 
 type CtaVariant = 'primary' | 'secondary' | 'tertiary';
@@ -98,7 +93,7 @@ const meta: Meta<HeroArgs> = {
     },
     overlayType: {
       control: { type: 'select' },
-      options: ['none', 'duotone', 'duotone-subtle', 'duotone-extreme', 'dark-scrim', 'greyscale', 'color'],
+      options: ['none', 'duotone-featured', 'duotone-subtle', 'duotone-extreme', 'dark-scrim', 'greyscale', 'color'],
       description: 'Overlay treatment. Passed as `imageTreatment.type` in the real prop.',
       table: { category: 'Overlay' },
     },

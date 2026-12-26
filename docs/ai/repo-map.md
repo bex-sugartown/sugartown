@@ -50,6 +50,8 @@ path below exists; re-check with `ls` before adding one.
 | `pnpm validate:story-titles` | `scripts/validate-story-titles.js` | a story title that does not start with one of the six sidebar categories |
 | `pnpm validate:variant-css` | `scripts/validate-variant-css.js` | a new `*badge*`, `*pill*` or `*chip*` class in a module stylesheet outside Chip that is not in `variant-css-allowlist.json` with a reason |
 | `pnpm validate:story-structure` | `scripts/validate-story-structure.js` | a component story file with no `Default`, `Default` not first, no Snapshot, or (Components) no Guidelines or Contract story; today's breaks are in `story-structure-allowlist.json` (#434) |
+| `pnpm typecheck` | `tsc` in each workspace (`apps/web/tsconfig.json` for the site) | a type error, in `.js` and `.jsx` files too, including a prop a design-system component does not accept (#503) |
+| `pnpm validate:ds-props` | `scripts/validate-ds-props.js` | two prop faults `typecheck` cannot see in `apps/web`: an untyped Sanity value given to a prop the component forbids, and an undeclared `aria-*` attribute (#473, #510) |
 | `pnpm validate:registry-stories` | `scripts/validate-registry-stories.js` | a web-component row in `component-registry.md` whose story column disagrees with the story files |
 | `pnpm validate:liveness-probes` | `scripts/validate-liveness-probes.js` | a gate that stays green on known-bad input |
 | `pnpm validate:banned-words` | `scripts/validate-banned-words.js` | a word from the words-to-avoid list in instruction files (`CLAUDE.md`, `.claude/`, `docs/conventions/`, `docs/workflows/`, `docs/ai/`) |
