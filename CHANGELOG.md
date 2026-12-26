@@ -64,6 +64,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - #433: the old Storybook section-rules file no longer names stories by place of use or says to show every export, and defers to `.claude/rules/storybook.md` on entries, names and order; the story template and boilerplate stop teaching the old names. (Diff approved 2026-12-21; `validate:story-titles` and `validate:snapshots` pass; #440 files the stories that still use old names.)
 
 #### Fixed
+- #525: on phones in the dark theme, the menu and filter panels have a solid background, so the page no longer shows through their text. (`/articles` at 375px, menu and filters open: panel 6% opaque before, solid after; lowest text contrast 6.81:1 in the menu and 4.80:1 in the filters; light unchanged)
 - #530: on the Drawer's Storybook page, the `open` switch now opens and closes the panel and follows the close button, the overlay and Escape, and the page opens at the top instead of part-way down. (browser check of 3 Docs page loads: switch and panel agree in every case, scroll position 0; before, 2,190 to 3,842 px)
 
 ---
