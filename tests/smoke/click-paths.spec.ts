@@ -127,11 +127,22 @@ test('archive graph view, select a category hub, then Grid view: the category st
   await expect(page.locator(`input[type="checkbox"][name="category"][value="${slug}"]`).first()).toBeChecked()
 })
 
-test('graph view toggle with no node selected stays on the bare archive href', async ({ page }) => {
-  await page.goto('/knowledge-graph')
-  await expect(page.getByRole('link', { name: 'Grid view' })).toHaveAttribute('href', '/library')
-  await expect(page.getByRole('link', { name: 'List view' })).toHaveAttribute('href', '/library')
-})
+for (const [view, stored] of [['list', 'grid'], ['grid', 'list']]) {
+  const name = view === 'list' ? 'List view' : 'Grid view'
+  test(`graph view toggle with no node selected: ${name} opens in ${view} layout when ${stored} is stored (#383)`, async ({ page }) => {
+    await page.goto('/knowledge-graph')
+    await page.evaluate((layout) => sessionStorage.setItem('archive-layout-library', layout), stored)
+    const link = page.getByRole('link', { name })
+    await expect(link).toHaveAttribute('href', `/library?layout=${view}`)
+    await link.click()
+
+    await expect(page).toHaveURL(new RegExp(`/library\\?layout=${view}$`))
+    await expect(activeView(page).first()).toHaveAttribute('aria-label', name)
+    await settle(page)
+    // Only the grid container carries data-layout; list renders a table instead.
+    await expect(page.locator('[data-layout="grid"]')).toHaveCount(view === 'grid' ? 1 : 0)
+  })
+}
 
 test('taxonomy chip on a detail page opens that taxonomy page with content on it', async ({ page }) => {
   const detail = await discoverFirstDetail(page, '/nodes', /^\/nodes\/[^/]+$/)

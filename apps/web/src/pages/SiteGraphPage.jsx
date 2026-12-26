@@ -52,17 +52,15 @@ const COLOR_TOKENS = {
 const HUB_TYPE_LABELS = { project: 'Project', category: 'Category' }
 
 /**
- * Grid and list targets for the view toggle. With a category or project hub selected, both carry
- * it as the archive's own filter param (useFilterState FACET_IDS) and name the layout, because the
- * archive otherwise picks its layout from sessionStorage. With nothing selected, both are the bare
- * archive href, as before. Tags and items carry nothing (ST-321 Non-Goals).
+ * Grid and list targets for the view toggle. Both always name the layout, because the archive
+ * otherwise picks it from sessionStorage and List could open in grid (#383). A selected category or
+ * project hub is carried as the archive's own filter param (useFilterState FACET_IDS). Tags and
+ * items carry nothing (ST-321 Non-Goals).
  */
 function archiveViewHrefs(archiveHref, selectedNode) {
-  if (selectedNode?.type !== 'category' && selectedNode?.type !== 'project') {
-    return { gridHref: archiveHref, listHref: archiveHref }
-  }
-  const slug = selectedNode.id.slice(selectedNode.type.length + 1)
-  const build = layout => `${archiveHref}?${new URLSearchParams({ [selectedNode.type]: slug, layout })}`
+  const isHub = selectedNode?.type === 'category' || selectedNode?.type === 'project'
+  const filter = isHub ? { [selectedNode.type]: selectedNode.id.slice(selectedNode.type.length + 1) } : {}
+  const build = layout => `${archiveHref}?${new URLSearchParams({ ...filter, layout })}`
   return { gridHref: build('grid'), listHref: build('list') }
 }
 
