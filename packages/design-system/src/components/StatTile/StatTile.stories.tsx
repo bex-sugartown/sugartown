@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { ContractPage } from '@sugartown/storybook-docs';
+import { ContractPage, noControl } from '@sugartown/storybook-docs';
 import { StatTile, type StatTileProps } from './StatTile';
 import { Chip } from '../Chip';
 import { Grid } from '../Grid';
@@ -34,7 +34,7 @@ const meta: Meta<typeof StatTile> = {
     foot:       { control: 'text' },
     href:       { control: 'text' },
     loading:    { control: 'boolean' },
-    className:  { table: { disable: true } },
+    className: noControl('Extra class on the outermost element.'),
   },
 };
 

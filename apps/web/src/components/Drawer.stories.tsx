@@ -2,11 +2,8 @@
  * Drawer — generic slide-out panel shell (SUG-153).
  *
  * Primitive API: label, open, onClose, children.
- * Content is the caller's responsibility — see use-case stories below.
- *
- * Use cases shipped:
- *   - Nav Drawer: Drawer + DrawerNav (rendered by Header on mobile)
- *   - Filter Drawer: Drawer + FilterBar + footer (SUG-173, archive pages on mobile)
+ * Content is the caller's responsibility. The stories show the panel's two states and how it holds
+ * its children; the site menu that fills it on a phone has its own entry, Patterns/DrawerNav (#440).
  */
 
 import React, { useEffect, useState } from 'react';
@@ -15,16 +12,9 @@ import { MemoryRouter } from 'react-router-dom';
 import { useArgs } from 'storybook/preview-api';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import Drawer from './Drawer';
-import DrawerNav from './DrawerNav';
-import ThemeToggle from './ThemeToggle';
-import { Button, FilterBar } from '../design-system';
-import {
-  NAV_ITEMS,
-  FOOTER_COLUMNS,
-  SOCIAL_LINKS,
-} from './__fixtures__/siteSettings';
+import { Button } from '../design-system';
 
-import { ContractPage, snapshotStory } from '@sugartown/storybook-docs'
+import { ContractPage, noControl, snapshotStory } from '@sugartown/storybook-docs'
 import drawerContract from './Drawer.contract.md?raw'
 // ─── Shared decorator ─────────────────────────────────────────────────────────
 // transform: translateZ(0) makes this div a containing block for position:fixed
@@ -138,7 +128,7 @@ const meta: Meta<typeof Drawer> = {
     label:   { control: 'text',    description: 'Visible heading + aria-label for the panel' },
     open:    { control: 'boolean', description: 'Controls open/closed state' },
     onClose: { control: false, description: 'Called on overlay click, close button, or Escape' },
-    children: { table: { disable: true }, description: "Panel body content — caller's responsibility" },
+    children: noControl('The panel body: whatever the caller puts in it.'),
   },
   args: { onClose: fn() },
   decorators: [withDocsPage, withOpenControl],
@@ -154,159 +144,71 @@ export const Default: Story = {
   args: { label: 'Drawer', open: true, children: <p style={{ padding: '16px' }}>Panel content</p> },
 };
 
-// ─── Nav Drawer (navigation use case) ────────────────────────────────────────
+// ─── Closed ──────────────────────────────────────────────────────────────────
 
-function NavDrawerStory({ open }: { open: boolean }) {
-  const [isOpen, setIsOpen] = useState(open);
+function ClosedDrawer() {
+  const [isOpen, setIsOpen] = useState(false);
   return (
     <>
-      {!isOpen && (
-        <button type="button" onClick={() => setIsOpen(true)} style={{ padding: '8px 16px' }}>
-          Open menu
-        </button>
-      )}
-      <Drawer label="Menu" open={isOpen} onClose={() => setIsOpen(false)}>
-        <DrawerNav
-          items={NAV_ITEMS}
-          cta={<Button variant="primary" href="/contact">Get in Touch</Button>}
-          themeToggle={<ThemeToggle />}
-          footerColumns={FOOTER_COLUMNS}
-          socialLinks={SOCIAL_LINKS}
-          copyrightText="All rights reserved."
-          siteTitle="Sugartown Digital"
-          onClose={() => setIsOpen(false)}
-        />
+      {!isOpen && <Button variant="secondary" onClick={() => setIsOpen(true)}>Open panel</Button>}
+      <Drawer label="Drawer" open={isOpen} onClose={() => setIsOpen(false)}>
+        <p style={{ padding: '16px' }}>Panel content</p>
       </Drawer>
     </>
   );
 }
 
-/** Nav Drawer — open. Drawer shell + DrawerNav content (rendered by Header on mobile). */
-export const NavDrawerOpen: Story = {
-  name: 'Nav Drawer — open',
-  decorators: [withFrame()],
-  render: () => <NavDrawerStory open={true} />,
-};
-
-/** Nav Drawer — closed. Overlay and panel hidden; only the trigger button is visible. */
+/** Closed, the panel off screen and hidden, beside a button that opens it. */
 // #50 Phase 1: the trigger opens the dialog and moves focus into it; Escape closes it and hands focus back.
-export const NavDrawerClosed: Story = {
-  name: 'Nav Drawer — closed',
+export const Closed: Story = {
   decorators: [withFrame()],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const trigger = canvas.getByRole('button', { name: 'Open menu' });
+    const trigger = canvas.getByRole('button', { name: 'Open panel' });
     await userEvent.click(trigger);
 
-    const dialog = canvas.getByRole('dialog', { name: 'Menu' });
+    const dialog = canvas.getByRole('dialog', { name: 'Drawer' });
     await expect(dialog).toHaveAttribute('aria-modal', 'true');
     await waitFor(() => expect(canvas.getByRole('button', { name: 'Close' })).toHaveFocus());
 
     await userEvent.keyboard('{Escape}');
-    await waitFor(() => expect(canvas.getByRole('button', { name: 'Open menu' })).toBeVisible());
+    await waitFor(() => expect(canvas.getByRole('button', { name: 'Open panel' })).toBeVisible());
     // #507: once closed, the panel is hidden. #371: and the frame has not scrolled to show it.
     await waitFor(() => expect(canvas.queryByRole('dialog')).toBeNull());
     await expect(dialog.getBoundingClientRect().left).toBeGreaterThanOrEqual(dialog.offsetParent?.getBoundingClientRect().right ?? 0);
   },
-  render: () => <NavDrawerStory open={false} />,
+  render: () => <ClosedDrawer />,
 };
 
-// ─── Filter Drawer (archive mobile use case, SUG-173) ────────────────────────
+// ─── Scrolling body ──────────────────────────────────────────────────────────
 
-const FILTER_MODEL = {
-  facets: [
-    {
-      id: 'projects',
-      label: 'Project',
-      options: [
-        { id: 'proj-1', label: 'Brand Strategy', slug: 'brand-strategy', count: 12, colorHex: '#7C3AED' },
-        { id: 'proj-2', label: 'Web Platform',   slug: 'web-platform',   count: 8,  colorHex: '#0891B2' },
-        { id: 'proj-3', label: 'Design System',  slug: 'design-system',  count: 21, colorHex: '#D97706' },
-      ],
-    },
-    {
-      id: 'categories',
-      label: 'Category',
-      options: [
-        { id: 'cat-1', label: 'Engineering', slug: 'engineering', count: 15 },
-        { id: 'cat-2', label: 'Strategy',    slug: 'strategy',    count: 7  },
-        { id: 'cat-3', label: 'Research',    slug: 'research',    count: 4  },
-      ],
-    },
-    {
-      id: 'tags',
-      label: 'Tag',
-      options: [
-        { id: 'tag-1', label: 'accessibility', slug: 'accessibility', count: 9  },
-        { id: 'tag-2', label: 'performance',   slug: 'performance',   count: 5  },
-        { id: 'tag-3', label: 'typography',    slug: 'typography',    count: 11 },
-      ],
-    },
-  ],
-};
+const LINES = Array.from({ length: 24 }, (_, i) => `Line ${i + 1}`);
 
-function FilterDrawerStory() {
-  const [open, setOpen] = useState(true);
-  const [activeFilters, setActiveFilters] = useState<Record<string, string[]>>({
-    projects: ['design-system'],
-  });
-  const handleChange = (facetId: string, value: string, checked: boolean) => {
-    setActiveFilters((prev) => {
-      const current = prev[facetId] ?? [];
-      return { ...prev, [facetId]: checked ? [...current, value] : current.filter((v) => v !== value) };
-    });
-  };
-  return (
-    <>
-      {!open && (
-        <button type="button" onClick={() => setOpen(true)} style={{ padding: '8px 16px' }}>
-          Open filters
-        </button>
-      )}
-      <Drawer label="Filter articles" open={open} onClose={() => setOpen(false)}>
-        <div style={{ flex: 1, overflowY: 'auto' }}>
-          <FilterBar
-            filterModel={FILTER_MODEL}
-            activeFilters={activeFilters}
-            onFilterChange={handleChange}
-            onClearAll={() => setActiveFilters({})}
-          />
+/** Open, `children` longer than the panel: the body scrolls and a footer stays at the bottom. */
+export const ScrollingBody: Story = {
+  name: 'Open, scrolling body and footer',
+  decorators: [withFrame()],
+  args: {
+    label: 'Drawer',
+    open: true,
+    children: (
+      <>
+        {/* Focusable, so a keyboard can scroll a body that holds no links. */}
+        <div role="group" aria-label="Panel content" tabIndex={0} style={{ flex: 1, minHeight: 0, overflowY: 'auto', padding: '16px' }}>
+          {LINES.map((line) => <p key={line}>{line}</p>)}
         </div>
         <div style={{ borderTop: '1px solid var(--st-color-border-subtle)', padding: '12px 16px', display: 'flex', gap: '8px' }}>
-          <button
-            type="button"
-            onClick={() => { setActiveFilters({}); setOpen(false); }}
-            style={{ flex: 1, padding: '8px 12px', border: '1px solid #aaa', background: 'transparent', cursor: 'pointer', fontSize: '0.8125rem', color: 'var(--st-color-text-secondary)' }}
-          >
-            Clear all
-          </button>
-          <button
-            type="button"
-            onClick={() => setOpen(false)}
-            style={{ flex: 2, padding: '8px 12px', background: 'var(--st-color-pink-600)', border: 'none', color: '#fff', cursor: 'pointer', fontSize: '0.8125rem', fontWeight: 600 }}
-          >
-            Done
-          </button>
+          <Button variant="tertiary">Clear</Button>
+          <Button variant="primary">Done</Button>
         </div>
-      </Drawer>
-    </>
-  );
-}
-
-/**
- * Filter Drawer — Drawer used as a mobile filter panel (SUG-173).
- * Drawer shell + FilterBar content + Clear All / Done footer.
- * Footer buttons will migrate to DS Button ghost/primary in SUG-174.
- */
-export const FilterDrawer: Story = {
-  name: 'Filter Drawer (mobile archive)',
-  decorators: [withFrame()],
-  render: () => <FilterDrawerStory />,
+      </>
+    ),
+  },
 };
 
 // #353: the file's one Chromatic snapshot, built from the stories above.
 export const Snapshot = {
-  ...snapshotStory(meta, { Default, NavDrawerOpen, NavDrawerClosed, FilterDrawer }),
+  ...snapshotStory(meta, { Default, Closed, ScrollingBody }),
   decorators: [(Story: React.ComponentType) => <PageFromTop><Story /></PageFromTop>],
 };
 

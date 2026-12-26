@@ -1,9 +1,9 @@
 import type React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, fn, userEvent, within } from 'storybook/test';
 import { Input } from './Input';
 
-import { ContractPage, snapshotStory } from '@sugartown/storybook-docs'
+import { ContractPage, noControl, snapshotStory } from '@sugartown/storybook-docs'
 import inputContract from './Input.contract.md?raw'
 // Input has no label of its own: in use it sits inside Field, which supplies one. A bare
 // Input story would fail the axe 'label' rule (#50), so each story gets a visually hidden
@@ -16,8 +16,17 @@ const visuallyHidden: React.CSSProperties = {
 const meta: Meta<typeof Input> = {
   title: 'Components/Form/Input',
   component: Input,
+  argTypes: {
+    id: noControl('Links the control to its label, and to helper or error text.'),
+    name: noControl("The field's name when the form is submitted."),
+    'aria-describedby': noControl('The ids of the helper and error text.'),
+    onChange: noControl('Called on every edit.'),
+    onBlur: noControl('Called when focus leaves the control.'),
+    autoComplete: noControl('The kind of value the browser may fill in, such as "email".'),
+  },
   tags: ['autodocs'],
   parameters: { layout: 'padded' },
+  args: { onChange: fn(), onBlur: fn() },
   decorators: [
     (Story, context) => context.name === 'Contract' ? <Story /> : (
       <>

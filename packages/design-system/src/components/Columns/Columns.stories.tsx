@@ -2,7 +2,7 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Columns } from './Columns';
 
-import { snapshotStory } from '@sugartown/storybook-docs'
+import { noControl, snapshotStory } from '@sugartown/storybook-docs'
 const meta: Meta<typeof Columns> = {
   title: 'Foundations/Layout/Columns',
   component: Columns,
@@ -11,8 +11,8 @@ const meta: Meta<typeof Columns> = {
     count: { control: 'inline-radio', options: [2, 3, 4], description: 'Number of columns.' },
     gap: { control: 'select', options: ['0', '1', '2', '3', '4', '5', '6'], description: 'Gap between columns, `--st-space-{n}`.' },
     collapse: { control: 'inline-radio', options: ['sm', 'md', 'lg'], description: 'Breakpoint below which the columns stack to one.' },
-    children: { table: { disable: true } },
-    className: { table: { disable: true } },
+    children: noControl('The items to lay out in columns.'),
+    className: noControl('Extra class on the outermost element.'),
   },
 };
 export default meta;

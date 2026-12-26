@@ -28,7 +28,7 @@ export const ROLLOUT = [
   // #438, every other Components entry a page uses
   'Breadcrumb', 'Table', 'Callout', 'IndexCell', 'Citation', 'Media', 'Accordion', 'ButtonGroup', 'CodeBlock', 'Inset', 'ScoreRing',
   'Drawer', 'DescriptionList', 'Avatar', 'Sidebar', 'SidebarNav', 'TextLink', 'Divider', 'Swatch', 'Field', 'Input', 'Textarea',
-  'Skeleton', 'Label', 'HelperText', 'ErrorMessage', 'Checkbox', 'Radio', 'Switch',
+  'Skeleton', 'Label', 'HelperText', 'ErrorMessage', 'Checkbox', 'Radio', 'Switch', 'List',
 ];
 // Components whose contract has landed: a missing file is a finding for these, `pending` for the rest. All have landed (#438);
 // to plan one ahead, add it to ROLLOUT and leave it out here.
@@ -48,6 +48,7 @@ const WEB = new Map([
 ]);
 // Components exported in parts: each part has its own props table and its own call-site count.
 const PARTS = new Map([
+  ['List', ['List', 'ListItem']],
   ['Citation', ['CitationMarker', 'CitationNote', 'CitationZone']],
   ['Table', ['Table', 'TableWrap']],
 ]);

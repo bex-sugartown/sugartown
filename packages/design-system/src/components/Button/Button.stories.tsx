@@ -4,7 +4,7 @@ import { ArrowRight, Check, X, ExternalLink, Plus } from 'lucide-react';
 import { expect, fn, userEvent, within } from 'storybook/test';
 import { Button } from './Button';
 import buttonContract from './Button.contract.md?raw';
-import { ContractPage } from '@sugartown/storybook-docs';
+import { ContractPage, noControl } from '@sugartown/storybook-docs';
 
 const ICON_SIZE = 14;
 
@@ -58,15 +58,27 @@ const meta: Meta<typeof Button> = {
       mapping: ICON_MAP,
       description: 'Icon at the end (right) of the label',
     },
-    onClick: { table: { disable: true } },
-    className: { table: { disable: true } },
+    href: noControl('Destination. When set, the button is a link that looks the same'),
+    openInNewTab: noControl('Opens an internal `href` in a new tab'),
+    type: noControl('The HTML button type: `button`, `submit` or `reset`'),
+    onClick: noControl('Called on click, on a button and on a link. A link still navigates'),
+    className: noControl('A layout class from the parent'),
+    style: noControl('Inline layout styles from the parent, such as `flex: 1` in a row of buttons'),
   },
+  args: { onClick: fn() },
   tags: ['autodocs'],
 };
 
 export default meta;
 type Story = StoryObj<typeof Button>;
 
+/** Default, one button driven by the Controls: change `variant`, `size`, `disabled` and the icons. */
+export const Default: Story = {
+  args: { children: 'Button', variant: 'primary', size: 'md', disabled: false, iconBefore: 'none', iconAfter: 'none' },
+  parameters: { layout: 'centered' },
+};
+
+/** Primary: pink fill. */
 // #50 Phase 1: mouse click, then keyboard activation (Enter and Space) each call onClick once.
 export const Primary: Story = {
   args: { children: 'Primary Button', variant: 'primary', onClick: fn() },
@@ -82,10 +94,12 @@ export const Primary: Story = {
   },
 };
 
+/** Secondary: lime fill. */
 export const Secondary: Story = {
   args: { children: 'Secondary Button', variant: 'secondary' },
 };
 
+/** Tertiary: outline only, pink on light and lime on dark. */
 export const Tertiary: Story = {
   args: { children: 'Tertiary Button', variant: 'tertiary' },
 };
@@ -172,6 +186,10 @@ export const Snapshot: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', padding: '1rem' }}>
       <div>
+        <p style={{ margin: '0 0 0.5rem', fontSize: '0.75rem', color: 'var(--st-color-text-secondary)', fontFamily: 'monospace' }}>Default</p>
+        <Button>Button</Button>
+      </div>
+      <div>
         <p style={{ margin: '0 0 0.5rem', fontSize: '0.75rem', color: 'var(--st-color-text-secondary)', fontFamily: 'monospace' }}>Variants</p>
         <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'center' }}>
           <Button variant="primary">Primary</Button>
@@ -211,6 +229,12 @@ export const Snapshot: Story = {
           <Button variant="primary" href="https://sugartown.io" iconAfter={<ExternalLink size={ICON_SIZE} aria-hidden />}>External</Button>
           <Button variant="secondary" href="/articles">Internal (no provider → &lt;a&gt;)</Button>
           <Button variant="tertiary" href="/articles" openInNewTab>Internal, openInNewTab</Button>
+        </div>
+      </div>
+      <div>
+        <p style={{ margin: '0 0 0.5rem', fontSize: '0.75rem', color: 'var(--st-color-text-secondary)', fontFamily: 'monospace' }}>Tertiary, inside a dark-theme surface</p>
+        <div data-theme="dark-pink-moon" style={{ background: 'rgba(0, 0, 0, 0.9)', padding: '2rem', display: 'flex', justifyContent: 'center' }}>
+          <Button variant="tertiary" href="/articles">Read: A linked post ↗</Button>
         </div>
       </div>
     </div>

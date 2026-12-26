@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import AlphaFilter from './AlphaFilter'
 
-import { snapshotStory } from '@sugartown/storybook-docs'
+import { example, examples, noControl, snapshotStory } from '@sugartown/storybook-docs'
 const SAMPLE_LETTERS = new Set(['A', 'B', 'C', 'D', 'E', 'M', 'N', 'R', 'S', 'T', 'Z'])
 const ALL_LETTERS = new Set('#ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''))
 const LETTER_OPTIONS = ['All', ...'#ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')]
@@ -30,23 +30,20 @@ const meta = {
   tags: ['autodocs'],
   parameters: { layout: 'padded' },
   argTypes: {
-    activeLetters: {
-      control: 'object',
-      description: 'Letters with at least one item; the rest render inactive. A list of letters, or a Set.',
-    },
+    activeLetters: examples({ 'Some letters': SAMPLE_LETTERS, 'Every letter': ALL_LETTERS, 'No letters': new Set() }, 'Letters with at least one item; the rest render inactive.'),
     filterLetter: {
       control: 'select',
       options: LETTER_OPTIONS,
       mapping: { All: null },
       description: 'The selected letter. "All" selects none.',
     },
-    onSelect: { table: { disable: true } },
+    onSelect: noControl('Called with the letter when one is chosen.'),
   },
 };
 export default meta;
 
 /** Default, one AlphaFilter driven by the Controls: try the active letters and the selected letter, then click a letter. */
-export const Default = { args: { activeLetters: [...SAMPLE_LETTERS], filterLetter: 'All' } }
+export const Default = { args: { activeLetters: example('Some letters'), filterLetter: 'All' } }
 
 // ─── Full strip — all letters active ─────────────────────────────────────────
 

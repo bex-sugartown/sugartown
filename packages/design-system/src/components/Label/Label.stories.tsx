@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { Label } from './Label';
-import { ContractPage, snapshotStory } from '@sugartown/storybook-docs';
+import { ContractPage, noControl, snapshotStory } from '@sugartown/storybook-docs';
 import labelContract from './Label.contract.md?raw';
 
 const meta: Meta<typeof Label> = {
@@ -10,7 +10,8 @@ const meta: Meta<typeof Label> = {
   parameters: { layout: 'padded' },
   argTypes: {
     children: { control: 'text', description: 'The text.' },
-    className: { table: { disable: true } },
+    className: noControl('Extra class on the outermost element.'),
+    htmlFor: noControl('The id of the control it names.'),
   },
 };
 export default meta;

@@ -10,7 +10,7 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { MemoryRouter } from 'react-router-dom';
-import { captureWidth } from '@sugartown/storybook-docs';
+import { captureWidth, noControl } from '@sugartown/storybook-docs';
 import PageSidebar from './PageSidebar';
 
 // ─── Fixture data ───────────────────────────────────────────────────────────
@@ -78,7 +78,8 @@ function buildProps(args: SidebarArgs) {
 
 // ─── Meta ────────────────────────────────────────────────────────────────────
 
-const meta: Meta<SidebarArgs> = {
+// The component's own props are listed too, so the Controls table can describe them.
+const meta: Meta<SidebarArgs & Partial<React.ComponentProps<typeof PageSidebar>>> = {
   title: 'Patterns/PageSidebar',
   tags: ['autodocs'],
   decorators: [
@@ -96,6 +97,14 @@ const meta: Meta<SidebarArgs> = {
     showToc:          { control: 'boolean', description: 'Show the on-this-page table of contents.' },
     showRelated:      { control: 'boolean', description: 'Show the related content block.' },
     showAiDisclosure: { control: 'boolean', description: 'Show the AI disclosure block (auto-generated from tools + authors).' },
+    sections: noControl('The page sections the contents list is built from. Switched by showToc.'),
+    content: noControl('Portable Text body, used for the contents list when a page has no sections.'),
+    related: noControl('Related items. Switched by showRelated.'),
+    series: noControl('The series the page belongs to. Switched by showSeries.'),
+    partNumber: noControl('The position in the series. Switched by showSeries.'),
+    tools: noControl('Tools named in the AI disclosure. Switched by showAiDisclosure.'),
+    authors: noControl('Authors named in the AI disclosure. Switched by showAiDisclosure.'),
+    aiDisclosure: noControl('Custom disclosure text, in place of the one built from tools and authors.'),
   },
   args: {
     showSeries:       true,

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react'
 import { MemoryRouter } from 'react-router-dom'
 import TextLink from './TextLink'
 
-import { ContractPage, snapshotStory } from '@sugartown/storybook-docs'
+import { ContractPage, noControl, snapshotStory } from '@sugartown/storybook-docs'
 import textLinkContract from './TextLink.contract.md?raw'
 const meta: Meta<typeof TextLink> = {
   title: 'Components/TextLink',
@@ -20,7 +20,7 @@ const meta: Meta<typeof TextLink> = {
     label: { control: 'text', description: 'The link text.' },
     url:   { control: 'text', description: 'Destination. Leave empty for plain text.' },
     openInNewTab: { control: 'boolean', description: 'Opens an internal page in a new tab too.' },
-    className: { table: { disable: true } },
+    className: noControl('Extra class on the link.'),
   },
 }
 

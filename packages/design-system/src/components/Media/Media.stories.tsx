@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Media } from './Media';
-import { ContractPage } from '@sugartown/storybook-docs';
+import { ContractPage, noControl } from '@sugartown/storybook-docs';
 import mediaContract from './Media.contract.md?raw';
 
 const SAMPLE_IMAGE = 'https://cdn.sanity.io/images/poalmzla/production/d25c51b4126def2a72be61213f4fe69a909151fd-6000x4500.jpg?w=1200&h=800&fit=crop';
@@ -40,9 +40,9 @@ const meta: Meta<typeof Media> = {
       description: 'CSS aspect-ratio value. Empty = image intrinsic ratio.',
     },
     hoverScale:  { control: 'boolean', description: 'Zoom on hover (default: true when overlay is set)' },
-    hotspot:     { table: { disable: true } },
-    label:       { table: { disable: true } },
-    provenance:  { table: { disable: true } },
+    hotspot: noControl('The point to keep in view when the image is cropped, x and y from 0 to 1.'),
+    label: noControl('A MediaLabel laid over the image.'),
+    provenance: noControl('Stamped copies of the image, served instead of src.'),
     // Story-layer flat controls for overlay (not a real prop — mapped to overlay object in render)
     overlayType: {
       control: { type: 'select' },
@@ -61,10 +61,10 @@ const meta: Meta<typeof Media> = {
       table: { category: 'Overlay' },
     },
     // Real overlay prop — hidden; users interact via flat controls above
-    overlay:   { table: { disable: true } },
-    width:     { table: { disable: true } },
-    height:    { table: { disable: true } },
-    className: { table: { disable: true } },
+    overlay: noControl('The overlay object. Set by the Overlay controls.'),
+    width: noControl("The image's own width, which reserves its space while it loads."),
+    height: noControl("The image's own height, which reserves its space while it loads."),
+    className: noControl('Extra class on the outermost element.'),
   },
   decorators: [
     (Story, context) => context.name === 'Contract' ? <Story /> : (

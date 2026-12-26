@@ -12,7 +12,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { expect, within } from 'storybook/test';
 import SidebarNav from './SidebarNav';
 
-import { ContractPage, snapshotStory } from '@sugartown/storybook-docs'
+import { ContractPage, example, examples, noControl, snapshotStory } from '@sugartown/storybook-docs'
 import sidebarNavContract from './SidebarNav.contract.md?raw'
 const ITEMS = [
   { id: 'overview',           label: 'Overview',           href: '#overview' },
@@ -26,6 +26,10 @@ const ITEMS = [
 const meta: Meta<typeof SidebarNav> = {
   title: 'Components/SidebarNav',
   component: SidebarNav,
+  argTypes: {
+    items: examples({ 'Two levels': ITEMS, 'One level': ITEMS.filter((item) => !item.level) }, 'The links: id, label, href, and level 3 for an indented one.'),
+    ariaLabel: noControl('Accessible name of the navigation region, when it differs from label.'),
+  },
   tags: ['autodocs'],
   parameters: {
     layout: 'padded',
@@ -52,7 +56,7 @@ type Story = StoryObj<typeof SidebarNav>;
 export const Default: Story = {
   args: {
     label: 'On this page',
-    items: ITEMS,
+    items: example('Two levels'),
     activeId: 'workspace-topology',
   },
 };

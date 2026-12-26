@@ -22,10 +22,11 @@
 
 import React from 'react'
 import type { Meta, StoryObj } from '@storybook/react'
+import { fn } from 'storybook/test'
 import { Sun, Moon, ExternalLink, X } from 'lucide-react'
 import { IconButton } from './IconButton'
 import iconButtonContract from './IconButton.contract.md?raw'
-import { ContractPage } from '@sugartown/storybook-docs'
+import { ContractPage, example, examples, noControl } from '@sugartown/storybook-docs'
 
 /* ── Custom (non-Lucide) SVGs sourced from apps/web/src/pages/ArchivePage.jsx ── */
 const GridIcon = () => (
@@ -90,32 +91,42 @@ const meta: Meta<typeof IconButton> = {
       control: 'boolean',
       table: { defaultValue: { summary: 'false' } },
     },
-    'aria-label': {
-      description: 'Required. Describes the action — the button has no visible text.',
-      control: 'text',
-    },
-    children: { table: { disable: true } },
-    onClick:   { table: { disable: true } },
-    className: { table: { disable: true } },
+    selected: { control: 'boolean', description: 'Marks the button as the current choice: solid fill and `aria-pressed`' },
+    'aria-label': noControl('Required. Describes the action, because the button has no visible text'),
+    children: examples({
+      'External link': <ExternalLink size={16} aria-hidden="true" />,
+      Sun: <Sun size={18} aria-hidden="true" />,
+      Moon: <Moon size={18} aria-hidden="true" />,
+      Close: <X size={16} aria-hidden="true" />,
+      Grid: <GridIcon />,
+      List: <ListIcon />,
+    }, 'The icon'),
+    onClick: noControl('Called on click'),
+    className: noControl('A layout class from the parent'),
   },
   args: {
     shape: 'square',
     disabled: false,
     'aria-label': 'Action',
+    onClick: fn(),
   },
 }
 
 export default meta
 type Story = StoryObj<typeof IconButton>
 
+/** Default, one square button driven by the Controls: change `shape`, `selected`, `disabled` and the icon. */
+export const Default: Story = { args: { children: example('External link'), selected: false } }
+
 /* ── Shapes ───────────────────────────────────────────────────────────────── */
 
+/** Square: 4px corners. */
 export const Square: Story = {
-  name: 'Square (default)',
   args: { shape: 'square', 'aria-label': 'External link' },
   render: (args) => <IconButton {...args}><ExternalLink size={16} aria-hidden="true" /></IconButton>,
 }
 
+/** Circle: fully round. */
 export const Circle: Story = {
   args: { shape: 'circle', 'aria-label': 'Toggle theme' },
   render: (args) => <IconButton {...args}><Sun size={18} aria-hidden="true" /></IconButton>,
@@ -123,15 +134,17 @@ export const Circle: Story = {
 
 /* ── States ───────────────────────────────────────────────────────────────── */
 
+/** Disabled: dimmed, and does not respond. */
 export const Disabled: Story = {
   args: { shape: 'square', disabled: true, 'aria-label': 'Disabled action' },
   render: (args) => <IconButton {...args}><X size={16} aria-hidden="true" /></IconButton>,
 }
 
-/* ── Use cases ────────────────────────────────────────────────────────────── */
+/* ── Icons ────────────────────────────────────────────────────────────────── */
 
-export const ArchiveLayoutToggle: Story = {
-  name: 'Archive layout toggle (non-Lucide)',
+/** Custom SVG icons, drawn at the call site and not from Lucide: they take the button's colour. */
+export const CustomIcons: Story = {
+  name: 'Custom SVG icons',
   parameters: { controls: { disable: true } },
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', alignItems: 'flex-start' }}>
@@ -172,6 +185,10 @@ export const Snapshot: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', padding: '1rem' }}>
       <div>
+        <div style={{ marginBottom: '6px', fontFamily: 'var(--st-font-family-mono)', fontSize: '10px', color: 'var(--st-color-text-secondary)' }}>Default</div>
+        <IconButton aria-label="Default"><ExternalLink size={16} /></IconButton>
+      </div>
+      <div>
         <div style={{ marginBottom: '6px', fontFamily: 'var(--st-font-family-mono)', fontSize: '10px', color: 'var(--st-color-text-secondary)' }}>Shapes</div>
         <div style={{ display: 'flex', gap: '8px' }}>
           <IconButton aria-label="Square"><ExternalLink size={16} /></IconButton>
@@ -194,7 +211,7 @@ export const Snapshot: Story = {
         </div>
       </div>
       <div>
-        <div style={{ marginBottom: '6px', fontFamily: 'var(--st-font-family-mono)', fontSize: '10px', color: 'var(--st-color-text-secondary)' }}>Non-Lucide</div>
+        <div style={{ marginBottom: '6px', fontFamily: 'var(--st-font-family-mono)', fontSize: '10px', color: 'var(--st-color-text-secondary)' }}>Custom SVG icons</div>
         <div style={{ display: 'flex', gap: '4px' }}>
           <IconButton aria-label="Grid"><GridIcon /></IconButton>
           <IconButton aria-label="List"><ListIcon /></IconButton>

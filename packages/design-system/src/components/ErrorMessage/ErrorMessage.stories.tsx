@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { ErrorMessage } from './ErrorMessage';
-import { ContractPage, snapshotStory } from '@sugartown/storybook-docs';
+import { ContractPage, noControl, snapshotStory } from '@sugartown/storybook-docs';
 import errorMessageContract from './ErrorMessage.contract.md?raw';
 
 const meta: Meta<typeof ErrorMessage> = {
@@ -10,7 +10,8 @@ const meta: Meta<typeof ErrorMessage> = {
   parameters: { layout: 'padded' },
   argTypes: {
     children: { control: 'text', description: 'The text.' },
-    className: { table: { disable: true } },
+    className: noControl('Extra class on the outermost element.'),
+    id: noControl('The control points at this id with aria-describedby.'),
   },
 };
 export default meta;

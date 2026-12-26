@@ -1,6 +1,7 @@
 import React from 'react'
 import { MemoryRouter } from 'react-router-dom'
 import { expect, userEvent, within, waitFor } from 'storybook/test'
+import { example, examples } from '@sugartown/storybook-docs'
 import GlossaryTermAnnotation from './GlossaryTermAnnotation'
 
 /**
@@ -12,7 +13,9 @@ import GlossaryTermAnnotation from './GlossaryTermAnnotation'
  */
 function withRouter(StoryFn) {
   return React.createElement(MemoryRouter, null,
-    React.createElement('div', { style: { maxWidth: 560, paddingTop: 180 } }, React.createElement(StoryFn)))
+    <div style={{ maxWidth: 560, paddingTop: 180 }}>
+      <p>Every colour on the site comes from {React.createElement(StoryFn)}, so a theme is one file.</p>
+    </div>)
 }
 
 const TERM = {
@@ -22,38 +25,38 @@ const TERM = {
   definitionPreview: [{ _type: 'block', children: [{ _type: 'span', text: 'A named value, such as a colour or a spacing step, that components read instead of a raw number.' }] }],
 }
 
-const Paragraph = ({ value, label = 'design tokens' }) => (
-  <p>
-    Every colour on the site comes from{' '}
-    <GlossaryTermAnnotation value={value}>{label}</GlossaryTermAnnotation>
-    , so a theme is one file.
-  </p>
-)
-
 const meta = {
   title: 'Patterns/GlossaryTermAnnotation',
   component: GlossaryTermAnnotation,
   tags: ['autodocs'],
   parameters: { layout: 'padded' },
   decorators: [withRouter],
-  render: (args) => <Paragraph value={args.value} />,
+  args: { children: 'design tokens' },
+  argTypes: {
+    value: examples({
+      'First use': { term: TERM, _firstOccurrence: true },
+      'Later use': { term: TERM },
+      'No slug': { term: { ...TERM, slug: undefined } },
+    }, 'The glossary term, and whether this is its first use on the page'),
+    children: { control: 'text', description: 'The words the term is attached to' },
+  },
 }
 export default meta
 
-/** First occurrence on the page: renders as `<dfn>`. */
-export const FirstOccurrence = { args: { value: { term: TERM, _firstOccurrence: true } } }
+/** Default, one first use of a term, rendered as `<dfn>` and driven by the Controls: change `value` and the words. */
+export const Default = { args: { value: example('First use') } }
 
 /** A later occurrence: a plain linked span. */
-export const LaterOccurrence = { args: { value: { term: TERM } } }
+export const LaterOccurrence = { args: { value: example('Later use') } }
 
 /** Edge case: no slug, so plain text with no link or popover. */
-export const NoSlug = { args: { value: { term: { ...TERM, slug: undefined } } } }
+export const NoSlug = { args: { value: example('No slug') } }
 
 /** Snapshot: hover opens the popover, which is what VRT needs to see. */
 export const Snapshot = {
   name: 'Snapshot (Chromatic)',
   tags: ['!autodocs'],
-  args: FirstOccurrence.args,
+  args: Default.args,
   parameters: { chromatic: { disableSnapshot: false } },
   play: async ({ canvasElement }) => {
     const link = within(canvasElement).getByRole('link', { name: /design tokens/i })

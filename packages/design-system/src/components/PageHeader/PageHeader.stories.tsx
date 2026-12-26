@@ -20,7 +20,9 @@
 
 import React from 'react';
 import { PageHeader } from './PageHeader';
+import type { Meta } from '@storybook/react';
 import { Avatar } from '../Avatar/Avatar';
+import { Button } from '../Button/Button';
 import Breadcrumb from '../Breadcrumb/Breadcrumb';
 import { DescriptionList } from '../DescriptionList/DescriptionList';
 import {
@@ -40,11 +42,77 @@ import {
   ChangelogItem,
   docStyles,
   AiGeneratedFooter,
+  example,
+  examples,
+  noControl,
+  snapshotStory,
 } from '@sugartown/storybook-docs'
+
+// ─── Named examples for the slots ─────────────────────────────────────────────
+
+const PERSON_TEXT =
+  'Design engineer and content strategist. Builds systems that make the gap between design intent and implementation reality smaller.'
+const ARCHIVE_TEXT = 'Writing on design engineering, content strategy, and the systems that hold them together.'
+
+const TINTS = {
+  None:     undefined,
+  Seafoam:  'var(--st-color-seafoam-300)',
+  Midnight: 'var(--st-color-midnight-300)',
+  Pink:     'var(--st-color-pink-300)',
+  Maroon:   'var(--st-color-maroon-300)',
+  Lime:     'var(--st-color-lime-300)',
+}
+
+const MEDIA = {
+  None:         undefined,
+  'Avatar, xl': <Avatar name="Bex Walton" size="xl" />,
+  'Avatar, lg': <Avatar name="Bex Walton" size="lg" />,
+}
+
+const BREADCRUMBS = {
+  None:        undefined,
+  'One link':  <Breadcrumb items={[{ label: 'People', href: '/people' }]} />,
+  'Two links': <Breadcrumb items={[{ label: 'Library', href: '/library' }, { label: 'People', href: '/people' }]} />,
+}
+
+const ACTIONS = {
+  None:   undefined,
+  Button: <Button variant="tertiary" size="sm">Edit</Button>,
+}
+
+const TRAILING = {
+  None: undefined,
+  'Line of text': (
+    <p style={{ fontFamily: 'var(--st-font-family-ui)', fontSize: '0.8125rem', color: 'var(--st-color-text-muted)', margin: '0' }}>
+      San Francisco Bay Area · she/her/hers
+    </p>
+  ),
+  Link: (
+    <a href="https://figma.com" target="_blank" rel="noopener noreferrer" style={{ fontFamily: 'var(--st-font-family-mono)', fontSize: 'var(--st-font-size-xs)', color: 'var(--st-color-link-default)', textDecoration: 'none' }}>
+      figma.com
+    </a>
+  ),
+}
+
+const METADATA = {
+  None: undefined,
+  'Description list': (
+    <DescriptionList
+      ruled
+      columns={2}
+      items={[
+        { label: 'Role', value: 'Design Engineer' },
+        { label: 'Location', value: 'San Francisco Bay Area' },
+        { label: 'Pronouns', value: 'she/her/hers' },
+        { label: 'Availability', value: 'Open to contract' },
+      ]}
+    />
+  ),
+}
 
 // ─── Meta ─────────────────────────────────────────────────────────────────────
 
-export default {
+const meta: Meta<typeof PageHeader> = {
   title: 'Patterns/PageHeader',
   component: PageHeader,
   tags: ['autodocs'],
@@ -57,100 +125,34 @@ export default {
     },
   },
   argTypes: {
-    italic:       { table: { disable: true } },
-    media:        { table: { disable: true } },
-    eyebrow:      { table: { disable: true } },
-    breadcrumb:   { table: { disable: true } },
-    title:        { table: { disable: true } },
-    description:  { table: { disable: true } },
-    metadataCard: { table: { disable: true } },
-    actions:      { table: { disable: true } },
-    className:    { table: { disable: true } },
-    children:     { table: { disable: true } },
+    title:        { control: 'text', description: 'Page title, rendered as the H1.' },
+    italic:       { control: 'boolean', description: 'Italic H1: on for person folios and archive mastheads, off for the rest.' },
+    eyebrow:      { control: 'text', description: 'Mono uppercase kicker above the title.' },
+    description:  { control: 'text', description: 'Prose below the title.' },
+    count:        { control: { type: 'number', min: 0 }, description: 'Count badge beside the title.' },
+    tint:         examples(TINTS, 'Brand-colour wash at 10% over the surface. Pass the token of the 300-level swatch.'),
+    media:        examples(MEDIA, 'Avatar or logo, left of the title.'),
+    breadcrumb:   examples(BREADCRUMBS, 'Nav trail in the top row.'),
+    actions:      examples(ACTIONS, 'Edit controls at the right of the top row.'),
+    children:     examples(TRAILING, 'Slot below the description.'),
+    metadataCard: examples(METADATA, 'Structured facts below the identity block.'),
+    className:    noControl('Extra class on the outermost element.'),
   },
 }
 
+export default meta
+
 // ─── Default (Controls) ──────────────────────────────────────────────────────
 
-/** Interactive Controls story — use the panel below to toggle props. */
+/** Default, one PageHeader driven by the Controls: try italic, tint, media, count and metadataCard. */
 export const Default = {
-  name: 'Default',
-  argTypes: {
-    titleStyle: {
-      name: 'Title style',
-      description: 'H1 italic rule — italic for person folios and archive masteheads; roman for all others.',
-      control: { type: 'radio' },
-      options: ['Italic', 'Roman'],
-    },
-    tint: {
-      name: 'Tint (brand token)',
-      description: '10% brand-colour wash applied to the header surface. Pass the token for the 300-level swatch.',
-      control: { type: 'select' },
-      options: ['None', 'Seafoam', 'Midnight', 'Pink', 'Maroon', 'Lime'],
-    },
-    avatarSize: {
-      name: 'Thumbnail size',
-      description: 'Avatar size prop for the media slot. xl = person folio (80px); lg = tool/project (72px).',
-      control: { type: 'select' },
-      options: ['None', 'xl', 'lg', 'md'],
-    },
-    count: {
-      name: 'Count badge',
-      description: 'Number shown next to the title. Use Reset to hide it.',
-      control: { type: 'number', min: 0 },
-    },
-    showDescriptionList: {
-      name: 'Show DescriptionList',
-      description: 'Passes a 2-column ruled DescriptionList into the slot below the identity block — representative of entity detail page usage.',
-      control: { type: 'boolean' },
-    },
-  },
   args: {
-    titleStyle: 'Italic',
-    tint: 'Seafoam',
-    avatarSize: 'xl',
-    count: undefined,
-    showDescriptionList: false,
-  },
-  render: ({ titleStyle, tint, avatarSize, count, showDescriptionList }) => {
-    const tintMap = {
-      None:     undefined,
-      Seafoam:  'var(--st-color-seafoam-300)',
-      Midnight: 'var(--st-color-midnight-300)',
-      Pink:     'var(--st-color-pink-300)',
-      Maroon:   'var(--st-color-maroon-300)',
-      Lime:     'var(--st-color-lime-300)',
-    }
-    const parsedCount = count
-    const media = avatarSize !== 'None'
-      ? <Avatar name="Bex Walton" size={avatarSize} />
-      : undefined
-
-    const descriptionList = showDescriptionList ? (
-      <DescriptionList
-        ruled
-        columns={2}
-        items={[
-          { label: 'Role', value: 'Design Engineer' },
-          { label: 'Location', value: 'San Francisco Bay Area' },
-          { label: 'Pronouns', value: 'she/her/hers' },
-          { label: 'Availability', value: 'Open to contract' },
-        ]}
-      />
-    ) : undefined
-
-    return (
-      <PageHeader
-        breadcrumb={<Breadcrumb items={[{ label: 'People', href: '/people' }]} />}
-        media={media}
-        title="Bex Walton"
-        description="Design engineer and content strategist. Builds systems that make the gap between design intent and implementation reality smaller."
-        tint={tintMap[tint]}
-        italic={titleStyle === 'Italic'}
-        count={parsedCount}
-        metadataCard={descriptionList}
-      />
-    )
+    title: 'Bex Walton',
+    italic: true,
+    description: PERSON_TEXT,
+    tint: example('Seafoam'),
+    media: example('Avatar, xl'),
+    breadcrumb: example('One link'),
   },
 }
 
@@ -158,144 +160,96 @@ export const Default = {
 export const DarkMode = {
   name: 'DarkMode',
   globals: { theme: 'dark-pink-moon' },
-  render: () => (
-    <PageHeader
-      breadcrumb={<Breadcrumb items={[{ label: 'People', href: '/people' }]} />}
-      media={<Avatar name="Bex Walton" size="xl" />}
-      title="Bex Walton"
-      description="Design engineer and content strategist. Builds systems that make the gap between design intent and implementation reality smaller."
-      tint="var(--st-color-seafoam-300)"
-      italic
-    />
-  ),
+  args: Default.args,
 }
 
-// ─── Archive ─────────────────────────────────────────────────────────────────
+// ─── States: which props are set ─────────────────────────────────────────────
 
-/** Archive page — breadcrumb + title + count + description. No media, tint, or metadata. */
-export const ArchiveArticles = {
-  name: 'Archive — Articles',
-  render: () => (
-    <PageHeader
-      breadcrumb={<Breadcrumb items={[{ label: 'Articles' }]} />}
-      title="Articles"
-      count={24}
-      description="Writing on design engineering, content strategy, and the systems that hold them together."
-      italic
-    />
-  ),
+/** Count badge, `count` beside an italic title. */
+export const WithCount = {
+  name: 'With count, italic title',
+  args: {
+    breadcrumb: <Breadcrumb items={[{ label: 'Articles' }]} />,
+    title: 'Articles',
+    count: 24,
+    description: ARCHIVE_TEXT,
+    italic: true,
+  },
 }
 
-/** Multi-type library archive — no breadcrumb, title + count only. */
-export const ArchiveLibrary = {
-  name: 'Archive — Library',
-  render: () => (
-    <PageHeader
-      title="Library"
-      count={87}
-      description="All content across articles, knowledge nodes, and case studies in one view."
-      italic
-    />
-  ),
+/** Roman title, `italic` off. */
+export const RomanTitle = {
+  name: 'With count, roman title',
+  args: {
+    breadcrumb: <Breadcrumb items={[{ label: 'Tags', href: '/tags' }]} />,
+    title: 'Design Systems',
+    count: 12,
+    description: 'Articles, nodes, and case studies tagged with Design Systems.',
+  },
 }
 
-// ─── Entity / Folio ───────────────────────────────────────────────────────────
-
-/**
- * Person Folio — italic per H1 rule (person folios = italic).
- * breadcrumb + Avatar + title + description + tint.
- */
-export const EntityPersonFolio = {
-  name: 'Entity — Person Folio',
-  render: () => (
-    <PageHeader
-      breadcrumb={<Breadcrumb items={[{ label: 'People', href: '/people' }]} />}
-      media={<Avatar name="Bex Walton" size="xl" />}
-      eyebrow="I am a Maximalist"
-      title="Bex Walton"
-      description="Design engineer and content strategist. Builds systems that make the gap between design intent and implementation reality smaller."
-      tint="var(--st-color-seafoam-300)"
-      italic
-    >
-      <p style={{ fontFamily: 'var(--st-font-family-ui)', fontSize: '0.8125rem', color: 'var(--st-color-text-muted)', margin: '0' }}>
-        San Francisco Bay Area · she/her/hers
-      </p>
-    </PageHeader>
-  ),
+/** No top row, `breadcrumb` and `actions` both unset. */
+export const NoTopRow = {
+  name: 'No top row',
+  args: {
+    title: 'Library',
+    count: 87,
+    description: 'All content across articles, knowledge nodes, and case studies in one view.',
+    italic: true,
+  },
 }
 
-/**
- * Tool Folio — roman per H1 rule (entity folios = roman).
- * Shows the `eyebrow` kicker (category · tier) above the title and a `children`
- * slot (external URL) rendered below the description.
- */
-export const EntityToolFolio = {
-  name: 'Entity — Tool Folio',
-  render: () => (
-    <PageHeader
-      breadcrumb={<Breadcrumb items={[{ label: 'Tools', href: '/tools' }]} />}
-      media={<Avatar name="Figma" size="xl" />}
-      eyebrow="Design · Platform"
-      title="Figma"
-      description="Collaborative interface design tool used for component design, prototyping, and design token management."
-      tint="var(--st-color-midnight-300)"
-    >
-      <a href="https://figma.com" target="_blank" rel="noopener noreferrer" style={{ fontFamily: 'var(--st-font-family-mono)', fontSize: 'var(--st-font-size-xs)', color: 'var(--st-color-link-default)', textDecoration: 'none' }}>
-        figma.com
-      </a>
-    </PageHeader>
-  ),
+/** Media, tint, eyebrow and `children` set, italic title. */
+export const WithMediaAndTint = {
+  name: 'With media, tint and eyebrow, italic title',
+  args: {
+    breadcrumb: BREADCRUMBS['One link'],
+    media: MEDIA['Avatar, xl'],
+    eyebrow: 'I am a Maximalist',
+    title: 'Bex Walton',
+    description: PERSON_TEXT,
+    tint: TINTS.Seafoam,
+    italic: true,
+    children: TRAILING['Line of text'],
+  },
 }
 
-// ─── Taxonomy ─────────────────────────────────────────────────────────────────
-
-/** Tag detail — roman per H1 rule (taxonomy detail pages = roman). */
-export const TaxonomyTagDetail = {
-  name: 'Taxonomy — Tag Detail',
-  render: () => (
-    <PageHeader
-      breadcrumb={<Breadcrumb items={[{ label: 'Tags', href: '/tags' }]} />}
-      title="Design Systems"
-      count={12}
-      description="Articles, nodes, and case studies tagged with Design Systems."
-    />
-  ),
+/** Media, tint, eyebrow and a link in `children`, roman title. */
+export const WithTrailingLink = {
+  name: 'With media, tint and eyebrow, roman title',
+  args: {
+    breadcrumb: <Breadcrumb items={[{ label: 'Tools', href: '/tools' }]} />,
+    media: <Avatar name="Figma" size="xl" />,
+    eyebrow: 'Design · Platform',
+    title: 'Figma',
+    description: 'Collaborative interface design tool used for component design, prototyping, and design token management.',
+    tint: TINTS.Midnight,
+    children: TRAILING.Link,
+  },
 }
 
-// ─── With actions ─────────────────────────────────────────────────────────────
+/** Metadata, a ruled two-column DescriptionList in the `metadataCard` slot. */
+export const WithMetadata = {
+  name: 'With metadata',
+  args: {
+    breadcrumb: BREADCRUMBS['One link'],
+    title: 'Bex Walton',
+    description: PERSON_TEXT,
+    metadataCard: METADATA['Description list'],
+  },
+}
 
-/** Shows the actions slot — edit/admin controls rendered top-right. */
+/** Actions, a control at the right of the top row. */
 export const WithActions = {
-  name: 'With Actions',
-  render: () => (
-    <PageHeader
-      breadcrumb={<Breadcrumb items={[{ label: 'Articles', href: '/articles' }]} />}
-      title="Articles"
-      count={24}
-      description="Writing on design engineering, content strategy, and the systems that hold them together."
-      actions={
-        <button
-          style={{
-            fontFamily: 'var(--st-font-family-mono)',
-            fontSize: '0.7rem',
-            fontWeight: 600,
-            letterSpacing: '0.06em',
-            textTransform: 'uppercase',
-            padding: '6px 14px',
-            background: 'transparent',
-            border: '1px solid var(--st-color-border-default)',
-            color: 'var(--st-color-text-muted)',
-            cursor: 'pointer',
-          }}
-        >
-          Edit in Studio
-        </button>
-      }
-    />
-  ),
+  name: 'With actions',
+  args: {
+    breadcrumb: <Breadcrumb items={[{ label: 'Articles', href: '/articles' }]} />,
+    title: 'Articles',
+    count: 24,
+    description: ARCHIVE_TEXT,
+    actions: ACTIONS.Button,
+  },
 }
-
-// ─── Snapshot (Chromatic) ─────────────────────────────────────────────────────
 
 // ─── Guidelines (14-section docs story) ──────────────────────────────────────
 
@@ -587,32 +541,5 @@ export const Guidelines = {
 
 // ─── Snapshot (Chromatic) ─────────────────────────────────────────────────────
 
-export const Snapshot = {
-  name: 'Snapshot (Chromatic)',
-  parameters: { chromatic: { disableSnapshot: false }, layout: 'fullscreen' },
-  render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', padding: '1rem' }}>
-      <PageHeader
-        breadcrumb={<Breadcrumb items={[{ label: 'Articles' }]} />}
-        title="Articles"
-        count={24}
-        description="Writing on design engineering, content strategy, and the systems that hold them together."
-        italic
-      />
-      <PageHeader
-        breadcrumb={<Breadcrumb items={[{ label: 'People', href: '/people' }]} />}
-        media={<Avatar name="Bex Walton" size="xl" />}
-        title="Bex Walton"
-        description="Design engineer and content strategist."
-        tint="var(--st-color-seafoam-300)"
-        italic
-      />
-      <PageHeader
-        breadcrumb={<Breadcrumb items={[{ label: 'Tags' }]} />}
-        title="Design Systems"
-        count={12}
-        description="Articles, nodes, and case studies tagged with Design Systems."
-      />
-    </div>
-  ),
-}
+const snapshot = snapshotStory(meta, { Default, WithCount, RomanTitle, NoTopRow, WithMediaAndTint, WithTrailingLink, WithMetadata, WithActions })
+export const Snapshot = { ...snapshot, parameters: { ...snapshot.parameters, layout: 'fullscreen' } }

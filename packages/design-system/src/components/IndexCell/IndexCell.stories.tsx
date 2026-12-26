@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { IndexCell } from './IndexCell';
 import { IndexGroup } from '../IndexGroup/IndexGroup';
 
-import { ContractPage, snapshotStory } from '@sugartown/storybook-docs'
+import { ContractPage, noControl, snapshotStory } from '@sugartown/storybook-docs'
 import indexCellContract from './IndexCell.contract.md?raw'
 /**
  * IndexCell — a single square cell for index / filter strips (A–Z letter filters,
@@ -41,12 +41,12 @@ const meta: Meta<typeof IndexCell> = {
       control: { type: 'text' },
     },
     // Pass-through props — kept out of the Controls table to keep the API focused.
-    onClick: { table: { disable: true } },
-    'aria-pressed': { table: { disable: true } },
-    'aria-current': { table: { disable: true } },
-    'aria-label': { table: { disable: true } },
-    'aria-hidden': { table: { disable: true } },
-    className: { table: { disable: true } },
+    onClick: noControl('Called when the cell is clicked.'),
+    'aria-pressed': noControl('Selected state for a toggle cell.'),
+    'aria-current': noControl('Marks the current item in a set.'),
+    'aria-label': noControl('Accessible name, when the character alone is not enough.'),
+    'aria-hidden': noControl('Hides a decorative cell from assistive tech.'),
+    className: noControl('Extra class on the outermost element.'),
   },
   args: { state: 'active', as: 'button', children: 'A' },
 };

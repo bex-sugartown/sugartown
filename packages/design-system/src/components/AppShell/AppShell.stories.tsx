@@ -2,18 +2,18 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { AppShell } from './AppShell';
 
-import { snapshotStory } from '@sugartown/storybook-docs'
+import { noControl, snapshotStory } from '@sugartown/storybook-docs'
 const meta: Meta<typeof AppShell> = {
   title: 'Foundations/Layout/AppShell',
   component: AppShell,
   parameters: { layout: 'fullscreen' },
   argTypes: {
     sidebarWidth: { control: 'inline-radio', options: ['sm', 'md', 'lg'], description: 'Sidebar width token key. Only applies when a sidebar is present.' },
-    header: { table: { disable: true } },
-    sidebar: { table: { disable: true } },
-    main: { table: { disable: true } },
-    footer: { table: { disable: true } },
-    className: { table: { disable: true } },
+    header: noControl('Full-width region at the top.'),
+    sidebar: noControl('Region beside main. Left out, main takes the full width.'),
+    main: noControl('The main content.'),
+    footer: noControl('Full-width region at the bottom.'),
+    className: noControl('Extra class on the outermost element.'),
   },
 };
 export default meta;

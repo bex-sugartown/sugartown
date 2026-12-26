@@ -15,6 +15,9 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 ### Other
 
 #### Added
+- #515: every Storybook Controls panel now holds only choices that change what you see: lists and objects are dropdowns of named examples, and a check blocks a commit that adds a raw editor or a box that does nothing. (`pnpm validate:story-structure`: 93 files, 0 breaks)
+- #450: every component in Storybook opens on one example you can change from the Controls, and List has a written contract. (`pnpm validate:story-structure`: 17 known gaps before, 0 after)
+- #395: Storybook's page templates match the live pages, with release notes, the release archive and categories added. (13 page stories measured at 1440px against sugartown.io: same breadcrumb, eyebrow and widths)
 - #537: `/st-p0` puts the next 10 issues (or 20) in order on the board, by dependency and then urgency, and says which get their own pull request and which share one. (update script run against a stand-in for `gh`: 3 issues ordered, an unknown number reported)
 - #514: the Divider line comes in grey as well as pink, each solid or subtle, and the phone menu now uses it, so the menu's lines are slightly darker in the light theme. (menu line contrast in light: 1.07:1 before, 1.20:1 after; article lines measured unchanged in both themes)
 - #503: a type error anywhere in the site's code, `.jsx` files included, now fails the commit and CI; the 378 that existed are fixed and nothing looks or behaves differently. (`pnpm typecheck`: 0 errors; built site compared before and after; `pnpm test:smoke`: 109 passed)
@@ -32,6 +35,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - #432: a PRD for the design-system backbone (contract per component, change protocol, story set, brief) with rollout order and five open decisions, from the 2026-12-21 post-mortem. (docs/briefs/design-system/ds-backbone-prd.md; Phase 0 claims checked against the MCP tool source and the registry.)
 
 #### Changed
+- #440: Storybook stories are named for what they show, not for the page that uses them. (`pnpm validate:story-titles` and `validate:registry-stories` pass)
 - #486: the close buttons on the phone menu, the filter panel and the fullscreen knowledge graph now match the site's other icon buttons, in place of two hand-built ones; the phone menu's is smaller, with a border. (measured in light and dark: 32px, was 40px and 28px; focus moves to the menu's close button on open; `pnpm test:smoke`: 109 passed)
 - #453: Dependabot PRs can reach green checks without a person pushing to them, through three secrets stored in GitHub's Dependabot store, and they skip Chromatic. (config only; proved by the next Dependabot PR after the secrets are added)
 - #527: the unused-code check starts failing pull requests on 2027-01-04 with nothing new outstanding; one unused component file is deleted, six unused exports are now private, and nine files that knip cannot see being used are listed with the reason. (`pnpm knip:check`: 16 findings outside the baseline before, 0 after)

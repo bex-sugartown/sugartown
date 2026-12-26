@@ -9,13 +9,20 @@
 
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { ContractPage } from '@sugartown/storybook-docs';
+import { ContractPage, noControl } from '@sugartown/storybook-docs';
 import { SectionLabel } from './SectionLabel';
 import sectionLabelContract from './SectionLabel.contract.md?raw';
 
 const meta: Meta<typeof SectionLabel> = {
   title: 'Components/SectionLabel',
   component: SectionLabel,
+  argTypes: {
+    className: noControl('Extra class on the outermost element.'),
+    number: { control: 'text', description: 'Section number, such as "§ 03".' },
+    name: { control: 'text', description: 'Short section name, beside the number.' },
+    title: { control: 'text', description: 'The section heading.' },
+    kicker: { control: 'text', description: 'A short note on the right.' },
+  },
   tags: ['autodocs'],
   parameters: { layout: 'padded' },
   decorators: [

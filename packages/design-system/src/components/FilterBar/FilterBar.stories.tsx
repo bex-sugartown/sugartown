@@ -4,13 +4,11 @@ import { expect, userEvent, within } from 'storybook/test';
 import { FilterBar } from './FilterBar';
 import type { FilterModel } from './FilterBar';
 
-import { snapshotStory } from '@sugartown/storybook-docs'
+import { example, examples, noControl, snapshotStory } from '@sugartown/storybook-docs'
 /**
  * ## FilterBar
  *
- * No variant prop — FilterBar has a single visual form. `In Drawer` below
- * shows the same component rendered inside the mobile archive drawer
- * context (SUG-173); that's a usage context, not a component variant.
+ * No variant prop: FilterBar has a single visual form, so Default is its only story (#440).
  *
  * Each facet (`filterModel.facets[]`) renders as a `<fieldset>` of
  * checkboxes — every facet supports selecting more than one option at
@@ -53,25 +51,46 @@ const MOCK_FILTER_MODEL: FilterModel = {
   ],
 };
 
+const CHECKED = {
+  'Four checked': { categories: ['engineering', 'strategy'], projects: ['brand-strategy'], tags: ['accessibility'] },
+  'None checked': {},
+};
+
+// Holds the checked values so a click works. It takes the component's own `filterModel` and `activeFilters`,
+// so the Controls act on them; a Control change to `activeFilters` resets the boxes.
+function FilterBarDemo({ filterModel, activeFilters: start }: Pick<React.ComponentProps<typeof FilterBar>, 'filterModel' | 'activeFilters'>) {
+  const [active, setActive] = useState<Record<string, string[]>>(start);
+  const [seen, setSeen] = useState(start);
+  if (seen !== start) { setSeen(start); setActive(start); }
+  return (
+    <FilterBar
+      filterModel={filterModel}
+      activeFilters={active}
+      onFilterChange={(facetId, value, checked) =>
+        setActive((prev) => {
+          const current = prev[facetId] ?? [];
+          return { ...prev, [facetId]: checked ? [...current, value] : current.filter((v) => v !== value) };
+        })
+      }
+      onClearAll={() => setActive({})}
+    />
+  );
+}
+
 // ─── Meta ─────────────────────────────────────────────────────────────────────
 
-const meta: Meta<typeof FilterBar> = {
+const meta: Meta<typeof FilterBarDemo> = {
   title: 'Patterns/FilterBar',
-  component: FilterBar,
+  component: FilterBarDemo,
   tags: ['autodocs'],
   argTypes: {
-    filterModel: {
-      control: { type: 'object' },
-      description:
-        'FilterModel — { facets: FilterFacet[] }. Each facet is { id, label, options: FilterOption[] }; each option is { id, label, slug?, count, colorHex? }. Renders nothing when null or facets is empty.',
-    },
-    activeFilters: {
-      control: { type: 'object' },
-      description:
-        'Record<facetId, string[]>. Every facet is multi-select (checkboxes, not radios) — a facet\'s array can hold more than one selected value at a time.',
-    },
-    onFilterChange: { table: { disable: true } },
-    onClearAll: { table: { disable: true } },
+    filterModel: examples(
+      { 'Three facets': MOCK_FILTER_MODEL, 'One facet': { facets: MOCK_FILTER_MODEL.facets.slice(0, 1) } },
+      'The facets, each { id, label, options }; each option is { id, label, slug?, count, colorHex? }. Renders nothing when null or empty.',
+    ),
+    activeFilters: examples(CHECKED, 'The checked values by facet id. A facet can have more than one, because every facet is a set of checkboxes.'),
+    onFilterChange: noControl('Called with the facet id, the value and whether it is now checked.'),
+    onClearAll: noControl('Called by the Clear all button.'),
   },
   parameters: {
     layout: 'padded',
@@ -86,39 +105,14 @@ const meta: Meta<typeof FilterBar> = {
 };
 
 export default meta;
-type Story = StoryObj<typeof FilterBar>;
-
-// ─── Story wrapper component (hooks require a named component) ────────────────
-
-/** Starts with two Category options checked at once, to demonstrate multi-select on a single facet. */
-function FilterBarStory() {
-  const [activeFilters, setActiveFilters] = useState<Record<string, string[]>>({
-    categories: ['engineering', 'strategy'],
-    projects: ['brand-strategy'],
-    tags: ['accessibility'],
-  });
-  const handleChange = (facetId: string, value: string, checked: boolean) => {
-    setActiveFilters((prev) => {
-      const current = prev[facetId] ?? [];
-      return { ...prev, [facetId]: checked ? [...current, value] : current.filter((v) => v !== value) };
-    });
-  };
-  return (
-    <FilterBar
-      filterModel={MOCK_FILTER_MODEL}
-      activeFilters={activeFilters}
-      onFilterChange={handleChange}
-      onClearAll={() => setActiveFilters({})}
-    />
-  );
-}
+type Story = StoryObj<typeof FilterBarDemo>;
 
 // ─── Stories ──────────────────────────────────────────────────────────────────
 
-/** Fully populated filter model — two Category options checked to show multi-select on one facet. */
+/** Default, one FilterBar driven by the Controls: try fewer facets, or start with nothing checked. Two Category boxes are checked, because a facet takes more than one. */
 // #50 Phase 1: a facet is multi-select, unchecking removes one value, and Clear all empties every facet.
 export const Default: Story = {
-  render: () => <FilterBarStory />,
+  args: { filterModel: example('Three facets'), activeFilters: example('Four checked') },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const engineering = canvas.getByRole('checkbox', { name: /^Engineering/ });
@@ -143,72 +137,5 @@ export const Default: Story = {
   },
 };
 
-/**
- * In Drawer — simulates the mobile archive drawer context (SUG-173).
- * FilterBar fills the scrollable body of a 320px panel; footer buttons sit below.
- */
-export const InDrawer: Story = {
-  name: 'In Drawer (mobile archive)',
-  decorators: [
-    (Story) => (
-      <div
-        style={{
-          width: '320px',
-          height: '540px',
-          display: 'flex',
-          flexDirection: 'column',
-          border: '1px solid #e5e5e5',
-          borderRadius: '4px',
-          overflow: 'hidden',
-          background: '#fff',
-        }}
-      >
-        <div style={{ flex: 1, overflowY: 'auto' }}>
-          <Story />
-        </div>
-        <div
-          style={{
-            borderTop: '1px solid #e5e5e5',
-            padding: '12px 16px',
-            display: 'flex',
-            gap: '8px',
-          }}
-        >
-          <button
-            type="button"
-            style={{
-              flex: 1,
-              padding: '8px 12px',
-              border: '1px solid #aaa',
-              background: 'transparent',
-              cursor: 'pointer',
-              fontSize: '0.8125rem',
-              color: '#666',
-            }}
-          >
-            Clear all
-          </button>
-          <button
-            type="button"
-            style={{
-              flex: 2,
-              padding: '8px 12px',
-              background: 'var(--st-color-pink-600)',
-              border: 'none',
-              color: '#fff',
-              cursor: 'pointer',
-              fontSize: '0.8125rem',
-              fontWeight: 600,
-            }}
-          >
-            Done
-          </button>
-        </div>
-      </div>
-    ),
-  ],
-  render: () => <FilterBarStory />,
-};
-
 // #353: the file's one Chromatic snapshot, built from the stories above.
-export const Snapshot = snapshotStory(meta, { Default, InDrawer })
+export const Snapshot = snapshotStory(meta, { Default })

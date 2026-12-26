@@ -127,4 +127,10 @@ export const mockCaseStudies = [
   },
 ]
 
+export const mockReleaseNotes = [
+  { _id: 'release-1', _type: 'releaseNote', title: 'Chip and SegmentedControl as one family', slug: 'release-note-v0-44-0', version: '0.44.0', publishedAt: '2026-12-20T09:00:00Z' },
+  { _id: 'release-2', _type: 'releaseNote', title: 'Measured and dated stats', slug: 'release-note-v0-42-0', version: '0.42.0', publishedAt: '2026-12-06T09:00:00Z' },
+  { _id: 'release-3', _type: 'releaseNote', title: 'One width for every archive', slug: 'release-note-v0-36-0', version: '0.36.0', publishedAt: '2026-09-19T09:00:00Z' },
+]
+
 export const allMockItems = [...mockArticles, ...mockNodes, ...mockCaseStudies]

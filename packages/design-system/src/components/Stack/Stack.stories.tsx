@@ -2,7 +2,7 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Stack } from './Stack';
 
-import { snapshotStory } from '@sugartown/storybook-docs'
+import { noControl, snapshotStory } from '@sugartown/storybook-docs'
 const meta: Meta<typeof Stack> = {
   title: 'Foundations/Layout/Stack',
   component: Stack,
@@ -13,8 +13,8 @@ const meta: Meta<typeof Stack> = {
     justify: { control: 'select', options: [undefined, 'start', 'center', 'end', 'space-between', 'space-around'] },
     wrap: { control: 'boolean' },
     as: { control: 'select', options: ['div', 'section', 'ul', 'nav'], description: 'Element the stack renders as.' },
-    children: { table: { disable: true } },
-    className: { table: { disable: true } },
+    children: noControl('The items to space.'),
+    className: noControl('Extra class on the outermost element.'),
   },
 };
 export default meta;

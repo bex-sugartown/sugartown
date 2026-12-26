@@ -73,7 +73,7 @@ Hover, pressed, selected and focus follow the ST-251 interaction contract (`docs
 | `dotStyle` without `color` | unenforced: the prop has no effect and no error |
 | `aria-expanded` or `aria-controls` without `onClick` | unenforced: documented in the prop comment only |
 | `isActive` on a Badge or a static Tag | unenforced: it draws the selected fill on something nobody can select |
-| Any `aria-*` prop not in the table below | `pnpm validate:ds-props`, in `apps/web` (#510) |
+| Any `aria-*` prop not in the table below | unenforced: outside `apps/web`, where `pnpm validate:ds-props` checks it (#510) |
 | `tone="inverse"` on a `md` chip | unenforced: designed for `size="fluid"` over an image |
 
 `tsc:` rows reach the components in this package and every render site in `apps/web`, `.jsx` included (`pnpm typecheck`, #503). They do not reach this package's own story files, or a prop passed through an untyped spread. In `apps/web` those are `TrustReportSection.jsx` and `GovernancePage.jsx`.
