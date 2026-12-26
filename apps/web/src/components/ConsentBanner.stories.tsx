@@ -10,10 +10,9 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { MemoryRouter } from 'react-router-dom';
-import { captureWidth } from '@sugartown/storybook-docs';
+import { captureWidth, snapshotStory } from '@sugartown/storybook-docs';
 import ConsentBanner from './ConsentBanner';
 
-import { snapshotStory } from '@sugartown/storybook-docs'
 const firstVisit = (Story: React.ComponentType) => {
   try {
     localStorage.removeItem('st-consent');
@@ -40,8 +39,10 @@ const meta: Meta<typeof ConsentBanner> = {
 export default meta;
 type Story = StoryObj<typeof ConsentBanner>;
 
-export const FirstVisit: Story = {};
+/** Default, one bar on a first visit. It takes no props, so there are no Controls. */
+export const Default: Story = {};
 
+/** Narrow, at 375px: the text sits above the two buttons. */
 export const Mobile: Story = {
   globals: { viewport: { value: 'mobile375' } },
   parameters: { chromatic: { viewports: [captureWidth('mobile375')], disableSnapshot: false } },
@@ -49,4 +50,4 @@ export const Mobile: Story = {
 
 // #353: the file's one Chromatic snapshot, built from the stories above.
 // Mobile is its own snapshot at 375px (allowlisted); the Snapshot frame renders at desktop width.
-export const Snapshot = snapshotStory(meta, { FirstVisit })
+export const Snapshot = snapshotStory(meta, { Default })

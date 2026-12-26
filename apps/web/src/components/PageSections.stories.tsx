@@ -1,23 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { MemoryRouter } from 'react-router-dom';
 import PageSections from './PageSections';
+import { example, examples, noControl } from '@sugartown/storybook-docs';
 import { simpleParagraph, richContent, bodyWithCitation } from './__fixtures__/portableText';
-
-const meta: Meta<typeof PageSections> = {
-  title: 'Patterns/PageSections',
-  component: PageSections,
-  decorators: [
-    (Story) => (
-      <MemoryRouter>
-        <Story />
-      </MemoryRouter>
-    ),
-  ],
-  tags: ['autodocs'],
-};
-
-export default meta;
-type Story = StoryObj<typeof PageSections>;
 
 // ─── Shared section fixtures — reused individually and in the combined Snapshot ──
 
@@ -219,14 +204,51 @@ const CITED_BLOCK_SECTIONS = [
   { _type: 'citedBlock', _key: 'cb-3', body: simpleParagraph },
 ];
 
+const meta: Meta<typeof PageSections> = {
+  title: 'Patterns/PageSections',
+  component: PageSections,
+  decorators: [
+    (Story) => (
+      <MemoryRouter>
+        <Story />
+      </MemoryRouter>
+    ),
+  ],
+  tags: ['autodocs'],
+  argTypes: {
+    sections: examples({
+      'Text and call to action': [TEXT_SECTION, CTA_SECTION],
+      Hero: [HERO_SECTION],
+      Text: [TEXT_SECTION],
+      'Text, subtle and centred': [TEXT_SECTION_SUBTLE_CENTER],
+      'Call to action': [CTA_SECTION],
+      Callout: [CALLOUT_SECTION],
+      Accordion: [ACCORDION_SECTION],
+      'Stat tiles': [STAT_CARD_SECTION],
+      Mermaid: [MERMAID_SECTION],
+      'Card builder': [CARD_BUILDER_SECTION],
+      'Image galleries': IMAGE_GALLERY_SECTIONS,
+      'Cited blocks': CITED_BLOCK_SECTIONS,
+    }, 'The sections to draw, in order'),
+    context: { control: { type: 'inline-radio' }, options: ['full', 'detail'], description: '`full` gives each section its own spacing; `detail` lets the text column set it' },
+    docMeta: noControl('The page document, read by a hero that shows its date or stats'),
+  },
+};
+
+export default meta;
+type Story = StoryObj<typeof PageSections>;
+
 // ─── Stories — one per named section type ──────────────────────────────────
 
-/** Hero section — full-width duotone treatment with stat rail off, mirrors Regions/Hero Default. */
+/** Default, two sections driven by the Controls: `sections` picks the kinds, `context` the spacing. */
+export const Default: Story = { args: { sections: example('Text and call to action'), context: 'detail' } };
+
+/** Hero section: full-width duotone treatment with the stat rail off. */
 export const HeroSectionStory: Story = {
   name: 'Hero Section',
   parameters: { layout: 'fullscreen' },
   args: {
-    sections: [HERO_SECTION],
+    sections: example('Hero'),
     context: 'full',
   },
 };
@@ -234,7 +256,7 @@ export const HeroSectionStory: Story = {
 /** Text section with heading — optional section label above RichText prose. */
 export const TextSection: Story = {
   args: {
-    sections: [TEXT_SECTION],
+    sections: example('Text'),
     context: 'detail',
   },
 };
@@ -242,7 +264,7 @@ export const TextSection: Story = {
 /** Text section, subtle tone + centered — a short recessive linked line, e.g. below a diagram. */
 export const TextSectionSubtleCenter: Story = {
   args: {
-    sections: [TEXT_SECTION_SUBTLE_CENTER],
+    sections: example('Text, subtle and centred'),
     context: 'detail',
   },
 };
@@ -250,7 +272,7 @@ export const TextSectionSubtleCenter: Story = {
 /** CTA section — heading, description, and a 2-button group (primary + secondary). */
 export const CtaSection: Story = {
   args: {
-    sections: [CTA_SECTION],
+    sections: example('Call to action'),
     context: 'detail',
   },
 };
@@ -258,7 +280,7 @@ export const CtaSection: Story = {
 /** Callout section — styled callout block. */
 export const CalloutSection: Story = {
   args: {
-    sections: [CALLOUT_SECTION],
+    sections: example('Callout'),
     context: 'detail',
   },
 };
@@ -266,7 +288,7 @@ export const CalloutSection: Story = {
 /** Accordion section — collapsible FAQ-style items. */
 export const AccordionSection: Story = {
   args: {
-    sections: [ACCORDION_SECTION],
+    sections: example('Accordion'),
     context: 'detail',
   },
 };
@@ -274,7 +296,7 @@ export const AccordionSection: Story = {
 /** Stat tile section — metric grid with bg-through-gap hairline dividers. */
 export const StatTileSection: Story = {
   args: {
-    sections: [STAT_CARD_SECTION],
+    sections: example('Stat tiles'),
     context: 'detail',
   },
 };
@@ -283,7 +305,7 @@ export const StatTileSection: Story = {
 export const MermaidSection: Story = {
   parameters: { chromatic: { delay: 2000 } },
   args: {
-    sections: [MERMAID_SECTION],
+    sections: example('Mermaid'),
     context: 'detail',
   },
 };
@@ -292,7 +314,7 @@ export const MermaidSection: Story = {
 export const CardBuilderSectionStory: Story = {
   name: 'Card Builder Section',
   args: {
-    sections: [CARD_BUILDER_SECTION],
+    sections: example('Card builder'),
     context: 'detail',
   },
 };
@@ -300,7 +322,7 @@ export const CardBuilderSectionStory: Story = {
 /** Image gallery section: a grid with a linked image, a carousel with credit, links and a long caption, and a single image. */
 export const ImageGallerySection: Story = {
   args: {
-    sections: IMAGE_GALLERY_SECTIONS,
+    sections: example('Image galleries'),
     context: 'detail',
   },
 };
@@ -308,7 +330,7 @@ export const ImageGallerySection: Story = {
 /** Cited block section: heading and body, with references, and body only. */
 export const CitedBlockSection: Story = {
   args: {
-    sections: CITED_BLOCK_SECTIONS,
+    sections: example('Cited blocks'),
     context: 'detail',
   },
 };

@@ -8,7 +8,8 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import Pagination from './Pagination';
 
-import { snapshotStory } from '@sugartown/storybook-docs'
+import { fn } from 'storybook/test';
+import { noControl, snapshotStory } from '@sugartown/storybook-docs'
 const meta: Meta<typeof Pagination> = {
   title: 'Patterns/Pagination',
   component: Pagination,
@@ -16,8 +17,9 @@ const meta: Meta<typeof Pagination> = {
   argTypes: {
     currentPage: { control: { type: 'number', min: 1 }, description: 'Current active page (1-indexed)' },
     totalPages: { control: { type: 'number', min: 1 }, description: 'Total page count. Returns null when ≤ 1' },
-    onPageChange: { action: 'pageChanged', description: 'Callback with page number' },
+    onPageChange: noControl('Called with the page number to go to'),
   },
+  args: { onPageChange: fn() },
   parameters: {
     layout: 'centered',
   },
@@ -26,55 +28,49 @@ const meta: Meta<typeof Pagination> = {
 export default meta;
 type Story = StoryObj<typeof Pagination>;
 
-/** Few pages — all numbers shown, no ellipsis. */
-export const FewPages: Story = {
-  name: 'Few Pages (5)',
+/** Default, one page of five driven by the Controls: change `currentPage` and `totalPages`. */
+export const Default: Story = {
   args: {
     currentPage: 3,
     totalPages: 5,
-    onPageChange: (page: number) => console.log('Navigate to page', page),
   },
 };
 
-/** Many pages — ellipsis shown on both sides. */
+/** Many pages: an ellipsis on both sides. */
 export const ManyPages: Story = {
   name: 'Many Pages (20)',
   args: {
     currentPage: 10,
     totalPages: 20,
-    onPageChange: (page: number) => console.log('Navigate to page', page),
   },
 };
 
-/** First page — Prev button disabled. */
+/** First page: Prev is disabled. */
 export const FirstPage: Story = {
   name: 'First Page',
   args: {
     currentPage: 1,
     totalPages: 12,
-    onPageChange: (page: number) => console.log('Navigate to page', page),
   },
 };
 
-/** Last page — Next button disabled. */
+/** Last page: Next is disabled. */
 export const LastPage: Story = {
   name: 'Last Page',
   args: {
     currentPage: 12,
     totalPages: 12,
-    onPageChange: (page: number) => console.log('Navigate to page', page),
   },
 };
 
-/** Single page — should render nothing. */
+/** Single page: nothing is drawn. */
 export const SinglePage: Story = {
   name: 'Single Page (hidden)',
   args: {
     currentPage: 1,
     totalPages: 1,
-    onPageChange: (page: number) => console.log('Navigate to page', page),
   },
 };
 
 // #353: the file's one Chromatic snapshot, built from the stories above.
-export const Snapshot = snapshotStory(meta, { FewPages, ManyPages, FirstPage, LastPage, SinglePage })
+export const Snapshot = snapshotStory(meta, { Default, ManyPages, FirstPage, LastPage, SinglePage })

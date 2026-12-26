@@ -199,7 +199,7 @@ const GraphIcon = () => (
   </svg>
 );
 
-/** Icon variant, two options: spaced IconButtons, as the archive Grid and List toggle. */
+/** Icon variant, two options: spaced IconButtons. */
 export const IconTwoOptions: Story = {
   name: 'Icon, two options',
   args: { 'aria-label': 'Layout', defaultValue: 'grid' },

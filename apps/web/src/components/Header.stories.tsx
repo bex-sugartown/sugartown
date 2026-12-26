@@ -10,9 +10,9 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { MemoryRouter } from 'react-router-dom';
 import Header from './Header';
-import { SITE_SETTINGS, NAV_ITEMS, HEADER_CTA, MOCK_LOGO } from './__fixtures__/siteSettings';
+import { example, examples, snapshotStory } from '@sugartown/storybook-docs';
+import { SITE_SETTINGS, MOCK_LOGO } from './__fixtures__/siteSettings';
 
-import { snapshotStory } from '@sugartown/storybook-docs'
 const withRouter = (Story: React.ComponentType) => (
   <MemoryRouter>
     <Story />
@@ -25,7 +25,12 @@ const meta: Meta<typeof Header> = {
   tags: ['autodocs'],
   decorators: [withRouter],
   argTypes: {
-    siteSettings: { control: { type: 'object' }, description: 'Site config: siteLogo, siteTitle, primaryNav, headerCta, preheader, footerColumns, socialLinks, copyrightText' },
+    siteSettings: examples({
+      'Every part': SITE_SETTINGS,
+      'No preheader': { ...SITE_SETTINGS, preheader: undefined },
+      'No CTA': { ...SITE_SETTINGS, headerCta: undefined },
+      Minimal: { siteLogo: MOCK_LOGO, siteTitle: 'Sugartown Digital', primaryNav: { items: [] } },
+    }, 'Site config: siteLogo, siteTitle, primaryNav, headerCta, preheader, footerColumns, socialLinks, copyrightText'),
   },
   parameters: {
     layout: 'fullscreen',
@@ -35,46 +40,17 @@ const meta: Meta<typeof Header> = {
 export default meta;
 type Story = StoryObj<typeof Header>;
 
-/** Full header — logo, nav, CTA, preheader, theme toggle. */
-export const Full: Story = {
-  args: {
-    siteSettings: SITE_SETTINGS,
-  },
-};
+/** Default, one header driven by the Controls: `siteSettings` picks which parts are present. */
+export const Default: Story = { args: { siteSettings: example('Every part') } };
 
-/** Without preheader banner. */
-export const NoPreheader: Story = {
-  name: 'No Preheader',
-  args: {
-    siteSettings: {
-      ...SITE_SETTINGS,
-      preheader: undefined,
-    },
-  },
-};
+/** No preheader: the header starts at the logo row. */
+export const NoPreheader: Story = { name: 'No preheader', args: { siteSettings: example('No preheader') } };
 
-/** Without CTA button. */
-export const NoCta: Story = {
-  name: 'No CTA',
-  args: {
-    siteSettings: {
-      ...SITE_SETTINGS,
-      headerCta: undefined,
-    },
-  },
-};
+/** No CTA: the theme toggle ends the row. */
+export const NoCta: Story = { name: 'No CTA', args: { siteSettings: example('No CTA') } };
 
-/** Minimal — logo only, no nav items. */
-export const Minimal: Story = {
-  name: 'Minimal (logo only)',
-  args: {
-    siteSettings: {
-      siteLogo: MOCK_LOGO,
-      siteTitle: 'Sugartown Digital',
-      primaryNav: { items: [] },
-    },
-  },
-};
+/** Minimal: logo and theme toggle, with no menu items. */
+export const Minimal: Story = { args: { siteSettings: example('Minimal') } };
 
 // #353: the file's one Chromatic snapshot, built from the stories above.
-export const Snapshot = snapshotStory(meta, { Full, NoPreheader, NoCta, Minimal })
+export const Snapshot = snapshotStory(meta, { Default, NoPreheader, NoCta, Minimal });

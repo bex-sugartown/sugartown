@@ -22,14 +22,16 @@ import {
   contentWithLink,
 } from './__fixtures__/portableText'
 
-import { snapshotStory } from '@sugartown/storybook-docs'
+import { example, examples, noControl, snapshotStory } from '@sugartown/storybook-docs'
 const meta: Meta<typeof RichText> = {
   title: 'Patterns/RichText',
   component: RichText,
   tags: ['autodocs'],
-  parameters: {
-    layout: 'padded',
-    },
+  parameters: { layout: 'padded' },
+  argTypes: {
+    content: examples({ Paragraph: simpleParagraph, 'All text options': allTextOptions, Headings: richContent, Link: contentWithLink, Empty: [] }, 'The Portable Text blocks to draw'),
+    components: noControl('Serializers that replace the built-in ones, by block or mark name'),
+  },
   decorators: [
     (Story) => (
       <MemoryRouter>
@@ -44,31 +46,20 @@ const meta: Meta<typeof RichText> = {
 export default meta
 type Story = StoryObj<typeof RichText>
 
-/** All text block types — H2, H3, H4, normal, bold, italic, inline code, link, blockquote, ordered list, unordered list. */
-export const AllTextOptions: Story = {
-  name: 'All text options',
-  args: { content: allTextOptions },
-}
+/** Default, one paragraph with inline code, driven by the Controls: `content` picks the blocks. */
+export const Default: Story = { args: { content: example('Paragraph') } }
 
-/** Simple paragraph with inline code. */
-export const SimpleParagraph: Story = {
-  args: { content: simpleParagraph },
-}
+/** All text options: H2 to H4, normal, bold, italic, inline code, link, blockquote and both kinds of list. */
+export const AllTextOptions: Story = { name: 'All text options', args: { content: example('All text options') } }
 
-/** Multiple paragraphs with H2 and H3 headings. */
-export const WithHeadings: Story = {
-  args: { content: richContent },
-}
+/** Headings: paragraphs under H2 and H3. */
+export const WithHeadings: Story = { args: { content: example('Headings') } }
 
-/** Paragraph with an inline external link. */
-export const WithLink: Story = {
-  args: { content: contentWithLink },
-}
+/** Link: a paragraph with an inline external link. */
+export const WithLink: Story = { args: { content: example('Link') } }
 
-/** Empty content — renders nothing. */
-export const Empty: Story = {
-  args: { content: [] },
-}
+/** Empty: nothing is drawn. */
+export const Empty: Story = { args: { content: example('Empty') } }
 
 // #353: the file's one Chromatic snapshot, built from the stories above.
-export const Snapshot = snapshotStory(meta, { AllTextOptions, SimpleParagraph, WithHeadings, WithLink, Empty })
+export const Snapshot = snapshotStory(meta, { Default, AllTextOptions, WithHeadings, WithLink, Empty })

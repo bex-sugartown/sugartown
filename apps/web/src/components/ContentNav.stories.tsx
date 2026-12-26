@@ -1,96 +1,49 @@
 /**
- * ContentNav stories — sequential prev/next navigation pattern.
- *
- * Rendered using a plain-<a> demo component (no react-router dependency)
- * so the story is self-contained. The production component at
- * apps/web/src/components/ContentNav.jsx is an app-level composite that
- * fetches adjacent content from Sanity and uses <Link to> for SPA nav.
+ * ContentNav stories: previous and next links at the foot of a page.
  */
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
+import { MemoryRouter } from 'react-router-dom';
+import { example, examples, noControl, snapshotStory } from '@sugartown/storybook-docs';
+import ContentNav from './ContentNav';
 
-import { snapshotStory } from '@sugartown/storybook-docs'
-const NAV_STYLE: React.CSSProperties = {
-  display: 'flex',
-  justifyContent: 'space-between',
-  gap: 'var(--st-space-4, 16px)',
-  marginTop: 'var(--st-space-7, 56px)',
-  paddingTop: 'var(--st-space-5, 32px)',
-  borderTop: '1px solid var(--st-color-border-subtle, #e1e3e6)',
-};
+const PREV = { title: 'Token-Driven Design Systems: From Theme to Architecture', slug: 'token-driven-design-systems' };
+const NEXT = { title: 'The Great iCloud Divorce: A Tale of Two AIs', slug: 'icloud-divorce' };
 
-const ITEM_BASE: React.CSSProperties = {
-  display: 'flex',
-  flexDirection: 'column',
-  gap: 'var(--st-space-1, 4px)',
-  maxWidth: '45%',
-  textDecoration: 'none',
-  color: 'inherit',
-};
-
-const LABEL_STYLE: React.CSSProperties = {
-  fontFamily: 'var(--st-font-family-mono)',
-  fontSize: '0.6rem',
-  fontWeight: 700,
-  letterSpacing: '0.1em',
-  textTransform: 'uppercase',
-  color: 'var(--st-color-text-muted, #94a3b8)',
-  margin: 0,
-};
-
-const TITLE_STYLE: React.CSSProperties = {
-  fontFamily: 'var(--st-font-family-ui)',
-  fontSize: '0.875rem',
-  fontWeight: 600,
-  color: 'var(--st-color-text-brand)',
-  margin: 0,
-  lineHeight: 1.3,
-};
-
-interface NavItemData { title: string; slug: string }
-
-function ContentNavDemo({ prev, next }: { prev: NavItemData | null; next: NavItemData | null }) {
-  if (!prev && !next) {
-    return (
-      <p style={{ color: 'var(--st-color-text-muted, #94a3b8)', fontStyle: 'italic', fontSize: '0.875rem' }}>
-        Component returns null when neither prev nor next is available.
-      </p>
-    );
-  }
-  return (
-    <nav style={NAV_STYLE} aria-label="Article navigation">
-      {prev ? (
-        <a href={`#${prev.slug}`} style={{ ...ITEM_BASE, alignItems: 'flex-start', marginRight: 'auto' }}>
-          <p style={LABEL_STYLE}>← Previous</p>
-          <p style={TITLE_STYLE}>{prev.title}</p>
-        </a>
-      ) : <span />}
-      {next && (
-        <a href={`#${next.slug}`} style={{ ...ITEM_BASE, alignItems: 'flex-end', marginLeft: 'auto', textAlign: 'right' }}>
-          <p style={LABEL_STYLE}>Next →</p>
-          <p style={TITLE_STYLE}>{next.title}</p>
-        </a>
-      )}
-    </nav>
-  );
-}
-
-const PREV: NavItemData = { title: 'Token-Driven Design Systems: From Theme to Architecture', slug: 'token-driven-design-systems' };
-const NEXT: NavItemData = { title: 'The Great iCloud Divorce: A Tale of Two AIs', slug: 'icloud-divorce' };
-
-const meta: Meta = {
+const meta: Meta<typeof ContentNav> = {
   title: 'Patterns/ContentNav',
+  component: ContentNav,
   tags: ['autodocs'],
   parameters: { layout: 'padded' },
+  decorators: [
+    (Story) => (
+      <MemoryRouter>
+        <Story />
+      </MemoryRouter>
+    ),
+  ],
+  args: { docType: 'article' },
+  argTypes: {
+    prev: examples({ 'Long title': PREV, 'Short title': { title: 'Tokens', slug: 'tokens' }, None: null }, 'The item published before this one: `{ title, slug }`, or null'),
+    next: examples({ 'Long title': NEXT, 'Short title': { title: 'Chips', slug: 'chips' }, None: null }, 'The item published after this one: `{ title, slug }`, or null'),
+    docType: noControl('The kind of page being linked to. It sets where the links go, not how they look'),
+  },
 };
 
 export default meta;
-type Story = StoryObj;
+type Story = StoryObj<typeof ContentNav>;
 
-export const BothPrevAndNext: Story = { render: () => <ContentNavDemo prev={PREV} next={NEXT} /> };
-export const PrevOnly: Story        = { render: () => <ContentNavDemo prev={PREV} next={null} /> };
-export const NextOnly: Story        = { render: () => <ContentNavDemo prev={null} next={NEXT} /> };
-export const Neither: Story         = { render: () => <ContentNavDemo prev={null} next={null} /> };
+/** Default, one pair of links driven by the Controls: change `prev` and `next`, or set either to None. */
+export const Default: Story = { args: { prev: example('Long title'), next: example('Long title') } };
+
+/** Previous only: the link stays on the left. */
+export const PrevOnly: Story = { args: { prev: example('Long title'), next: example('None') } };
+
+/** Next only: the link stays on the right. */
+export const NextOnly: Story = { args: { prev: example('None'), next: example('Long title') } };
+
+/** Neither: nothing is drawn. */
+export const Neither: Story = { args: { prev: example('None'), next: example('None') } };
 
 // #353: the file's one Chromatic snapshot, built from the stories above.
-export const Snapshot = snapshotStory(meta, { BothPrevAndNext, PrevOnly, NextOnly, Neither })
+export const Snapshot = snapshotStory(meta, { Default, PrevOnly, NextOnly, Neither });
