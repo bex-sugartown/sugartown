@@ -68,16 +68,34 @@ function settingOf(node) {
   return ts.isStringLiteral(unwrap(type)) && unwrap(type).text === 'object' ? 'raw' : 'set';
 }
 
-/** The object literal of the file's `meta`: `const meta = {…}` or `export default {…}`. */
-function metaOf(sf) {
-  let found;
+/** The file's top-level object literals: `meta` is the default export, inline or by name; `stories` are the exported consts. */
+function objectsOf(sf) {
+  const byName = new Map();
+  const stories = [];
+  let exported;
   ts.forEachChild(sf, (n) => {
     if (ts.isVariableStatement(n)) {
-      for (const d of n.declarationList.declarations) if (d.name.getText() === 'meta') found = unwrap(d.initializer);
+      const isExport = n.modifiers?.some((m) => m.kind === ts.SyntaxKind.ExportKeyword);
+      for (const d of n.declarationList.declarations) {
+        const value = unwrap(d.initializer);
+        byName.set(d.name.getText(), value);
+        if (isExport && value && ts.isObjectLiteralExpression(value)) stories.push({ name: d.name.getText(), node: value });
+      }
     }
-    if (ts.isExportAssignment(n) && ts.isObjectLiteralExpression(unwrap(n.expression))) found = unwrap(n.expression);
+    if (ts.isExportAssignment(n)) exported = unwrap(n.expression);
   });
-  return found && ts.isObjectLiteralExpression(found) ? found : undefined;
+  const meta = exported && ts.isIdentifier(exported) ? byName.get(exported.text) : exported;
+  return { meta: meta && ts.isObjectLiteralExpression(meta) ? meta : undefined, stories };
+}
+
+/** Map(prop name -> setting) of an object's `argTypes`. */
+function settingsOf(obj) {
+  const settings = new Map();
+  const argTypes = unwrap(propIn(obj, 'argTypes'));
+  if (argTypes && ts.isObjectLiteralExpression(argTypes)) {
+    for (const p of argTypes.properties) if (ts.isPropertyAssignment(p)) settings.set(keyOf(p), settingOf(p.initializer));
+  }
+  return settings;
 }
 
 function kindOf(checker, t) {
@@ -131,16 +149,14 @@ export function readControls(files) {
   const result = new Map();
   for (const file of files) {
     const sf = program.getSourceFile(file);
-    const meta = sf && metaOf(sf);
-    if (!meta) continue;
+    if (!sf) { result.set(file, ['the file cannot be read']); continue; }
+    const { meta, stories } = objectsOf(sf);
+    if (!meta) { result.set(file, ['the default export is not an object this check can read; use `const meta = { ... }; export default meta`']); continue; }
     const props = readProps(checker, meta);
     if (!props) { result.set(file, ['the component\'s props cannot be read from `meta.component`']); continue; }
-    const settings = new Map();
-    const argTypes = unwrap(propIn(meta, 'argTypes'));
-    if (argTypes && ts.isObjectLiteralExpression(argTypes)) {
-      for (const p of argTypes.properties) if (ts.isPropertyAssignment(p)) settings.set(keyOf(p), settingOf(p.initializer));
-    }
-    const found = judgeControls([...props].map(([name, kind]) => ({ name, kind })), settings);
+    const found = judgeControls([...props].map(([name, kind]) => ({ name, kind })), settingsOf(meta));
+    // A story can override the file's settings; with no props passed, only its raw and hidden entries are judged
+    for (const { name, node } of stories) found.push(...judgeControls([], settingsOf(node)).map((m) => `story ${name}: ${m}`));
     if (found.length) result.set(file, found);
   }
   return result;

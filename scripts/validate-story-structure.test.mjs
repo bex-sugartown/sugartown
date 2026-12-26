@@ -82,6 +82,21 @@ export default meta;`);
   fs.rmSync(dir, { recursive: true });
 });
 
+test('prop-control: a meta of any name, a story of its own argTypes, and an unreadable default export are all judged', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'story-controls-'));
+  const write = (name, src) => { const f = path.join(dir, name); fs.writeFileSync(f, src); return f; };
+  const box = 'function Box(p: { items: string[] }) { return p; }\n';
+  const renamed = write('renamed.stories.tsx', `${box}const config = { component: Box }; export default config;`);
+  const story = write('story.stories.tsx', `${box}const meta = { component: Box, argTypes: { items: { control: false } } }; export default meta;
+export const Wide = { argTypes: { items: { control: 'object' } } };`);
+  const unreadable = write('unreadable.stories.tsx', `${box}const make = () => ({ component: Box }); export default make();`);
+  const found = readControls([renamed, story, unreadable]);
+  assert.match(found.get(renamed).join(), /`items` would get a raw editor/);
+  assert.match(found.get(story).join(), /story Wide: `items` has a raw object editor/);
+  assert.match(found.get(unreadable).join(), /default export is not an object/);
+  fs.rmSync(dir, { recursive: true });
+});
+
 test('prop-control: a finding fails the check unless the file is allowlisted', () => {
   const files = [{ file: 'a.stories.tsx', src: ok, controls: ['`items` would get a raw editor'] }];
   assert.equal(check(files, []).length, 1);
