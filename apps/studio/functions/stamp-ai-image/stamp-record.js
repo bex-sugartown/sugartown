@@ -37,7 +37,9 @@ export function staleStamp(image, records) {
   const key = stampKey(image)
   const stale = ids.filter((id) => !records[id]?.includes(key))
   if (stale.length === 0) return null
-  const last = records[stale[0]]?.at(-1)
+  const from = records[stale[0]] ?? []
+  // The entry for this picture, if there is one: the list can also hold another picture's.
+  const last = from.findLast((k) => k.startsWith(`${pictureOf(image).asset._ref}|`)) ?? from.at(-1)
   if (!last) return {unknown: true, picture: false, tool: false, version: false, was: {tool: '', version: ''}}
   const [picture, tool, ...rest] = last.split('|')
   const version = rest.join('|')

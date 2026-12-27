@@ -13,7 +13,7 @@ import {Resvg} from '@resvg/resvg-wasm'
 import {evaluate, parse} from 'groq-js'
 import {loadAssets} from './assets.js'
 import {buildXmp, labelText, markGeometry, renderRendition, renditionWidths} from './stamp-core.js'
-import {fetchWithRetry, findPendingImages, finishedAt, run} from './index.js'
+import {fetchWithRetry, findPendingImages, finishedAt, retryRateLimit, run} from './index.js'
 import {staleStamp, stampKey} from './stamp-record.js'
 import {buildResolvedSpec, OUT, serialise} from '../../../../scripts/ai-provenance/build-resolved-spec.mjs'
 import {STAMP_FILTER} from '../../sanity.blueprint.ts'
@@ -105,7 +105,13 @@ function stubClient(doc, records = {}) {
     fetch: async (_q, {id} = {}) => id?.startsWith('file-') ? records[id] ?? null : ({_id: 'image-abc-1670x942-webp', originalFilename: 'hero.webp', w: 1670}),
     assets: {upload: async (_t, _b, {filename}) => ({_id: `file-${filename}`})},
     patch(id) {
-      if (id.startsWith('file-')) return {set: (o) => ({commit: async () => Object.assign(records, {[id]: o.stampedFrom})})}
+      if (id.startsWith('file-')) {
+        const api = {
+          setIfMissing: () => api,
+          insert: (_at, _path, items) => ({commit: async () => (records[id] = [...(records[id] ?? []), ...items])}),
+        }
+        return api
+      }
       const p = {id, set: {}, unset: []}
       patches.push(p)
       const api = {set: (o) => (Object.assign(p.set, o), api), unset: (a) => (p.unset.push(...a), api), commit: async () => p}
@@ -257,6 +263,25 @@ test('a changed tool, picture or version is reported with what it was', () => {
   assert.deepEqual(s(withCopies(), `${PIC}||`), {unknown: false, picture: false, tool: true, version: false, was: {tool: '', version: ''}})
   assert.deepEqual(s(withCopies(), 'image-old|chatgpt|'), {unknown: false, picture: true, tool: false, version: false, was: {tool: 'chatgpt', version: ''}})
   assert.deepEqual(s(withCopies({aiToolVersion: 'v7'}), `${PIC}|chatgpt|a|b`), {unknown: false, picture: false, tool: false, version: true, was: {tool: 'chatgpt', version: 'a|b'}})
+})
+
+test('the cause is read from the entry for the current picture, not another picture that shares the copy', () => {
+  const s = staleStamp(withCopies({aiTool: 'claude'}), both(`${PIC}|chatgpt|`, 'image-other|chatgpt|'))
+  assert.equal(s.picture, false)
+  assert.equal(s.tool, true)
+})
+
+test('a rate-limited write is retried twice, then fails; any other error is not retried', async () => {
+  const failing = (statusCode, times) => {
+    const f = async () => { if (f.calls++ < times) throw Object.assign(new Error('no'), {statusCode}); return 'ok' }
+    f.calls = 0
+    return f
+  }
+  assert.equal(await retryRateLimit(failing(429, 2), 0), 'ok')
+  const always = failing(429, 9), other = failing(500, 9)
+  await assert.rejects(retryRateLimit(always, 0))
+  await assert.rejects(retryRateLimit(other, 0))
+  assert.deepEqual([always.calls, other.calls], [3, 1])
 })
 
 test('one stale or unrecorded copy is enough; nothing to judge is not stale', () => {

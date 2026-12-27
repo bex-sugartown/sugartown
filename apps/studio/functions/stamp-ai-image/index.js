@@ -71,10 +71,30 @@ export async function fetchWithRetry(fetchImpl, url, waitMs = 3000) {
 
 const sourceName = (asset) => (asset?.originalFilename || asset?._id || 'image').replace(/\.[^.]+$/, '')
 
-/** Add this source to the copy's stampedFrom list (#302). The same bytes can come from two sources, so it appends. */
+/**
+ * Sanity limits how fast one asset may change (429). A page that uses one picture twice writes the same
+ * assets twice in a run, and one live image failed this way (found 2026-12-27, #302). Waits 2s, then 4s.
+ */
+export async function retryRateLimit(write, waitMs = 2000) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await write()
+    } catch (err) {
+      if (err?.statusCode !== 429 || attempt === 3) throw err
+      await new Promise((r) => setTimeout(r, waitMs * attempt))
+    }
+  }
+}
+
+/**
+ * Add this source to the copy's stampedFrom list (#302). The same bytes can come from two sources, so it
+ * appends, in one atomic patch: two runs that share a copy cannot erase each other's entry.
+ */
 async function recordSource(client, fileId, key) {
   const from = (await client.fetch('*[_id == $id][0].stampedFrom', {id: fileId})) ?? []
-  if (!from.includes(key)) await client.patch(fileId).set({stampedFrom: [...from, key]}).commit()
+  if (from.includes(key)) return
+  await retryRateLimit(() =>
+    client.patch(fileId).setIfMissing({stampedFrom: []}).insert('after', 'stampedFrom[-1]', [key]).commit())
 }
 
 /** Make and upload the copies for one image. Returns the provenanceFiles array. */
@@ -98,7 +118,8 @@ export async function stampImage({client, imageUrlBuilder, fetchImpl = fetch}, e
     const out = renderRendition(Buffer.from(await res.arrayBuffer()), {
       spec, sfnt, metrics, tool: entry.image.aiTool, toolVersion: entry.image.aiToolVersion || '',
     })
-    const uploaded = await client.assets.upload('file', out.jpeg, {filename: `${job.name}.jpg`, contentType: 'image/jpeg'})
+    const uploaded = await retryRateLimit(() =>
+      client.assets.upload('file', out.jpeg, {filename: `${job.name}.jpg`, contentType: 'image/jpeg'}))
     await recordSource(client, uploaded._id, stampKey(entry.image))
     files.push({_key: job.key, _type: 'provenanceFile', width: out.width,
       file: {_type: 'file', asset: {_type: 'reference', _ref: uploaded._id}}})
