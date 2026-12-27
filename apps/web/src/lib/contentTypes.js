@@ -55,3 +55,9 @@ export const TYPE_ARCHIVE_PATHS = mapTypes((t) => `/${t.namespace}`, (t) => Bool
 
 /** Types listed on /sitemap and in sitemap.xml, in group order. */
 export const SITEMAP_TYPES = entries.filter(([, t]) => t.sitemap !== false).map(([type]) => type)
+
+/**
+ * GROQ: the taxonomy docs filed on the current document. Count a taxonomy page's items with
+ * `^._id in ${TAXONOMY_REFS}`, never `references(^._id)`: that also counts a link in the text (#244).
+ */
+export const TAXONOMY_REFS = '[...authors[]._ref, ...categories[]._ref, ...tags[]._ref, ...projects[]._ref, ...tools[]._ref]'

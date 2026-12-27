@@ -14,7 +14,7 @@
 import { SEO_FRAGMENT, SITE_SEO_FRAGMENT } from './seo.js'
 import { AI_PROVENANCE_PROJECTION } from './shareImage.js'
 import { JSONLD_PRIMARY_PERSON_SELECT } from './jsonLdQueries.js'
-import { TYPE_NAMESPACES, TAXONOMY_NAMESPACES, SITEMAP_TYPES } from './contentTypes.js'
+import { TYPE_NAMESPACES, TAXONOMY_NAMESPACES, SITEMAP_TYPES, TAXONOMY_REFS } from './contentTypes.js'
 
 // ---- TAXONOMY FRAGMENTS (centralized — use in every query that expands categories/projects) ----
 // Stage 4: PERSON_FRAGMENT and TAG_FRAGMENT added alongside existing fragments.
@@ -754,7 +754,7 @@ export const personBySlugQuery = `
  * Fetches a full person profile by slug, including all Stage 7 fields and
  * backreferences to articles, nodes, and caseStudies that reference this person.
  *
- * Backreferences use references(^._id) so any content type that stores
+ * Backreferences read TAXONOMY_REFS, so any content type that stores
  * authors[] as reference[] to person will be picked up.
  *
  * Usage: client.fetch(personProfileQuery, { slug })
@@ -786,7 +786,7 @@ export const personProfileQuery = `
     },
     links[]{ label, url, kind },
     seo,
-    "articles": *[_type == "article" && references(^._id)] | order(publishedAt desc) {
+    "articles": *[_type == "article" && ^._id in ${TAXONOMY_REFS}] | order(publishedAt desc) {
       _id,
       _type,
       title,
@@ -795,7 +795,7 @@ export const personProfileQuery = `
       publishedAt,
       "categories": categories[]->{_id, name, "slug": slug.current}
     },
-    "nodes": *[_type == "node" && references(^._id)] | order(publishedAt desc) {
+    "nodes": *[_type == "node" && ^._id in ${TAXONOMY_REFS}] | order(publishedAt desc) {
       _id,
       _type,
       title,
@@ -804,7 +804,7 @@ export const personProfileQuery = `
       publishedAt,
       "categories": categories[]->{_id, name, "slug": slug.current}
     },
-    "caseStudies": *[_type == "caseStudy" && references(^._id)] | order(publishedAt desc) {
+    "caseStudies": *[_type == "caseStudy" && ^._id in ${TAXONOMY_REFS}] | order(publishedAt desc) {
       _id,
       _type,
       title,
@@ -839,7 +839,7 @@ export const projectDetailQuery = `
     tags[]->{${TAG_FRAGMENT}},
     "tools": tools[]->{${TOOL_FRAGMENT}},
     seo,
-    "articles": *[_type == "article" && references(^._id)] | order(publishedAt desc) {
+    "articles": *[_type == "article" && ^._id in ${TAXONOMY_REFS}] | order(publishedAt desc) {
       _id,
       _type,
       title,
@@ -848,7 +848,7 @@ export const projectDetailQuery = `
       publishedAt,
       "categories": categories[]->{_id, name, "slug": slug.current}
     },
-    "caseStudies": *[_type == "caseStudy" && references(^._id)] | order(publishedAt desc) {
+    "caseStudies": *[_type == "caseStudy" && ^._id in ${TAXONOMY_REFS}] | order(publishedAt desc) {
       _id,
       _type,
       title,
@@ -857,7 +857,7 @@ export const projectDetailQuery = `
       publishedAt,
       "categories": categories[]->{_id, name, "slug": slug.current}
     },
-    "nodes": *[_type == "node" && references(^._id)] | order(publishedAt desc) {
+    "nodes": *[_type == "node" && ^._id in ${TAXONOMY_REFS}] | order(publishedAt desc) {
       _id,
       _type,
       title,
@@ -873,7 +873,7 @@ export const projectDetailQuery = `
 
 // count includes glossaryTerm (SUG-222) — category is the one taxonomy primitive
 // glossaryTerm actually references (via its own categories[] field), so
-// references(^._id) picks it up correctly. Tag/tool/project counts intentionally
+// TAXONOMY_REFS picks it up correctly. Tag/tool/project counts intentionally
 // left as article/node/caseStudy-only — out of this epic's scope.
 export const allCategoriesQuery = `
   *[_type == "category"] | order(name asc) {
@@ -882,7 +882,7 @@ export const allCategoriesQuery = `
     "slug": slug.current,
     "colorHex": colorHex.hex,
     description,
-    "count": count(*[_type in ["article","node","caseStudy","glossaryTerm"] && references(^._id)])
+    "count": count(*[_type in ["article","node","caseStudy","glossaryTerm"] && ^._id in ${TAXONOMY_REFS}])
   }
 `
 
@@ -892,7 +892,7 @@ export const allTagsQuery = `
     name,
     "slug": slug.current,
     description,
-    "count": count(*[_type in ["article","node","caseStudy"] && references(^._id)])
+    "count": count(*[_type in ["article","node","caseStudy"] && ^._id in ${TAXONOMY_REFS}])
   }
 `
 
@@ -944,7 +944,7 @@ export const allToolsQuery = `
     name,
     "slug": slug.current,
     description,
-    "count": count(*[_type in ["article","node","caseStudy"] && references(^._id)])
+    "count": count(*[_type in ["article","node","caseStudy"] && ^._id in ${TAXONOMY_REFS}])
   }
 `
 
@@ -959,15 +959,15 @@ export const toolBySlugQuery = `
     description,
     url,
     "logo": logo { asset->{ _id, url }, alt },
-    "articles":   *[_type == "article"   && references(^._id)] | order(publishedAt desc) {
+    "articles":   *[_type == "article"   && ^._id in ${TAXONOMY_REFS}] | order(publishedAt desc) {
       _id, _type, title, "slug": slug.current, publishedAt, status,
       "categories": categories[]->{_id, "title": name, "slug": slug.current}
     },
-    "nodes":       *[_type == "node"      && references(^._id)] | order(publishedAt desc) {
+    "nodes":       *[_type == "node"      && ^._id in ${TAXONOMY_REFS}] | order(publishedAt desc) {
       _id, _type, title, "slug": slug.current, publishedAt, status,
       "categories": categories[]->{_id, "title": name, "slug": slug.current}
     },
-    "caseStudies": *[_type == "caseStudy" && references(^._id)] | order(publishedAt desc) {
+    "caseStudies": *[_type == "caseStudy" && ^._id in ${TAXONOMY_REFS}] | order(publishedAt desc) {
       _id, _type, title, "slug": slug.current, publishedAt, status,
       "categories": categories[]->{_id, "title": name, "slug": slug.current}
     }
@@ -986,7 +986,7 @@ export const allProjectsQuery = `
     "colorHex": colorHex.hex,
     kpis,
     "tools": tools[]->{${TOOL_FRAGMENT}},
-    "count": count(*[_type in ["article","node","caseStudy"] && references(^._id)])
+    "count": count(*[_type in ["article","node","caseStudy"] && ^._id in ${TAXONOMY_REFS}])
   }
 `
 
@@ -1030,13 +1030,7 @@ export const contentByTaxonomyQuery = `
   *[
     _type in ["article", "caseStudy", "node"] &&
     defined(slug.current) &&
-    $taxonomyId in [
-      ...authors[]._ref,
-      ...categories[]._ref,
-      ...tags[]._ref,
-      ...projects[]._ref,
-      ...tools[]._ref
-    ]
+    $taxonomyId in ${TAXONOMY_REFS}
   ] | order(publishedAt desc) {
     _id,
     _type,
