@@ -14,7 +14,7 @@
 import { SEO_FRAGMENT, SITE_SEO_FRAGMENT } from './seo.js'
 import { AI_PROVENANCE_PROJECTION } from './shareImage.js'
 import { JSONLD_PRIMARY_PERSON_SELECT } from './jsonLdQueries.js'
-import { TYPE_NAMESPACES, SITEMAP_TYPES } from './contentTypes.js'
+import { TYPE_NAMESPACES, TAXONOMY_NAMESPACES, SITEMAP_TYPES } from './contentTypes.js'
 
 // ---- TAXONOMY FRAGMENTS (centralized — use in every query that expands categories/projects) ----
 // Stage 4: PERSON_FRAGMENT and TAG_FRAGMENT added alongside existing fragments.
@@ -142,18 +142,17 @@ const TAXONOMY_FRAGMENT = `
 // that web components expect. Handles both internal refs and external URLs.
 // Usage: "url": ${LINKITEM_URL}, or spread the full fragment.
 //
-// For internal refs the URL is built from the referenced doc's _type + slug.
-// page and archivePage are root-level (/:slug), others have type prefixes.
+// For internal refs the URL is built from the referenced doc's _type + slug, with the prefixes
+// getCanonicalPath() uses (contentTypes.js). page and archivePage have none: they sit at /:slug.
 
-// The namespaced types linkItem.internalRef accepts (linkItem.ts). page and archivePage sit at /:slug.
-const LINKABLE_NAMESPACED_TYPES = ['article', 'caseStudy', 'node']
+/** GROQ inside the referenced doc: its canonical path. Null when the doc has no slug. */
+const CANONICAL_PATH_EXPR = `"/" + select(${Object.entries({ ...TYPE_NAMESPACES, ...TAXONOMY_NAMESPACES })
+  .map(([type, ns]) => `_type == "${type}" => "${ns}/"`)
+  .join(', ')}, "") + slug.current`
 
 /** The select() that turns a linkItem into a URL. `at` is the path to the linkItem, '' inside it. */
-const linkItemUrlExpr = (at) => `select(
-  ${at}type == "internal" => select(
-    ${LINKABLE_NAMESPACED_TYPES.map((type) => `${at}internalRef->_type == "${type}" => "/${TYPE_NAMESPACES[type]}/" + ${at}internalRef->slug.current`).join(',\n    ')},
-    "/" + ${at}internalRef->slug.current
-  ),
+export const linkItemUrlExpr = (at) => `select(
+  ${at}type == "internal" => ${at}internalRef->{"path": ${CANONICAL_PATH_EXPR}}.path,
   ${at}type == "external" => ${at}externalUrl
 )`
 
@@ -316,7 +315,7 @@ const SECTION_FIELDS = `
       aiTool,
       ${AI_PROVENANCE_PROJECTION}
     },
-    "ctas": ctas[]{ "label": coalesce(link.label, link.internalRef->title, text), "url": ${LINKITEM_URL_EXPR}, "openInNewTab": link.openInNewTab, style },
+    "ctas": ctas[]{ "label": coalesce(link.label, link.internalRef->title, link.internalRef->name, text), "url": ${LINKITEM_URL_EXPR}, "openInNewTab": link.openInNewTab, style },
     showStatRail,
     showMetaFinePrint
   },
@@ -378,7 +377,7 @@ const SECTION_FIELDS = `
           type,
           "internalUrl": internalRef->slug.current,
           "internalType": internalRef->_type,
-          "internalTitle": internalRef->title,
+          "internalTitle": coalesce(internalRef->title, internalRef->name),
           externalUrl
         },
         linkLabel
