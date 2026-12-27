@@ -17,21 +17,23 @@ const TYPE_LABELS: Record<string, string> = {
   page: 'Page',
 }
 
-const FILTER = `*[_type in $types && series._ref == $seriesId && !(_id in path("versions.**"))]`
+// Every draft comes back, not only those in this series, so a draft that leaves it can be flagged.
+const FILTER = `*[_type in $types && (defined(series._ref) || _id in path("drafts.**")) && !(_id in path("versions.**"))]`
 
 interface PartDoc {
   _id: string
   _type: string
   title?: string
   partNumber?: number
+  seriesRef?: string
 }
 
 interface PartRow extends PartDoc {
-  status: 'Published' | 'Draft' | 'Published, with unpublished edits'
+  status: string
 }
 
 /** One row per document: a draft and its published version are the same part. */
-function toRows(docs: PartDoc[]): PartRow[] {
+function toRows(docs: PartDoc[], seriesId: string): PartRow[] {
   const byId = new Map<string, {draft?: PartDoc; published?: PartDoc}>()
   for (const doc of docs) {
     const id = getPublishedId(doc._id)
@@ -39,13 +41,18 @@ function toRows(docs: PartDoc[]): PartRow[] {
     entry[doc._id === id ? 'published' : 'draft'] = doc
     byId.set(id, entry)
   }
-  return [...byId.entries()]
-    .map(([id, {draft, published}]): PartRow => ({
-      ...((draft ?? published) as PartDoc),
-      _id: id,
-      status: !draft ? 'Published' : published ? 'Published, with unpublished edits' : 'Draft',
-    }))
-    .sort((a, b) => (a.partNumber ?? Infinity) - (b.partNumber ?? Infinity) || 0)
+  const rows: PartRow[] = []
+  for (const [id, {draft, published}] of byId) {
+    const inDraft = draft?.seriesRef === seriesId
+    const inPublished = published?.seriesRef === seriesId
+    const shown = inDraft ? draft : inPublished ? published : undefined
+    if (!shown) continue
+    let status = 'Published'
+    if (inDraft) status = inPublished ? 'Published, with unpublished edits' : 'Draft'
+    else if (draft) status = 'Published, but its draft leaves this series'
+    rows.push({...shown, _id: id, status})
+  }
+  return rows.sort((a, b) => (a.partNumber ?? Infinity) - (b.partNumber ?? Infinity) || 0)
 }
 
 function SeriesParts({seriesId}: {seriesId: string}) {
@@ -56,14 +63,14 @@ function SeriesParts({seriesId}: {seriesId: string}) {
   useEffect(() => {
     const subscription = documentStore
       .listenQuery(
-        {fetch: `${FILTER}{_id, _type, title, partNumber}`, listen: FILTER},
-        {types: Object.keys(TYPE_LABELS), seriesId},
+        {fetch: `${FILTER}{_id, _type, title, partNumber, "seriesRef": series._ref}`, listen: FILTER},
+        {types: Object.keys(TYPE_LABELS)},
         {apiVersion: '2025-05-01', perspective: 'raw'},
       )
       .subscribe({
         next: (docs: PartDoc[]) => {
           setFailed(false)
-          setRows(toRows(docs))
+          setRows(toRows(docs, seriesId))
         },
         error: () => setFailed(true),
       })

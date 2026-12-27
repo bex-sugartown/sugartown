@@ -19,6 +19,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ### Other
 
+- #243: a series in Studio lists its parts read-only, with part number, type and draft state; the link is set on each part only, and the hand-filled list is gone. (series query output for all 5 series identical before and after)
 - #535: changing the AI label's look or wording runs the check against the mark stamped into images again, at commit and in CI. (`test_stamp.py` fails when the hook pattern misses a file it reads: tried with two broken patterns)
 - #550: `/st-ship --release` cuts the version inside the ship, so the tag, milestone and GitHub Release finish in the same run. (v0.45.0 had been left on one machine)
 - #551: a ship asks for approval once, after its checks have run, in one popup for Chromatic, Visual QA, release text and merge. (the 2026-12-26 ship and release took 6 popups)
