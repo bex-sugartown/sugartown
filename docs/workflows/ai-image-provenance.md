@@ -2,7 +2,7 @@
 
 **Stamping is automatic: switching AI-Generated on in Studio asks to confirm, then the `stamp-ai-image` Sanity Function makes the copies on the draft.** Publishing the document puts them live. No terminal step is Bex's (ST-204).
 
-Why: the Sanity image CDN strips embedded metadata from every image URL, so the site serves flagged images from stamped file assets instead (ST-178 Phase 1 audit, `docs/backlog/ST-178-ai-image-provenance-metadata-and-watermark.md`).
+Why: the Sanity image CDN strips embedded metadata from every image URL, so the site serves flagged images from stamped file assets instead (ST-178 Phase 1 audit, `docs/shipped/ST-178-ai-image-provenance-metadata-and-watermark.md`).
 
 ## The automatic path
 
@@ -15,9 +15,9 @@ Why: the Sanity image CDN strips embedded metadata from every image URL, so the 
 
 To re-stamp after the `aiTool` or the source image changes, click **Stamp again** on the green message; the new copies replace the old ones.
 
-**For a session asked to stamp or re-stamp many images:** show the before/after table first (Content Write Gate). Then, one document at a time: create the draft from the published document if none exists (`createIfNotExists`), set `stampRequestedAt` (now, ISO) on each image object, and wait until each image's `stampedAt` is at or after the request. Stop at the first `stampError`. Inline and gallery images keep the picture at `asset.asset._ref`, hero, card and share images at `asset._ref`. The run is recorded in `docs/backlog/ST-204-ai-image-stamping-automation.md` §Phase 5 result.
+**For a session asked to stamp or re-stamp many images:** show the before/after table first (Content Write Gate). Then, one document at a time: create the draft from the published document if none exists (`createIfNotExists`), set `stampRequestedAt` (now, ISO) on each image object, and wait until each image's `stampedAt` is at or after the request. Stop at the first `stampError`. Inline and gallery images keep the picture at `asset.asset._ref`, hero, card and share images at `asset._ref`. The run is recorded in `docs/shipped/ST-204-ai-image-stamping-automation.md` §Phase 5 result.
 
-**Deploying the Function:** run `npx sanity blueprints deploy` from `apps/studio` (Stack `ST-4npkafiruz`; the local link is the gitignored `apps/studio/.sanity/blueprint.config.json`). Logs: `npx sanity functions logs stamp-ai-image`.
+**Deploying the Function:** run `npx sanity blueprints deploy` from `apps/studio` (Stack `ST-4npkafiruz`; the local link is the gitignored `apps/studio/.sanity/blueprint.config.json`). Logs: `npx sanity functions logs stamp-ai-image`. The deploy replaces each Function's `node_modules` with an npm install, so run `pnpm install` from the repo root afterwards. Never commit a `package-lock.json` in a Function folder: the deploy then runs `npm ci`, which fails once `package.json` moves ahead of it (#300; each folder's `.npmrc` stops npm writing one).
 
 ## Manual fallback: steps for a session
 
