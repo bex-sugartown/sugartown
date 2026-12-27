@@ -156,6 +156,7 @@ h2{font-size:var(--st-font-size-xl);margin:var(--st-space-8) 0 var(--st-space-2)
 <p>While the records load, or if they cannot be read, Studio shows today's message. It never shows the caution on a guess.</p>
 <h3>The record</h3>
 <p>The stamping Function writes <code>stampedFrom</code> on each file asset: a list of <code>picture id | tool | version</code>. It is a list because two pictures can produce identical copies, which Sanity stores once. No Studio schema change, so no schema deploy. The Function does need a redeploy.</p>
+<p><strong>Found while building, 2026-12-27:</strong> uploading the same file again makes Sanity replace the whole file record, which erased <code>stampedFrom</code>. The Function now reuses a copy Sanity already holds. All five messages were then seen in Studio on a scratch draft stamped by the live Function, since deleted, and on the live image in section 2.</p>
 <h3>Backfill</h3>
 <table>
 <tr><th>What</th><th>Count</th><th>Evidence</th></tr>
