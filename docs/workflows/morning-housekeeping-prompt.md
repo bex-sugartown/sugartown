@@ -397,7 +397,7 @@ If the tree has unpushed commits from a previous session, flag it as unfinished 
 | Update local `main` and `next` | no `origin/handoff/*` branch is waiting and the tree has no changes beyond the generated stats files | checked-out branch: `git pull --ff-only`; the other: `git fetch origin next:next` (or `main:main`). Refused: leave it and report |
 | Delete merged local branches | every commit is in `origin/next`, and it is not `main`, `next`, the current branch or open in a worktree | list with `git branch --merged origin/next`; print each name and commit ID; `git branch -d <name>`. Refused: leave it and report. Never `-D` |
 | Refresh a stats PR | it is open, behind `main`, and its failure is already fixed on `main` | `gh pr update-branch <n>`; its auto-merge lands it |
-| Merge a Dependabot PR into `next` | base is `next`, every check that ran passed, and no one has asked for changes | `gh pr merge <n> --merge --match-head-commit <sha>` |
+| Merge a Dependabot PR into `next` | base is `next`, the `CI` run on its newest commit concluded `success` (a missing or unfinished run does not count), and no one has asked for changes | `gh pr merge <n> --merge --match-head-commit <sha>` |
 
 If a condition does not hold, do not do it: report it, or ask in the popup below.
 
