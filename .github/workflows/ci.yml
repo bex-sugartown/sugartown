@@ -133,7 +133,11 @@ jobs:
       - name: Validate design-system props
         run: pnpm validate:ds-props
 
+      # Skipped for the daily stats PR (stats/*, two JSON files) and its merge into main (#552):
+      # a schema deployed from work still on `next` differs from `main` until the next ship, and
+      # failed the stats PRs #487 and #529. Every other PR, and the ship's push, still runs it.
       - name: Validate schema parity
+        if: ${{ !startsWith(github.head_ref, 'stats/') && !startsWith(github.event.head_commit.message, 'chore(stats)') }}
         run: pnpm validate:schema-parity
         env:
           # Sanity CLI auth (schema list/manifest extract), NOT the VITE_SANITY_*
@@ -284,7 +288,7 @@ jobs:
       # function or axe violation fails it, and scripts/coverage-summary.mjs writes the
       # per-component table to the job summary.
       - name: Storybook a11y gate and coverage
-        run: pnpm turbo run test:coverage --filter=storybook
+        run: pnpm turbo run test:coverage --filter=@sugartown/storybook
 
   chromatic:
     name: Chromatic VRT

@@ -35,12 +35,12 @@ export function judgeLinks({ graph, taxonomy = [], glossary = [], allowlist = []
       }
     }
   }
-  // An allowlist entry that is no longer an orphan must be deleted, so the baseline only shrinks.
-  const stale = [...allowed].filter((k) => !seen.has(k))
-  for (const k of stale) {
+  // An allowlist entry that is no longer an orphan, or whose page is gone, is a warning (#552):
+  // it follows a Sanity edit, so as an error it failed every open PR, none of them at fault.
+  const staleAllowlist = [...allowed].filter((k) => !seen.has(k)).map((k) => {
     const [kind, slug] = k.split(':')
-    orphans.push({ kind, slug, reason: 'is on graph-orphans-allowlist.json but is no longer an orphan: delete the entry' })
-  }
+    return { kind, slug }
+  })
   for (const term of glossary) {
     if (!term.slug) orphans.push({ kind: 'glossaryTerm', slug: term._id, reason: 'no slug, so it has no page and no entry on /glossary' })
   }
@@ -51,7 +51,7 @@ export function judgeLinks({ graph, taxonomy = [], glossary = [], allowlist = []
     if (!valid) deadLinks.push({ node: node.id, href: node.href, reason })
   }
 
-  return { orphans, deadLinks, errors: orphans.length + deadLinks.length }
+  return { orphans, deadLinks, staleAllowlist, errors: orphans.length + deadLinks.length }
 }
 
 const itemId = (item) => `item:${item._type}:${item.slug}`
