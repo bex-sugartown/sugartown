@@ -11,6 +11,7 @@
  * asset (stampedFrom, stamp-record.js, #302). Setting stampedAt on every attempt stops its own write from
  * matching the trigger again.
  */
+import {createHash} from 'node:crypto'
 import {createClient} from '@sanity/client'
 import {createImageUrlBuilder} from '@sanity/image-url'
 import {documentEventHandler} from '@sanity/functions'
@@ -72,8 +73,8 @@ export async function fetchWithRetry(fetchImpl, url, waitMs = 3000) {
 const sourceName = (asset) => (asset?.originalFilename || asset?._id || 'image').replace(/\.[^.]+$/, '')
 
 /**
- * Sanity limits how fast one asset may change (429). A page that uses one picture twice writes the same
- * assets twice in a run, and one live image failed this way (found 2026-12-27, #302). Waits 2s, then 4s.
+ * Sanity limits how fast one asset may change (429), and one live image failed this way (found
+ * 2026-12-27, #302). Waits 2s, then 4s.
  */
 export async function retryRateLimit(write, waitMs = 2000) {
   for (let attempt = 1; ; attempt++) {
@@ -87,14 +88,24 @@ export async function retryRateLimit(write, waitMs = 2000) {
 }
 
 /**
- * Add this source to the copy's stampedFrom list (#302). The same bytes can come from two sources, so it
- * appends, in one atomic patch: two runs that share a copy cannot erase each other's entry.
+ * Upload one copy, unless Sanity already holds these bytes, and add its source to the copy's stampedFrom
+ * list (#302). Uploading the same bytes again replaces the whole asset document and erases stampedFrom
+ * (seen live 2026-12-27), so an existing asset is reused. Its id is the SHA-1 of the bytes. The list is
+ * appended to in one atomic patch because the same bytes can come from two sources. getDocument, not
+ * fetch: a query can lag a write made a moment earlier.
  */
-async function recordSource(client, fileId, key) {
-  const from = (await client.fetch('*[_id == $id][0].stampedFrom', {id: fileId})) ?? []
-  if (from.includes(key)) return
+async function storeCopy(client, jpeg, filename, key) {
+  const fileId = `file-${createHash('sha1').update(jpeg).digest('hex')}-jpg`
+  const existing = await client.getDocument(fileId)
+  if (!existing) {
+    const uploaded = await retryRateLimit(() =>
+      client.assets.upload('file', jpeg, {filename, contentType: 'image/jpeg'}))
+    if (uploaded._id !== fileId) throw new Error(`unexpected asset id ${uploaded._id}`)
+  }
+  if (existing?.stampedFrom?.includes(key)) return fileId
   await retryRateLimit(() =>
     client.patch(fileId).setIfMissing({stampedFrom: []}).insert('after', 'stampedFrom[-1]', [key]).commit())
+  return fileId
 }
 
 /** Make and upload the copies for one image. Returns the provenanceFiles array. */
@@ -118,11 +129,9 @@ export async function stampImage({client, imageUrlBuilder, fetchImpl = fetch}, e
     const out = renderRendition(Buffer.from(await res.arrayBuffer()), {
       spec, sfnt, metrics, tool: entry.image.aiTool, toolVersion: entry.image.aiToolVersion || '',
     })
-    const uploaded = await retryRateLimit(() =>
-      client.assets.upload('file', out.jpeg, {filename: `${job.name}.jpg`, contentType: 'image/jpeg'}))
-    await recordSource(client, uploaded._id, stampKey(entry.image))
+    const fileId = await storeCopy(client, out.jpeg, `${job.name}.jpg`, stampKey(entry.image))
     files.push({_key: job.key, _type: 'provenanceFile', width: out.width,
-      file: {_type: 'file', asset: {_type: 'reference', _ref: uploaded._id}}})
+      file: {_type: 'file', asset: {_type: 'reference', _ref: fileId}}})
   }
   return files
 }

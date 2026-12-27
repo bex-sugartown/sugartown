@@ -5,6 +5,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {execFileSync} from 'node:child_process'
+import {createHash} from 'node:crypto'
 import {mkdtempSync, readFileSync, writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
@@ -95,20 +96,28 @@ test('rendered copy passes stamp.py --verify and keeps its size', () => {
 const REQ = '2026-12-01T10:00:00Z'
 const img = (extra = {}) => ({_type: 'image', asset: {_ref: 'image-abc-1670x942-webp'}, aiGenerated: true, aiTool: 'chatgpt', ...extra})
 
-/** `patches` holds the document writes; `records` holds each file asset's stampedFrom (#302). */
-function stubClient(doc, records = {}) {
+/**
+ * `patches` holds the document writes; `files` holds the file assets by id (#302). Like Sanity, an upload
+ * replaces the whole asset document, so a repeat upload loses its stampedFrom.
+ */
+function stubClient(doc, files = {}) {
   const patches = []
-  return {
+  const client = {
     patches,
-    records,
-    getDocument: async () => structuredClone(doc),
-    fetch: async (_q, {id} = {}) => id?.startsWith('file-') ? records[id] ?? null : ({_id: 'image-abc-1670x942-webp', originalFilename: 'hero.webp', w: 1670}),
-    assets: {upload: async (_t, _b, {filename}) => ({_id: `file-${filename}`})},
+    files,
+    uploads: 0,
+    getDocument: async (id) => structuredClone(id.startsWith('file-') ? files[id] : doc),
+    fetch: async () => ({_id: 'image-abc-1670x942-webp', originalFilename: 'hero.webp', w: 1670}),
+    assets: {upload: async (_t, buf, {filename}) => {
+      client.uploads++
+      const _id = `file-${createHash('sha1').update(buf).digest('hex')}-jpg`
+      return (files[_id] = {_id, originalFilename: filename})
+    }},
     patch(id) {
       if (id.startsWith('file-')) {
         const api = {
           setIfMissing: () => api,
-          insert: (_at, _path, items) => ({commit: async () => (records[id] = [...(records[id] ?? []), ...items])}),
+          insert: (_at, _path, items) => ({commit: async () => (files[id].stampedFrom = [...(files[id].stampedFrom ?? []), ...items])}),
         }
         return api
       }
@@ -118,6 +127,7 @@ function stubClient(doc, records = {}) {
       return api
     },
   }
+  return client
 }
 const urlBuilder = {image: (src) => {
   const b = {src, w: 0, h: 0, width: (w) => ((b.w = w), b), height: (h) => ((b.h = h), b), fit: () => b, format: () => b, url: () => `https://cdn.test/${b.w}x${b.h}`}
@@ -140,7 +150,7 @@ test('writes only provenanceFiles, stampedAt and stampError, on the draft, at th
   assert.deepEqual(Object.keys(p.set).sort(), [`${base}.provenanceFiles`, `${base}.stampedAt`])
   assert.deepEqual(p.unset, [`${base}.stampError`])
   assert.deepEqual(p.set[`${base}.provenanceFiles`].map((f) => [f._key, f.width]), [['pf480', 480], ['pf960', 960], ['pf1670', 1670]])
-  assert.equal(p.set[`${base}.provenanceFiles`][0].file.asset._ref, 'file-hero-480.jpg')
+  assert.equal(client.files[p.set[`${base}.provenanceFiles`][0].file.asset._ref].originalFilename, 'hero-480.jpg')
 })
 
 test('share images get one 1200 x 630 copy', async () => {
@@ -148,7 +158,7 @@ test('share images get one 1200 x 630 copy', async () => {
   await run({client, imageUrlBuilder: urlBuilder, fetchImpl: fetchPng, documentId: 'drafts.b'})
   const files = client.patches[0].set['seo.openGraph.image.provenanceFiles']
   assert.deepEqual(files.map((f) => [f._key, f.width]), [['pf1200', 1200]])
-  assert.equal(files[0].file.asset._ref, 'file-hero-share-1200.jpg')
+  assert.equal(client.files[files[0].file.asset._ref].originalFilename, 'hero-share-1200.jpg')
 })
 
 test('a published document, an unflagged image and an already-handled request are left alone', async () => {
@@ -242,14 +252,21 @@ const PIC = 'image-abc-1670x942-webp'
 const withCopies = (extra = {}) => img({provenanceFiles: [{file: {asset: {_ref: 'file-1'}}}, {file: {asset: {_ref: 'file-2'}}}], ...extra})
 const both = (...from) => ({'file-1': from, 'file-2': from})
 
-test('every uploaded copy records its picture, tool and version; an existing record is kept, not repeated', async () => {
-  const doc = {_id: 'drafts.x', sections: [{_key: 's1', backgroundImage: img({stampRequestedAt: REQ, aiToolVersion: 'v6'})}]}
-  const key = `${PIC}|chatgpt|v6`
-  const client = stubClient(doc, {'file-hero-480.jpg': ['image-other|chatgpt|'], 'file-hero-960.jpg': [key]})
-  await run({client, imageUrlBuilder: urlBuilder, fetchImpl: fetchPng, documentId: 'drafts.x'})
-  assert.deepEqual(client.records, {
-    'file-hero-480.jpg': ['image-other|chatgpt|', key], 'file-hero-960.jpg': [key], 'file-hero-1670.jpg': [key],
-  })
+test('every copy records its source, and stamping again never uploads the same bytes or loses a record', async () => {
+  const hero = (extra) => ({_key: 's1', backgroundImage: img({stampRequestedAt: REQ, ...extra})})
+  const files = {}
+  const stamp = async (...sections) => {
+    const client = stubClient({_id: 'drafts.x', sections}, files)
+    await run({client, imageUrlBuilder: urlBuilder, fetchImpl: fetchPng, documentId: 'drafts.x'})
+    return client.uploads
+  }
+  const from = () => Object.values(files).map((f) => f.stampedFrom)
+  // One picture twice on a page: three uploads, not six.
+  assert.equal(await stamp(hero({aiToolVersion: 'v6'}), {...hero({aiToolVersion: 'v6'}), _key: 's2'}), 3)
+  assert.deepEqual(from(), Array(3).fill([`${PIC}|chatgpt|v6`]))
+  // The same bytes from another picture: no upload, both sources kept.
+  assert.equal(await stamp(hero({aiToolVersion: 'v6', asset: {_ref: 'image-other'}})), 0)
+  assert.deepEqual(from(), Array(3).fill([`${PIC}|chatgpt|v6`, 'image-other|chatgpt|v6']))
 })
 
 test('copies are current when every record includes the image as it is now', () => {
