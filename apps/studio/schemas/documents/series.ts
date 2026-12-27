@@ -1,11 +1,14 @@
-import {defineType, defineField, defineArrayMember} from 'sanity'
+import {defineType, defineField} from 'sanity'
 import {DocumentsIcon} from '@sanity/icons'
+import {SeriesPartsInput} from '../../components/SeriesPartsInput'
 
 /**
  * Series — Multi-part article grouping
  *
- * Groups related articles into an ordered series. Articles reference
- * this doc type via their `series` field and specify their `partNumber`.
+ * Groups related content into an ordered series. Each article, node, case study
+ * or page references this doc type via its `series` field and sets its
+ * `partNumber`. That is the only link: the series document stores no list of
+ * parts, and SeriesPartsInput shows them read-only (#243).
  *
  * SUG-55: Structured Content Near-Term
  */
@@ -14,6 +17,7 @@ export default defineType({
   title: 'Article Series',
   type: 'document',
   icon: DocumentsIcon,
+  components: {input: SeriesPartsInput},
   fields: [
     defineField({
       name: 'title',
@@ -39,24 +43,6 @@ export default defineType({
       description: 'Brief description of what this series covers. (max. 300 characters)',
       rows: 3,
       validation: (Rule) => Rule.max(300),
-    }),
-    defineField({
-      name: 'parts',
-      title: 'Parts',
-      type: 'array',
-      description: 'Add content to this series in part order. Drag to reorder. Part numbers are set on each individual document.',
-      of: [
-        defineArrayMember({
-          type: 'reference',
-          to: [
-            {type: 'article'},
-            {type: 'node'},
-            {type: 'caseStudy'},
-            {type: 'page'},
-          ],
-        }),
-      ],
-      validation: (Rule) => Rule.unique(),
     }),
   ],
   preview: {
