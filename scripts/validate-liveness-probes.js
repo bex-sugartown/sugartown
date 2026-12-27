@@ -456,12 +456,12 @@ function graphProbes() {
     },
     {
       gate: 'validate:links (stale allowlist)',
-      why: 'an allowlisted orphan that content now references must be reported, so the baseline only shrinks (exit 1)',
+      why: 'an allowlisted orphan that content now references must be reported, so the baseline only shrinks (warning, exit 0, #552)',
       run: () =>
         ruleProbe({
           judge: links, clean: cleanLinks,
           broken: { ...cleanLinks, allowlist: [{ kind: 'category', slug: 'c' }] },
-          fires: (r) => r.orphans.some((o) => /no longer an orphan/.test(o.reason)),
+          fires: (r) => r.staleAllowlist.length > 0 && r.errors === 0,
           success: 'reported the stale allowlist entry',
         }),
     },

@@ -1,6 +1,6 @@
 {
   "issue": 384,
-  "note": "Known orphan taxonomy pages (no published content references them). Delete an entry when #384 resolves it; the validator fails on an entry that is no longer an orphan.",
+  "note": "Known orphan taxonomy pages (no published content references them). Delete an entry when #384 resolves it; the validator warns about an entry that is no longer an orphan (#552).",
   "entries": [
     {
       "kind": "category",
@@ -13,10 +13,6 @@
     {
       "kind": "tag",
       "slug": "ai-slop"
-    },
-    {
-      "kind": "tag",
-      "slug": "monorepo"
     },
     {
       "kind": "tag",
