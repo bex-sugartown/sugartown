@@ -46,13 +46,18 @@ Validators, pre-commit hooks, CI steps. No human in the loop by design.
 | Technical diagram red-pen gate | `CLAUDE.md` §Technical diagram red-pen gate |
 | Visual QA approval | `CLAUDE.md` close-out step 3, §When a vspec exists |
 | Chromatic approval | `CLAUDE.md` close-out step 4, `/st-chromatic` |
-| Push to `origin` | `/st-ship` |
-| Destructive git — `reset --hard`, branch delete, force push | `/st-ship`, `/st-morning` |
+| Merge into `main` (a production deploy) | `/st-ship` step 3a |
+| Destructive git — `reset --hard`, force push, deleting a remote branch or a local one with unmerged commits | `/st-ship`, `/st-morning` |
 | Production data mutation | ad hoc — no owning section; see Known gaps |
 
 **10 gates. These are worth the interruption.** Adding a row is a deliberate act: it costs
 every future session a click, so it belongs in an epic with a stated reason, not in a
 passing edit.
+
+**Changed 2026-12-27 (#551, #553).** Pushing a branch left the register: it deploys nothing, and
+every feature PR already does it. Deleting a merged local branch left it: `git branch -d` refuses to
+drop unmerged work, and the printed commit ID restores the branch. Deleting the ship branch after
+its merge is covered by the ship approval.
 
 ### Known gaps
 

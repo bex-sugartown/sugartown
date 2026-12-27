@@ -1,12 +1,12 @@
 ---
 name: st-p0
-description: Prioritize the Sugartown board. Builds an ordered Todo queue of 10 issues (or 20, "/st-p0 20"), starting from what is already Todo or High, grouped by dependency, then ranked by urgency, and says which issues get their own PR and which share a batched PR. Updates the board after one approval. Use when Bex says "prioritize the backlog", "what's next", "re-order Todo", "which issues can be batched", or "/st-p0".
+description: Prioritize the Sugartown board. Builds an ordered Todo queue of 10 issues (or 20, "/st-p0 20"), starting from what is already Todo or High, grouped by dependency, then ranked by urgency, and says which issues get their own PR and which share a batched PR. Asks before promoting or closing an issue, applies a plain re-order itself, then offers to start. Use when Bex says "prioritize the backlog", "what's next", "re-order Todo", "which issues can be batched", or "/st-p0".
 ---
 
 # /st-p0: prioritize the queue
 
-Produce one ordered queue and its PR plan, get one approval, then update the board. Never start
-work on an issue: Bex starts it with "execute #N" or "execute batch A".
+Produce one ordered queue and its PR plan, ask once, update the board, then start what Bex picked.
+Never start work Bex did not pick.
 
 ## Arguments
 
@@ -100,16 +100,19 @@ Link every issue. Keep "Why here" to one short sentence. Leave out a section tha
 One `AskUserQuestion` call. Put the ordered list and batches in the recommended option's `preview`,
 because the popup can cover the chat.
 
-- **Board:** "Apply this order and promote N issues (Recommended)" / "Re-order only, promote
-  nothing" / "Change nothing, I have edits". Drop the second option when nothing is promoted.
+- **Board:** only when the plan promotes an issue. "Apply this order and promote N issues
+  (Recommended)" / "Re-order only, promote nothing" / "Change nothing, I have edits". With nothing
+  to promote, do not ask: run Step 7 first and report the old and new order (#554).
 - **Finished or duplicate issues:** a second question, only when Step 2 found some. Closing an
   issue and commenting on it are public.
+- **Start:** always. "Start #N now (Recommended)", or "Start batch A now" when a batch is first /
+  "Work through the whole queue" / "Not now". "Change nothing" on the board cancels this answer.
 
-With no popup tool (a scheduled run), stop after Step 5 and change nothing.
+With no popup tool (a scheduled run), stop after Step 5 and change nothing, order included.
 
 ## Step 7: Update the board
 
-Run only what was approved. List the issue numbers in queue order:
+Run only what was approved, or the re-order that needs no approval. List the issue numbers in queue order:
 
 ```bash
 cat > $S/apply.sh <<'SH'
@@ -142,5 +145,16 @@ gh project item-list 1 --owner bex-sugartown --limit 1000 --format json \
   | jq -r '.items[]|select(.status=="Todo")|"\(.content.number) \(.priority) \(.title)"'
 ```
 
-Report only what changed, any `FAILED` or `NOT ON BOARD` line, and the first issue or batch to
-start. Do not print the queue a second time.
+Report only what changed and any `FAILED` or `NOT ON BOARD` line. Do not print the queue a second
+time.
+
+## Step 8: Start what was picked
+
+- **One issue or batch:** execute it as if Bex had typed "execute #N" (`CLAUDE.md` §Issue status =
+  workflow stage, `docs/workflows/ship-and-close-out.md` §2).
+- **The whole queue:** do the same for each entry in order. Start the next as soon as a PR is open
+  and its background merge is set, unless it depends on that PR: then wait for the merge.
+- Stop only for a Tier 1 gate (`docs/conventions/human-gate-conventions.md`) or a choice listed
+  under "Needs you". Ask it when its issue is reached, then carry on.
+- A queue never ships. End with the list of PRs merged and suggest `/st-ship`.
+- **Not now:** say which words start it: "execute #N" or "execute batch A in a single PR".

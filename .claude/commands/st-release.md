@@ -1,3 +1,1 @@
-Read the file at `./docs/workflows/release-assistant-prompt.md` and follow all instructions in it exactly.
-
-Lookback window for signal collection (Step 0): **last $ARGUMENTS hours**. If no argument is provided, default to **24 hours**. Use `git log --since="$ARGUMENTS hours ago"` (or the default) to scope the commit range when no explicit release ref is available.
+A release is cut inside a ship, so the code, tag, GitHub Release and milestone finish together (#550). Read `./docs/ship-prompt.md` and follow it exactly, as if it had been run with `--release`. Its step 2f follows `./docs/workflows/release-assistant-prompt.md`.

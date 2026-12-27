@@ -1,7 +1,7 @@
 # Skills Index
 
 **Version:** v1.1
-**Last updated:** 2026-12-26 (generated block)
+**Last updated:** 2026-12-27 (generated block)
 **Owner:** Bex Head
 
 ---
@@ -43,7 +43,7 @@ not the table. `pnpm docs:skills-index --check` fails when it is stale.
 | `st-project-export` | `/st-project-export` | `skills/` | Package one Sugartown project's documents into a share folder with a README, by choice. |
 | `st-prototype-writer` | `/st-prototype-writer` | `skills/` | Plan and record a prototype for Sugartown work: a time-boxed experiment that settles one risky claim from an AI PRD before the FSD is written. |
 | `st-red-pen` | `/st-red-pen` | `skills/` | Editorial review of Sugartown content (articles, nodes, case studies, glossary terms, page copy) against the brand voice guides, with accuracy checking, sharpness recommendations, and a two-gate approval flow before any  |
-| `st-release` | `/st-release` | `commands/` | Thin command. Prompt: `docs/workflows/release-assistant-prompt.md` |
+| `st-release` | `/st-release` | `commands/` | Thin command. Prompt: `docs/ship-prompt.md` |
 | `st-restart` | `/st-restart` | `skills/` | Check which Sugartown dev servers are running and restart any that are down. |
 | `st-ship` | `/st-ship` | `commands/` | Thin command. Prompt: `docs/ship-prompt.md` |
 | `st-switch` | `/st-switch` | `skills/` | Sync the Sugartown repo across machines (desktop ⇄ laptop). |
