@@ -69,13 +69,13 @@ both now use fixed examples. #524 was a generated file missing on a clean machin
 
 | # | Fix | Where it lives | Priority | Status |
 |---|---|---|---|---|
-| 1 | Cut the release on the ship branch, so code, release commit, tag, GitHub Release and milestone finish in one run. Carry the stranded v0.45.0 commit into the next ship | `docs/ship-prompt.md`, `docs/workflows/release-assistant-prompt.md`, `.claude/commands/st-ship.md` | must-have | filed #550 |
-| 2 | One approval per ship: open the PR first so CI and Chromatic run, then ask once for Chromatic, Visual QA, release text and merge | `docs/ship-prompt.md`, `docs/workflows/ship-and-close-out.md` | must-have | filed #551 |
-| 3 | Checks fail only for the pull request's own faults: skip the schema check on stats-only changes, make an out-of-date orphan entry a warning, delete the `monorepo` entry | `.github/workflows/ci.yml`, `apps/web/scripts/`, `scripts/validate-liveness-probes.js` | must-have | filed #552 |
-| 4 | `/st-morning` does safe tidying itself and reports it: update local branches, delete merged local branches, refresh a stats PR, merge a green Dependabot PR into `next`. At most one popup, for real decisions | `docs/workflows/morning-housekeeping-prompt.md`, `docs/conventions/human-gate-conventions.md` | must-have | filed #553 |
-| 5 | `/st-p0` applies a re-order without asking when it promotes and closes nothing, then offers to start the first item or run the whole queue | `.claude/skills/st-p0/SKILL.md` | nice-to-have | filed #554 |
-| 6 | Retire the "PR names an issue" check, as its own rule says | `.github/workflows/pr-issue-link.yml` | nice-to-have | filed #555 |
-| 7 | Find out why Dependabot leaves Storybook behind, and move core and add-ons together | `.github/dependabot.yml`, three `package.json` files | nice-to-have | filed #556 |
+| 1 | Cut the release on the ship branch, so code, release commit, tag, GitHub Release and milestone finish in one run. Carry the stranded v0.45.0 commit into the next ship | `docs/ship-prompt.md`, `docs/workflows/release-assistant-prompt.md`, `.claude/commands/st-ship.md` | must-have | done (#550) |
+| 2 | One approval per ship: open the PR first so CI and Chromatic run, then ask once for Chromatic, Visual QA, release text and merge | `docs/ship-prompt.md`, `docs/workflows/ship-and-close-out.md` | must-have | done (#551) |
+| 3 | Checks fail only for the pull request's own faults: skip the schema check on stats-only changes, make an out-of-date orphan entry a warning, delete the `monorepo` entry | `.github/workflows/ci.yml`, `apps/web/scripts/`, `scripts/validate-liveness-probes.js` | must-have | done (#552) |
+| 4 | `/st-morning` does safe tidying itself and reports it: update local branches, delete merged local branches, refresh a stats PR, merge a green Dependabot PR into `next`. At most one popup, for real decisions | `docs/workflows/morning-housekeeping-prompt.md`, `docs/conventions/human-gate-conventions.md` | must-have | done (#553) |
+| 5 | `/st-p0` applies a re-order without asking when it promotes and closes nothing, then offers to start the first item or run the whole queue | `.claude/skills/st-p0/SKILL.md` | nice-to-have | done (#554) |
+| 6 | Retire the "PR names an issue" check, as its own rule says | `.github/workflows/pr-issue-link.yml` | nice-to-have | done (#555) |
+| 7 | Find out why Dependabot leaves Storybook behind, and move core and add-ons together | `.github/dependabot.yml`, three `package.json` files | nice-to-have | done (#556) |
 
 ## 6. Closing questions
 
