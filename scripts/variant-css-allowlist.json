@@ -52,11 +52,6 @@
       "reason": "spacing of a Chip beside a heading; sets no chip look"
     },
     {
-      "file": "apps/web/src/pages/PersonProfilePage.module.css",
-      "class": "expertiseChips",
-      "reason": "layout wrapper for Chip elements (gap, wrap); sets no chip look"
-    },
-    {
       "file": "apps/web/src/pages/SitemapPage.module.css",
       "class": "noIndexBadge",
       "reason": "flex-shrink of a Chip badge in a row; sets no chip look"

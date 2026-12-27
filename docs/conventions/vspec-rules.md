@@ -28,6 +28,10 @@ The template has eleven sections, in this order. A section that does not apply k
 
 **A prototype shows whatever the change touches, whole: a page layout, a section, a component, a style or a token.** For a carousel that is the arrows, dots, caption and the peek slides, not the image alone. Show it in both themes with the toggle. (#201's first prototype showed one theme only.)
 
+## Pick the components first
+
+**Before drawing, open `.claude/rules/react.md` and run its Component choice gate.** It is path-scoped, so it does not load while a spec is written. A collection shown as rows is drawn with `List`. (#396, #397.)
+
 ## Before is real
 
 **A Before is a dated screenshot of the live page, or a render of the live component. It is never hand-built markup.** Save the image beside the vspec as `ST-{N}-before-live-{YYYY-MM-DD}.webp` and put the capture date in the caption. A state that is not live today is never shown as Before. Every Before and After carries a BEFORE or AFTER tag. (#205: a hypothetical Before panel showed buttons and a counter that do not exist on the live page.)

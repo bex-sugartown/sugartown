@@ -8,14 +8,14 @@
  *   /projects    → list all project docs
  *   /tools       → list all tool docs
  *
- * SUG-104: Tags uses a letter-bucket grid; all others use a flat row list.
- * Row pattern: color dot (if present) + name + count (right-aligned).
- * Tag rows: dot + mono name + description sublabel + count.
+ * Tags is an A to Z grid. The other four are rows in the DS List: item count, name, date of the
+ * newest piece (#397). While exactly one person is published, /people goes to that profile.
  */
 import { useMemo, useState } from 'react'
-import { useLocation, Link } from 'react-router-dom'
+import { useLocation, Link, Navigate } from 'react-router-dom'
 import { useSanityList } from '../lib/useSanityDoc'
-import { urlFor } from '../lib/sanity'
+import { getCanonicalPath } from '../lib/routes'
+import { taxonomyRows, TAXONOMY_COLUMNS } from '../lib/taxonomyRows'
 import {
   allPersonsQuery,
   allCategoriesQuery,
@@ -26,7 +26,7 @@ import {
 import AlphaFilter from '../components/AlphaFilter'
 import NotFoundPage from './NotFoundPage'
 import styles from './TaxonomyArchivePage.module.css'
-import { Breadcrumb, PageHeader, Avatar } from '../design-system'
+import { Breadcrumb, List, PageHeader } from '../design-system'
 import pageStyles from './pages.module.css'
 
 // ─── Archive config keyed by URL path segment ─────────────────────────────────
@@ -34,134 +34,61 @@ import pageStyles from './pages.module.css'
 const ARCHIVE_CONFIG = {
   people: {
     title: 'People',
+    docType: 'person',
     query: allPersonsQuery,
-    getPath: (doc) => `/people/${doc.slug}`,
-    getLabel: (doc) => doc.name,
-    getSublabel: (doc) => doc.primaryTitle ?? null,
-    getColor: () => null,
-    getCount: () => null,
-    hasImage: true,
-    layout: 'rows',
   },
   categories: {
     title: 'Categories',
+    docType: 'category',
     lede: 'The top-level taxonomy. Each category gathers articles and knowledge nodes that share a working domain.',
     query: allCategoriesQuery,
-    getPath: (doc) => `/categories/${doc.slug}`,
-    getLabel: (doc) => doc.name,
-    getSublabel: () => null,
-    getColor: (doc) => doc.colorHex ?? null,
-    getCount: (doc) => doc.count ?? null,
-    hasImage: false,
-    layout: 'rows',
   },
   tags: {
     title: 'Tags',
+    docType: 'tag',
     lede: 'Free-form descriptors. Tags cross-cut categories — a piece can belong to one category and many tags.',
     query: allTagsQuery,
-    getPath: (doc) => `/tags/${doc.slug}`,
-    getLabel: (doc) => doc.name,
-    getSublabel: (doc) => doc.description ?? null,
-    getColor: () => null,
-    getCount: (doc) => doc.count ?? null,
-    hasImage: false,
     layout: 'flat-grid',
   },
   projects: {
     title: 'Projects',
+    docType: 'project',
     query: allProjectsQuery,
-    getPath: (doc) => `/projects/${doc.slug}`,
-    getLabel: (doc) => doc.name,
-    getSublabel: () => null,
-    getColor: (doc) => doc.colorHex ?? null,
-    getCount: (doc) => doc.count ?? null,
-    hasImage: false,
-    layout: 'rows',
   },
   tools: {
     title: 'Tools & Platforms',
+    docType: 'tool',
     query: allToolsQuery,
-    getPath: (doc) => `/tools/${doc.slug}`,
-    getLabel: (doc) => doc.name,
-    getSublabel: () => null,
-    getColor: () => null,
-    getCount: (doc) => doc.count ?? null,
-    hasImage: false,
-    layout: 'rows',
   },
-}
-
-// ─── Person avatar helper ─────────────────────────────────────────────────────
-
-function PersonAvatar({ doc }) {
-  let src
-  if (doc.image?.asset) {
-    try { src = urlFor(doc.image).width(80).height(80).fit('crop').url() } catch { /* initials fallback */ }
-  }
-  return <Avatar src={src} name={doc.name ?? '?'} size="lg" />
-}
-
-// ─── Single taxonomy item row ─────────────────────────────────────────────────
-
-function TaxonomyItem({ doc, config }) {
-  const label = config.getLabel(doc)
-  const sublabel = config.getSublabel(doc)
-  const colorHex = config.getColor(doc)
-  const count = config.getCount(doc)
-  const path = config.getPath(doc)
-
-  return (
-    <li className={styles.item}>
-      <Link to={path} className={styles.itemLink}>
-        {colorHex && (
-          <span
-            className={styles.itemColorDot}
-            style={{ backgroundColor: colorHex }}
-            aria-hidden="true"
-          />
-        )}
-        {config.hasImage && <PersonAvatar doc={doc} />}
-        <span className={styles.itemText}>
-          <span className={styles.itemLabel}>{label}</span>
-          {sublabel && (
-            <span className={styles.itemSublabel}>{sublabel}</span>
-          )}
-        </span>
-        {count != null && count > 0 && (
-          <span className={styles.itemCount}>{count}</span>
-        )}
-      </Link>
-    </li>
-  )
 }
 
 // ─── Flat 3-col grid (Tags) ───────────────────────────────────────────────────
 
-function FlatGrid({ list, config }) {
+function FlatGrid({ list }) {
   const [filterLetter, setFilterLetter] = useState(null)
 
   const sorted = useMemo(
-    () => [...list].sort((a, b) => config.getLabel(a).localeCompare(config.getLabel(b))),
-    [list, config]
+    () => [...list].sort((a, b) => a.name.localeCompare(b.name)),
+    [list]
   )
 
   const activeLetters = useMemo(() => {
     const s = new Set()
     sorted.forEach((doc) => {
-      const first = config.getLabel(doc).charAt(0)
+      const first = doc.name.charAt(0)
       s.add(/[A-Za-z]/.test(first) ? first.toUpperCase() : '#')
     })
     return s
-  }, [sorted, config])
+  }, [sorted])
 
   const filtered = useMemo(() => {
     if (!filterLetter) return sorted
     return sorted.filter((doc) => {
-      const first = config.getLabel(doc).charAt(0)
+      const first = doc.name.charAt(0)
       const key = /[A-Za-z]/.test(first) ? first.toUpperCase() : '#'
       return key === filterLetter
     })
-  }, [sorted, filterLetter, config])
+  }, [sorted, filterLetter])
 
   // Split alphabetical list into 3 balanced columns
   const columns = useMemo(() => {
@@ -186,26 +113,21 @@ function FlatGrid({ list, config }) {
       <div className={filterLetter ? styles.indexGridSingle : styles.indexGrid}>
         {columns.map((col, i) => (
           <ul key={i} className={styles.indexList}>
-            {col.map((doc) => {
-              const label = config.getLabel(doc)
-              const sublabel = config.getSublabel(doc)
-              const count = config.getCount(doc)
-              return (
-                <li key={doc._id}>
-                  <Link to={config.getPath(doc)} className={styles.listItem}>
-                    <span className={styles.listItemInner}>
-                      <span className={styles.listItemLabel}>{label}</span>
-                      {sublabel && (
-                        <span className={styles.listItemSub}>{sublabel}</span>
-                      )}
-                    </span>
-                    {count != null && count > 0 && (
-                      <span className={styles.listItemCount}>{count}</span>
+            {col.map((doc) => (
+              <li key={doc._id}>
+                <Link to={getCanonicalPath({ docType: 'tag', slug: doc.slug })} className={styles.listItem}>
+                  <span className={styles.listItemInner}>
+                    <span className={styles.listItemLabel}>{doc.name}</span>
+                    {doc.description && (
+                      <span className={styles.listItemSub}>{doc.description}</span>
                     )}
-                  </Link>
-                </li>
-              )
-            })}
+                  </span>
+                  {doc.count > 0 && (
+                    <span className={styles.listItemCount}>{doc.count}</span>
+                  )}
+                </Link>
+              </li>
+            ))}
           </ul>
         ))}
       </div>
@@ -230,14 +152,15 @@ export default function TaxonomyArchivePage() {
 
   const list = items ?? []
 
+  // `replace` keeps /people out of the history, so Back returns to the page before it.
+  if (config.docType === 'person' && list.length === 1) {
+    return <Navigate to={getCanonicalPath({ docType: 'person', slug: list[0].slug })} replace />
+  }
+
   return (
     <main className={styles.archivePage}>
       <PageHeader
-        breadcrumb={
-          pathSegment !== 'people' ? (
-            <Breadcrumb items={[{ label: 'Library', href: '/library' }]} />
-          ) : undefined
-        }
+        breadcrumb={<Breadcrumb items={[{ label: 'Library', href: '/library' }]} />}
         title={config.title}
         count={list.length > 0 ? list.length : undefined}
         description={config.lede ?? undefined}
@@ -249,13 +172,9 @@ export default function TaxonomyArchivePage() {
           No {config.title.toLowerCase()} found.
         </p>
       ) : config.layout === 'flat-grid' ? (
-        <FlatGrid list={list} config={config} />
+        <FlatGrid list={list} />
       ) : (
-        <ul className={styles.itemList}>
-          {list.map((doc) => (
-            <TaxonomyItem key={doc._id} doc={doc} config={config} />
-          ))}
-        </ul>
+        <List items={taxonomyRows(config.docType, list)} columnHeads={TAXONOMY_COLUMNS} />
       )}
     </main>
   )

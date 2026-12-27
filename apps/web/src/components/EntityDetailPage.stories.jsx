@@ -22,10 +22,12 @@ import React from 'react'
  */
 import { MemoryRouter } from 'react-router-dom'
 import { EntityDetailPageDocsPage } from './EntityDetailPageDocs'
-import { Breadcrumb, PageHeader, Avatar } from '../design-system'
+import { Globe, Mail } from 'lucide-react'
+import { Breadcrumb, Chip, PageHeader, Avatar } from '../design-system'
 import Ledger from './Ledger'
 import ContentList from './ContentList'
-import { mockArticles, mockNodes } from './__fixtures__/mockContentCards'
+import { mockArticles, mockCaseStudies, mockNodes } from './__fixtures__/mockContentCards'
+import profileStyles from '../pages/PersonProfilePage.module.css'
 import pageStyles from '../pages/pages.module.css'
 import sectionStyles from './PageSections.module.css'
 
@@ -44,8 +46,8 @@ export default meta;
 
 // ─── Shared shell ─────────────────────────────────────────────────────────────
 
-/** @param {{ breadcrumbs: any[], colorHex?: string, heading: string, description?: any, media?: any, metadata?: any, sections: any[], italic?: boolean }} props */
-function EntityShell({ breadcrumbs, colorHex, heading, description, media, metadata, sections, italic }) {
+/** @param {{ breadcrumbs: any[], colorHex?: string, heading: string, description?: any, media?: any, metadata?: any, sections: any[], italic?: boolean, children?: any }} props */
+function EntityShell({ breadcrumbs, colorHex, heading, description, media, metadata, sections, italic, children }) {
   return (
     <main className={pageStyles.entityDetailPage}>
       <PageHeader
@@ -55,7 +57,9 @@ function EntityShell({ breadcrumbs, colorHex, heading, description, media, metad
         italic={italic}
         description={description}
         tint={colorHex ?? undefined}
-      />
+      >
+        {children}
+      </PageHeader>
 
       {metadata && (
         <Ledger {...metadata} />
@@ -78,23 +82,30 @@ export const PersonFolio = {
   name: 'Person Folio (/people/:slug)',
   render: () => (
     <EntityShell
-      breadcrumbs={[{ label: 'People', href: '/people' }]}
+      breadcrumbs={[{ label: 'Library', href: '/library' }, { label: 'People', href: '/people' }]}
       media={<Avatar name="Bex Walton" size="xl" />}
       heading="Bex Walton"
       description="Design engineer and content strategist. Builds systems that make the gap between design intent and implementation reality smaller."
       colorHex="var(--st-color-seafoam-300)"
       italic
       metadata={{
-        contentType: 'Person',
-        contentTypeHref: '/people',
-        categories: [{ _id: 'c1', name: 'Design Engineering', slug: 'design-engineering', colorHex: '#FF247D' }],
-        tags: [{ _id: 't1', name: 'Design Systems', slug: 'design-systems' }],
+        titles: ['Design Engineer', 'Content Architect'],
+        expertise: [
+          { _id: 'c1', name: 'Design Engineering', slug: 'design-engineering' },
+          { _id: 'c2', name: 'Design Systems', slug: 'design-systems' },
+        ],
       }}
       sections={[
+        { title: 'Case Studies', docType: 'caseStudy', items: mockCaseStudies },
         { title: 'Articles', docType: 'article', items: mockArticles },
         { title: 'Knowledge Nodes', docType: 'node', items: mockNodes },
       ]}
-    />
+    >
+      <ul className={profileStyles.socialLinks} aria-label="Social profiles">
+        <li><Chip variant="tag" size="sm" label="Website" icon={<Globe />} href="https://example.com" /></li>
+        <li><Chip variant="tag" size="sm" label="Email" icon={<Mail />} href="mailto:hello@example.com" /></li>
+      </ul>
+    </EntityShell>
   ),
 }
 
