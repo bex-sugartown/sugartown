@@ -9,6 +9,8 @@
 # (schema parity), CONTENTFUL_SPACE_ID and CONTENTFUL_ACCESS_TOKEN (build). With them a Dependabot
 # PR gets to green with no push from a person. Rotate each in both stores. Chromatic is skipped on
 # Dependabot PRs; the ship PR runs it.
+# #556: a workspace package must not share a name with an npm dependency. Dependabot takes it for
+# our own package and skips the npm one: `storybook` stayed behind its add-ons in #466 and #549.
 # Kill criterion: three monthly PRs in a row unmerged past the next ship → turn it off.
 version: 2
 updates:
