@@ -27,3 +27,6 @@
 
 # Dotenv and similar local-only files
 *.local
+
+# #300: npm lockfile beside a Function; pnpm-lock.yaml is the only lockfile (see functions/*/.npmrc)
+/functions/*/package-lock.json
