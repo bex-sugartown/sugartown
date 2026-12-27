@@ -3,12 +3,13 @@
  *
  * Force-directed canvas viz fed by stats.graph (build-time, SUG-67 pipeline).
  * Lazy-loads react-force-graph-2d for SSR safety (package touches `window`).
- * Canvas colours resolve from --st-graph-* CSS tokens at runtime; a
- * MutationObserver on data-theme triggers re-resolution on theme switch.
+ * Canvas colours resolve from --st-graph-* CSS tokens at runtime;
+ * useThemeChange re-resolves them on theme switch.
  */
 import { useEffect, useRef, useState, useCallback, useMemo } from 'react'
 import { Maximize2 } from 'lucide-react'
 import { IconButton } from '@sugartown/design-system'
+import { useThemeChange } from '../../lib/useThemeChange'
 import styles from './KnowledgeGraph.module.css'
 
 // Node visual radii by type
@@ -99,10 +100,8 @@ export default function KnowledgeGraph({
 
   useEffect(() => {
     readColors()
-    const obs = new MutationObserver(readColors)
-    obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
-    return () => obs.disconnect()
   }, [readColors])
+  useThemeChange(readColors)
 
   // Container dimensions for responsive canvas sizing
   useEffect(() => {

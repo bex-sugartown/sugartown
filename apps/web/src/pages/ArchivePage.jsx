@@ -52,7 +52,7 @@ import ContentList from '../components/ContentList'
 import { FilterBar, Button, Chip, SegmentedControl } from '../design-system'
 import ViewToggle from '../components/ViewToggle'
 import Pagination from '../components/Pagination'
-import { archivePageBySlugQuery, facetsRawQuery } from '../lib/queries'
+import { archivePageBySlugQuery, ARCHIVE_FACET_FIELDS } from '../lib/queries'
 import { buildFilterModel } from '../lib/filterModel'
 import { useFilterState } from '../lib/useFilterState'
 import { useSortState } from '../lib/useSortState'
@@ -77,28 +77,7 @@ const PAGE_SIZE = 12
 // No GROQ slice cap — all published items are fetched so client-side filtering
 // works across the full content set. Pagination controls the display slice.
 //
-// Stage 7: taxonomy fields (categories, tags, projects) added to all queries.
-// Stage 8 fix: authors added to TAXONOMY_PROJECTION so applyFilters can match
-// against item.authors[] — previously omitted, causing author filter to never match.
-// Stage 3's minimal projections have been upgraded — taxonomy chips now renders
-// classification chips on each archive card.
-
-const TAXONOMY_PROJECTION = `
-  "authors": authors[]->{_id, name, "slug": slug.current},
-  "categories": categories[]->{_id, name, "slug": slug.current, colorHex},
-  "tags": tags[]->{_id, name, "slug": slug.current},
-  "projects": projects[]->{_id, name, "slug": slug.current, colorHex},
-  "tools": tools[]->{_id, name, "slug": slug.current}
-`
-
-// Enum fields needed by applyFilters for client/status facets.
-// Must be projected on every ARCHIVE_QUERY so applyFilters can match against them.
-// (facetsRawQuery projects these for counts; ARCHIVE_QUERIES must project them for filtering.)
-// Note: tools moved to TAXONOMY_PROJECTION — now a reference array, not a string enum.
-const ENUM_PROJECTION = `
-  client,
-  status
-`
+// Every query spreads ARCHIVE_FACET_FIELDS, so the same items feed the cards and the filters.
 
 const ARCHIVE_QUERIES = {
   article: `
@@ -110,8 +89,7 @@ const ARCHIVE_QUERIES = {
       excerpt,
       publishedAt,
       _updatedAt,
-      ${TAXONOMY_PROJECTION},
-      ${ENUM_PROJECTION}
+      ${ARCHIVE_FACET_FIELDS}
     }
   `,
   node: `
@@ -125,8 +103,7 @@ const ARCHIVE_QUERIES = {
       conversationType,
       publishedAt,
       _updatedAt,
-      ${TAXONOMY_PROJECTION},
-      ${ENUM_PROJECTION}
+      ${ARCHIVE_FACET_FIELDS}
     }
   `,
   releaseNote: `
@@ -140,8 +117,7 @@ const ARCHIVE_QUERIES = {
       // Noon UTC so a date-only value renders as the same day in every timezone.
       "publishedAt": releasedAt + "T12:00:00Z",
       _updatedAt,
-      ${TAXONOMY_PROJECTION},
-      ${ENUM_PROJECTION}
+      ${ARCHIVE_FACET_FIELDS}
     }
   `,
   caseStudy: `
@@ -154,18 +130,9 @@ const ARCHIVE_QUERIES = {
       role,
       publishedAt,
       _updatedAt,
-      ${TAXONOMY_PROJECTION},
-      ${ENUM_PROJECTION}
+      ${ARCHIVE_FACET_FIELDS}
     }
   `,
-}
-
-// Map archivePage contentType value → routes.js docType for getCanonicalPath
-const CONTENT_TYPE_TO_DOC_TYPE = {
-  article: 'article',
-  node: 'node',
-  caseStudy: 'caseStudy',
-  releaseNote: 'releaseNote',
 }
 
 // ─── ArchiveListing — fetches, filters, paginates, and renders items ──────────
@@ -175,7 +142,6 @@ function ArchiveListing({ contentType, archiveDoc, archiveSlug }) {
   const isMultiType = contentTypes.length > 1
 
   const query = ARCHIVE_QUERIES[contentType]
-  const docType = CONTENT_TYPE_TO_DOC_TYPE[contentType]
 
   // Single-type fetch (existing archives — articles, nodes, case-studies)
   const { data: singleItems, loading: singleLoading } = useSanityList(!isMultiType ? (query || null) : null)
@@ -217,12 +183,6 @@ function ArchiveListing({ contentType, archiveDoc, archiveSlug }) {
 
   // Draft detection — uses primary contentType (contentTypes[0]) for single; article for multi
   const draftIds = useDraftIds(contentType)
-
-  // Fetch raw items for FilterModel (includes authors + relatedProjects for legacy merge)
-  const { data: rawItems, loading: rawLoading } = useSanityList(
-    contentTypes.length > 0 ? facetsRawQuery : null,
-    contentTypes.length > 0 ? { contentTypes } : {}
-  )
 
   // URL-driven filter + pagination state
   const {
@@ -317,7 +277,7 @@ function ArchiveListing({ contentType, archiveDoc, archiveSlug }) {
     ? 'Filter library'
     : { article: 'Filter articles', caseStudy: 'Filter case studies', releaseNote: 'Filter releases', node: 'Filter nodes' }[contentType] ?? 'Filters'
 
-  if (!isMultiType && (!query || !docType)) {
+  if (!isMultiType && !query) {
     if (import.meta.env.DEV) {
       console.warn(`[ArchivePage] Unknown contentType: "${contentType}" — no listing query defined`)
     }
@@ -325,10 +285,10 @@ function ArchiveListing({ contentType, archiveDoc, archiveSlug }) {
   }
 
   // #236: full-height placeholder keeps the footer below the fold until the items arrive
-  if (itemsLoading || rawLoading) return <div className={styles.loadingPage}>Loading…</div>
+  if (itemsLoading) return <div className={styles.loadingPage}>Loading…</div>
 
-  // Build FilterModel from archiveDoc config + raw content items
-  const filterModel = buildFilterModel(archiveDoc, rawItems ?? [])
+  // Build FilterModel from archiveDoc config + the unfiltered items
+  const filterModel = buildFilterModel(archiveDoc, allItems)
 
   // Apply active filters (client-side AND/OR logic)
   const filteredItems = applyFilters(allItems ?? [], activeFilters)
@@ -444,7 +404,7 @@ function ArchiveListing({ contentType, archiveDoc, archiveSlug }) {
             )}
             {selectedGraphNode?.type === 'item' && selectedItem && (
               <ContentCard
-                card={fromContentItem(selectedItem, { docType, showHeroImage: false, showExcerpt: false })}
+                card={fromContentItem(selectedItem, { showHeroImage: false, showExcerpt: false })}
                 density="compact"
               />
             )}
@@ -493,7 +453,7 @@ function ArchiveListing({ contentType, archiveDoc, archiveSlug }) {
             ) : layout === 'list' ? (
               <ContentList
                 items={pageItems}
-                docType={isMultiType ? undefined : docType}
+                docType={isMultiType ? undefined : contentType}
                 dateField={dateFieldFor(sort.key)}
                 columnHeads={{ tag: isMultiType ? 'Type' : contentType === 'releaseNote' ? 'Version' : 'Category', title: 'Title', date: getSortOption(sort.key).columnHead }}
               />
@@ -503,7 +463,7 @@ function ArchiveListing({ contentType, archiveDoc, archiveSlug }) {
                   <ContentCard
                     key={item._id}
                     card={fromContentItem(item, {
-                      docType: isMultiType ? CONTENT_TYPE_TO_DOC_TYPE[item._type] : docType,
+                      docType: item._type,
                       showExcerpt: archiveDoc?.cardOptions?.showExcerpt ?? true,
                       showHeroImage: archiveDoc?.cardOptions?.showHeroImage ?? true,
                       imageOverride: archiveDoc?.cardOptions?.imageOverride,

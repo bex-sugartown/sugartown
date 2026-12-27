@@ -104,7 +104,7 @@ const meta: Meta<typeof Ledger> = {
   ],
   parameters: { layout: 'padded' },
   argTypes: {
-    contentType: { control: 'select', options: ['Article', 'Node', 'Case Study', 'Release note'] },
+    contentType: { control: 'select', options: ['Article', 'Node', 'Case Study', 'Release Note'] },
     contentTypeHref: { control: 'text' },
     // Options synced with schemas/documents/node.ts and project.ts → status (SUG-47)
     status: { control: 'select', options: [
@@ -190,7 +190,7 @@ export const SingleChipRow: Story = {
 export const FieldsOnly: Story = {
   args: {
     authors: [PERSON_BEX],
-    contentType: 'Release note',
+    contentType: 'Release Note',
     contentTypeHref: '/releases',
     version: '0.36.0',
     publishedAt: '2026-12-24',

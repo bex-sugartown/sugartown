@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
-import { pageBySlugQuery } from '../../lib/queries'
+import { platformHeroQuery } from '../../lib/queries'
 import { useSanityDoc } from '../../lib/useSanityDoc'
 import { extractLeadHero } from '../../lib/heroUtils'
 import PlatformSidebar from './PlatformSidebar'
@@ -25,7 +25,7 @@ function useHashScroll() {
 export default function PlatformLayout() {
   useHashScroll()
   const [heroSlot, setHeroSlot] = useState(null)
-  const { data: platformPage, loading: platformLoading } = useSanityDoc(pageBySlugQuery, { slug: 'platform' })
+  const { data: platformPage, loading: platformLoading } = useSanityDoc(platformHeroQuery)
   const { leadHero: platformHeroSection } = extractLeadHero(platformPage?.sections)
 
   // #327: subpages render a fallback hero until the /platform hero arrives, and the real

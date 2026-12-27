@@ -127,9 +127,9 @@ const CARD_BUILDER_SECTION = {
         },
       ],
       tags: [
-        { title: 'Design Systems', slug: { current: 'design-systems' } },
-        { title: 'Design Tokens', slug: { current: 'design-tokens' } },
-        { title: 'process insight', slug: { current: 'process-insight' } },
+        { title: 'Design Systems', slug: 'design-systems' },
+        { title: 'Design Tokens', slug: 'design-tokens' },
+        { title: 'process insight', slug: 'process-insight' },
       ],
     },
     {
@@ -147,10 +147,10 @@ const CARD_BUILDER_SECTION = {
           linkLabel: 'Anthropic Documentation',
         },
       ],
-      tags: [{ title: 'Post Mortem', slug: { current: 'post-mortem' } }],
+      tags: [{ title: 'Post Mortem', slug: 'post-mortem' }],
       tools: [
-        { title: 'Claude Code', slug: { current: 'claude-code' } },
-        { title: 'Sanity', slug: { current: 'sanity' } },
+        { title: 'Claude Code', slug: 'claude-code' },
+        { title: 'Sanity', slug: 'sanity' },
       ],
     },
   ],

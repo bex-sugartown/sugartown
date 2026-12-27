@@ -4,7 +4,7 @@
  * Stable FilterModel builder for archive filter sidebars.
  *
  * Design contract:
- * - Receives an archivePage doc (with filterConfig) + raw content items (from facetsRawQuery)
+ * - Receives an archivePage doc (with filterConfig) + content items carrying ARCHIVE_FACET_FIELDS (queries.js)
  * - Derives available facet option values and counts from content usage
  * - Returns a stable FilterModel JSON object
  *
@@ -52,6 +52,8 @@
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
+import { TYPE_LABELS } from './contentTypes.js'
+
 // ─── Facet type map ───────────────────────────────────────────────────────────
 // Identifies which facets are reference-based (Sanity doc refs) vs enum-based
 // (string arrays directly on content documents).
@@ -80,13 +82,6 @@ const DEFAULT_FACET_LABELS = {
   client:      'Client',
 }
 
-const CONTENT_TYPE_DISPLAY_NAMES = {
-  article:   'Article',
-  node:      'Node',
-  caseStudy: 'Case Study',
-  releaseNote: 'Release Note',
-}
-
 // ─── Facet extractors ─────────────────────────────────────────────────────────
 // Each extractor takes a content item and returns an array of objects suitable
 // for normalization into FilterModelOption entries.
@@ -97,13 +92,11 @@ const CONTENT_TYPE_DISPLAY_NAMES = {
  * Returns the raw values for a given facet from a content item.
  *
  * For reference facets: returns expanded taxonomy reference objects
- *   (each has _id, name/title, slug, colorHex? from facetsRawQuery).
+ *   (each has _id, name/title, slug, colorHex? from ARCHIVE_FACET_FIELDS).
  * For enum facets (tools, status): returns synthetic objects shaped like
  *   {_id: value, name: value} so they pass through normalizeTaxonomyItem unchanged.
  *
- * Merges canonical `projects` + legacy `relatedProjects` for project facet.
- *
- * @param {object} item    - content item from facetsRawQuery
+ * @param {object} item    - content item from ARCHIVE_FACET_FIELDS
  * @param {string} facetId - facet dimension identifier
  * @returns {Array}
  */
@@ -118,23 +111,11 @@ function extractFacetItems(item, facetId) {
     case 'tag':
       return item.tags ?? []
 
-    case 'project': {
-      // Merge canonical `projects` + legacy `relatedProjects` — deduplicate by _id
-      const canonical = item.projects ?? []
-      const legacy = item.relatedProjects ?? []
-      const seen = new Set(canonical.map((p) => p._id))
-      const merged = [...canonical]
-      for (const p of legacy) {
-        if (!seen.has(p._id)) {
-          seen.add(p._id)
-          merged.push(p)
-        }
-      }
-      return merged
-    }
+    case 'project':
+      return item.projects ?? []
 
     case 'tools':
-      // tools[] is now a reference array — dereferenced by facetsRawQuery
+      // tools[] is now a reference array — dereferenced by ARCHIVE_FACET_FIELDS
       return item.tools ?? []
 
     case 'status': {
@@ -151,8 +132,8 @@ function extractFacetItems(item, facetId) {
 
     case 'contentType': {
       // _type field — only emit for known content types; unknown types are silently ignored
-      if (!item._type || !CONTENT_TYPE_DISPLAY_NAMES[item._type]) return []
-      return [{ _id: item._type, name: CONTENT_TYPE_DISPLAY_NAMES[item._type] }]
+      if (!item._type || !TYPE_LABELS[item._type]) return []
+      return [{ _id: item._type, name: TYPE_LABELS[item._type] }]
     }
 
     default:
@@ -221,7 +202,7 @@ function normalizeTaxonomyItem(raw, facetId) {
  * Takes:
  * - archivePage: result of archivePageWithFilterConfigQuery
  *                (has filterConfig.facets[], contentTypes, etc.)
- * - contentItems: result of facetsRawQuery — all content items for this archive
+ * - contentItems: all content items for this archive, with ARCHIVE_FACET_FIELDS
  * - options: optional behaviour flags
  *   - groupByParent {boolean} (default false) — for category facet, attach parent
  *     metadata to each option. The UI epic can use this to render grouped lists.

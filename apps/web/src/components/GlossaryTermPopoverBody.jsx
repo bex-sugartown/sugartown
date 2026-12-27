@@ -5,15 +5,11 @@
  * (GlossaryTermChip), so the markup has one source (#386).
  */
 import { Link } from 'react-router-dom'
+import { toPlainText } from '../lib/plainText'
 import styles from '../pages/GlossaryPage.module.css'
 
-/** Flatten a Portable Text preview (definition[0..0]) to plain text. */
-function previewText(preview) {
-  return preview ? preview.map((b) => b.children?.map((s) => s.text).join('')).join(' ') : null
-}
-
 export default function GlossaryTermPopoverBody({ term, abbreviation, preview, href }) {
-  const text = previewText(preview)
+  const text = toPlainText(preview)
   return (
     <>
       <span className={styles.popoverTerm}>

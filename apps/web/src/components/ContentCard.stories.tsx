@@ -86,7 +86,7 @@ const CASE_STUDY_ITEM = {
   slug: 'enterprise-content-migration',
   excerpt: 'Migrating a global retailer from monolithic CMS to headless architecture.',
   publishedAt: '2023-08-10',
-  heroImageUrl: 'https://cdn.sanity.io/images/poalmzla/production/d25c51b4126def2a72be61213f4fe69a909151fd-6000x4500.jpg?w=800&h=450&fit=crop',
+  cardImageUrl: 'https://cdn.sanity.io/images/poalmzla/production/d25c51b4126def2a72be61213f4fe69a909151fd-6000x4500.jpg?w=800&h=450&fit=crop',
   categories: [
     { _id: 'cat-003', name: 'Design Systems', slug: 'design-systems', colorHex: '#2BD4AA' },
   ],
@@ -111,8 +111,8 @@ const BUILDER_ITEM = {
   body: bodyWithCitation,
   image: IMAGE,
   overlay: { type: 'duotone-featured' },
-  tools: [{ title: 'Sanity', slug: { current: 'sanity' } }],
-  tags: [{ title: 'Design Tokens', slug: { current: 'design-tokens' } }],
+  tools: [{ title: 'Sanity', slug: 'sanity' }],
+  tags: [{ title: 'Design Tokens', slug: 'design-tokens' }],
   citations: [
     { index: 1, text: 'Source:', link: { type: 'external', externalUrl: 'https://docs.anthropic.com' }, linkLabel: 'Anthropic Documentation' },
   ],

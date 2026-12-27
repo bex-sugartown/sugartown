@@ -12,23 +12,10 @@ import { useMemo } from 'react'
 import { SectionLabel, Grid, StatTile } from '../design-system'
 import { useStats } from '../lib/stats'
 import { preprocessPortableText, hasStatsTokens } from '../lib/portableTextStatsVars'
+import { toPlainText } from '../lib/plainText'
 import { fromBuilderItem } from '../lib/cardModel'
 import ContentCard from './ContentCard'
 import styles from './CardBuilderSection.module.css'
-
-/**
- * Extract plain text from a PortableText block array (first paragraph only).
- * Used to populate the StatTile body prop in tile layout.
- */
-function ptToText(blocks) {
-  if (!blocks) return undefined
-  const text = blocks
-    .filter((b) => b._type === 'block')
-    .map((b) => b.children?.map((c) => c.text ?? '').join('') ?? '')
-    .join(' ')
-    .trim()
-  return text || undefined
-}
 
 /**
  * Compute grid column count from card count.
@@ -69,7 +56,7 @@ export default function CardBuilderSection({ section }) {
               key={card._key || index}
               label={card.eyebrow || undefined}
               value={card.title}
-              body={ptToText(card.body)}
+              body={toPlainText(card.body) || undefined}
               labelColor="brand"
             />
           ))}

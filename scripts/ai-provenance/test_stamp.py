@@ -2,6 +2,9 @@
 """Tests for stamp.py, including the check that fails when MediaLabel.module.css drifts from label-spec.json."""
 import os, re, sys, tempfile, unittest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+OPENED = set()  # every file opened from here on, read by tearDownModule
+sys.addaudithook(lambda event, args: OPENED.add(os.path.realpath(args[0])) if event == "open" and isinstance(args[0], str) else None)
+
 import stamp
 from PIL import Image
 
@@ -9,7 +12,23 @@ CSS = os.path.join(stamp.ROOT, "packages", "design-system", "src", "components",
 # ST-183: the AI wording and the tool names live in the web app, not the design system.
 WEB_LABEL = os.path.join(stamp.ROOT, "apps", "web", "src", "lib", "provenance.js")
 CHIP_CSS = os.path.join(stamp.ROOT, "packages", "design-system", "src", "components", "Chip", "Chip.module.css")
+TOOL_LIST = os.path.join(stamp.ROOT, "apps", "studio", "schemas", "objects", "aiToolList.ts")  # ST-204: shared with AiGeneratedInput
 TOKENS = os.path.join(stamp.STYLES, "tokens.css")
+HOOK = os.path.join(stamp.ROOT, ".husky", "pre-commit")
+
+
+def tearDownModule():
+    """#535: the hook watched a renamed folder, so a label change ran nothing. Every repo file these
+    tests opened must match the hook's pattern. Runs last, so it needs no list of files."""
+    pattern = re.search(r'grep -qE "([^"]+)"; then\n\s*pnpm validate:ai-provenance', open(HOOK).read())
+    if not pattern:
+        raise AssertionError(".husky/pre-commit no longer runs validate:ai-provenance")
+    read = {os.path.relpath(p, stamp.ROOT) for p in OPENED if p.startswith(stamp.ROOT + os.sep)}
+    if os.path.relpath(CSS, stamp.ROOT) not in read and len(sys.argv) == 1:
+        raise AssertionError("no file reads were recorded, so this check proves nothing")
+    missed = sorted(f for f in read if not re.search(pattern.group(1), f))
+    if missed:
+        raise AssertionError(f"staging these files does not run this check, add them to .husky/pre-commit: {missed}")
 
 
 class SpecMatchesCss(unittest.TestCase):
@@ -58,7 +77,7 @@ class ToolList(unittest.TestCase):
         spec = stamp.load_spec()
         with open(WEB_LABEL) as f:
             tsx = f.read()
-        studio = open(os.path.join(stamp.ROOT, "apps", "studio", "schemas", "objects", "aiToolList.ts")).read()  # ST-204: shared with AiGeneratedInput
+        studio = open(TOOL_LIST).read()
         for value, name in spec["tools"].items():
             key = f"'{value}'" if "-" in value else value
             self.assertIn(f"{key}: '{name}'", tsx, f"{value} missing from apps/web/src/lib/provenance.js")

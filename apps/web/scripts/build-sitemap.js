@@ -24,6 +24,8 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs'
 import { resolve, dirname } from 'path'
 import { fileURLToPath } from 'url'
 import { MIN_INDEXABLE_ITEMS } from '../src/lib/indexability.js'
+import { getCanonicalPath } from '../src/lib/routes.js'
+import { SITEMAP_TYPES } from '../src/lib/contentTypes.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
@@ -70,33 +72,6 @@ const client = createClient({
   ...(token ? { token } : {}),
 })
 
-// ─── URL construction (mirrors routes.js logic) ─────────────────────────────
-
-const TYPE_NAMESPACES = {
-  article: 'articles',
-  caseStudy: 'case-studies',
-  releaseNote: 'releases',
-  node: 'nodes',
-}
-
-const TAXONOMY_NAMESPACES = {
-  tag: 'tags',
-  category: 'categories',
-  project: 'projects',
-  person: 'people',
-  tool: 'tools',
-}
-
-function getCanonicalPath(docType, slug) {
-  if (!slug) return null
-  if (docType === 'page' || docType === 'archivePage') return slug === 'home' ? '/' : `/${slug}`
-  const contentPrefix = TYPE_NAMESPACES[docType]
-  if (contentPrefix) return `/${contentPrefix}/${slug}`
-  const taxonomyPrefix = TAXONOMY_NAMESPACES[docType]
-  if (taxonomyPrefix) return `/${taxonomyPrefix}/${slug}`
-  return `/${slug}`
-}
-
 // ─── Priority & changefreq heuristics ────────────────────────────────────────
 
 const PRIORITY_MAP = {
@@ -105,6 +80,7 @@ const PRIORITY_MAP = {
   caseStudy: { priority: '0.7', changefreq: 'monthly' },
   releaseNote: { priority: '0.5', changefreq: 'yearly' },
   node: { priority: '0.6', changefreq: 'weekly' },
+  glossaryTerm: { priority: '0.5', changefreq: 'monthly' },
   archivePage: { priority: '0.6', changefreq: 'weekly' },
   category: { priority: '0.4', changefreq: 'monthly' },
   tag: { priority: '0.4', changefreq: 'monthly' },
@@ -124,10 +100,7 @@ const STATIC_ROUTES = [
 
 const sitemapQuery = `
   *[
-    _type in [
-      "page", "article", "caseStudy", "releaseNote", "node", "archivePage",
-      "category", "tag", "project", "person", "tool"
-    ]
+    _type in ${JSON.stringify(SITEMAP_TYPES)}
     && defined(slug.current)
   ] {
     _type,
@@ -270,7 +243,7 @@ async function main() {
       }
       path = doc.canonicalUrl
     } else {
-      path = getCanonicalPath(doc._type, doc.slug)
+      path = doc._type === 'page' && doc.slug === 'home' ? '/' : getCanonicalPath({ docType: doc._type, slug: doc.slug })
     }
 
     if (!path || seen.has(path)) continue

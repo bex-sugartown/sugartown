@@ -13,19 +13,13 @@ import { useSanityList } from '../lib/useSanityDoc'
 import { Breadcrumb, PageHeader, Chip, SectionLabel } from '../design-system'
 import AlphaFilter from '../components/AlphaFilter'
 import SeoHead from '../components/SeoHead'
+import { toPlainText } from '../lib/plainText'
 import styles from './GlossaryPage.module.css'
 
 // A category with no colour gets a neutral dot, so every category chip has one (ST-424).
 const NO_CATEGORY_COLOR = 'var(--st-color-text-muted)'
 
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')
-
-function plainText(blocks) {
-  if (!blocks?.length) return ''
-  return blocks
-    .map((b) => b.children?.map((s) => s.text).join('') ?? '')
-    .join(' ')
-}
 
 export default function GlossaryArchivePage() {
   const { data: terms, loading } = useSanityList(allGlossaryTermsQuery)
@@ -81,7 +75,7 @@ export default function GlossaryArchivePage() {
     hasDefinedTerm: terms.map((t) => ({
       '@type': 'DefinedTerm',
       name: t.term,
-      description: plainText(t.definition),
+      description: toPlainText(t.definition),
       url: `https://sugartown.io/glossary/${t.slug}`,
     })),
   }

@@ -14,16 +14,12 @@
  * Pass doc=null for pages without a Sanity document (e.g. archive pages).
  */
 import { getCanonicalPath, GLOSSARY_ROUTES } from './routes.js' // .js: scripts/prerender-content.mjs imports this file in plain Node
+import { toPlainText } from './plainText.js'
 
 // ─── helpers ──────────────────────────────────────────────────────────────────
 
 function siteBase(siteSettings) {
   return (siteSettings?.siteUrl || 'https://sugartown.io').replace(/\/$/, '')
-}
-
-function resolveSlug(slug) {
-  if (!slug) return null
-  return typeof slug === 'string' ? slug : (slug.current ?? null)
 }
 
 // ─── site-level schemas ───────────────────────────────────────────────────────
@@ -53,7 +49,7 @@ function buildWebSite(siteSettings, base) {
 // ─── page-level schemas ───────────────────────────────────────────────────────
 
 function buildAuthorRef(person, base) {
-  const slug = resolveSlug(person.slug)
+  const { slug } = person
   const path = slug ? getCanonicalPath({ docType: 'person', slug }) : null
   return {
     '@type': 'Person',
@@ -63,7 +59,7 @@ function buildAuthorRef(person, base) {
 }
 
 function buildArticle(doc, base, imageUrl) {
-  const slug = resolveSlug(doc.slug)
+  const { slug } = doc
   const path = slug ? getCanonicalPath({ docType: doc._type, slug }) : null
   const authors = (doc.authors || []).map(a => buildAuthorRef(a, base))
   return {
@@ -94,7 +90,7 @@ export function personAlternateNames(doc) {
 }
 
 function buildPerson(doc, base) {
-  const slug = resolveSlug(doc.slug)
+  const { slug } = doc
   const path = slug ? getCanonicalPath({ docType: 'person', slug }) : null
   // #258: sameAs holds profile URLs only. A mailto: or a bare address is not a profile, and Sanity
   // values can carry stray whitespace.
@@ -123,7 +119,7 @@ function buildPerson(doc, base) {
 const PROFILE_PAGE_SLUGS = new Set(['about'])
 
 function buildCreativeWork(doc, base, imageUrl) {
-  const slug = resolveSlug(doc.slug)
+  const { slug } = doc
   const path = slug ? getCanonicalPath({ docType: doc._type, slug }) : null
   const authors = (doc.authors || []).map(a => buildAuthorRef(a, base))
   return {
@@ -144,7 +140,7 @@ function buildCreativeWork(doc, base, imageUrl) {
 // project: same type as caseStudy. schema.org's Project type is pending and Google reads
 // CreativeWork, so the page is a CreativeWork named for the project (#83).
 function buildProject(doc, base) {
-  const slug = resolveSlug(doc.slug)
+  const { slug } = doc
   const path = slug ? getCanonicalPath({ docType: 'project', slug }) : null
   return {
     '@type': 'CreativeWork',
@@ -162,7 +158,7 @@ function buildProject(doc, base) {
 // tool is its `about` (#83). `description` is public reader copy, not an editor note: the
 // Studio field says so, and the 3 tools that carried "Tag when…" guidance were cleaned (#211).
 function buildTool(doc, base) {
-  const slug = resolveSlug(doc.slug)
+  const { slug } = doc
   const path = slug ? getCanonicalPath({ docType: 'tool', slug }) : null
   const logoUrl = doc.logo?.asset?.url
   return {
@@ -181,17 +177,8 @@ function buildTool(doc, base) {
   }
 }
 
-function extractPlainText(blocks) {
-  if (!Array.isArray(blocks)) return ''
-  return blocks
-    .filter(b => b._type === 'block')
-    .map(b => (b.children || []).map(c => c.text || '').join(''))
-    .join(' ')
-    .trim()
-}
-
 function buildFaqPage(faqItems, doc, base) {
-  const slug = resolveSlug(doc.slug)
+  const { slug } = doc
   const path = slug ? getCanonicalPath({ docType: doc._type, slug }) : null
   return {
     '@type': 'FAQPage',
@@ -201,14 +188,14 @@ function buildFaqPage(faqItems, doc, base) {
       name: item.title,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: extractPlainText(item.content),
+        text: toPlainText(item.content),
       },
     })),
   }
 }
 
 function buildPage(doc, base) {
-  const slug = resolveSlug(doc.slug)
+  const { slug } = doc
   const path = slug ? getCanonicalPath({ docType: 'page', slug }) : null
   const isProfile = slug && PROFILE_PAGE_SLUGS.has(slug)
   return {
@@ -222,11 +209,6 @@ function buildPage(doc, base) {
 
 // ─── glossary term (was inline in GlossaryTermPage; shared with the prerender, #82) ───
 
-function blocksToText(blocks) {
-  if (!blocks?.length) return ''
-  return blocks.map((b) => b.children?.map((c) => c.text).join('') ?? '').join(' ')
-}
-
 /** DefinedTerm JSON-LD for a glossaryTerm doc ({ term, slug, definition }). */
 export function generateDefinedTermJsonLd(term, siteSettings) {
   const base = siteBase(siteSettings)
@@ -234,7 +216,7 @@ export function generateDefinedTermJsonLd(term, siteSettings) {
     '@context': 'https://schema.org',
     '@type': 'DefinedTerm',
     name: term.term,
-    description: blocksToText(term.definition),
+    description: toPlainText(term.definition),
     url: `${base}${getCanonicalPath({ docType: 'glossaryTerm', slug: term.slug })}`,
     inDefinedTermSet: {
       '@type': 'DefinedTermSet',
@@ -254,8 +236,6 @@ export function generateDefinedTermJsonLd(term, siteSettings) {
  * Pass doc=null for pages without a specific content document.
  * `imageUrl` (optional): the page's share image URL, added as `image` on Article and CreativeWork (#258).
  */
-const TLDR_TYPES = new Set(['article', 'node', 'caseStudy', 'page'])
-
 export function generateJsonLd(doc, siteSettings, { imageUrl = null } = {}) {
   const base = siteBase(siteSettings)
   /** @type {any[]} */
@@ -297,8 +277,8 @@ export function generateJsonLd(doc, siteSettings, { imageUrl = null } = {}) {
         break
     }
     // ST-292: the on-page TL;DR is the abstract; `description` stays on excerpt.
-    if (pageSchema && TLDR_TYPES.has(doc._type) && Array.isArray(doc.tldr)) {
-      const abstract = blocksToText(doc.tldr)
+    if (pageSchema && doc.tldr) {
+      const abstract = toPlainText(doc.tldr)
       if (abstract) pageSchema.abstract = abstract
     }
     if (pageSchema) graph.push(pageSchema)

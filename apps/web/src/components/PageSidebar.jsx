@@ -17,18 +17,13 @@
  */
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { getCanonicalPath, AI_ETHICS_PATH } from '../lib/routes'
+import { getCanonicalPath, AI_ETHICS_PATH, TYPE_LABELS } from '../lib/routes'
+import { toPlainText, headingSlug } from '../lib/plainText'
 import { Sidebar } from '@sugartown/design-system'
 import SidebarNav from '../design-system/components/sidebar-nav/SidebarNav'
 import Drawer from './Drawer'
 import ContentsStrip from './ContentsStrip'
 import styles from './PageSidebar.module.css'
-
-/** Plain text from a PortableText block. */
-function ptBlockText(block) {
-  if (!block?.children) return ''
-  return block.children.map((c) => c.text ?? '').join('')
-}
 
 /**
  * Extract TOC entries:
@@ -49,13 +44,13 @@ function extractToc(sections, content) {
       if (Array.isArray(s.content)) {
         for (const block of s.content) {
           if (block._type === 'block' && (block.style === 'h2' || block.style === 'h3')) {
-            const text = ptBlockText(block)
+            const text = toPlainText([block])
             if (text && block._key) {
               entries.push({
                 key: block._key,
                 text,
                 level: block.style === 'h2' ? 2 : 3,
-                anchor: text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''),
+                anchor: headingSlug(text),
               })
             }
           }
@@ -67,13 +62,13 @@ function extractToc(sections, content) {
   if (Array.isArray(content)) {
     for (const block of content) {
       if (block._type === 'block' && (block.style === 'h2' || block.style === 'h3')) {
-        const text = ptBlockText(block)
+        const text = toPlainText([block])
         if (text && block._key) {
           entries.push({
             key: block._key,
             text,
             level: block.style === 'h2' ? 2 : 3,
-            anchor: text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''),
+            anchor: headingSlug(text),
           })
         }
       }
@@ -82,8 +77,6 @@ function extractToc(sections, content) {
 
   return entries
 }
-
-const TYPE_LABELS = { node: 'Node', article: 'Article', releaseNote: 'Release note', caseStudy: 'Case Study' }
 
 const AI_TOOL_NAMES = ['claude', 'chatgpt', 'gemini', 'copilot', 'midjourney', 'dall-e', 'stable diffusion']
 function isAiTool(tool) {
