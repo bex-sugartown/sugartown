@@ -9,7 +9,26 @@ CSS = os.path.join(stamp.ROOT, "packages", "design-system", "src", "components",
 # ST-183: the AI wording and the tool names live in the web app, not the design system.
 WEB_LABEL = os.path.join(stamp.ROOT, "apps", "web", "src", "lib", "provenance.js")
 CHIP_CSS = os.path.join(stamp.ROOT, "packages", "design-system", "src", "components", "Chip", "Chip.module.css")
+TOOL_LIST = os.path.join(stamp.ROOT, "apps", "studio", "schemas", "objects", "aiToolList.ts")  # ST-204: shared with AiGeneratedInput
+SPEC = os.path.join(stamp.HERE, "label-spec.json")
 TOKENS = os.path.join(stamp.STYLES, "tokens.css")
+THEME = os.path.join(stamp.STYLES, "theme.pink-moon.css")
+HOOK = os.path.join(stamp.ROOT, ".husky", "pre-commit")
+# Every repo file the drift checks read. Add a file here when a test starts reading it.
+WATCHED = (CSS, WEB_LABEL, CHIP_CSS, TOOL_LIST, SPEC, TOKENS, THEME, HOOK)
+
+
+class HookWatchesEveryFile(unittest.TestCase):
+    """#535: the hook watched a folder that had been renamed, so a label change ran nothing."""
+
+    def test_hook_pattern_matches_each_file(self):
+        hook = open(HOOK).read()
+        pattern = re.search(r'grep -qE "([^"]+)"; then\n\s*pnpm validate:ai-provenance', hook)
+        self.assertIsNotNone(pattern, "the hook no longer runs validate:ai-provenance")
+        for path in WATCHED:
+            rel = os.path.relpath(path, stamp.ROOT)
+            self.assertTrue(os.path.exists(path), f"{rel} does not exist")
+            self.assertRegex(rel, pattern.group(1), f"staging {rel} does not run this check")
 
 
 class SpecMatchesCss(unittest.TestCase):
@@ -58,7 +77,7 @@ class ToolList(unittest.TestCase):
         spec = stamp.load_spec()
         with open(WEB_LABEL) as f:
             tsx = f.read()
-        studio = open(os.path.join(stamp.ROOT, "apps", "studio", "schemas", "objects", "aiToolList.ts")).read()  # ST-204: shared with AiGeneratedInput
+        studio = open(TOOL_LIST).read()
         for value, name in spec["tools"].items():
             key = f"'{value}'" if "-" in value else value
             self.assertIn(f"{key}: '{name}'", tsx, f"{value} missing from apps/web/src/lib/provenance.js")

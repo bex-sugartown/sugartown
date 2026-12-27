@@ -373,5 +373,10 @@ jobs:
       - name: Install Pillow
         run: python3 -m pip install pillow==11.1.0
 
+      # The AI label's look and wording against the mark stamped into images (#535). The hook runs it
+      # too, but only on a machine that has the hook and Pillow.
+      - name: AI label matches the stamped mark
+        run: python3 -W ignore scripts/ai-provenance/test_stamp.py
+
       - name: Studio Function tests
         run: pnpm test:studio-functions
