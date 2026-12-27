@@ -51,6 +51,7 @@ import { summariseReview } from '../apps/web/scripts/stats/code-health.js'
 import { judgeCeiling } from './check-audit-ceiling.js'
 import { judgeBundle } from './check-bundle-budget.js'
 import { runKnip, flattenKnip } from './check-knip.js'
+import { staleStamp } from '../apps/studio/functions/stamp-ai-image/stamp-record.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const ROOT = resolve(__dirname, '..')
@@ -696,6 +697,8 @@ function contentProbes() {
 function imageProbes() {
   const rules = () => requireCjs(resolve(ROOT, 'apps/web/scripts/lib/image-rules.cjs'))
   const stamps = [{ _key: 's1', width: 480, file: { asset: { _ref: 'file-x' } } }]
+  // The one copy was made from image-x with ChatGPT (#302).
+  const isStale = (img) => staleStamp(img, { 'file-x': ['image-x|chatgpt|'] }) !== null
   const flagged = {
     _key: 'i1', _type: 'richImage', asset: { asset: { _ref: 'image-x' } },
     alt: 'AI-generated illustration of a robot at a desk.', caption: 'The robot, made with ChatGPT.',
@@ -710,7 +713,7 @@ function imageProbes() {
     gate,
     why,
     run: () => ruleProbe({
-      judge: (d) => rules().judgeImages(d, rules().loadImageConfig(), opts),
+      judge: (d) => rules().judgeImages(d, rules().loadImageConfig(), { isStale, ...opts }),
       clean, broken, fires, success,
     }),
   })
@@ -727,6 +730,9 @@ function imageProbes() {
     probe('validate:content M (alt over limit)', 'alt text one character over the schema .max() must be reported (warning-level, exits 0)',
       [doc([{ ...plain, alt: 'x'.repeat(rules().loadImageConfig().limits.galleryImage.alt + 1) }, flagged])],
       has('alt-too-long'), 'reported the over-long alt'),
+    probe('validate:content M (stamped copies out of date)', 'a flagged image whose tool changed after stamping must be reported (warning-level, exits 0)',
+      [doc([{ ...flagged, aiTool: 'claude', caption: 'The robot, made with Claude.' }, plain])],
+      has('stamps-stale'), 'reported the out-of-date copies'),
     probe('validate:content M (--doc: caption copies alt)', 'under --doc, a caption that copies the alt text must be an error (exit 1)',
       [doc([{ ...plain, caption: 'A desk lamp' }, flagged])],
       (r) => r.errors > 0 && has('caption-copies-alt', 'error')(r), 'reported the copied caption as an error', { strict: true }),

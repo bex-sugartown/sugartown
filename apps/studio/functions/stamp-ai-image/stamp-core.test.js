@@ -14,6 +14,7 @@ import {evaluate, parse} from 'groq-js'
 import {loadAssets} from './assets.js'
 import {buildXmp, labelText, markGeometry, renderRendition, renditionWidths} from './stamp-core.js'
 import {fetchWithRetry, findPendingImages, finishedAt, run} from './index.js'
+import {staleStamp, stampKey} from './stamp-record.js'
 import {buildResolvedSpec, OUT, serialise} from '../../../../scripts/ai-provenance/build-resolved-spec.mjs'
 import {STAMP_FILTER} from '../../sanity.blueprint.ts'
 
@@ -94,14 +95,17 @@ test('rendered copy passes stamp.py --verify and keeps its size', () => {
 const REQ = '2026-12-01T10:00:00Z'
 const img = (extra = {}) => ({_type: 'image', asset: {_ref: 'image-abc-1670x942-webp'}, aiGenerated: true, aiTool: 'chatgpt', ...extra})
 
-function stubClient(doc) {
+/** `patches` holds the document writes; `records` holds each file asset's stampedFrom (#302). */
+function stubClient(doc, records = {}) {
   const patches = []
   return {
     patches,
+    records,
     getDocument: async () => structuredClone(doc),
-    fetch: async () => ({_id: 'image-abc-1670x942-webp', originalFilename: 'hero.webp', w: 1670}),
+    fetch: async (_q, {id} = {}) => id?.startsWith('file-') ? records[id] ?? null : ({_id: 'image-abc-1670x942-webp', originalFilename: 'hero.webp', w: 1670}),
     assets: {upload: async (_t, _b, {filename}) => ({_id: `file-${filename}`})},
     patch(id) {
+      if (id.startsWith('file-')) return {set: (o) => ({commit: async () => Object.assign(records, {[id]: o.stampedFrom})})}
       const p = {id, set: {}, unset: []}
       patches.push(p)
       const api = {set: (o) => (Object.assign(p.set, o), api), unset: (a) => (p.unset.push(...a), api), commit: async () => p}
@@ -223,4 +227,43 @@ test('a 5xx download is retried once; a 4xx is not', async () => {
   const missing = async () => (calls++, {ok: false, status: 404})
   assert.equal((await fetchWithRetry(missing, 'u', 0)).status, 404)
   assert.equal(calls, 1)
+})
+
+// ---------------------------------------------------------------------------------------------
+// #302: the record of what each copy was made from.
+
+const PIC = 'image-abc-1670x942-webp'
+const withCopies = (extra = {}) => img({provenanceFiles: [{file: {asset: {_ref: 'file-1'}}}, {file: {asset: {_ref: 'file-2'}}}], ...extra})
+const both = (...from) => ({'file-1': from, 'file-2': from})
+
+test('every uploaded copy records its picture, tool and version; an existing record is kept, not repeated', async () => {
+  const doc = {_id: 'drafts.x', sections: [{_key: 's1', backgroundImage: img({stampRequestedAt: REQ, aiToolVersion: 'v6'})}]}
+  const key = `${PIC}|chatgpt|v6`
+  const client = stubClient(doc, {'file-hero-480.jpg': ['image-other|chatgpt|'], 'file-hero-960.jpg': [key]})
+  await run({client, imageUrlBuilder: urlBuilder, fetchImpl: fetchPng, documentId: 'drafts.x'})
+  assert.deepEqual(client.records, {
+    'file-hero-480.jpg': ['image-other|chatgpt|', key], 'file-hero-960.jpg': [key], 'file-hero-1670.jpg': [key],
+  })
+})
+
+test('copies are current when every record includes the image as it is now', () => {
+  assert.equal(staleStamp(withCopies(), both('image-other|claude|', `${PIC}|chatgpt|`)), null)
+  const inline = withCopies({asset: {asset: {_ref: PIC}}})
+  assert.equal(staleStamp(inline, both(stampKey(inline))), null)
+})
+
+test('a changed tool, picture or version is reported with what it was', () => {
+  const s = (image, from) => staleStamp(image, both(from))
+  assert.deepEqual(s(withCopies(), `${PIC}||`), {unknown: false, picture: false, tool: true, version: false, was: {tool: '', version: ''}})
+  assert.deepEqual(s(withCopies(), 'image-old|chatgpt|'), {unknown: false, picture: true, tool: false, version: false, was: {tool: 'chatgpt', version: ''}})
+  assert.deepEqual(s(withCopies({aiToolVersion: 'v7'}), `${PIC}|chatgpt|a|b`), {unknown: false, picture: false, tool: false, version: true, was: {tool: 'chatgpt', version: 'a|b'}})
+})
+
+test('one stale or unrecorded copy is enough; nothing to judge is not stale', () => {
+  const ok = `${PIC}|chatgpt|`
+  assert.equal(staleStamp(withCopies(), {'file-1': [ok]}).unknown, true)
+  assert.equal(staleStamp(withCopies(), {'file-1': [ok], 'file-2': ['image-old|chatgpt|']}).picture, true)
+  assert.equal(staleStamp(withCopies({aiGenerated: false}), {}), null)
+  assert.equal(staleStamp(img(), {}), null)
+  assert.equal(staleStamp(withCopies({asset: undefined}), {}), null)
 })

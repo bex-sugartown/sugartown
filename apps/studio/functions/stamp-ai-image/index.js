@@ -7,7 +7,8 @@
  * provenanceFiles and stampedAt set, stampError cleared. On failure it sets stampError and stampedAt.
  *
  * It never writes asset, alt, caption, credit, hotspot, crop or link, never writes a published
- * document, and never publishes. Setting stampedAt on every attempt stops its own write from
+ * document, and never publishes. It also records what each copy was made from on the copy's own file
+ * asset (stampedFrom, stamp-record.js, #302). Setting stampedAt on every attempt stops its own write from
  * matching the trigger again.
  */
 import {createClient} from '@sanity/client'
@@ -15,6 +16,7 @@ import {createImageUrlBuilder} from '@sanity/image-url'
 import {documentEventHandler} from '@sanity/functions'
 import {loadAssets} from './assets.js'
 import {renderRendition, renditionWidths} from './stamp-core.js'
+import {pictureOf, stampKey} from './stamp-record.js'
 
 const API_VERSION = '2025-05-01'
 // Image paths rendered as the social share image: one 1200 x 630 copy (ST-181).
@@ -26,13 +28,6 @@ const SHARE_PATHS = [/^seo\.openGraph\.image$/, /^defaultOgImage$/]
  * request looking pending and re-trigger the Function (seen in the Phase 4 test, 2026-12-02).
  */
 export const finishedAt = (now, requestedAt) => (requestedAt && requestedAt > now ? requestedAt : now)
-
-/**
- * The image object that holds the picture. A plain image has asset._ref; richImage and galleryImage
- * wrap an image one level down (asset.asset._ref), with the AI fields on the wrapper.
- */
-export const pictureOf = (node) =>
-  node?.asset?._ref ? node : node?.asset?.asset?._ref ? node.asset : null
 
 const isPending = (img) => img.stampRequestedAt && (!img.stampedAt || img.stampRequestedAt > img.stampedAt)
 
@@ -76,6 +71,12 @@ export async function fetchWithRetry(fetchImpl, url, waitMs = 3000) {
 
 const sourceName = (asset) => (asset?.originalFilename || asset?._id || 'image').replace(/\.[^.]+$/, '')
 
+/** Add this source to the copy's stampedFrom list (#302). The same bytes can come from two sources, so it appends. */
+async function recordSource(client, fileId, key) {
+  const from = (await client.fetch('*[_id == $id][0].stampedFrom', {id: fileId})) ?? []
+  if (!from.includes(key)) await client.patch(fileId).set({stampedFrom: [...from, key]}).commit()
+}
+
 /** Make and upload the copies for one image. Returns the provenanceFiles array. */
 export async function stampImage({client, imageUrlBuilder, fetchImpl = fetch}, entry) {
   const {spec, sfnt, metrics} = await loadAssets()
@@ -98,6 +99,7 @@ export async function stampImage({client, imageUrlBuilder, fetchImpl = fetch}, e
       spec, sfnt, metrics, tool: entry.image.aiTool, toolVersion: entry.image.aiToolVersion || '',
     })
     const uploaded = await client.assets.upload('file', out.jpeg, {filename: `${job.name}.jpg`, contentType: 'image/jpeg'})
+    await recordSource(client, uploaded._id, stampKey(entry.image))
     files.push({_key: job.key, _type: 'provenanceFile', width: out.width,
       file: {_type: 'file', asset: {_type: 'reference', _ref: uploaded._id}}})
   }

@@ -58,6 +58,7 @@ import { resolve, dirname } from 'path'
 import { fileURLToPath } from 'url'
 import { judgeContent, findDraftOnly, MINIMUMS } from './lib/content-rules.cjs'
 import { judgeImages, loadImageConfig, RULES as IMAGE_RULES } from './lib/image-rules.cjs'
+import { staleStamp } from '../../studio/functions/stamp-ai-image/stamp-record.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
@@ -482,11 +483,15 @@ async function run() {
   console.log('──────────────────────────────────────────────')
 
   let imageDocs
+  let stampRecords
   try {
     imageDocs = DOC
       ? await createClient({ projectId, dataset, apiVersion, useCdn: false, token, perspective: 'drafts' })
           .fetch('*[_id == $d || _id == "drafts." + $d || slug.current == $d]', { d: DOC })
       : await client.fetch('*[!(_type match "sanity.*") && !(_type match "system.*")]')
+    // What each stamped copy was made from (#302). Only stamped copies are file assets.
+    const files = await client.fetch('*[_type == "sanity.fileAsset"]{ _id, stampedFrom }')
+    stampRecords = Object.fromEntries(files.map((f) => [f._id, f.stampedFrom]))
   } catch (err) {
     console.error('[validate-content] Image query failed:', err.message)
     process.exit(1)
@@ -496,7 +501,10 @@ async function run() {
     process.exit(1)
   }
 
-  const images = judgeImages(imageDocs, loadImageConfig(), { strict: STRICT || Boolean(DOC) })
+  const images = judgeImages(imageDocs, loadImageConfig(), {
+    strict: STRICT || Boolean(DOC),
+    isStale: (img) => staleStamp(img, stampRecords) !== null,
+  })
   const byDoc = new Map()
   for (const f of images.findings) {
     if (!byDoc.has(f.doc._id)) byDoc.set(f.doc._id, [])
