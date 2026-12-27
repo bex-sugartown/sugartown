@@ -2,15 +2,16 @@
 
 Contract format: `docs/briefs/design-system/ds-backbone-prd.md` §4. Props and Call sites are generated: run `pnpm validate:contracts -- --write Ledger`, never edit them by hand.
 
-Last verified: 2026-12-25
+Last verified: 2026-12-27
 
 ## Meaning
 
-Ledger is the record of one piece of content, shown once at the top of its detail page: who made it, when, for whom, and what it is filed under.
+Ledger is the record of one piece of content or one person, shown once at the top of its detail page: who made it, when, for whom, and what it is filed under.
 
 ## Use for
 
 - The detail page of an article, node, case study, project or release note.
+- The profile page of a person: `titles` and `expertise`.
 
 ## Not for
 
@@ -25,6 +26,7 @@ None. The fields given decide what is drawn. An absent field draws nothing, and 
 | Part | Drawn by | Holds |
 |---|---|---|
 | Fields | DescriptionList, `layout="cells"` | Project, Author, Type, Version, Status, Client, Employer, Contract, Company Size, Industry, Region, Role, Date Range, Reading Time, then Published or Released |
+| Person rows | DescriptionList, `layout="rows"`, one per section | Titles, then Skills (the `expertise` categories) |
 | Chips | DescriptionList, `layout="rows"`, one per section | Tools and Category; Project, only when no project ID is known; Terms and Tags |
 | Draft badge | the `draftBadge` slot | A DraftBadge, over the upper-right corner |
 
@@ -62,6 +64,8 @@ No row is a type error. The pages that render Ledger pass untyped Sanity data, w
 | `companySize` | `string` | no |  | Schema value, shown as its display label. |
 | `region` | `string` | no |  |  |
 | `role` | `string` | no |  |  |
+| `titles` | `string[]` | no |  | A person's job titles, in order. |
+| `expertise` | `Named[]` | no |  | The categories a person works in, labelled "Skills". |
 | `dateRange` | `DateRange` | no |  | A range with no end date reads "Present". |
 | `tools` | `Named[]` | no |  |  |
 | `readingTime` | `number` | no |  | Minutes. |
@@ -76,11 +80,12 @@ No row is a type error. The pages that render Ledger pass untyped Sanity data, w
 ## Call sites
 
 <!-- generated:calls -->
-9 render sites in 7 files, counted by `pnpm ds:usage Ledger`.
+11 render sites in 8 files, counted by `pnpm ds:usage Ledger`.
 <!-- /generated:calls -->
 
 ## Sources
 
+- #397: a person's titles and expertise.
 - #477: renamed from MetadataCard and rebuilt on DescriptionList, with no change to how it looks.
 - #471 and #472: the card family audit, which kept this apart from Card.
 - #136: Terms come only from terms linked in the body.

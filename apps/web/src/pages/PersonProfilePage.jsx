@@ -2,10 +2,10 @@
  * PersonProfilePage — renders a dedicated profile page for a Sanity `person` document.
  * Route: /people/:slug
  *
- * SUG-104: linear stack — folio head (flex row: avatar + identity) → bio → roles → expertise
- * → content sections (2-col grid).
+ * Linear stack: folio head (avatar + identity), bio, Ledger (titles and skills), then content
+ * lists with case studies first (#397).
  */
-import { useParams, Link } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { PortableText } from '@portabletext/react'
 import { SiGithub, SiX, SiInstagram, SiYoutube, SiFacebook, SiDribbble, SiBehance, SiBluesky, SiMastodon } from '@icons-pack/react-simple-icons'
 import { Globe, Mail, Rss, ExternalLink } from 'lucide-react'
@@ -34,7 +34,6 @@ function LinkedInIcon({ size = 24, color = 'currentColor', className, ...props }
 import { Breadcrumb, Avatar, Chip, PageHeader } from '../design-system'
 import { detailPTComponents as sharedPTComponents } from '../lib/portableTextComponents'
 import { personProfileQuery } from '../lib/queries'
-import { getCanonicalPath } from '../lib/routes'
 import { useEffect } from 'react'
 import { useSanityDoc } from '../lib/useSanityDoc'
 import { setPreviewDoc } from '../lib/previewDoc'
@@ -43,6 +42,7 @@ import { urlFor } from '../lib/sanity'
 import { generateJsonLd } from '../lib/jsonLd'
 import SeoHead from '../components/SeoHead'
 import ContentList from '../components/ContentList'
+import Ledger from '../components/Ledger'
 import DraftBadge from '../components/DraftBadge'
 import NotFoundPage from './NotFoundPage'
 import styles from './PersonProfilePage.module.css'
@@ -99,13 +99,15 @@ export default function PersonProfilePage() {
   if (loading) return <div className={pageStyles.loadingPage}>Loading…</div>
   if (notFound || !person) return <NotFoundPage />
 
+  // While there is one person, /people redirects here, so a People crumb would link to this page.
+  const trail = [{ label: 'Library', href: '/library' }]
+  if (person.personCount > 1) trail.push({ label: 'People', href: '/people' })
+
   const displayName = person.shortName || person.name
   const hasArticles    = person.articles?.length > 0
   const hasNodes       = person.nodes?.length > 0
   const hasCaseStudies = person.caseStudies?.length > 0
   const hasBio         = person.bio?.length > 0
-  const hasTitles      = person.titles?.length > 0
-  const hasExpertise   = person.expertise?.length > 0
 
   let avatarUrl = null
   if (person.image?.asset) {
@@ -121,7 +123,7 @@ export default function PersonProfilePage() {
       {/* ── Folio ─────────────────────────────────────────────────── */}
       <section className={styles.profileFolio}>
         <PageHeader
-          breadcrumb={<Breadcrumb items={[{ label: 'People', href: '/people' }]} />}
+          breadcrumb={<Breadcrumb items={trail} />}
           media={<Avatar src={avatarUrl ?? undefined} name={displayName} size="xl" />}
           italic
           eyebrow={person.headline || undefined}
@@ -148,18 +150,8 @@ export default function PersonProfilePage() {
                 const label = link.label || config.label || link.platform
                 const IconComponent = config.icon
                 return (
-                  <li key={i} className={styles.socialLinkItem}>
-                    <a
-                      href={link.url}
-                      className={styles.socialLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={label}
-                      title={label}
-                    >
-                      <IconComponent size={14} color="currentColor" aria-hidden="true" />
-                      <span>{label}</span>
-                    </a>
+                  <li key={i}>
+                    <Chip variant="tag" size="sm" label={label} icon={<IconComponent color="currentColor" />} href={link.url} />
                   </li>
                 )
               })}
@@ -176,36 +168,19 @@ export default function PersonProfilePage() {
         )}
       </section>
 
-      {/* ── Roles & Titles ────────────────────────────────────────── */}
-      {hasTitles && (
-        <section className={styles.rolesSection}>
-          <div className={styles.rolesHead}>Roles &amp; Titles</div>
-          <ul className={styles.rolesList}>
-            {person.titles.map((title, i) => (
-              <li key={i}>{title}</li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {/* ── Expertise chips ───────────────────────────────────────── */}
-      {hasExpertise && (
-        <section className={styles.expertiseSection}>
-          <div className={styles.expertiseHead}>Expertise</div>
-          <div className={styles.expertiseChips}>
-            {person.expertise.map((item, i) => (
-              <Chip
-                key={i}
-                variant="tag"
-                label={item.name ?? item}
-                href={item.slug ? getCanonicalPath({ docType: 'category', slug: item.slug }) : undefined}
-              />
-            ))}
-          </div>
+      {(person.titles?.length > 0 || person.expertise?.length > 0) && (
+        <section className={styles.contentSection}>
+          <Ledger titles={person.titles} expertise={person.expertise} />
         </section>
       )}
 
       {/* ── Content sections ─────────────────────────────────────── */}
+      {hasCaseStudies && (
+        <section className={styles.contentSection}>
+          <ContentList title="Case Studies" items={person.caseStudies} docType="caseStudy" />
+        </section>
+      )}
+
       {hasArticles && (
         <section className={styles.contentSection}>
           <ContentList title="Articles" items={person.articles} docType="article" />
@@ -215,12 +190,6 @@ export default function PersonProfilePage() {
       {hasNodes && (
         <section className={styles.contentSection}>
           <ContentList title="Knowledge Nodes" items={person.nodes} docType="node" />
-        </section>
-      )}
-
-      {hasCaseStudies && (
-        <section className={styles.contentSection}>
-          <ContentList title="Case Studies" items={person.caseStudies} docType="caseStudy" />
         </section>
       )}
 

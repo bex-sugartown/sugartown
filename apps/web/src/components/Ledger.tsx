@@ -60,6 +60,10 @@ export interface LedgerProps {
   companySize?: string
   region?: string
   role?: string
+  /** A person's job titles, in order. */
+  titles?: string[]
+  /** The categories a person works in, labelled "Skills". */
+  expertise?: Named[]
   /** A range with no end date reads "Present". */
   dateRange?: DateRange
   tools?: Named[]
@@ -183,6 +187,8 @@ export default function Ledger({
   companySize,
   region,
   role,
+  titles,
+  expertise,
   dateRange,
   tools,
   readingTime,
@@ -235,7 +241,9 @@ export default function Ledger({
   // Only terms linked in the body: an unlinked term is not evidence the text engages with it (#136).
   const terms = [...new Map((inlineTerms ?? []).filter((t) => t?._id).map((t) => [t._id, t])).values()]
 
-  const chipSections = [
+  const rowSections = [
+    [titles?.length && { id: 'titles', label: 'Titles', value: titles.join(', ') }],
+    [chipRow('expertise', 'Skills', null, 'category', (expertise ?? []).filter((e) => e?.name))],
     [
       chipRow('tools', 'Tools', `/${TAXONOMY_NAMESPACES.tool}`, 'tool', (tools ?? []).filter((t) => t?.name)),
       chipRow('categories', 'Category', `/${TAXONOMY_NAMESPACES.category}`, 'category', categories ?? []),
@@ -253,13 +261,13 @@ export default function Ledger({
     .map(present)
     .filter((section) => section.length > 0)
 
-  if (fields.length === 0 && chipSections.length === 0 && !draftBadge) return null
+  if (fields.length === 0 && rowSections.length === 0 && !draftBadge) return null
 
   return (
     <aside className={styles.ledger}>
       {draftBadge && <div className={styles.draftSlot}>{draftBadge}</div>}
       {fields.length > 0 && <DescriptionList layout="cells" items={fields} className={styles.section} />}
-      {chipSections.map((items) => (
+      {rowSections.map((items) => (
         <DescriptionList key={items[0].id} layout="rows" items={items} className={styles.section} />
       ))}
     </aside>

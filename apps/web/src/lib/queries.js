@@ -726,13 +726,13 @@ export const archivePageBySlugQuery = `
 // ---- PEOPLE ----
 
 export const allPersonsQuery = `
-  *[_type == "person"] | order(name asc) {
+  *[_type == "person" && defined(slug.current)] | order(name asc) {
     _id,
     name,
     "slug": slug.current,
-    titles,
-    "primaryTitle": titles[0],
-    image{ asset->{ _id, url }, alt }
+    image{ asset->{ _id, url }, alt },
+    "count": count(*[_type in ["article","node","caseStudy"] && ^._id in ${TAXONOMY_REFS}]),
+    "latest": (*[_type in ["article","node","caseStudy"] && ^._id in ${TAXONOMY_REFS} && defined(publishedAt)] | order(publishedAt desc))[0].publishedAt
   }
 `
 
@@ -787,6 +787,7 @@ export const personProfileQuery = `
       label
     },
     links[]{ label, url, kind },
+    "personCount": count(*[_type == "person" && defined(slug.current)]),
     seo,
     "articles": *[_type == "article" && ^._id in ${TAXONOMY_REFS}] | order(publishedAt desc) {
       _id,
@@ -884,7 +885,8 @@ export const allCategoriesQuery = `
     "slug": slug.current,
     "colorHex": colorHex.hex,
     description,
-    "count": count(*[_type in ["article","node","caseStudy","glossaryTerm"] && ^._id in ${TAXONOMY_REFS}])
+    "count": count(*[_type in ["article","node","caseStudy","glossaryTerm"] && ^._id in ${TAXONOMY_REFS}]),
+    "latest": (*[_type in ["article","node","caseStudy"] && ^._id in ${TAXONOMY_REFS} && defined(publishedAt)] | order(publishedAt desc))[0].publishedAt
   }
 `
 
@@ -946,7 +948,8 @@ export const allToolsQuery = `
     name,
     "slug": slug.current,
     description,
-    "count": count(*[_type in ["article","node","caseStudy"] && ^._id in ${TAXONOMY_REFS}])
+    "count": count(*[_type in ["article","node","caseStudy"] && ^._id in ${TAXONOMY_REFS}]),
+    "latest": (*[_type in ["article","node","caseStudy"] && ^._id in ${TAXONOMY_REFS} && defined(publishedAt)] | order(publishedAt desc))[0].publishedAt
   }
 `
 
@@ -988,7 +991,8 @@ export const allProjectsQuery = `
     "colorHex": colorHex.hex,
     kpis,
     "tools": tools[]->{${TOOL_FRAGMENT}},
-    "count": count(*[_type in ["article","node","caseStudy"] && ^._id in ${TAXONOMY_REFS}])
+    "count": count(*[_type in ["article","node","caseStudy"] && ^._id in ${TAXONOMY_REFS}]),
+    "latest": (*[_type in ["article","node","caseStudy"] && ^._id in ${TAXONOMY_REFS} && defined(publishedAt)] | order(publishedAt desc))[0].publishedAt
   }
 `
 

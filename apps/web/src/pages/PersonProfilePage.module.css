@@ -2,7 +2,7 @@
  *
  * Linear-stack profile layout for /people/:slug.
  * Folio head: flex row (avatar + identity block).
- * Below folio: roles, expertise, content sections (2-col grid).
+ * Below folio: Ledger, then content lists.
  *
  * Brand pink on profileHeadline/profileShortName is intentional —
  * editorial display signature, accepted contrast trade-off.
@@ -48,110 +48,10 @@
   gap: 0.375rem;
 }
 
-.socialLinkItem {
-  display: inline-flex;
-}
-
-.socialLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  font-family: var(--st-font-family-ui);
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--st-color-text-muted);
-  text-decoration: none;
-  padding: 0.25em 0.6em;
-  border: 1px solid var(--st-color-border-default);
-  background: transparent;
-  transition: border-color 0.15s, color 0.15s;
-}
-
-@media (hover: hover) {
-  .socialLink:hover {
-    border-color: var(--st-color-pink);
-    color: var(--st-color-pink);
-  }
-}
-
 /* ── Bio ─────────────────────────────────────────────────────────── */
 .profileBio {
   margin-bottom: 0;
 }
-
-/* ── Roles & Titles ──────────────────────────────────────────────── */
-.rolesSection {
-  padding-top: 1.25rem;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--st-color-rule-accent);
-}
-
-.rolesHead {
-  font-family: var(--st-font-family-mono);
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--st-color-text-muted);
-  margin: 0 0 0.5rem;
-}
-
-.rolesList {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.rolesList li {
-  font-family: var(--st-font-family-ui);
-  font-size: 0.9375rem;
-  color: var(--st-color-text-primary);
-  padding: 0.4rem 0 0.4rem 1rem;
-  border-bottom: 1px solid var(--st-color-rule-accent);
-  position: relative;
-  line-height: 1.4;
-}
-
-.rolesList li:last-child {
-  border-bottom: none;
-}
-
-/* Brand-dot bullet */
-.rolesList li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%) translateY(-1px);
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--st-color-pink);
-}
-
-/* ── Expertise chips ─────────────────────────────────────────────── */
-.expertiseSection {
-  padding-top: 1.25rem;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--st-color-rule-accent);
-}
-
-.expertiseHead {
-  font-family: var(--st-font-family-mono);
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--st-color-text-muted);
-  margin: 0 0 0.625rem;
-}
-
-.expertiseChips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.375rem;
-}
-
 
 /* ── Content sections ────────────────────────────────────────────── */
 .contentSection {

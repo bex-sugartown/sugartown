@@ -14,19 +14,16 @@ Single component (`TaxonomyArchivePage.jsx`) serves all five archive URLs via `A
 
 **Agreed layout spec (Phase 0 approved):**
 - Container: `--st-width-detail` (760px) for single-col; `--st-width-detail-wide` (1080px) for multi-col
-- Row name: `--st-font-family-ui` at `--st-font-size-md`
-- Count badge: monospaced chip (`--st-font-family-mono`, `--st-font-size-2xs`) — not DS `Chip` (too heavy for list context)
-- Separator: `border-bottom` on each row, `border-top` on list container
-- Lead element slot: absent (tools), 10px dot (categories/projects), 36px avatar (people)
+- Rows (categories, projects, tools, people): DS `List` with columns Items, Title, Latest (#397). Lead slot: absent (tools), 10px dot (categories, projects), avatar (people)
 - Multi-col: 3-col for tags (short labels), 2-col for future glossary (longer labels + sublabels)
 - Layout switch: driven by `ARCHIVE_CONFIG` type setting, not runtime term count
 
 | Page | URL | Component | Layout | CSS module(s) | Key classes | DS components used | DS components applicable | Hardcoded values | Notes |
 |------|-----|-----------|--------|---------------|-------------|-------------------|--------------------------|-----------------|-------|
-| Categories | `/categories` | `TaxonomyArchivePage` | `rows` — dot + name + count | `TaxonomyArchivePage.module.css` | `itemList`, `item`, `itemLink`, `itemColorDot`, `itemText`, `itemLabel`, `itemCount` | None | `Chip` (count — evaluate at Phase 2) | None | `lede` subtitle via `ARCHIVE_CONFIG`; dot `backgroundColor` is inline style from `colorHex` |
-| Projects | `/projects` | `TaxonomyArchivePage` | `rows` — dot + name + count | `TaxonomyArchivePage.module.css` | Same as categories | None | `Chip` (count) | None | Same row pattern as categories; no lede |
-| Tools | `/tools` | `TaxonomyArchivePage` | `rows` — name + count (no lead element) | `TaxonomyArchivePage.module.css` | `itemList`, `item`, `itemLink`, `itemText`, `itemLabel`, `itemCount` | None | `Chip` (count) | None | Simplest row variant |
-| People | `/people` | `TaxonomyArchivePage` | `rows` — avatar + name + sublabel (no count) | `TaxonomyArchivePage.module.css` | `itemList`, `item`, `itemLink`, `itemAvatar`, `itemAvatarFallback`, `itemText`, `itemLabel`, `itemSublabel` | None | None | `border-radius: 50%` ×2 (avatar img + fallback div) → **converged: `--st-radius-full`** | `urlFor()` at 40×40; fallback shows initial |
+| Categories | `/categories` | `TaxonomyArchivePage` | `rows`: DS `List`, lead: dot | `TaxonomyArchivePage.module.css` | `archivePage` | `List` | None | None | `lede` subtitle via `ARCHIVE_CONFIG`; dot colour from `colorHex` |
+| Projects | `/projects` | `TaxonomyArchivePage` | `rows`: DS `List`, lead: dot | `TaxonomyArchivePage.module.css` | `archivePage` | `List` | None | None | Same rows as categories |
+| Tools | `/tools` | `TaxonomyArchivePage` | `rows`: DS `List`, lead: none | `TaxonomyArchivePage.module.css` | `archivePage` | `List` | None | None | Same rows as categories |
+| People | `/people` | `TaxonomyArchivePage` | `rows`: DS `List`, lead: avatar | `TaxonomyArchivePage.module.css` | `archivePage` | `List`, `Avatar` | None | None | With one published person, `/people` goes to that profile |
 | Tags | `/tags` | `TaxonomyArchivePage` | `flat-grid` — 3-col alphabetical flat list split by count, alpha letter-filter strip (no bucket headers) | `TaxonomyArchivePage.module.css` | `alphaStrip`, `alphaBtn`, `alphaBtnActive`, `alphaBtnSelected`, `alphaBtnDisabled`, `taxGrid`, `taxGridSingle`, `taxBucketList`, `taxRow`, `taxRowInner`, `taxRowName`, `taxRowSub`, `taxRowCount` | None | `Grid` (evaluated — does not fit; see notes), `Chip` (count) | None | Alpha strip is React state filter (not anchor nav). Filtered state collapses to `taxGridSingle` (1-col). `min-width: 0` on `taxBucketList` is required for equal 1fr columns. Dead CSS: `taxBucket`, `taxLetter`, `taxLetterGlyph`, `taxLetterRule` (retained for reference) |
 
 ### Phase 2 DS component evaluation — archive

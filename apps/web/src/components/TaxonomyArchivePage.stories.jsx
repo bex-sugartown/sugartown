@@ -3,15 +3,15 @@ import React from 'react'
  * Pages/TaxonomyArchivePage — taxonomy listing page template.
  *
  * Documents the layouts of TaxonomyArchivePage.jsx, one story per route:
- *   - /categories — rows with a colour dot and a count, under a lede
- *   - /tags       — A to Z filter over a three-column grid
- *   - /tools      — rows with a count
- *   - /people     — rows with an avatar, and no breadcrumb
- *   - /projects   — rows with a colour dot and a count
+ *   - /categories, /projects: List rows with a colour dot
+ *   - /tools: List rows with no mark
+ *   - /people: List rows with a photo; shown only when two or more people are published
+ *   - /tags: A to Z filter over a three-column grid
  */
 import { MemoryRouter } from 'react-router-dom'
-import { Breadcrumb, PageHeader, Avatar } from '../design-system'
+import { Breadcrumb, List, PageHeader } from '../design-system'
 import AlphaFilter from './AlphaFilter'
+import { taxonomyRows, TAXONOMY_COLUMNS } from '../lib/taxonomyRows'
 import styles from '../pages/TaxonomyArchivePage.module.css'
 
 import { snapshotStory } from '@sugartown/storybook-docs'
@@ -29,10 +29,10 @@ export default meta;
 // ─── Fixtures ─────────────────────────────────────────────────────────────────
 
 const mockCategories = [
-  { slug: 'ai-collaboration', name: 'AI Collaboration', colorHex: '#FF247D', count: 31 },
-  { slug: 'content-architecture', name: 'Content Architecture', colorHex: '#2BD4AA', count: 14 },
-  { slug: 'design-systems', name: 'Design Systems', colorHex: '#7C3AED', count: 22 },
-  { slug: 'ways-of-working', name: 'Ways of Working', colorHex: '#D97706', count: 9 },
+  { _id: 'ai-collaboration', slug: 'ai-collaboration', name: 'AI Collaboration', colorHex: '#FF247D', count: 31, latest: '2026-11-19' },
+  { _id: 'content-architecture', slug: 'content-architecture', name: 'Content Architecture', colorHex: '#2BD4AA', count: 14, latest: '2026-07-13' },
+  { _id: 'design-systems', slug: 'design-systems', name: 'Design Systems', colorHex: '#7C3AED', count: 22, latest: '2026-06-13' },
+  { _id: 'ways-of-working', slug: 'ways-of-working', name: 'Ways of Working', colorHex: '#D97706', count: 9, latest: '2026-11-01' },
 ]
 
 const mockTags = [
@@ -48,34 +48,34 @@ const mockTags = [
 ]
 
 const mockTools = [
-  { slug: 'claude-code', name: 'Claude Code', count: 22 },
-  { slug: 'contentful', name: 'Contentful', count: 4 },
-  { slug: 'figma', name: 'Figma', count: 18 },
-  { slug: 'sanity', name: 'Sanity', count: 31 },
-  { slug: 'storybook', name: 'Storybook', count: 9 },
-  { slug: 'vite', name: 'Vite', count: 7 },
+  { _id: 'claude-code', slug: 'claude-code', name: 'Claude Code', count: 22, latest: '2026-12-01' },
+  { _id: 'contentful', slug: 'contentful', name: 'Contentful', count: 4, latest: '2026-07-13' },
+  { _id: 'figma', slug: 'figma', name: 'Figma', count: 18, latest: '2026-06-13' },
+  { _id: 'sanity', slug: 'sanity', name: 'Sanity', count: 31, latest: '2026-12-01' },
+  { _id: 'storybook', slug: 'storybook', name: 'Storybook', count: 9, latest: '2026-05-21' },
+  { _id: 'vite', slug: 'vite', name: 'Vite', count: 0, latest: null },
 ]
 
 const mockPeople = [
-  { slug: 'bex-walton', name: 'Bex Walton', sublabel: 'Design Engineer' },
-  { slug: 'ada-lovelace', name: 'Ada Lovelace', sublabel: 'Mathematician' },
-  { slug: 'grace-hopper', name: 'Grace Hopper', sublabel: 'Computer Scientist' },
+  { _id: 'bex-walton', slug: 'bex-walton', name: 'Bex Walton', count: 80, latest: '2026-12-01' },
+  { _id: 'ada-lovelace', slug: 'ada-lovelace', name: 'Ada Lovelace', count: 3, latest: '2026-11-14' },
+  { _id: 'grace-hopper', slug: 'grace-hopper', name: 'Grace Hopper', count: 1, latest: '2026-06-13' },
 ]
 
 const mockProjects = [
-  { slug: 'sugartown-digital', name: 'Sugartown Digital', colorHex: '#FF247D', count: 45 },
-  { slug: 'media-rebuild', name: 'Media Rebuild', colorHex: '#D4A853', count: 12 },
-  { slug: 'knowledge-graph', name: 'Knowledge Graph', colorHex: '#4A90D9', count: 8 },
+  { _id: 'sugartown-digital', slug: 'sugartown-digital', name: 'Sugartown Digital', colorHex: '#FF247D', count: 45, latest: '2026-12-01' },
+  { _id: 'media-rebuild', slug: 'media-rebuild', name: 'Media Rebuild', colorHex: '#D4A853', count: 12, latest: '2026-05-28' },
+  { _id: 'knowledge-graph', slug: 'knowledge-graph', name: 'Knowledge Graph', colorHex: '#4A90D9', count: 8, latest: '2026-05-30' },
 ]
 
 // ─── Shared shells — mirror TaxonomyArchivePage.jsx ───────────────────────────
 
-/** @param {{ title: string, lede?: string, count: number, breadcrumb?: boolean, children: React.ReactNode }} props */
-function TaxonomyShell({ title, lede, count, breadcrumb = true, children }) {
+/** @param {{ title: string, lede?: string, count: number, children: React.ReactNode }} props */
+function TaxonomyShell({ title, lede, count, children }) {
   return (
     <main className={styles.archivePage}>
       <PageHeader
-        breadcrumb={breadcrumb ? <Breadcrumb items={[{ label: 'Library', href: '/library' }]} /> : undefined}
+        breadcrumb={<Breadcrumb items={[{ label: 'Library', href: '/library' }]} />}
         title={title}
         count={count}
         description={lede}
@@ -86,25 +86,9 @@ function TaxonomyShell({ title, lede, count, breadcrumb = true, children }) {
   )
 }
 
-/** @param {{ base: string, items: { slug: string, name: string, sublabel?: string, colorHex?: string, count?: number }[], avatars?: boolean }} props */
-function Rows({ base, items, avatars = false }) {
-  return (
-    <ul className={styles.itemList}>
-      {items.map((item) => (
-        <li key={item.slug} className={styles.item}>
-          <a href={`${base}/${item.slug}`} className={styles.itemLink}>
-            {item.colorHex && <span className={styles.itemColorDot} style={{ backgroundColor: item.colorHex }} aria-hidden="true" />}
-            {avatars && <Avatar name={item.name} size="lg" />}
-            <span className={styles.itemText}>
-              <span className={styles.itemLabel}>{item.name}</span>
-              {item.sublabel && <span className={styles.itemSublabel}>{item.sublabel}</span>}
-            </span>
-            {item.count && <span className={styles.itemCount}>{item.count}</span>}
-          </a>
-        </li>
-      ))}
-    </ul>
-  )
+/** @param {{ docType: string, items: any[] }} props */
+function Rows({ docType, items }) {
+  return <List items={taxonomyRows(docType, items)} columnHeads={TAXONOMY_COLUMNS} />
 }
 
 // ─── Categories — /categories ─────────────────────────────────────────────────
@@ -117,7 +101,7 @@ export const CategoriesLayout = {
       count={mockCategories.length}
       lede="The top-level taxonomy. Each category gathers articles and knowledge nodes that share a working domain."
     >
-      <Rows base="/categories" items={mockCategories} />
+      <Rows docType="category" items={mockCategories} />
     </TaxonomyShell>
   ),
 }
@@ -166,7 +150,7 @@ export const ToolsLayout = {
   name: 'Tools Layout (/tools)',
   render: () => (
     <TaxonomyShell title="Tools & Platforms" count={mockTools.length}>
-      <Rows base="/tools" items={mockTools} />
+      <Rows docType="tool" items={mockTools} />
     </TaxonomyShell>
   ),
 }
@@ -176,8 +160,8 @@ export const ToolsLayout = {
 export const PeopleLayout = {
   name: 'People Layout (/people)',
   render: () => (
-    <TaxonomyShell title="People" count={mockPeople.length} breadcrumb={false}>
-      <Rows base="/people" items={mockPeople} avatars />
+    <TaxonomyShell title="People" count={mockPeople.length}>
+      <Rows docType="person" items={mockPeople} />
     </TaxonomyShell>
   ),
 }
@@ -188,7 +172,7 @@ export const ProjectsLayout = {
   name: 'Projects Layout (/projects)',
   render: () => (
     <TaxonomyShell title="Projects" count={mockProjects.length}>
-      <Rows base="/projects" items={mockProjects} />
+      <Rows docType="project" items={mockProjects} />
     </TaxonomyShell>
   ),
 }

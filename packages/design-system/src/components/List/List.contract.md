@@ -2,7 +2,7 @@
 
 Contract format: `docs/briefs/design-system/ds-backbone-prd.md` §4. Props and Call sites are generated: run `pnpm validate:contracts -- --write List`, never edit them by hand.
 
-Last verified: 2026-12-26
+Last verified: 2026-12-27
 
 ## Meaning
 
@@ -83,7 +83,7 @@ List has one variant. Each row is set by its item:
 ## Call sites
 
 <!-- generated:calls -->
-List: 4 render sites in 4 files; ListItem: 1 render sites in 1 files, counted by `pnpm ds:usage List`, `pnpm ds:usage ListItem`.
+List: 10 render sites in 9 files; ListItem: 1 render sites in 1 files, counted by `pnpm ds:usage List`, `pnpm ds:usage ListItem`.
 <!-- /generated:calls -->
 
 ## Sources
