@@ -42,7 +42,7 @@ The schema leaves the caption optional; this rule makes it required. Image types
 | Honest | An AI tool is picked | `[script]` | `ai-no-tool` |
 | Honest | Stamped copies are attached | `[script]` | `flagged-no-stamps` |
 | Honest | Each copy carries "AI-GENERATED" in the pixels and IPTC metadata | `[review]` | none yet: #295 |
-| Honest | Copies match the current image and tool; old copies replaced, not added | `[review]` | none yet: #295 |
+| Honest | Copies match the current image, tool and tool version | `[script]` | `stamps-stale` (inline, gallery and hero images; Studio warns on every type) |
 | Honest | No stamped copies on an image with the flag off | `[script]` | `stamps-unflagged` |
 | Honest | Clearly illustrative or fictional, not documentary | `[review]` | |
 | Readable | Alt text present, 125 characters or fewer | `[script]` | `alt-missing`, `alt-too-long` |

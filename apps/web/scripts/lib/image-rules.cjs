@@ -59,6 +59,7 @@ const RULES = {
   'banned-wording': 'says "vintage ad", "original toy" or "historical photo"',
   'ai-no-tool': 'flagged AI-generated, but no AI tool picked',
   'flagged-no-stamps': 'flagged AI-generated, but no stamped copies attached',
+  'stamps-stale': 'the stamped copies do not match the current picture, AI tool or version, or have no record: use Stamp again in Studio',
   'stamps-unflagged': 'stamped copies attached, but AI-Generated is off',
 }
 
@@ -82,7 +83,7 @@ function collectImages(node, out = [], path = '') {
 }
 
 /** Rule ids one image breaks. Hero backgrounds have no caption or credit field, and no limits. */
-function judgeImage(kind, img, { limits, tools }) {
+function judgeImage(kind, img, { limits, tools }, isStale) {
   const hits = []
   const lim = limits[kind]
   const { alt, caption, credit, aiGenerated, aiTool, provenanceFiles } = img
@@ -105,6 +106,7 @@ function judgeImage(kind, img, { limits, tools }) {
   if (BANNED_WORDING.some((w) => hasPhrase(words, w))) hits.push('banned-wording')
   if (aiGenerated && !aiTool) hits.push('ai-no-tool')
   if (aiGenerated && !(provenanceFiles?.length > 0)) hits.push('flagged-no-stamps')
+  if (isStale(img)) hits.push('stamps-stale')
   if (!aiGenerated && provenanceFiles?.length > 0) hits.push('stamps-unflagged')
   return hits
 }
@@ -113,8 +115,11 @@ function judgeImage(kind, img, { limits, tools }) {
  * @param docs   published documents (or the one document under --doc), full JSON
  * @param config from loadImageConfig()
  * @param strict every rule is an error (--doc and --strict)
+ * @param isStale required: (img) => true when its stamped copies are out of date (staleStamp in
+ *               apps/studio/functions/stamp-ai-image/stamp-record.js, #302)
  */
-function judgeImages(docs, config, { strict = false } = {}) {
+function judgeImages(docs, config, { strict = false, isStale } = {}) {
+  if (!isStale) throw new Error('image-rules: judgeImages needs isStale')
   let errors = 0
   let warnings = 0
   let total = 0
@@ -122,7 +127,7 @@ function judgeImages(docs, config, { strict = false } = {}) {
   for (const doc of docs ?? []) {
     for (const { kind, img, path } of collectImages(doc)) {
       total++
-      for (const rule of judgeImage(kind, img, config)) {
+      for (const rule of judgeImage(kind, img, config, isStale)) {
         const level = strict || rule === 'alt-missing' ? 'error' : 'warning'
         if (level === 'error') errors++
         else warnings++
