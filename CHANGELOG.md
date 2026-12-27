@@ -12,6 +12,12 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+### Other
+
+- #552: a pull request's checks no longer fail over things it did not change: an out-of-date orphan entry is a warning, and the daily stats PR skips the schema check. (4 of 8 red CI runs from 2026-12-22 to 2026-12-27 had these two causes)
+- #555: the `PR names an issue` check is retired; the PR template still asks for `Refs #N`. (failed twice, both times wrongly)
+- #556: Dependabot can update Storybook together with its add-ons again; our own package shared its name, so it was skipped. (Dependabot log: 1 of 74 direct dependencies never checked)
+
 ---
 
 ## [0.45.0] — 2026-12-26
