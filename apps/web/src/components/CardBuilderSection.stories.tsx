@@ -24,19 +24,19 @@ const IMAGE_B = {
 };
 
 const TAGS_SHORT = [
-  { title: 'Content Strategy', slug: { current: 'content-strategy' } },
-  { title: 'Sanity',           slug: { current: 'sanity' } },
+  { title: 'Content Strategy', slug: 'content-strategy' },
+  { title: 'Sanity',           slug: 'sanity' },
 ];
 
 const TAGS_LONG = [
-  { title: 'Design Systems',   slug: { current: 'design-systems' } },
-  { title: 'Design Tokens',    slug: { current: 'design-tokens' } },
-  { title: 'process insight',  slug: { current: 'process-insight' } },
+  { title: 'Design Systems',   slug: 'design-systems' },
+  { title: 'Design Tokens',    slug: 'design-tokens' },
+  { title: 'process insight',  slug: 'process-insight' },
 ];
 
 const TOOLS_ROW = [
-  { title: 'Claude Code', slug: { current: 'claude-code' } },
-  { title: 'Sanity',      slug: { current: 'sanity' } },
+  { title: 'Claude Code', slug: 'claude-code' },
+  { title: 'Sanity',      slug: 'sanity' },
 ];
 
 const CITATION_EXTERNAL = [
@@ -93,7 +93,7 @@ const SECTIONS = {
         subtitle: 'Subtitle',
         body: bodyWithCitation,
         citations: CITATION_EXTERNAL,
-        tags: [{ title: 'Post Mortem', slug: { current: 'post-mortem' } }],
+        tags: [{ title: 'Post Mortem', slug: 'post-mortem' }],
         tools: TOOLS_ROW,
       },
     ],
@@ -137,9 +137,9 @@ const SECTIONS = {
         body: bodyWithCitation,
         citations: CITATION_EXTERNAL,
         tags: [
-          { title: 'customer journey', slug: { current: 'customer-journey' } },
-          { title: 'accessibility',    slug: { current: 'accessibility' } },
-          { title: 'process insight',  slug: { current: 'process-insight' } },
+          { title: 'customer journey', slug: 'customer-journey' },
+          { title: 'accessibility',    slug: 'accessibility' },
+          { title: 'process insight',  slug: 'process-insight' },
         ],
       },
       {
@@ -158,8 +158,8 @@ const SECTIONS = {
         title: "Let's work together",
         body: simpleParagraph,
         tags: [
-          { title: 'platform strategy',    slug: { current: 'platform-strategy' } },
-          { title: 'content architecture', slug: { current: 'content-architecture' } },
+          { title: 'platform strategy',    slug: 'platform-strategy' },
+          { title: 'content architecture', slug: 'content-architecture' },
         ],
       },
     ],
@@ -190,7 +190,7 @@ const SECTIONS = {
         overlay: { type: 'duotone-featured' },
         body: bodyWithCitation,
         citations: CITATION_EXTERNAL,
-        tags: [{ title: 'Post Mortem', slug: { current: 'post-mortem' } }],
+        tags: [{ title: 'Post Mortem', slug: 'post-mortem' }],
         tools: TOOLS_ROW,
       },
     ],
@@ -210,8 +210,8 @@ const SECTIONS = {
         body: bodyWithCitation,
         citations: CITATION_EXTERNAL,
         tags: [
-          { title: 'customer journey', slug: { current: 'customer-journey' } },
-          { title: 'accessibility',    slug: { current: 'accessibility' } },
+          { title: 'customer journey', slug: 'customer-journey' },
+          { title: 'accessibility',    slug: 'accessibility' },
         ],
       },
       {

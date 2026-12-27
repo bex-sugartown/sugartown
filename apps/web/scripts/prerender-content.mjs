@@ -39,6 +39,7 @@ import { SHARE_IMAGE_FIELDS, HERO_SHARE_IMAGE_PROJECTION, resolveShareImage, sha
 import { MIN_INDEXABLE_ITEMS } from '../src/lib/indexability.js'
 import { withTldr } from '../src/lib/tldr.js'
 import { buildSeoTitle } from '../src/lib/seoTitle.js'
+import { toPlainText, truncateOnWord } from '../src/lib/plainText.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const DIST = resolve(__dirname, '../dist')
@@ -107,6 +108,9 @@ function escAttr(str) {
     .replace(/"/g, '&quot;')
 }
 
+// Links are written into static HTML, so only web, mail, phone and same-site targets pass (#335).
+const isSafeHref = (href) => /^(https?:|mailto:|tel:|\/|#)/i.test(href ?? '')
+
 function spanToHtml(span, markDefs) {
   let text = escHtml(span.text || '')
   if (!text) return ''
@@ -114,7 +118,7 @@ function spanToHtml(span, markDefs) {
   // Resolve annotation marks (links, citationRefs)
   for (const markKey of (span.marks || [])) {
     const def = markDefs?.find(d => d._key === markKey)
-    if (def?._type === 'link' && def.href) {
+    if (def?._type === 'link' && isSafeHref(def.href)) {
       text = `<a href="${escAttr(def.href)}">${text}</a>`
     }
     // citationRef — just keep the text, skip the footnote mark
@@ -397,17 +401,6 @@ const TAG_QUERY = `*[
 // #239: the site-wide fallback share image, with the fields resolveShareImage() reads.
 const SITE_SHARE_IMAGE_QUERY = `*[_type == "siteSettings"][0]{ defaultOgImage { ${SHARE_IMAGE_FIELDS} } }`
 
-function plainTextOf(blocks) {
-  return (blocks || [])
-    .map(b => (b.children || []).map(c => c.text).join(''))
-    .join(' ')
-    .trim()
-}
-
-function truncate(text, max = 160) {
-  return text.length <= max ? text : text.slice(0, max - 1).trimEnd() + '…'
-}
-
 // ─── Main ─────────────────────────────────────────────────────────────────────
 
 async function run() {
@@ -476,12 +469,12 @@ async function run() {
   }))
 
   const termRoutes = terms.map(doc => {
-    const definition = plainTextOf(doc.definition)
+    const definition = toPlainText(doc.definition)
     return {
       doc,
       path: getCanonicalPath({ docType: 'glossaryTerm', slug: doc.slug }),
       title: doc.term || '',
-      description: truncate(definition),
+      description: truncateOnWord(definition, 160),
       bodyHtml: [`<h1>${escHtml(doc.term)}</h1>`, definition ? `<p>${escHtml(definition)}</p>` : ''].filter(Boolean).join('\n'),
       jsonLd: generateDefinedTermJsonLd(doc, site),
       ogType: 'website',

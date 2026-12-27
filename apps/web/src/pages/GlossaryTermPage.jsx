@@ -10,7 +10,7 @@ import { useParams, Link } from 'react-router-dom'
 import { PortableText } from '@portabletext/react'
 import { detailPTComponents as sharedPTComponents } from '../lib/portableTextComponents'
 import { glossaryTermBySlugQuery } from '../lib/queries'
-import { getCanonicalPath, AI_ETHICS_PATH } from '../lib/routes'
+import { getCanonicalPath, AI_ETHICS_PATH, TYPE_LABELS } from '../lib/routes'
 import { useSanityDoc } from '../lib/useSanityDoc'
 import { useSiteSettings } from '../lib/SiteSettingsContext'
 import { resolveSeo } from '../lib/seo'
@@ -22,19 +22,6 @@ import { setPreviewDoc } from '../lib/previewDoc'
 import NotFoundPage from './NotFoundPage'
 import pageStyles from './pages.module.css'
 import styles from './GlossaryPage.module.css'
-
-const REF_TYPE_LABELS = {
-  article: 'Article',
-  caseStudy: 'Case Study',
-  node: 'Node',
-  page: 'Page',
-  glossaryTerm: 'Term',
-  tag: 'Tag',
-  category: 'Category',
-  tool: 'Tool',
-  person: 'Person',
-  project: 'Project',
-}
 
 // Sanity values are inconsistent: some carry pre-typed slashes ("/ˌkaʊ…/"),
 // some don't ("'nōd"). Strip surrounding slashes; the template adds its own.
@@ -57,7 +44,7 @@ function RefRows({ docs }) {
     <ul className={styles.refList}>
       {docs.map((doc) => (
         <li key={doc._id} className={styles.refRow}>
-          <Chip variant="tag" label={REF_TYPE_LABELS[doc._type] ?? doc._type} size="sm" />
+          <Chip variant="tag" label={TYPE_LABELS[doc._type] ?? doc._type} size="sm" />
           <Link to={getCanonicalPath({ docType: doc._type, slug: doc.slug })}>
             {doc.title}
           </Link>

@@ -10,13 +10,11 @@ import { useEffect } from 'react'
 import { useSanityDoc } from '../lib/useSanityDoc'
 import { setPreviewDoc } from '../lib/previewDoc'
 import { useSiteSettings } from '../lib/SiteSettingsContext'
-import { getCanonicalPath } from '../lib/routes'
+import { getCanonicalPath, TYPE_LABELS } from '../lib/routes'
 import SeoHead from '../components/SeoHead'
 import NotFoundPage from './NotFoundPage'
 import { Breadcrumb, PageHeader } from '../design-system'
 import pageStyles from './pages.module.css'
-
-const TYPE_LABELS = { article: 'Article', node: 'Node', caseStudy: 'Case Study', page: 'Page' }
 
 function buildSeriesSeo(series, siteSettings) {
   if (!series) return null

@@ -3,7 +3,6 @@
  *
  * Single source of truth for:
  *   - GROQ fragments for querying SEO fields
- *   - extractPlainText()  — pure-JS Portable Text → plain string
  *   - resolveSeo()        — derives final title + description from doc content,
  *                           merging global site defaults as fallback
  *
@@ -14,7 +13,7 @@
  *                   else the title alone, else cut on a word (seoTitle.js, #306)
  *     description → doc.seo?.description (explicit override even in auto mode)
  *                   ?? doc.excerpt
- *                   ?? extractPlainText(doc.body, 160)
+ *                   ?? toPlainText(doc.content), cut to 160 on a word
  *
  *   autoGenerate === false:
  *     title       → doc.seo?.title   (exact override)
@@ -29,7 +28,7 @@
  * ─── Backward compatibility ───────────────────────────────────────────────────
  *   Existing docs without autoGenerate set behave as autoGenerate === true.
  *   Call sites pass the full doc object + siteSettings; the resolver reads
- *   doc.seo (field name on Sanity documents), doc.title, doc.excerpt, doc.body.
+ *   doc.seo (field name on Sanity documents), doc.title, doc.excerpt, doc.content.
  *
  * ─── SEO object shape (from seoMetadata Sanity schema) ───────────────────────
  *   doc.seo.autoGenerate  — new field (v0.12.0); missing → treated as true
@@ -47,6 +46,7 @@
 import { getCanonicalPath } from './routes.js'
 import { SHARE_IMAGE_FIELDS, HERO_SHARE_IMAGE_PROJECTION, resolveShareImage } from './shareImage.js'
 import { buildSeoTitle } from './seoTitle.js'
+import { toPlainText, truncateOnWord } from './plainText.js'
 
 // ─── GROQ fragments ───────────────────────────────────────────────────────────
 
@@ -99,77 +99,6 @@ export const SITE_SEO_FRAGMENT = `
   defaultOgImage { ${SHARE_IMAGE_FIELDS} }
 `.trim()
 
-// ─── Portable Text extractor ──────────────────────────────────────────────────
-
-/**
- * extractPlainText(body, maxLength) → string
- *
- * Accepts a Portable Text array (or null/undefined).
- * Returns plain text up to maxLength characters.
- *
- * Rules:
- * - Walks blocks array
- * - Only processes blocks where _type === 'block' AND style !== 'code'
- * - Extracts text from children[].text, joined with space
- * - Skips embedded objects (_type !== 'block')
- * - Strips any HTML tags (simple regex)
- * - Trims whitespace
- * - Truncates to maxLength backing up to last space (sentence-safe);
- *   if backing up would produce empty string, truncates hard instead
- * - Returns '' if body is null, undefined, or empty array
- *
- * @param {Array|null|undefined} body
- * @param {number} maxLength
- * @returns {string}
- */
-export function extractPlainText(body, maxLength) {
-  if (!body || !Array.isArray(body) || body.length === 0) return ''
-
-  const parts = []
-
-  for (const block of body) {
-    // Skip non-block types (images, code blocks as custom types, etc.)
-    if (!block || block._type !== 'block') continue
-    // Skip code-style blocks
-    if (block.style === 'code') continue
-
-    // Extract text from children
-    const children = block.children ?? []
-    const blockText = children
-      .filter((child) => typeof child.text === 'string')
-      .map((child) => child.text)
-      .join(' ')
-
-    if (blockText) parts.push(blockText)
-  }
-
-  // Join blocks with a space, strip HTML tags, collapse whitespace
-  let text = parts
-    .join(' ')
-    .replace(/<[^>]+>/g, '')
-    .replace(/\s+/g, ' ')
-    .trim()
-
-  if (!text) return ''
-
-  if (text.length <= maxLength) return text
-
-  // Truncate to maxLength
-  let truncated = text.slice(0, maxLength)
-
-  // Back up to last space for sentence-safe trim
-  const lastSpace = truncated.lastIndexOf(' ')
-  if (lastSpace > 0) {
-    truncated = truncated.slice(0, lastSpace)
-  }
-  // If backing up produced empty string, hard-truncate instead
-  if (!truncated.trim()) {
-    truncated = text.slice(0, maxLength)
-  }
-
-  return truncated.trim()
-}
-
 // ─── Description normaliser ───────────────────────────────────────────────────
 
 /**
@@ -186,22 +115,12 @@ function normaliseDescription(raw, maxLength = 160) {
   if (!raw) return ''
 
   // Strip HTML tags and collapse whitespace
-  let text = String(raw)
+  const text = String(raw)
     .replace(/<[^>]+>/g, '')
     .replace(/\s+/g, ' ')
     .trim()
 
-  if (text.length <= maxLength) return text
-
-  let truncated = text.slice(0, maxLength)
-  const lastSpace = truncated.lastIndexOf(' ')
-  if (lastSpace > 0) {
-    truncated = truncated.slice(0, lastSpace)
-  }
-  if (!truncated.trim()) {
-    truncated = text.slice(0, maxLength)
-  }
-  return truncated.trim()
+  return truncateOnWord(text, maxLength)
 }
 
 // ─── SEO resolver ─────────────────────────────────────────────────────────────
@@ -212,7 +131,7 @@ function normaliseDescription(raw, maxLength = 160) {
  * Derives a fully resolved SEO object from a Sanity document + site defaults.
  * All page renderers call this before rendering <SeoHead />.
  *
- * @param {object|null} doc          — full Sanity document (has .title, .seo, .excerpt, .body)
+ * @param {object|null} doc          — full Sanity document (has .title, .seo, .excerpt, .content)
  * @param {object|null} siteSettings — from siteSettingsQuery (has .siteTitle, .siteUrl, etc.)
  */
 export function resolveSeo(doc, siteSettings) {
@@ -244,7 +163,7 @@ export function resolveSeo(doc, siteSettings) {
   let rawDescription =
     docSeo?.description ||              // explicit override (both modes)
     (autoGenerate
-      ? (doc?.excerpt || extractPlainText(doc?.body ?? doc?.definition, 160))
+      ? (doc?.excerpt || toPlainText(doc?.content ?? doc?.definition))
       : null) ||
     site.defaultMetaDescription ||
     ''
@@ -255,12 +174,9 @@ export function resolveSeo(doc, siteSettings) {
   // ── Canonical URL ──────────────────────────────────────────────────────────
   let canonicalUrl = docSeo?.canonicalUrl || null
   if (!canonicalUrl && doc?.slug && doc?._type) {
-    const slugStr = typeof doc.slug === 'string' ? doc.slug : doc.slug?.current
-    if (slugStr) {
-      const path = getCanonicalPath({ docType: doc._type, slug: slugStr })
-      const base = site.siteUrl ? site.siteUrl.replace(/\/$/, '') : ''
-      canonicalUrl = base ? `${base}${path}` : null
-    }
+    const path = getCanonicalPath({ docType: doc._type, slug: doc.slug })
+    const base = site.siteUrl ? site.siteUrl.replace(/\/$/, '') : ''
+    canonicalUrl = base ? `${base}${path}` : null
   }
 
   // ── Robots ─────────────────────────────────────────────────────────────────

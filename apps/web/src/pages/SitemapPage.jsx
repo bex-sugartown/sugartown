@@ -4,41 +4,10 @@ import SeoHead from '../components/SeoHead'
 import { useSanityDoc } from '../lib/useSanityDoc'
 import { sitemapQuery } from '../lib/queries'
 import { getCanonicalPath } from '../lib/routes'
+import { CONTENT_TYPES, SITEMAP_TYPES } from '../lib/contentTypes'
 import { formatDate } from '../lib/formatDate'
 import styles from './SitemapPage.module.css'
 import pageStyles from './pages.module.css'
-
-// ─── Display config ─────────────────────────────────────────────────────────
-
-/** Group display order — editorial weight (most important first) */
-const GROUP_ORDER = [
-  'article',
-  'caseStudy',
-  'releaseNote',
-  'node',
-  'page',
-  'archivePage',
-  'project',
-  'category',
-  'tag',
-  'person',
-  'tool',
-]
-
-/** Human-readable labels for each doc type */
-const TYPE_LABELS = {
-  article: 'Articles',
-  caseStudy: 'Case Studies',
-  releaseNote: 'Release Notes',
-  node: 'Knowledge Graph',
-  page: 'Pages',
-  archivePage: 'Archive Pages',
-  category: 'Categories',
-  tag: 'Tags',
-  project: 'Projects',
-  person: 'People',
-  tool: 'Tools',
-}
 
 // ─── Helpers ────────────────────────────────────────────────────────────────
 
@@ -64,7 +33,7 @@ export default function SitemapPage() {
   const content = data?.content ?? []
   const stats = data?.stats ?? { totalPublished: 0, hiddenFromSearch: 0 }
   const groups = groupByType(content)
-  const activeTypes = GROUP_ORDER.filter((type) => groups[type]?.length > 0)
+  const activeTypes = SITEMAP_TYPES.filter((type) => groups[type]?.length > 0)
 
   return (
     <>
@@ -101,7 +70,7 @@ export default function SitemapPage() {
 
         {activeTypes.map((type) => {
           const items = groups[type]
-          const label = TYPE_LABELS[type] || type
+          const label = CONTENT_TYPES[type].plural
 
           return (
             <section key={type} className={styles.group} aria-labelledby={`sitemap-${type}`}>
