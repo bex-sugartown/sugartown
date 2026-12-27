@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { TYPE_NAMESPACES, TAXONOMY_NAMESPACES, SITEMAP_TYPES } from './contentTypes.js'
+import { TYPE_NAMESPACES, TAXONOMY_NAMESPACES, SITEMAP_TYPES, SERIES_PARTS } from './contentTypes.js'
 import { getArchivePath, getCanonicalPath } from './routes.js'
 import { sitemapQuery, linkItemUrlExpr } from './queries.js'
 
@@ -21,9 +21,10 @@ test('only archived types have an archive path', () => {
   for (const type of ['page', 'series', 'glossaryTerm', 'tag', 'nope']) assert.equal(getArchivePath(type), null, type)
 })
 
-test('the sitemap lists glossary terms and leaves out series', () => {
+test('the sitemap lists glossary terms and series, but no series without parts', () => {
   assert.ok(SITEMAP_TYPES.includes('glossaryTerm'))
-  assert.ok(!SITEMAP_TYPES.includes('series'))
+  assert.ok(SITEMAP_TYPES.includes('series'))
+  assert.ok(sitemapQuery.includes(`_type != "series" || count(${SERIES_PARTS}) > 0`))
   assert.ok(sitemapQuery.includes(JSON.stringify(SITEMAP_TYPES)))
 })
 

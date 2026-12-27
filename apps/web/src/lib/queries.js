@@ -14,7 +14,7 @@
 import { SEO_FRAGMENT, SITE_SEO_FRAGMENT } from './seo.js'
 import { AI_PROVENANCE_PROJECTION } from './shareImage.js'
 import { JSONLD_PRIMARY_PERSON_SELECT } from './jsonLdQueries.js'
-import { TYPE_NAMESPACES, TAXONOMY_NAMESPACES, SITEMAP_TYPES, TAXONOMY_REFS } from './contentTypes.js'
+import { TYPE_NAMESPACES, TAXONOMY_NAMESPACES, SITEMAP_TYPES, TAXONOMY_REFS, SERIES_PARTS } from './contentTypes.js'
 
 // ---- TAXONOMY FRAGMENTS (centralized — use in every query that expands categories/projects) ----
 // Stage 4: PERSON_FRAGMENT and TAG_FRAGMENT added alongside existing fragments.
@@ -601,13 +601,24 @@ export const platformHeroQuery = `
 
 // ---- SERIES ----
 
+/** The /series index. A series with no published part is left out. */
+export const allSeriesQuery = `
+  *[_type == "series" && defined(slug.current)] {
+    _id,
+    title,
+    "slug": slug.current,
+    "partCount": count(${SERIES_PARTS}),
+    "latest": (${SERIES_PARTS} | order(publishedAt desc))[0].publishedAt
+  }[partCount > 0] | order(lower(title) asc)
+`
+
 export const seriesBySlugQuery = `
   *[_type == "series" && slug.current == $slug][0] {
     _id,
     title,
     "slug": slug.current,
     description,
-    "parts": *[_type in ["article", "node", "caseStudy", "page"] && series._ref == ^._id && defined(slug.current)] | order(partNumber asc) {
+    "parts": ${SERIES_PARTS} | order(partNumber asc) {
       _id,
       _type,
       title,
@@ -628,6 +639,8 @@ export const caseStudyBySlugQuery = `
     _type,
     title,
     "slug": slug.current,
+    series->{_id, title, "slug": slug.current},
+    partNumber,
     client,
     role,
     employer,
@@ -1101,7 +1114,8 @@ export const archivePageWithFilterConfigQuery = `
 
 // ─── Sitemap (HTML sitemap page — SUG-15) ────────────────────────────────────
 
-const SITEMAP_FILTER = `_type in ${JSON.stringify(SITEMAP_TYPES)} && defined(slug.current)`
+const SITEMAP_FILTER = `_type in ${JSON.stringify(SITEMAP_TYPES)} && defined(slug.current)
+  && (_type != "series" || count(${SERIES_PARTS}) > 0)`
 
 export const sitemapQuery = `
   {

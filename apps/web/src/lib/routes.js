@@ -12,6 +12,8 @@
  *   /case-studies/:slug       → caseStudy type
  *   /releases/:slug           → releaseNote type
  *   /nodes/:slug              → node type (knowledge graph)
+ *   /series/:slug             → series type
+ *   /series                   → series index (code-routed)
  *   /articles                 → article archive landing
  *   /case-studies             → caseStudy archive landing
  *   /nodes                    → Agentic Caucus Nodes archive landing
@@ -36,6 +38,11 @@ export { TYPE_LABELS, TYPE_NAMESPACES, TAXONOMY_NAMESPACES }
  */
 export const GLOSSARY_ROUTES = {
   root: '/glossary',
+}
+
+/** SERIES_ROUTES: the series index. A series page comes from getCanonicalPath(). */
+export const SERIES_ROUTES = {
+  root: '/series',
 }
 
 // ⚠️  PLURALIZATION WARNING: taxonomy prefixes are irregular (category → categories, person →
@@ -233,6 +240,20 @@ export function getTypeEyebrow(docType, typed) {
   return { label, href }
 }
 
+/**
+ * getSeriesEyebrow(series, partNumber) → { label, href } | null
+ *
+ * The linked half of "Series · Career Engineering, Part 2", which replaces the type label on a
+ * piece in a series (#396). No part number: the series title alone.
+ */
+export function getSeriesEyebrow(series, partNumber) {
+  if (!series?.title || !series.slug) return null
+  return {
+    label: partNumber ? `${series.title}, Part ${partNumber}` : series.title,
+    href: getCanonicalPath({ docType: 'series', slug: series.slug }),
+  }
+}
+
 // ─── Route classification helpers ────────────────────────────────────────────
 
 /**
@@ -288,8 +309,8 @@ export function validateNavItem(rawUrl) {
   // Known archive paths
   if (isArchivePath(url)) return { valid: true }
 
-  // Code-routed sections: the glossary index and the platform pages (exact paths only)
-  if (url === GLOSSARY_ROUTES.root) return { valid: true }
+  // Code-routed sections: the glossary and series indexes and the platform pages (exact paths only)
+  if (url === GLOSSARY_ROUTES.root || url === SERIES_ROUTES.root) return { valid: true }
   if (Object.values(PLATFORM_ROUTES).includes(url)) return { valid: true }
 
   // Reserved taxonomy paths

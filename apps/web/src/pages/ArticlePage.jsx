@@ -107,7 +107,7 @@ export default function ArticlePage() {
   return (
     <main>
       <SeoHead seo={seo} heroImageUrl={heroImageUrl} jsonLd={generateJsonLd(post, siteSettings, { imageUrl: seoShareImageUrl(seo) })} />
-      {leadHero && <PageSections sections={[leadHero]} docMeta={{ docType: 'article', date: post.publishedAt, updatedAt: post.updatedAt, status: post.status, readingTime: post.readingTime }} />}
+      {leadHero && <PageSections sections={[leadHero]} docMeta={{ docType: 'article', series: post.series, partNumber: post.partNumber, date: post.publishedAt, updatedAt: post.updatedAt, status: post.status, readingTime: post.readingTime }} />}
       <div className={styles.detailPage} data-has-margin={showMargin || undefined}>
 
         <Ledger

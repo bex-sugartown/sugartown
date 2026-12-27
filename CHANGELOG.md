@@ -14,6 +14,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ### apps/web
 
+- #396: `/series` lists every series, series pages show Library / Series, and a piece in a series names it above the title with a link. (all 4 series with parts listed; checked in the browser at 1280px and 375px)
 - #244: buttons, card links and links in text can point at a series, tag, category, person, tool or project page and follow it if its address changes. (all 251 published pages of the 11 linkable types resolve to their canonical address; query output for 168 pages and lists identical before and after)
 - #335: the sitemap lists all 96 glossary terms, archive filter counts match the items shown, links to nodes skip an old redirect, and the contact form loads reCAPTCHA only when someone uses it; one registry of page types replaces nine lists. (query, SEO and JSON-LD output compared for all 213 detail pages; `pnpm test:smoke` 110 passed)
 

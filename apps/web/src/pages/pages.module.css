@@ -382,51 +382,6 @@
   margin-bottom: 2rem;
 }
 
-/* ── Series part list ────────────────────────────────────────────── */
-.seriesPartList {
-  list-style: none;
-  margin: 2rem 0 0;
-  padding: 0;
-}
-.seriesPartItem {
-  display: flex;
-  align-items: baseline;
-  gap: 0.75rem;
-  padding: 0.75rem 0;
-  border-top: 1px solid var(--st-color-rule-accent);
-}
-.seriesPartItem:last-child {
-  border-bottom: 1px solid var(--st-color-rule-accent);
-}
-.seriesPartNumber {
-  composes: monoLabel from '@sugartown/design-system/styles/type.module.css';
-  flex-shrink: 0;
-  color: var(--st-color-brand-primary);
-  min-width: 3.5rem;
-}
-.seriesPartContent {
-  display: flex;
-  flex-direction: column;
-  gap: 0.125rem;
-}
-.seriesPartType {
-  font-family: var(--st-label-font);
-  font-size: 0.625rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--st-color-text-muted);
-}
-.seriesPartLink {
-  color: var(--st-color-text-default);
-  text-decoration: none;
-  font-size: 0.9375rem;
-  line-height: 1.4;
-  transition: color var(--st-transition-fast);
-}
-@media (hover: hover) {
-  .seriesPartLink:hover { color: var(--st-color-brand-primary); }
-}
-
 /* ── Archive filter + content layout ─────────────────────────────── */
 
 /* Flex-wrap layout: sidebar + content sit side-by-side when there's room,

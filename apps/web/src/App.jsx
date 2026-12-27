@@ -18,6 +18,7 @@ const RootPage = lazy(() => import('./pages/RootPage'))
 const ArchivePage = lazy(() => import('./pages/ArchivePage'))
 const ArticlePage = lazy(() => import('./pages/ArticlePage'))
 const ReleaseNotePage = lazy(() => import('./pages/ReleaseNotePage'))
+const SeriesArchivePage = lazy(() => import('./pages/SeriesArchivePage'))
 const SeriesPage = lazy(() => import('./pages/SeriesPage'))
 const CaseStudyPage = lazy(() => import('./pages/CaseStudyPage'))
 const NodePage = lazy(() => import('./pages/NodePage'))
@@ -125,6 +126,9 @@ function App() {
         {/* Each archive slug is passed explicitly; 404 if doc unpublished */}
         <Route path="/articles" element={<ArchivePage archiveSlug="articles" />} />
         <Route path="/articles/:slug" element={<ArticlePage />} />
+
+        {/* /series: every series with a published part (#396) */}
+        <Route path="/series" element={<SeriesArchivePage />} />
         <Route path="/series/:slug" element={<SeriesPage />} />
 
         <Route path="/releases" element={<ArchivePage archiveSlug="releases" />} />

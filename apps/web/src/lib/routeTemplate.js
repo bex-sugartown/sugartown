@@ -13,6 +13,7 @@ import {
   ARCHIVE_PATHS,
   TAXONOMY_BASE_PATHS,
   GLOSSARY_ROUTES,
+  SERIES_ROUTES,
 } from './routes.js'
 
 const FIXED_PATHS = new Set([
@@ -21,6 +22,7 @@ const FIXED_PATHS = new Set([
   ...TAXONOMY_BASE_PATHS,
   ...Object.values(PLATFORM_ROUTES),
   GLOSSARY_ROUTES.root,
+  SERIES_ROUTES.root,
 ])
 
 const DETAIL_NAMESPACES = new Set([

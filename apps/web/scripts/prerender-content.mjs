@@ -35,7 +35,7 @@ import { fileURLToPath } from 'url'
 import { generateJsonLd, generateDefinedTermJsonLd } from '../src/lib/jsonLd.js'
 import { JSONLD_PERSON_PROJECTION, JSONLD_PRIMARY_PERSON_SELECT, JSONLD_SITE_SETTINGS_QUERY } from '../src/lib/jsonLdQueries.js'
 import { getCanonicalPath, ARCHIVE_PATHS, TAXONOMY_BASE_PATHS } from '../src/lib/routes.js'
-import { TAXONOMY_REFS } from '../src/lib/contentTypes.js'
+import { TAXONOMY_REFS, SERIES_PARTS } from '../src/lib/contentTypes.js'
 import { SHARE_IMAGE_FIELDS, HERO_SHARE_IMAGE_PROJECTION, resolveShareImage, shareImageTags } from '../src/lib/shareImage.js'
 import { MIN_INDEXABLE_ITEMS } from '../src/lib/indexability.js'
 import { withTldr } from '../src/lib/tldr.js'
@@ -369,7 +369,7 @@ const GLOSSARY_QUERY = `*[
 
 const SERIES_QUERY = `*[
   _type == "series" && defined(slug.current) && !(_id in path("drafts.**"))
-]{ _type, title, "slug": slug.current, description }`
+]{ _type, title, "slug": slug.current, description, "partCount": count(${SERIES_PARTS}[!(_id in path("drafts.**"))]) }`
 
 // #212: the fields generateJsonLd's buildProject and buildTool read, plus what the pages'
 // SEO builders use for title and description (ProjectDetailPage buildProjectSeo, ToolDetailPage
@@ -491,6 +491,7 @@ async function run() {
     bodyHtml: [`<h1>${escHtml(doc.title)}</h1>`, doc.description ? `<p>${escHtml(doc.description)}</p>` : ''].filter(Boolean).join('\n'),
     jsonLd: null,
     ogType: 'website',
+    robots: doc.partCount ? null : 'noindex, follow',
   }))
 
   // #212: the same title, description and JSON-LD as ProjectDetailPage and ToolDetailPage.
