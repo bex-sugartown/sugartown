@@ -1,6 +1,14 @@
 # PROMPT — Sugartown Ship
-**Version:** v9 (2026-12-22)
-**Supersedes:** v8 (2026-12-19); v7 (2026-12-15); v6 (2026-12-13); v5 (2026-11-06); v5 superseded v4 (2026-11-06); v4 superseded v3 (2026-09-05); v3 superseded v2 (2026-08-19), consolidated from `/eod` and `/mini-release` under SUG-100 Phase 3b
+**Version:** v10 (2026-12-27)
+**Supersedes:** v9 (2026-12-22); v8 (2026-12-19); v7 (2026-12-15); v6 (2026-12-13); v5 (2026-11-06); v5 superseded v4 (2026-11-06); v4 superseded v3 (2026-09-05); v3 superseded v2 (2026-08-19), consolidated from `/eod` and `/mini-release` under SUG-100 Phase 3b
+
+> **v9 → v10 changes (issues #550, #551):**
+> - One approval per ship. The PR opens first, so CI and Chromatic run before Bex is asked. Step 3a
+>   then asks once for Chromatic, Visual QA, release text and merge.
+> - `--release` cuts the release on the ship branch (new step 2f), so the code, tag, GitHub Release
+>   and milestone finish in the same run. Step 7 now tags the release after the merge.
+> - Step 0 also picks up a release commit that sits only on local `main`.
+> - CI runs Chromatic on the ship PR. The local run in step 2d is gone.
 
 > **v8 → v9 changes (issue #455):**
 > - Feature PRs merge into `next`; the ship takes `next` to `main` in one PR, one deploy. Phase 1
@@ -61,9 +69,9 @@ for the next code ship. Full table: `docs/workflows/ship-and-close-out.md` §4.
 
 Takes everything currently `Done` on `next` — one issue or two weeks of them — and takes it live
 in one `next` → `main` pull request: one Netlify deploy, CI verified to a conclusion, every shipped issue transitioned from `Done` to
-`Shipped` on the board. With `--release`, also cuts a version by invoking `/st-release` afterward.
+`Shipped` on the board. With `--release`, the same pull request also carries the version.
 
-It reads first, then executes with confirmation at each step. Nothing here is on a clock;
+It reads first, then runs to one approval popup (step 3a), then finishes. Nothing here is on a clock;
 everything here operates on the full accumulated backlog of `Done` work, never just "today's".
 
 ---
@@ -164,45 +172,35 @@ Write a short briefing using this structure:
 
 - List any feature branch with commits not on `origin/next`
 - For each: issue number, commit count, last commit date, last commit subject
-- For each, ask via `AskUserQuestion`:
-  ```
-  Question: "Branch [name] (#N, M commits, last: [date] [subject]) — what should happen to it?"
-  Options:
-    - "Open a PR into next now" (it rides this ship once its checks pass and it merges)
-    - "Hold" (human states why; AI notes the reason)
-    - "Abandon"
-  ```
+- Hold each one: it does not join this ship. Do not ask. List it in Phase 4 with its issue number.
 - A branch pushed to `origin/<branch>` but never merged into `next` is NOT shipped. Do not close
   with stranded branches unaccounted for.
 
 ---
 
-### PHASE 3 — EXECUTE (with confirmation)
+### PHASE 3 — EXECUTE (one approval, step 3a)
 
-After delivering the briefing, propose actions in this order:
+After delivering the briefing, run these steps in order without asking between them:
 
-0. **Cut the ship branch** from `origin/next`. Steps 2b to 2d and a `/st-release` commit land here:
+0. **Cut the ship branch** from `origin/next`. Steps 2b, 2c and 2f commit here:
    ```bash
    BR="ship/$(date +%F)"
    git switch -c "$BR" origin/next
+   git log --oneline origin/next..main   # normally empty
    ```
+   If that lists a `docs: release vX.Y.0` commit, run `git merge main`: the release was cut before
+   v10 and exists only on this machine. In a `CHANGELOG.md` conflict, keep the versioned entry as it
+   is and leave only lines it does not contain in `[Unreleased]`. Report any other commit listed.
 
-1. **Commit** any uncommitted changes (if any) on their own feature branch, with a PR into
-   `next`, never on the ship branch
-   - Draft a commit message and show it
-   - Ask via `AskUserQuestion`:
-     ```
-     Question: "Review the commit message above — commit it?"
-     Options:
-       - "Commit it — use this message"
-       - "Needs edits"
-     ```
+1. **Commit** any uncommitted changes on their own feature branch, with a PR into `next`, never on
+   the ship branch. They do not join this ship. Report the branch in Phase 4.
+   (`stats.json` and `stats.last-good.json` stay uncommitted.)
 
-2b. **Content check** (always, before the push; #284)
+2b. **Content check** (always, before the push; #284). The one step before 3a that can ask
    - Run `pnpm validate:content` and read the output.
    - Exit 0: triage the warnings, then proceed to push. Group them by check (the headings in the
      output, A to M). For each check, in order:
-     - **5 or fewer warnings, all content:** fix them in this session. Each Sanity edit goes through
+     - **5 or fewer warnings, all content:** fix them after step 9, so they do not hold the ship. Each Sanity edit goes through
        the Content Write Gate; a publish still needs Bex's standalone instruction.
      - **More than 5, or any warning that is a validator bug:** list open validate:content issues
        (`gh issue list --search "validate:content in:title" --state open`) and pick the one whose
@@ -235,35 +233,24 @@ After delivering the briefing, propose actions in this order:
    - Report the counts and any declined findings in Phase 4.
    - Then run `pnpm check:reviewed origin/main..HEAD`. It must exit 0 before the push.
 
-2d. **Chromatic VRT pre-flight** (if any unpushed commit changes what a story renders)
-   - **Runs last before the push**, after 2b and 2c, because both can add commits. Chromatic
-     skips a build of a commit it has already built, so a build on the exact commit that is pushed
-     makes CI's Chromatic job skip instead of building the batch again (#366).
-   - Detect: `CHROMATIC_DRY_RUN=1 pnpm --filter storybook chromatic`. It runs the same skip gate as CI (`apps/storybook/scripts/chromatic.sh`) against `origin/main` and calls nothing. "All changed files are non-visual" means skip this step and record `skipped — no visual surfaces`; "would run VRT" means run Chromatic. A changed script file counts only if a story imports it, so a page-only change skips (#353).
-   - Run: `pnpm --filter storybook chromatic --exit-zero-on-changes`. Record the commit it built:
-     `git rev-parse --short HEAD`.
-   - If Chromatic reports **no changes**: proceed to push.
-   - If Chromatic reports **visual changes**: print the Chromatic review URL, then ask via `AskUserQuestion`:
+2d. **Chromatic: CI runs it on the ship PR** (Tier 1, answered in step 3a)
+   - Do not run it locally. The `Chromatic VRT` job runs on every PR into `main` and builds the
+     whole batch once. This is the one Chromatic check for everything `Done` since the last ship
+     (CLAUDE.md close-out step 4).
+   - After step 3 opens the PR and the run ends, read the result and the review link:
+     ```bash
+     gh run view "$RUN" --log | grep 'Chromatic VRT' | grep -iE 'https://www.chromatic.com|build [0-9]+|changes|skip|paused|error'
      ```
-     Question: "Chromatic detected visual diffs — approved?"
-     Options:
-       - "Approved — continue to push"
-       - "Skip Chromatic — push anyway"
-       - "Stop — let me review the diffs first"
-     ```
-     Do NOT push until "Approved — continue to push" or "Skip Chromatic — push anyway" is selected.
-   - If Chromatic fails or is misconfigured: note it, then ask via `AskUserQuestion` (options: "Push anyway" / "Stop — let me investigate").
-   - This catches drift accumulated across everything `Done` since the last ship, regardless of
-     how many epics that covers (CLAUDE.md §Epic close-out sequence step 4, SUG-100 S3). This is
-     the one Chromatic check — there is no separate mid-epic path anymore; `/mini-release` retired.
+   - No visual files changed, or no differences: record it, and leave the question out of step 3a.
+   - Differences: step 3a asks, with the link.
+   - The job failed, was paused, or did not run: say so in the step 3a question. Never read it as a pass.
 
 2e. **Banked Visual QA (Tier 1 — stop and ask)** — for every `Done` issue Phase 1 listed as
    `Visual QA: pending ship` (CLAUDE.md close-out step 3)
-   - Show each issue with what its comment says to look at, and where: the Chromatic build from
-     step 2d, or the ship PR's deploy preview (step 3 opens the PR and waits for this answer before merging).
+   - List each issue with what its comment says to look at, and where: the Chromatic build, or the
+     ship PR's deploy preview. The question itself is part of step 3a.
    - An issue with a vspec gets its comparison table from the design-reviewer subagent first.
-   - Ask via `AskUserQuestion`, `multiSelect: true`, one option per issue: selected means
-     "Visual QA approved" for that issue. An issue left unselected does not deploy (#461):
+   - An issue Bex does not approve does not deploy (#461). Revert it on the ship branch:
      ```bash
      # every PR into next for that issue, and each one's merge commit
      gh pr list --base next --state merged --search "#<N> in:body" --json number,body,mergeCommit
@@ -276,41 +263,59 @@ After delivering the briefing, propose actions in this order:
      commits whose subject names `#<N>`, newest first, with `git revert --no-edit <sha>`.
      It stays `Done` and is removed from this ship's `Shipped` list in step 6. Step 3b carries
      the revert onto `next`, so its fix PR into `next` starts with `git revert <revert-sha>`.
-     If the ship PR is already open, push the revert to `$BR` and wait for its checks again.
+     Push the revert to `$BR` and wait for its checks again. If step 2f cut a release, take the
+     issue's line out of the CHANGELOG entry and the release notes in the same push, as
+     `docs: edit release vX.Y.0` (step 7 finds the commit by that subject).
 
-3. **Ship through a pull request** (one PR for all accumulated commits)
-   - If step 2d ran Chromatic, confirm `git rev-parse --short HEAD` still matches the commit it
-     recorded. If anything was committed since, rerun step 2d first: CI would otherwise build the
-     batch again.
-   - Show: "This will open a PR from `$BR` (everything on `next`, N commits) and merge it to origin/main, triggering 1 Netlify production deploy"
-   - List the commits that will be pushed. If any is a `docs: release vX.Y.0` commit from a prior
-     `/st-release` run, say so explicitly — its annotated tag rides along with this push too.
-   - Ask via `AskUserQuestion`:
-     ```
-     Question: "Open a PR for N commits and merge it to main once CI passes? The merge triggers 1 Netlify deploy."
-     Options:
-       - "Open the PR, merge when CI passes, trigger the deploy"
-       - "Stop — let me review again"
-     ```
-   - **`main` accepts only a merged pull request whose `Lint · Typecheck · Validate · Build` check
-     passed (#376; ruleset `.github/rulesets/main.json`).** A direct `git push origin main` is
-     rejected. Ship through a branch:
+2f. **Cut the release** (only with `--release`; #550)
+   - Follow `docs/workflows/release-assistant-prompt.md` STEP 0 to STEP 3C on `$BR`. It drafts the
+     text and commits it here, after 2b and 2c, so CI and Chromatic run on the final commit.
+   - Nothing is public yet: the text reaches `main` only if step 3a approves it. The tag waits for
+     step 7.
+   - Without `--release`, skip this step. `[Unreleased]` keeps accumulating.
+
+3. **Open the ship pull request** (one PR for all accumulated commits; no question)
+   - Opening it deploys nothing: only the merge does. It starts CI, Chromatic and the deploy preview.
      ```bash
      git push origin "$BR"
      gh pr create --base main --head "$BR" --title "ship: $(date +%F)" --body "Ship of everything Done on next. Commits: <N>. Refs #a, #b, ..."
-     RUN=$(gh run list --workflow CI --commit "$(git rev-parse HEAD)" --event pull_request --limit 1 --json databaseId --jq '.[0].databaseId')
-     gh run watch "$RUN" --exit-status   # the whole run: the required check appears only at its end (#496)
+     SHA=$(git rev-parse HEAD); sleep 15
+     RUN=$(gh run list --workflow CI --commit "$SHA" --event pull_request --limit 1 --json databaseId --jq '.[0].databaseId')
+     gh run watch "$RUN" --exit-status   # in the background; the required check appears only at its end (#496)
      ```
-     If the required check fails, stop: nothing reaches `main`. Read the failure with
-     `gh run view <id> --log-failed`, fix it on `$BR`, re-push to the same branch.
-   - Do not merge until step 2e is answered. If 2e is waiting on the deploy preview, ask it now.
-   - When the required check passes, merge with a merge commit (the only method the ruleset
-     allows, which keeps each commit's SHA so `pnpm check:reviewed` trailers and release tags stay valid):
+   - A required check fails: read it with `gh run view "$RUN" --log-failed`, fix it on `$BR`, push,
+     watch the new run. Do not ask for approval on a red PR.
+   - **`main` accepts only a merged pull request whose required checks passed (#376; ruleset
+     `.github/rulesets/main.json`).** A direct `git push origin main` is rejected.
+
+3a. **The one approval (Tier 1 — stop and ask)**, once the checks are green (#551)
+   - First gather everything: the Chromatic link (2d), the Visual QA list, comparison tables and
+     deploy preview link (2e), links to the two release files (2f), the commit count.
+   - Send a `PushNotification`: "Ship ready for review: N issues".
+   - Make **one** `AskUserQuestion` call. Leave out a question that does not apply. Put the links in
+     the question text.
+
+     | Question | Options |
+     |---|---|
+     | Chromatic shows N changes: `<link>` | "Chromatic approved" / "Ship without Chromatic approval" / "Stop, I found a problem" |
+     | Visual QA for N issues: `<preview link>`, what to look at | "Visual QA approved: all N pass" / "Some fail, I'll list them" |
+     | Release vX.Y.0: `<changelog link>`, `<notes link>` | "Release text approved (Recommended)" / "Needs edits, I'll list them" |
+     | Merge N commits and deploy the site (1 Netlify deploy)? | "Merge and deploy (Recommended)" / "Stop, let me review again" |
+
+   - Never mark an answer to a visual question as recommended: only Bex can judge it.
+   - **Merge only when every answer approves.** "Ship without Chromatic approval" counts as one; record
+     the override in Phase 4. A problem in any answer cancels the merge answer.
+   - On a problem: fix it on `$BR`, or revert the issue (2e). Push, wait for green, then ask again
+     with only the questions that failed or whose subject changed, plus the merge.
+   - A dismissed popup approves nothing.
+   - Approved: check the PR head is still the commit that was reviewed, and merge. A merge commit is
+     the only method the ruleset allows, and it keeps every commit's ID:
      ```bash
-     gh pr merge "$BR" --merge
+     gh pr merge "$BR" --merge --match-head-commit "$(git rev-parse HEAD)"
      git switch main && git pull --ff-only origin main
      git push origin --delete "$BR"
      ```
+   - Everything after this runs to the end without another question, unless a step fails.
 
 3b. **Bring `next` level with `main`** (after the merge)
    - `main` now holds the ship merge commit and any stats commits that `next` lacks:
@@ -320,9 +325,6 @@ After delivering the briefing, propose actions in this order:
      ```
    - If the push is rejected because a PR merged into `next` during the ship, open a PR from
      `main` into `next` instead, and report it in Phase 4. Never force-push `next`.
-   - If a `/st-release` tag is pending, push it after the merge: `git push origin <tag>`. It
-     points at a commit that is now on `main`. (`--follow-tags` no longer applies: the push that
-     carries the commits goes to the branch, not `main`.)
    - The stats bot follows the same path: `stats.yml` opens a PR with `STATS_PR_TOKEN`, CI runs on
      it, and auto-merge lands it. No actor bypasses the ruleset (GitHub does not allow an Actions
      bypass on a personal repo).
@@ -340,20 +342,12 @@ After delivering the briefing, propose actions in this order:
    ```bash
    gh run list --branch main --workflow CI --limit 1 --json databaseId,status,conclusion,headSha
    ```
-   - If still `in_progress`, wait and re-check (a full run took 14 minutes on 2026-12-19; the PR run and the post-merge run each take that long). If waiting isn't practical, say so explicitly and record the run ID as unresolved — never report it as green.
+   - If still `in_progress`, wait for it with `gh run watch <id> --exit-status` in the background. If waiting isn't practical, say so explicitly and record the run ID as unresolved — never report it as green.
    - If it concludes `failure`, get the actual failing step before closing:
    ```bash
    gh run view <databaseId> --log-failed
    ```
    - Report the run ID and its conclusion in Phase 4.
-   - If step 2d ran Chromatic, read the Chromatic job of the ship PR's CI run (the push to
-     `main` runs no Chromatic job, #461) and report which line it shows:
-   ```bash
-   gh run list --branch "$BR" --workflow CI --event pull_request --limit 1 --json databaseId
-   gh run view <prDatabaseId> --log | grep 'Chromatic VRT' | grep -iE 'rebuild|already|Build [0-9]+ initialized'
-   ```
-     A skip means one build for this ship. `Build N initialized` means CI built again: report it
-     in Phase 4 as a second build, and comment the log line on #366.
    - **This is CLAUDE.md close-out step 1b's CI half** (SUG-100 S1) — the local `pnpm test:smoke`
      half, or CI's run where 1b allows it, already ran when each epic reached `Done`; this is what
      confirms it on the real pipeline.
@@ -413,30 +407,33 @@ After delivering the briefing, propose actions in this order:
      `https://github.com/bex-sugartown/sugartown/branches` and clicks the bin icon beside each
      deletable branch.
 
-7. **`--release`, if passed** — invoke `/st-release`, do not reimplement it
-   - Only if **both** are true: this run was invoked with the `--release` flag (see
-     `.claude/commands/ship.md`), **and** step 5's CI run concluded `success`. A red CI run skips
-     this step exactly as it skips step 6 — do not cut a release on code CI hasn't verified. Report
-     "`--release` passed but CI blocked it" in Phase 4 rather than proceeding anyway.
-   - Read and follow `docs/workflows/release-assistant-prompt.md` in full — its one gate, the
-     RELEASE REVIEW, applies unchanged (#358). This promotes the **entire** `[Unreleased]` buffer into one versioned entry,
-     covering every epic accumulated since the last release, not just what this ship pushed
-     (SUG-100 S9, acceptance criterion: proven by cutting a release after 2+ epics accumulate).
-   - Without `--release`: skip this step. Code is live; no version is cut. `[Unreleased]` keeps
-     accumulating for the next release, whenever that runs.
-   - **Do not push `/st-release`'s commit or tag.** Both end local by design
-     (`docs/workflows/release-assistant-prompt.md`, STEP 3C / STEP 3D) and ship with the next
-     `/st-ship`. Report them as unpushed in Phase 4; that is a complete `--release` run.
+7. **Tag the release** — only if step 5 concluded `success`
+   - Tag the release this run cut in step 2f, or one an earlier red run left untagged (the newest
+     `## [X.Y.0]` entry in `CHANGELOG.md` has no tag). Its commit is the release commit, or the last
+     edit to it:
+     ```bash
+     git tag -a vX.Y.0 -m "Release vX.Y.0" "$(git log -1 -E --grep='^docs: (edit )?release vX\.Y\.0' --format=%H origin/main)"
+     git show vX.Y.0:CHANGELOG.md | grep -m1 '^## \[X.Y.0\]'   # must print the entry; if not, stop
+     git push origin vX.Y.0
+     ```
+   - Also push any older local release tag that origin lacks, if its commit is on `origin/main`:
+     ```bash
+     for t in $(git tag --list 'v*.0' --sort=v:refname); do
+       git ls-remote --exit-code --tags origin "refs/tags/$t" >/dev/null && continue
+       git merge-base --is-ancestor "$(git rev-list -n1 "$t")" origin/main && echo "push $t"
+     done
+     ```
+   - A red CI run skips this step, as it skips step 6. Report "release committed, not tagged: CI
+     failed" in Phase 4. The next green ship tags it.
+   - Then create the Sanity draft: release prompt STEP 3E. Bex publishes it.
 
 8. **Publish pending release** (milestone + GitHub Release) — only if step 5 concluded `success`
-   - This step is independent of whether `--release` was passed *this* run — it reacts to a
-     release commit reaching origin, which may have been created by an earlier `/st-release` run and
-     only now gets pushed as part of today's accumulated commits.
+   - Runs with or without `--release`. Take every tag step 7 pushed, oldest first, and do the whole
+     step for each. Then check the newest tag too:
    - Find a release tag with no GitHub Release: the newest `v*.0` tag **on origin**
      (`git ls-remote --tags --refs origin 'v*.0' | sed 's#.*refs/tags/##' | sort -V | tail -1`),
      then `gh release view vX.Y.0`. It succeeds: nothing to publish, skip the rest of this step.
-     It fails: `vX.Y.0` is pending. Choosing from origin, not from local tags, means the
-     unpushed tag step 7 just created is never picked (#192). Detection by tag, not by this
+     It fails: `vX.Y.0` is pending. Detection by tag, not by this
      push's commit list, so a release blocked by an earlier red CI run is still found. (v0.36.0
      was published by hand on 2026-09-24 because the old check missed it, #144.)
    - Fetch the tag so it exists locally (`git fetch -q origin --tags`), then confirm its commit is
@@ -482,9 +479,9 @@ After delivering the briefing, propose actions in this order:
      Save it to a temp file and run `gh release create vX.Y.0 --title vX.Y.0 --notes-file <that file>`.
      The tag already exists on the remote (checked above), so this attaches the release to it
      rather than creating a new one. No question: the text is the CHANGELOG entry approved at
-     `/st-release`'s RELEASE REVIEW, verbatim (Bex, 2026-12-13).
+     the release review (step 3a), verbatim (Bex, 2026-12-13).
      **Stop instead of publishing** if the extract is empty, or if it differs from the same
-     section in the release commit itself: something edited the ledger after the review.
+     section at the tag: something edited the ledger after the review.
      Compare the two sections only, never the whole file (later releases add sections above):
      ```bash
      git show vX.Y.0:CHANGELOG.md | awk '/^## \[X\.Y\.0\]/{flag=1; print; next} /^## \[/{flag=0} flag' > /tmp/tagged-section
@@ -494,17 +491,18 @@ After delivering the briefing, propose actions in this order:
    - Report milestone state, assigned issue numbers, and release publish state in Phase 4.
 
 9. **Release completeness check** — always, after steps 1 to 8 (#191)
-   - Run `pnpm check:release`. It checks the newest local release tag: CHANGELOG entry, release
+   - Run `pnpm check:release`, and `pnpm check:release --version X.Y.0` for any older release step 8
+     published. It checks the newest local release tag: CHANGELOG entry, release
      notes file, tag on origin, GitHub Release, closed milestone, published Sanity `releaseNote`.
    - Exit 0: print the line `Release completeness: complete`.
    - Exit 1: print every unmet step, and the Phase 4 heading becomes "Ship incomplete: N steps
      outstanding". Clear a step by completing it or running `/st-ship` again. After a `--release`
-     run the tag, GitHub Release, milestone and Sanity steps are unmet by design until the next
-     `/st-ship`: list them as outstanding, do not treat them as a failure.
+     run only the published Sanity note may be outstanding: tell Bex to open it in Studio, under
+     **Release Note**, and click Publish.
    - Exit 2: the check could not run (GitHub, git or Sanity unreachable). Say so. Never report
      exit 2 as complete.
 
-Execute **one action at a time**. Wait for confirmation before each step.
+Ask only in step 3a, on a content error in 2b, or when a step fails in a way you cannot fix.
 
 **Hard rules:**
 - Never `git push --force`
@@ -518,7 +516,7 @@ Execute **one action at a time**. Wait for confirmation before each step.
 - **Block log (#376 kill criterion: retire the rule if it blocks a legitimate ship twice in 90
   days):** each time the ruleset blocks a ship that was right to go, comment on #376 with the
   date, what was blocked and why it was legitimate.
-- Never skip the confirmation step before pushing
+- Never merge into `main` without the approval in step 3a
 - If there are no commits to push, nothing is `Done`, and no release tag on origin lacks a GitHub Release, say so and exit — nothing to do
 - If the tree is already clean, up to date, nothing is `Done`, and no release tag on origin lacks a GitHub Release, report "Nothing to do" and exit
 
@@ -536,18 +534,19 @@ Branch: [current branch]
 Commits pushed: [count or "none"]
 Visual QA (step 2e): [approved: list / held at Done: list / none pending]
 next synced (step 3b): [fast-forwarded / PR #N opened / not run]
-Chromatic (step 2d): [no changes / N changes (approved | overridden) / skipped — no visual surfaces / not run]; CI: [skipped the rebuild / built again, build N / skipped — no visual surfaces]
+Chromatic (step 2d): [no changes / N changes (approved | overridden) / skipped — no visual surfaces / not run]
 Code review (step 2c): [found N, fixed N, declined N: each declined finding with its reason]
 Content check (step 2b): [N errors, N warnings; per check: fixed N / #N / declined: reason]
 Netlify deploy: [triggered / not needed]
 CI run: [run ID] — [success / failure (failing step) / still running at close]
 Issues shipped (Done → Shipped): [list, or "none — CI did not conclude success" / "none — nothing was Done"]
 Post-ship checks: [passed: list / owed to Bex: list per issue / failed, kept at Done: list / none]
-Release: [--release not passed / version vX.Y.0 cut — commit + tag local, ship with next /st-ship / --release passed but CI blocked it]
+Release: [--release not passed / vX.Y.0 committed and tagged / vX.Y.0 committed, not tagged: CI failed]
 Release completeness (step 9): [complete / N steps outstanding: list / not checked, exit 2]
 Cloud refs (step 6b): [deletable, not deleted: list / kept, not in main: list / none]
 Release publish (step 8): [no unpublished release tag / milestone vX.Y.0 — N issues assigned, GitHub Release published / milestone done, release not published: reason]
 Uncommitted changes: [none / list]
+Branches held (not in this ship): [none / list with issue numbers]
 Stashes: [none / list]
 ```
 
@@ -570,9 +569,5 @@ close-out steps had two commands between them before this; SUG-100 §A10 has the
   so disk safety no longer depends on remembering to push (SUG-100 S13)
 - `/st-ship` — whenever you want to ship, not on a schedule — push, verify, transition `Done` →
   `Shipped`
-- `/st-ship --release` — the same, then cut a version covering everything since the last one;
-  the version commit and its tag stay local and ride the next `/st-ship`, so a ship is always one
-  deploy
-- The `/st-ship` after that one is the run whose push actually lands the release commit and tag on
-  origin — that is the run whose step 8 creates the milestone and offers to publish the GitHub
-  Release (issue #107)
+- `/st-ship --release` — the same, and the pull request also carries a version covering everything
+  since the last one. One run finishes the tag, milestone and GitHub Release (#550)

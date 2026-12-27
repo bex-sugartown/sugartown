@@ -98,8 +98,11 @@ Only when a single issue is too big for one PR, as #432 was. Unrelated issues ne
 
 | Gate | How it runs |
 |---|---|
-| Chromatic | one run for the whole batch: `/st-ship` step 2d, or the ship PR's CI (#461) |
+| Chromatic | one run for the whole batch, by CI on the ship PR (#461) |
 | Visual QA | Bex reviews every issue whose `Done` comment says `Visual QA: pending ship`: in Chromatic, in the deploy preview of the ship PR, or by hand. A vspec issue still gets its comparison table |
+
+**Bex is asked once, in one popup:** Chromatic, Visual QA, the release text (with `--release`) and
+the merge (`docs/ship-prompt.md` step 3a, #551).
 
 An issue that fails either gate: fix it with a new PR into `next` before shipping, or revert
 its merge on the ship branch and ship the rest. The reverted issue stays `Done`, does not

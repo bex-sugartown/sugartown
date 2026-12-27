@@ -1,6 +1,12 @@
 # PROMPT — Sugartown Release Assistant
-**Version:** v10 (2026-12-13)
-**Supersedes:** v9 (2026-11-06)
+**Version:** v11 (2026-12-27)
+**Supersedes:** v10 (2026-12-13)
+
+> **v10 → v11 changes (issue #550):**
+> - The release is cut inside a ship, on the ship branch. STEP 3C commits it before the review, and
+>   the review is one question in the ship's single approval (`docs/ship-prompt.md` step 3a).
+> - The tag and the Sanity draft come after the merge and a green CI run (ship step 7), so nothing
+>   is left for the next ship.
 
 > **v9 → v10 changes (issue #358):**
 > - Five gates become one **RELEASE REVIEW**. Steps 1 and 2 no longer stop: their output goes
@@ -64,17 +70,12 @@ Reality (epic docs) → Changelog → Release Notes
 
 ## HOW TO USE THIS PROMPT
 
-Paste this entire prompt into Claude Code at the start of a release session.
+Run it through `/st-ship --release`. `docs/ship-prompt.md` step 2f calls STEP 0 to STEP 3C, and its
+step 7 calls STEP 3D and STEP 3E. `/st-release` typed alone starts the same ship.
 
-**The release process has one gate: the RELEASE REVIEW, after Step 3B.** Steps 0 to 3B run
-without stopping and draft everything to scratch files outside the repo. The review shows the
-version, the Step 1 and Step 2 lists and the commit plan, and links the drafted CHANGELOG entry
-and Release Notes. Nothing is written to the repo, git or Sanity until it is approved. (#358:
-none of the five gates this replaced was Tier 1, and everything they guarded is local.)
-
-The review is an `AskUserQuestion` select list (`docs/conventions/human-gate-conventions.md`):
-"Reviewed, write and commit it" / "Needs edits, I'll list them" / "Stop". `/st-release` has no
-push gate.
+**The release has one gate: the RELEASE REVIEW, a question in the ship's approval popup (step 3a).**
+STEP 0 to 3C run without stopping, on the ship branch. Nothing reaches `main`, and nothing is
+tagged, published or written to Sanity, until that question is approved.
 
 ---
 
@@ -152,7 +153,7 @@ log but missing from `[Unreleased]` (Step 0) is listed there as a gap, not silen
 
 ## STEP 2 — NORMALIZE (Mechanical Reduction)
 
-AI takes the human-approved Step 1 bullets and reduces them to:
+AI takes the Step 1 bullets and reduces them to:
 - Deduplicated bullets
 - Flat structure
 - Outcome-only
@@ -254,8 +255,7 @@ Brief descriptor. Aggregates vX.Y.1–vX.Y.Z (the patch mini-releases since the 
 This is the permanent historical record.
 
 **Draft it, don't write it.** Save the entry to `changelog-vX.(Y+1).0.md` in the session's
-scratchpad (any folder outside the repo). `CHANGELOG.md` is not touched until the RELEASE REVIEW
-is approved. Continue to Step 3B.
+scratchpad (any folder outside the repo). Step 3C writes it to `CHANGELOG.md`. Continue to Step 3B.
 
 ---
 
@@ -330,7 +330,7 @@ It may not introduce an item the CHANGELOG line doesn't already name.
 - The "Issues in this release" section is always required (omit it only if the CHANGELOG entry cites no ID, and say so).
 
 **Issue-list rules:**
-- Every issue or epic ID cited in the approved CHANGELOG entry appears in the list, as written there (`#n`, `ST-n` or `SUG-n`). Build it from the CHANGELOG entry, never from memory.
+- Every issue or epic ID cited in the CHANGELOG entry appears in the list, as written there (`#n`, `ST-n` or `SUG-n`). Build it from the CHANGELOG entry, never from memory.
 - `#n` and `ST-n` with the same n are one row, written `#n (ST-n)`. `SUG-n` is a separate, legacy ID (Linear is retired) and keeps its own row.
 - Titles: for `#n` and `ST-n` run `gh issue view n --json title,state` (fall back to `gh pr view n`). For `SUG-n` use the first heading of `docs/shipped/SUG-n-*.md` or, if it was archived, `docs/archive/*/shipped/SUG-n-*.md`. A title that cannot be found says `(title not found)`; it is not guessed.
 - A section under "What changed" cites its issue number in a trailing parenthetical where the CHANGELOG line carries one. This adds no change.
@@ -371,48 +371,9 @@ It may not introduce an item the CHANGELOG line doesn't already name.
 **Draft it, don't write it.** Save the notes to `release-notes-vX.(Y+1).0.md` in the same
 scratch folder as the Step 3A draft.
 
-### ✅ RELEASE REVIEW — STOP (the only gate)
-
-AI prints, in this order:
-
-1. The version: `vX.Y.Z → vX.(Y+1).0`.
-2. Gaps from Step 0 (git changes missing from `[Unreleased]`), or "none".
-3. The Step 1 bullets and the Step 2 normalized list.
-4. A link to each scratch draft: the CHANGELOG entry (3A) and the Release Notes (3B).
-5. The commit plan:
-
-```
-Files to commit:
-  CHANGELOG.md          ([Unreleased] → [X.(Y+1).0], empty [Unreleased] restored)
-  RELEASE_NOTES.md      (updated to vX.(Y+1).0)
-  docs/release-notes/RELEASE_NOTES_vX.(Y+1).0.md
-  package.json          (X.Y.Z → X.(Y+1).0)
-  apps/web/package.json (X.Y.Z → X.(Y+1).0)
-
-Proposed commit message:
-  docs: release vX.(Y+1).0 — [brief descriptor]
-```
-
-Then asks via `AskUserQuestion`. The question repeats both draft links:
-
-```
-Question: "Release vX.(Y+1).0: drafts at <changelog link> and <release notes link>. Write and commit it?"
-Options:
-  - "Reviewed, write and commit it"
-  - "Needs edits, I'll list them"   (AI revises the drafts, then asks this again)
-  - "Stop"                          (nothing written; the drafts stay in the scratchpad)
-```
-
-**AI must not write to the repo, commit, tag or touch Sanity until "Reviewed, write and commit
-it" is selected.** A "Needs edits" that changes the CHANGELOG draft regenerates the Release Notes
-from it before asking again (Artifact Hierarchy Rule).
-
----
-
 ### STEP 3C — Output Artifacts, Version Bump and Commit
 
-On "Reviewed, write and commit it", AI writes to disk in this order, copying the approved drafts
-verbatim:
+On the ship branch, AI writes to disk in this order, copying the drafts verbatim:
 
 1. Replace `[Unreleased]` in `CHANGELOG.md` with the approved entry, and restore an empty
    `[Unreleased]` above it
@@ -421,8 +382,8 @@ verbatim:
 4. Write `docs/release-notes/RELEASE_NOTES_vX.(Y+1).0.md` — permanent archive copy
 5. Bump version in `package.json` (root) from `X.Y.Z` → `X.(Y+1).0`
 6. Bump version in `apps/web/package.json` to `X.(Y+1).0`
-7. Commit exactly the files in the commit plan, with the commit message shown in the review.
-   No second confirmation: the review approved this commit.
+7. Commit exactly those files as `docs: release vX.(Y+1).0 — [brief descriptor]`. No question: the
+   commit reaches `main` only through the approval in ship step 3a.
 
 **Release notes file convention:**
 - `RELEASE_NOTES.md` (repo root) — always reflects the current MINOR release. Replaced on each full release.
@@ -431,35 +392,31 @@ verbatim:
 
 ---
 
+### ✅ RELEASE REVIEW (the only gate, asked in ship step 3a)
+
+Before the popup, AI prints:
+
+1. The version: `vX.Y.Z → vX.(Y+1).0`.
+2. Gaps from Step 0 (git changes missing from `[Unreleased]`), or "none".
+3. Links to `CHANGELOG.md` and `docs/release-notes/RELEASE_NOTES_vX.(Y+1).0.md` on the ship branch.
+
+"Needs edits, I'll list them": change the CHANGELOG entry first, rebuild the Release Notes from it
+(Artifact Hierarchy Rule), commit as `docs: edit release vX.(Y+1).0`, push, and let ship step 3a
+ask again.
+
+---
+
 ### STEP 3D — Tag the Release
 
-Immediately after the Step 3C commit is created, tag it:
+Ship step 7 tags the release commit and pushes the tag, after the merge and a green CI run on
+`main`. Do not tag earlier: an edit asked for in the review would leave the tag on the wrong commit.
 
-```bash
-git tag -a vX.(Y+1).0 -m "Release vX.(Y+1).0"
-```
-
-No separate gate: tagging the commit the RELEASE REVIEW approved is the same action, not a new one.
-The tag is annotated. `/st-ship` PHASE 3 step 3 pushes it with `git push origin <tag>` after the
-ship's pull request merges, so the tag points at a commit already on `main` (#376).
-
-**Stop at the commit and tag. Do not push either, and do not ask whether to.** They stay
-local and ship with whatever `/st-ship` runs next, like any other close-out commit — pushing here
-buys a second Netlify deploy for work the `/st-ship` that just ran already deployed (measured
-2026-08-21, both billed; ST-103).
-
-This is the end of `/st-release`'s own writes. The verify-before-release ordering is unchanged:
-`/st-release` still runs only after `/st-ship` Phase 3 step 5 confirms CI succeeded.
-
-**Milestone assignment and the GitHub Release are not done here.** `gh release create --help`
-is explicit: a tag has to exist on GitHub before a release can be built from it, and this
-commit and tag are local-only until a future `/st-ship` pushes them. Both happen in
-`docs/ship-prompt.md` PHASE 3 step 8, triggered once the push actually lands them on origin.
+The milestone and the GitHub Release follow in ship step 8. Do not create them here.
 
 ### STEP 3E — Create the Sanity Draft
 
-After the tag, create the release's `releaseNote` document in Sanity as a **draft**. This is
-the last write `/st-release` makes. No separate gate: the text written is the Release Notes
+After the tag is pushed (ship step 7), create the release's `releaseNote` document in Sanity as a
+**draft**. No separate gate: the text written is the Release Notes
 approved at the RELEASE REVIEW, and the document stays a draft until a human publishes it.
 
 Use `create_documents` (project `poalmzla`, dataset `production`) with a `drafts.` ID. Do not
@@ -516,7 +473,7 @@ set — the queue stays the human's.
 
 ## RELEASE COMPLETION CHECKLIST
 
-After the RELEASE REVIEW is approved and Steps 3C to 3E have run, AI prints this checklist so the human can track what was produced:
+After ship step 8 has run, AI prints this checklist so the human can track what was produced:
 
 ```
 ━━━ RELEASE vX.(Y+1).0 COMPLETE ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -524,9 +481,8 @@ Artifacts:
   ✅  CHANGELOG.md — [X.(Y+1).0] entry written, [Unreleased] reset
   ✅  RELEASE_NOTES.md — updated to vX.(Y+1).0
   ✅  docs/release-notes/RELEASE_NOTES_vX.(Y+1).0.md — archived
-  ✅  Committed: [commit hash] — local, ships with the next `/st-ship`
-  ✅  Tagged: vX.(Y+1).0 — local, ships with the next `/st-ship`
-       (milestone + GitHub Release happen later, in `/st-ship` PHASE 3 step 8)
+  ✅  Committed: [commit hash], on `main`
+  ✅  Tagged: vX.(Y+1).0, on origin; GitHub Release and milestone done
   ✅  Sanity draft: releaseNote vX.(Y+1).0 created, unpublished. Open Studio > Release Note > Publish.
 
 Version bumps confirmed:
@@ -534,8 +490,7 @@ Version bumps confirmed:
   ✅  apps/web/package.json → X.(Y+1).0
 
 Release completeness (`pnpm check:release`):
-  [paste its output. Outstanding steps are expected here: the tag, GitHub Release, milestone
-   and published Sanity note finish in the next `/st-ship`.]
+  [paste its output. Only the published Sanity note may be outstanding.]
 
 Validators run:
   [paste final validator output here or note "not run"]
@@ -550,9 +505,9 @@ Unshipped work logged:
 ## Enforcement Rules (Hard Fail Conditions)
 
 Fail if:
-- AI writes to the repo, commits or tags before the RELEASE REVIEW is approved. (Scratch drafts outside the repo are expected.)
-- The RELEASE REVIEW is presented as free-form chat text instead of an `AskUserQuestion` call, or its question omits the links to the drafts.
-- What is written in Step 3C differs from the drafts approved at the review.
+- The release commit is made anywhere but the ship branch, or the ship merges before the RELEASE REVIEW is approved.
+- The RELEASE REVIEW is presented as free-form chat text instead of an `AskUserQuestion` call, or its question omits the links to the two files.
+- The text on `main` differs from the text approved at the review.
 - Release Notes include a change not present in CHANGELOG.
 - CHANGELOG omits a normalized change from Step 2.
 - Marketing language appears in CHANGELOG.
@@ -561,8 +516,7 @@ Fail if:
 - Empty surfaces are included in CHANGELOG (e.g. `### apps/storybook` with no bullets).
 - The full release version is a patch number (e.g. `[0.23.27]`) — full releases must always be MINOR (`[0.24.0]`).
 - `/st-release` publishes the Sanity `releaseNote`, or writes it by any tool that rewrites content. It creates a draft and stops.
-- `/st-release` attempts to create a GitHub milestone or GitHub Release itself. It cannot — the tag
-  it just created is local — and must not try. That work belongs to `/st-ship` PHASE 3 step 8.
+- A tag is created before the merge and a green CI run on `main`.
 
 If failure, output:
 
