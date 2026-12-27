@@ -2,6 +2,9 @@
 """Tests for stamp.py, including the check that fails when MediaLabel.module.css drifts from label-spec.json."""
 import os, re, sys, tempfile, unittest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+OPENED = set()  # every file opened from here on, read by tearDownModule
+sys.addaudithook(lambda event, args: OPENED.add(os.path.realpath(args[0])) if event == "open" and isinstance(args[0], str) else None)
+
 import stamp
 from PIL import Image
 
@@ -10,25 +13,22 @@ CSS = os.path.join(stamp.ROOT, "packages", "design-system", "src", "components",
 WEB_LABEL = os.path.join(stamp.ROOT, "apps", "web", "src", "lib", "provenance.js")
 CHIP_CSS = os.path.join(stamp.ROOT, "packages", "design-system", "src", "components", "Chip", "Chip.module.css")
 TOOL_LIST = os.path.join(stamp.ROOT, "apps", "studio", "schemas", "objects", "aiToolList.ts")  # ST-204: shared with AiGeneratedInput
-SPEC = os.path.join(stamp.HERE, "label-spec.json")
 TOKENS = os.path.join(stamp.STYLES, "tokens.css")
-THEME = os.path.join(stamp.STYLES, "theme.pink-moon.css")
 HOOK = os.path.join(stamp.ROOT, ".husky", "pre-commit")
-# Every repo file the drift checks read. Add a file here when a test starts reading it.
-WATCHED = (CSS, WEB_LABEL, CHIP_CSS, TOOL_LIST, SPEC, TOKENS, THEME, HOOK)
 
 
-class HookWatchesEveryFile(unittest.TestCase):
-    """#535: the hook watched a folder that had been renamed, so a label change ran nothing."""
-
-    def test_hook_pattern_matches_each_file(self):
-        hook = open(HOOK).read()
-        pattern = re.search(r'grep -qE "([^"]+)"; then\n\s*pnpm validate:ai-provenance', hook)
-        self.assertIsNotNone(pattern, "the hook no longer runs validate:ai-provenance")
-        for path in WATCHED:
-            rel = os.path.relpath(path, stamp.ROOT)
-            self.assertTrue(os.path.exists(path), f"{rel} does not exist")
-            self.assertRegex(rel, pattern.group(1), f"staging {rel} does not run this check")
+def tearDownModule():
+    """#535: the hook watched a renamed folder, so a label change ran nothing. Every repo file these
+    tests opened must match the hook's pattern. Runs last, so it needs no list of files."""
+    pattern = re.search(r'grep -qE "([^"]+)"; then\n\s*pnpm validate:ai-provenance', open(HOOK).read())
+    if not pattern:
+        raise AssertionError(".husky/pre-commit no longer runs validate:ai-provenance")
+    read = {os.path.relpath(p, stamp.ROOT) for p in OPENED if p.startswith(stamp.ROOT + os.sep)}
+    if os.path.relpath(CSS, stamp.ROOT) not in read and len(sys.argv) == 1:
+        raise AssertionError("no file reads were recorded, so this check proves nothing")
+    missed = sorted(f for f in read if not re.search(pattern.group(1), f))
+    if missed:
+        raise AssertionError(f"staging these files does not run this check, add them to .husky/pre-commit: {missed}")
 
 
 class SpecMatchesCss(unittest.TestCase):
