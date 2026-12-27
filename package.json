@@ -1,6 +1,6 @@
 {
   "name": "sugartown-monorepo",
-  "version": "0.44.0",
+  "version": "0.45.0",
   "private": true,
   "type": "module",
   "description": "Sugartown.io mini-monorepo: composable MACH reference architecture",
@@ -83,7 +83,7 @@
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.1",
     "husky": "^9.0.0",
-    "knip": "^6.57.0",
+    "knip": "^6.58.0",
     "linkedom": "^0.18.15",
     "nanoid": "^5.1.16",
     "prettier": "^3.10.3",

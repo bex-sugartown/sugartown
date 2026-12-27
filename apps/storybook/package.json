@@ -1,5 +1,5 @@
 {
-  "name": "storybook",
+  "name": "@sugartown/storybook",
   "version": "1.0.0",
   "private": true,
   "scripts": {
@@ -22,10 +22,10 @@
     "react-router-dom": "^7.18.8"
   },
   "devDependencies": {
-    "@storybook/addon-a11y": "^11.0.7",
-    "@storybook/addon-docs": "^11.0.7",
-    "@storybook/addon-vitest": "~11.0.7",
-    "@storybook/react-vite": "^11.0.7",
+    "@storybook/addon-a11y": "^11.1.0",
+    "@storybook/addon-docs": "^11.1.0",
+    "@storybook/addon-vitest": "~11.1.0",
+    "@storybook/react-vite": "^11.1.0",
     "@sugartown/eslint-config": "workspace:*",
     "@sugartown/tsconfig": "workspace:*",
     "@types/react": "^19.3.4",
@@ -36,7 +36,7 @@
     "chromatic": "^18.19.1",
     "eslint": "^8.56.0",
     "playwright": "~1.66.1",
-    "storybook": "11.0.7",
+    "storybook": "11.1.0",
     "typescript": "^5.9.3",
     "vite": "^7.3.8",
     "vitest": "~4.1.12"

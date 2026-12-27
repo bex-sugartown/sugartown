@@ -1,5 +1,5 @@
 # PROMPT — Sugartown Morning Housekeeping
-**Version:** v3 (2026-11-06)
+**Version:** v4 (2026-12-27)
 **Run with:** Claude Code (project context required)
 **When to use:** First thing in the morning, before starting new work
 
@@ -9,7 +9,7 @@
 
 Runs a complete git health check on the Sugartown monorepo, then delivers a plain-English briefing: what state everything is in, what's unfinished, what needs action before starting new work, and what the recommended first moves are.
 
-It reads. It does not commit, merge, delete, or push anything without explicit confirmation at each step.
+It reads, does the safe tidying in Phase 3 without asking, then asks at most once, for real decisions (#553).
 
 ---
 
@@ -146,6 +146,15 @@ pnpm validate:schema-parity
 ```
 - Exit 0: no drift, say nothing. Exit 1: report it under Unfinished Business. A schema deployed from an unmerged branch is the usual cause; the next push to `main` fails CI until that branch merges or `npx sanity schema deploy` is re-run from `main`.
 - On any other branch the result compares that branch, not `main`. Skip the check there and say so.
+
+**Open pull requests and the orphan list** (#552, #553)
+```bash
+gh pr list --state open --json number,title,author,baseRefName,headRefName,mergeStateStatus,statusCheckRollup
+pnpm -s validate:links
+```
+- A `⚠️` line from `validate:links` names an entry to delete from
+  `apps/web/scripts/graph-orphans-allowlist.json`. Report it under Unfinished Business. This is the
+  only place that warning is read.
 
 **Sanity Studio** — are there available package updates?
 Check the installed `sanity` version in `apps/studio/package.json` and note it in the briefing. A full upgrade check can be done manually if needed.
@@ -331,7 +340,7 @@ Use this priority order:
 4. Get onto the right branch for today's work
 5. Pull any remaining remote updates (only if `/st-switch` wasn't needed)
 
-If an action requires a judgment call (e.g. "should I delete this branch?"), ask me before acting — don't decide unilaterally.
+Leave out anything Phase 3 does without asking. A judgment call goes in Phase 3's one popup.
 
 ---
 
@@ -379,38 +388,30 @@ If the tree has unpushed commits from a previous session, flag it as unfinished 
 
 ---
 
-### PHASE 3 — EXECUTE (with confirmation)
+### PHASE 3 — TIDY, THEN ASK ONCE
 
-After delivering the briefing, AI asks via `AskUserQuestion`:
+**First, do these without asking, and report each in one line (#553):**
 
-```
-Question: "Ready to execute the recommended actions?"
-Options:
-  - "Yes — walk me through them one at a time"
-  - "Not now — I'll review manually"
-  - "Skip — nothing needs action"
-```
+| Action | Only when | How |
+|---|---|---|
+| Update local `main` and `next` | no `origin/handoff/*` branch is waiting and the tree has no changes beyond the generated stats files | checked-out branch: `git pull --ff-only`; the other: `git fetch origin next:next` (or `main:main`). Refused: leave it and report |
+| Delete merged local branches | every commit is in `origin/next`, and it is not `main`, `next`, the current branch or open in a worktree | list with `git branch --merged origin/next`; print each name and commit ID; `git branch -d <name>`. Refused: leave it and report. Never `-D` |
+| Refresh a stats PR | it is open, behind `main`, and its failure is already fixed on `main` | `gh pr update-branch <n>`; its auto-merge lands it |
+| Merge a Dependabot PR into `next` | base is `next`, every check that ran passed, and no one has asked for changes | `gh pr merge <n> --merge --match-head-commit <sha>` |
 
-On "Yes — walk me through them one at a time":
-- Do **one action at a time**
-- Show me the exact command before running it
-- Tell me what it will do in plain English
-- Ask via `AskUserQuestion`:
-  ```
-  Question: "[plain-English description of the action] — go ahead?"
-  Options:
-    - "Yes — do it"
-    - "Skip this one"
-    - "Stop — pause here"
-  ```
-- After each action, briefly confirm what happened
-- Do not batch actions together without asking
+If a condition does not hold, do not do it: report it, or ask in the popup below.
 
-**Stale dev servers and orphans:** for each server or orphan flagged in Running processes, offer a restart as its own action. Show the PID and age, then ask via `AskUserQuestion` ("Restart the web dev server (pid N, 7 days old)?"). On yes, stop it with `preview_stop` if `preview_list` knows it, otherwise `kill <pid>`, then start it again with `preview_start`.
+**Then ask once.** Put what is left in one `AskUserQuestion` call, up to 4 questions, recommended
+option first with its cost. Say in each question what the action does, in plain English. With
+nothing left to decide, open no popup.
+
+**Stale dev servers and orphans** are one question: "Restart the N servers that are more than a day
+old?" Name each with its port and age. On yes, stop each with `preview_stop` if `preview_list` knows
+it, otherwise `kill <pid>`, then start it again with `preview_start`.
 
 **Hard rules for execution:**
 - Never `git push --force` under any circumstances
-- `git reset --hard`, branch deletion (local or remote), and merges into `main` each require their own confirmation — show the specific detail (last commit for a deletion, the branch name for a merge, an explicit destructive-action warning for `reset --hard`), then ask via `AskUserQuestion`:
+- `git reset --hard`, deleting a remote branch or a local one with unmerged commits, and merges into `main` each require their own confirmation — show the specific detail (last commit for a deletion, the branch name for a merge, an explicit destructive-action warning for `reset --hard`), then ask via `AskUserQuestion`:
   ```
   Question: "[specific destructive action, e.g. 'Delete branch feat/foo — last commit: abc123 fix something'] — confirm?"
   Options:
@@ -418,7 +419,7 @@ On "Yes — walk me through them one at a time":
     - "Stop — let me review again"
   ```
 - Stash operations: always name the stash before creating it
-- If anything looks ambiguous or risky, stop and ask
+- If anything looks ambiguous or risky, leave it and put it in the popup
 
 ---
 
@@ -432,7 +433,8 @@ Morning housekeeping complete.
 Branch: [current branch]
 Uncommitted changes: [none / list]
 Unmerged branches: [none / list]
-Actions taken: [list or "none"]
+Tidied without asking: [list or "none"]
+Actions approved and done: [list or "none"]
 Actions skipped: [list or "none"]
 
 Ready to work. ✓

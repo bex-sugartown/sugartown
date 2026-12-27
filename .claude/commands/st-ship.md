@@ -1,3 +1,3 @@
 Read and follow the instructions in `./docs/ship-prompt.md` exactly.
 
-Flag: **$ARGUMENTS**. If it contains `--release`, after the ship steps complete (push, deploy verified, CI concluded `success`), also read and follow `./docs/workflows/release-assistant-prompt.md` in full — do not reimplement release logic here, invoke it as its own gated flow. If no `--release` flag, skip that step entirely.
+Flag: **$ARGUMENTS**. If it contains `--release`, the ship also cuts a version: run step 2f, which follows `./docs/workflows/release-assistant-prompt.md` on the ship branch before the pull request opens. Without the flag, skip step 2f.
