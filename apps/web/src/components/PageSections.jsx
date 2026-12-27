@@ -15,7 +15,7 @@ import { heroImageUrl } from '../lib/heroImage'
 import StatTileSection from './StatTileSection'
 // #317: stats.json loads on demand (useStats), never in the entry chunk.
 import { formatMeasuredDate, statsMeasuredAt, useStats } from '../lib/stats'
-import { TRUST_LINKS, getCanonicalPath, getTypeEyebrow } from '../lib/routes'
+import { TRUST_LINKS, getCanonicalPath, getSeriesEyebrow, getTypeEyebrow } from '../lib/routes'
 import RichText from './RichText'
 import CardBuilderSection from './CardBuilderSection'
 import ImageLightbox from './ImageLightbox'
@@ -159,6 +159,8 @@ export function HeroSection({ section }) {
   const aiLabel = hasImage ? aiLabelProps(backgroundImage) : undefined
   // #393: on article, node, case study and release note pages the eyebrow is the type label, linked to its archive.
   const typeEyebrow = section._meta?.docType ? getTypeEyebrow(section._meta.docType, eyebrow) : null
+  // #396: a piece in a series names the series there instead. A custom typed eyebrow still wins.
+  const seriesEyebrow = typeEyebrow ? getSeriesEyebrow(section._meta.series, section._meta.partNumber) : null
 
   if (hasImage) {
     const x = backgroundImage.hotspot?.x ?? 0.5
@@ -226,7 +228,9 @@ export function HeroSection({ section }) {
   // Hero content elements — shared between panel and non-panel rendering
   const heroElements = (
     <>
-      {typeEyebrow
+      {seriesEyebrow
+        ? <span className={styles.heroEyebrow}>Series · <Link className={styles.eyebrowLink} to={seriesEyebrow.href}>{seriesEyebrow.label}</Link></span>
+        : typeEyebrow
         ? <span className={styles.heroEyebrow}><Link className={styles.eyebrowLink} to={typeEyebrow.href}>{typeEyebrow.label}</Link></span>
         : eyebrow && <span className={styles.heroEyebrow}>{eyebrow}</span>}
       {heading && <h1 className={styles.heroHeading}>{heading}</h1>}

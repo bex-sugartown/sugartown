@@ -24,8 +24,8 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs'
 import { resolve, dirname } from 'path'
 import { fileURLToPath } from 'url'
 import { MIN_INDEXABLE_ITEMS } from '../src/lib/indexability.js'
-import { getCanonicalPath } from '../src/lib/routes.js'
-import { SITEMAP_TYPES, TAXONOMY_REFS } from '../src/lib/contentTypes.js'
+import { getCanonicalPath, SERIES_ROUTES } from '../src/lib/routes.js'
+import { SITEMAP_TYPES, TAXONOMY_REFS, SERIES_PARTS } from '../src/lib/contentTypes.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
@@ -81,6 +81,7 @@ const PRIORITY_MAP = {
   releaseNote: { priority: '0.5', changefreq: 'yearly' },
   node: { priority: '0.6', changefreq: 'weekly' },
   glossaryTerm: { priority: '0.5', changefreq: 'monthly' },
+  series: { priority: '0.5', changefreq: 'monthly' },
   archivePage: { priority: '0.6', changefreq: 'weekly' },
   category: { priority: '0.4', changefreq: 'monthly' },
   tag: { priority: '0.4', changefreq: 'monthly' },
@@ -94,6 +95,7 @@ const PRIORITY_MAP = {
 const STATIC_ROUTES = [
   { path: '/', priority: '1.0', changefreq: 'weekly' },
   { path: '/sitemap', priority: '0.3', changefreq: 'weekly' },
+  { path: SERIES_ROUTES.root, priority: '0.6', changefreq: 'weekly' },
 ]
 
 // ─── GROQ query ─────────────────────────────────────────────────────────────
@@ -109,6 +111,7 @@ const sitemapQuery = `
     "noIndex": coalesce(seo.noIndex, false),
     "itemCount": count(*[_type in ["article", "node", "caseStudy"] && defined(slug.current) && !(_id in path("drafts.**")) && ^._id in ${TAXONOMY_REFS}]),
     "termCount": count(*[_type == "glossaryTerm" && !(_id in path("drafts.**")) && ^._id in ${TAXONOMY_REFS}]),
+    "partCount": count(${SERIES_PARTS}[!(_id in path("drafts.**"))]),
     "canonicalUrl": seo.canonicalUrl
   }
 `
@@ -205,11 +208,13 @@ async function main() {
   // Filter out noIndex documents and build URL entries
   // #257: a tag, tool or category the site itself serves with noindex (fewer than MIN_INDEXABLE_ITEMS
   // items) stays out of the sitemap, the same rule as TaxonomyDetailPage and ToolDetailPage.
-  const isThinTaxonomy = (d) =>
+  // #396: so does a series with no parts, as in SeriesPage.
+  const isThin = (d) =>
     (d._type === 'tag' || d._type === 'tool') ? d.itemCount < MIN_INDEXABLE_ITEMS
     : d._type === 'category' ? d.itemCount + d.termCount < MIN_INDEXABLE_ITEMS
+    : d._type === 'series' ? d.partCount === 0
     : false
-  const indexable = docs.filter(d => !d.noIndex && !isThinTaxonomy(d))
+  const indexable = docs.filter(d => !d.noIndex && !isThin(d))
   const excluded = docs.length - indexable.length
   console.log(`   ${indexable.length} indexable, ${excluded} excluded (noIndex or under ${MIN_INDEXABLE_ITEMS} items)\n`)
 

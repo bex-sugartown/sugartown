@@ -9,7 +9,7 @@
  *   namespace  first URL segment of a detail page; none means the page sits at /:slug
  *   archive    true when /<namespace> is an archivePage listing of this type
  *   taxonomy   true for the five taxonomy types
- *   sitemap    false keeps the type out of /sitemap and sitemap.xml
+ *   sitemap    false keeps the type out of /sitemap and sitemap.xml (a series with no parts is left out too)
  *
  * The order is the group order on /sitemap.
  */
@@ -20,8 +20,7 @@ export const CONTENT_TYPES = {
   releaseNote:  { label: 'Release Note', plural: 'Release Notes',   namespace: 'releases',     archive: true },
   node:         { label: 'Node',         plural: 'Knowledge Graph', namespace: 'nodes',        archive: true },
   glossaryTerm: { label: 'Term',         plural: 'Glossary',        namespace: 'glossary' },
-  // Out of the sitemap while a test series is published.
-  series:       { label: 'Series',       plural: 'Series',          namespace: 'series',       sitemap: false },
+  series:       { label: 'Series',       plural: 'Series',          namespace: 'series' },
   page:         { label: 'Page',         plural: 'Pages' },
   archivePage:  { label: 'Archive Page', plural: 'Archive Pages' },
   project:      { label: 'Project',      plural: 'Projects',        namespace: 'projects',     taxonomy: true },
@@ -61,3 +60,6 @@ export const SITEMAP_TYPES = entries.filter(([, t]) => t.sitemap !== false).map(
  * `^._id in ${TAXONOMY_REFS}`, never `references(^._id)`: that also counts a link in the text (#244).
  */
 export const TAXONOMY_REFS = '[...authors[]._ref, ...categories[]._ref, ...tags[]._ref, ...projects[]._ref, ...tools[]._ref]'
+
+/** GROQ: the parts of the current series doc. Only the part side stores the link (#243). */
+export const SERIES_PARTS = '*[_type in ["article", "node", "caseStudy", "page"] && series._ref == ^._id && defined(slug.current)]'
