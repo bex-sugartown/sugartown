@@ -453,7 +453,7 @@ After delivering the briefing, run these steps in order without asking between t
      tag_date=$(git log -1 --format=%ad --date=short vX.Y.0)
 
      # closed from the previous release to this release's own date, with no milestone yet
-     gh issue list --state closed --search "closed:$prev_date..$tag_date" --json number,milestone \
+     gh issue list --state closed --limit 1000 --search "closed:$prev_date..$tag_date" --json number,milestone \
        | jq -r '.[] | select(.milestone == null) | .number' > /tmp/release-candidates
 
      # confirm each is actually Shipped on the board, not Canceled or closed for another reason
