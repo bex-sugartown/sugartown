@@ -1,5 +1,6 @@
 import {defineArrayMember, defineField} from 'sanity'
 import {ImageIcon, CodeIcon, ThListIcon, RemoveIcon, LinkIcon, BookIcon} from '@sanity/icons'
+import {INTERNAL_LINK_TARGETS} from './internalLinkTargets'
 
 /**
  * Portable Text Configurations
@@ -63,13 +64,7 @@ export const summaryPortableText = [
               name: 'internalRef',
               title: 'Internal Page',
               type: 'reference',
-              to: [
-                {type: 'page'},
-                {type: 'article'},
-                {type: 'caseStudy'},
-                {type: 'node'},
-                {type: 'archivePage'},
-              ],
+              to: INTERNAL_LINK_TARGETS,
               hidden: ({parent}) => parent?.type !== 'internal',
             }),
           ]
@@ -204,13 +199,7 @@ export const compactPortableText = [
               name: 'internalRef',
               title: 'Internal Page',
               type: 'reference',
-              to: [
-                {type: 'page'},
-                {type: 'article'},
-                {type: 'caseStudy'},
-                {type: 'node'},
-                {type: 'archivePage'},
-              ],
+              to: INTERNAL_LINK_TARGETS,
               hidden: ({parent}) => parent?.type !== 'internal',
             }),
           ]
@@ -291,13 +280,7 @@ export const metadataPortableText = [
               name: 'internalRef',
               title: 'Internal Page',
               type: 'reference',
-              to: [
-                {type: 'page'},
-                {type: 'article'},
-                {type: 'caseStudy'},
-                {type: 'node'},
-                {type: 'archivePage'},
-              ],
+              to: INTERNAL_LINK_TARGETS,
               hidden: ({parent}) => parent?.type !== 'internal',
             }),
           ]
@@ -373,13 +356,7 @@ export const standardPortableText = [
               name: 'internalRef',
               title: 'Internal Page',
               type: 'reference',
-              to: [
-                {type: 'page'},
-                {type: 'article'},
-                {type: 'caseStudy'},
-                {type: 'node'},
-                {type: 'archivePage'},
-              ],
+              to: INTERNAL_LINK_TARGETS,
               hidden: ({parent}) => parent?.type !== 'internal',
             }),
             defineField({

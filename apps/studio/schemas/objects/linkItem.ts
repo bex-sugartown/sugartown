@@ -1,5 +1,6 @@
 import {defineType, defineField} from 'sanity'
 import {LinkIcon} from '@sanity/icons'
+import {INTERNAL_LINK_TARGETS} from './internalLinkTargets'
 
 /**
  * Link Item — reusable internal/external link object.
@@ -13,8 +14,7 @@ import {LinkIcon} from '@sanity/icons'
  * - Optional display label (internal refs can derive from doc title)
  * - Optional open-in-new-tab behavior
  *
- * Internal targets include all slug-bearing document types:
- * page, article, caseStudy, node, archivePage.
+ * Internal targets: internalLinkTargets.ts, shared with body-text links.
  */
 export default defineType({
   name: 'linkItem',
@@ -39,13 +39,7 @@ export default defineType({
       name: 'internalRef',
       title: 'Internal Page',
       type: 'reference',
-      to: [
-        {type: 'page'},
-        {type: 'article'},
-        {type: 'caseStudy'},
-        {type: 'node'},
-        {type: 'archivePage'}
-      ],
+      to: INTERNAL_LINK_TARGETS,
       hidden: ({parent}) => parent?.type !== 'internal'
     }),
     defineField({
@@ -80,11 +74,12 @@ export default defineType({
       label: 'label',
       type: 'type',
       internalTitle: 'internalRef.title',
+      internalName: 'internalRef.name', // taxonomy docs have a name, not a title
       internalSlug: 'internalRef.slug.current',
       externalUrl: 'externalUrl'
     },
-    prepare({label, type, internalTitle, internalSlug, externalUrl}) {
-      const displayLabel = label || internalTitle || 'Untitled Link'
+    prepare({label, type, internalTitle, internalName, internalSlug, externalUrl}) {
+      const displayLabel = label || internalTitle || internalName || 'Untitled Link'
       let subtitle = 'No destination'
       if (type === 'internal') subtitle = internalSlug ? `/${internalSlug}` : '⚠ No page selected'
       if (type === 'external') subtitle = externalUrl || '⚠ No URL'

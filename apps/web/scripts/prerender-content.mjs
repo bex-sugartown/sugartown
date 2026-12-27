@@ -35,6 +35,7 @@ import { fileURLToPath } from 'url'
 import { generateJsonLd, generateDefinedTermJsonLd } from '../src/lib/jsonLd.js'
 import { JSONLD_PERSON_PROJECTION, JSONLD_PRIMARY_PERSON_SELECT, JSONLD_SITE_SETTINGS_QUERY } from '../src/lib/jsonLdQueries.js'
 import { getCanonicalPath, ARCHIVE_PATHS, TAXONOMY_BASE_PATHS } from '../src/lib/routes.js'
+import { TAXONOMY_REFS } from '../src/lib/contentTypes.js'
 import { SHARE_IMAGE_FIELDS, HERO_SHARE_IMAGE_PROJECTION, resolveShareImage, shareImageTags } from '../src/lib/shareImage.js'
 import { MIN_INDEXABLE_ITEMS } from '../src/lib/indexability.js'
 import { withTldr } from '../src/lib/tldr.js'
@@ -385,7 +386,7 @@ const TOOL_QUERY = `*[
 ]{
   _id, _type, name, "slug": slug.current, description, url,
   "logo": logo { asset->{ _id, url }, alt },
-  "itemCount": count(*[_type in ["article", "node", "caseStudy"] && references(^._id)])
+  "itemCount": count(*[_type in ["article", "node", "caseStudy"] && ^._id in ${TAXONOMY_REFS}])
 }`
 
 // #257: tag pages. Real content in the HTML for tags with MIN_INDEXABLE_ITEMS or more items;
@@ -394,7 +395,7 @@ const TAG_QUERY = `*[
   _type == "tag" && defined(slug.current) && !(_id in path("drafts.**"))
 ]{
   _id, _type, name, "slug": slug.current, description,
-  "items": *[_type in ["article", "node", "caseStudy"] && defined(slug.current) && references(^._id)]
+  "items": *[_type in ["article", "node", "caseStudy"] && defined(slug.current) && ^._id in ${TAXONOMY_REFS}]
     | order(coalesce(publishedAt, _createdAt) desc){ _type, title, "slug": slug.current }
 }`
 

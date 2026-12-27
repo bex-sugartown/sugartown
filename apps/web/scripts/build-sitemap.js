@@ -25,7 +25,7 @@ import { resolve, dirname } from 'path'
 import { fileURLToPath } from 'url'
 import { MIN_INDEXABLE_ITEMS } from '../src/lib/indexability.js'
 import { getCanonicalPath } from '../src/lib/routes.js'
-import { SITEMAP_TYPES } from '../src/lib/contentTypes.js'
+import { SITEMAP_TYPES, TAXONOMY_REFS } from '../src/lib/contentTypes.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
@@ -107,8 +107,8 @@ const sitemapQuery = `
     "slug": slug.current,
     _updatedAt,
     "noIndex": coalesce(seo.noIndex, false),
-    "itemCount": count(*[_type in ["article", "node", "caseStudy"] && defined(slug.current) && !(_id in path("drafts.**")) && references(^._id)]),
-    "termCount": count(*[_type == "glossaryTerm" && !(_id in path("drafts.**")) && references(^._id)]),
+    "itemCount": count(*[_type in ["article", "node", "caseStudy"] && defined(slug.current) && !(_id in path("drafts.**")) && ^._id in ${TAXONOMY_REFS}]),
+    "termCount": count(*[_type == "glossaryTerm" && !(_id in path("drafts.**")) && ^._id in ${TAXONOMY_REFS}]),
     "canonicalUrl": seo.canonicalUrl
   }
 `
