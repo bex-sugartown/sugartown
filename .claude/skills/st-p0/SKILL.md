@@ -100,7 +100,8 @@ Link every issue. Keep "Why here" to one short sentence. Leave out a section tha
 One `AskUserQuestion` call. Put the ordered list and batches in the recommended option's `preview`,
 because the popup can cover the chat.
 
-- **Board:** only when the plan promotes an issue. "Apply this order and promote N issues
+- **Board:** only when the plan changes an issue's Status or Priority. The Step 7 script sets both to
+  `Todo` and `High` on every issue it lists, so any listed issue without them counts as promoted. "Apply this order and promote N issues
   (Recommended)" / "Re-order only, promote nothing" / "Change nothing, I have edits". With nothing
   to promote, do not ask: run Step 7 first and report the old and new order (#554).
 - **Finished or duplicate issues:** a second question, only when Step 2 found some. Closing an
