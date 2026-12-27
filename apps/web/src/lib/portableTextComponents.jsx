@@ -3,19 +3,20 @@
  * portableTextComponents — shared PortableText serializer config.
  *
  * Provides consistent mark and block-type rendering across all pages
- * that use <PortableText> directly (ArticlePage, NodePage, PersonProfilePage).
+ * that use <PortableText> directly (ArticlePage, NodePage, PersonProfilePage). PageSections
+ * spreads the marks and types into its own config, so a new one added here reaches both.
  *
  * Page-specific type handlers (e.g. richImage in ArticlePage) can be merged
  * via spread: { ...portableTextComponents, types: { ...portableTextComponents.types, richImage: … } }
  */
-import { Maximize2 } from 'lucide-react'
 import { CodeBlock, CitationMarker, Media } from '../design-system'
 import { aiMediaProps } from './provenance'
 import { LinkAnnotation, TableBlock } from '../components/portableTextComponents'
 import Divider from '../components/Divider'
 import ImageLightbox from '../components/ImageLightbox'
 import { urlFor } from './sanity'
-import sectionStyles from '../components/PageSections.module.css'
+import ImageExpandButton from '../components/ImageExpandButton'
+import { headingSlug } from './plainText'
 import GlossaryTermAnnotation from '../components/GlossaryTermAnnotation'
 
 import { useState, Children } from 'react'
@@ -43,10 +44,9 @@ function isEmptyBlock(children) {
   return text.trim() === ''
 }
 
-/** Generate a slug-style anchor ID from heading text (matches PageSidebar extractToc). */
-function headingAnchor(children) {
-  const text = extractText(Children.toArray(children))
-  return text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
+/** Anchor id for a rendered heading; PageSidebar's contents list builds the same one. */
+export function headingAnchor(children) {
+  return headingSlug(extractText(Children.toArray(children)))
 }
 
 /**
@@ -71,12 +71,7 @@ function SharedInlineImage({ value }) {
           overlay={value.overlay}
           {...aiMediaProps(value)}
         />
-        <button
-          type="button"
-          className={sectionStyles.imageExpand}
-          aria-label="Expand image"
-          onClick={(e) => { e.stopPropagation(); setLightboxOpen(true) }}
-        ><Maximize2 size={20} aria-hidden="true" /></button>
+        <ImageExpandButton onExpand={() => setLightboxOpen(true)} />
         {value.caption && (
           <figcaption style={{ fontSize: '0.85rem', color: 'var(--st-color-text-muted, #555)', marginTop: '0.5rem', textAlign: 'center', fontStyle: 'italic' }}>
             {value.caption}

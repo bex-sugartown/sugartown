@@ -2,7 +2,6 @@
  * ArticlePage — renders a single Sanity `article` document.
  * Route: /articles/:slug
  */
-import { Maximize2 } from 'lucide-react'
 import { useParams } from 'react-router-dom'
 import { PortableText } from '@portabletext/react'
 import { detailPTComponents as sharedPTComponents } from '../lib/portableTextComponents'
@@ -23,6 +22,7 @@ import { useState, useEffect, useMemo } from 'react'
 import { setPreviewDoc } from '../lib/previewDoc'
 import { CitationNote, CitationZone, Media } from '../design-system'
 import { aiMediaProps } from '../lib/provenance'
+import ImageExpandButton from '../components/ImageExpandButton'
 import ImageLightbox from '../components/ImageLightbox'
 import SeoHead from '../components/SeoHead'
 import Ledger from '../components/Ledger'
@@ -32,7 +32,6 @@ import DraftBadge from '../components/DraftBadge'
 import PageSidebar, { hasSidebarContent } from '../components/PageSidebar'
 import NotFoundPage from './NotFoundPage'
 import styles from './pages.module.css'
-import sectionStyles from '../components/PageSections.module.css'
 import { withTldr } from '../lib/tldr'
 
 function ArticleInlineImage({ value }) {
@@ -54,12 +53,7 @@ function ArticleInlineImage({ value }) {
           {...aiMediaProps(value)}
           className={styles.inlineImageImg}
         />
-        <button
-          type="button"
-          className={sectionStyles.imageExpand}
-          aria-label="Expand image"
-          onClick={(e) => { e.stopPropagation(); setLightboxOpen(true) }}
-        ><Maximize2 size={20} aria-hidden="true" /></button>
+        <ImageExpandButton onExpand={() => setLightboxOpen(true)} />
         {value.caption && (
           <figcaption className={styles.inlineImageCaption}>{value.caption}</figcaption>
         )}

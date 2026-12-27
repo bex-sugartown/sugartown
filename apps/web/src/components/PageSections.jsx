@@ -1,5 +1,4 @@
-import { Maximize2 } from 'lucide-react'
-import { useState, useRef, useEffect, useCallback, useId, Children, lazy, Suspense } from 'react'
+import { useState, useRef, useEffect, useCallback, useId, lazy, Suspense } from 'react'
 import { preload } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { urlFor } from '../lib/sanity'
@@ -8,7 +7,7 @@ import { trackCtaClick } from '../lib/trackCtaClick'
 import { useReleaseNoteHref } from '../lib/useReleaseNoteHref'
 import { formatDate } from '../lib/formatDate'
 import { PortableText } from '@portabletext/react'
-import { Button, ButtonGroup, Media, Inset, CodeBlock, Callout, CitationMarker, Accordion, Grid, SectionLabel, MediaLabel } from '../design-system'
+import { Button, ButtonGroup, Media, Inset, Callout, Accordion, Grid, SectionLabel, MediaLabel } from '../design-system'
 import { getOverlayStyles, parseOverlay, ensureSvgFilter } from '@sugartown/design-system'
 import { mapCtaStyle } from '../lib/ctaVariant'
 import { aiLabelProps, aiMediaProps } from '../lib/provenance'
@@ -20,9 +19,10 @@ import { TRUST_LINKS, getCanonicalPath, getTypeEyebrow } from '../lib/routes'
 import RichText from './RichText'
 import CardBuilderSection from './CardBuilderSection'
 import ImageLightbox from './ImageLightbox'
-import { LinkAnnotation, TableBlock } from './portableTextComponents'
-import Divider from './Divider'
-import GlossaryTermAnnotation from './GlossaryTermAnnotation'
+import ImageExpandButton from './ImageExpandButton'
+import { LinkAnnotation } from './portableTextComponents'
+import sharedPTComponents, { headingAnchor } from '../lib/portableTextComponents'
+import { useThemeChange } from '../lib/useThemeChange'
 import { preprocessPortableText, hasStatsTokens } from '../lib/portableTextStatsVars'
 import styles from './PageSections.module.css'
 
@@ -63,12 +63,7 @@ function InlineImage({ value }) {
           width={width}
           height={height}
         />
-        <button
-          type="button"
-          className={styles.imageExpand}
-          aria-label="Expand image"
-          onClick={(e) => { e.stopPropagation(); setLightboxOpen(true) }}
-        ><Maximize2 size={20} aria-hidden="true" /></button>
+        <ImageExpandButton onExpand={() => setLightboxOpen(true)} />
         {value.caption && (
           <figcaption className={styles.inlineImageCaption}>{value.caption}</figcaption>
         )}
@@ -84,23 +79,8 @@ function InlineImage({ value }) {
   )
 }
 
-/** Extract text from React children tree for anchor ID generation. */
-function extractTextFromChildren(node) {
-  if (node == null || node === false) return ''
-  if (typeof node === 'string') return node
-  if (typeof node === 'number') return String(node)
-  if (Array.isArray(node)) return node.map(extractTextFromChildren).join('')
-  if (node.props?.children) return extractTextFromChildren(node.props.children)
-  return ''
-}
-
-/** Generate a slug-style anchor ID from heading text (matches PageSidebar extractToc). */
-function headingAnchor(children) {
-  const text = extractTextFromChildren(Children.toArray(children))
-  return text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
-}
-
-// Portable Text components for text sections
+// Portable Text components for text sections: the shared marks and block types
+// (lib/portableTextComponents), with this stylesheet's classes on headings, links and emphasis.
 /** @satisfies {Partial<import('@portabletext/react').PortableTextReactComponents>} */
 const portableTextComponents = {
   block: {
@@ -113,40 +93,25 @@ const portableTextComponents = {
     subtleCentered: ({ children }) => <p className={[styles.textSectionSubtle, styles.textSectionCenter].join(' ')}>{children}</p>,
   },
   marks: {
+    ...sharedPTComponents.marks,
     link: ({ value, children }) => (
       <LinkAnnotation value={value} className={styles.link}>{children}</LinkAnnotation>
     ),
     strong: ({ children }) => <strong className={styles.strong}>{children}</strong>,
     em: ({ children }) => <em className={styles.em}>{children}</em>,
-    code: ({ children }) => <code>{children}</code>,
-    citationRef: ({ value, children }) => (
-      <>{children}<CitationMarker index={value?.index || 1} /></>
-    ),
-    glossaryTermRef: ({ value, children }) => (
-      <GlossaryTermAnnotation value={value}>{children}</GlossaryTermAnnotation>
-    ),
   },
   types: {
+    ...sharedPTComponents.types,
     // richImage blocks inline in textSection.content — clickable lightbox for full-size view
     richImage: ({ value }) => <InlineImage value={value} />,
-    // Code blocks from Sanity's code input plugin — DS CodeBlock with Prism highlighting
-    code: ({ value }) => {
-      if (!value?.code) return null
-      return (
-        <CodeBlock
-          code={value.code}
-          language={value.language ?? undefined}
-          filename={value.filename ?? undefined}
-        />
-      )
-    },
-    // Divider — horizontal rule between content blocks
-    divider: ({ value }) => <Divider value={value} />,
-    // Table blocks (EPIC-0163) — one renderer for page sections and detail pages (#337)
-    tableBlock: TableBlock,
   },
 }
 
+/** Section prose with its {{stats}} tokens filled in; stats.json loads only when a token is present. */
+function StatsPortableText({ value }) {
+  const stats = useStats(hasStatsTokens(value))
+  return <PortableText value={preprocessPortableText(value, stats)} components={portableTextComponents} />
+}
 
 // Fallback Button variant for hero CTA 1, 2 and 3 when the CTA has no style
 const HERO_CTA_FALLBACK_VARIANTS = ['primary', 'secondary', 'tertiary']
@@ -387,12 +352,7 @@ function GalleryImage({ image, index, onLightbox, treatment, layout, inCarousel 
     >
       {mediaEl}
       {captionOverlay}
-      <button
-        type="button"
-        className={styles.imageExpand}
-        aria-label="Expand image"
-        onClick={(e) => { e.stopPropagation(); onLightbox(index) }}
-      ><Maximize2 size={20} aria-hidden="true" /></button>
+      <ImageExpandButton onExpand={() => onLightbox(index)} />
     </figure>
   )
 }
@@ -517,7 +477,7 @@ function ImageGallerySection({ section }) {
                     inCarousel
                   />
                   {image.asset && (
-                    <button type="button" className={styles.imageExpand} aria-label="Expand image"><Maximize2 size={20} aria-hidden="true" /></button>
+                    <ImageExpandButton />
                   )}
                 </div>
               ))}
@@ -696,18 +656,8 @@ function MermaidDiagram({ code, direction, caption, sectionId, className, _key }
 
   useEffect(() => {
     renderDiagram()
-    // Re-render on theme change
-    const observer = new MutationObserver((mutations) => {
-      for (const m of mutations) {
-        if (m.attributeName === 'data-theme') {
-          renderDiagram()
-          break
-        }
-      }
-    })
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
-    return () => observer.disconnect()
   }, [renderDiagram])
+  useThemeChange(renderDiagram)
 
   if (!code) return null
 
@@ -784,7 +734,6 @@ function HtmlSection({ section }) {
 
 // Callout Section Component (EPIC-0164, upgraded to Portable Text in EPIC-0173)
 function CalloutSection({ section }) {
-  const stats = useStats(hasStatsTokens(section.body))
   if (!section.body) return null
   // body can be Portable Text (array) or legacy plain text (string)
   const isPortableText = Array.isArray(section.body)
@@ -792,7 +741,7 @@ function CalloutSection({ section }) {
     <div className={styles.calloutSection} id={section._sectionId}>
       <Callout variant={section.variant} number={section.number} title={section.title}>
         {isPortableText ? (
-          <PortableText value={preprocessPortableText(section.body, stats)} components={portableTextComponents} />
+          <StatsPortableText value={section.body} />
         ) : (
           <p style={{ whiteSpace: 'pre-line' }}>{section.body}</p>
         )}
@@ -805,10 +754,9 @@ function CalloutSection({ section }) {
 // lib/tldr.js withTldr(). Inset `summary` variant: a <section> region named "TL;DR".
 // No anchor id: it is not a heading and stays out of On this page.
 function TldrSection({ section }) {
-  const stats = useStats(hasStatsTokens(section.body))
   return (
     <Inset variant="summary">
-      <PortableText value={preprocessPortableText(section.body, stats)} components={portableTextComponents} />
+      <StatsPortableText value={section.body} />
     </Inset>
   )
 }
@@ -842,13 +790,12 @@ function CTASection({ section }) {
 
 // Accordion Section Component (SUG-44)
 function AccordionSection({ section }) {
-  const stats = useStats(hasStatsTokens(...(section.items ?? []).map((item) => item.content)))
   if (!section.items || section.items.length === 0) return null
   const accordionItems = section.items.map((item) => ({
     id: item._key,
     trigger: item.title,
     content: item.content ? (
-      <PortableText value={preprocessPortableText(item.content, stats)} components={portableTextComponents} />
+      <StatsPortableText value={item.content} />
     ) : null,
   }))
   return (
@@ -871,7 +818,6 @@ function AccordionSection({ section }) {
 // citedBlock — callout-style box (top/bottom rules + bg tint) with heading + body prose,
 // and an optional "Further reading" reference strip below the box.
 function CitedBlockSection({ section }) {
-  const stats = useStats(hasStatsTokens(section.body))
   if (!section.heading && !section.body) return null
   return (
     <div className={styles.citedBlockSection} id={section._sectionId}>
@@ -879,7 +825,7 @@ function CitedBlockSection({ section }) {
         {section.heading && <h3 className={styles.citedBlockHeading}>{section.heading}</h3>}
         {section.body && (
           <div className={styles.citedBlockBody}>
-            <PortableText value={preprocessPortableText(section.body, stats)} components={portableTextComponents} />
+            <StatsPortableText value={section.body} />
           </div>
         )}
         {section.references?.length > 0 && (
@@ -925,24 +871,25 @@ export default function PageSections({ sections, context = 'full', docMeta }) {
     const key = section._key
     // Anchor ID for TOC links (SUG-69 page sidebar)
     const sectionId = key ? `section-${key}` : undefined
+    const anchored = { ...section, _sectionId: sectionId }
 
     switch (section._type) {
       case 'heroSection':
       case 'hero':
         // Thread document metadata (date, status, readingTime) to hero for the metadata line
-        return <HeroSection key={key} section={docMeta ? { ...section, _meta: docMeta, _sectionId: sectionId } : { ...section, _sectionId: sectionId }} />
+        return <HeroSection key={key} section={docMeta ? { ...anchored, _meta: docMeta } : anchored} />
       case 'textSection':
-        return <TextSection key={key} section={{ ...section, _sectionId: sectionId }} />
+        return <TextSection key={key} section={anchored} />
       case 'imageGallery':
-        return <ImageGallerySection key={key} section={{ ...section, _sectionId: sectionId }} />
+        return <ImageGallerySection key={key} section={anchored} />
       case 'ctaSection':
-        return <CTASection key={key} section={{ ...section, _sectionId: sectionId }} />
+        return <CTASection key={key} section={anchored} />
       case 'htmlSection':
-        return <HtmlSection key={key} section={{ ...section, _sectionId: sectionId }} />
+        return <HtmlSection key={key} section={anchored} />
       case 'cardBuilderSection':
-        return <CardBuilderSection key={key} section={{ ...section, _sectionId: sectionId }} />
+        return <CardBuilderSection key={key} section={anchored} />
       case 'calloutSection':
-        return <CalloutSection key={key} section={{ ...section, _sectionId: sectionId }} />
+        return <CalloutSection key={key} section={anchored} />
       case 'tldr':
         return <TldrSection key={key} section={section} />
       case 'mermaidSection': {
@@ -950,16 +897,16 @@ export default function PageSections({ sections, context = 'full', docMeta }) {
         return <MermaidDiagram key={key} _key={key} code={section.code} caption={section.caption} sectionId={sectionId} className={mermaidWidthClass} />
       }
       case 'accordionSection':
-        return <AccordionSection key={key} section={{ ...section, _sectionId: sectionId }} />
+        return <AccordionSection key={key} section={anchored} />
       case 'trustReportSection':
         return (
           // The fallback carries the section id so an #anchor resolves before the chunk lands.
           <Suspense key={key} fallback={<div id={sectionId} />}>
-            <TrustReportSection section={{ ...section, _sectionId: sectionId }} />
+            <TrustReportSection section={anchored} />
           </Suspense>
         )
       case 'citedBlock':
-        return <CitedBlockSection key={key} section={{ ...section, _sectionId: sectionId }} />
+        return <CitedBlockSection key={key} section={anchored} />
       case 'cardSection':
         return (
           <StatTileSection
