@@ -182,13 +182,15 @@ Centralised per-type config object keyed by URL path segment:
 
 ```javascript
 ARCHIVE_CONFIG = {
-  people:     { layout: 'rows',      hasImage: true,  getColor: null  }
-  categories: { layout: 'rows',      hasImage: false, getColor: doc.colorHex }
-  tags:       { layout: 'flat-grid', hasImage: false, getColor: null  }
-  projects:   { layout: 'rows',      hasImage: false, getColor: doc.colorHex }
-  tools:      { layout: 'rows',      hasImage: false, getColor: null  }
+  people:     { title, docType: 'person',   query }
+  categories: { title, docType: 'category', query, lede }
+  tags:       { title, docType: 'tag',      query, lede, layout: 'flat-grid' }
+  projects:   { title, docType: 'project',  query }
+  tools:      { title, docType: 'tool',     query }
 }
 ```
+
+Every type without a `layout` is rows, built by `apps/web/src/lib/taxonomyRows.jsx` (#397).
 
 ### CSS classes (TaxonomyArchivePage.module.css)
 
