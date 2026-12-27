@@ -608,7 +608,7 @@ export const allSeriesQuery = `
     title,
     "slug": slug.current,
     "partCount": count(${SERIES_PARTS}),
-    "latest": (${SERIES_PARTS} | order(publishedAt desc))[0].publishedAt
+    "latest": (${SERIES_PARTS}[defined(publishedAt)] | order(publishedAt desc))[0].publishedAt
   }[partCount > 0] | order(lower(title) asc)
 `
 

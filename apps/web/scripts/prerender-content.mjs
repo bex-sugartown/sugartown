@@ -34,7 +34,8 @@ import { resolve, dirname } from 'path'
 import { fileURLToPath } from 'url'
 import { generateJsonLd, generateDefinedTermJsonLd } from '../src/lib/jsonLd.js'
 import { JSONLD_PERSON_PROJECTION, JSONLD_PRIMARY_PERSON_SELECT, JSONLD_SITE_SETTINGS_QUERY } from '../src/lib/jsonLdQueries.js'
-import { getCanonicalPath, ARCHIVE_PATHS, TAXONOMY_BASE_PATHS } from '../src/lib/routes.js'
+import { getCanonicalPath, ARCHIVE_PATHS, TAXONOMY_BASE_PATHS, SERIES_ROUTES } from '../src/lib/routes.js'
+import { SERIES_LEDE } from '../src/lib/seriesRows.js'
 import { TAXONOMY_REFS, SERIES_PARTS } from '../src/lib/contentTypes.js'
 import { SHARE_IMAGE_FIELDS, HERO_SHARE_IMAGE_PROJECTION, resolveShareImage, shareImageTags } from '../src/lib/shareImage.js'
 import { MIN_INDEXABLE_ITEMS } from '../src/lib/indexability.js'
@@ -494,6 +495,22 @@ async function run() {
     robots: doc.partCount ? null : 'noindex, follow',
   }))
 
+  // #396: /series has no archivePage doc, so prerender-index-routes.mjs does not write it.
+  const listedSeries = seriesAll.filter(doc => doc.partCount)
+  const seriesIndexRoute = {
+    doc: { slug: 'series' },
+    path: SERIES_ROUTES.root,
+    title: 'Series',
+    description: SERIES_LEDE,
+    bodyHtml: [
+      '<h1>Series</h1>',
+      `<p>${escHtml(SERIES_LEDE)}</p>`,
+      `<ul>${listedSeries.map(doc => `<li><a href="${getCanonicalPath({ docType: 'series', slug: doc.slug })}">${escHtml(doc.title)}</a></li>`).join('')}</ul>`,
+    ].join('\n'),
+    jsonLd: null,
+    ogType: 'website',
+  }
+
   // #212: the same title, description and JSON-LD as ProjectDetailPage and ToolDetailPage.
   const projectRoutes = projects.map(doc => ({
     doc,
@@ -534,7 +551,7 @@ async function run() {
     }
   })
 
-  const routes = [...contentRoutes, ...pageRoutes, ...personRoutes, ...termRoutes, ...seriesRoutes, ...projectRoutes, ...toolRoutes, ...tagRoutes]
+  const routes = [...contentRoutes, ...pageRoutes, ...personRoutes, ...termRoutes, seriesIndexRoute, ...seriesRoutes, ...projectRoutes, ...toolRoutes, ...tagRoutes]
 
   console.log(`[prerender] Writing ${routes.length} route snapshots...`)
   let written = 0
