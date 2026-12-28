@@ -124,11 +124,13 @@ LAST=$(git log --format=%h --grep='^docs: release v' -1)
 gone() { comm -23 <(git show "$LAST:$1" | grep -oE -- "$2" | sort -u) <(git show "HEAD:$1" | grep -oE -- "$2" | sort -u); }
 echo "routes:";     gone apps/web/src/App.jsx 'path="[^"]+"'
 echo "namespaces:"; gone apps/web/src/lib/contentTypes.js "namespace: '[^']+'"
-echo "schema:";     git diff "$LAST..HEAD" -- apps/studio/schemas | grep -E "^-\s+(name|type): '"
+echo "schema:";     git diff "$LAST..HEAD" -- apps/studio/schemas | grep -E "^-\s+(\{ ?|.*\(\{ ?)?(name|type): '"
 echo "tokens:";     gone packages/design-system/src/styles/tokens.css '--st-[a-z0-9-]+:'
 echo "components:"; gone packages/design-system/src/index.ts '\b[A-Z][A-Za-z]+\b'
 echo "props:";      git diff "$LAST..HEAD" -- 'packages/design-system/src/**/*.contract.md' | grep -E '^-\| `'
+echo "props, from code:"; git diff "$LAST..HEAD" -- 'packages/design-system/src/components/**/*.tsx' ':!*.stories.tsx' | grep -E '^-\s+[a-z][A-Za-z]*\??: .*;$'
 echo "MCP tools:";  gone packages/mcp-server/src/index.ts 'sugartown_[a-z_]+'
+echo "MCP inputs:"; git diff "$LAST..HEAD" -- packages/mcp-server/src/tools | grep -E '^-\s+[A-Za-z]+: z\.'
 ```
 
 Read the `[Unreleased]` lines for the same thing: "Breaking", "removed", "renamed", "is gone".
