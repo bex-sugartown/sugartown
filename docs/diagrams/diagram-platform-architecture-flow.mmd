@@ -11,15 +11,18 @@ flowchart TB
         WEB["apps/web\nReact + Vite"]
         STUDIO["apps/studio\nSanity Studio"]
         STORYBOOK["apps/storybook\nComponent Docs"]
+        POC["apps/contentful-poc\nNext.js + Contentful Demo"]
     end
 
     subgraph packages["Packages"]
         direction LR
         DS["packages/design-system\nTokens + Components"]
+        DOCS["packages/storybook-docs\nStory Page Helpers"]
+        MCP["packages/mcp-server\nRepo Lookups for Claude"]
         ESLINT["packages/eslint-config\nBoundary Enforcement"]
-        TS["packages/tsconfig\nShared Types"]
+        TS["packages/tsconfig\nShared TypeScript Config"]
     end
 
-    tooling ==> apps
-    apps ==> packages
-    WEB -.->|queries| STUDIO
+    tooling ==>|"builds and checks"| apps
+    apps ==>|"all but Studio import"| packages
+    WEB -.->|"reads content edited in"| STUDIO

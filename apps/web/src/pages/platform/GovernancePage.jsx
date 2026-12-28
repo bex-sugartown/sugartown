@@ -147,9 +147,8 @@ const RELEASE_DIAGRAM = {
 }
 
 // ── Workflow lifecycle diagram (SUG-244) ──────────────────
-// Layer badges verified against docs/ai/agentic-caucus/governance-coverage.md's
-// evidence rows (see SUG-244's Governance-layer mapping table) — re-check there
-// before changing which layer a phase is tagged with. L3/L4 are deliberately
+// Claim table: docs/diagrams/redpen-platform-epic-lifecycle.md — re-check there
+// before changing a phase or its layer tag (#574). L3/L4 are deliberately
 // not badged on any node — explained in the legend paragraph below the diagram.
 const WORKFLOW_DIAGRAM = {
   _key: 'gov-workflow-lifecycle',
@@ -170,7 +169,7 @@ const WORKFLOW_DOCS = [
   { phase: 'Implementation', docLabel: 'CLAUDE.md conventions', docHref: `${GH}CLAUDE.md`, outputLabel: 'Commits, Storybook stories', outputHref: null },
   { phase: 'Verification', docLabel: 'VQA Workflow + CLAUDE.md §Visual Verification', docHref: `${GH}docs/conventions/vqa-workflow.md`, outputLabel: 'VQA table, Chromatic build', outputHref: null },
   { phase: 'Close-out', docLabel: 'CLAUDE.md §Session Discipline', docHref: `${GH}CLAUDE.md`, outputLabel: 'Shipped epic doc, CHANGELOG [Unreleased] line', outputHref: null },
-  { phase: 'Release', docLabel: 'Release Assistant', docHref: `${GH}docs/workflows/release-assistant-prompt.md`, outputLabel: 'CHANGELOG', outputHref: TRUST_LINKS.changelog },
+  { phase: 'Ship + release', docLabel: 'Ship prompt + Release Assistant', docHref: `${GH}docs/ship-prompt.md`, outputLabel: 'CHANGELOG', outputHref: TRUST_LINKS.changelog },
   { phase: 'Feedback', docLabel: 'Feedback Loop', docHref: `${GH}docs/conventions/feedback-loop.md`, outputLabel: 'Evidence digest (dated block)', outputHref: `${GH}docs/reports/evidence-digest.md` },
 ]
 
