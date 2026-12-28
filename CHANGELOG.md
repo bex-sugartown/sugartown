@@ -26,6 +26,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - #580: the registry page has a new introduction, and the site no longer counts "web adapters", a layer that no longer exists. (`git grep` finds the phrase in sample and story text only)
 - #574: the token, monorepo and epic lifecycle diagrams on `/platform/` pages match the repo again, each with a claim table, and the monorepo page counts 4 apps and 5 packages. (every box, arrow and label checked: `docs/diagrams/redpen-platform-*.md`)
 - #326: the daily Lighthouse run keeps every failing check per page, and drafts an issue when one starts failing or keeps failing; `/st-morning` offers the drafts, and nothing is filed without a yes. (tried on two real reports: 19 checks failing, 18 drafts, 1 left out because #214 covers it)
+- #232: six unused classes are gone from the platform pages' shared stylesheet; nothing looks different. (no reference to any of them in the six pages that import it; `test:smoke` 114 passed)
 
 ### Other
 
@@ -43,6 +44,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - #301: 57 unused stamped image copies (11.8 MB) are deleted from Sanity. (146 file assets before, 89 after, 0 unused; all 89 still load)
 - #302: Studio and `validate:content` now flag an AI image whose stamped copies no longer match its picture, tool or version. (62 live images checked by checksum: 1 out of date, `composable-platform-framework`)
 - #359: a release with a breaking change is drafted as a major version, with what broke and how to move, and Bex confirms the number; the design system has its own version. The 2026-02-01 tag is now `baseline-2026-02-01`. (the check found all six planted breaks in a test commit)
+- #233: the rule for heading and label styles gives the import path used inside the design system, and says which heading size token the check allows. (docs-only)
 
 ---
 
