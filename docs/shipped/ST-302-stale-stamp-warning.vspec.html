@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en" data-theme="light-pink-moon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ST-302 vspec: out-of-date stamped copies</title>
+<link rel="stylesheet" href="../../apps/web/src/design-system/styles/tokens.css">
+<link rel="stylesheet" href="../../apps/web/src/design-system/styles/theme.pink-moon.css">
+<link rel="stylesheet" href="../conventions/doc-base.css">
+<style>
+/* Template-only styles. Every value is a Pink Moon token. Nothing here ships: the Studio build uses @sanity/ui (section 6). */
+:root{--doc-max-width:1000px;--doc-line-height:1.5;--doc-h1-gap:var(--st-space-1);--doc-p-gap:var(--st-space-2)}
+h2{font-size:var(--st-font-size-xl);margin:var(--st-space-8) 0 var(--st-space-2);padding-top:var(--st-space-5);border-top:1px solid var(--st-color-rule-accent)}
+.vspecNote{background:var(--st-color-bg-surface);border:1px solid var(--st-color-border-strong);padding:var(--st-space-3) var(--st-space-4);margin:var(--st-space-4) 0;font-size:var(--st-font-size-sm)}
+.vspecTag{display:inline-block;font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs);font-weight:var(--st-font-weight-bold);padding:var(--st-space-half) var(--st-space-2);border:1px solid var(--st-color-border-strong);color:var(--st-color-text-default);background:var(--st-color-bg-surface-strong)}
+.vspecTagAfter{border-color:var(--st-color-brand-primary);color:var(--st-color-text-brand)}
+.vspecPair{display:grid;grid-template-columns:1fr 1fr;gap:var(--st-space-4)}
+@media (max-width:768px){.vspecPair{grid-template-columns:1fr}}
+.vspecFrame{border:1px solid var(--st-color-border-default);background:var(--st-color-bg-surface);padding:var(--st-space-3);font-size:var(--st-font-size-sm);position:relative}
+.vspecCaption{font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs);color:var(--st-color-text-muted);margin-top:var(--st-space-2)}
+.vspecChecklist{list-style:none;padding:0;margin:var(--st-space-2) 0}
+.vspecChecklist li{padding:var(--st-space-1) 0}
+
+/* Studio mock, template-only */
+.vspecStates{display:flex;flex-wrap:wrap;gap:var(--st-space-2);margin:0 0 var(--st-space-3)}
+.vspecStates button{font:inherit;font-size:var(--st-font-size-xs);font-family:var(--st-font-family-mono);padding:var(--st-space-1) var(--st-space-2);border:1px solid var(--st-color-border-strong);background:var(--st-color-bg-canvas);color:var(--st-color-text-default);cursor:pointer}
+.vspecStates button[aria-pressed="true"]{border-color:var(--st-color-brand-primary);color:var(--st-color-text-brand)}
+.vspecField{display:grid;gap:var(--st-space-3);max-width:560px}
+.vspecLabel{font-weight:var(--st-font-weight-bold);font-size:var(--st-font-size-sm)}
+.vspecHelp{color:var(--st-color-text-muted);font-size:var(--st-font-size-xs)}
+.vspecInputBox{border:1px solid var(--st-color-border-default);background:var(--st-color-bg-canvas);padding:var(--st-space-2);color:var(--st-color-text-muted)}
+.vspecImg{height:120px;border:1px solid var(--st-color-border-default);background:var(--st-color-bg-surface-strong);display:flex;align-items:center;justify-content:center;color:var(--st-color-text-muted);font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs)}
+.vspecSwitchRow{display:flex;gap:var(--st-space-3);align-items:flex-start}
+.vspecSwitch{flex:none;width:36px;height:20px;border:1px solid var(--st-color-border-strong);background:var(--st-color-bg-canvas);position:relative;cursor:pointer;padding:0}
+.vspecSwitch::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;background:var(--st-color-text-muted)}
+.vspecSwitch[aria-checked="true"]{background:var(--st-color-brand-primary);border-color:var(--st-color-brand-primary)}
+.vspecSwitch[aria-checked="true"]::after{left:18px;background:var(--st-color-bg-canvas)}
+.vspecCallout{border:1px solid var(--st-color-border-strong);border-left-width:4px;padding:var(--st-space-2) var(--st-space-3);font-size:var(--st-font-size-sm);display:grid;gap:var(--st-space-2)}
+.vspecCallout[data-tone="caution"]{border-left-color:var(--st-color-warning)}
+.vspecCallout[data-tone="primary"]{border-left-color:var(--st-color-brand-primary)}
+.vspecCallout[data-tone="positive"]{border-left-color:var(--st-posture-strong)}
+.vspecCallout[data-tone="critical"]{border-left-color:var(--st-color-error)}
+.vspecBtn{justify-self:start;font:inherit;font-size:var(--st-font-size-sm);padding:var(--st-space-1) var(--st-space-3);border:1px solid var(--st-color-border-strong);background:var(--st-color-bg-canvas);color:var(--st-color-text-default);cursor:pointer}
+.vspecBtnPrimary{background:var(--st-color-brand-primary);border-color:var(--st-color-brand-primary);color:var(--st-chip-inverse-fg)}
+.vspecCopies{display:grid;gap:var(--st-space-1)}
+.vspecCopies div{border:1px solid var(--st-color-border-default);background:var(--st-color-bg-canvas);padding:var(--st-space-1) var(--st-space-2);font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs)}
+.vspecScrim{position:absolute;inset:0;background:var(--st-color-bg-surface-strong);display:flex;align-items:center;justify-content:center;padding:var(--st-space-4)}
+.vspecDialog{background:var(--st-color-bg-canvas);border:1px solid var(--st-color-border-strong);max-width:460px;padding:var(--st-space-4);display:grid;gap:var(--st-space-3)}
+.vspecDialog h3{margin:0;font-size:var(--st-font-size-lg)}
+.vspecDialog p{margin:0}
+.vspecDialogActions{display:flex;gap:var(--st-space-2);justify-content:flex-end}
+[hidden]{display:none !important}
+</style>
+</head>
+<body>
+<main>
+<button class="docThemeToggle" id="themeToggle" aria-pressed="false">Switch to dark view</button>
+<h1>ST-302 · AI image stamping: the out-of-date message</h1>
+<p>Issue #302. Phase 0 visual spec, an addendum to <code>docs/shipped/ST-204-ai-image-stamping-automation.vspec.html</code>. One new message under the AI-Generated switch in Studio. The site does not change.</p>
+<div class="vspecNote"><strong>Status:</strong> signed off by Bex, 2026-12-27. Decisions in section 9.</div>
+
+<h2>1. Interactive prototype</h2>
+<p>State 1 is today's message, unchanged. States 2 to 5 are the new message, one per cause. <strong>Stamp again</strong> opens the confirm dialog that exists today; here it jumps to Stamping, then back to state 1.</p>
+<div class="vspecStates" role="group" aria-label="Jump to state">
+  <button data-go="done">1 Up to date</button>
+  <button data-go="tool">2 Tool changed</button>
+  <button data-go="picture">3 Picture replaced</button>
+  <button data-go="both">4 Both</button>
+  <button data-go="unknown">5 No record</button>
+</div>
+<div class="vspecFrame" id="prototype">
+  <div class="vspecField">
+    <div class="vspecImg" id="pic">picture A</div>
+    <div class="vspecSwitchRow">
+      <button class="vspecSwitch" role="switch" aria-checked="true" aria-label="AI-Generated"></button>
+      <div><div class="vspecLabel">AI-Generated</div><div class="vspecHelp">Flag it when an AI tool authored the content, including diagrams and screenshots of AI-authored content.</div></div>
+    </div>
+    <div class="vspecCallout" data-tone="positive" data-state="done">
+      <div><strong>3 stamped copies added at 05:07 AM.</strong> They are live.</div>
+      <button class="vspecBtn" data-go="stamping">Stamp again</button>
+    </div>
+    <div class="vspecCallout" data-tone="caution" data-state="tool" hidden>
+      <div><strong>The stamped copies are out of date.</strong> The AI tool has changed since they were made: it was not set, and is now ChatGPT. Stamp again to replace them.</div>
+      <button class="vspecBtn" data-go="stamping">Stamp again</button>
+    </div>
+    <div class="vspecCallout" data-tone="caution" data-state="picture" hidden>
+      <div><strong>The stamped copies are out of date.</strong> The picture has been replaced since they were made, and the site shows the copies, so it would still show the old picture. Stamp again to replace them.</div>
+      <button class="vspecBtn" data-go="stamping">Stamp again</button>
+    </div>
+    <div class="vspecCallout" data-tone="caution" data-state="both" hidden>
+      <div><strong>The stamped copies are out of date.</strong> The picture and the AI tool have both changed since they were made, and the site shows the copies, so it would still show the old picture. Stamp again to replace them.</div>
+      <button class="vspecBtn" data-go="stamping">Stamp again</button>
+    </div>
+    <div class="vspecCallout" data-tone="caution" data-state="unknown" hidden>
+      <div><strong>The stamped copies may be out of date.</strong> There is no record of the picture and tool they were made from. Stamp again to replace them.</div>
+      <button class="vspecBtn" data-go="stamping">Stamp again</button>
+    </div>
+    <div class="vspecCallout" data-tone="primary" data-state="stamping" hidden>
+      <div><strong>Stamping copies…</strong> Requested at 10:42. This usually takes under a minute. You can keep editing.</div>
+    </div>
+    <div><div class="vspecLabel">AI Tool</div><div class="vspecInputBox" id="toolBox">ChatGPT</div></div>
+  </div>
+</div>
+<p class="vspecCaption">A changed AI Tool Version reads like a changed tool: "The AI tool version has changed since they were made: it was v6.1, and is now v7."</p>
+
+<h2>2. Before and after</h2>
+<div class="vspecPair">
+  <div class="vspecFrame"><span class="vspecTag">BEFORE</span>
+    <figure style="margin:var(--st-space-2) 0 0"><img src="ST-302-before-live-2026-12-27.webp" alt="Studio image field with a green message reading 3 stamped copies added at 05:07 AM, They are live, above an AI Tool set to ChatGPT" style="max-width:100%"><figcaption class="vspecCaption">Captured 2026-12-27 · localhost:3333, article "Seven Steps I Run Before Choosing a Composable Platform", inline image in section 5. The green message is wrong: these copies were made before ChatGPT was picked, so they name no tool.</figcaption></figure></div>
+  <div class="vspecFrame"><span class="vspecTag vspecTagAfter">AFTER</span>
+    <div class="vspecCallout" data-tone="caution" style="margin-top:var(--st-space-2)"><div><strong>The stamped copies are out of date.</strong> The AI tool has changed since they were made: it was not set, and is now ChatGPT. Stamp again to replace them.</div><span class="vspecBtn">Stamp again</span></div>
+    <div class="vspecCaption">The same image after this change. Source: section 1, state 2.</div></div>
+</div>
+
+<h2>3. Behaviour annotations</h2>
+<p>Not applicable: no sidebar, nav rail, tab bar or anchor surface. When the message shows is in section 10.</p>
+<h2>4. Contrast, measured</h2>
+<p>Not applicable: nothing renders on the site. The build uses Studio's own <code>@sanity/ui</code> caution tone, already used by the "no stamped copies yet" message.</p>
+<h2>5. Class naming table</h2>
+<p>No production classes. Every class here is template-only and carries the <code>vspec</code> prefix.</p>
+<h2>6. Component choice audit</h2>
+<table>
+<tr><th>Element</th><th>What exists</th><th>Decision</th></tr>
+<tr><td>Out-of-date message</td><td>The caution <code>Card</code> with a ghost <code>Button</code> in <code>AiGeneratedInput</code>, used for "no stamped copies yet"</td><td>Same card and button, new text. No new component.</td></tr>
+<tr><td>Confirm dialog</td><td>The existing stamp confirm</td><td>Use, unchanged.</td></tr>
+</table>
+<h2>7. Token list</h2>
+<p>Not applicable to the build: Studio's theme, no <code>--st-*</code> tokens.</p>
+<h2>8. Governance checks</h2>
+<table>
+<tr><th>Check</th><th>Applies</th><th>Evidence</th></tr>
+<tr><td>Phase 0 trigger</td><td>Yes</td><td>A new Studio message state</td></tr>
+<tr><td>Interactive prototype</td><td>Yes, panel switching</td><td>Section 1</td></tr>
+<tr><td>Component choice audit</td><td>Yes</td><td>Section 6</td></tr>
+<tr><td>Rule-file write gate</td><td>Yes</td><td>Diff approved by Bex 2026-12-27, in the commits for #302</td></tr>
+<tr><td>Content Write Gate</td><td>Backfill</td><td>Section 10, Backfill. Hidden data on file assets, no copy.</td></tr>
+<tr><td>Human-Publishes Rule</td><td>Yes</td><td>Nothing is published. The backfill touches no page.</td></tr>
+</table>
+
+<h2>9. Decisions</h2>
+<ol>
+<li><strong>Where the record lives:</strong> on each stamped copy (its file asset), not on the page. Recommended because a field on the page would need 25 documents republished and would change their updated dates.</li>
+<li><strong>What counts as out of date:</strong> a different picture, AI tool or AI tool version. The version is written into the copies too. A moved crop or hotspot does not count, though it does change a share image's copy.</li>
+<li><strong>Copies with no record:</strong> treated as out of date (state 5), so an unknown never passes as fine. After the backfill, none exist.</li>
+</ol>
+
+<h2>10. Change-specific sections</h2>
+<h3>When each message shows</h3>
+<table>
+<tr><th>Order</th><th>State</th><th>When</th></tr>
+<tr><td>1</td><td>Stamping, Failed</td><td>As today. They come before the new message.</td></tr>
+<tr><td>2</td><td><strong>Out of date (new)</strong></td><td>Flagged, has copies, and any copy's record does not include the current picture, tool and version</td></tr>
+<tr><td>3</td><td>Up to date</td><td>As today, now only when the records match</td></tr>
+<tr><td>4</td><td>Flagged, no copies</td><td>As today</td></tr>
+</table>
+<p>While the records load, or if they cannot be read, Studio shows today's message. It never shows the caution on a guess.</p>
+<h3>The record</h3>
+<p>The stamping Function writes <code>stampedFrom</code> on each file asset: a list of <code>picture id | tool | version</code>. It is a list because two pictures can produce identical copies, which Sanity stores once. No Studio schema change, so no schema deploy. The Function does need a redeploy.</p>
+<p><strong>Found while building, 2026-12-27:</strong> uploading the same file again makes Sanity replace the whole file record, which erased <code>stampedFrom</code>. The Function now reuses a copy Sanity already holds. All five messages were then seen in Studio on a scratch draft stamped by the live Function, since deleted, and on the live image in section 2.</p>
+<h3>Backfill</h3>
+<table>
+<tr><th>What</th><th>Count</th><th>Evidence</th></tr>
+<tr><td>Copies given a record</td><td>89 file assets</td><td>All 62 flagged images' copies were re-made in memory 2026-12-27 and compared by checksum</td></tr>
+<tr><td>Images whose copies are current</td><td>61 of 62</td><td>Checksums identical</td></tr>
+<tr><td>Images already out of date</td><td>1</td><td>The one in section 2. Its copies match exactly when re-made with no tool set. The record will say so, and Studio will show state 2.</td></tr>
+</table>
+<h3>The publish check</h3>
+<p><code>pnpm validate:content</code> check M gains the rule <code>stamps-stale</code>. It blocks a publish under <code>--doc</code> and warns at ship, like the other AI rules. Check M reads inline, gallery and hero images, so it covers 58 of the 62; the 3 share images and 1 card image get the Studio message only.</p>
+
+<h2>11. Phase 0 checklist</h2>
+<ul class="vspecChecklist">
+<li>[x] vspec reviewed</li>
+<li>[x] class table approved (no production classes)</li>
+<li>[x] component choice audit approved</li>
+<li>[x] open decisions answered</li>
+</ul>
+</main>
+<script src="../conventions/doc-theme-toggle.js"></script>
+<script>
+(function () {
+  let timer;
+  function show(state) {
+    clearTimeout(timer);
+    document.querySelectorAll('#prototype [data-state]').forEach(el => { el.hidden = el.dataset.state !== state; });
+    document.querySelectorAll('.vspecStates button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.go === state)));
+    if (state !== 'stamping') document.getElementById('pic').textContent = state === 'picture' || state === 'both' ? 'picture B (replaced A)' : 'picture A';
+    if (state === 'stamping') timer = setTimeout(() => show('done'), 2000);
+  }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) show(b.dataset.go); });
+  show('tool');
+})();
+</script>
+</body>
+</html>

@@ -182,13 +182,15 @@ Centralised per-type config object keyed by URL path segment:
 
 ```javascript
 ARCHIVE_CONFIG = {
-  people:     { layout: 'rows',      hasImage: true,  getColor: null  }
-  categories: { layout: 'rows',      hasImage: false, getColor: doc.colorHex }
-  tags:       { layout: 'flat-grid', hasImage: false, getColor: null  }
-  projects:   { layout: 'rows',      hasImage: false, getColor: doc.colorHex }
-  tools:      { layout: 'rows',      hasImage: false, getColor: null  }
+  people:     { title, docType: 'person',   query }
+  categories: { title, docType: 'category', query, lede }
+  tags:       { title, docType: 'tag',      query, lede, layout: 'flat-grid' }
+  projects:   { title, docType: 'project',  query }
+  tools:      { title, docType: 'tool',     query }
 }
 ```
+
+Every type without a `layout` is rows, built by `apps/web/src/lib/taxonomyRows.jsx` (#397).
 
 ### CSS classes (TaxonomyArchivePage.module.css)
 
@@ -199,20 +201,7 @@ ARCHIVE_CONFIG = {
 | `.archivePage` | Root — `max-width: var(--st-width-detail)` |
 | `.archivePageWide` | Wide modifier (tags, future glossary) — `max-width: var(--st-width-detail-wide)` |
 
-**Row list layout (rows — people, categories, projects, tools):**
-
-| Class | Role |
-|-------|------|
-| `.itemList` | `<ul>` — flex column, `border-top: 1px solid var(--st-color-border-subtle)` |
-| `.item` | `<li>` — `border-bottom: 1px solid var(--st-color-border-subtle)` |
-| `.itemLink` | Flex row with gap, `padding: 0.875rem 0.25rem`, hover bg |
-| `.itemColorDot` | 10px dot for categories/projects — `background: colorHex` inline |
-| `.itemAvatar` | 36×36px circular image (people only) |
-| `.itemAvatarFallback` | 36×36px circle with initial letter (people fallback) |
-| `.itemText` | Flex column — label + sublabel |
-| `.itemLabel` | `var(--st-font-family-ui)`, `var(--st-font-size-md)`, 500 weight |
-| `.itemSublabel` | 0.8125rem, muted, 1-line clamp |
-| `.itemCount` | Mono, 0.6875rem, right-aligned via `margin-left: auto` |
+**Row list layout (rows: people, categories, projects, tools):** DS `List` with columns Items, Title, Latest. No page classes (#397).
 
 **Flat-grid layout (tags):**
 

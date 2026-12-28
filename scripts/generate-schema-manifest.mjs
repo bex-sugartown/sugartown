@@ -81,6 +81,15 @@ function parseFields(src) {
   return fields.filter(Boolean)
 }
 
+/** `to: INTERNAL_LINK_TARGETS`: the list lives in its own file, so read it from there. */
+function sharedTargets(block) {
+  if (!/to\s*:\s*INTERNAL_LINK_TARGETS\b/.test(block)) return null
+  const src = readFileSync(join(OBJECTS_DIR, 'internalLinkTargets.ts'), 'utf8')
+  const list = src.match(/INTERNAL_LINK_TARGETS\s*=\s*\[([^\]]+)\]/)
+  if (!list) throw new Error('internalLinkTargets.ts: INTERNAL_LINK_TARGETS list not found')
+  return list
+}
+
 function parseFieldBlock(block) {
   const nameM = block.match(/name\s*:\s*['"]([^'"]+)['"]/)
   if (!nameM) return null
@@ -96,7 +105,7 @@ function parseFieldBlock(block) {
   // Extract reference targets: to: [{type: 'X'}, {type: 'Y'}]
   const refsTo = []
   if (fieldType === 'reference' || block.includes("type: 'reference'")) {
-    const toM = block.match(/to\s*:\s*\[([^\]]+)\]/)
+    const toM = block.match(/to\s*:\s*\[([^\]]+)\]/) ?? sharedTargets(block)
     if (toM) {
       const targets = [...toM[1].matchAll(/type\s*:\s*['"]([^'"]+)['"]/g)]
       refsTo.push(...targets.map((t) => t[1]))

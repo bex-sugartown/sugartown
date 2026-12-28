@@ -12,6 +12,8 @@
  *   /case-studies/:slug       → caseStudy type
  *   /releases/:slug           → releaseNote type
  *   /nodes/:slug              → node type (knowledge graph)
+ *   /series/:slug             → series type
+ *   /series                   → series index (code-routed)
  *   /articles                 → article archive landing
  *   /case-studies             → caseStudy archive landing
  *   /nodes                    → Agentic Caucus Nodes archive landing
@@ -23,18 +25,12 @@
  *   /tools/:slug              → tool taxonomy detail
  */
 
-// ─── Namespace prefixes ──────────────────────────────────────────────────────
+import { TYPE_LABELS, TYPE_NAMESPACES, TAXONOMY_NAMESPACES, TYPE_ARCHIVE_PATHS } from './contentTypes.js'
 
-/** Maps Sanity _type to its URL namespace prefix. */
-export const TYPE_NAMESPACES = {
-  article: 'articles',
-  caseStudy: 'case-studies',
-  node: 'nodes',
-  series: 'series',
-  glossaryTerm: 'glossary',
-  releaseNote: 'releases',
-  // "page" has no prefix — it resolves at root: /:slug
-}
+// ─── Namespace prefixes ──────────────────────────────────────────────────────
+// Derived from the registry in contentTypes.js; add or change a type there.
+
+export { TYPE_LABELS, TYPE_NAMESPACES, TAXONOMY_NAMESPACES }
 
 /**
  * GLOSSARY_ROUTES — canonical paths for the /glossary section.
@@ -44,32 +40,13 @@ export const GLOSSARY_ROUTES = {
   root: '/glossary',
 }
 
-/**
- * Maps taxonomy Sanity _type to its URL namespace prefix.
- * Taxonomy detail pages are keyed by slug.current for tag/category/person,
- * and by projectId for project (projects have no slug field).
- *
- * ⚠️  PLURALIZATION WARNING — these are IRREGULAR. Never compute a URL segment
- * by appending 's' to the _type string:
- *   category + 's' = 'categorys'  ← WRONG  →  use 'categories'
- *   person   + 's' = 'persons'    ← WRONG  →  use 'people'
- * Always look up the prefix here. TaxonomyDetailPage back-link configs,
- * TAXONOMY_CONFIG entries, and any other code that builds taxonomy URLs
- * MUST use an explicit archivePath / prefix from this map — not string arithmetic.
- *
- * Examples:
- *   getCanonicalPath({ docType: 'tag', slug: 'ai-generated' }) → '/tags/ai-generated'
- *   getCanonicalPath({ docType: 'category', slug: 'systems' }) → '/categories/systems'
- *   getCanonicalPath({ docType: 'person', slug: 'bhead' })     → '/people/bhead'
- *   getCanonicalPath({ docType: 'project', slug: 'sugartown-cms' }) → '/projects/sugartown-cms'
- */
-export const TAXONOMY_NAMESPACES = {
-  tag: 'tags',
-  category: 'categories',
-  project: 'projects',
-  person: 'people',
-  tool: 'tools',
+/** SERIES_ROUTES: the series index. A series page comes from getCanonicalPath(). */
+export const SERIES_ROUTES = {
+  root: '/series',
 }
+
+// ⚠️  PLURALIZATION WARNING: taxonomy prefixes are irregular (category → categories, person →
+// people). Never build a URL segment by adding 's' to a _type; read TAXONOMY_NAMESPACES.
 
 // ─── Platform routes ─────────────────────────────────────────────────────────
 
@@ -147,10 +124,7 @@ export const FOOTER_UTILITY_LINKS = [
  * Used by the router and nav validation.
  */
 export const ARCHIVE_PATHS = [
-  '/articles',
-  '/case-studies',
-  '/releases',
-  '/nodes',
+  ...Object.values(TYPE_ARCHIVE_PATHS),
   '/library',
   '/knowledge-graph', // site-wide graph (SiteGraphPage — Phase 3; redirect to /nodes until live)
 ]
@@ -161,13 +135,7 @@ export const ARCHIVE_PATHS = [
  * Reserved taxonomy namespace prefixes (placeholder routes).
  * No live content required — rendered as "coming soon" until Stage 4.
  */
-export const TAXONOMY_BASE_PATHS = [
-  '/tags',
-  '/categories',
-  '/projects',
-  '/people',
-  '/tools',
-]
+export const TAXONOMY_BASE_PATHS = Object.values(TAXONOMY_NAMESPACES).map((ns) => `/${ns}`)
 
 // ─── Reserved root segments ──────────────────────────────────────────────────
 
@@ -252,25 +220,7 @@ export function getCanonicalPath({ docType, slug }) {
  * Returns the canonical archive path for a content type.
  */
 export function getArchivePath(docType) {
-  const map = {
-    article: '/articles',
-    caseStudy: '/case-studies',
-    releaseNote: '/releases',
-    node: '/nodes',
-  }
-  return map[docType] ?? null
-}
-
-/**
- * TYPE_LABELS — the singular label each content type shows as its hero eyebrow (#393).
- * The eyebrow names the type and links to getArchivePath(docType); it is not a breadcrumb.
- * ContentList shows the same label on lists that mix types (#73).
- */
-export const TYPE_LABELS = {
-  article: 'Article',
-  caseStudy: 'Case Study',
-  releaseNote: 'Release Note',
-  node: 'Node',
+  return TYPE_ARCHIVE_PATHS[docType] ?? null
 }
 
 /**
@@ -288,6 +238,20 @@ export function getTypeEyebrow(docType, typed) {
   const norm = (v) => v.toLowerCase().replace(/ies$/, 'y').replace(/s$/, '')
   if (text && norm(text) !== norm(label)) return null
   return { label, href }
+}
+
+/**
+ * getSeriesEyebrow(series, partNumber) → { label, href } | null
+ *
+ * The linked half of "Series · Career Engineering, Part 2", which replaces the type label on a
+ * piece in a series (#396). No part number: the series title alone.
+ */
+export function getSeriesEyebrow(series, partNumber) {
+  if (!series?.title || !series.slug) return null
+  return {
+    label: partNumber ? `${series.title}, Part ${partNumber}` : series.title,
+    href: getCanonicalPath({ docType: 'series', slug: series.slug }),
+  }
 }
 
 // ─── Route classification helpers ────────────────────────────────────────────
@@ -345,8 +309,8 @@ export function validateNavItem(rawUrl) {
   // Known archive paths
   if (isArchivePath(url)) return { valid: true }
 
-  // Code-routed sections: the glossary index and the platform pages (exact paths only)
-  if (url === GLOSSARY_ROUTES.root) return { valid: true }
+  // Code-routed sections: the glossary and series indexes and the platform pages (exact paths only)
+  if (url === GLOSSARY_ROUTES.root || url === SERIES_ROUTES.root) return { valid: true }
   if (Object.values(PLATFORM_ROUTES).includes(url)) return { valid: true }
 
   // Reserved taxonomy paths

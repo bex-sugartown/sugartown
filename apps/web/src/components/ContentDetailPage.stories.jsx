@@ -216,7 +216,7 @@ export const ReleaseNoteShell = {
       <div className={pageStyles.detailPage} data-has-margin>
         <Ledger
           authors={mockAuthors}
-          contentType="Release note"
+          contentType="Release Note"
           contentTypeHref="/releases"
           version="0.36.0"
           publishedAt="2026-09-19T09:00:00Z"

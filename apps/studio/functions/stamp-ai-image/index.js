@@ -7,14 +7,17 @@
  * provenanceFiles and stampedAt set, stampError cleared. On failure it sets stampError and stampedAt.
  *
  * It never writes asset, alt, caption, credit, hotspot, crop or link, never writes a published
- * document, and never publishes. Setting stampedAt on every attempt stops its own write from
+ * document, and never publishes. It also records what each copy was made from on the copy's own file
+ * asset (stampedFrom, stamp-record.js, #302). Setting stampedAt on every attempt stops its own write from
  * matching the trigger again.
  */
+import {createHash} from 'node:crypto'
 import {createClient} from '@sanity/client'
 import {createImageUrlBuilder} from '@sanity/image-url'
 import {documentEventHandler} from '@sanity/functions'
 import {loadAssets} from './assets.js'
 import {renderRendition, renditionWidths} from './stamp-core.js'
+import {pictureOf, stampKey} from './stamp-record.js'
 
 const API_VERSION = '2025-05-01'
 // Image paths rendered as the social share image: one 1200 x 630 copy (ST-181).
@@ -26,13 +29,6 @@ const SHARE_PATHS = [/^seo\.openGraph\.image$/, /^defaultOgImage$/]
  * request looking pending and re-trigger the Function (seen in the Phase 4 test, 2026-12-02).
  */
 export const finishedAt = (now, requestedAt) => (requestedAt && requestedAt > now ? requestedAt : now)
-
-/**
- * The image object that holds the picture. A plain image has asset._ref; richImage and galleryImage
- * wrap an image one level down (asset.asset._ref), with the AI fields on the wrapper.
- */
-export const pictureOf = (node) =>
-  node?.asset?._ref ? node : node?.asset?.asset?._ref ? node.asset : null
 
 const isPending = (img) => img.stampRequestedAt && (!img.stampedAt || img.stampRequestedAt > img.stampedAt)
 
@@ -76,6 +72,42 @@ export async function fetchWithRetry(fetchImpl, url, waitMs = 3000) {
 
 const sourceName = (asset) => (asset?.originalFilename || asset?._id || 'image').replace(/\.[^.]+$/, '')
 
+/**
+ * Sanity limits how fast one asset may change (429), and one live image failed this way (found
+ * 2026-12-27, #302). Waits 2s, then 4s.
+ */
+export async function retryRateLimit(write, waitMs = 2000) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await write()
+    } catch (err) {
+      if (err?.statusCode !== 429 || attempt === 3) throw err
+      await new Promise((r) => setTimeout(r, waitMs * attempt))
+    }
+  }
+}
+
+/**
+ * Upload one copy, unless Sanity already holds these bytes, and add its source to the copy's stampedFrom
+ * list (#302). Uploading the same bytes again replaces the whole asset document and erases stampedFrom
+ * (seen live 2026-12-27), so an existing asset is reused. Its id is the SHA-1 of the bytes. The list is
+ * appended to in one atomic patch because the same bytes can come from two sources. getDocument, not
+ * fetch: a query can lag a write made a moment earlier.
+ */
+async function storeCopy(client, jpeg, filename, key) {
+  const fileId = `file-${createHash('sha1').update(jpeg).digest('hex')}-jpg`
+  const existing = await client.getDocument(fileId)
+  if (!existing) {
+    const uploaded = await retryRateLimit(() =>
+      client.assets.upload('file', jpeg, {filename, contentType: 'image/jpeg'}))
+    if (uploaded._id !== fileId) throw new Error(`unexpected asset id ${uploaded._id}`)
+  }
+  if (existing?.stampedFrom?.includes(key)) return fileId
+  await retryRateLimit(() =>
+    client.patch(fileId).setIfMissing({stampedFrom: []}).insert('after', 'stampedFrom[-1]', [key]).commit())
+  return fileId
+}
+
 /** Make and upload the copies for one image. Returns the provenanceFiles array. */
 export async function stampImage({client, imageUrlBuilder, fetchImpl = fetch}, entry) {
   const {spec, sfnt, metrics} = await loadAssets()
@@ -97,9 +129,9 @@ export async function stampImage({client, imageUrlBuilder, fetchImpl = fetch}, e
     const out = renderRendition(Buffer.from(await res.arrayBuffer()), {
       spec, sfnt, metrics, tool: entry.image.aiTool, toolVersion: entry.image.aiToolVersion || '',
     })
-    const uploaded = await client.assets.upload('file', out.jpeg, {filename: `${job.name}.jpg`, contentType: 'image/jpeg'})
+    const fileId = await storeCopy(client, out.jpeg, `${job.name}.jpg`, stampKey(entry.image))
     files.push({_key: job.key, _type: 'provenanceFile', width: out.width,
-      file: {_type: 'file', asset: {_type: 'reference', _ref: uploaded._id}}})
+      file: {_type: 'file', asset: {_type: 'reference', _ref: fileId}}})
   }
   return files
 }

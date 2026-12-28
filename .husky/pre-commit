@@ -90,9 +90,10 @@ fi
 # of the repo. `pnpm lint` is turbo-cached and costs ~4s warm.
 pnpm lint || exit 1
 
-# AI image provenance (ST-178) — the baked mark's spec (scripts/ai-provenance/label-spec.json)
-# and AiLabel.module.css repeat the same values. Fails when they drift. Runs only when a file
-# that feeds either copy is staged.
-if echo "$STAGED" | grep -qE "scripts/ai-provenance/|components/AiLabel/AiLabel\.(module\.css|tsx)|styles/(tokens|theme\.pink-moon)\.css"; then
+# AI image provenance (ST-178): the baked mark's spec (scripts/ai-provenance/label-spec.json) repeats
+# values from MediaLabel, Chip, the theme tokens, provenance.js and the Studio tool list. Fails when
+# they drift. Runs only when a file the check reads is staged; test_stamp.py fails if this pattern
+# misses one of them (#535).
+if echo "$STAGED" | grep -qE "^scripts/ai-provenance/|^apps/studio/functions/stamp-ai-image/|components/(MediaLabel/MediaLabel|Chip/Chip)\.module\.css$|^apps/web/src/lib/provenance\.js$|^apps/studio/schemas/objects/aiToolList\.ts$|styles/(tokens|theme\.pink-moon)\.css$|^\.husky/pre-commit$"; then
   pnpm validate:ai-provenance || exit 1
 fi

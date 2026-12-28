@@ -7,6 +7,10 @@
  * provenanceFiles, stampedAt and stampError back. Cancel leaves the document unchanged. Switching
  * off works as before and leaves any copies in place.
  *
+ * #302: when the picture, tool or version no longer matches what the copies were made from, the
+ * green message is replaced by a caution. The records are on the file assets (stamp-record.js).
+ * Vspec: docs/shipped/ST-302-stale-stamp-warning.vspec.html.
+ *
  * stampRequestedAt is a sibling field, which a field input's own onChange cannot reach (its patches
  * are relative to this field). So sanity.config.ts wraps every image object that carries the stamp
  * fields in StampAwareObjectInput, which hands the object's own onChange down through context, all
@@ -18,6 +22,7 @@ import {
   getPublishedId,
   PatchEvent,
   set,
+  useClient,
   useEditState,
   useFormValue,
   type BooleanInputProps,
@@ -26,10 +31,12 @@ import {
   type Path,
 } from 'sanity'
 import {Box, Button, Card, Dialog, Flex, Spinner, Stack, Text} from '@sanity/ui'
+import {copyIds, staleStamp} from '../functions/stamp-ai-image/stamp-record.js'
 import {AI_TOOL_TITLES, SHARE_RENDITION, STAMP_TIMEOUT_MS} from '../schemas/objects/aiToolList'
 
 interface ImageParent {
   aiTool?: string
+  aiToolVersion?: string
   provenanceFiles?: unknown[]
   stampRequestedAt?: string
   stampedAt?: string
@@ -63,6 +70,51 @@ function stampState(p: ImageParent | undefined, flagged: boolean, now: number): 
   return p.provenanceFiles?.length ? 'none' : 'pending'
 }
 
+type StampRecords = Record<string, string[] | null>
+
+/**
+ * stampedFrom of each stamped copy, or null while loading or when it cannot be read: the caution is
+ * never shown on a guess. stampedAt is in the key because stamping again can return the same assets
+ * with a longer list.
+ */
+function useStampRecords(parent: ImageParent | undefined): StampRecords | null {
+  const client = useClient({apiVersion: '2025-05-01'})
+  const ids = copyIds(parent).join(',')
+  const key = `${ids}@${parent?.stampedAt ?? ''}`
+  const [loaded, setLoaded] = useState<{key: string; records: StampRecords} | null>(null)
+  useEffect(() => {
+    if (!ids) return undefined
+    let cancelled = false
+    client
+      .fetch<{_id: string; stampedFrom: string[] | null}[]>('*[_id in $ids]{_id, stampedFrom}', {ids: ids.split(',')})
+      .then((files) => {
+        if (!cancelled) setLoaded({key, records: Object.fromEntries(files.map((f) => [f._id, f.stampedFrom]))})
+      })
+      .catch((err) => console.warn('AiGeneratedInput: could not read the stamped copies\' records', err))
+    return () => {
+      cancelled = true
+    }
+  }, [client, ids, key])
+  return loaded?.key === key ? loaded.records : null
+}
+
+const OLD_PICTURE = 'and the site shows the copies, so it would still show the old picture.'
+
+function staleText(stale: NonNullable<ReturnType<typeof staleStamp>>, parent: ImageParent | undefined): string {
+  const toolTitle = (v?: string) => (v ? AI_TOOL_TITLES[v] || v : 'not set')
+  if (stale.unknown) return 'There is no record of the picture and tool they were made from.'
+  if (stale.picture) {
+    const also = stale.tool ? 'AI tool' : stale.version ? 'AI tool version' : ''
+    return also
+      ? `The picture and the ${also} have both changed since they were made, ${OLD_PICTURE}`
+      : `The picture has been replaced since they were made, ${OLD_PICTURE}`
+  }
+  if (stale.tool) {
+    return `The AI tool has changed since they were made: it was ${toolTitle(stale.was.tool)}, and is now ${toolTitle(parent?.aiTool)}.`
+  }
+  return `The AI tool version has changed since they were made: it was ${stale.was.version || 'not set'}, and is now ${parent?.aiToolVersion || 'not set'}.`
+}
+
 const time = (iso?: string) =>
   iso ? new Date(iso).toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'}) : ''
 
@@ -83,6 +135,10 @@ export function AiGeneratedInput(props: BooleanInputProps) {
   const flagged = value === true
   const state = stampState(parent, flagged, now)
   const share = isSharePath(path)
+  const records = useStampRecords(parent)
+  // Stamping and Failed come first: both already say what to do next.
+  const stale =
+    records && (state === 'done' || state === 'none') ? staleStamp({...parent, aiGenerated: flagged}, records) : null
 
   // Re-check while stamping, so a request with no answer turns into Failed after the timeout.
   useEffect(() => {
@@ -145,7 +201,21 @@ export function AiGeneratedInput(props: BooleanInputProps) {
         </Card>
       )}
 
-      {state === 'done' && (
+      {stale && (
+        <Card tone="caution" padding={3} radius={2} border>
+          <Stack space={3}>
+            <Text size={1}>
+              <strong>The stamped copies {stale.unknown ? 'may be' : 'are'} out of date.</strong>{' '}
+              {staleText(stale, parent)} Stamp again to replace them.
+            </Text>
+            <Box>
+              <Button text="Stamp again" mode="ghost" fontSize={1} onClick={() => setConfirming('stamp')} />
+            </Box>
+          </Stack>
+        </Card>
+      )}
+
+      {state === 'done' && !stale && (
         <Card tone="positive" padding={3} radius={2} border>
           <Text size={1}>
             <strong>

@@ -104,7 +104,7 @@ const meta: Meta<typeof Ledger> = {
   ],
   parameters: { layout: 'padded' },
   argTypes: {
-    contentType: { control: 'select', options: ['Article', 'Node', 'Case Study', 'Release note'] },
+    contentType: { control: 'select', options: ['Article', 'Node', 'Case Study', 'Release Note'] },
     contentTypeHref: { control: 'text' },
     // Options synced with schemas/documents/node.ts and project.ts → status (SUG-47)
     status: { control: 'select', options: [
@@ -122,6 +122,8 @@ const meta: Meta<typeof Ledger> = {
     readingTime: { control: 'number' },
     projectId: { control: 'text' },
     authors: examples({ None: undefined, 'One author': [PERSON_BEX] }, 'People: name, shortName and slug.'),
+    titles: noControl('A list of job titles, joined with commas. Shown in Person Record.'),
+    expertise: noControl('Category chips on the Skills row: name and slug. Shown in Person Record.'),
     industry: noControl('A list of industry names. Shown in Every Field.'),
     dateRange: noControl('The start and end dates of the work. Shown in Every Field.'),
     tools: examples({ None: undefined, 'Two tools': [TOOLS.claudeCode, TOOLS.sanity] }, 'Tool chips: name and slug.'),
@@ -190,15 +192,23 @@ export const SingleChipRow: Story = {
 export const FieldsOnly: Story = {
   args: {
     authors: [PERSON_BEX],
-    contentType: 'Release note',
+    contentType: 'Release Note',
     contentTypeHref: '/releases',
     version: '0.36.0',
     publishedAt: '2026-12-24',
   },
 };
 
+/** A person: job titles, then the categories they work in. */
+export const PersonRecord: Story = {
+  args: {
+    titles: ['Principal Product Manager', 'Content Architect'],
+    expertise: [CATEGORIES.platformStr, CATEGORIES.contentArch, CATEGORIES.designSys],
+  },
+};
+
 // #353: the file's one Chromatic snapshot, built from the stories above.
-export const Snapshot = snapshotStory(meta, { Default, EveryField, SingleChipRow, FieldsOnly });
+export const Snapshot = snapshotStory(meta, { Default, EveryField, SingleChipRow, FieldsOnly, PersonRecord });
 
 export const Contract: Story = {
   name: 'Contract',

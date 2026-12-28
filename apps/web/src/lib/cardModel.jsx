@@ -16,17 +16,9 @@
 import { Link } from 'react-router-dom'
 import { urlFor } from './sanity'
 import { stampedCopies, imageUrlFor, aiLabelProps } from './provenance'
-import { getCanonicalPath, TYPE_NAMESPACES } from './routes'
+import { getCanonicalPath, TYPE_LABELS, TYPE_NAMESPACES } from './routes'
 import { decodeHtml } from './htmlUtils'
 import { isPreviewMode } from './contentState'
-
-// Human-readable eyebrow labels per content type
-const CONTENT_TYPE_LABELS = {
-  article: 'Article',
-  node: 'Node',
-  caseStudy: 'Case Study',
-  releaseNote: 'Release Note',
-}
 
 // Grid cards cap the chips in each group, to keep card height manageable.
 const MAX_CHIPS_GRID = 3
@@ -66,7 +58,7 @@ export function fromContentItem(item, {
   // previewDrafts strips "drafts." from _id, so drafts are matched against a Set of ids (useDraftIds).
   const isDraftOnly = isPreviewMode() && draftIds?.has(item._id)
   const imageUrl = showHeroImage
-    ? (item.cardImageUrl ?? imageOverride?.asset?.url ?? item.heroImageUrl ?? item.heroImage?.asset?.url)
+    ? (item.cardImageUrl ?? imageOverride?.asset?.url)
     : null
   const chip = (type) => (ref) => ({ label: ref.name, href: getCanonicalPath({ docType: type, slug: ref.slug }) })
 
@@ -75,7 +67,7 @@ export function fromContentItem(item, {
     title: item.title,
     eyebrow: (
       <>
-        {inCardLink(`/${TYPE_NAMESPACES[docType] ?? docType}`, CONTENT_TYPE_LABELS[docType])}
+        {inCardLink(`/${TYPE_NAMESPACES[docType] ?? docType}`, TYPE_LABELS[docType])}
         {firstProject && (
           <>
             {' · '}
@@ -87,7 +79,7 @@ export function fromContentItem(item, {
     showFolio: true,
     status: suppressStatus ? undefined : isDraftOnly ? 'draft' : item.status?.toLowerCase(),
     excerpt: showExcerpt && item.excerpt?.trim() ? decodeHtml(item.excerpt) : undefined,
-    image: imageUrl ? { url: imageUrl, alt: item.cardImageAlt ?? item.heroImageAlt ?? '' } : undefined,
+    image: imageUrl ? { url: imageUrl, alt: (item.cardImageUrl && item.cardImageAlt) || '' } : undefined,
     tools: limitChips((item.tools ?? []).filter((t) => t?.name).map(chip('tool')), maxChips),
     tags: limitChips([...otherProjects.map(chip('project')), ...(item.tags ?? []).map(chip('tag'))], maxChips),
     category: item.categories?.length
@@ -132,8 +124,8 @@ function builderImage(image, overlay) {
 export function fromBuilderItem(card) {
   const chips = (refs, docType) =>
     (refs ?? [])
-      .filter((r) => r && r.title && r.slug?.current)
-      .map((r) => ({ label: r.title, href: getCanonicalPath({ docType, slug: r.slug.current }) }))
+      .filter((r) => r && r.title && r.slug)
+      .map((r) => ({ label: r.title, href: getCanonicalPath({ docType, slug: r.slug }) }))
 
   return {
     href: resolveLinkHref(card.titleLink),

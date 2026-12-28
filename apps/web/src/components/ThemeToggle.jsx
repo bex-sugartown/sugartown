@@ -8,9 +8,10 @@
  * Classic modes (dark/light) are accepted from localStorage for backward compat
  * but the toggle always switches to Pink Moon variants.
  */
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { Sun, Moon } from 'lucide-react'
 import { IconButton } from '@sugartown/design-system'
+import { useThemeChange } from '../lib/useThemeChange'
 
 const STORAGE_KEY = 'st-theme'
 const LIGHT = 'light-pink-moon'
@@ -34,14 +35,7 @@ export default function ThemeToggle() {
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Sync React state if data-theme is changed externally (e.g. devtools)
-  useEffect(() => {
-    const el = document.documentElement
-    const observer = new MutationObserver(() => {
-      setTheme(el.getAttribute('data-theme') ?? LIGHT)
-    })
-    observer.observe(el, { attributes: true, attributeFilter: ['data-theme'] })
-    return () => observer.disconnect()
-  }, [])
+  useThemeChange(useCallback(() => setTheme(document.documentElement.getAttribute('data-theme') ?? LIGHT), []))
 
   function toggle() {
     const next = isDarkTheme(theme) ? LIGHT : DARK

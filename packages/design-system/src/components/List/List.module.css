@@ -126,6 +126,7 @@
 }
 .rowTitle {
   flex: 1 1 auto;
+  align-self: center; /* lines up with a photo in the label column (#397) */
   min-width: 0;
   padding-right: 16px;
   font-family: var(--st-font-narrative);

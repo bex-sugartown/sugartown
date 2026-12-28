@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState } from 'react'
 import { Button, Field, Input, Textarea } from '@sugartown/design-system'
 import styles from './Form.module.css'
 
@@ -9,24 +9,25 @@ const encode = (data) =>
     .map((key) => encodeURIComponent(key) + '=' + encodeURIComponent(data[key]))
     .join('&')
 
-/** @returns {Promise<void>} */
-function loadRecaptchaScript() {
-  if (window.grecaptcha?.execute) return Promise.resolve()
-  return new Promise((resolve, reject) => {
-    if (document.querySelector('script[src*="recaptcha/api.js"]')) {
-      const check = setInterval(() => {
-        if (window.grecaptcha?.execute) { clearInterval(check); resolve() }
-      }, 100)
-      return
+/** @type {Promise<void> | null} */
+let recaptchaPromise = null
+
+/** One load per page, started when someone enters the form (#335). A failed load can be retried. */
+function loadRecaptcha() {
+  recaptchaPromise ??= new Promise((resolve, reject) => {
+    const fail = () => {
+      script.remove()
+      recaptchaPromise = null
+      reject(new Error('Failed to load reCAPTCHA'))
     }
     const script = document.createElement('script')
     script.src = `https://www.google.com/recaptcha/api.js?render=${RECAPTCHA_SITE_KEY}`
     script.async = true
-    script.defer = true
-    script.onload = () => { window.grecaptcha.ready(() => resolve()) }
-    script.onerror = () => reject(new Error('Failed to load reCAPTCHA'))
+    script.onload = () => (window.grecaptcha ? window.grecaptcha.ready(() => resolve()) : fail())
+    script.onerror = fail
     document.head.appendChild(script)
   })
+  return recaptchaPromise
 }
 
 function validateFields(fields, schema) {
@@ -62,13 +63,11 @@ export default function Form({ fields: fieldSchema, action, onSubmit: onSubmitPr
   const [values, setValues] = useState(initialValues)
   const [status, setStatus] = useState('idle') // idle | submitting | success | error
   const [errors, setErrors] = useState({})
-  const recaptchaReady = useRef(false)
 
-  useEffect(() => {
-    if (action) {
-      loadRecaptchaScript().then(() => { recaptchaReady.current = true })
-    }
-  }, [action])
+  function handleFocus() {
+    // A failure here is silent: submit tries again and shows the error.
+    if (action) loadRecaptcha().catch(() => {})
+  }
 
   function handleChange(e) {
     const { name, value } = e.target
@@ -85,6 +84,7 @@ export default function Form({ fields: fieldSchema, action, onSubmit: onSubmitPr
       if (onSubmitProp) {
         await onSubmitProp(values)
       } else if (action) {
+        await loadRecaptcha()
         const recaptchaToken = await window.grecaptcha.execute(RECAPTCHA_SITE_KEY, { action: 'form_submit' })
         const res = await fetch('/', {
           method: 'POST',
@@ -111,7 +111,7 @@ export default function Form({ fields: fieldSchema, action, onSubmit: onSubmitPr
   }
 
   return (
-    <form className={styles.form} onSubmit={handleSubmit} noValidate>
+    <form className={styles.form} onFocus={handleFocus} onSubmit={handleSubmit} noValidate>
       {fieldSchema.map(({ name, label, type = 'text', rows, required, autoComplete }) => (
         <Field key={name} label={label} htmlFor={`form-${name}`} required={required} errorMessage={errors[name]}>
           {type === 'textarea' ? (

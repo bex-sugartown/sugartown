@@ -2,21 +2,20 @@
  * SeriesPage — landing page for a Sanity `series` document.
  * Route: /series/:slug
  *
- * Lists all articles in the series in part order.
+ * Lists the parts of the series in part order. A series with no parts is noindex.
  */
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { seriesBySlugQuery } from '../lib/queries'
 import { useEffect } from 'react'
 import { useSanityDoc } from '../lib/useSanityDoc'
 import { setPreviewDoc } from '../lib/previewDoc'
 import { useSiteSettings } from '../lib/SiteSettingsContext'
-import { getCanonicalPath } from '../lib/routes'
+import { SERIES_ROUTES } from '../lib/routes'
+import { partRows, PART_COLUMNS } from '../lib/seriesRows'
 import SeoHead from '../components/SeoHead'
 import NotFoundPage from './NotFoundPage'
-import { Breadcrumb, PageHeader } from '../design-system'
+import { Breadcrumb, List, PageHeader } from '../design-system'
 import pageStyles from './pages.module.css'
-
-const TYPE_LABELS = { article: 'Article', node: 'Node', caseStudy: 'Case Study', page: 'Page' }
 
 function buildSeriesSeo(series, siteSettings) {
   if (!series) return null
@@ -27,7 +26,7 @@ function buildSeriesSeo(series, siteSettings) {
     title,
     description,
     canonicalUrl: null,
-    robots: { index: true, follow: true },
+    robots: { index: series.parts?.length > 0, follow: true },
     openGraph: { title, description, type: 'website', image: null },
   }
 }
@@ -55,33 +54,13 @@ export default function SeriesPage() {
       <SeoHead seo={seo} />
 
       <PageHeader
-        breadcrumb={<Breadcrumb items={[{ label: 'Library', href: '/library' }]} />}
-        eyebrow="Series"
+        breadcrumb={<Breadcrumb items={[{ label: 'Library', href: '/library' }, { label: 'Series', href: SERIES_ROUTES.root }]} />}
         title={series.title}
         description={series.description ?? undefined}
       />
 
       {parts.length > 0 ? (
-        <ol className={pageStyles.seriesPartList}>
-          {parts.map((part, i) => (
-            <li key={part._id} className={pageStyles.seriesPartItem}>
-              <span className={pageStyles.seriesPartNumber}>
-                Part {part.partNumber ?? i + 1}
-              </span>
-              <div className={pageStyles.seriesPartContent}>
-                <span className={pageStyles.seriesPartType}>
-                  {TYPE_LABELS[part._type] ?? part._type}
-                </span>
-                <Link
-                  to={getCanonicalPath({ docType: part._type, slug: part.slug })}
-                  className={pageStyles.seriesPartLink}
-                >
-                  {part.title}
-                </Link>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <List items={partRows(parts)} columnHeads={PART_COLUMNS} />
       ) : (
         <p className={pageStyles.archiveEmpty}>No parts in this series yet.</p>
       )}

@@ -21,6 +21,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'fs'
 import { join, dirname } from 'path'
 import { fileURLToPath } from 'url'
+import { CONTENT_TYPES } from '../apps/web/src/lib/contentTypes.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const ROOT = join(__dirname, '..')
@@ -44,21 +45,11 @@ const TYPE_ORDER = [
 ]
 
 // ── Route mapping ──────────────────────────────────────────────────────────
-// Mirrors TYPE_NAMESPACES + TAXONOMY_NAMESPACES in apps/web/src/lib/routes.js.
-// Update here when routes.js changes.
+// From the site's own type registry. page and archivePage have no namespace, so they sit at /:slug.
 
-const ROUTE_PATTERNS = {
-  article:      '/articles/:slug',
-  caseStudy:    '/case-studies/:slug',
-  node:         '/knowledge-graph/:slug',
-  page:         '/:slug',
-  archivePage:  '/:slug',
-  glossaryTerm: '/glossary/:slug',
-  person:       '/people/:slug',
-  project:      '/projects/:slug',
-  tool:         '/tools/:slug',
-  tag:          '/tags/:slug',
-  category:     '/categories/:slug',
+const routePattern = (type) => {
+  const { namespace } = CONTENT_TYPES[type] ?? {}
+  return namespace ? `/${namespace}/:slug` : '/:slug'
 }
 
 // ── Display field rule ─────────────────────────────────────────────────────
@@ -262,7 +253,7 @@ for (const file of files) {
     id: typeName,
     title: typeTitle,
     group,
-    route: ROUTE_PATTERNS[typeName] ?? `/:slug`,
+    route: routePattern(typeName),
     displayField: DISPLAY_FIELD[typeName] ?? 'title',
     taxonomyNote: TAXONOMY_TYPES.has(typeName) ? TAXONOMY_NOTE : null,
     fieldCount: fields.length,

@@ -12,8 +12,17 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+### apps/web
+
+- #397: `/people` opens the one published profile and becomes a list when a second person is published; People, Categories, Projects and Tools use the same ruled list as `/series`; a profile shows titles and skills in the facts box, site links as small tags, and case studies first. (112 smoke tests pass, two of them for `/people` with one and two people)
+- #396: `/series` lists every series, series pages show Library / Series, and a piece in a series names it above the title with a link. (all 4 series with parts listed; checked in the browser at 1280px and 375px)
+- #244: buttons, card links and links in text can point at a series, tag, category, person, tool or project page and follow it if its address changes. (all 251 published pages of the 11 linkable types resolve to their canonical address; query output for 168 pages and lists identical before and after)
+- #335: the sitemap lists all 96 glossary terms, archive filter counts match the items shown, links to nodes skip an old redirect, and the contact form loads reCAPTCHA only when someone uses it; one registry of page types replaces nine lists. (query, SEO and JSON-LD output compared for all 213 detail pages; `pnpm test:smoke` 110 passed)
+
 ### Other
 
+- #243: a series in Studio lists its parts read-only, with part number, type and draft state; the link is set on each part only, and the hand-filled list is gone. (series query output for all 5 series identical before and after)
+- #535: changing the AI label's look or wording runs the check against the mark stamped into images again, at commit and in CI. (`test_stamp.py` fails when the hook pattern misses a file it reads: tried with two broken patterns)
 - #550: `/st-ship --release` cuts the version inside the ship, so the tag, milestone and GitHub Release finish in the same run. (v0.45.0 had been left on one machine)
 - #551: a ship asks for approval once, after its checks have run, in one popup for Chromatic, Visual QA, release text and merge. (the 2026-12-26 ship and release took 6 popups)
 - #553: `/st-morning` does safe tidying itself, reports it, and opens at most one popup. (11 popups over the three mornings before)
@@ -21,6 +30,10 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - #552: a pull request's checks no longer fail over things it did not change: an out-of-date orphan entry is a warning, and the daily stats PR skips the schema check. (4 of 8 red CI runs from 2026-12-22 to 2026-12-27 had these two causes)
 - #555: the `PR names an issue` check is retired; the PR template still asks for `Refs #N`. (failed twice, both times wrongly)
 - #556: Dependabot can update Storybook together with its add-ons again; our own package shared its name, so it was skipped. (Dependabot log: 1 of 74 direct dependencies never checked)
+- #299: the start review now asks for the stored shape of every document and object type an epic touches, read from real documents. (docs-only; the example query was run against articles)
+- #300: the three Sanity Functions no longer carry an npm lockfile, which would have made their next deploy fail. (`npm ci` fails and `npm i` works for all three in a copy; stamping code on that install makes copies identical to the live ones)
+- #301: 57 unused stamped image copies (11.8 MB) are deleted from Sanity. (146 file assets before, 89 after, 0 unused; all 89 still load)
+- #302: Studio and `validate:content` now flag an AI image whose stamped copies no longer match its picture, tool or version. (62 live images checked by checksum: 1 out of date, `composable-platform-framework`)
 
 ---
 

@@ -11,7 +11,7 @@ import { releaseNoteBySlugQuery } from '../lib/queries'
 import { useSanityDoc, useDocHasDraft } from '../lib/useSanityDoc'
 import { useSiteSettings } from '../lib/SiteSettingsContext'
 import { resolveSeo } from '../lib/seo'
-import { getArchivePath } from '../lib/routes'
+import { getArchivePath, TYPE_LABELS } from '../lib/routes'
 import { generateJsonLd } from '../lib/jsonLd'
 import { seoShareImageUrl } from '../lib/shareImageUrl'
 import { extractLeadHero } from '../lib/heroUtils'
@@ -53,7 +53,7 @@ export default function ReleaseNotePage() {
 
         <Ledger
           authors={note.authors}
-          contentType="Release note"
+          contentType={TYPE_LABELS.releaseNote}
           contentTypeHref={getArchivePath('releaseNote')}
           version={note.version}
           publishedAt={note.publishedAt}

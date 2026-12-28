@@ -14,6 +14,7 @@
 import { SEO_FRAGMENT, SITE_SEO_FRAGMENT } from './seo.js'
 import { AI_PROVENANCE_PROJECTION } from './shareImage.js'
 import { JSONLD_PRIMARY_PERSON_SELECT } from './jsonLdQueries.js'
+import { TYPE_NAMESPACES, TAXONOMY_NAMESPACES, SITEMAP_TYPES, TAXONOMY_REFS, SERIES_PARTS } from './contentTypes.js'
 
 // ---- TAXONOMY FRAGMENTS (centralized — use in every query that expands categories/projects) ----
 // Stage 4: PERSON_FRAGMENT and TAG_FRAGMENT added alongside existing fragments.
@@ -141,37 +142,24 @@ const TAXONOMY_FRAGMENT = `
 // that web components expect. Handles both internal refs and external URLs.
 // Usage: "url": ${LINKITEM_URL}, or spread the full fragment.
 //
-// For internal refs the URL is built from the referenced doc's _type + slug.
-// page and archivePage are root-level (/:slug), others have type prefixes.
+// For internal refs the URL is built from the referenced doc's _type + slug, with the prefixes
+// getCanonicalPath() uses (contentTypes.js). page and archivePage have none: they sit at /:slug.
 
-const LINKITEM_URL_EXPR = `select(
-  link.type == "internal" => select(
-    link.internalRef->_type == "page" => "/" + link.internalRef->slug.current,
-    link.internalRef->_type == "archivePage" => "/" + link.internalRef->slug.current,
-    link.internalRef->_type == "article" => "/articles/" + link.internalRef->slug.current,
-    link.internalRef->_type == "caseStudy" => "/case-studies/" + link.internalRef->slug.current,
-    link.internalRef->_type == "node" => "/knowledge-graph/" + link.internalRef->slug.current,
-    "/" + link.internalRef->slug.current
-  ),
-  link.type == "external" => link.externalUrl
+/** GROQ inside the referenced doc: its canonical path. Null when the doc has no slug. */
+const CANONICAL_PATH_EXPR = `"/" + select(${Object.entries({ ...TYPE_NAMESPACES, ...TAXONOMY_NAMESPACES })
+  .map(([type, ns]) => `_type == "${type}" => "${ns}/"`)
+  .join(', ')}, "") + slug.current`
+
+/** The select() that turns a linkItem into a URL. `at` is the path to the linkItem, '' inside it. */
+export const linkItemUrlExpr = (at) => `select(
+  ${at}type == "internal" => ${at}internalRef->{"path": ${CANONICAL_PATH_EXPR}}.path,
+  ${at}type == "external" => ${at}externalUrl
 )`
 
-/**
- * LINKITEM_URL_EXPR_BARE — same routing logic as LINKITEM_URL_EXPR but with
- * bare field paths (no `link.` prefix). Use inside a `link { ... }` sub-projection
- * where the linkItem fields are at root level of the projection context.
- */
-const LINKITEM_URL_EXPR_BARE = `select(
-  type == "internal" => select(
-    internalRef->_type == "page" => "/" + internalRef->slug.current,
-    internalRef->_type == "archivePage" => "/" + internalRef->slug.current,
-    internalRef->_type == "article" => "/articles/" + internalRef->slug.current,
-    internalRef->_type == "caseStudy" => "/case-studies/" + internalRef->slug.current,
-    internalRef->_type == "node" => "/knowledge-graph/" + internalRef->slug.current,
-    "/" + internalRef->slug.current
-  ),
-  type == "external" => externalUrl
-)`
+const LINKITEM_URL_EXPR = linkItemUrlExpr('link.')
+
+/** For use inside a `link { ... }` sub-projection, where the linkItem fields have no prefix. */
+const LINKITEM_URL_EXPR_BARE = linkItemUrlExpr('')
 
 /**
  * LINKITEM_FRAGMENT — resolves linkItem to flat shape for web components.
@@ -307,197 +295,9 @@ export const siteSettingsQuery = `
   }
 `
 
-// ---- KNOWLEDGE GRAPH NODES ----
-
-export const nodeBySlugQuery = `
-  *[_type == "node" && slug.current == $slug][0] {
-    _id,
-
-    _type,
-    title,
-    slug,
-    "content": content${PT_CONTENT_PROJECTION},
-    "body": content${PT_CONTENT_PROJECTION},
-    excerpt,
-    // ST-292: the TL;DR, rendered by the Inset summary variant
-    "tldr": tldr${PT_CONTENT_PROJECTION},
-    sections[]{
-      _type,
-      _key,
-      _type in ["heroSection", "hero"] => {
-        heading,
-        subheading,
-        eyebrow,
-        imageTreatment,
-        imageWidth,
-        backgroundImage {
-          asset->,
-          alt,
-          crop,
-          hotspot,
-          aiGenerated,
-          aiTool,
-          ${AI_PROVENANCE_PROJECTION}
-        },
-        cta {
-          text,
-          "url": ${LINKITEM_URL_EXPR}, "label": link.label, "openInNewTab": link.openInNewTab,
-          style
-        },
-        "ctas": ctas[]{ "label": coalesce(link.label, link.internalRef->title, text), "url": ${LINKITEM_URL_EXPR}, "openInNewTab": link.openInNewTab, style },
-        showStatRail,
-        showMetaFinePrint
-      },
-      _type == "textSection" => {
-        heading,
-        "content": content${PT_CONTENT_PROJECTION}
-      },
-      _type == "imageGallery" => {
-        heading,
-        layout,
-        treatment,
-        images[] {
-          "asset": asset.asset->,
-          "hotspot": asset.hotspot,
-          "crop": asset.crop,
-          alt,
-          caption,
-          credit,
-          aiGenerated,
-          aiTool,
-          ${AI_PROVENANCE_PROJECTION},
-          "link": link {
-            type,
-            "url": ${LINKITEM_URL_EXPR_BARE},
-            label,
-            openInNewTab
-          },
-          "legacyLinkUrl": linkUrl
-        }
-      },
-      _type == "ctaSection" => {
-        heading,
-        description,
-        buttons[] { "text": coalesce(link.label, text), "url": ${LINKITEM_URL_EXPR}, "openInNewTab": link.openInNewTab, style }
-      },
-      _type == "htmlSection" => {
-        html,
-        label
-      },
-      _type == "cardBuilderSection" => {
-        heading,
-        layout,
-        cards[]{
-          title,
-          titleLink {
-            type,
-            "internalUrl": internalRef->slug.current,
-            "internalType": internalRef->_type,
-            externalUrl
-          },
-          image { asset->, alt, crop, hotspot, aiGenerated, aiTool, ${AI_PROVENANCE_PROJECTION} },
-          overlay,
-          eyebrow,
-          subtitle,
-          body${PT_CONTENT_PROJECTION},
-          citations[]{
-            text,
-            link {
-              type,
-              "internalUrl": internalRef->slug.current,
-              "internalType": internalRef->_type,
-              "internalTitle": internalRef->title,
-              externalUrl
-            },
-            linkLabel
-          },
-          tools[]->{ _id, "title": name, slug },
-          tags[]->{ _id, "title": name, slug }
-        }
-      },
-      _type == "calloutSection" => {
-        variant,
-        number,
-        title,
-        "body": body${PT_CONTENT_PROJECTION}
-      },
-      _type == "mermaidSection" => {
-        code,
-        caption,
-        width
-      },
-      _type == "accordionSection" => {
-        heading,
-        semantic,
-        multi,
-        numbered,
-        numberPrefix,
-        items[] {
-          _key,
-          title,
-          "content": content${PT_CONTENT_PROJECTION}
-        }
-      },
-      _type == "trustReportSection" => {
-        heading,
-        reports,
-        defaultFormFactor,
-        cwvUrl,
-        "reportType": reportType
-      },
-      _type == "citedBlock" => {
-        heading,
-        "body": body${PT_CONTENT_PROJECTION},
-        references[]->{_id, _type, title, "slug": slug.current}
-      },
-      _type == "cardSection" => {
-        number,
-        name,
-        title,
-        kicker,
-        items[] {
-          _key,
-          metric,
-          valueAfter,
-          valueBefore,
-          impactStatement,
-          evidenceType
-        }
-      },
-    },
-    aiTool,
-    conversationType,
-    "tools": tools[]->{${TOOL_FRAGMENT}},
-    status,
-    publishedAt,
-    updatedAt,
-    conversationLink,
-    aiDisclosure,
-    authors[]->{${PERSON_FRAGMENT}},
-    categories[]->{${CATEGORY_FRAGMENT}},
-    tags[]->{${TAG_FRAGMENT}},
-    "inlineTerms": ${INLINE_TERMS_PROJECTION},
-    projects[]->{${PROJECT_FRAGMENT}},
-    relatedProjects[]->{${PROJECT_FRAGMENT}},
-    related[]->{_id, _type, title, "slug": slug.current},
-    readingTime,
-    series->{_id, title, "slug": slug.current},
-    partNumber,
-    citations[],
-    "prev": *[_type == "node" && defined(slug.current) && publishedAt < ^.publishedAt] | order(publishedAt desc)[0] {
-      title, "slug": slug.current
-    },
-    "next": *[_type == "node" && defined(slug.current) && publishedAt > ^.publishedAt] | order(publishedAt asc)[0] {
-      title, "slug": slug.current
-    },
-    ${SEO_FRAGMENT}
-  }
-`
-
-// Shared by every content type that renders the article `sections` array
-// (article, releaseNote). Moved verbatim out of articleBySlugQuery (#147).
-const SECTIONS_PROJECTION = `
-sections[]{
+// ---- SECTIONS ----
+// Every type that renders `sections` reads this one projection (#147, #335).
+const SECTION_FIELDS = `
   _type,
   _key,
   _type in ["heroSection", "hero"] => {
@@ -515,12 +315,7 @@ sections[]{
       aiTool,
       ${AI_PROVENANCE_PROJECTION}
     },
-    cta {
-      text,
-      "url": ${LINKITEM_URL_EXPR}, "label": link.label, "openInNewTab": link.openInNewTab,
-      style
-    },
-    "ctas": ctas[]{ "label": coalesce(link.label, link.internalRef->title, text), "url": ${LINKITEM_URL_EXPR}, "openInNewTab": link.openInNewTab, style },
+    "ctas": ctas[]{ "label": coalesce(link.label, link.internalRef->title, link.internalRef->name, text), "url": ${LINKITEM_URL_EXPR}, "openInNewTab": link.openInNewTab, style },
     showStatRail,
     showMetaFinePrint
   },
@@ -582,13 +377,13 @@ sections[]{
           type,
           "internalUrl": internalRef->slug.current,
           "internalType": internalRef->_type,
-          "internalTitle": internalRef->title,
+          "internalTitle": coalesce(internalRef->title, internalRef->name),
           externalUrl
         },
         linkLabel
       },
-      tools[]->{ _id, "title": name, slug },
-      tags[]->{ _id, "title": name, slug }
+      tools[]->{ _id, "title": name, "slug": slug.current },
+      tags[]->{ _id, "title": name, "slug": slug.current }
     }
   },
   _type == "calloutSection" => {
@@ -639,8 +434,51 @@ sections[]{
       impactStatement,
       evidenceType
     }
-  },
-},
+  }
+`
+
+const SECTIONS_PROJECTION = `sections[]{${SECTION_FIELDS}},`
+
+// ---- KNOWLEDGE GRAPH NODES ----
+
+export const nodeBySlugQuery = `
+  *[_type == "node" && slug.current == $slug][0] {
+    _id,
+
+    _type,
+    title,
+    "slug": slug.current,
+    "content": content${PT_CONTENT_PROJECTION},
+    excerpt,
+    // ST-292: the TL;DR, rendered by the Inset summary variant
+    "tldr": tldr${PT_CONTENT_PROJECTION},
+    ${SECTIONS_PROJECTION}
+    aiTool,
+    conversationType,
+    "tools": tools[]->{${TOOL_FRAGMENT}},
+    status,
+    publishedAt,
+    updatedAt,
+    conversationLink,
+    aiDisclosure,
+    authors[]->{${PERSON_FRAGMENT}},
+    categories[]->{${CATEGORY_FRAGMENT}},
+    tags[]->{${TAG_FRAGMENT}},
+    "inlineTerms": ${INLINE_TERMS_PROJECTION},
+    projects[]->{${PROJECT_FRAGMENT}},
+    related[]->{_id, _type, title, "slug": slug.current},
+    readingTime,
+    series->{_id, title, "slug": slug.current},
+    partNumber,
+    citations[],
+    "prev": *[_type == "node" && defined(slug.current) && publishedAt < ^.publishedAt] | order(publishedAt desc)[0] {
+      title, "slug": slug.current
+    },
+    "next": *[_type == "node" && defined(slug.current) && publishedAt > ^.publishedAt] | order(publishedAt asc)[0] {
+      title, "slug": slug.current
+    },
+    ${SEO_FRAGMENT}
+  }
 `
 
 // ---- ARTICLES ----
@@ -651,9 +489,8 @@ export const articleBySlugQuery = `
 
     _type,
     title,
-    slug,
+    "slug": slug.current,
     "content": content${PT_CONTENT_PROJECTION},
-    "body": content${PT_CONTENT_PROJECTION},
     excerpt,
     // ST-292: the TL;DR, rendered by the Inset summary variant
     "tldr": tldr${PT_CONTENT_PROJECTION},
@@ -670,7 +507,6 @@ export const articleBySlugQuery = `
     "inlineTerms": coalesce(content[].markDefs[_type == "glossaryTermRef"].term->{${GLOSSARY_TERM_FRAGMENT}}, [])
       + ${INLINE_TERMS_PROJECTION},
     projects[]->{${PROJECT_FRAGMENT}},
-    relatedProjects[]->{${PROJECT_FRAGMENT}},
     related[]->{_id, _type, title, "slug": slug.current},
     readingTime,
     series->{_id, title, "slug": slug.current},
@@ -695,7 +531,7 @@ export const releaseNoteBySlugQuery = `
     _id,
     _type,
     title,
-    slug,
+    "slug": slug.current,
     version,
     releasedAt,
     // Noon UTC so a date-only value renders as the same day in every timezone.
@@ -738,161 +574,11 @@ export const pageBySlugQuery = `
     _id,
     _type,
     title,
-    slug,
+    "slug": slug.current,
     template,
     // ST-292: the TL;DR, rendered by the Inset summary variant
     "tldr": tldr${PT_CONTENT_PROJECTION},
-    sections[]{
-      _type,
-      _key,
-      // Support both "heroSection" (deployed) and "hero" (local schema)
-      _type in ["heroSection", "hero"] => {
-        heading,
-        subheading,
-        eyebrow,
-        imageTreatment,
-        imageWidth,
-        backgroundImage {
-          asset->,
-          alt,
-          crop,
-          hotspot,
-          aiGenerated,
-          aiTool,
-          ${AI_PROVENANCE_PROJECTION}
-        },
-        // Support both embedded cta object and ctas array of inline buttons
-        cta {
-          text,
-          "url": ${LINKITEM_URL_EXPR}, "label": link.label, "openInNewTab": link.openInNewTab,
-          style
-        },
-        "ctas": ctas[]{
-          "label": coalesce(link.label, link.internalRef->title, text),
-          "url": ${LINKITEM_URL_EXPR},
-          "openInNewTab": link.openInNewTab,
-          style
-        },
-        showStatRail,
-        showMetaFinePrint
-      },
-      _type == "textSection" => {
-        heading,
-        "content": content${PT_CONTENT_PROJECTION}
-      },
-      _type == "imageGallery" => {
-        heading,
-        layout,
-        treatment,
-        images[] {
-          "asset": asset.asset->,
-          "hotspot": asset.hotspot,
-          "crop": asset.crop,
-          alt,
-          caption,
-          credit,
-          aiGenerated,
-          aiTool,
-          ${AI_PROVENANCE_PROJECTION},
-          "link": link {
-            type,
-            "url": ${LINKITEM_URL_EXPR_BARE},
-            label,
-            openInNewTab
-          },
-          "legacyLinkUrl": linkUrl
-        }
-      },
-      _type == "ctaSection" => {
-        heading,
-        description,
-        buttons[] { "text": coalesce(link.label, text), "url": ${LINKITEM_URL_EXPR}, "openInNewTab": link.openInNewTab, style }
-      },
-      _type == "htmlSection" => {
-        html,
-        label
-      },
-      _type == "cardBuilderSection" => {
-        heading,
-        layout,
-        cards[]{
-          title,
-          titleLink {
-            type,
-            "internalUrl": internalRef->slug.current,
-            "internalType": internalRef->_type,
-            externalUrl
-          },
-          image { asset->, alt, crop, hotspot, aiGenerated, aiTool, ${AI_PROVENANCE_PROJECTION} },
-          overlay,
-          eyebrow,
-          subtitle,
-          body${PT_CONTENT_PROJECTION},
-          citations[]{
-            text,
-            link {
-              type,
-              "internalUrl": internalRef->slug.current,
-              "internalType": internalRef->_type,
-              "internalTitle": internalRef->title,
-              externalUrl
-            },
-            linkLabel
-          },
-          tools[]->{ _id, "title": name, slug },
-          tags[]->{ _id, "title": name, slug }
-        }
-      },
-      _type == "calloutSection" => {
-        variant,
-        number,
-        title,
-        "body": body${PT_CONTENT_PROJECTION}
-      },
-      _type == "mermaidSection" => {
-        code,
-        caption,
-        width
-      },
-      _type == "accordionSection" => {
-        heading,
-        semantic,
-        multi,
-        numbered,
-        numberPrefix,
-        items[] {
-          _key,
-          title,
-          "content": content${PT_CONTENT_PROJECTION}
-        }
-      },
-      _type == "trustReportSection" => {
-        heading,
-        reports,
-        defaultFormFactor,
-        cwvUrl,
-        "reportType": reportType
-      },
-      _type == "citedBlock" => {
-        heading,
-        "body": body${PT_CONTENT_PROJECTION},
-        references[]->{_id, _type, title, "slug": slug.current}
-      },
-      _type == "cardSection" => {
-        number,
-        name,
-        title,
-        kicker,
-        items[] {
-          _key,
-          metric,
-          valueAfter,
-          valueBefore,
-          impactStatement,
-          evidenceType
-        }
-      },
-    },
+    ${SECTIONS_PROJECTION}
     publishedAt,
     updatedAt,
     authors[]->{${PERSON_FRAGMENT}},
@@ -906,7 +592,25 @@ export const pageBySlugQuery = `
   }
 `
 
+/** Only the lead section of /platform: its hero is the backdrop of every platform subpage (#335). */
+export const platformHeroQuery = `
+  *[_type == "page" && slug.current == "platform"][0] {
+    "sections": sections[0...1]{${SECTION_FIELDS}}
+  }
+`
+
 // ---- SERIES ----
+
+/** The /series index. A series with no published part is left out. */
+export const allSeriesQuery = `
+  *[_type == "series" && defined(slug.current)] {
+    _id,
+    title,
+    "slug": slug.current,
+    "partCount": count(${SERIES_PARTS}),
+    "latest": (${SERIES_PARTS}[defined(publishedAt)] | order(publishedAt desc))[0].publishedAt
+  }[partCount > 0] | order(lower(title) asc)
+`
 
 export const seriesBySlugQuery = `
   *[_type == "series" && slug.current == $slug][0] {
@@ -914,26 +618,15 @@ export const seriesBySlugQuery = `
     title,
     "slug": slug.current,
     description,
-    "parts": coalesce(
-      parts[defined(@->slug.current)]->{
-        _id,
-        _type,
-        title,
-        "slug": slug.current,
-        partNumber,
-        publishedAt,
-        excerpt
-      },
-      *[_type in ["article", "node", "caseStudy", "page"] && series._ref == ^._id && defined(slug.current)] | order(partNumber asc) {
-        _id,
-        _type,
-        title,
-        "slug": slug.current,
-        partNumber,
-        publishedAt,
-        excerpt
-      }
-    )
+    "parts": ${SERIES_PARTS} | order(partNumber asc) {
+      _id,
+      _type,
+      title,
+      "slug": slug.current,
+      partNumber,
+      publishedAt,
+      excerpt
+    }
   }
 `
 
@@ -945,7 +638,9 @@ export const caseStudyBySlugQuery = `
 
     _type,
     title,
-    slug,
+    "slug": slug.current,
+    series->{_id, title, "slug": slug.current},
+    partNumber,
     client,
     role,
     employer,
@@ -959,137 +654,7 @@ export const caseStudyBySlugQuery = `
     dateRange,
     publishedAt,
     updatedAt,
-    sections[]{
-      _type,
-      _key,
-      _type == "textSection" => {
-        heading,
-        "content": content${PT_CONTENT_PROJECTION}
-      },
-      _type == "imageGallery" => {
-        heading,
-        layout,
-        treatment,
-        images[] {
-          "asset": asset.asset->,
-          "hotspot": asset.hotspot,
-          "crop": asset.crop,
-          alt,
-          caption,
-          credit,
-          aiGenerated,
-          aiTool,
-          ${AI_PROVENANCE_PROJECTION},
-          "link": link {
-            type,
-            "url": ${LINKITEM_URL_EXPR_BARE},
-            label,
-            openInNewTab
-          },
-          "legacyLinkUrl": linkUrl
-        }
-      },
-      _type in ["heroSection", "hero"] => {
-        heading,
-        subheading,
-        eyebrow,
-        imageTreatment,
-        imageWidth,
-        backgroundImage { asset->, alt, crop, hotspot, aiGenerated, aiTool, ${AI_PROVENANCE_PROJECTION} },
-        "ctas": ctas[]{ "label": coalesce(link.label, link.internalRef->title, text), "url": ${LINKITEM_URL_EXPR}, "openInNewTab": link.openInNewTab, style },
-        showStatRail,
-        showMetaFinePrint
-      },
-      _type == "ctaSection" => {
-        heading,
-        description,
-        buttons[] { "text": coalesce(link.label, text), "url": ${LINKITEM_URL_EXPR}, "openInNewTab": link.openInNewTab, style }
-      },
-      _type == "htmlSection" => {
-        html,
-        label
-      },
-      _type == "cardBuilderSection" => {
-        heading,
-        layout,
-        cards[]{
-          title,
-          titleLink {
-            type,
-            "internalUrl": internalRef->slug.current,
-            "internalType": internalRef->_type,
-            externalUrl
-          },
-          image { asset->, alt, crop, hotspot, aiGenerated, aiTool, ${AI_PROVENANCE_PROJECTION} },
-          overlay,
-          eyebrow,
-          subtitle,
-          body${PT_CONTENT_PROJECTION},
-          citations[]{
-            text,
-            link {
-              type,
-              "internalUrl": internalRef->slug.current,
-              "internalType": internalRef->_type,
-              "internalTitle": internalRef->title,
-              externalUrl
-            },
-            linkLabel
-          },
-          tools[]->{ _id, "title": name, slug },
-          tags[]->{ _id, "title": name, slug }
-        }
-      },
-      _type == "calloutSection" => {
-        variant,
-        number,
-        title,
-        "body": body${PT_CONTENT_PROJECTION}
-      },
-      _type == "mermaidSection" => {
-        code,
-        caption,
-        width
-      },
-      _type == "accordionSection" => {
-        heading,
-        semantic,
-        multi,
-        numbered,
-        numberPrefix,
-        items[] {
-          _key,
-          title,
-          "content": content${PT_CONTENT_PROJECTION}
-        }
-      },
-      _type == "trustReportSection" => {
-        heading,
-        reports,
-        defaultFormFactor,
-        cwvUrl,
-        "reportType": reportType
-      },
-      _type == "citedBlock" => {
-        heading,
-        "body": body${PT_CONTENT_PROJECTION},
-        references[]->{_id, _type, title, "slug": slug.current}
-      },
-      _type == "cardSection" => {
-        number,
-        name,
-        title,
-        kicker,
-        items[] {
-          _key,
-          metric,
-          valueAfter,
-          valueBefore,
-          impactStatement,
-          evidenceType
-        }
-      },
-    },
+    ${SECTIONS_PROJECTION}
     aeoSummary,
     geoSummary,
     aiDisclosure,
@@ -1100,7 +665,6 @@ export const caseStudyBySlugQuery = `
     tags[]->{${TAG_FRAGMENT}},
     "inlineTerms": ${INLINE_TERMS_PROJECTION},
     projects[]->{${PROJECT_FRAGMENT}},
-    relatedProjects[]->{${PROJECT_FRAGMENT}},
     related[]->{_id, _type, title, "slug": slug.current},
     readingTime,
     citations[],
@@ -1162,13 +726,13 @@ export const archivePageBySlugQuery = `
 // ---- PEOPLE ----
 
 export const allPersonsQuery = `
-  *[_type == "person"] | order(name asc) {
+  *[_type == "person" && defined(slug.current)] | order(name asc) {
     _id,
     name,
     "slug": slug.current,
-    titles,
-    "primaryTitle": titles[0],
-    image{ asset->{ _id, url }, alt }
+    image{ asset->{ _id, url }, alt },
+    "count": count(*[_type in ["article","node","caseStudy"] && ^._id in ${TAXONOMY_REFS}]),
+    "latest": (*[_type in ["article","node","caseStudy"] && ^._id in ${TAXONOMY_REFS} && defined(publishedAt)] | order(publishedAt desc))[0].publishedAt
   }
 `
 
@@ -1192,7 +756,7 @@ export const personBySlugQuery = `
  * Fetches a full person profile by slug, including all Stage 7 fields and
  * backreferences to articles, nodes, and caseStudies that reference this person.
  *
- * Backreferences use references(^._id) so any content type that stores
+ * Backreferences read TAXONOMY_REFS, so any content type that stores
  * authors[] as reference[] to person will be picked up.
  *
  * Usage: client.fetch(personProfileQuery, { slug })
@@ -1223,8 +787,9 @@ export const personProfileQuery = `
       label
     },
     links[]{ label, url, kind },
+    "personCount": count(*[_type == "person" && defined(slug.current)]),
     seo,
-    "articles": *[_type == "article" && references(^._id)] | order(publishedAt desc) {
+    "articles": *[_type == "article" && ^._id in ${TAXONOMY_REFS}] | order(publishedAt desc) {
       _id,
       _type,
       title,
@@ -1233,7 +798,7 @@ export const personProfileQuery = `
       publishedAt,
       "categories": categories[]->{_id, name, "slug": slug.current}
     },
-    "nodes": *[_type == "node" && references(^._id)] | order(publishedAt desc) {
+    "nodes": *[_type == "node" && ^._id in ${TAXONOMY_REFS}] | order(publishedAt desc) {
       _id,
       _type,
       title,
@@ -1242,7 +807,7 @@ export const personProfileQuery = `
       publishedAt,
       "categories": categories[]->{_id, name, "slug": slug.current}
     },
-    "caseStudies": *[_type == "caseStudy" && references(^._id)] | order(publishedAt desc) {
+    "caseStudies": *[_type == "caseStudy" && ^._id in ${TAXONOMY_REFS}] | order(publishedAt desc) {
       _id,
       _type,
       title,
@@ -1277,7 +842,7 @@ export const projectDetailQuery = `
     tags[]->{${TAG_FRAGMENT}},
     "tools": tools[]->{${TOOL_FRAGMENT}},
     seo,
-    "articles": *[_type == "article" && references(^._id)] | order(publishedAt desc) {
+    "articles": *[_type == "article" && ^._id in ${TAXONOMY_REFS}] | order(publishedAt desc) {
       _id,
       _type,
       title,
@@ -1286,7 +851,7 @@ export const projectDetailQuery = `
       publishedAt,
       "categories": categories[]->{_id, name, "slug": slug.current}
     },
-    "caseStudies": *[_type == "caseStudy" && references(^._id)] | order(publishedAt desc) {
+    "caseStudies": *[_type == "caseStudy" && ^._id in ${TAXONOMY_REFS}] | order(publishedAt desc) {
       _id,
       _type,
       title,
@@ -1295,7 +860,7 @@ export const projectDetailQuery = `
       publishedAt,
       "categories": categories[]->{_id, name, "slug": slug.current}
     },
-    "nodes": *[_type == "node" && references(^._id)] | order(publishedAt desc) {
+    "nodes": *[_type == "node" && ^._id in ${TAXONOMY_REFS}] | order(publishedAt desc) {
       _id,
       _type,
       title,
@@ -1311,7 +876,7 @@ export const projectDetailQuery = `
 
 // count includes glossaryTerm (SUG-222) — category is the one taxonomy primitive
 // glossaryTerm actually references (via its own categories[] field), so
-// references(^._id) picks it up correctly. Tag/tool/project counts intentionally
+// TAXONOMY_REFS picks it up correctly. Tag/tool/project counts intentionally
 // left as article/node/caseStudy-only — out of this epic's scope.
 export const allCategoriesQuery = `
   *[_type == "category"] | order(name asc) {
@@ -1320,7 +885,8 @@ export const allCategoriesQuery = `
     "slug": slug.current,
     "colorHex": colorHex.hex,
     description,
-    "count": count(*[_type in ["article","node","caseStudy","glossaryTerm"] && references(^._id)])
+    "count": count(*[_type in ["article","node","caseStudy","glossaryTerm"] && ^._id in ${TAXONOMY_REFS}]),
+    "latest": (*[_type in ["article","node","caseStudy"] && ^._id in ${TAXONOMY_REFS} && defined(publishedAt)] | order(publishedAt desc))[0].publishedAt
   }
 `
 
@@ -1330,7 +896,7 @@ export const allTagsQuery = `
     name,
     "slug": slug.current,
     description,
-    "count": count(*[_type in ["article","node","caseStudy"] && references(^._id)])
+    "count": count(*[_type in ["article","node","caseStudy"] && ^._id in ${TAXONOMY_REFS}])
   }
 `
 
@@ -1382,7 +948,8 @@ export const allToolsQuery = `
     name,
     "slug": slug.current,
     description,
-    "count": count(*[_type in ["article","node","caseStudy"] && references(^._id)])
+    "count": count(*[_type in ["article","node","caseStudy"] && ^._id in ${TAXONOMY_REFS}]),
+    "latest": (*[_type in ["article","node","caseStudy"] && ^._id in ${TAXONOMY_REFS} && defined(publishedAt)] | order(publishedAt desc))[0].publishedAt
   }
 `
 
@@ -1397,15 +964,15 @@ export const toolBySlugQuery = `
     description,
     url,
     "logo": logo { asset->{ _id, url }, alt },
-    "articles":   *[_type == "article"   && references(^._id)] | order(publishedAt desc) {
+    "articles":   *[_type == "article"   && ^._id in ${TAXONOMY_REFS}] | order(publishedAt desc) {
       _id, _type, title, "slug": slug.current, publishedAt, status,
       "categories": categories[]->{_id, "title": name, "slug": slug.current}
     },
-    "nodes":       *[_type == "node"      && references(^._id)] | order(publishedAt desc) {
+    "nodes":       *[_type == "node"      && ^._id in ${TAXONOMY_REFS}] | order(publishedAt desc) {
       _id, _type, title, "slug": slug.current, publishedAt, status,
       "categories": categories[]->{_id, "title": name, "slug": slug.current}
     },
-    "caseStudies": *[_type == "caseStudy" && references(^._id)] | order(publishedAt desc) {
+    "caseStudies": *[_type == "caseStudy" && ^._id in ${TAXONOMY_REFS}] | order(publishedAt desc) {
       _id, _type, title, "slug": slug.current, publishedAt, status,
       "categories": categories[]->{_id, "title": name, "slug": slug.current}
     }
@@ -1424,7 +991,8 @@ export const allProjectsQuery = `
     "colorHex": colorHex.hex,
     kpis,
     "tools": tools[]->{${TOOL_FRAGMENT}},
-    "count": count(*[_type in ["article","node","caseStudy"] && references(^._id)])
+    "count": count(*[_type in ["article","node","caseStudy"] && ^._id in ${TAXONOMY_REFS}]),
+    "latest": (*[_type in ["article","node","caseStudy"] && ^._id in ${TAXONOMY_REFS} && defined(publishedAt)] | order(publishedAt desc))[0].publishedAt
   }
 `
 
@@ -1456,7 +1024,7 @@ export const projectBySlugQuery = `
  *
  * Works for any taxonomy type — tag, category, project, person, or tool — because
  * all content types use the same canonical taxonomy fields:
- *   authors[], categories[], tags[], projects[], tools[], relatedProjects[]
+ *   authors[], categories[], tags[], projects[], tools[]
  *
  * Usage:
  *   client.fetch(contentByTaxonomyQuery, { taxonomyId: taxDoc._id })
@@ -1468,14 +1036,7 @@ export const contentByTaxonomyQuery = `
   *[
     _type in ["article", "caseStudy", "node"] &&
     defined(slug.current) &&
-    $taxonomyId in [
-      ...authors[]._ref,
-      ...categories[]._ref,
-      ...tags[]._ref,
-      ...projects[]._ref,
-      ...tools[]._ref,
-      ...relatedProjects[]._ref
-    ]
+    $taxonomyId in ${TAXONOMY_REFS}
   ] | order(publishedAt desc) {
     _id,
     _type,
@@ -1503,27 +1064,31 @@ export const contentByTaxonomyQuery = `
 // buildFilterModel() then derives per-facet option counts from this data.
 
 /**
- * FACETS_RAW_QUERY
- * For a set of contentTypes (e.g., ['node'] or ['article', 'caseStudy']),
- * returns all items with their taxonomy references expanded.
- * Used by buildFilterModel() to derive available facet options + counts.
- *
- * Fetches all five taxonomy primitives: authors, categories, tags, projects, tools.
- * Also fetches relatedProjects for backward compat with legacy data.
+ * ARCHIVE_FACET_FIELDS
+ * What an archive filters on. The listing queries in ArchivePage.jsx spread these, so one fetch feeds
+ * the cards, applyFilters() and buildFilterModel(): a facet count and its result cannot disagree (#335).
+ */
+export const ARCHIVE_FACET_FIELDS = `
+  "authors": authors[]->{_id, name, "slug": slug.current},
+  "categories": categories[]->{${CATEGORY_FRAGMENT}},
+  "tags": tags[]->{${TAG_FRAGMENT}},
+  "projects": projects[]->{_id, name, "slug": slug.current, "colorHex": colorHex.hex},
+  "tools": tools[]->{${TOOL_FRAGMENT}},
+  client,
+  status
+`
+
+/**
+ * facetsRawQuery
+ * The same fields for a set of contentTypes, without the card fields. validate-filters.js builds
+ * filter models from it.
  */
 export const facetsRawQuery = `
   *[_type in $contentTypes && defined(slug.current)] {
     _id,
     _type,
     "slug": slug.current,
-    client,
-    status,
-    "tools": tools[]->{${TOOL_FRAGMENT}},
-    authors[]->{${PERSON_FRAGMENT}},
-    categories[]->{${CATEGORY_FRAGMENT}},
-    tags[]->{${TAG_FRAGMENT}},
-    projects[]->{${PROJECT_FRAGMENT}},
-    relatedProjects[]->{${PROJECT_FRAGMENT}}
+    ${ARCHIVE_FACET_FIELDS}
   }
 `
 
@@ -1553,38 +1118,22 @@ export const archivePageWithFilterConfigQuery = `
 
 // ─── Sitemap (HTML sitemap page — SUG-15) ────────────────────────────────────
 
+const SITEMAP_FILTER = `_type in ${JSON.stringify(SITEMAP_TYPES)} && defined(slug.current)
+  && (_type != "series" || count(${SERIES_PARTS}) > 0)`
+
 export const sitemapQuery = `
   {
-    "content": *[
-      _type in [
-        "page", "article", "caseStudy", "releaseNote", "node", "archivePage",
-        "category", "tag", "project", "person", "tool"
-      ]
-      && defined(slug.current)
-    ] | order(_type asc, title asc) {
+    "content": *[${SITEMAP_FILTER}] {
       _id,
       _type,
-      title,
+      "title": coalesce(title, term, name),
       "slug": slug.current,
       _updatedAt,
       "noIndex": coalesce(seo.noIndex, false)
-    },
+    } | order(_type asc, lower(title) asc),
     "stats": {
-      "totalPublished": count(*[
-        _type in [
-          "page", "article", "caseStudy", "releaseNote", "node", "archivePage",
-          "category", "tag", "project", "person", "tool"
-        ]
-        && defined(slug.current)
-      ]),
-      "hiddenFromSearch": count(*[
-        _type in [
-          "page", "article", "caseStudy", "releaseNote", "node", "archivePage",
-          "category", "tag", "project", "person", "tool"
-        ]
-        && defined(slug.current)
-        && seo.noIndex == true
-      ])
+      "totalPublished": count(*[${SITEMAP_FILTER}]),
+      "hiddenFromSearch": count(*[${SITEMAP_FILTER} && seo.noIndex == true])
     }
   }
 `

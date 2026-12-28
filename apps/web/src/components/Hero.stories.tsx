@@ -69,6 +69,8 @@ function buildSection(args: HeroArgs, extra?: object) {
   };
 }
 
+const seriesMeta = { date: '2024-03-01', docType: 'article', series: { title: 'Career Engineering', slug: 'career-engineering' }, partNumber: 2 };
+
 const meta: Meta<HeroArgs> = {
   title: 'Regions/Hero',
   tags: ['autodocs'],
@@ -182,6 +184,15 @@ export const TypeEyebrow: Story = {
   ),
 };
 
+/** Series eyebrow (#396): a piece in a series names the series and part in place of its type. */
+export const SeriesEyebrow: Story = {
+  name: 'Series eyebrow (linked)',
+  args: { imageWidth: 'full-width' },
+  render: (args) => (
+    <HeroSection section={buildSection(args, { eyebrow: '', _meta: seriesMeta })} />
+  ),
+};
+
 /** Content-width hero — constrained to reading column width with 35px radius. */
 export const ContentWidth: Story = {
   name: 'Content width',
@@ -244,6 +255,8 @@ export const Snapshot: Story = {
       {/* #393: linked type eyebrow, and a custom eyebrow that stays plain */}
       <HeroSection section={buildSection(args, { eyebrow: 'Case Study', _meta: { date: '2024-03-01', docType: 'caseStudy' } })} />
       <HeroSection section={buildSection(args, { eyebrow: 'Design System', _meta: { date: '2024-03-01', docType: 'article' } })} />
+      {/* #396: a piece in a series */}
+      <HeroSection section={buildSection(args, { eyebrow: '', _meta: seriesMeta })} />
     </div>
   ),
 };

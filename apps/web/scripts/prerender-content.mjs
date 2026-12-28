@@ -34,11 +34,14 @@ import { resolve, dirname } from 'path'
 import { fileURLToPath } from 'url'
 import { generateJsonLd, generateDefinedTermJsonLd } from '../src/lib/jsonLd.js'
 import { JSONLD_PERSON_PROJECTION, JSONLD_PRIMARY_PERSON_SELECT, JSONLD_SITE_SETTINGS_QUERY } from '../src/lib/jsonLdQueries.js'
-import { getCanonicalPath, ARCHIVE_PATHS, TAXONOMY_BASE_PATHS } from '../src/lib/routes.js'
+import { getCanonicalPath, ARCHIVE_PATHS, TAXONOMY_BASE_PATHS, SERIES_ROUTES } from '../src/lib/routes.js'
+import { SERIES_LEDE } from '../src/lib/seriesRows.js'
+import { TAXONOMY_REFS, SERIES_PARTS } from '../src/lib/contentTypes.js'
 import { SHARE_IMAGE_FIELDS, HERO_SHARE_IMAGE_PROJECTION, resolveShareImage, shareImageTags } from '../src/lib/shareImage.js'
 import { MIN_INDEXABLE_ITEMS } from '../src/lib/indexability.js'
 import { withTldr } from '../src/lib/tldr.js'
 import { buildSeoTitle } from '../src/lib/seoTitle.js'
+import { toPlainText, truncateOnWord } from '../src/lib/plainText.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const DIST = resolve(__dirname, '../dist')
@@ -107,6 +110,9 @@ function escAttr(str) {
     .replace(/"/g, '&quot;')
 }
 
+// Links are written into static HTML, so only web, mail, phone and same-site targets pass (#335).
+const isSafeHref = (href) => /^(https?:|mailto:|tel:|\/|#)/i.test(href ?? '')
+
 function spanToHtml(span, markDefs) {
   let text = escHtml(span.text || '')
   if (!text) return ''
@@ -114,7 +120,7 @@ function spanToHtml(span, markDefs) {
   // Resolve annotation marks (links, citationRefs)
   for (const markKey of (span.marks || [])) {
     const def = markDefs?.find(d => d._key === markKey)
-    if (def?._type === 'link' && def.href) {
+    if (def?._type === 'link' && isSafeHref(def.href)) {
       text = `<a href="${escAttr(def.href)}">${text}</a>`
     }
     // citationRef — just keep the text, skip the footnote mark
@@ -364,7 +370,7 @@ const GLOSSARY_QUERY = `*[
 
 const SERIES_QUERY = `*[
   _type == "series" && defined(slug.current) && !(_id in path("drafts.**"))
-]{ _type, title, "slug": slug.current, description }`
+]{ _type, title, "slug": slug.current, description, "partCount": count(${SERIES_PARTS}[!(_id in path("drafts.**"))]) }`
 
 // #212: the fields generateJsonLd's buildProject and buildTool read, plus what the pages'
 // SEO builders use for title and description (ProjectDetailPage buildProjectSeo, ToolDetailPage
@@ -381,7 +387,7 @@ const TOOL_QUERY = `*[
 ]{
   _id, _type, name, "slug": slug.current, description, url,
   "logo": logo { asset->{ _id, url }, alt },
-  "itemCount": count(*[_type in ["article", "node", "caseStudy"] && references(^._id)])
+  "itemCount": count(*[_type in ["article", "node", "caseStudy"] && ^._id in ${TAXONOMY_REFS}])
 }`
 
 // #257: tag pages. Real content in the HTML for tags with MIN_INDEXABLE_ITEMS or more items;
@@ -390,23 +396,12 @@ const TAG_QUERY = `*[
   _type == "tag" && defined(slug.current) && !(_id in path("drafts.**"))
 ]{
   _id, _type, name, "slug": slug.current, description,
-  "items": *[_type in ["article", "node", "caseStudy"] && defined(slug.current) && references(^._id)]
+  "items": *[_type in ["article", "node", "caseStudy"] && defined(slug.current) && ^._id in ${TAXONOMY_REFS}]
     | order(coalesce(publishedAt, _createdAt) desc){ _type, title, "slug": slug.current }
 }`
 
 // #239: the site-wide fallback share image, with the fields resolveShareImage() reads.
 const SITE_SHARE_IMAGE_QUERY = `*[_type == "siteSettings"][0]{ defaultOgImage { ${SHARE_IMAGE_FIELDS} } }`
-
-function plainTextOf(blocks) {
-  return (blocks || [])
-    .map(b => (b.children || []).map(c => c.text).join(''))
-    .join(' ')
-    .trim()
-}
-
-function truncate(text, max = 160) {
-  return text.length <= max ? text : text.slice(0, max - 1).trimEnd() + '…'
-}
 
 // ─── Main ─────────────────────────────────────────────────────────────────────
 
@@ -476,12 +471,12 @@ async function run() {
   }))
 
   const termRoutes = terms.map(doc => {
-    const definition = plainTextOf(doc.definition)
+    const definition = toPlainText(doc.definition)
     return {
       doc,
       path: getCanonicalPath({ docType: 'glossaryTerm', slug: doc.slug }),
       title: doc.term || '',
-      description: truncate(definition),
+      description: truncateOnWord(definition, 160),
       bodyHtml: [`<h1>${escHtml(doc.term)}</h1>`, definition ? `<p>${escHtml(definition)}</p>` : ''].filter(Boolean).join('\n'),
       jsonLd: generateDefinedTermJsonLd(doc, site),
       ogType: 'website',
@@ -497,7 +492,24 @@ async function run() {
     bodyHtml: [`<h1>${escHtml(doc.title)}</h1>`, doc.description ? `<p>${escHtml(doc.description)}</p>` : ''].filter(Boolean).join('\n'),
     jsonLd: null,
     ogType: 'website',
+    robots: doc.partCount ? null : 'noindex, follow',
   }))
+
+  // #396: /series has no archivePage doc, so prerender-index-routes.mjs does not write it.
+  const listedSeries = seriesAll.filter(doc => doc.partCount)
+  const seriesIndexRoute = {
+    doc: { slug: 'series' },
+    path: SERIES_ROUTES.root,
+    title: 'Series',
+    description: SERIES_LEDE,
+    bodyHtml: [
+      '<h1>Series</h1>',
+      `<p>${escHtml(SERIES_LEDE)}</p>`,
+      `<ul>${listedSeries.map(doc => `<li><a href="${getCanonicalPath({ docType: 'series', slug: doc.slug })}">${escHtml(doc.title)}</a></li>`).join('')}</ul>`,
+    ].join('\n'),
+    jsonLd: null,
+    ogType: 'website',
+  }
 
   // #212: the same title, description and JSON-LD as ProjectDetailPage and ToolDetailPage.
   const projectRoutes = projects.map(doc => ({
@@ -539,7 +551,7 @@ async function run() {
     }
   })
 
-  const routes = [...contentRoutes, ...pageRoutes, ...personRoutes, ...termRoutes, ...seriesRoutes, ...projectRoutes, ...toolRoutes, ...tagRoutes]
+  const routes = [...contentRoutes, ...pageRoutes, ...personRoutes, ...termRoutes, seriesIndexRoute, ...seriesRoutes, ...projectRoutes, ...toolRoutes, ...tagRoutes]
 
   console.log(`[prerender] Writing ${routes.length} route snapshots...`)
   let written = 0
