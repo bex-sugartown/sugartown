@@ -300,6 +300,7 @@ After delivering the briefing, run these steps in order without asking between t
      | Chromatic shows N changes: `<link>` | "Chromatic approved" / "Ship without Chromatic approval" / "Stop, I found a problem" |
      | Visual QA for N issues: `<preview link>`, what to look at | "Visual QA approved: all N pass" / "Some fail, I'll list them" |
      | Release vX.Y.0: `<changelog link>`, `<notes link>` | "Release text approved (Recommended)" / "Needs edits, I'll list them" |
+     | A MAJOR release instead (#359): v(X+1).0.0, the breaking changes, both links | The three options in the release prompt's RELEASE REVIEW |
      | Merge N commits and deploy the site (1 Netlify deploy)? | "Merge and deploy (Recommended)" / "Stop, let me review again" |
 
    - Never mark an answer to a visual question as recommended: only Bex can judge it.

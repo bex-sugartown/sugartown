@@ -210,7 +210,7 @@ This is a tooling package, not a UI surface. Standard Pink Moon design constrain
 | TypeScript schema parsing is brittle if file structure varies | High: tool returns incorrect or incomplete field data | Standardise schema file shape first; add a `validate:schemas` script that confirms consistent export pattern before MCP reads them |
 | MCP server path resolution breaks on different machines | Med: tools fail silently on non-Bex machines | Use `__dirname`-relative resolution anchored to `packages/mcp-server/`; document in README |
 | Governance rules in `governance.ts` drift from `CLAUDE.md` | High: MCP returns stale rules | `CLAUDE.md` is the source of truth; add a note to the `CLAUDE.md` update checklist: "sync governance.ts if rules change" |
-| Tool schema changes break Claude Code sessions mid-epic | Med: parameter mismatch errors | SemVer the MCP package; breaking tool changes bump minor version with a CHANGELOG entry |
+| Tool schema changes break Claude Code sessions mid-epic | Med: parameter mismatch errors | A removed or changed tool is a breaking change: the next site release is MAJOR, with a migration note (`docs/workflows/release-assistant-prompt.md` §What counts as breaking) |
 | `sugartown_get_gate_status` has no reliable data source | Low: tool returns `unknown` | Ship without this tool in v1; add in v2 once gate tracking is formalised |
 
 ---

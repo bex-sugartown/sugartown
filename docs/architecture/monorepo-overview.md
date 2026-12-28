@@ -6,7 +6,7 @@ Documents the top-level structure, tooling, and enforced boundaries of the Sugar
 
 ## Context
 
-The Sugartown monorepo was assembled in January 2026 by merging two legacy repos (`sugartown-frontend`, `sugartown-sanity`) via git subtree into a single pnpm workspace with Turborepo orchestration. The monorepo baseline is tagged `v1.0.0-baseline` (commit `4a6f074`).
+The Sugartown monorepo was assembled in January 2026 by merging two legacy repos (`sugartown-frontend`, `sugartown-sanity`) via git subtree into a single pnpm workspace with Turborepo orchestration. The monorepo baseline is tagged `baseline-2026-02-01` (commit `9822e37bb`).
 
 ## Details
 
