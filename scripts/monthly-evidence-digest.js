@@ -17,6 +17,9 @@
  * Every number traces to a real stats.json field. If a source is
  * unavailable, the block says "unavailable" — never a defaulted zero.
  *
+ * The Claude Code line is the one number not from stats.json: it sums the session
+ * transcripts on this machine, so it runs locally only (#132).
+ *
  * Idempotent per calendar day: re-running today replaces today's block
  * in place rather than duplicating it.
  *
@@ -26,10 +29,13 @@
  *     (backfill from a historical stats.json snapshot, e.g. via
  *     `git show <sha>:apps/web/src/generated/stats.json` — the date flag
  *     dates the block by the snapshot's own day, not today)
+ *   pnpm collect:evidence-digest -- --transcripts-path <folder>
+ *     (read transcripts from another folder; an empty one must print "unavailable")
  */
 
-import { readFileSync, writeFileSync, existsSync } from 'fs'
-import { resolve, dirname } from 'path'
+import { readFileSync, writeFileSync, existsSync, readdirSync, statSync } from 'fs'
+import { homedir } from 'os'
+import { resolve, dirname, join } from 'path'
 import { fileURLToPath } from 'url'
 import { execFileSync } from 'child_process'
 
@@ -45,6 +51,7 @@ const STATS_PATH = argValue('--stats-path')
   ? resolve(process.cwd(), argValue('--stats-path'))
   : resolve(ROOT, 'apps/web/src/generated/stats.json')
 const OVERRIDE_DATE = argValue('--date')
+const TRANSCRIPTS_PATH = argValue('--transcripts-path')
 const DIGEST_PATH = resolve(ROOT, 'docs/reports/evidence-digest.md')
 
 const SECTION_HEADING = '## 📊 Evidence Digest — monthly product signal'
@@ -107,6 +114,104 @@ function ciLiveness() {
   }
 }
 
+// ─── Claude Code cost: tokens per month, and the size of CLAUDE.md (#132) ────
+//
+// Each transcript line for an assistant message carries that API call's `usage`.
+// One call is written on several lines (one per content block), and a resumed
+// session copies earlier lines into a new file, so calls are counted once per
+// message id, keeping the largest figure seen for each field.
+//
+// Transcripts exist only on the machine that ran the session: another machine's
+// sessions and cloud sessions are not counted, and the line says so.
+
+function git(...args) {
+  return execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })
+}
+
+/** The transcript folders for this repo: the main checkout and its worktrees. */
+function transcriptDirs() {
+  if (TRANSCRIPTS_PATH) return [resolve(process.cwd(), TRANSCRIPTS_PATH)]
+  const mainCheckout = dirname(git('rev-parse', '--path-format=absolute', '--git-common-dir').trim())
+  const name = mainCheckout.replace(/[^a-zA-Z0-9]/g, '-')
+  const projects = join(homedir(), '.claude/projects')
+  return readdirSync(projects)
+    .filter((d) => d === name || d.startsWith(`${name}--claude-worktrees-`))
+    .map((d) => join(projects, d))
+}
+
+const USAGE_FIELDS = ['input_tokens', 'cache_creation_input_tokens', 'cache_read_input_tokens', 'output_tokens']
+
+/** Token totals for each month in `months` ("YYYY-MM"), up to the end of `date`. */
+function tokensByMonth(months, date) {
+  const calls = new Map() // message id -> { month, usage }
+  const since = Date.parse(`${[...months].sort()[0]}-01`)
+
+  for (const dir of transcriptDirs()) {
+    for (const entry of readdirSync(dir, { recursive: true })) {
+      const file = join(dir, entry)
+      if (!file.endsWith('.jsonl') || statSync(file).mtimeMs < since) continue
+      for (const line of readFileSync(file, 'utf8').split('\n')) {
+        if (!line.includes('"usage"')) continue
+        let row
+        try {
+          row = JSON.parse(line)
+        } catch {
+          continue // a session still being written can end in half a line
+        }
+        const { id, usage } = row.message ?? {}
+        if (!id || !usage || !row.timestamp || row.timestamp.slice(0, 10) > date) continue
+        const call = calls.get(id) ?? { month: row.timestamp.slice(0, 7), usage: {} }
+        for (const f of USAGE_FIELDS) call.usage[f] = Math.max(call.usage[f] ?? 0, usage[f] ?? 0)
+        calls.set(id, call)
+      }
+    }
+  }
+
+  const totals = new Map()
+  for (const { month, usage } of calls.values()) {
+    if (!months.includes(month)) continue
+    const t = totals.get(month) ?? { all: 0, cached: 0, output: 0 }
+    t.all += USAGE_FIELDS.reduce((sum, f) => sum + usage[f], 0)
+    t.cached += usage.cache_read_input_tokens
+    t.output += usage.output_tokens
+    totals.set(month, t)
+  }
+  return totals
+}
+
+function claudeMdWords(date) {
+  try {
+    const text =
+      date === today()
+        ? readFileSync(resolve(ROOT, 'CLAUDE.md'), 'utf8')
+        : git('show', `${git('rev-list', '-1', `--before=${date}T23:59:59Z`, 'HEAD').trim()}:CLAUDE.md`)
+    return `${text.split(/\s+/).filter(Boolean).length.toLocaleString('en-US')} words`
+  } catch {
+    return 'unavailable'
+  }
+}
+
+const millions = (n) => `${(n / 1e6).toLocaleString('en-US', { maximumFractionDigits: 1, minimumFractionDigits: 1 })}M`
+
+function claudeCodeLine(date) {
+  const month = date.slice(0, 7)
+  const [y, m] = month.split('-').map(Number)
+  const previous = new Date(Date.UTC(y, m - 2, 1)).toISOString().slice(0, 7)
+
+  let totals = new Map()
+  try {
+    totals = tokensByMonth([month, previous], date)
+  } catch {
+    // no transcript folder on this machine: every month below reads "unavailable"
+  }
+  const show = (key) => {
+    const t = totals.get(key)
+    if (!t?.all) return 'unavailable'
+    return `${millions(t.all)} tokens, ${Math.round((t.cached / t.all) * 100)}% of them cache reads, ${millions(t.output)} output`
+  }
+  return `- **Claude Code:** ${month} to date: ${show(month)}; ${previous}: ${show(previous)} (sessions on this machine only). \`CLAUDE.md\`: ${claudeMdWords(date)}`
+}
+
 // ─── Pull the four numbers, guarding every field ───────────────────────────
 
 function buildDigest(stats) {
@@ -137,6 +242,7 @@ function buildDigest(stats) {
   const statsDate = stats.generatedAt ? fmtDate(stats.generatedAt) : 'unknown date'
 
   const ci = ciLiveness()
+  const date = OVERRIDE_DATE ?? today()
 
   const sentences = [
     `Homepage Lighthouse performance held at ${performanceScore} (desktop) with ${vulnerabilities} known vulnerabilit${vulnTotal === 1 ? 'y' : 'ies'} in the site's production dependencies.`,
@@ -146,13 +252,14 @@ function buildDigest(stats) {
   ]
 
   return {
-    date: OVERRIDE_DATE ?? today(),
+    date,
     lines: [
       `- **Performance:** ${performanceScore} (homepage, desktop Lighthouse)`,
       `- **Lighthouse audits failing:** ${auditFailures} (on at least one of the pages checked daily)`,
       `- **Security:** ${vulnerabilities} known vulnerabilit${vulnTotal === 1 ? 'y' : 'ies'} (apps/web production dependencies)`,
       `- **Content:** ${contentDocs} published documents (article + node + caseStudy + page)`,
       `- **Backlog:** ${backlogSize} open GitHub items`,
+      claudeCodeLine(date),
       ci.line,
     ],
     sentences,
