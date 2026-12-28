@@ -134,27 +134,6 @@
   }
 }
 
-/* ── Roadmap table helpers ──────────────────────────────── */
-
-.issueId {
-  font-family: var(--st-font-family-mono);
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--st-color-text-primary);
-  white-space: nowrap;
-}
-
-.priorityUrgent { background: var(--st-color-pink-100);  color: var(--st-color-pink-700); }
-.priorityHigh   { background: var(--st-color-amber-400); color: var(--st-color-amber-800); }
-.priorityMedium { background: var(--st-color-bg-subtle); color: var(--st-color-text-default); }
-.priorityLow    { background: var(--st-color-bg-subtle); color: var(--st-color-text-muted); }
-
-.labelChips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
-}
-
 /* Coverage key legend */
 .coverageKey {
   display: flex;
@@ -198,27 +177,10 @@
   color: var(--st-color-text-muted);
 }
 
-.statusCell {
-  font-family: var(--st-font-family-mono);
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  color: var(--st-color-text-muted);
-}
-
 .empty {
   font-size: 0.875rem;
   color: var(--st-color-text-muted);
   margin: 0;
-}
-
-/* Roadmap scroll container — needed for position: sticky on LaneHeader */
-.roadmapScroll {
-  overflow-y: auto;
-  max-height: 70vh;
-}
-.roadmapScroll:focus-visible {
-  outline: var(--st-focus-ring);
-  outline-offset: var(--st-focus-ring-offset);
 }
 
 /* Registry — schema object cell links */

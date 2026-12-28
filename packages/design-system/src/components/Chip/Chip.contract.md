@@ -2,7 +2,7 @@
 
 Contract format: `docs/briefs/design-system/ds-backbone-prd.md` §4. Hand-written sections are Meaning, Use for, Not for, Variants, States, Forbidden combinations and Sources. Props and Call sites are generated: run `pnpm validate:contracts -- --write Chip`, never edit them by hand.
 
-Last verified: 2026-12-25
+Last verified: 2026-12-28
 
 ## Meaning
 
@@ -109,7 +109,7 @@ Hover, pressed, selected and focus follow the ST-251 interaction contract (`docs
 ## Call sites
 
 <!-- generated:calls -->
-101 render sites in 29 files, counted by `pnpm ds:usage Chip`.
+102 render sites in 30 files, counted by `pnpm ds:usage Chip`.
 <!-- /generated:calls -->
 
 ## Sources

@@ -2,7 +2,7 @@
 
 Contract format: `docs/briefs/design-system/ds-backbone-prd.md` §4. Props and Call sites are generated: run `pnpm validate:contracts -- --write Button`, never edit them by hand.
 
-Last verified: 2026-12-25
+Last verified: 2026-12-28
 
 ## Meaning
 
@@ -74,7 +74,7 @@ Sizes: `sm`, `md` (default), `lg`. No production caller passes `size="lg"` or `t
 ## Call sites
 
 <!-- generated:calls -->
-41 render sites in 13 files, counted by `pnpm ds:usage Button`.
+43 render sites in 15 files, counted by `pnpm ds:usage Button`.
 <!-- /generated:calls -->
 
 ## Sources
