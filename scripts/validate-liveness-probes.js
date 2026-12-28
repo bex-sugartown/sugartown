@@ -51,6 +51,7 @@ import { summariseReview } from '../apps/web/scripts/stats/code-health.js'
 import { judgeCeiling } from './check-audit-ceiling.js'
 import { judgeBundle } from './check-bundle-budget.js'
 import { runKnip, flattenKnip } from './check-knip.js'
+import { draftsFrom, updateFailing } from '../apps/web/scripts/stats/perf-audits.js'
 import { staleStamp } from '../apps/studio/functions/stamp-ai-image/stamp-record.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
@@ -1339,6 +1340,24 @@ const PROBES = [
       fires: (r) => r.over,
       success: 'failed a padded chunk one byte over budget',
     }),
+  },
+  {
+    gate: 'perf:audits',
+    why: 'a Lighthouse audit that starts failing must become one draft (#326)',
+    run: () => {
+      const lhr = (score) => ({
+        fetchTime: '2026-12-28T06:00:00.000Z',
+        categories: { accessibility: { auditRefs: [{ id: 'heading-order', group: 'a11y-navigation' }] } },
+        audits: { 'heading-order': { title: 'Heading order', scoreDisplayMode: 'binary', score } },
+      })
+      return ruleProbe({
+        judge: (score) => draftsFrom(updateFailing({}, [{ url: 'https://sugartown.io/', formFactor: 'mobile', result: lhr(score) }]), {}, {}),
+        clean: 1,
+        broken: 0,
+        fires: (drafts) => drafts.length === 1 && drafts[0].id === 'heading-order',
+        success: 'drafted the failing heading-order audit',
+      })
+    },
   },
   {
     gate: 'knip',

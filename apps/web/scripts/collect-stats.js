@@ -83,7 +83,7 @@ export async function run(outputPath = OUTPUT_PATH, lastGoodPath = LAST_GOOD_PAT
   }
 
   const networkCollectors = {
-    perf:          () => tryNetworkCollector('perf',          () => import('./stats/perf.js').then(m => m.collectPerf)),
+    perf:          () => tryNetworkCollector('perf',          () => import('./stats/perf.js').then(m => () => m.collectPerf({ previous: lastGood.perf ?? existing.perf }))),
     crux:          () => tryNetworkCollector('crux',          () => import('./stats/crux.js').then(m => m.collectCrux)),
     // ST-310: real-user Web Vitals from the site's own beacon (Netlify Blobs).
     fieldVitals:   () => tryNetworkCollector('fieldVitals',   () => import('./stats/field-vitals.js').then(m => m.collectFieldVitals)),
