@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import SeoHead from '../../components/SeoHead'
 import usePlatformHero from '../../components/PlatformLayout/PlatformHero'
 import { Table, TableWrap, Grid, SectionLabel, StatTile, Meter } from '@sugartown/design-system'
@@ -5,21 +6,31 @@ import { MermaidDiagram } from '../../components/PageSections'
 import { PLATFORM_ROUTES, TRUST_LINKS, FIGJAM_URLS } from '../../lib/routes'
 import stats from '../../generated/stats.json'
 import { tokenSegments } from '../../lib/stats'
+import { REGISTRY_SECTIONS } from '../../lib/registry'
+import { REGISTRY_STORY } from '../../lib/registryStory'
 import styles from './PlatformHubPage.module.css'
 import tokenDiagram from '../../../../../docs/diagrams/diagram-platform-token-architecture.mmd?raw'
 
 const ds = stats.ds ?? {}
 const TOKEN_SEGMENTS = tokenSegments(ds)
 
-const REGISTRY_PREVIEW = [
-  { name: 'Card', desc: 'Content surface — folio, metadata, listing, and KPI variants.' },
-  { name: 'StatTile', desc: 'A number, or a short title, with its label. Sits in a hairline grid.' },
-  { name: 'SectionLabel', desc: '3-zone folio row: number · name (mono) | Cormorant title | kicker.' },
-]
-const REGISTRY_TOTAL = 42
+const REGISTRY_ROWS = REGISTRY_SECTIONS.map(({ heading, id, liveCount }) => ({
+  id,
+  name: heading,
+  desc: REGISTRY_STORY[heading],
+  count: liveCount,
+}))
 const REGISTRY_COLUMNS = [
-  { key: 'name', label: 'Component', width: '140px' },
-  { key: 'desc', label: 'Description' },
+  {
+    key: 'name',
+    label: 'Section',
+    width: '190px',
+    render: (name, row) => (
+      <Link to={`${PLATFORM_ROUTES.dsRegistry}#${row.id}`} className={styles.schemaObjLink}>{name}</Link>
+    ),
+  },
+  { key: 'desc', label: 'What it holds' },
+  { key: 'count', label: 'Count', width: '80px' },
 ]
 
 const ARTIFACTS = [
@@ -97,8 +108,8 @@ export default function DesignSystemPage() {
         </section>
 
         <section id="component-registry" className={styles.section}>
-          <SectionLabel level="h2" number="§02" name="COMPONENT REGISTRY" title="Primitives and adapters" kicker={ds.dsComponents ? `${REGISTRY_PREVIEW.length} of ${REGISTRY_TOTAL} shown` : 'Primitives and adapters'} />
-          <TableWrap><Table tone="subdued" columns={REGISTRY_COLUMNS} rows={REGISTRY_PREVIEW} /></TableWrap>
+          <SectionLabel level="h2" number="§02" name="COMPONENT REGISTRY" title="From contract to finished page" kicker={`${REGISTRY_ROWS.length} sections`} />
+          <TableWrap label="Component registry sections"><Table tone="subdued" variant="responsive" columns={REGISTRY_COLUMNS} rows={REGISTRY_ROWS} /></TableWrap>
           <div className={styles.trustLinks}>
             <a href={PLATFORM_ROUTES.dsRegistry} className={styles.trustLink}>
               Full registry ↗

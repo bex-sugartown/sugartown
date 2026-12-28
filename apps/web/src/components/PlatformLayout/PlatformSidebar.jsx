@@ -79,13 +79,12 @@ function useActiveSection() {
 
   // resetKey=pathname so the observer re-attaches when navigating between
   // platform pages (same IDs, different DOM elements after route change).
-  const scrollActiveId = useScrollspy(ALL_HASH_IDS, {
-    rootMargin: '0px 0px -85% 0px',
-    resetKey: pathname,
-  })
+  // The default 25% band reaches past where a jumped-to section stops, below the header (#578).
+  const scrollActiveId = useScrollspy(ALL_HASH_IDS, { resetKey: pathname })
 
-  // scrollActiveId wins once the observer fires; fall back to hash seed until then
-  return scrollActiveId ?? hashId
+  // scrollActiveId wins once the observer fires; fall back to hash seed until then. A hash that
+  // no menu item points at, such as a registry section, leaves the page's own item marked (#578).
+  return scrollActiveId ?? (hashId && ALL_HASH_IDS.includes(hashId) ? hashId : null)
 }
 
 function SidebarSection({ section, activeId }) {

@@ -107,3 +107,25 @@ export function parseRegistryMd(raw) {
   })
 }
 
+
+// Sections of the registry that are not lists of components
+const NOT_COMPONENTS = new Set(['Coverage key', 'Storybook story rule', 'Token files'])
+
+/**
+ * The sections that list components, in file order, each with a link id and its row counts.
+ * A retired row (`~~Name~~`) is counted apart, so a total says what exists today.
+ * @param {ReturnType<typeof parseRegistryMd>} sections
+ */
+export function componentSections(sections) {
+  return sections.flatMap(({ heading, table }) => {
+    if (!table || NOT_COMPONENTS.has(heading)) return []
+    const retiredCount = table.rows.filter((r) => r.isRetired).length
+    return [{
+      heading,
+      table,
+      id: heading.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+      liveCount: table.rows.length - retiredCount,
+      retiredCount,
+    }]
+  })
+}
