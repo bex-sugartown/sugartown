@@ -93,6 +93,12 @@ test('titles match on whole hyphenated ids only; pull requests do not count', ()
   ], ids), { 'ard-schema': 214 })
 })
 
+test('a closed issue still covers its audit for 14 days, until the fix ships', () => {
+  const closed = { number: 9, title: 'x', body: 'Lighthouse audit: `heading-order`', closed_at: day(1) }
+  assert.deepEqual(matchIssues([closed], ['heading-order'], Date.parse(day(15))), { 'heading-order': 9 })
+  assert.deepEqual(matchIssues([closed], ['heading-order'], Date.parse(day(16))), {})
+})
+
 test('accepting covers today\'s pages; a new page drafts again, alone', () => {
   const accepted = { 'heading-order': { slots: [`${HOME} mobile`] } }
   assert.deepEqual(reasons(days([slot(0)]), accepted), [])

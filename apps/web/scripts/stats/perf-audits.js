@@ -10,12 +10,14 @@
  * as are audits it leaves out of its own report (group "hidden").
  *
  * An audit becomes a draft when a slot newly fails, or has failed 3 or more runs in a row,
- * unless an open issue names it or every failing slot is accepted.
+ * unless an issue covers it or every failing slot is accepted. An issue covers it while open and
+ * for 14 days after closing: issues close at Done, before the fix is on the live site.
  */
 
 const PASS_SCORE = 0.9
 const PERSISTENT_RUNS = 3
 const KEEP_UNMEASURED_DAYS = 14
+const SHIP_WAIT_DAYS = 14
 const DAY_MS = 86_400_000
 const REPO = 'bex-sugartown/sugartown'
 
@@ -80,7 +82,7 @@ export function updateFailing(previous, slots) {
 
 /**
  * @param accepted    { [auditId]: { slots: string[] } }
- * @param openIssues  { [auditId]: issueNumber }, or null when GitHub could not be read
+ * @param openIssues  { [auditId]: issueNumber } from matchIssues(), or null when GitHub could not be read
  * @returns {{ id: string, title: string, category: string, reason: 'new'|'persistent', slots: object }[]}
  */
 export function draftsFrom(failing, accepted, openIssues) {
@@ -120,11 +122,12 @@ export function draftIssue({ id, title, category, slots }) {
   }
 }
 
-/** Audit id → open issue number, from the marker line or a hyphenated audit id in the title. */
-export function matchIssues(issues, auditIds) {
+/** Audit id → number of the issue covering it, from the marker line or a hyphenated audit id in the title. */
+export function matchIssues(issues, auditIds, now = Date.now()) {
+  const covers = (i) => !i.pull_request && (!i.closed_at || now - Date.parse(i.closed_at) <= SHIP_WAIT_DAYS * DAY_MS)
   const found = {}
   for (const id of auditIds) {
-    const hit = issues.find((i) => !i.pull_request && (
+    const hit = issues.find((i) => covers(i) && (
       i.body?.includes(`Lighthouse audit: \`${id}\``)
       // A one-word id ("label", "list") is too common a word to match in a title.
       || (id.includes('-') && new RegExp(`(^|[^\\w-])${id}($|[^\\w-])`).test(i.title))))
@@ -136,16 +139,21 @@ export function matchIssues(issues, auditIds) {
 export async function openIssuesByAudit(auditIds) {
   const headers = { 'User-Agent': 'sugartown-stats/1.0', Accept: 'application/vnd.github+json' }
   if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`
-  const issues = []
-  for (let page = 1; ; page++) {
-    const res = await fetch(`https://api.github.com/repos/${REPO}/issues?state=open&per_page=100&page=${page}`, {
-      headers, signal: AbortSignal.timeout(20_000),
-    })
-    if (!res.ok) throw new Error(`GitHub issues → ${res.status}`)
-    const batch = await res.json()
-    issues.push(...batch)
-    if (batch.length < 100) return matchIssues(issues, auditIds)
+  const since = new Date(Date.now() - SHIP_WAIT_DAYS * DAY_MS).toISOString()
+  const fetchAll = async (query) => {
+    const issues = []
+    for (let page = 1; ; page++) {
+      const res = await fetch(`https://api.github.com/repos/${REPO}/issues?${query}&per_page=100&page=${page}`, {
+        headers, signal: AbortSignal.timeout(20_000),
+      })
+      if (!res.ok) throw new Error(`GitHub issues → ${res.status}`)
+      const batch = await res.json()
+      issues.push(...batch)
+      if (batch.length < 100) return issues
+    }
   }
+  const [open, closed] = await Promise.all([fetchAll('state=open'), fetchAll(`state=closed&since=${since}`)])
+  return matchIssues([...open, ...closed], auditIds)
 }
 
 /** The value stored at perf.audits. `since` starts the 90-day kill criterion. */

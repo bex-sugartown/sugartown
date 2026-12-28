@@ -1,5 +1,5 @@
 # PROMPT — Sugartown Morning Housekeeping
-**Version:** v4 (2026-12-27)
+**Version:** v5 (2026-12-28)
 **Run with:** Claude Code (project context required)
 **When to use:** First thing in the morning, before starting new work
 
@@ -160,7 +160,7 @@ pnpm -s validate:links
 ```bash
 pnpm -s perf:audits
 ```
-- Lists audits that newly fail, or have failed 3 or more daily runs with no open issue. It reads
+- Lists audits that newly fail, or have failed 3 or more daily runs with no issue open or closed in the last 14 days. It reads
   `origin/main`, fetched above. "No Lighthouse audit record yet" means the daily run has not
   written one to `main`: say so and move on.
 - Report the count under Unfinished Business, and offer the drafts in Phase 3. `(PAST DUE)` on the
@@ -422,13 +422,15 @@ it, otherwise `kill <pid>`, then start it again with `preview_start`.
 
 **Lighthouse drafts** are one question with `multiSelect: true`: "File issues for these Lighthouse
 failures?" Offer the first 3 in the list (it is ordered with accessibility first and performance
-last), each with its plain-English meaning and page count, plus "File none of them". Say how many
-more are waiting. For each one chosen, with labels picked by `CLAUDE.md` §Issue status:
+last), each with its plain-English meaning and page count, plus "File none, stop offering these". Say how
+many more are waiting. For each one chosen, with labels picked by `CLAUDE.md` §Issue status:
 ```bash
 pnpm -s perf:audits --body <id> | gh issue create --title "$(pnpm -s perf:audits --title <id>)" --label <labels> --body-file -
+gh project item-add 1 --owner bex-sugartown --url <issue url>
 ```
-If Bex says a failure is fine as it is, run `pnpm perf:audits --accept <id> --reason "<her reason>"`
-and commit the file it names on a branch into `next`.
+For each one offered and not chosen, run `pnpm perf:audits --accept <id> --reason "Not filed"` (with
+her reason if she gave one), so the next morning offers the next three. Commit the file it names on
+a branch into `next`. A dismissed popup files and accepts nothing.
 
 **Hard rules for execution:**
 - Never `git push --force` under any circumstances
