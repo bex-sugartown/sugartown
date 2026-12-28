@@ -22,7 +22,7 @@ loop in `docs/conventions/feedback-loop.md`.
 - **Security:** 0 known vulnerabilities (apps/web production dependencies)
 - **Content:** 91 published documents (article + node + caseStudy + page)
 - **Backlog:** 81 open GitHub items
-- **Claude Code:** 2026-12 to date: 3,024.3M tokens, 97% of them cache reads, 9.1M output; 2026-11: 2,274.0M tokens, 98% of them cache reads, 6.0M output (sessions on this machine only). `CLAUDE.md`: 9,277 words
+- **Claude Code:** 2026-12 to date: 3,025.0M tokens, 97% of them cache reads, 9.1M output; 2026-11: 2,274.0M tokens, 98% of them cache reads, 6.0M output (sessions on this machine only). `CLAUDE.md`: 9,277 words
 - **Gate liveness:** last CI run on `main` concluded `success` (2026-12-28, run 52328787361)
 
 Homepage Lighthouse performance held at 97/100 (desktop) with 0 known vulnerabilities in the site's production dependencies. 91 published documents across article, node, case study, and page types; the GitHub backlog holds 81 open items not yet started. Field data (CrUX) remains unavailable this month (no-api-key) — this loop still runs on lab data (Lighthouse) alone. Source: stats.json generated 2026-12-28. The most recent CI run on `main` passed (run 52328787361, 2026-12-28), so the figures above were measured by a pipeline known to be working.

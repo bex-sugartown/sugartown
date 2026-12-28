@@ -33,7 +33,7 @@
  *     (read transcripts from another folder; an empty one must print "unavailable")
  */
 
-import { readFileSync, writeFileSync, existsSync, readdirSync, statSync } from 'fs'
+import { readFileSync, writeFileSync, existsSync, readdirSync } from 'fs'
 import { homedir } from 'os'
 import { resolve, dirname, join } from 'path'
 import { fileURLToPath } from 'url'
@@ -122,7 +122,9 @@ function ciLiveness() {
 // message id, keeping the largest figure seen for each field.
 //
 // Transcripts exist only on the machine that ran the session: another machine's
-// sessions and cloud sessions are not counted, and the line says so.
+// sessions and cloud sessions are not counted, and the line says so. Claude Code
+// also deletes old transcripts, so a month that starts before the oldest message
+// still on disk is marked partial.
 
 function git(...args) {
   return execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })
@@ -144,12 +146,12 @@ const USAGE_FIELDS = ['input_tokens', 'cache_creation_input_tokens', 'cache_read
 /** Token totals for each month in `months` ("YYYY-MM"), up to the end of `date`. */
 function tokensByMonth(months, date) {
   const calls = new Map() // message id -> { month, usage }
-  const since = Date.parse(`${[...months].sort()[0]}-01`)
+  let oldest = null
 
   for (const dir of transcriptDirs()) {
     for (const entry of readdirSync(dir, { recursive: true })) {
       const file = join(dir, entry)
-      if (!file.endsWith('.jsonl') || statSync(file).mtimeMs < since) continue
+      if (!file.endsWith('.jsonl')) continue
       for (const line of readFileSync(file, 'utf8').split('\n')) {
         if (!line.includes('"usage"')) continue
         let row
@@ -160,6 +162,7 @@ function tokensByMonth(months, date) {
         }
         const { id, usage } = row.message ?? {}
         if (!id || !usage || !row.timestamp || row.timestamp.slice(0, 10) > date) continue
+        if (!oldest || row.timestamp < oldest) oldest = row.timestamp
         const call = calls.get(id) ?? { month: row.timestamp.slice(0, 7), usage: {} }
         for (const f of USAGE_FIELDS) call.usage[f] = Math.max(call.usage[f] ?? 0, usage[f] ?? 0)
         calls.set(id, call)
@@ -175,6 +178,9 @@ function tokensByMonth(months, date) {
     t.cached += usage.cache_read_input_tokens
     t.output += usage.output_tokens
     totals.set(month, t)
+  }
+  for (const [month, t] of totals) {
+    if (oldest.slice(0, 10) > `${month}-01`) t.partialFrom = oldest.slice(0, 10)
   }
   return totals
 }
@@ -201,13 +207,14 @@ function claudeCodeLine(date) {
   let totals = new Map()
   try {
     totals = tokensByMonth([month, previous], date)
-  } catch {
-    // no transcript folder on this machine: every month below reads "unavailable"
+  } catch (err) {
+    // e.g. no transcript folder on this machine: both months read "unavailable"
+    console.warn(`   ⚠️  Claude Code transcripts could not be read: ${err.message}\n`)
   }
   const show = (key) => {
     const t = totals.get(key)
     if (!t?.all) return 'unavailable'
-    return `${millions(t.all)} tokens, ${Math.round((t.cached / t.all) * 100)}% of them cache reads, ${millions(t.output)} output`
+    return `${millions(t.all)} tokens, ${Math.round((t.cached / t.all) * 100)}% of them cache reads, ${millions(t.output)} output${t.partialFrom ? `, partial: transcripts start ${t.partialFrom}` : ''}`
   }
   return `- **Claude Code:** ${month} to date: ${show(month)}; ${previous}: ${show(previous)} (sessions on this machine only). \`CLAUDE.md\`: ${claudeMdWords(date)}`
 }
