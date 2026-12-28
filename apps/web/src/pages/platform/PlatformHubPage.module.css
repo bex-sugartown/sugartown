@@ -61,6 +61,14 @@
 
 .section {
   margin-bottom: var(--st-space-section-break-detail);
+  scroll-margin-top: calc(var(--st-header-height) + 1.5rem); /* a #link lands below the sticky header (#578) */
+}
+
+/* Below this width the menu strip sits under the header, so a #link clears both */
+@media (max-width: 1023px) {
+  .section {
+    scroll-margin-top: calc(var(--st-header-height) + 4.5rem);
+  }
 }
 
 .section:last-child {

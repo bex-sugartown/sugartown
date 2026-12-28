@@ -84,8 +84,9 @@ function useActiveSection() {
     resetKey: pathname,
   })
 
-  // scrollActiveId wins once the observer fires; fall back to hash seed until then
-  return scrollActiveId ?? hashId
+  // scrollActiveId wins once the observer fires; fall back to hash seed until then. A hash that
+  // no menu item points at, such as a registry section, leaves the page's own item marked (#578).
+  return scrollActiveId ?? (hashId && ALL_HASH_IDS.includes(hashId) ? hashId : null)
 }
 
 function SidebarSection({ section, activeId }) {
