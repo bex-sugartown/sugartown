@@ -18,18 +18,25 @@ test('a diagram rendered twice in the same millisecond is not blank', async ({ p
   await expect(diagram).toHaveCount(1)
   await expect(diagram.locator('svg')).toBeVisible()
 
-  // Two theme changes in a row queue two renders. Mark the current SVG so the
-  // assertion waits for its replacement.
-  await page.evaluate(async () => {
-    document.querySelector('section [role="img"] svg')?.setAttribute('data-stale', '')
+  // Two theme changes in a row queue two renders. Read the diagram only once both
+  // have been put on the page: a blank second render replaces a good first one.
+  const nodes = await page.evaluate(async () => {
+    const container = document.querySelector('section [role="img"]') as HTMLElement
     const root = document.documentElement
     const theme = root.getAttribute('data-theme') ?? ''
+    const bothRendered = new Promise<void>((resolve) => {
+      let inserted = 0
+      new MutationObserver((records) => {
+        inserted += records.filter((r) => r.addedNodes.length > 0).length
+        if (inserted >= 2) resolve()
+      }).observe(container, { childList: true })
+    })
     root.setAttribute('data-theme', `${theme}-probe`)
     await new Promise((resolve) => setTimeout(resolve, 0))
     root.setAttribute('data-theme', theme)
+    await bothRendered
+    return container.querySelectorAll('g.node').length
   })
-  await expect(diagram.locator('svg[data-stale]')).toHaveCount(0)
-  await page.waitForTimeout(1000)
 
-  expect(await diagram.locator('g.node').count()).toBeGreaterThan(0)
+  expect(nodes).toBeGreaterThan(0)
 })
