@@ -11,7 +11,8 @@ test('governance roadmap previews at most five issues and links to the full list
   )
   const rows = roadmap.locator('ul a')
   const count = await rows.count()
-  expect(count).toBeGreaterThan(0)
+  // An empty queue is a valid state: the page says so instead of drawing rows.
+  if (count === 0) await expect(roadmap.getByText('Nothing in progress or on deck')).toBeVisible()
   expect(count).toBeLessThanOrEqual(5)
   for (const row of await rows.all()) await expect(row).toHaveAttribute('href', /\/sugartown\/issues\/\d+$/)
 })
