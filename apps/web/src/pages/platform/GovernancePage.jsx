@@ -1,8 +1,7 @@
-import { useRef } from 'react' // roadmapRef kept for future scroll-spy use
 import { Link } from 'react-router-dom'
 import SeoHead from '../../components/SeoHead'
 import usePlatformHero from '../../components/PlatformLayout/PlatformHero'
-import { Table, TableWrap, Swatch, Chip, Callout, Grid, SectionLabel, StatTile } from '@sugartown/design-system'
+import { Button, Table, TableWrap, Chip, Callout, Grid, List, SectionLabel, StatTile } from '@sugartown/design-system'
 import { MermaidDiagram } from '../../components/PageSections'
 import CwvSnapshot from '../../components/CwvSnapshot'
 import { releaseKindChipProps } from '../../lib/releaseKindChip'
@@ -11,6 +10,7 @@ import { useSanityList } from '../../lib/useSanityDoc'
 import { releaseNoteSlugsQuery } from '../../lib/queries'
 import { useReleaseNoteHref } from '../../lib/useReleaseNoteHref'
 import stats from '../../generated/stats.json'
+import { formatDate } from '../../lib/formatDate'
 import { formatMeasuredDate, statsMeasuredAt } from '../../lib/stats'
 import styles from './PlatformHubPage.module.css'
 import pageSectionStyles from '../../components/PageSections.module.css'
@@ -43,13 +43,6 @@ const releaseColumns = (slugByVersion) => [
 const RECENT_RELEASES = (stats.release?.latestN ?? []).slice(0, 5)
 
 // ── Roadmap data ──────────────────────────────────────────
-const PRIORITY_SWATCH = {
-  high:   { color: 'var(--st-pri-high)', label: 'High' },
-  medium: { color: 'var(--st-pri-med)',  label: 'Medium' },
-  low:    { color: 'var(--st-pri-low)',  label: 'Low' },
-  none:   { color: null,                 label: 'No priority' },
-}
-
 const PRIORITY_LEVEL = {
   High: 'high', Urgent: 'high',
   Medium: 'medium',
@@ -90,38 +83,28 @@ const pendingTile = (label, figure) => (
 )
 
 const allBacklog = roadmap.backlog ?? []
-const todo    = allBacklog.filter(e => e.status === 'Todo').sort(byPriority)
-const backlog = allBacklog.filter(e => e.status !== 'Todo').sort(byPriority)
+const todo = allBacklog.filter(e => e.status === 'Todo').sort(byPriority)
+const openCount = inProgress.length + allBacklog.length
 
 // noData: genuinely nothing to show — hide the table entirely
 // isStale: data exists but came from last-good fallback — show with notice
 const noData  = !roadmap.fetchedAt && !inProgress.length && !allBacklog.length
 const isStale = roadmap.stale === true && !noData
 
-const ROADMAP_COLUMNS = [
-  { key: 'id',       label: 'ID',       width: 78  },
-  { key: 'title',    label: 'Title'                 },
-  { key: 'status',   label: 'Status',   width: 110 },
-  { key: 'priority', label: 'Priority', width: 120 },
-  { key: 'projects', label: 'Projects', width: 260 },
-]
-
-function toRoadmapRow(row, issueIdClass, statusCellClass, labelChipsClass) {
-  const sw = PRIORITY_SWATCH[PRIORITY_LEVEL[row.priority] ?? 'none']
-  return {
-    id: <span className={issueIdClass}>{row.identifier}</span>,
-    title:    row.title,
-    status:   <span className={statusCellClass}>{row.status}</span>,
-    priority: <Swatch color={sw.color} label={sw.label} />,
-    projects: (
-      <div className={labelChipsClass}>
-        {(row.projects ?? []).map((p) => (
-          <Chip key={p.name} variant="tag" color={p.colorHex} label={p.name} size="sm" />
-        ))}
-      </div>
-    ),
-  }
-}
+// #157: a preview, not the whole board. In progress first, then To do by priority;
+// the button under the list opens every open issue on GitHub.
+const PREVIEW_LIMIT = 5
+const toPreviewRow = (tag) => (issue) => ({
+  key: issue.identifier,
+  tag,
+  title: issue.title,
+  date: formatDate(issue.updatedAt) ?? undefined,
+  href: issue.url,
+})
+const roadmapPreview = [
+  ...inProgress.map(toPreviewRow('In progress')),
+  ...todo.map(toPreviewRow('To do')),
+].slice(0, PREVIEW_LIMIT)
 
 // ── Artifacts ─────────────────────────────────────────────
 const ARTIFACTS = [
@@ -214,19 +197,7 @@ const toWorkflowDocRow = (r) => ({
 // coming back. §06 below keeps the workflow diagram and doc index (SUG-244),
 // which publish attribution rather than sufficiency.
 
-function RoadmapLane({ label, epics }) {
-  const rows = epics.map((r) => toRoadmapRow(r, styles.issueId, styles.statusCell, styles.labelChips))
-  // #309: the lanes hold every open issue (bugs, articles, chores), not only epics.
-  const captionMeta = epics.length ? `${epics.length} ${epics.length === 1 ? 'issue' : 'issues'}` : undefined
-  return (
-    <TableWrap caption={label} captionMeta={captionMeta}>
-      <Table tone="subdued" variant="responsive" zebra={false} columns={ROADMAP_COLUMNS} rows={rows} />
-    </TableWrap>
-  )
-}
-
 export default function GovernancePage() {
-  const roadmapRef = useRef(null)
   const { data: releaseNotes } = useSanityList(releaseNoteSlugsQuery)
   const currentReleaseHref = useReleaseNoteHref(stats.release?.current?.version)
   const slugByVersion = Object.fromEntries((releaseNotes ?? []).map((n) => [n.version, n.slug]))
@@ -279,7 +250,7 @@ export default function GovernancePage() {
             number="§02"
             name="ROADMAP"
             title="GitHub issues, in flight and on deck"
-            kicker={noData ? '—' : `${inProgress.length + todo.length + backlog.length} open issues`}
+            kicker={noData ? '—' : `${openCount} open issues`}
           />
 
           {noData && (
@@ -297,25 +268,14 @@ export default function GovernancePage() {
                   <a href={TRUST_LINKS.issues} target="_blank" rel="noreferrer">GitHub ↗</a>.
                 </Callout>
               )}
-              {/* Focusable so keyboard users can scroll it (#272, axe scrollable-region-focusable). */}
-              <div
-                ref={roadmapRef}
-                className={styles.roadmapScroll}
-                role="region"
-                aria-label="Roadmap issues"
-                tabIndex={0}
-              >
-                {inProgress.length > 0
-                  ? <RoadmapLane label="In progress" epics={inProgress} />
-                  : <p className={styles.empty}>No issues in progress at the last measurement.</p>
-                }
-
-                {todo.length > 0 && <RoadmapLane label="To do" epics={todo} />}
-
-                {backlog.length > 0
-                  ? <RoadmapLane label="Backlog" epics={backlog} />
-                  : <p className={styles.empty}>Backlog is empty.</p>
-                }
+              {roadmapPreview.length > 0
+                ? <List items={roadmapPreview} columnHeads={{ tag: 'Status', title: 'Issue', date: 'Updated' }} />
+                : <p className={styles.empty}>Nothing in progress or on deck at the last measurement.</p>
+              }
+              <div className={styles.trustLinks}>
+                <Button variant="tertiary" size="sm" href={TRUST_LINKS.issues}>
+                  {`See all ${openCount} open issues on GitHub`}
+                </Button>
               </div>
             </>
           )}

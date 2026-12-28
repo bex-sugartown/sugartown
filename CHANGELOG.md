@@ -20,6 +20,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - #335: the sitemap lists all 96 glossary terms, archive filter counts match the items shown, links to nodes skip an old redirect, and the contact form loads reCAPTCHA only when someone uses it; one registry of page types replaces nine lists. (query, SEO and JSON-LD output compared for all 213 detail pages; `pnpm test:smoke` 110 passed)
 - #331: a diagram drawn twice in the same instant no longer comes out blank. (new smoke spec `mermaid-render-id`: fails on the live site before the fix, passes after)
 - #360: the four diagrams on `/platform/` pages are read from source files in `docs/diagrams/`, and two outdated workflow diagrams moved to the archive. (labels and layout size of all four identical to the live site)
+- #157: the governance page shows the next five issues, with status and last update, and a button to all open issues on GitHub, in place of an 83-row scrolling box. (`test:smoke` 114 passed, incl. new `roadmap-preview`)
 
 ### Other
 

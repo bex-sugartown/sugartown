@@ -2,7 +2,7 @@
 
 Contract format: `docs/briefs/design-system/ds-backbone-prd.md` §4. Props and Call sites are generated: run `pnpm validate:contracts -- --write SectionLabel`, never edit them by hand.
 
-Last verified: 2026-12-25
+Last verified: 2026-12-28
 
 ## Meaning
 
@@ -64,7 +64,7 @@ None. A SectionLabel is not a control.
 ## Call sites
 
 <!-- generated:calls -->
-52 render sites in 17 files, counted by `pnpm ds:usage SectionLabel`.
+54 render sites in 17 files, counted by `pnpm ds:usage SectionLabel`.
 <!-- /generated:calls -->
 
 ## Sources
