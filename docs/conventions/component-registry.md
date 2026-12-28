@@ -224,7 +224,7 @@ row are cases in `PageSections.jsx`.
 | `calloutSection` | `PageSections.jsx` → `Callout` | ✅ via Components/Callout |
 | `cardBuilderSection` | `CardBuilderSection.jsx` | ✅ Patterns/CardBuilder |
 | `trustReportSection` | `TrustReportSection.jsx` | ✅ Patterns/TrustReportSection |
-| `tldr` | `PageSections.jsx` → `Inset` | ✅ via Components/Inset |
+| `tldr` field | `PageSections.jsx` → `Inset` | ✅ via Components/Inset |
 | `tableBlock` | `portableTextComponents.jsx` → `Table`, inside text | ✅ via Components/Table |
 
 ---
