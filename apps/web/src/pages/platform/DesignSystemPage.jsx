@@ -107,14 +107,14 @@ export default function DesignSystemPage() {
         </section>
 
         <section id="architecture-figjam" className={styles.section}>
-          <SectionLabel level="h2" number="§03" name="ARCHITECTURE" title="Component layer diagram" kicker="FigJam" />
+          <SectionLabel level="h2" number="§03" name="ARCHITECTURE" title="Six layers, design source to contracts" kicker="FigJam" />
           <iframe
             className={styles.figJam}
             height="450"
             src={FIGJAM_URLS.dsArchitecture}
             allowFullScreen
             loading="lazy"
-            title="Sugartown Design System Architecture — FigJam"
+            title="Sugartown design system: six layers, from design source to component contracts"
           />
         </section>
 

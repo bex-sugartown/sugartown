@@ -21,6 +21,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - #331: a diagram drawn twice in the same instant no longer comes out blank. (new smoke spec `mermaid-render-id`: fails on the live site before the fix, passes after)
 - #360: the four diagrams on `/platform/` pages are read from source files in `docs/diagrams/`, and two outdated workflow diagrams moved to the archive. (labels and layout size of all four identical to the live site)
 - #157: the governance page shows the next five issues, with status and last update, and a button to all open issues on GitHub, in place of an 83-row scrolling box. (`test:smoke` 114 passed, incl. new `roadmap-preview`)
+- #576: the design system page's architecture diagram shows today's six layers, contracts included, under a title that says so. (every box, arrow and label checked against the repo: `docs/diagrams/redpen-platform-design-system-layers.md`)
 
 ### Other
 
