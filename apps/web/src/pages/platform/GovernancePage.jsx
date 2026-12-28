@@ -14,6 +14,8 @@ import stats from '../../generated/stats.json'
 import { formatMeasuredDate, statsMeasuredAt } from '../../lib/stats'
 import styles from './PlatformHubPage.module.css'
 import pageSectionStyles from '../../components/PageSections.module.css'
+import releaseDiagram from '../../../../../docs/diagrams/diagram-platform-release-process.mmd?raw'
+import lifecycleDiagram from '../../../../../docs/diagrams/diagram-platform-epic-lifecycle.mmd?raw'
 
 // ── Release table ─────────────────────────────────────────
 // Version links to the release note when one is published, else to the changelog.
@@ -154,14 +156,7 @@ const RELEASE_DIAGRAM = {
   // Node-for-node mapping verified against docs/workflows/release-assistant-prompt.md
   // Steps 0–3E and its RELEASE REVIEW — re-check there before editing either side alone
   // (SUG-245). Claim table: docs/diagrams/redpen-governance-release-process.md.
-  code: `flowchart LR
-    A["Collect\\nSignals"] --> B["Source of\\nTruth"]
-    B --> C["Normalize"]
-    C --> D["Draft\\nCHANGELOG"]
-    D --> E["Draft Release\\nNotes"]
-    E -->|"Release review"| F["Write, Version\\n+ Commit"]
-    F --> G["Tag\\nRelease"]
-    G --> H["Sanity\\nDraft"]`,
+  code: releaseDiagram,
   width: 'wide',
   // #358: one gate, the release review, replaced Gates 1–5 (2026-12-13).
   // Tag (Step 3D) and Sanity draft (Step 3E) run after the commit with no gate of their own.
@@ -175,15 +170,7 @@ const RELEASE_DIAGRAM = {
 // not badged on any node — explained in the legend paragraph below the diagram.
 const WORKFLOW_DIAGRAM = {
   _key: 'gov-workflow-lifecycle',
-  code: `flowchart LR
-    A["Intake\\n[L1]"] --> B["Planning\\n[L5]"]
-    B --> C["Design\\n[L5]"]
-    C --> D["Implementation\\n[L6]"]
-    D --> E["Verification\\n[L6]"]
-    E --> F["Close-out\\n[L2]"]
-    F --> G["Release\\n[L6]"]
-    G --> H["Feedback\\n[L6]"]
-    H -.-> B`,
+  code: lifecycleDiagram,
   width: 'wide',
   caption: 'Epic lifecycle — 8 phases, layer-tagged',
 }

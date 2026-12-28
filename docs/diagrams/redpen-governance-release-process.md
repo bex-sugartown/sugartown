@@ -1,6 +1,6 @@
 # Red-pen — Governance release process diagram
 
-**Diagram source:** `apps/web/src/pages/platform/GovernancePage.jsx`, `RELEASE_DIAGRAM` (inline Mermaid). It is not copied here: a second copy would be a second thing to keep in step with the prompt.
+**Diagram source:** `docs/diagrams/diagram-platform-release-process.mmd`, read at build time by `apps/web/src/pages/platform/GovernancePage.jsx` (`RELEASE_DIAGRAM`), so the page and the source cannot differ (#360).
 **Published at:** `/platform/governance`, §03 Release process.
 **Checked against:** `docs/workflows/release-assistant-prompt.md` v10 (#358), 2026-12-13.
 **Rendered check:** local preview of `/platform/governance`, light and dark themes, 2026-12-13. Eight nodes, one labelled edge, and the caption all render.
