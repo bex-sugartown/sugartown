@@ -25,6 +25,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - #578: the design system page lists the component registry's seven sections, each with a count and a link to it, and the registry's rows match the code again. (every file and Storybook title in a live row exists; `test:smoke` 114 passed)
 - #580: the registry page has a new introduction, and the site no longer counts "web adapters", a layer that no longer exists. (`git grep` finds the phrase in sample and story text only)
 - #574: the token, monorepo and epic lifecycle diagrams on `/platform/` pages match the repo again, each with a claim table, and the monorepo page counts 4 apps and 5 packages. (every box, arrow and label checked: `docs/diagrams/redpen-platform-*.md`)
+- #326: the daily Lighthouse run keeps every failing check per page, and drafts an issue when one starts failing or keeps failing; `/st-morning` offers the drafts, and nothing is filed without a yes. (tried on two real reports: 19 checks failing, 18 drafts, 1 left out because #214 covers it)
 
 ### Other
 

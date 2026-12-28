@@ -57,6 +57,7 @@ path below exists; re-check with `ls` before adding one.
 | `pnpm validate:banned-words` | `scripts/validate-banned-words.js` | a word from the words-to-avoid list in instruction files (`CLAUDE.md`, `.claude/`, `docs/conventions/`, `docs/workflows/`, `docs/ai/`) |
 | `pnpm docs:skills-index --check` | `scripts/build-skills-index.js` | a stale skills index |
 | `pnpm audit:ceiling` | `scripts/check-audit-ceiling.js` | high or critical advisories in apps/web production dependencies above the ceiling in `audit-allowlist.json`; lapsed allowlist entries |
+| `pnpm perf:audits` | `scripts/perf-audits.js` | Lighthouse audits that newly fail, or fail 3 or more daily runs with no open issue; lists them as drafted issues, never files one or fails a run. `--accept <id> --reason "…"` records a known failure (#326) |
 | `pnpm check:bundle` | `scripts/check-bundle-budget.js` | a gzipped apps/web entry chunk above `bundle-budget.json` (run after `pnpm build`) |
 | `pnpm knip:check` | `scripts/check-knip.js` | unused files, exports and dependencies (`knip.json`); advisory until 2027-01-04, then findings not in `knip-baseline.json` |
 

@@ -14,6 +14,7 @@ on:
 
 permissions:
   contents: write
+  issues: read  # #326: perf.js checks whether a failing Lighthouse audit already has an issue
 
 jobs:
   collect:

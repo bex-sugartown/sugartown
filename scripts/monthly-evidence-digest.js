@@ -131,6 +131,9 @@ function buildDigest(stats) {
     ? 'Field data (CrUX) is available this month.'
     : `Field data (CrUX) remains unavailable this month (${stats.crux?.reason ?? 'no reason given'}) — this loop still runs on lab data (Lighthouse) alone.`
 
+  const failingAudits = stats.perf?.audits?.failing
+  const auditFailures = failingAudits ? `${Object.keys(failingAudits).length}` : 'unavailable'
+
   const statsDate = stats.generatedAt ? fmtDate(stats.generatedAt) : 'unknown date'
 
   const ci = ciLiveness()
@@ -146,6 +149,7 @@ function buildDigest(stats) {
     date: OVERRIDE_DATE ?? today(),
     lines: [
       `- **Performance:** ${performanceScore} (homepage, desktop Lighthouse)`,
+      `- **Lighthouse audits failing:** ${auditFailures} (on at least one of the pages checked daily)`,
       `- **Security:** ${vulnerabilities} known vulnerabilit${vulnTotal === 1 ? 'y' : 'ies'} (apps/web production dependencies)`,
       `- **Content:** ${contentDocs} published documents (article + node + caseStudy + page)`,
       `- **Backlog:** ${backlogSize} open GitHub items`,

@@ -20,18 +20,28 @@
  *       desktop: { lcp, cls, inp, tbt, fetchTime, performance, accessibility, seo, bestPractices, rating } (key absent if none),
  *     },
  *     ...
+ *   },
+ *   audits: {                       // #326: failing audits over time (perf-audits.js)
+ *     since, measuredAt,            // first tracked run, latest run
+ *     failing: { [auditId]: { title, category, slots: {
+ *       "<url> <form factor>": { score, firstSeen, lastSeen, runs } } } },
+ *     openIssues: { [auditId]: issue number } | null (GitHub not readable),
+ *     drafts: [{ id, reason: 'new' | 'persistent' }],  // for Bex to approve; never filed here
  *   }
  * }
+ * Drafts are also printed to $GITHUB_STEP_SUMMARY. Audit tracking never fails the run.
  *
  * Form-factor detection: reads configSettings.formFactor (Lighthouse 7+), or the
  * older emulatedFormFactor. stats.yml passes --settings.formFactor=mobile for the
  * mobile pass and --settings.preset=desktop (which sets formFactor) for desktop.
  */
 
-import { readdirSync, readFileSync } from 'fs'
+import { appendFileSync, readdirSync, readFileSync } from 'fs'
 import { resolve, join } from 'path'
+import { draftsFrom, renderDrafts, trackAudits } from './perf-audits.js'
 
 const LHCI_DIR = resolve(process.cwd(), '../../.lighthouseci')
+const ACCEPTED_PATH = new URL('./perf-audits-accepted.json', import.meta.url)
 
 // CWV thresholds (ms / unitless)
 const CWV_THRESHOLDS = {
@@ -84,15 +94,14 @@ function extractRunData(url, result) {
 }
 
 /**
- * Slots Lighthouse results by URL and form factor.
- * A form factor with no result of its own stays missing (#346): it is never filled
- * from the other one, which is how desktop figures used to appear as mobile.
+ * One Lighthouse result per URL and form factor.
  * Each (url, form factor) pair keeps its median run by performance score; with an even
  * number of runs, the lower of the two middle runs. numberOfRuns is 2 in lighthouserc.cjs,
  * so today that is the lower of two. A run with no performance score (a Lighthouse runtime
  * error) is used only when no scored run exists.
+ * @returns {{ url: string, formFactor: string|null, result: object }[]}
  */
-export function slotRuns(results) {
+function pickSlots(results) {
   const byUrlFormFactor = new Map()  // key: `${url}::${formFactor|''}` → [{ file, result }]
   for (const entry of results) {
     const url = entry.result?.finalUrl || entry.result?.requestedUrl
@@ -102,15 +111,26 @@ export function slotRuns(results) {
     byUrlFormFactor.get(mapKey).push(entry)
   }
 
-  const runs = {}
-  const hasUnkeyed = new Set()
-  for (const [mapKey, entries] of byUrlFormFactor) {
+  return [...byUrlFormFactor].map(([mapKey, entries]) => {
     const scored = entries.filter((e) => e.result.categories?.performance?.score != null)
     const sorted = (scored.length ? scored : entries).slice().sort((a, b) =>
       (a.result.categories?.performance?.score ?? 0) - (b.result.categories?.performance?.score ?? 0)
       || a.file.localeCompare(b.file))
     const { result } = sorted[Math.floor((sorted.length - 1) / 2)]
     const [url, ff] = mapKey.split('::')
+    return { url, formFactor: ff || null, result }
+  })
+}
+
+/**
+ * Slots Lighthouse results by URL and form factor.
+ * A form factor with no result of its own stays missing (#346): it is never filled
+ * from the other one, which is how desktop figures used to appear as mobile.
+ */
+export function slotRuns(results) {
+  const runs = {}
+  const hasUnkeyed = new Set()
+  for (const { url, formFactor: ff, result } of pickSlots(results)) {
     const runData = extractRunData(url, result)
     if (!runs[url]) runs[url] = { url }
     if (ff === 'mobile') runs[url].mobile = runData
@@ -130,7 +150,31 @@ export function slotRuns(results) {
   return runs
 }
 
-export function collectPerf() {
+/** #326. Advisory: on any error the previous record is kept and the run carries on. */
+async function collectAudits(results, previous) {
+  try {
+    const accepted = JSON.parse(readFileSync(ACCEPTED_PATH, 'utf-8'))
+    const audits = await trackAudits({ previous, slots: pickSlots(results), accepted })
+    report(renderDrafts(audits, draftsFrom(audits.failing, accepted, audits.openIssues)))
+    return audits
+  } catch (err) {
+    console.warn(`  [stats] perf audits: not updated: ${err.message}`)
+    report(`## Lighthouse audits\n\nTracking failed, so the last record was kept: ${err.message}\n`)
+    return previous
+  }
+}
+
+function report(markdown) {
+  console.log(markdown)
+  if (!process.env.GITHUB_STEP_SUMMARY) return
+  try {
+    appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${markdown}\n`)
+  } catch (err) {
+    console.warn(`  [stats] perf audits: run summary not written: ${err.message}`)
+  }
+}
+
+export async function collectPerf({ previous } = {}) {
   let files = []
   try {
     files = readdirSync(LHCI_DIR).filter(f => f.endsWith('.json') && !f.startsWith('manifest'))
@@ -155,10 +199,12 @@ export function collectPerf() {
     .flatMap(r => [r.fetchTime, r.mobile?.fetchTime, r.desktop?.fetchTime])
     .filter(Boolean)
     .sort()
+  const audits = await collectAudits(results, previous?.audits)
   return {
     stale: false,
     generatedAt: new Date().toISOString(),
     fetchedAt: fetchTimes.at(-1) ?? null,
     runs,
+    ...(audits ? { audits } : {}),
   }
 }
