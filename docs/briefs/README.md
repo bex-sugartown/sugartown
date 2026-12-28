@@ -96,7 +96,7 @@ This project uses a structured AI-assisted development process where traditional
 - **Briefs** (`docs/briefs/`) — constraint documents equivalent to PRDs. They lock strategic decisions (information architecture, migration strategy, studio configuration) before implementation begins.
 - **Epic prompts** (`docs/shipped/`) — scoped implementation specs equivalent to engineering epics. Each contains context, acceptance criteria, phased scope, and technical constraints. They serve as both the engineering specification and the execution instruction for AI-assisted development.
 - **Backlog** (`docs/backlog/`) — unscheduled epic prompts awaiting prioritization, equivalent to a product backlog.
-- **Releases** (`docs/release-notes/`) — versioned changelogs following semver, produced by a structured release process with pre-flight validation.
+- **Releases** (`docs/release-notes/`) — versioned changelogs following semver (a major version means a breaking change, defined in [the release prompt](../workflows/release-assistant-prompt.md#what-counts-as-breaking)), produced by a structured release process with pre-flight validation.
 
 Briefs are authored collaboratively (human + AI), reviewed and locked by the project owner, and referenced by epic prompts as upstream constraints. A brief is never modified without explicit owner approval — epics that discover a brief needs amendment must flag it as a deliverable with a review gate.
 

@@ -129,7 +129,7 @@ const ARTIFACTS = [
   {
     eyebrow: 'Prompt',
     title: 'Release Assistant',
-    body: 'Structured prompt for cutting a release: the AI drafts the CHANGELOG entry and release notes, one human review approves them, then the commit, the tag and a draft release note.',
+    body: 'Structured prompt for cutting a release: the AI drafts the CHANGELOG entry and release notes, one human review approves them and the version, then the commit, the tag and a draft release note. A breaking change makes it a major version, with a note on how to move.',
     href: 'https://github.com/bex-sugartown/sugartown/blob/main/docs/workflows/release-assistant-prompt.md',
   },
 ]

@@ -37,6 +37,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - #300: the three Sanity Functions no longer carry an npm lockfile, which would have made their next deploy fail. (`npm ci` fails and `npm i` works for all three in a copy; stamping code on that install makes copies identical to the live ones)
 - #301: 57 unused stamped image copies (11.8 MB) are deleted from Sanity. (146 file assets before, 89 after, 0 unused; all 89 still load)
 - #302: Studio and `validate:content` now flag an AI image whose stamped copies no longer match its picture, tool or version. (62 live images checked by checksum: 1 out of date, `composable-platform-framework`)
+- #359: a release with a breaking change is drafted as a major version, with what broke and how to move, and Bex confirms the number; the design system has its own version. The 2026-02-01 tag is now `baseline-2026-02-01`. (the check found all six planted breaks in a test commit)
 
 ---
 
@@ -2932,7 +2933,7 @@ tags[]       → tag refs (neutral chip)
 
 Initial monorepo scaffold: `sugartown-frontend` and `sugartown-sanity` imported as git
 subtrees into a pnpm workspaces + Turborepo root. History from both repos preserved intact.
-Tag: `v1.0.0-baseline`
+Tag: `baseline-2026-02-01` (named `v1.0.0-baseline` until 2026-12-28, #359)
 
 Repos merged:
 - `sugartown-frontend` (Jan 19–31) → `apps/web`

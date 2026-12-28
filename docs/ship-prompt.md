@@ -265,7 +265,9 @@ After delivering the briefing, run these steps in order without asking between t
      the revert onto `next`, so its fix PR into `next` starts with `git revert <revert-sha>`.
      Push the revert to `$BR` and wait for its checks again. If step 2f cut a release, take the
      issue's line out of the CHANGELOG entry and the release notes in the same push, as
-     `docs: edit release vX.Y.0` (step 7 finds the commit by that subject).
+     `docs: edit release vX.Y.0` (step 7 finds the commit by that subject). If that empties
+     `#### Breaking`, the release is no longer MAJOR: make it vX.(Y+1).0 as the release prompt's
+     RELEASE REVIEW says for "Nothing here is breaking", before asking again.
 
 2f. **Cut the release** (only with `--release`; #550)
    - Follow `docs/workflows/release-assistant-prompt.md` STEP 0 to STEP 3C on `$BR`. It drafts the
@@ -300,6 +302,7 @@ After delivering the briefing, run these steps in order without asking between t
      | Chromatic shows N changes: `<link>` | "Chromatic approved" / "Ship without Chromatic approval" / "Stop, I found a problem" |
      | Visual QA for N issues: `<preview link>`, what to look at | "Visual QA approved: all N pass" / "Some fail, I'll list them" |
      | Release vX.Y.0: `<changelog link>`, `<notes link>` | "Release text approved (Recommended)" / "Needs edits, I'll list them" |
+     | A MAJOR release instead (#359): v(X+1).0.0, the breaking changes, both links | The three options in the release prompt's RELEASE REVIEW |
      | Merge N commits and deploy the site (1 Netlify deploy)? | "Merge and deploy (Recommended)" / "Stop, let me review again" |
 
    - Never mark an answer to a visual question as recommended: only Bex can judge it.

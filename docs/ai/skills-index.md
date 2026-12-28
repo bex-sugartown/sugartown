@@ -91,7 +91,7 @@ Can also be pasted into Claude Code directly at the start of a release session.
 
 | Prompt | File | What it does |
 |---|---|---|
-| Release assistant | `docs/workflows/release-assistant-prompt.md` | Release pipeline: source of truth → CHANGELOG → release notes, drafted without stopping, then one release review before anything is written, committed and tagged (#358). Ends local — it does not push. Milestone and GitHub Release happen later, in `/ship` PHASE 3 step 8 (issue #107) |
+| Release assistant | `docs/workflows/release-assistant-prompt.md` | Release pipeline: source of truth → CHANGELOG → release notes, drafted without stopping, as a major version if anything in it is breaking, then one release review before anything is written, committed and tagged (#358). Ends local — it does not push. Milestone and GitHub Release happen later, in `/ship` PHASE 3 step 8 (issue #107) |
 
 ---
 

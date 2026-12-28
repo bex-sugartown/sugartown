@@ -46,7 +46,7 @@ Before writing copy, know what's real and shipped. Every claim on this page must
 
 | Artifact | Location / Route | Status | What It Proves |
 |----------|-----------------|--------|----------------|
-| CHANGELOG.md | `docs/CHANGELOG.md` (repo) | Shipped, maintained | Versioned releases with SemVer |
+| CHANGELOG.md | `docs/CHANGELOG.md` (repo) | Shipped, maintained | Versioned releases with SemVer; a major version means something that worked before now needs a change |
 | Release Notes (per version) | `docs/release-notes/RELEASE_NOTES_vX.Y.Z.md` | Shipped, 6+ versions | Narrative documentation per release |
 | Release Assistant Prompt | `docs/workflows/release-assistant-prompt.md` | Shipped | Governed, gated release process with human-in-the-loop |
 | Design System PRD v2.0 | `docs/briefs/design-system/PROJ-003-design-system-prd.md` | Active | Three-layer token architecture, component contracts, accessibility governance |
