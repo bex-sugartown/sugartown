@@ -23,6 +23,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - #157: the governance page shows the next five issues, with status and last update, and a button to all open issues on GitHub, in place of an 83-row scrolling box. (`test:smoke` 114 passed, incl. new `roadmap-preview`)
 - #576: the design system page's architecture diagram shows today's six layers, contracts included, under a title that says so. (every box, arrow and label checked against the repo: `docs/diagrams/redpen-platform-design-system-layers.md`)
 - #578: the design system page lists the component registry's seven sections, each with a count and a link to it, and the registry's rows match the code again. (every file and Storybook title in a live row exists; `test:smoke` 114 passed)
+- #580: the registry page has a new introduction, and the site no longer counts "web adapters", a layer that no longer exists. (`git grep` finds the phrase in sample and story text only)
 
 ### Other
 

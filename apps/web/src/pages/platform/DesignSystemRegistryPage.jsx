@@ -7,6 +7,9 @@ import { parseSchemaRefs } from '../../lib/registryParser'
 import { PLATFORM_ROUTES } from '../../lib/routes'
 import styles from './PlatformHubPage.module.css'
 
+// The page's introduction, and its search description
+const INTRO = 'Every component in the system, from contract to finished page: what it is for, where it lives, and whether Storybook shows it.'
+
 // Column names whose cells should render as ERD links
 const ERD_LINK_COLS = new Set(['Studio schema object', 'Schema type', 'Sanity data source'])
 
@@ -59,14 +62,14 @@ function RegistryTable({ columns, rows, label }) {
 export default function DesignSystemRegistryPage() {
   usePlatformHero({
     title: 'Component Registry',
-    subtitle: 'Inventory of all DS primitives, web adapters, and app composites. Coverage, dark mode health, and architectural notes for every component in the system.',
+    subtitle: INTRO,
   })
 
   return (
     <>
       <SeoHead
         title="Component Registry — Design System"
-        description="Sugartown design system component registry — live inventory of DS primitives, web adapters, and app composites."
+        description={INTRO}
       />
       <div className={styles.hub}>
 
