@@ -149,7 +149,6 @@ function DesignSystemStatsReport({ label, className }) {
   const { ds } = stats
   const segments        = tokenSegments(ds)
   const dsComponents    = ds?.dsComponents ?? 0
-  const webAdapters     = ds?.webAdapters ?? 0
   const dsWithStories   = ds?.dsComponentsWithStories ?? 0
   const coveragePct     = dsComponents > 0 ? Math.round((dsWithStories / dsComponents) * 100) : null
   const tokenCompliance = ds?.tokenCompliance ?? null
@@ -173,7 +172,6 @@ function DesignSystemStatsReport({ label, className }) {
           label: 'Components',
           valueSize: 'display',
           value: dsComponents || '—',
-          sub: webAdapters > 0 ? `+ ${webAdapters} web adapters` : undefined,
         },
         {
           key: 'coverage',

@@ -84,7 +84,6 @@ export default function DesignSystemPage() {
           <StatTile
             label="DS components"
             value={ds.dsComponents ?? '—'}
-            sub={ds.webAdapters != null ? `+ ${ds.webAdapters} web adapters` : undefined}
             href={PLATFORM_ROUTES.dsRegistry}
           />
           <StatTile

@@ -11,9 +11,9 @@ import { storyFiles } from './storybook.js'
 
 const TOKENS_PATH = resolve(process.cwd(), 'src/design-system/styles/tokens.css')
 
-// DS package primitives vs web adapter layer — tracked separately for the dashboard
+// Shared components, and the few design-system components that live only in the website
 const DS_PKG_DIR    = resolve(process.cwd(), '../../packages/design-system/src/components')
-const WEB_ADAPT_DIR = resolve(process.cwd(), 'src/design-system/components')
+const WEB_DS_DIR    = resolve(process.cwd(), 'src/design-system/components')
 
 // Its Storybook column names the parent story of a component that has none of its own
 const REGISTRY_PATH = resolve(process.cwd(), '../../docs/conventions/component-registry.md')
@@ -120,9 +120,8 @@ export function collectDesignSystem() {
   const other  = total - color - space - font - shadow
 
   const dsComponents          = countComponentDirs(DS_PKG_DIR)
-  const webAdapters           = countComponentDirs(WEB_ADAPT_DIR)
   const dsComponentsWithStories = countDsComponentsWithStories(DS_PKG_DIR)
-  const componentFiles        = walkCss(DS_PKG_DIR).length + walkCss(WEB_ADAPT_DIR).length
+  const componentFiles        = walkCss(DS_PKG_DIR).length + walkCss(WEB_DS_DIR).length
 
   const tokenCompliance = computeTokenCompliance()
 
@@ -136,7 +135,6 @@ export function collectDesignSystem() {
     },
     dsComponents,
     dsComponentsWithStories,
-    webAdapters,
     componentFiles,
     tokenCompliance,
   }
