@@ -20,7 +20,7 @@
 | packages/mcp-server, "Repo Lookups for Claude" | `.mcp.json` starts it; its tools read schema, tokens, components and rules from the repo | enforced-by-code |
 | packages/eslint-config, "Boundary Enforcement" | `packages/eslint-config/boundary-rules.js`, run by `pnpm lint` | enforced-by-code |
 | packages/tsconfig, "Shared TypeScript Config" | `base.json` and `react.json`, extended by web, storybook, design-system, storybook-docs and mcp-server | enforced-by-code |
-| Arrow "builds and checks", Tooling to Apps | `turbo run build` and `turbo run lint` cover all four apps. The validators drawn check `apps/web` and its content only. Turborepo also builds the packages, which the arrow does not show | enforced-by-code |
+| Arrow "builds and checks", Tooling to Apps | `turbo run lint` covers all four apps. `turbo run build` covers web, studio and contentful-poc; Storybook builds with `turbo run storybook:build`. The validators drawn check `apps/web` and its content only. Turborepo also builds the packages, which the arrow does not show | enforced-by-code |
 | Arrow "all but Studio import", Apps to Packages | web, storybook and contentful-poc list `@sugartown/design-system`; `apps/studio/package.json` lists no `@sugartown` package | enforced-by-code |
 | Arrow "reads content edited in", web to studio | `apps/web/src/lib/sanity.js` queries Sanity's hosted API for the dataset the Studio edits. It does not call the Studio, and `boundary-rules.js` blocks importing it | enforced-by-code |
 
