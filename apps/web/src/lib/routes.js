@@ -74,10 +74,11 @@ export const PLATFORM_ROUTES = {
  *
  * Render as <iframe src={FIGJAM_URLS.x} width="100%" height="450" loading="lazy" allowFullScreen />.
  * Never hard-code these URLs in page components.
+ * `footer=false` hides Figma's strip, whose edit date stayed at "8 months ago" after an edit (#576).
  */
 export const FIGJAM_URLS = {
   cmsContentModel: 'https://embed.figma.com/board/7nrFmcTSfHpETfnHQUnz0R/Sugartown-Sanity.io-Content-Model?node-id=0-1&embed-host=share',
-  dsArchitecture:  'https://embed.figma.com/board/W8TpyE6jZbDgLW8B3jDPBA/Sugartown-Design-System-Architecture--Vertical-?node-id=0-1&embed-host=share',
+  dsArchitecture:  'https://embed.figma.com/board/W8TpyE6jZbDgLW8B3jDPBA/Sugartown-Design-System-Architecture--Vertical-?node-id=0-1&embed-host=share&footer=false',
 }
 
 // ─── External trust links ────────────────────────────────────────────────────
