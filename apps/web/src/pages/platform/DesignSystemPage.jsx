@@ -6,6 +6,7 @@ import { PLATFORM_ROUTES, TRUST_LINKS, FIGJAM_URLS } from '../../lib/routes'
 import stats from '../../generated/stats.json'
 import { tokenSegments } from '../../lib/stats'
 import styles from './PlatformHubPage.module.css'
+import tokenDiagram from '../../../../../docs/diagrams/diagram-platform-token-architecture.mmd?raw'
 
 const ds = stats.ds ?? {}
 const TOKEN_SEGMENTS = tokenSegments(ds)
@@ -44,10 +45,7 @@ const ARTIFACTS = [
 
 const TOKEN_DIAGRAM = {
   _key: 'ds-token-architecture',
-  code: `flowchart TB
-    BASE["Base Tokens\\ncolor.pink.500\\nradius.sm\\nspace.4"] -->|"map to intent"| SEMANTIC["Semantic Tokens\\ncolor.brand.primary\\ncolor.bg.canvas\\nradius.button"]
-    SEMANTIC -->|"scope to surface"| COMPONENT["Component Tokens\\ncard.bg\\ncard.radius\\npill.text"]
-    COMPONENT -->|"consumed by"| RENDER["React Components\\nCard · Button · Pill\\nCallout · Citation"]`,
+  code: tokenDiagram,
   width: null,
   caption: 'Token architecture',
 }

@@ -5,6 +5,7 @@ import { MermaidDiagram } from '../../components/PageSections'
 import { TRUST_LINKS } from '../../lib/routes'
 import styles from './PlatformHubPage.module.css'
 import pageSectionStyles from '../../components/PageSections.module.css'
+import architectureDiagram from '../../../../../docs/diagrams/diagram-platform-architecture-flow.mmd?raw'
 
 const ARTIFACTS = [
   {
@@ -29,31 +30,7 @@ const ARTIFACTS = [
 
 const ARCHITECTURE_DIAGRAM = {
   _key: 'mono-architecture-flow',
-  code: `flowchart TB
-    subgraph tooling["Tooling"]
-        direction LR
-        TURBO["Turborepo\\nBuild Orchestration"]
-        PNPM["pnpm Workspaces\\nDependency Management"]
-        VALIDATORS["Validators\\nURL · Filters · Content · Tokens"]
-    end
-
-    subgraph apps["Apps"]
-        direction LR
-        WEB["apps/web\\nReact + Vite"]
-        STUDIO["apps/studio\\nSanity Studio"]
-        STORYBOOK["apps/storybook\\nComponent Docs"]
-    end
-
-    subgraph packages["Packages"]
-        direction LR
-        DS["packages/design-system\\nTokens + Components"]
-        ESLINT["packages/eslint-config\\nBoundary Enforcement"]
-        TS["packages/tsconfig\\nShared Types"]
-    end
-
-    tooling ==> apps
-    apps ==> packages
-    WEB -.->|queries| STUDIO`,
+  code: architectureDiagram,
   width: 'wide',
   caption: 'Architecture flow',
 }

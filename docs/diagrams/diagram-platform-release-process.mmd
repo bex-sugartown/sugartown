@@ -1,0 +1,8 @@
+flowchart LR
+    A["Collect\nSignals"] --> B["Source of\nTruth"]
+    B --> C["Normalize"]
+    C --> D["Draft\nCHANGELOG"]
+    D --> E["Draft Release\nNotes"]
+    E -->|"Release review"| F["Write, Version\n+ Commit"]
+    F --> G["Tag\nRelease"]
+    G --> H["Sanity\nDraft"]

@@ -9,6 +9,10 @@ Committed sources for every technical or architecture diagram published anywhere
 
 5. **Check the diagram as the site renders it, not only the source.** Open the page (or a local preview) and compare it with the claim table. The site's Mermaid renderer strips `style`, `classDef` and `class` lines (`apps/web/src/components/PageSections.jsx`), so colour, dashes and fills in a Mermaid source never reach the page: say "planned" or an owner in the label text instead. (#116, 2026-12-01: a dashed "planned" box and its caption were committed and synced; the page showed a solid box.)
 
+6. **A diagram on a `/platform/` page is read from its `.mmd` file here, never written in the page.** The page imports the file with Vite's `?raw` suffix, so the source and the published diagram are one file (#360). Example: `GovernancePage.jsx` imports `diagram-platform-release-process.mmd`.
+
+**A diagram that no longer describes the system and is not published moves to `docs/archive/{year}/diagrams/`** with its claim table and a dated line in that folder's README.
+
 Naming follows the image asset convention (`docs/conventions/image-naming-convention.md`): `diagram-{subject}-{descriptor}.svg`.
 
 A published diagram with no source in this directory cannot be fact-checked by a later session except by forensic reconstruction — which is exactly how this directory came to exist.
