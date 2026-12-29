@@ -4,8 +4,8 @@ import { getOntology, type OntologyMatch, type TermReader } from '../tools/ontol
 
 const noTerms: TermReader = async () => []
 
-async function matchesFor(name: string, readTerm: TermReader = noTerms): Promise<OntologyMatch[]> {
-  const result = await getOntology(name, readTerm)
+async function matchesFor(name: string, readTerms: TermReader = noTerms): Promise<OntologyMatch[]> {
+  const result = await getOntology(name, readTerms)
   assert.ok('found' in result && result.found, `expected "${name}" to be found`)
   return result.matches
 }
@@ -42,13 +42,26 @@ test('a part of a name is not a match, and is offered as a suggestion', async ()
   assert.ok(result.suggestions.includes('article'))
 })
 
-test('a glossary term returns the published definition', async () => {
-  const [match] = await matchesFor('Atomic design', async () => [
-    { term: 'Atomic design', slug: 'atomic-design', abbreviation: null, definition: 'A methodology.' },
-  ])
-  assert.ok(match.kind === 'term')
-  assert.equal(match.term.definition, 'A methodology.')
-  assert.equal(match.url, 'https://sugartown.io/glossary/atomic-design')
+const glossary: TermReader = async () => [
+  { term: 'Content management system', slug: 'content-management-system', abbreviation: 'CMS', definition: 'Software.' },
+  { term: 'Design tokens', slug: 'design-tokens', abbreviation: null, definition: 'Named values.' },
+]
+
+test('a glossary term is found by name, slug or abbreviation, in any case', async () => {
+  for (const name of ['content management system', 'content-management-system', 'cms', 'CMS']) {
+    const matches = await matchesFor(name, glossary)
+    assert.equal(matches.length, 1)
+    const [match] = matches
+    assert.ok(match.kind === 'term')
+    assert.equal(match.term.definition, 'Software.')
+    assert.equal(match.url, 'https://sugartown.io/glossary/content-management-system')
+  }
+})
+
+test('a near miss on a term is "not found", and the term is suggested', async () => {
+  const result = await getOntology('Design token', glossary)
+  assert.ok('found' in result && !result.found)
+  assert.deepEqual(result.suggestions, ['Design tokens'])
 })
 
 test('a name that is both a type and a term returns both', async () => {

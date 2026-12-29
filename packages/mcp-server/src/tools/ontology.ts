@@ -6,7 +6,7 @@ const GLOSSARY_API = 'https://poalmzla.apicdn.sanity.io/v2025-02-19/data/query/p
 
 export const getOntologyInputSchema = {
   name: z.string().trim().min(1).describe(
-    'A content type ("article"), a reference field ("article.tags"), or a glossary term ("Design token"). ' +
+    'A content type ("article"), a reference field ("article.tags"), or a glossary term ("Design tokens"). ' +
       'Pass "list" for every type and reference field name.'
   ),
 }
@@ -50,18 +50,16 @@ export type OntologyResult =
   | { found: false; name: string; note: string; suggestions: string[] }
   | { types: string[]; references: string[] }
 
-/** Reads one published glossary term by name, slug or abbreviation. Injectable so tests never call Sanity. */
-export type TermReader = (name: string) => Promise<GlossaryTerm[]>
+/** Reads every published glossary term. Injectable so tests never call Sanity. */
+export type TermReader = () => Promise<GlossaryTerm[]>
 
 // Definitions live in Sanity, not in the spec: a copy would be wrong after every glossary edit.
 // Public dataset, no credentials, published documents only.
-const readTermFromSanity: TermReader = async (name) => {
+const readTermsFromSanity: TermReader = async () => {
   const query =
-    '*[_type == "glossaryTerm" && !(_id in path("drafts.**")) && !(_id in path("versions.**")) && ' +
-    '(lower(term) == $name || slug.current == $name || lower(abbreviation) == $name)]' +
+    '*[_type == "glossaryTerm" && !(_id in path("drafts.**")) && !(_id in path("versions.**"))] | order(term asc)' +
     '{term, "slug": slug.current, abbreviation, "definition": pt::text(definition)}'
-  const params = new URLSearchParams({ query, $name: JSON.stringify(name.toLowerCase()) })
-  const response = await fetch(`${GLOSSARY_API}?${params}`, { signal: AbortSignal.timeout(10_000) })
+  const response = await fetch(`${GLOSSARY_API}?${new URLSearchParams({ query })}`, { signal: AbortSignal.timeout(10_000) })
   if (!response.ok) throw new Error(`Sanity answered ${response.status}`)
   return ((await response.json()) as { result?: GlossaryTerm[] }).result ?? []
 }
@@ -69,7 +67,7 @@ const readTermFromSanity: TermReader = async (name) => {
 // "article.tags", "article.tags[]" and "Article.Tags" all name the same reference.
 const normalise = (s: string) => s.replace(/\[\]/g, '').toLowerCase()
 
-export async function getOntology(name: string, readTerm: TermReader = readTermFromSanity): Promise<OntologyResult> {
+export async function getOntology(name: string, readTerms: TermReader = readTermsFromSanity): Promise<OntologyResult> {
   const spec = JSON.parse(readRepoFile(...SPEC)) as Spec
   const source = SPEC.join('/')
   if (name === 'list') {
@@ -93,9 +91,11 @@ export async function getOntology(name: string, readTerm: TermReader = readTermF
   }
 
   // A failed read is reported, never passed off as "no such term".
+  let terms: GlossaryTerm[] = []
   let termFailure: string | undefined
   try {
-    for (const term of await readTerm(name)) {
+    terms = await readTerms()
+    for (const term of terms.filter((t) => [t.term, t.slug, t.abbreviation].some((v) => v && normalise(v) === wanted))) {
       matches.push({ kind: 'term', term, url: `https://sugartown.io/glossary/${term.slug}`, source: 'Sanity, published glossaryTerm' })
     }
   } catch (e) {
@@ -107,7 +107,7 @@ export async function getOntology(name: string, readTerm: TermReader = readTermF
     found: false,
     name,
     note: termFailure ?? `not found: "${name}" is not a content type, a reference field or a published glossary term.`,
-    suggestions: [...spec.nodes.map((n) => n.name), ...spec.edges.map((e) => e.id)]
+    suggestions: [...spec.nodes.map((n) => n.name), ...spec.edges.map((e) => e.id), ...terms.map((t) => t.term)]
       .filter((id) => normalise(id).includes(wanted))
       .slice(0, 10),
   }
