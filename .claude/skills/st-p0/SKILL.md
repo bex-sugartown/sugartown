@@ -13,7 +13,7 @@ Never start work Bex did not pick.
 | Argument | Meaning | Default |
 |---|---|---|
 | a number, `10` or `20` | size of the finished Todo queue, issues already in Todo included | 10 |
-| `content` | include issues labelled `content` | left where they are |
+| `content` | build the queue from issues whose `Track` is `Content` | `Track` is `System` |
 | any other words | a filter, such as "no chromatic" or "storybook only" | none |
 
 ## Step 1: Read the board
@@ -28,10 +28,13 @@ gh pr list --state open --json number,title,body,baseRefName > $S/prs.json
 git fetch -q origin
 ```
 
-`board.json` lists items in board order, so it also gives the current Todo order.
+`board.json` lists items in board order, so it also gives the current Todo order. Each item's
+`track` is `System`, `Content` or missing.
 
 ## Step 2: Choose the issues
 
+0. **Work on one Track only**, the one Arguments gives, in every step below. Give an open issue with no
+   `Track` the right one first (`CLAUDE.md` §Issue status = workflow stage) and name it in the plan.
 1. **Start with every open issue that is `Todo`, or `High` or `Urgent` at any status except
    `On Hold`, `In Progress` and `Done`.** Read each body and its comments in full.
 2. **Check each one is still needed.** Compare it with `origin/next`, the `[Unreleased]` section
@@ -139,11 +142,12 @@ bash $S/apply.sh $S 499 507 509
 
 An issue that is already `Urgent` keeps it. Never set `In Progress` or `Done` here.
 
-Then read the board again and compare the Todo order with the approved queue:
+Then read the board again and compare the Todo order with the approved queue (for a `content`
+queue, put `Content` in place of `System`):
 
 ```bash
 gh project item-list 1 --owner bex-sugartown --limit 1000 --format json \
-  | jq -r '.items[]|select(.status=="Todo")|"\(.content.number) \(.priority) \(.title)"'
+  | jq -r '.items[]|select(.status=="Todo" and .track=="System")|"\(.content.number) \(.priority) \(.title)"'
 ```
 
 Report only what changed and any `FAILED` or `NOT ON BOARD` line. Do not print the queue a second

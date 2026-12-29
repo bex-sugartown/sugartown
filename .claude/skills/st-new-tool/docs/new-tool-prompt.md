@@ -192,6 +192,8 @@ gh project item-edit --project-id PVT_kwHODqg2Fc4BP7M2 --id "$ITEM" \
 > `gh project field-list 1 --owner bex-sugartown --format json` and update this table rather
 > than working around it.
 
+Set `Track` to `System`, with the command in `CLAUDE.md` §Issue status = workflow stage.
+
 `Urgent` or `High` → set `Status` to `Todo` (option id `9daaa907` on field
 `PVTSSF_lAHODqg2Fc4BP7M2zg-MUFI`). `Medium` or `Low` → leave at `Backlog`. A priority meaning
 "ready to pick up" alongside a status meaning "not queued" is a contradiction, not a default.
@@ -205,7 +207,7 @@ boarding, not instead of it.
 
 ```
 ━━━ NEW TOOL FILED ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  ✅  GitHub: #{n} → {url} (ID: ST-{n}, Backlog, priority {P})
+  ✅  GitHub: #{n} → {url} (ID: ST-{n}, Backlog, priority {P}, track System)
   ✅  Remit: in the issue body. No backlog doc by design.
   ✅  Docs: {named file, or "none — nothing a doc claims changes"}
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
