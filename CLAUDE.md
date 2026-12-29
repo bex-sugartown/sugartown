@@ -29,7 +29,7 @@
 
 **Call `sugartown_get_epic()` and `sugartown_get_changelog(3)` at session start**, before acting.
 
-Local MCP server at `packages/mcp-server`, started by `.mcp.json`, which rebuilds it first. With no id, `sugartown_get_epic()` returns the issues In Progress on the project board. Tools: `sugartown_get_schema`, `sugartown_get_tokens`, `sugartown_get_component`, `sugartown_check_boundary`, `sugartown_get_rule`, `sugartown_validate_field`, `sugartown_get_epic`, `sugartown_get_changelog`.
+Local MCP server at `packages/mcp-server`, started by `.mcp.json`, which rebuilds it first. With no id, `sugartown_get_epic()` returns the issues In Progress on the project board. Tools: `sugartown_get_schema`, `sugartown_get_tokens`, `sugartown_get_component`, `sugartown_check_boundary`, `sugartown_get_rule`, `sugartown_validate_field`, `sugartown_get_epic`, `sugartown_get_changelog`, `sugartown_get_ontology`.
 
 ## MCP Tool Aliases
 When Bex uses a shorthand, map it to the full tool name:
@@ -41,6 +41,7 @@ When Bex uses a shorthand, map it to the full tool name:
   validatefield  → sugartown_validate_field
   getepic        → sugartown_get_epic
   getchangelog   → sugartown_get_changelog
+  getontology    → sugartown_get_ontology
 
 ## Path-scoped rules
 

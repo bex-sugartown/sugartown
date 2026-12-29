@@ -1184,6 +1184,22 @@ const PROBES = [
   },
 
   {
+    gate: 'validate:ontology',
+    why: 'a reference field added to a schema without regenerating the ontology must be caught (#197)',
+    run: () =>
+      gateProbe({
+        cmd: 'node',
+        args: ['scripts/generate-ontology.mjs', '--check'],
+        success: 'caught the new reference field',
+        breakIt: () =>
+          mutateFile(
+            'apps/studio/schemas/documents/series.ts',
+            (src) => src.replace('fields: [', "fields: [\n    {name: 'livenessProbe', type: 'reference', to: [{type: 'tag'}]},")
+          ),
+      }),
+  },
+
+  {
     gate: 'validate:registry-stories',
     why: 'a registry row that lists a story the files do not have must be caught (#421)',
     run: () =>
