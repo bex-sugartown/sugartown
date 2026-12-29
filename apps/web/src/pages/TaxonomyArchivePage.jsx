@@ -8,14 +8,14 @@
  *   /projects    → list all project docs
  *   /tools       → list all tool docs
  *
- * Tags is an A to Z grid. The other four are rows in the DS List: item count, name, date of the
- * newest piece (#397). While exactly one person is published, /people goes to that profile.
+ * Tags is an A to Z grid. The other four are rows in the DS List: item count (#397), or the project
+ * ID on /projects (#67), then name and date of the newest piece. While exactly one person is published, /people goes to that profile.
  */
 import { useMemo, useState } from 'react'
 import { useLocation, Link, Navigate } from 'react-router-dom'
 import { useSanityList } from '../lib/useSanityDoc'
 import { getCanonicalPath, LIBRARY_CRUMB } from '../lib/routes'
-import { taxonomyRows, TAXONOMY_COLUMNS } from '../lib/taxonomyRows'
+import { taxonomyRows, taxonomyColumns } from '../lib/taxonomyRows'
 import {
   allPersonsQuery,
   allCategoriesQuery,
@@ -175,7 +175,7 @@ export default function TaxonomyArchivePage() {
       ) : config.layout === 'flat-grid' ? (
         <FlatGrid list={list} />
       ) : (
-        <List items={taxonomyRows(config.docType, list)} columnHeads={TAXONOMY_COLUMNS} />
+        <List items={taxonomyRows(config.docType, list)} columnHeads={taxonomyColumns(config.docType)} />
       )}
     </main>
   )
