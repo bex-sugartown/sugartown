@@ -11,6 +11,7 @@ import React, { useState } from 'react'
 import { MemoryRouter, Link } from 'react-router-dom'
 import { Breadcrumb, PageHeader, Chip, SectionLabel } from '../design-system'
 import AlphaFilter from './AlphaFilter'
+import pageStyles from '../pages/pages.module.css'
 import styles from '../pages/GlossaryPage.module.css'
 
 import { snapshotStory } from '@sugartown/storybook-docs'
@@ -63,7 +64,7 @@ function ArchiveShell({ filterLetter: initialLetter = null }) {
   const visibleLetters = filterLetter ? LETTERS.filter((l) => l === filterLetter) : LETTERS
 
   return (
-    <main className={styles.archivePage}>
+    <main className={pageStyles.archivePage}>
       <PageHeader
         breadcrumb={<Breadcrumb items={[{ label: 'Library', href: '/library' }]} />}
         title="Glossary"

@@ -10,11 +10,12 @@ import { useEffect, useRef, useState, useMemo, useCallback } from 'react'
 import { useSearchParams, Link } from 'react-router-dom'
 import { X } from 'lucide-react'
 import { PortableText } from '@portabletext/react'
-import { client } from '../lib/sanity'
 import { allSiteItemsQuery, archivePageBySlugQuery } from '../lib/queries'
+import { useSanityDoc, useSanityList } from '../lib/useSanityDoc'
 import { useSiteSettings } from '../lib/SiteSettingsContext'
 import { resolveSeo } from '../lib/seo'
 import { generateJsonLd } from '../lib/jsonLd'
+import { LIBRARY_CRUMB, LIBRARY_PATH, getArchivePath } from '../lib/routes'
 import SeoHead from '../components/SeoHead'
 import KnowledgeGraph from '../components/KnowledgeGraph/KnowledgeGraph'
 import ContentCard from '../components/ContentCard'
@@ -43,11 +44,10 @@ const FILTER_TYPES = [
   },
 ]
 
-const COLOR_TOKENS = {
-  article:   '--st-kg-node-article',
-  caseStudy: '--st-kg-node-case',
-  node:      '--st-kg-node-node',
-}
+/** @type {Record<string, string>} */
+const COLOR_TOKENS = Object.fromEntries(
+  FILTER_TYPES.flatMap(f => (f.dotToken ? [[f.key, f.dotToken]] : []))
+)
 
 const HUB_TYPE_LABELS = { project: 'Project', category: 'Category' }
 
@@ -84,25 +84,13 @@ function filterGraph(siteGraph, typeFilter) {
       .map(n => n.id)
   )
 
-  // Hub nodes (project, category) only if they have at least one membership edge to a visible item
-  const connectedHubIds = new Set(
-    (siteGraph.edges ?? [])
-      .filter(e => e.kind === 'membership' && visibleItemIds.has(e.source))
-      .map(e => e.target)
-  )
-
-  // Tag nodes only if connected to at least one visible item via tag-membership
-  const connectedTagIds = new Set(
-    (siteGraph.edges ?? [])
-      .filter(e => e.kind === 'tag-membership' && visibleItemIds.has(e.source))
-      .map(e => e.target)
-  )
-
-  const keepIds = new Set([
-    ...connectedHubIds,
-    ...visibleItemIds,
-    ...connectedTagIds,
-  ])
+  // Projects, categories and tags stay only when an edge joins them to a visible item
+  const keepIds = new Set(visibleItemIds)
+  for (const e of siteGraph.edges ?? []) {
+    if ((e.kind === 'membership' || e.kind === 'tag-membership') && visibleItemIds.has(e.source)) {
+      keepIds.add(e.target)
+    }
+  }
 
   const nodes = siteGraph.nodes.filter(n => keepIds.has(n.id))
   const edges = (siteGraph.edges ?? []).filter(
@@ -119,26 +107,13 @@ export default function SiteGraphPage() {
   })
   const [selectedNode, setSelectedNode] = useState(/** @type {any} */ (null))
   const railRef                         = useRef(/** @type {any} */ (null))
-  const [allItems, setAllItems]         = useState(/** @type {any[] | null} */ (null))
-  const [archiveDoc, setArchiveDoc]     = useState(/** @type {any} */ (null))
-  const [loading, setLoading]           = useState(true)
+  const { data: allItems, loading }     = useSanityList(allSiteItemsQuery)
+  const { data: archiveDoc }            = useSanityDoc(archivePageBySlugQuery, { slug: 'knowledge-graph' })
   const siteSettings                    = useSiteSettings()
-
-  useEffect(() => {
-    Promise.all([
-      client.fetch(allSiteItemsQuery),
-      client.fetch(archivePageBySlugQuery, { slug: 'knowledge-graph' }),
-    ]).then(([items, doc]) => {
-      setAllItems(items)
-      setArchiveDoc(doc)
-      setLoading(false)
-    })
-  }, [])
 
   const seo = resolveSeo(archiveDoc ?? null, siteSettings)
 
   const allItemsById = useMemo(() => {
-    if (!allItems) return new Map()
     return new Map(allItems.map(item => [item._id, item]))
   }, [allItems])
 
@@ -204,6 +179,9 @@ export default function SiteGraphPage() {
     { showHeroImage: false, suppressStatus: true },
   )
 
+  // getArchivePath has no archive for 'all', which is the whole library
+  const { gridHref, listHref } = archiveViewHrefs(getArchivePath(typeFilter) ?? LIBRARY_PATH, selectedNode)
+
   // Heading and kicker: prefer archivePage hero/description, fall back to defaults
   const heading    = archiveDoc?.hero?.heading || archiveDoc?.title || 'Knowledge Graph'
   const subheading = archiveDoc?.hero?.subheading || archiveDoc?.description
@@ -213,7 +191,7 @@ export default function SiteGraphPage() {
       <SeoHead seo={seo} jsonLd={generateJsonLd(null, siteSettings)} />
 
       <PageHeader
-        breadcrumb={<Breadcrumb items={[{ label: 'Library', href: '/library' }]} />}
+        breadcrumb={<Breadcrumb items={[LIBRARY_CRUMB]} />}
         title={heading}
         italic
         description={!Array.isArray(subheading)
@@ -229,11 +207,7 @@ export default function SiteGraphPage() {
       <div className={styles.graphSection}>
       <div className={`${pageStyles.archiveToolbar} ${pageStyles.archiveToolbarSplit}`}>
         <div className={pageStyles.archiveToolbarLeft}>
-          {(() => {
-            const archiveHref = typeFilter === 'caseStudy' ? '/case-studies' : typeFilter === 'node' ? '/nodes' : typeFilter === 'article' ? '/articles' : '/library'
-            const { gridHref, listHref } = archiveViewHrefs(archiveHref, selectedNode)
-            return <ViewToggle value="graph" onChange={() => {}} gridHref={gridHref} listHref={listHref} />
-          })()}
+          <ViewToggle value="graph" onChange={() => {}} gridHref={gridHref} listHref={listHref} />
           <span className={pageStyles.archiveToolbarDivider} aria-hidden="true" />
           <FilterStrip
             filters={FILTER_TYPES}

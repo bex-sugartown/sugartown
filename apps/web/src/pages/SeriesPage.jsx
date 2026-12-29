@@ -6,11 +6,10 @@
  */
 import { useParams } from 'react-router-dom'
 import { seriesBySlugQuery } from '../lib/queries'
-import { useEffect } from 'react'
 import { useSanityDoc } from '../lib/useSanityDoc'
-import { setPreviewDoc } from '../lib/previewDoc'
+import { usePreviewDoc } from '../lib/previewDoc'
 import { useSiteSettings } from '../lib/SiteSettingsContext'
-import { SERIES_ROUTES } from '../lib/routes'
+import { SERIES_ROUTES, LIBRARY_CRUMB } from '../lib/routes'
 import { partRows, PART_COLUMNS } from '../lib/seriesRows'
 import SeoHead from '../components/SeoHead'
 import NotFoundPage from './NotFoundPage'
@@ -35,11 +34,7 @@ export default function SeriesPage() {
   const { slug } = useParams()
   const { data: series, loading, notFound } = useSanityDoc(seriesBySlugQuery, { slug })
 
-  // Register doc for the preview banner Studio deep-link (dev-only; no-op in prod).
-  useEffect(() => {
-    if (series?._id) setPreviewDoc({ id: series._id, type: 'series' })
-    return () => setPreviewDoc(null)
-  }, [series?._id])
+  usePreviewDoc(series?._id, 'series')
   const siteSettings = useSiteSettings()
 
   const seo = buildSeriesSeo(series ?? null, siteSettings)
@@ -54,7 +49,7 @@ export default function SeriesPage() {
       <SeoHead seo={seo} />
 
       <PageHeader
-        breadcrumb={<Breadcrumb items={[{ label: 'Library', href: '/library' }, { label: 'Series', href: SERIES_ROUTES.root }]} />}
+        breadcrumb={<Breadcrumb items={[LIBRARY_CRUMB, { label: 'Series', href: SERIES_ROUTES.root }]} />}
         title={series.title}
         description={series.description ?? undefined}
       />
