@@ -320,6 +320,14 @@
       ]
     },
     {
+      "name": "navItem",
+      "title": "Navigation Item",
+      "kind": "object",
+      "usedBy": [
+        "navigation"
+      ]
+    },
+    {
       "name": "navigation",
       "title": "Navigation",
       "kind": "document",
@@ -331,14 +339,6 @@
       "kind": "object",
       "usedBy": [
         "header"
-      ]
-    },
-    {
-      "name": "navItem",
-      "title": "Navigation Item",
-      "kind": "object",
-      "usedBy": [
-        "navigation"
       ]
     },
     {
@@ -641,6 +641,15 @@
       "tier": "query-supported"
     },
     {
+      "id": "article.relatedProjects[]",
+      "from": "article",
+      "field": "relatedProjects[]",
+      "to": [
+        "project"
+      ],
+      "tier": "schema-only"
+    },
+    {
       "id": "article.related[]",
       "from": "article",
       "field": "related[]",
@@ -650,15 +659,6 @@
         "node"
       ],
       "tier": "query-supported"
-    },
-    {
-      "id": "article.relatedProjects[]",
-      "from": "article",
-      "field": "relatedProjects[]",
-      "to": [
-        "project"
-      ],
-      "tier": "schema-only"
     },
     {
       "id": "article.series",
@@ -798,6 +798,15 @@
       "tier": "query-supported"
     },
     {
+      "id": "caseStudy.relatedProjects[]",
+      "from": "caseStudy",
+      "field": "relatedProjects[]",
+      "to": [
+        "project"
+      ],
+      "tier": "schema-only"
+    },
+    {
       "id": "caseStudy.related[]",
       "from": "caseStudy",
       "field": "related[]",
@@ -807,15 +816,6 @@
         "node"
       ],
       "tier": "query-supported"
-    },
-    {
-      "id": "caseStudy.relatedProjects[]",
-      "from": "caseStudy",
-      "field": "relatedProjects[]",
-      "to": [
-        "project"
-      ],
-      "tier": "schema-only"
     },
     {
       "id": "caseStudy.series",
@@ -1188,6 +1188,15 @@
       "tier": "query-supported"
     },
     {
+      "id": "node.relatedProjects[]",
+      "from": "node",
+      "field": "relatedProjects[]",
+      "to": [
+        "project"
+      ],
+      "tier": "schema-only"
+    },
+    {
       "id": "node.related[]",
       "from": "node",
       "field": "related[]",
@@ -1197,15 +1206,6 @@
         "node"
       ],
       "tier": "query-supported"
-    },
-    {
-      "id": "node.relatedProjects[]",
-      "from": "node",
-      "field": "relatedProjects[]",
-      "to": [
-        "project"
-      ],
-      "tier": "schema-only"
     },
     {
       "id": "node.series",

@@ -85,6 +85,7 @@ function fill(field, at, types, edges, open, member = false) {
   }
   if (types.has(type)) {
     if (open.includes(type)) return []
+    if (types.get(type).type === 'array') return fill(types.get(type), { owner: type, path: '' }, types, edges, [...open, type])
     return [object(types.get(type), type, { owner: type, path: '' }, types, edges, [...open, type])]
   }
   if (type === 'slug') return [{ _type: 'slug', current: 'x' }]
@@ -100,28 +101,31 @@ function object(schema, name, at, types, edges, open) {
     const values = fill(f, { owner: at.owner, path }, types, edges, open)
     out[f.name] = f.type === 'array' || values.length > 1 ? values : values[0]
   }
-  // An array type registered under a name, such as a shared rich-text type.
-  if (schema.type === 'array') return fill(schema, at, types, edges, open)
   return out
 }
 
 /** Keeps `_type` conditions, makes every other condition true. */
 function relax(node) {
   if (node.type === 'And' || node.type === 'Or') return { ...node, left: relax(node.left), right: relax(node.right) }
+  if (node.type === 'Not') return attributes(node).includes('_type') ? node : { type: 'Value', value: true }
   if (node.type === 'Group') return { ...node, base: relax(node.base) }
   const onType = node.type === 'OpCall' && [node.left, node.right].some((s) => s.type === 'AccessAttribute' && s.name === '_type')
   return onType ? node : { type: 'Value', value: true }
 }
 
 /** Rewrites a query so that every reference it could follow is followed. */
-function openUp(node, idUses) {
-  if (Array.isArray(node)) return node.map((n) => openUp(n, idUses))
+function openUp(node, filters) {
+  if (Array.isArray(node)) return node.map((n) => openUp(n, filters))
   if (!node || typeof node !== 'object') return node
-  const out = Object.fromEntries(Object.entries(node).map(([k, v]) => [k, openUp(v, idUses)]))
+  const out = Object.fromEntries(Object.entries(node).map(([k, v]) => [k, openUp(v, filters)]))
   if (out.type === 'Filter') {
-    collectIdUses(node.expr, idUses)
-    return { ...out, expr: relax(out.expr) }
+    const expr = relax(out.expr)
+    const names = new Set()
+    collectIdUses(node.expr, names)
+    if (names.size) filters.push({ names, tree: { type: 'Filter', base: { type: 'Everything' }, expr } })
+    return { ...out, expr }
   }
+  if (out.type === 'ObjectConditionalSplat') return { ...out, condition: relax(out.condition) }
   if (out.type === 'FuncCall' && out.name === 'coalesce') return { type: 'Array', elements: out.args.map((value) => ({ type: 'ArrayElement', value, isSplat: false })) }
   if (out.type === 'Select') {
     const values = [...out.alternatives.map((a) => a.value), ...(out.fallback ? [out.fallback] : [])]
@@ -164,9 +168,13 @@ export async function buildOntology() {
   const reached = new Set()
   const idMatched = new Set()
   for (const [name, source] of queries) {
-    const idUses = new Set()
+    const filters = []
     let tree
-    try { tree = openUp(parse(source, { params }), idUses) } catch (e) { throw new Error(`${name}: ${e.message}`) }
+    try { tree = openUp(parse(source, { params }), filters) } catch (e) { throw new Error(`${name}: ${e.message}`) }
+    for (const f of filters) {
+      const selected = await (await evaluate(f.tree, { dataset: [...docs.values()], params })).get()
+      for (const d of selected) for (const n of f.names) idMatched.add(`${d._type}.${n}`)
+    }
     // Once per type, with that type first so a `[0]` cannot hide the others. Each run also resolves a
     // reference that allows several types to a different one of them.
     for (const [run, [type, doc]] of [...docs].entries()) {
@@ -181,7 +189,7 @@ export async function buildOntology() {
       }
       await (await evaluate(tree, { dataset, params, dereference })).get()
       const own = await (await evaluate(tree, { dataset: [doc], params, dereference })).get()
-      if (hasContent(own)) { reached.add(type); for (const f of idUses) idMatched.add(`${type}.${f}`) }
+      if (hasContent(own)) reached.add(type)
     }
   }
 
@@ -202,10 +210,13 @@ export async function buildOntology() {
     },
     nodes: all
       .map((t) => ({ name: t.name, title: t.title ?? t.name, kind: t.type === 'document' ? 'document' : 'object', ...(t.type === 'document' ? { queried: reached.has(t.name) } : { usedBy: holders.get(t.name) ?? [] }) }))
-      .sort((a, b) => a.name.localeCompare(b.name)),
-    edges: [...edges].map(([id, e]) => ({ id, from: e.from, field: e.field, to: e.to, tier: tier(id, e) })).sort((a, b) => a.id.localeCompare(b.id)),
+      .sort(by('name')),
+    edges: [...edges].map(([id, e]) => ({ id, from: e.from, field: e.field, to: e.to, tier: tier(id, e) })).sort(by('id')),
   }
 }
+
+// Plain character order: localeCompare can differ between this machine and CI.
+const by = (key) => (a, b) => (a[key] < b[key] ? -1 : a[key] > b[key] ? 1 : 0)
 
 const hasContent = (v) => (Array.isArray(v) ? v.length > 0 : v && typeof v === 'object' ? ('_id' in v || '_type' in v || 'slug' in v ? true : Object.values(v).some(hasContent)) : false)
 
