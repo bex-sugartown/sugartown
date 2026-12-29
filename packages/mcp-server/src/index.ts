@@ -8,6 +8,7 @@ import { getChangelog, getChangelogInputSchema } from './tools/changelog.js'
 import { getComponent, getComponentInputSchema } from './tools/component.js'
 import { getEpic, getEpicInputSchema } from './tools/epic.js'
 import { getRule, getRuleInputSchema, validateField, validateFieldInputSchema } from './tools/governance.js'
+import { getOntology, getOntologyInputSchema } from './tools/ontology.js'
 import { getSchema, getSchemaInputSchema, listDocTypes } from './tools/schema.js'
 import { getTokens, getTokensInputSchema } from './tools/tokens.js'
 
@@ -154,6 +155,23 @@ server.registerTool(
   async ({ n }) => {
     try {
       return ok(getChangelog(n))
+    } catch (e) {
+      return err(e)
+    }
+  }
+)
+
+server.registerTool(
+  'sugartown_get_ontology',
+  {
+    title: 'Get ontology entry',
+    description: 'Looks up one name in the content ontology: a content type (with its references in both directions), a reference field such as "article.tags" (with its targets and coverage tier: does any query follow it), or a published glossary term (with its definition, read from Sanity). Returns "not found" for anything else. Pass "list" for every type and reference name.',
+    inputSchema: getOntologyInputSchema,
+    annotations: { ...READ_ONLY, openWorldHint: true },
+  },
+  async ({ name }) => {
+    try {
+      return ok(await getOntology(name))
     } catch (e) {
       return err(e)
     }
