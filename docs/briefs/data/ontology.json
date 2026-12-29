@@ -1365,15 +1365,6 @@
       "tier": "query-supported"
     },
     {
-      "id": "person.bio[].markDefs.glossaryTermRef.term",
-      "from": "person",
-      "field": "bio[].markDefs.glossaryTermRef.term",
-      "to": [
-        "glossaryTerm"
-      ],
-      "tier": "schema-only"
-    },
-    {
       "id": "person.bio[].markDefs.link.internalRef",
       "from": "person",
       "field": "bio[].markDefs.link.internalRef",

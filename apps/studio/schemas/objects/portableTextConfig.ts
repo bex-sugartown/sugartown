@@ -465,6 +465,24 @@ export const standardPortableText = [
 ]
 
 /**
+ * Uncited Config - standardPortableText without citation and glossary marks
+ * For rich text on a document that has no citations[] to number against (person.bio, #77).
+ */
+const UNCITED_OMITS = ['citationRef', 'glossaryTermRef']
+
+export const uncitedPortableText = standardPortableText.map((member) => {
+  if (member.type !== 'block' || !('marks' in member) || !member.marks) return member
+  const {marks} = member
+  return {
+    ...member,
+    marks: {
+      ...marks,
+      annotations: marks.annotations?.filter(({name}) => !name || !UNCITED_OMITS.includes(name)),
+    },
+  }
+})
+
+/**
  * Minimal Config - For simple text with NO formatting
  * - Normal text only
  * - NO marks, NO lists, NO images
