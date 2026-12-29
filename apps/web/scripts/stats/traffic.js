@@ -96,7 +96,8 @@ export async function collectTraffic({ previous, env = process.env, now = new Da
   const from = Math.max(to - WINDOW_HOURS * HOUR, previous?.fetchedAt ? Date.parse(previous.fetchedAt) : 0)
   if (history.some((day) => day.date === date) || (to - from) / HOUR < MIN_WINDOW_HOURS) {
     console.log('  [stats] traffic: too soon after the last count, nothing added')
-    return previous
+    // Lighthouse has loaded the site in this run too, so the next window starts after it.
+    return { ...previous, fetchedAt: now.toISOString() }
   }
 
   const items = await fetchUrlTotals({ siteId, token, from, to, fetchImpl })

@@ -49,12 +49,12 @@ test('never reaches back past the previous collection', async () => {
   assert.equal(from, Date.parse(fetchedAt))
 })
 
-test('a second run on the same day, or too soon after the last, changes nothing', async () => {
+test('a second run on the same day, or too soon after the last, adds no day and moves the next window past its own visits', async () => {
   const fetchImpl = async () => assert.fail('must not ask Netlify')
   const sameDay = { fetchedAt: '2026-12-28T13:00:00Z', history: [{ date: '2026-12-29', htmlBrowserRequests: 4, topPages: [] }] }
-  assert.equal(await collectTraffic({ previous: sameDay, env, now, fetchImpl }), sameDay)
+  assert.deepEqual(await collectTraffic({ previous: sameDay, env, now, fetchImpl }), { ...sameDay, fetchedAt: now.toISOString() })
   const early = { fetchedAt: new Date(START - 17 * 3600e3).toISOString(), history: [] }
-  assert.equal(await collectTraffic({ previous: early, env, now, fetchImpl }), early)
+  assert.deepEqual(await collectTraffic({ previous: early, env, now, fetchImpl }), { ...early, fetchedAt: now.toISOString() })
 })
 
 test('no visits is a zero; an error or an unexpected reply is not', async () => {
