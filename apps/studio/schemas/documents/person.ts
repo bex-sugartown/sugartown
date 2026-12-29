@@ -1,6 +1,6 @@
 import {defineType, defineField, defineArrayMember} from 'sanity'
 import {UserIcon} from '@sanity/icons'
-import {standardPortableText} from '../objects/portableTextConfig'
+import {uncitedPortableText} from '../objects/portableTextConfig'
 import {LINK_KIND_OPTIONS} from '../lib/iconOptions'
 
 /**
@@ -91,7 +91,7 @@ export default defineType({
       type: 'array',
       description: 'Short bio for author attribution and profile surfaces. Supports rich text.',
       group: 'profile',
-      of: standardPortableText,
+      of: uncitedPortableText,
     }),
     defineField({
       name: 'image',

@@ -290,120 +290,56 @@ export const metadataPortableText = [
   })
 ]
 
-/**
- * Standard Content Config - For main content areas
- * - All heading levels (H2-H4)
- * - All text marks (bold, italic, underline, code, link)
- * - Bullet and numbered lists
- * - Images with captions
- * - Code blocks
- */
-export const standardPortableText = [
-  defineArrayMember({
-    type: 'block',
-    styles: [
-      {title: 'Normal', value: 'normal'},
-      {title: 'Heading 2', value: 'h2'},
-      {title: 'Heading 3', value: 'h3'},
-      {title: 'Heading 4', value: 'h4'},
-      {title: 'Blockquote', value: 'blockquote'},
-      {title: 'Subtle', value: 'subtle'},
-      {title: 'Subtle Centered', value: 'subtleCentered'}
-    ],
-    lists: [
-      {title: 'Bullet', value: 'bullet'},
-      {title: 'Numbered', value: 'number'}
-    ],
-    marks: {
-      decorators: [
-        {title: 'Bold', value: 'strong'},
-        {title: 'Italic', value: 'em'},
-        {title: 'Underline', value: 'underline'},
-        {title: 'Code', value: 'code'}
-      ],
-      annotations: [
-        defineArrayMember({
-          name: 'link',
-          type: 'object',
-          title: 'Link',
-          icon: LinkIcon,
-          fields: [
-            defineField({
-              name: 'type',
-              title: 'Link Type',
-              type: 'string',
-              options: {
-                list: [
-                  {title: 'External URL', value: 'external'},
-                  {title: 'Internal Page', value: 'internal'},
-                ],
-                layout: 'radio',
-              },
-              initialValue: 'external',
-            }),
-            defineField({
-              name: 'href',
-              type: 'url',
-              title: 'URL',
-              validation: (Rule) =>
-                Rule.uri({
-                  scheme: ['http', 'https', 'mailto', 'tel'],
-                  allowRelative: true,
-                }),
-              hidden: ({parent}) => parent?.type === 'internal',
-            }),
-            defineField({
-              name: 'internalRef',
-              title: 'Internal Page',
-              type: 'reference',
-              to: INTERNAL_LINK_TARGETS,
-              hidden: ({parent}) => parent?.type !== 'internal',
-            }),
-            defineField({
-              name: 'openInNewTab',
-              type: 'boolean',
-              title: 'Open in new tab',
-              initialValue: true,
-              hidden: ({parent}) => parent?.type === 'internal',
-            }),
-          ]
+/** The link mark shared by the two configs below. */
+const standardLink = defineArrayMember({
+  name: 'link',
+  type: 'object',
+  title: 'Link',
+  icon: LinkIcon,
+  fields: [
+    defineField({
+      name: 'type',
+      title: 'Link Type',
+      type: 'string',
+      options: {
+        list: [
+          {title: 'External URL', value: 'external'},
+          {title: 'Internal Page', value: 'internal'},
+        ],
+        layout: 'radio',
+      },
+      initialValue: 'external',
+    }),
+    defineField({
+      name: 'href',
+      type: 'url',
+      title: 'URL',
+      validation: (Rule) =>
+        Rule.uri({
+          scheme: ['http', 'https', 'mailto', 'tel'],
+          allowRelative: true,
         }),
-        // Inline citation marker — renders as superscript [n] in the web frontend.
-        // Endnote definitions live in the document-level citations[] array.
-        defineArrayMember({
-          name: 'citationRef',
-          type: 'object',
-          title: 'Citation Reference',
-          fields: [
-            {
-              name: 'index',
-              type: 'number',
-              title: 'Citation Number',
-              description: 'The footnote number (e.g. 1 for [1])',
-              initialValue: 1,
-              validation: (Rule) => Rule.required().min(1)
-            }
-          ]
-        }),
-        // Inline glossary term reference — renders as dotted underline link with hover popover.
-        defineArrayMember({
-          name: 'glossaryTermRef',
-          type: 'object',
-          title: 'Glossary Term',
-          icon: BookIcon,
-          fields: [
-            defineField({
-              name: 'term',
-              type: 'reference',
-              to: [{type: 'glossaryTerm'}],
-              title: 'Term',
-              validation: (Rule) => Rule.required(),
-            }),
-          ],
-        }),
-      ]
-    }
-  }),
+      hidden: ({parent}) => parent?.type === 'internal',
+    }),
+    defineField({
+      name: 'internalRef',
+      title: 'Internal Page',
+      type: 'reference',
+      to: INTERNAL_LINK_TARGETS,
+      hidden: ({parent}) => parent?.type !== 'internal',
+    }),
+    defineField({
+      name: 'openInNewTab',
+      type: 'boolean',
+      title: 'Open in new tab',
+      initialValue: true,
+      hidden: ({parent}) => parent?.type === 'internal',
+    }),
+  ]
+})
+
+/** Everything but the text block in the two configs below. */
+const standardExtras = [
   // Rich Image block
   defineArrayMember({
     type: 'richImage',
@@ -462,6 +398,90 @@ export const standardPortableText = [
       prepare: () => ({title: '── Divider ──'}),
     },
   })
+]
+
+const standardBlock = defineArrayMember({
+  type: 'block',
+  styles: [
+    {title: 'Normal', value: 'normal'},
+    {title: 'Heading 2', value: 'h2'},
+    {title: 'Heading 3', value: 'h3'},
+    {title: 'Heading 4', value: 'h4'},
+    {title: 'Blockquote', value: 'blockquote'},
+    {title: 'Subtle', value: 'subtle'},
+    {title: 'Subtle Centered', value: 'subtleCentered'}
+  ],
+  lists: [
+    {title: 'Bullet', value: 'bullet'},
+    {title: 'Numbered', value: 'number'}
+  ],
+  marks: {
+    decorators: [
+      {title: 'Bold', value: 'strong'},
+      {title: 'Italic', value: 'em'},
+      {title: 'Underline', value: 'underline'},
+      {title: 'Code', value: 'code'}
+    ],
+    annotations: [
+      standardLink,
+      // Inline citation marker — renders as superscript [n] in the web frontend.
+      // Endnote definitions live in the document-level citations[] array.
+      defineArrayMember({
+        name: 'citationRef',
+        type: 'object',
+        title: 'Citation Reference',
+        fields: [
+          {
+            name: 'index',
+            type: 'number',
+            title: 'Citation Number',
+            description: 'The footnote number (e.g. 1 for [1])',
+            initialValue: 1,
+            validation: (Rule) => Rule.required().min(1)
+          }
+        ]
+      }),
+      // Inline glossary term reference — renders as dotted underline link with hover popover.
+      defineArrayMember({
+        name: 'glossaryTermRef',
+        type: 'object',
+        title: 'Glossary Term',
+        icon: BookIcon,
+        fields: [
+          defineField({
+            name: 'term',
+            type: 'reference',
+            to: [{type: 'glossaryTerm'}],
+            title: 'Term',
+            validation: (Rule) => Rule.required(),
+          }),
+        ],
+      }),
+    ]
+  }
+})
+
+/**
+ * Standard Content Config - For main content areas
+ * - All heading levels (H2-H4)
+ * - All text marks (bold, italic, underline, code, link)
+ * - Bullet and numbered lists
+ * - Images with captions
+ * - Code blocks
+ */
+export const standardPortableText = [standardBlock, ...standardExtras]
+
+/**
+ * Uncited Config - standardPortableText without citation and glossary marks
+ * For rich text on a document that has no citations[] to number against (person.bio, #77).
+ * Written as a list, not a .map(): the MCP schema lookup reads this source.
+ */
+export const uncitedPortableText = [
+  defineArrayMember({
+    ...standardBlock,
+    marks: {...standardBlock.marks, annotations: [standardLink]},
+  }),
+  ...standardExtras,
 ]
 
 /**
