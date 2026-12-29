@@ -32,6 +32,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 ### Other
 
 - #584: a commit is blocked when a page or component stylesheet holds a class nothing uses; the last two are removed, with nothing looking different. (`validate:dead-refs` checks 42 stylesheets; the 3 that build class names at run time are listed and skipped)
+- #291: a change to any writing or shipping prompt, or to the AI image rules, now gets a step-by-step walkthrough before it is committed. (the image steps were walked with a mock article: 3 gaps found)
 - #243: a series in Studio lists its parts read-only, with part number, type and draft state; the link is set on each part only, and the hand-filled list is gone. (series query output for all 5 series identical before and after)
 - #197: the content ontology (every type, every link between types, and whether the site follows it) is now a generated file, and CI fails when it is out of date. (53 types and 90 links; built in under a second)
 - #199: a session can look up a content type, a link between types or a glossary term by name, and gets "not found" for anything that does not exist. (`sugartown_get_ontology`; 9 tests)
