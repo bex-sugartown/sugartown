@@ -14,6 +14,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ### apps/web
 
+- #67: each project on `/projects` shows its ID, such as PROJ-005, in place of the item count. (all 7 checked in the browser, desktop and phone, light and dark)
 - #315: code sweep of the page files: about 500 fewer lines, one shared block for page endnotes, one place for library and GitHub links, and unused pages, queries and styles removed, with every page looking the same. (37 pages of the site compared before and after)
 - #397: `/people` opens the one published profile and becomes a list when a second person is published; People, Categories, Projects and Tools use the same ruled list as `/series`; a profile shows titles and skills in the facts box, site links as small tags, and case studies first. (112 smoke tests pass, two of them for `/people` with one and two people)
 - #396: `/series` lists every series, series pages show Library / Series, and a piece in a series names it above the title with a link. (all 4 series with parts listed; checked in the browser at 1280px and 375px)

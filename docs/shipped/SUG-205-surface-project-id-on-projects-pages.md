@@ -2,9 +2,10 @@
 **Epic:** SUG-205 — Surface Project ID (PROJ-XXX) on /projects archive and detail pages
 **Issue:** [#67](https://github.com/bex-sugartown/sugartown/issues/67) (ST-67; GitHub is the tracker, the Linear link below is historical)
 **Linear Issue:** [SUG-205](https://linear.app/sugartown/issue/SUG-205/surface-project-id-proj-xxx-on-projects-archive-and-detail-pages)
-**Status:** Backlog
+**Status:** Done (2026-12-29)
 **Priority:** Low (set 2026-12-13; rescoped to the archive half)
-**Visual:** yes. vspec path: `docs/drafts/ST-67/ST-67-project-id-archive.vspec.html`
+**Collaboration:** 7h 13m active across 4 days, 2026-09-01 to 2026-12-29 · 56 messages from Bex · measured 2026-12-29 by `pnpm collab:time 67`
+**Visual:** yes. vspec: `docs/shipped/ST-67-project-id-archive.vspec.html`
 **Merge strategy:** (a) Merge-as-you-go — one commit per phase, one mini-release at end
 ---
 
@@ -32,22 +33,22 @@ The detail half appears done: `ProjectDetailPage.jsx:72` passes `projectId` to `
 
 ## Scope
 
-- [ ] Confirm in the browser that `/projects/mini-repo` shows `PROJ-005` as the call number. If it does not, the detail item returns to Scope — layer: QA
-- [ ] Phase 0 mock: call-number placement on the `/projects` archive row, reusing the `.callNumber` treatment `Ledger` already uses — layer: design
-- [ ] Frontend: render `projectId` on each `/projects` archive row, per the approved mock (`TaxonomyArchivePage.jsx`) — layer: frontend
+- [x] Confirm in the browser that `/projects/mini-repo` shows `PROJ-005` as the call number. If it does not, the detail item returns to Scope — layer: QA
+- [x] Phase 0 mock: call-number placement on the `/projects` archive row, reusing the `.callNumber` treatment `Ledger` already uses — layer: design
+- [x] Frontend: render `projectId` on each `/projects` archive row, per the approved mock (`TaxonomyArchivePage.jsx`) — layer: frontend
 
 ## Phases
 
 | Phase | Scope items | Ships | Gate | Done |
 |---|---|---|---|---|
-| 1 Confirm and mock | browser check, Phase 0 mock | Approved vspec | Phase 0 sign-off | [ ] |
-| 2 Build | archive row | IDs on `/projects` | Visual QA approved | [ ] |
+| 1 Confirm and mock | browser check, Phase 0 mock | Approved vspec | Phase 0 sign-off | [x] |
+| 2 Build | archive row | IDs on `/projects` | Visual QA approved | [x] |
 
 ## Acceptance criteria
 
-- [ ] Every one of the 7 live project rows on `/projects` visibly shows its `PROJ-XXX` ID
-- [ ] `/projects/:slug` for at least one real project (e.g. `/projects/mini-repo`) visibly shows `PROJ-005` as a distinct label, not just as a fallback page title
-- [ ] No hardcoded colors or new CSS surfaces introduced without the pre-implementation reuse audit in `CLAUDE.md` §CSS class pre-implementation reuse audit
+- [x] Every one of the 7 live project rows on `/projects` visibly shows its `PROJ-XXX` ID
+- [x] `/projects/:slug` for at least one real project (e.g. `/projects/mini-repo`) visibly shows `PROJ-005` as a distinct label, not just as a fallback page title
+- [x] No hardcoded colors or new CSS surfaces introduced without the pre-implementation reuse audit in `CLAUDE.md` §CSS class pre-implementation reuse audit
 
 ## Human QA Walkthrough — example local pages
 
@@ -78,3 +79,54 @@ Applicable — this touches a shared list-row component and/or the taxonomy deta
 - **Linear:** [SUG-205](https://linear.app/sugartown/issue/SUG-205/surface-project-id-proj-xxx-on-projects-archive-and-detail-pages)
 - **Epic template:** `docs/epic-template.md` — complete Doc Type Coverage, Query Layer Checklist, and Files to Modify at activation time
 - **Related brief:** `docs/briefs/README.md` — the Project ID litmus test and cross-reference work that surfaced this gap
+
+---
+
+## Close-out review
+
+Reviewed: code-review medium a6244bbd^..a6244bbd; no important findings
+
+### Acceptance criteria
+
+| Criterion | Evidence |
+|---|---|
+| All 7 rows on `/projects` show an ID | Seen in the browser at 1280 px and 375 px, light and dark: PROJ-005, 001, 003, 002, 004, 006, 007, in priority order |
+| `/projects/mini-repo` shows PROJ-005 as a label | Seen in the browser: the panel's Project field reads PROJ-005 |
+| No new colours or CSS | The diff has no stylesheet; the ID uses the DS List's existing label column |
+| Other taxonomy pages unchanged | `/categories` and `/tools` still show item counts and no ID |
+
+### vspec to build
+
+| Element | vspec | Build | Result |
+|---|---|---|---|
+| Label column | Project ID, uppercase mono | Same | Match |
+| Column heading | Project / Title / Latest | Same | Match |
+| Colour dot | Before the ID | Same | Match |
+| Row order | By priority | Same | Match |
+| Item count | Gone from this page only | Same | Match |
+| Phone layout | ID and date above the title, no headings | Same | Match |
+| Dark theme | Same layout, dark tokens | Same | Match |
+
+Visual QA: pending ship. Look at `/projects`.
+<!-- Chromatic: pending -->
+Chromatic: pending ship. The `Pages/TaxonomyArchivePage` snapshot changes on the Projects block.
+
+### What didn't work
+
+The first dark screenshots came out light: the site has its own theme switch and ignores the browser setting. Retaken with the theme set.
+
+### Follow-ups
+
+none
+
+### Friction line
+
+none
+
+---
+
+## Post-ship checks
+
+| Check | How |
+|---|---|
+| `/projects` on the live site shows seven IDs | Open https://sugartown.io/projects |

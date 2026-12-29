@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" data-theme="light-pink-moon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ST-67 vspec: project IDs on /projects</title>
+<link rel="stylesheet" href="../../apps/web/src/design-system/styles/tokens.css">
+<link rel="stylesheet" href="../../apps/web/src/design-system/styles/theme.pink-moon.css">
+<link rel="stylesheet" href="../../packages/design-system/src/styles/rules.module.css">
+<link rel="stylesheet" href="../../packages/design-system/src/styles/type.module.css">
+<link rel="stylesheet" href="../../packages/design-system/src/components/List/List.module.css">
+<link rel="stylesheet" href="../conventions/doc-base.css">
+<style>
+:root{--doc-max-width:1000px;--doc-line-height:1.5;--doc-h1-gap:var(--st-space-1);--doc-p-gap:var(--st-space-2)}
+h2{font-size:var(--st-font-size-xl);margin:var(--st-space-8) 0 var(--st-space-2);padding-top:var(--st-space-5);border-top:1px solid var(--st-color-rule-accent)}
+.vspecNote{background:var(--st-color-bg-surface);border:1px solid var(--st-color-border-strong);padding:var(--st-space-3) var(--st-space-4);margin:var(--st-space-4) 0;font-size:var(--st-font-size-sm)}
+.vspecTag{display:inline-block;font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs);font-weight:var(--st-font-weight-bold);padding:var(--st-space-half) var(--st-space-2);border:1px solid var(--st-color-border-strong);color:var(--st-color-text-default);background:var(--st-color-bg-surface-strong);margin-bottom:var(--st-space-3)}
+.vspecTagAfter{border-color:var(--st-color-brand-primary);color:var(--st-color-text-brand)}
+.vspecFrame{border:1px solid var(--st-color-border-default);background:var(--st-color-bg-canvas);padding:var(--st-space-4);margin:var(--st-space-4) 0}
+.vspecNarrow{max-width:375px}
+.vspecCaption{font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs);color:var(--st-color-text-muted);margin-top:var(--st-space-2)}
+.vspecChecklist{list-style:none;padding:0;margin:var(--st-space-2) 0}
+/* Copied from apps/web/src/pages/TaxonomyArchivePage.module.css, which already ships. */
+.itemColorDot{flex-shrink:0;width:10px;height:10px;border-radius:var(--st-radius-full);display:inline-block}
+</style>
+</head>
+<body>
+<main>
+<button class="docThemeToggle" id="themeToggle" aria-pressed="false">Switch to dark view</button>
+<h1>ST-67 · Project IDs on /projects</h1>
+<p>Issue #67. Phase 0 visual spec. Class names are the production names, and the rows are drawn with the real List stylesheet.</p>
+<div class="vspecNote"><strong>Status:</strong> approved by Bex 2026-12-29, option A.</div>
+
+<h2>1. Interactive prototype</h2>
+<div id="prototype">
+<div class="vspecFrame"><span class="vspecTag vspecTagAfter">OPTION A · RECOMMENDED · ID replaces the item count</span><div class="listBlock" data-cell="opt-a"><div class="columnHeads monoLabel" aria-hidden="true"><span>Project</span><span>Title</span><span>Latest</span></div><ul class="list register"><li><a class="row rowLink dottedRule" href="#prototype"><span class="rowTag"><span class="itemColorDot" style="background-color:#2bd4aa" aria-hidden="true"></span><span class="rowTagText">PROJ-005</span></span><span class="rowTitle">Mini-repo</span><time class="rowDate">30 May 2026</time></a></li><li><a class="row rowLink dottedRule" href="#prototype"><span class="rowTag"><span class="itemColorDot" style="background-color:#d1ff1d" aria-hidden="true"></span><span class="rowTagText">PROJ-001</span></span><span class="rowTitle">Sugartown CMS</span><time class="rowDate">1 Dec 2026</time></a></li><li><a class="row rowLink dottedRule" href="#prototype"><span class="rowTag"><span class="itemColorDot" style="background-color:#ff247d" aria-hidden="true"></span><span class="rowTagText">PROJ-003</span></span><span class="rowTitle">Pink Moon Design System</span><time class="rowDate">1 Nov 2026</time></a></li><li><a class="row rowLink dottedRule" href="#prototype"><span class="rowTag"><span class="itemColorDot" style="background-color:#2bd4aa" aria-hidden="true"></span><span class="rowTagText">PROJ-002</span></span><span class="rowTitle">The Resume Factory</span><time class="rowDate">19 Nov 2026</time></a></li><li><a class="row rowLink dottedRule" href="#prototype"><span class="rowTag"><span class="itemColorDot" style="background-color:#7c3aed" aria-hidden="true"></span><span class="rowTagText">PROJ-004</span></span><span class="rowTitle">Knowledge Graph Viz</span><time class="rowDate">28 May 2026</time></a></li><li><a class="row rowLink dottedRule" href="#prototype"><span class="rowTag"><span class="itemColorDot" style="background-color:#0066cc" aria-hidden="true"></span><span class="rowTagText">PROJ-006</span></span><span class="rowTitle">Sugartown Shopify</span></a></li><li><a class="row rowLink dottedRule" href="#prototype"><span class="rowTag"><span class="itemColorDot" style="background-color:#6ce324" aria-hidden="true"></span><span class="rowTagText">PROJ-007</span></span><span class="rowTitle">POC: Contentful + Vercel</span><time class="rowDate">13 Jul 2026</time></a></li></ul></div></div>
+<div class="vspecFrame"><span class="vspecTag vspecTagAfter">OPTION B · ID and item count together</span><div class="listBlock" data-cell="opt-b"><div class="columnHeads monoLabel" aria-hidden="true"><span>Project · items</span><span>Title</span><span>Latest</span></div><ul class="list register"><li><a class="row rowLink dottedRule" href="#prototype"><span class="rowTag"><span class="itemColorDot" style="background-color:#2bd4aa" aria-hidden="true"></span><span class="rowTagText">PROJ-005 · 6</span></span><span class="rowTitle">Mini-repo</span><time class="rowDate">30 May 2026</time></a></li><li><a class="row rowLink dottedRule" href="#prototype"><span class="rowTag"><span class="itemColorDot" style="background-color:#d1ff1d" aria-hidden="true"></span><span class="rowTagText">PROJ-001 · 31</span></span><span class="rowTitle">Sugartown CMS</span><time class="rowDate">1 Dec 2026</time></a></li><li><a class="row rowLink dottedRule" href="#prototype"><span class="rowTag"><span class="itemColorDot" style="background-color:#ff247d" aria-hidden="true"></span><span class="rowTagText">PROJ-003 · 18</span></span><span class="rowTitle">Pink Moon Design System</span><time class="rowDate">1 Nov 2026</time></a></li><li><a class="row rowLink dottedRule" href="#prototype"><span class="rowTag"><span class="itemColorDot" style="background-color:#2bd4aa" aria-hidden="true"></span><span class="rowTagText">PROJ-002 · 9</span></span><span class="rowTitle">The Resume Factory</span><time class="rowDate">19 Nov 2026</time></a></li><li><a class="row rowLink dottedRule" href="#prototype"><span class="rowTag"><span class="itemColorDot" style="background-color:#7c3aed" aria-hidden="true"></span><span class="rowTagText">PROJ-004 · 9</span></span><span class="rowTitle">Knowledge Graph Viz</span><time class="rowDate">28 May 2026</time></a></li><li><a class="row rowLink dottedRule" href="#prototype"><span class="rowTag"><span class="itemColorDot" style="background-color:#0066cc" aria-hidden="true"></span><span class="rowTagText">PROJ-006</span></span><span class="rowTitle">Sugartown Shopify</span></a></li><li><a class="row rowLink dottedRule" href="#prototype"><span class="rowTag"><span class="itemColorDot" style="background-color:#6ce324" aria-hidden="true"></span><span class="rowTagText">PROJ-007 · 4</span></span><span class="rowTitle">POC: Contentful + Vercel</span><time class="rowDate">13 Jul 2026</time></a></li></ul></div></div>
+<div class="vspecFrame vspecNarrow"><span class="vspecTag vspecTagAfter">OPTION A at phone width</span><div class="listBlock" data-cell="opt-a-narrow"><div class="columnHeads monoLabel" aria-hidden="true"><span>Project</span><span>Title</span><span>Latest</span></div><ul class="list register"><li><a class="row rowLink dottedRule" href="#prototype"><span class="rowTag"><span class="itemColorDot" style="background-color:#2bd4aa" aria-hidden="true"></span><span class="rowTagText">PROJ-005</span></span><span class="rowTitle">Mini-repo</span><time class="rowDate">30 May 2026</time></a></li><li><a class="row rowLink dottedRule" href="#prototype"><span class="rowTag"><span class="itemColorDot" style="background-color:#d1ff1d" aria-hidden="true"></span><span class="rowTagText">PROJ-001</span></span><span class="rowTitle">Sugartown CMS</span><time class="rowDate">1 Dec 2026</time></a></li><li><a class="row rowLink dottedRule" href="#prototype"><span class="rowTag"><span class="itemColorDot" style="background-color:#ff247d" aria-hidden="true"></span><span class="rowTagText">PROJ-003</span></span><span class="rowTitle">Pink Moon Design System</span><time class="rowDate">1 Nov 2026</time></a></li><li><a class="row rowLink dottedRule" href="#prototype"><span class="rowTag"><span class="itemColorDot" style="background-color:#2bd4aa" aria-hidden="true"></span><span class="rowTagText">PROJ-002</span></span><span class="rowTitle">The Resume Factory</span><time class="rowDate">19 Nov 2026</time></a></li><li><a class="row rowLink dottedRule" href="#prototype"><span class="rowTag"><span class="itemColorDot" style="background-color:#7c3aed" aria-hidden="true"></span><span class="rowTagText">PROJ-004</span></span><span class="rowTitle">Knowledge Graph Viz</span><time class="rowDate">28 May 2026</time></a></li><li><a class="row rowLink dottedRule" href="#prototype"><span class="rowTag"><span class="itemColorDot" style="background-color:#0066cc" aria-hidden="true"></span><span class="rowTagText">PROJ-006</span></span><span class="rowTitle">Sugartown Shopify</span></a></li><li><a class="row rowLink dottedRule" href="#prototype"><span class="rowTag"><span class="itemColorDot" style="background-color:#6ce324" aria-hidden="true"></span><span class="rowTagText">PROJ-007</span></span><span class="rowTitle">POC: Contentful + Vercel</span><time class="rowDate">13 Jul 2026</time></a></li></ul></div></div>
+</div>
+<p>No interaction is added, so there is no script beyond the theme toggle.</p>
+
+<h2>2. Before and after</h2>
+<div class="vspecFrame"><span class="vspecTag">BEFORE</span><figure style="margin:0"><img src="ST-67-before-live-2026-12-29.png" alt="The live projects page on 29 December 2026: each project listed without its ID"><figcaption class="vspecCaption">Captured 2026-12-29 · https://sugartown.io/projects</figcaption></figure></div>
+<p>After: section 1.</p>
+
+<h2>3. Behaviour annotations</h2>
+<p>Not applicable: a list of links, not a navigation surface. Hover, pressed, focus and narrow-width behaviour are List's own and do not change.</p>
+
+<h2>4. Contrast, measured</h2>
+<table>
+<tr><th>Pair</th><th>Light ratio</th><th>Dark ratio</th><th>Verdict</th></tr>
+<tr><td>Project ID label, at rest</td><td>4.68</td><td>7.24</td><td>Pass</td></tr>
+<tr><td>Title, at rest</td><td>17.12</td><td>17.5</td><td>Pass</td></tr>
+<tr><td>Date, at rest</td><td>4.68</td><td>7.24</td><td>Pass</td></tr>
+<tr><td>Column name</td><td>4.68</td><td>7.24</td><td>Pass</td></tr>
+</table>
+<p><strong>Command:</strong> <code>pnpm --filter web validate:vspec-contrast</code> on the sidecar beside this file, 2026-12-29. Minimum 4.5:1. Hover and pressed colours are List's own and do not change.</p>
+
+<h2>5. Class naming table</h2>
+<p>No new class. The ID goes in List's existing label column (<code>.rowTag</code>).</p>
+
+<h2>6. Component choice audit</h2>
+<table>
+<tr><th>Candidate</th><th>Fit</th><th>Decision</th></tr>
+<tr><td>DS <code>List</code>, <code>tag</code> field</td><td>Already draws these rows. An ID is a short uppercase label, which is what the column is for.</td><td>Use as it is</td></tr>
+<tr><td>A new List prop for a second label</td><td>Would change a component drawn in 10 files for one page's needs.</td><td>Not needed</td></tr>
+<tr><td><code>Chip</code></td><td>Reads as a filter or status, and the ID is neither.</td><td>Not used</td></tr>
+</table>
+
+<h2>7. Token list</h2>
+<p>None added. Every value comes from the existing List styles.</p>
+
+<h2>8. Governance checks</h2>
+<table>
+<tr><th>Check</th><th>Applies</th><th>Evidence</th></tr>
+<tr><td>Phase 0 trigger</td><td>Yes</td><td>This file</td></tr>
+<tr><td>Nav annotations</td><td>No</td><td>Section 3</td></tr>
+<tr><td>CSS class reuse audit</td><td>No new class</td><td>Section 5</td></tr>
+<tr><td>Component choice audit</td><td>Yes</td><td>Section 6</td></tr>
+<tr><td>Content Write Gate</td><td>No</td><td>Nothing is written to Sanity; <code>projectId</code> is already in <code>allProjectsQuery</code></td></tr>
+<tr><td>Rule-file write gate</td><td>No</td><td>No rule file changes</td></tr>
+</table>
+
+<h2>9. Decisions answered</h2>
+<ol>
+<li><strong>Option A or option B:</strong> A (2026-12-29). In B the number after the dot is explained only by the column name, which is hidden on phones and from screen readers; the List contract forbids that. A drops the count from this page. The project page still lists its pieces.</li>
+<li><strong>Row order:</strong> stays by priority, as today, so the IDs are not in number order. Drawn that way.</li>
+<li><strong>Other pages:</strong> categories, tools and people keep the item count.</li>
+</ol>
+
+<h2>10. Change-specific sections</h2>
+<p>Not applicable</p>
+
+<h2>11. Phase 0 checklist</h2>
+<ul class="vspecChecklist">
+<li>[x] vspec reviewed</li>
+<li>[x] class table approved (no new class)</li>
+<li>[x] component choice audit approved</li>
+<li>[x] open decision answered: A</li>
+</ul>
+</main>
+<script src="../conventions/doc-theme-toggle.js"></script>
+</body>
+</html>
