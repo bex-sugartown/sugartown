@@ -3,7 +3,8 @@ import React from 'react'
  * Pages/TaxonomyArchivePage — taxonomy listing page template.
  *
  * Documents the layouts of TaxonomyArchivePage.jsx, one story per route:
- *   - /categories, /projects: List rows with a colour dot
+ *   - /categories: List rows with a colour dot
+ *   - /projects: the same, with the project's ID where the others show a count
  *   - /tools: List rows with no mark
  *   - /people: List rows with a photo; shown only when two or more people are published
  *   - /tags: A to Z filter over a three-column grid
@@ -11,7 +12,7 @@ import React from 'react'
 import { MemoryRouter } from 'react-router-dom'
 import { Breadcrumb, List, PageHeader } from '../design-system'
 import AlphaFilter from './AlphaFilter'
-import { taxonomyRows, TAXONOMY_COLUMNS } from '../lib/taxonomyRows'
+import { taxonomyRows, taxonomyColumns } from '../lib/taxonomyRows'
 import pageStyles from '../pages/pages.module.css'
 import styles from '../pages/TaxonomyArchivePage.module.css'
 
@@ -64,9 +65,9 @@ const mockPeople = [
 ]
 
 const mockProjects = [
-  { _id: 'sugartown-digital', slug: 'sugartown-digital', name: 'Sugartown Digital', colorHex: '#FF247D', count: 45, latest: '2026-12-01' },
-  { _id: 'media-rebuild', slug: 'media-rebuild', name: 'Media Rebuild', colorHex: '#D4A853', count: 12, latest: '2026-05-28' },
-  { _id: 'knowledge-graph', slug: 'knowledge-graph', name: 'Knowledge Graph', colorHex: '#4A90D9', count: 8, latest: '2026-05-30' },
+  { _id: 'sugartown-digital', projectId: 'PROJ-001', slug: 'sugartown-digital', name: 'Sugartown Digital', colorHex: '#FF247D', count: 45, latest: '2026-12-01' },
+  { _id: 'media-rebuild', projectId: 'PROJ-004', slug: 'media-rebuild', name: 'Media Rebuild', colorHex: '#D4A853', count: 12, latest: '2026-05-28' },
+  { _id: 'knowledge-graph', projectId: 'PROJ-003', slug: 'knowledge-graph', name: 'Knowledge Graph', colorHex: '#4A90D9', count: 8, latest: '2026-05-30' },
 ]
 
 // ─── Shared shells — mirror TaxonomyArchivePage.jsx ───────────────────────────
@@ -89,7 +90,7 @@ function TaxonomyShell({ title, lede, count, children }) {
 
 /** @param {{ docType: string, items: any[] }} props */
 function Rows({ docType, items }) {
-  return <List items={taxonomyRows(docType, items)} columnHeads={TAXONOMY_COLUMNS} />
+  return <List items={taxonomyRows(docType, items)} columnHeads={taxonomyColumns(docType)} />
 }
 
 // ─── Categories — /categories ─────────────────────────────────────────────────

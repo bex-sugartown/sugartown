@@ -23,11 +23,18 @@ function leadingFor(docType, doc) {
   return <span className={styles.itemColorDot} style={{ backgroundColor: doc.colorHex }} aria-hidden="true" />
 }
 
-/** One row per item: how many pieces are filed on it, its name, and the date of the newest piece. */
+/** The label column: a project's ID (#67), or how many pieces are filed on anything else. */
+function tagFor(docType, doc) {
+  if (docType === 'project') return doc.projectId ?? undefined
+  if (!(doc.count > 0)) return undefined
+  return `${doc.count} ${doc.count === 1 ? 'item' : 'items'}`
+}
+
+/** One row per item: its label, its name, and the date of the newest piece filed on it. */
 export function taxonomyRows(docType, docs) {
   return docs.map((doc) => ({
     key: doc._id,
-    tag: doc.count > 0 ? `${doc.count} ${doc.count === 1 ? 'item' : 'items'}` : undefined,
+    tag: tagFor(docType, doc),
     leading: leadingFor(docType, doc),
     title: doc.name,
     date: formatDate(doc.latest) ?? undefined,
@@ -35,4 +42,7 @@ export function taxonomyRows(docType, docs) {
   }))
 }
 
-export const TAXONOMY_COLUMNS = { tag: 'Items', title: 'Title', date: 'Latest' }
+/** Column heads for the rows above. */
+export function taxonomyColumns(docType) {
+  return { tag: docType === 'project' ? 'Project' : 'Items', title: 'Title', date: 'Latest' }
+}
