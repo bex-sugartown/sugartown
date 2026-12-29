@@ -2,8 +2,9 @@
 
 Local stdio MCP server exposing Sugartown's governance docs, schema, tokens, and boundary
 rules as callable tools. Read-only against the repo — makes zero writes to Sanity, zero git
-operations, and imports nothing from `apps/*` or `packages/design-system`. Its one network
-read is the GitHub project board, through `gh`, for `sugartown_get_epic` with no id.
+operations, and imports nothing from `apps/*` or `packages/design-system`. It has two network
+reads: the GitHub project board, through `gh`, for `sugartown_get_epic` with no id; and published
+glossary terms, from Sanity's public API with no credentials, for `sugartown_get_ontology`.
 
 Full product spec: `docs/briefs/sugartown-mcp-prd.md`. Implementation epic: `docs/shipped/SUG-225-sugartown-mcp-server-v1.md` (v1); v2: #330.
 
@@ -35,6 +36,7 @@ component lists (#330).
 | `sugartown_validate_field` | `fieldName, schema?` | `deprecated` fields in the Studio schemas | `{ valid, reason?, deprecatedOn? }` |
 | `sugartown_get_epic` | `id?` | `docs/backlog/`; with no id, the GitHub project board via `gh` | The epic doc; with no id, the In Progress issues and their docs, or a labelled fallback when `gh` cannot read the board |
 | `sugartown_get_changelog` | `n?` (default 5) | `CHANGELOG.md` | Array of `{ version, date?, summary, body }` |
+| `sugartown_get_ontology` | `name` (or `"list"`) | `docs/briefs/data/ontology.json`; published glossary terms in Sanity | The content type with its references, the reference field with its coverage tier, or the glossary term with its definition; otherwise `not found` + suggestions |
 
 `sugartown_get_gate_status` is deferred — see the PRD's Out of Scope section.
 
@@ -54,6 +56,7 @@ type the full names directly.
 | validatefield   | sugartown_validate_field        |
 | getepic         | sugartown_get_epic              |
 | getchangelog    | sugartown_get_changelog         |
+| getontology     | sugartown_get_ontology          |
 
 Aliases are defined in CLAUDE.md — that is the single source of truth.
 Do not define aliases anywhere else.
@@ -71,7 +74,8 @@ src/
 │   ├── boundary.ts    # sugartown_check_boundary
 │   ├── governance.ts  # sugartown_get_rule, sugartown_validate_field
 │   ├── epic.ts         # sugartown_get_epic
-│   └── changelog.ts    # sugartown_get_changelog
+│   ├── changelog.ts    # sugartown_get_changelog
+│   └── ontology.ts     # sugartown_get_ontology
 └── lib/
     ├── repo-root.ts    # __dirname-relative monorepo root resolution
     └── file-reader.ts  # shared file I/O
