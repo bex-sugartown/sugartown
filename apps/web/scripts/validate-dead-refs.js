@@ -166,7 +166,7 @@ function checkDeadProps(file, src, findings) {
 
 /** Class names a stylesheet defines, without quoted strings and `:global(...)` names. */
 function localClasses(css) {
-  return definedClasses(css.replace(/(['"]).*?\1/g, '').replace(/:global\([^()]*(?:\([^()]*\)[^()]*)*\)/g, ''))
+  return definedClasses(css.replace(/(['"]).*?\1/g, '').replace(/url\([^)]*\)/g, '').replace(/:global\([^()]*(?:\([^()]*\)[^()]*)*\)/g, ''))
 }
 
 /** Names taken by `composes:`, keyed by the stylesheet that defines them. */
@@ -186,7 +186,7 @@ function collectComposed(sheets) {
 function readUsage(src, local) {
   const names = new Set()
   let opaque = false
-  for (const m of src.matchAll(new RegExp(`(?<![\\w.$])${local}\\b(?!\\s*:)`, 'g'))) {
+  for (const m of src.matchAll(new RegExp(`(?<![\\w.$])${local}\\b`, 'g'))) {
     const rest = src.slice(m.index + local.length)
     const named = rest.match(/^\s*\??\.\s*([A-Za-z_$][\w$]*)/) || rest.match(/^\s*(?:\?\.)?\[\s*(['"])([\w-]+)\1\s*\]/)
     if (named) names.add(named[2] ?? named[1])
