@@ -465,7 +465,7 @@ The agent — or any subagent it spawns — never edits a rule-defining file (`.
 ### Rule-file followability walkthrough
 
 **Scope is the gate's scope above (which includes `.claude/rules/**`), plus `docs/workflows/**`,
-`docs/ship-prompt.md`, and `docs/switch-prompt.md`.** Wider on purpose: the gate governs *authority to edit*, this governs
+every prompt file at `docs/*-prompt.md`, and `docs/ai/ai-generated-images.md`.** Wider on purpose: the gate governs *authority to edit*, this governs
 *whether the result can be followed*, and these prompts are followed by later sessions exactly as
 this file is. Two of the first three runs found defects in prompt files. **Updated 2026-08-19:**
 `docs/mini-release-prompt.md` retired; `docs/ship-prompt.md` is its functional successor and
