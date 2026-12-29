@@ -40,7 +40,7 @@
  *   1 — at least one gate stayed green against a known-bad input, or a probe errored
  */
 
-import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'fs'
+import { readFileSync, readdirSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'fs'
 import { resolve, dirname } from 'path'
 import { fileURLToPath, pathToFileURL } from 'url'
 import { spawnSync } from 'child_process'
@@ -779,6 +779,25 @@ function schemaParityProbes() {
   ]
 }
 
+// ─── vqa:flow fixture (#387) ─────────────────────────────────────────────────
+// A page ten viewports tall, opened from disk, so the probes need no server.
+
+const FLOW_PROBE_DIR = 'scripts/.liveness-flow'
+const FLOW_PROBE_OUT = resolve(ROOT, FLOW_PROBE_DIR, 'out')
+const FLOW_PROBE = { cmd: 'node', args: ['scripts/vqa-screenshots.mjs', '--flow', `${FLOW_PROBE_DIR}/flow.json`, '--out', FLOW_PROBE_OUT] }
+
+const resetFlowProbeOutput = () => rmSync(FLOW_PROBE_OUT, { recursive: true, force: true })
+
+function writeFlowProbe(flow) {
+  const page = tempFile(
+    `${FLOW_PROBE_DIR}/page.html`,
+    `<!doctype html><script>document.documentElement.dataset.theme = localStorage.getItem('st-theme')</script>
+<body style="margin:0"><a href="#next">Next</a><div style="height:8980px"></div>`
+  )
+  tempFile(`${FLOW_PROBE_DIR}/flow.json`, JSON.stringify({ start: pathToFileURL(page).href, steps: [], ...flow }))
+  cleanups.push(resetFlowProbeOutput)
+}
+
 const PROBES = [
   {
     gate: 'validate:tokens',
@@ -1132,6 +1151,36 @@ const PROBES = [
             (src) => src.replace('export const Default', 'export const Defaulted')
           ),
       }),
+  },
+
+  {
+    gate: 'vqa:flow (missing step)',
+    why: 'a flow step that matches nothing must stop the run and be named (#387)',
+    run: () => {
+      const step = 'No such link'
+      writeFlowProbe({ steps: [{ text: 'Next' }] })
+      const probe = gateProbe({
+        ...FLOW_PROBE,
+        success: 'stopped at the missing step and named it',
+        breakIt: () => {
+          resetFlowProbeOutput()
+          writeFlowProbe({ steps: [{ text: step }] })
+        },
+      })
+      return probe.live && !probe.out.includes(step) ? { ...probe, live: false, detail: `did not name the step: ${probe.out.slice(-300)}` } : probe
+    },
+  },
+
+  {
+    gate: 'vqa:flow (capture cap)',
+    why: 'a flow over maxCaptures must stop at the cap and say TRUNCATED (#387)',
+    run: () => {
+      writeFlowProbe({ maxCaptures: 3, scrollSlices: 10 })
+      const res = run(FLOW_PROBE.cmd, FLOW_PROBE.args)
+      const pngs = existsSync(FLOW_PROBE_OUT) ? readdirSync(FLOW_PROBE_OUT).filter((f) => f.endsWith('.png')).length : 0
+      const live = res.code === 0 && pngs === 3 && res.out.includes('TRUNCATED at 3')
+      return { live, detail: live ? 'wrote exactly 3 captures and said TRUNCATED' : `${pngs} captures, exit ${res.code}: ${res.out.trim().slice(-300)}` }
+    },
   },
 
   {

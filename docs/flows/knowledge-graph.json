@@ -1,0 +1,13 @@
+{
+  "start": "http://localhost:5173/library",
+  "label": "library",
+  "scrollSlices": 3,
+  "maxCaptures": 20,
+  "steps": [
+    { "role": "link", "name": "View in knowledge graph", "label": "graph", "waitFor": "main svg, main canvas" },
+    { "role": "button", "name": "Nodes", "label": "filter-nodes" },
+    { "role": "button", "name": "All", "label": "filter-all" },
+    { "selector": "main canvas", "label": "click-graph-centre" },
+    { "role": "button", "name": "Fullscreen", "label": "fullscreen" }
+  ]
+}
