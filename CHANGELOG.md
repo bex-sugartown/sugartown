@@ -51,6 +51,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - #302: Studio and `validate:content` now flag an AI image whose stamped copies no longer match its picture, tool or version. (62 live images checked by checksum: 1 out of date, `composable-platform-framework`)
 - #359: a release with a breaking change is drafted as a major version, with what broke and how to move, and Bex confirms the number; the design system has its own version. The 2026-02-01 tag is now `baseline-2026-02-01`. (the check found all six planted breaks in a test commit)
 - #233: the rule for heading and label styles gives the import path used inside the design system, and says which heading size token the check allows. (docs-only)
+- #59: one page says which sites Sugartown runs, where each is hosted, which CMS owns which content and why there are two. (`docs/architecture/platform-topology.md`)
 - #132: the monthly evidence digest shows Claude Code tokens for the month so far and the month before, and the word count of `CLAUDE.md`. (December total matches a separate count of the same transcripts; an empty folder reads "unavailable")
 - #188: from the next release, each issue number in a release note on the site links to its GitHub issue. (same link format as the Changelog link on the live v0.45.0 note)
 

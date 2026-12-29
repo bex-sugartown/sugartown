@@ -44,7 +44,7 @@ After Stage 2, a Shopify native theme is styled by Sugartown tokens generated fr
 - [ ] **S3 Native theme.** A Dawn-based theme using the S2 output, with hero and carousel as Liquid sections styled by tokens. — layer: Shopify theme
 - [ ] **S4 Storefront features** (from SUG-72). Collections, filtering and search: decide per item whether the Stage 2 theme's built-ins cover it or it waits for Stage 3. Record the decision here. — layer: theme/storefront
 - [ ] **S5 Editorial seam** (from SUG-72). Decide how editorial content appears next to products: Contentful in `apps/shop` (Stage 3) is the PRD default. — layer: architecture
-- [ ] **S6 Rename.** `apps/contentful-poc` to `apps/shop`: `package.json` name, Turbo config, every `--filter` reference. — layer: monorepo
+- [ ] **S6 Rename.** `apps/contentful-poc` to `apps/shop`: `package.json` name, Turbo config, every `--filter` reference, and `packages/eslint-config/boundary-rules.js`, which exempts the app as "slated to leave this repo". Give `apps/shop` a lint rule against Sanity imports there. — layer: monorepo
 - [ ] **S7 Data client.** `@shopify/storefront-api-client` with `getProducts()` and `getProductByHandle()`. — layer: data
 - [ ] **S8 Product routes.** `/products` and `/products/[handle]` with DS `Grid` and `Card`. — layer: Next.js
 - [ ] **S9 Cart.** `cartCreate` and `cartLinesAdd` in a client `CartProvider`; Checkout redirects to Shopify. — layer: client state

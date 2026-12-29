@@ -8,6 +8,8 @@ Documents the top-level structure, tooling, and enforced boundaries of the Sugar
 
 The Sugartown monorepo was assembled in January 2026 by merging two legacy repos (`sugartown-frontend`, `sugartown-sanity`) via git subtree into a single pnpm workspace with Turborepo orchestration. The monorepo baseline is tagged `baseline-2026-02-01` (commit `9822e37bb`).
 
+Which sites exist, where they are hosted and which CMS owns which content is in `docs/architecture/platform-topology.md`.
+
 ## Details
 
 ### Workspace Structure
@@ -17,10 +19,13 @@ sugartown/
 ├── apps/
 │   ├── web/           # React 19 + Vite 7 frontend (SPA)
 │   ├── studio/        # Sanity Studio v5 (CMS)
-│   └── storybook/     # Component documentation (not yet active)
+│   ├── storybook/     # Component documentation (pinkmoon.sugartown.io)
+│   └── contentful-poc/ # Next.js + Contentful site (poc.sugartown.io)
 ├── packages/
 │   ├── design-system/ # Shared design tokens and components
 │   ├── eslint-config/ # Shared ESLint rules with boundary enforcement
+│   ├── mcp-server/    # Local MCP server: rules, schema and tokens as tools
+│   ├── storybook-docs/ # Shared Storybook doc helpers
 │   └── tsconfig/      # Shared TypeScript configurations
 ├── docs/              # Internal documentation (this directory)
 ├── turbo.json         # Turborepo pipeline configuration
@@ -102,3 +107,4 @@ pnpm format           # Format all files with Prettier
 | 2026-02-20 | Moved to `docs/architecture/` during doc consolidation |
 | 2026-07-27 | Added "External Build Commands Must Route Through Turbo" — both Netlify sites (`apps/web`, Storybook) broke independently because their build commands bypassed Turbo's `dependsOn` dependency ordering |
 | 2026-07-27 | Added "Shell Scripts in CI Must Be Tested Under `dash`" — `chromatic.sh` sourced a gitignored `.env` via the POSIX dot special-builtin, killing the script before its first line on every CI run for five weeks (SUG-255) |
+| 2026-12-29 | Workspace tree brought up to date (Storybook is live; `contentful-poc`, `mcp-server` and `storybook-docs` added); points to `platform-topology.md` (SUG-182) |
