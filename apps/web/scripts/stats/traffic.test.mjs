@@ -53,7 +53,7 @@ test('a second run on the same day, or too soon after the last, changes nothing'
   const fetchImpl = async () => assert.fail('must not ask Netlify')
   const sameDay = { fetchedAt: '2026-12-28T13:00:00Z', history: [{ date: '2026-12-29', htmlBrowserRequests: 4, topPages: [] }] }
   assert.equal(await collectTraffic({ previous: sameDay, env, now, fetchImpl }), sameDay)
-  const early = { fetchedAt: new Date(START - 5 * 3600e3).toISOString(), history: [] }
+  const early = { fetchedAt: new Date(START - 17 * 3600e3).toISOString(), history: [] }
   assert.equal(await collectTraffic({ previous: early, env, now, fetchImpl }), early)
 })
 

@@ -20,7 +20,7 @@
 const HOUR = 3600e3
 const WINDOW_HOURS = 22
 /** A shorter window would read as a drop, so that day is left out. */
-const MIN_WINDOW_HOURS = 12
+const MIN_WINDOW_HOURS = 18
 /** Git history keeps older days; the site downloads stats.json, so it stays small. */
 const HISTORY_DAYS = 90
 const TOP_PAGES = 5
