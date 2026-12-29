@@ -1179,6 +1179,22 @@ const PROBES = [
   },
 
   {
+    gate: 'validate:dead-refs (unused class)',
+    why: 'a class in a page stylesheet that no page uses must be caught (#584)',
+    run: () =>
+      gateProbe({
+        cmd: 'pnpm',
+        args: ['--filter', 'web', 'validate:dead-refs'],
+        success: 'caught the unused class',
+        breakIt: () =>
+          mutateFile(
+            'apps/web/src/pages/SitemapPage.module.css',
+            (src) => `${src}\n.livenessProbe {\n  display: block;\n}\n`
+          ),
+      }),
+  },
+
+  {
     gate: 'validate:css-names',
     why: 'a content-type-scoped class name in pages/ must be blocked',
     run: () =>

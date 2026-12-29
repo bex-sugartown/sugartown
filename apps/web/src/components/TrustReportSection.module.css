@@ -73,15 +73,3 @@
   flex-direction: column;
   gap: var(--st-space-4);
 }
-
-/* ── Detail context layout reset ────────────────────── */
-/* The .detailContext parent uses gap for spacing — zero
-   external margin on this component's root. */
-:global(.detailContext) .reportWrap {
-  margin-block: 0;
-}
-:global(.detailContext) .multiReportBlock {
-  margin-block: 0;
-}
-
-
