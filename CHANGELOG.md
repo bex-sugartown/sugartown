@@ -32,6 +32,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ### Other
 
+- #607: every new issue is marked Content or System, and `/st-p0` builds one queue at a time. (the edited commands were run against the live board)
 - #278: page visits are counted once a day without cookies, and an issue opens by itself when visits drop sharply or the count stops. (the stored Netlify token read real totals from GitHub on 2026-12-29; 6 tests, 2 liveness probes)
 - #584: a commit is blocked when a page or component stylesheet holds a class nothing uses; the last two are removed, with nothing looking different. (`validate:dead-refs` checks 42 stylesheets; the 3 that build class names at run time are listed and skipped)
 - #291: a change to any writing or shipping prompt, or to the AI image rules, now gets a step-by-step walkthrough before it is committed. (the image steps were walked with a mock article: 3 gaps found)

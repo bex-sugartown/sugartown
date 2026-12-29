@@ -119,10 +119,13 @@ gh project item-edit --project-id PVT_kwHODqg2Fc4BP7M2 \
 > re-read them with `gh project field-list 1 --owner bex-sugartown --format json` and update
 > this table rather than working around it.
 
+Then set `Track`, `Content` or `System`, with the command in `CLAUDE.md` §Issue status = workflow
+stage.
+
 The `Issue added to project` workflow sets `Status: Backlog` automatically — verified
 2026-08-16 on issues #95–98, which arrived on the board as `Backlog` with no manual step.
 
-Report to the human: "GitHub #{n} created → ST-{n}, status Backlog, priority {P}, labels {labels}."
+Report to the human: "GitHub #{n} created → ST-{n}, status Backlog, priority {P}, track {T}, labels {labels}."
 
 The **GitHub number** is the canonical ID for the file and commit.
 
