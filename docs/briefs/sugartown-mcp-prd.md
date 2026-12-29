@@ -89,7 +89,8 @@ sugartown/
             │   ├── boundary.ts   # sugartown_check_boundary
             │   ├── governance.ts # sugartown_get_rule, sugartown_validate_field
             │   ├── epic.ts       # sugartown_get_epic
-            │   └── changelog.ts  # sugartown_get_changelog
+            │   ├── changelog.ts  # sugartown_get_changelog
+            │   └── ontology.ts   # sugartown_get_ontology (added by #199)
             └── lib/
                 ├── repo-root.ts  # Resolves monorepo root path
                 └── file-reader.ts # Shared file I/O utilities
@@ -100,6 +101,8 @@ sugartown/
 `packages/mcp-server` is read-only against the repo. It imports nothing from `apps/*`. It imports no Sanity client libraries — it reads schema files as TypeScript AST or raw text, not via the Sanity API. This keeps it CMS-agnostic and avoids credential dependencies.
 
 The one exception: if Sanity schema files use TypeScript `defineType` and `defineField`, the reader must handle TypeScript parsing. A static file parser (ts-morph or a simple regex-over-AST approach) is sufficient for v1. No Sanity client, no `@sanity/client` dependency.
+
+**Added by #199:** `sugartown_get_ontology` reads glossary definitions from Sanity's public API with a plain HTTP request: published documents only, no credentials, no client library. Definitions are not copied into the repo, because a copy would be out of date after every glossary edit.
 
 ### Tool inventory (v1)
 
@@ -113,6 +116,7 @@ The one exception: if Sanity schema files use TypeScript `defineType` and `defin
 | `sugartown_validate_field` | `fieldName: string, schema?: string` | `{ valid: boolean, reason?: string, alternative?: string }` | Yes |
 | `sugartown_get_epic` | `id?: string` | Epic markdown content as string | Yes |
 | `sugartown_get_changelog` | `n?: number` (default 5) | Array of release entries | Yes |
+| `sugartown_get_ontology` (#199) | `name: string` | Content type, reference field with coverage tier, or glossary definition; `not found` otherwise | Yes |
 | `sugartown_get_gate_status` | none | `{ gate: number, name: string, blocking?: string[] }` | Yes |
 
 ### Governance rules as data
@@ -149,6 +153,7 @@ When Bex uses a shorthand, map it to the full tool name:
   validatefield  → sugartown_validate_field
   getepic        → sugartown_get_epic
   getchangelog   → sugartown_get_changelog
+  getontology    → sugartown_get_ontology
   getgates       → sugartown_get_gate_status
 ```
 
@@ -172,6 +177,7 @@ type the full names directly.
 | validatefield   | sugartown_validate_field        |
 | getepic         | sugartown_get_epic              |
 | getchangelog    | sugartown_get_changelog         |
+| getontology     | sugartown_get_ontology          |
 | getgates        | sugartown_get_gate_status       |
 
 Aliases are defined in CLAUDE.md — that is the single source of truth.
