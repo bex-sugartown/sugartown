@@ -60,6 +60,7 @@ path below exists; re-check with `ls` before adding one.
 | `pnpm docs:skills-index --check` | `scripts/build-skills-index.js` | a stale skills index |
 | `pnpm audit:ceiling` | `scripts/check-audit-ceiling.js` | high or critical advisories in apps/web production dependencies above the ceiling in `audit-allowlist.json`; lapsed allowlist entries |
 | `pnpm perf:audits` | `scripts/perf-audits.js` | Lighthouse audits that newly fail, or fail 3 or more daily runs with no open issue; lists them as drafted issues, never files one or fails a run. `--accept <id> --reason "…"` records a known failure (#326) |
+| `pnpm check:traffic` | `scripts/check-traffic.js` | daily page visits below 40% of their 14-day median, or no count for 3 days; opens a `traffic-alert` issue from the daily stats run and never fails it (#278) |
 | `pnpm check:bundle` | `scripts/check-bundle-budget.js` | a gzipped apps/web entry chunk above `bundle-budget.json` (run after `pnpm build`) |
 | `pnpm knip:check` | `scripts/check-knip.js` | unused files, exports and dependencies (`knip.json`); advisory until 2027-01-04, then findings not in `knip-baseline.json` |
 

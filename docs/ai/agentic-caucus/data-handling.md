@@ -30,7 +30,7 @@ Three collection points exist:
 |---|---|---|---|
 | Contact form | The information you enter (your name, email address, and message) plus a reCAPTCHA token | Netlify Forms (`Form.jsx` posts `form-name` + fields + `g-recaptcha-response` to `/`) | Netlify (form storage), Google (reCAPTCHA verification) |
 | Analytics | Standard Google Analytics page-view and event data, plus GA cookies: in the EU, EEA, UK and Switzerland only after the visitor accepts; elsewhere by default, until the visitor rejects | `gtag.js` loaded by `apps/web/src/lib/consent.js` when the choice in force is granted (`G-00MF2Q9YJW`) | Google Analytics |
-| Hosting logs | Standard server request logs (IP, user agent, timestamp) | Netlify edge | Netlify |
+| Hosting logs | Standard server request logs (IP, user agent, timestamp). The site keeps one daily total of page visits and the five most-visited paths counted from them; no IP address, user agent or single request is kept | Netlify edge; the daily totals are written to `stats.json` in the public repository by `apps/web/scripts/collect-stats.js` | Netlify; GitHub (daily totals only) |
 
 **Analytics behaviour (verified, not assumed):** where opt-in applies (EU, EEA, UK,
 Switzerland), GA runs only after consent (SUG-202, 2026-09-19).

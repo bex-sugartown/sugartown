@@ -7,7 +7,7 @@
  *
  * Local collectors (no network): changelog, ds, storybook, repo
  * Network collectors (Phase 1b): perf, crux, security, github, sanity, siteGraph,
- *   githubRoadmap, codeHealth (ST-316: git-based, but needs the last-good fallback)
+ *   githubRoadmap, traffic, codeHealth (ST-316: git-based, but needs the last-good fallback)
  *
  * Failure modes:
  *   - Local collector failure → throws (fails the build)
@@ -79,6 +79,7 @@ export async function run(outputPath = OUTPUT_PATH, lastGoodPath = LAST_GOOD_PAT
   const envGuards = {
     githubRoadmap: 'GH_PROJECTS_TOKEN',
     fieldVitals:   'NETLIFY_AUTH_TOKEN',
+    traffic:       'STATS_STARTED_AT',  // set by stats.yml only: a build must not add a day
     github:        'GITHUB_TOKEN',
   }
 
@@ -87,6 +88,8 @@ export async function run(outputPath = OUTPUT_PATH, lastGoodPath = LAST_GOOD_PAT
     crux:          () => tryNetworkCollector('crux',          () => import('./stats/crux.js').then(m => m.collectCrux)),
     // ST-310: real-user Web Vitals from the site's own beacon (Netlify Blobs).
     fieldVitals:   () => tryNetworkCollector('fieldVitals',   () => import('./stats/field-vitals.js').then(m => m.collectFieldVitals)),
+    // #278: daily visit count from Netlify's request totals.
+    traffic:       () => tryNetworkCollector('traffic',       () => import('./stats/traffic.js').then(m => () => m.collectTraffic({ previous: lastGood.traffic ?? existing.traffic }))),
     security:      () => tryNetworkCollector('security',      () => import('./stats/security.js').then(m => m.collectSecurity)),
     github:        () => tryNetworkCollector('github',        () => import('./stats/github.js').then(m => m.collectGithub)),
     sanity:        () => tryNetworkCollector('sanity',        () => import('./stats/sanity.js').then(m => m.collectSanity)),

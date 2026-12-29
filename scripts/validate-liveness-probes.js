@@ -51,6 +51,8 @@ import { summariseReview } from '../apps/web/scripts/stats/code-health.js'
 import { judgeCeiling } from './check-audit-ceiling.js'
 import { judgeBundle } from './check-bundle-budget.js'
 import { runKnip, flattenKnip } from './check-knip.js'
+import { judgeTraffic } from './check-traffic.js'
+import { summariseDay } from '../apps/web/scripts/stats/traffic.js'
 import { draftsFrom, updateFailing } from '../apps/web/scripts/stats/perf-audits.js'
 import { staleStamp } from '../apps/studio/functions/stamp-ai-image/stamp-record.js'
 
@@ -1439,6 +1441,33 @@ const PROBES = [
         success: 'drafted the failing heading-order audit',
       })
     },
+  },
+  {
+    gate: 'check:traffic',
+    why: 'a day with no page visits must raise the traffic alert (#278)',
+    run: () => {
+      const day = (n, visits) => summariseDay(`2026-12-${String(n).padStart(2, '0')}`,
+        visits ? [{ key: 'https://sugartown.io/', count: visits }] : [])
+      const before = Array.from({ length: 14 }, (_, i) => day(i + 1, 50))
+      return ruleProbe({
+        judge: (visits) => judgeTraffic([...before, day(15, visits)], '2026-12-15'),
+        clean: 50,
+        broken: 0,
+        fires: (alert) => alert?.kind === 'drop',
+        success: 'raised the alert for a day with no visits',
+      })
+    },
+  },
+  {
+    gate: 'check:traffic (stopped)',
+    why: 'three days without a count must raise an alert (#278)',
+    run: () => ruleProbe({
+      judge: (today) => judgeTraffic([summariseDay('2026-12-10', [])], today),
+      clean: '2026-12-12',
+      broken: '2026-12-13',
+      fires: (alert) => alert?.kind === 'stopped',
+      success: 'raised the alert on the third day without a count',
+    }),
   },
   {
     gate: 'knip',
