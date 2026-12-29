@@ -46,6 +46,7 @@ path below exists; re-check with `ls` before adding one.
 | `pnpm validate:content` | `apps/web/scripts/validate-content.js` | missing slugs and required fields, orphaned taxonomy refs, duplicate slugs, HTML entities in Portable Text, image alt text and captions (check M; `--doc <slug>` at publish) |
 | `pnpm validate:tokens` | `apps/web/scripts/validate-tokens.js` | `var(--st-*)` references that resolve to nothing; `--strict-colors` adds raw colour values |
 | `pnpm validate:contrast` | `apps/web/scripts/validate-contrast.js` | colour token pairs below WCAG 2.2 AA (4.5:1 text, 3:1 chip border) across five themes; known failures in `contrast-allowlist.json` |
+| `pnpm --filter web validate:dead-refs` | `apps/web/scripts/validate-dead-refs.js` | a `styles.x` with no class, a component prop nothing reads, and a class in an `apps/web` stylesheet that nothing uses (#584) |
 | `pnpm validate:style-mirror` | `apps/web/scripts/validate-style-mirror.js` | drift between the two copies of the hand-authored style files |
 | `pnpm validate:story-titles` | `scripts/validate-story-titles.js` | a story title that does not start with one of the six sidebar categories |
 | `pnpm validate:variant-css` | `scripts/validate-variant-css.js` | a new `*badge*`, `*pill*` or `*chip*` class in a module stylesheet outside Chip that is not in `variant-css-allowlist.json` with a reason |
