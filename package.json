@@ -80,7 +80,8 @@
     "perf:audits": "node scripts/perf-audits.js",
     "check:bundle": "node scripts/check-bundle-budget.js",
     "knip:check": "node scripts/check-knip.js",
-    "vqa:screenshots": "node scripts/vqa-screenshots.mjs"
+    "vqa:screenshots": "node scripts/vqa-screenshots.mjs",
+    "vqa:flow": "node scripts/vqa-screenshots.mjs --flow"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

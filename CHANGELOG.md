@@ -53,6 +53,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - #233: the rule for heading and label styles gives the import path used inside the design system, and says which heading size token the check allows. (docs-only)
 - #59: one page says which sites Sugartown runs, where each is hosted, which CMS owns which content and why there are two. (`docs/architecture/platform-topology.md`)
 - #132: the monthly evidence digest shows Claude Code tokens for the month so far and the month before, and the word count of `CLAUDE.md`. (December total matches a separate count of the same transcripts; an empty folder reads "unavailable")
+- #387: `pnpm vqa:flow` walks a listed click path, captures each screen, and writes a review sheet with room for a session's comments and Bex's. (first run: Library to knowledge graph, 13 captures)
 - #188: from the next release, each issue number in a release note on the site links to its GitHub issue. (same link format as the Changelog link on the live v0.45.0 note)
 
 ---
