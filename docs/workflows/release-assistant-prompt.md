@@ -1,6 +1,9 @@
 # PROMPT — Sugartown Release Assistant
-**Version:** v12 (2026-12-28)
-**Supersedes:** v11 (2026-12-27)
+**Version:** v13 (2026-12-28)
+**Supersedes:** v12 (2026-12-28)
+
+> **v12 → v13 changes (issue #188):**
+> - STEP 3E: each issue number in the two issue lists of the Sanity draft links to its GitHub issue.
 
 > **v11 → v12 changes (issue #359):**
 > - A release can be MAJOR. STEP 0 lists breaking-change signals, STEP 3A sets the version from them,
@@ -493,6 +496,11 @@ Each `textSection` carries the Release Notes heading in its `heading` field and 
 Portable Text in its `content` field (not `body`). Every block needs `markDefs: []` and every span needs `marks: []`
 (`CLAUDE.md` §Portable Text blocks written via MCP). Use `h3` blocks for sub-headings and
 bullet list items for lists.
+
+**Link every `#n` in "Issues in this release" and "Related issues" to its GitHub issue.** The number
+is its own span, and its mark points at a `markDefs` entry on the same block:
+`{_key, _type: "link", type: "external", href: "https://github.com/bex-sugartown/sugartown/issues/n"}`.
+A `SUG-n` row has no GitHub issue and stays plain text.
 
 Then tell the human the draft exists and where: open **Release Note** in Studio, review it,
 and click Publish. **Do not publish.** A dismissed or unanswered prompt publishes nothing
