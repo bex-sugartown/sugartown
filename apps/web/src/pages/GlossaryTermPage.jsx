@@ -5,12 +5,11 @@
  * pronunciation, Inset (summary, "Definition") lead definition, two-column DescriptionList ledger.
  * JSON-LD: DefinedTerm (schema.org)
  */
-import { useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { PortableText } from '@portabletext/react'
 import { detailPTComponents as sharedPTComponents } from '../lib/portableTextComponents'
 import { glossaryTermBySlugQuery } from '../lib/queries'
-import { getCanonicalPath, AI_ETHICS_PATH, TYPE_LABELS } from '../lib/routes'
+import { getCanonicalPath, AI_ETHICS_PATH, TYPE_LABELS, LIBRARY_CRUMB, GLOSSARY_ROUTES } from '../lib/routes'
 import { useSanityDoc } from '../lib/useSanityDoc'
 import { useSiteSettings } from '../lib/SiteSettingsContext'
 import { resolveSeo } from '../lib/seo'
@@ -18,10 +17,14 @@ import { generateDefinedTermJsonLd } from '../lib/jsonLd'
 import { Inset, Breadcrumb, Chip, DescriptionList, PageHeader } from '../design-system'
 import SeoHead from '../components/SeoHead'
 import ContentNav from '../components/ContentNav'
-import { setPreviewDoc } from '../lib/previewDoc'
+import { usePreviewDoc } from '../lib/previewDoc'
 import NotFoundPage from './NotFoundPage'
 import pageStyles from './pages.module.css'
 import styles from './GlossaryPage.module.css'
+
+// Module-level: a new object per render makes PortableText remount the text.
+/** @type {Partial<import('@portabletext/react').PortableTextReactComponents>} */
+const DEFINITION_COMPONENTS = { block: { normal: ({ children }) => <p>{children}</p> } }
 
 // Sanity values are inconsistent: some carry pre-typed slashes ("/ˌkaʊ…/"),
 // some don't ("'nōd"). Strip surrounding slashes; the template adds its own.
@@ -59,11 +62,7 @@ export default function GlossaryTermPage() {
   const siteSettings = useSiteSettings()
   const { data: term, loading, notFound } = useSanityDoc(glossaryTermBySlugQuery, { slug })
 
-  // Register the current doc so the preview banner can deep-link into Studio (dev-only; no-op in prod).
-  useEffect(() => {
-    if (term?._id) setPreviewDoc({ id: term._id, type: 'glossaryTerm' })
-    return () => setPreviewDoc(null)
-  }, [term?._id])
+  usePreviewDoc(term?._id, 'glossaryTerm')
 
   if (!loading && notFound) return <NotFoundPage />
 
@@ -192,8 +191,8 @@ export default function GlossaryTermPage() {
               breadcrumb={
                 <Breadcrumb
                   items={[
-                    { label: 'Library', href: '/library' },
-                    { label: 'Glossary', href: '/glossary' },
+                    LIBRARY_CRUMB,
+                    { label: 'Glossary', href: GLOSSARY_ROUTES.root },
                   ]}
                 />
               }
@@ -221,7 +220,7 @@ export default function GlossaryTermPage() {
               <Inset variant="summary" label="Definition" className={styles.leadBlock}>
                 <PortableText
                   value={term.definition}
-                  components={{ block: { normal: ({ children }) => <p>{children}</p> } }}
+                  components={DEFINITION_COMPONENTS}
                 />
               </Inset>
             )}
@@ -233,9 +232,7 @@ export default function GlossaryTermPage() {
             )}
 
             {/* ── Metadata ledger ───────────────────────────────────── */}
-            {metadataItems.length > 0 && (
-              <DescriptionList items={metadataItems} columns={2} ruled />
-            )}
+            <DescriptionList items={metadataItems} columns={2} ruled />
 
             {/* ── Sequential nav (alphabetical) ─────────────────────── */}
             <ContentNav prev={term.prev} next={term.next} docType="glossaryTerm" />

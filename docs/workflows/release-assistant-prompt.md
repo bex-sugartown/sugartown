@@ -1,6 +1,16 @@
 # PROMPT — Sugartown Release Assistant
-**Version:** v11 (2026-12-27)
-**Supersedes:** v10 (2026-12-13)
+**Version:** v13 (2026-12-28)
+**Supersedes:** v12 (2026-12-28)
+
+> **v12 → v13 changes (issue #188):**
+> - STEP 3E: each issue number in the two issue lists of the Sanity draft links to its GitHub issue.
+
+> **v11 → v12 changes (issue #359):**
+> - A release can be MAJOR. STEP 0 lists breaking-change signals, STEP 3A sets the version from them,
+>   and the RELEASE REVIEW asks which version when a signal is real. §Version Conventions defines
+>   "breaking" for each surface.
+> - `X.(Y+1).0` below means the version STEP 3A chose. For a MAJOR release read it as `(X+1).0.0`.
+> - `@sugartown/design-system` has its own version, bumped in STEP 3C.
 
 > **v10 → v11 changes (issue #550):**
 > - The release is cut inside a ship, on the ship branch. STEP 3C commits it before the review, and
@@ -90,7 +100,7 @@ git log --oneline <lastMinorReleaseCommit>..HEAD
 git diff --name-status <lastMinorReleaseCommit>..HEAD
 ```
 
-**Find the last MINOR release commit directly:**
+**Find the last release commit directly:**
 ```bash
 git log --oneline --grep='^docs: release v' -1
 ```
@@ -108,9 +118,32 @@ AI groups changed files by surface:
 - `packages/design-system`
 - other packages / root
 
+**Look for breaking changes.** Run this from the repo root. Each line it prints is something to
+check, not a verdict: moved code and unused names show up too. `fatal: path ... exists on disk` means
+the file is newer than the last release: compare that surface by hand.
+
+```bash
+LAST=$(git log --format=%h --grep='^docs: release v' -1)
+gone() { comm -23 <(git show "$LAST:$1" | grep -oE -- "$2" | sort -u) <(git show "HEAD:$1" | grep -oE -- "$2" | sort -u); }
+echo "routes:";     gone apps/web/src/App.jsx 'path="[^"]+"'
+echo "namespaces:"; gone apps/web/src/lib/contentTypes.js "namespace: '[^']+'"
+echo "schema:";     git diff "$LAST..HEAD" -- apps/studio/schemas | grep -E "^-\s+(\{ ?|.*\(\{ ?)?(name|type): '"
+echo "tokens:";     gone packages/design-system/src/styles/tokens.css '--st-[a-z0-9-]+:'
+echo "components:"; gone packages/design-system/src/index.ts '\b[A-Z][A-Za-z]+\b'
+echo "props:";      git diff "$LAST..HEAD" -- 'packages/design-system/src/**/*.contract.md' | grep -E '^-\| `'
+echo "props, from code:"; git diff "$LAST..HEAD" -- 'packages/design-system/src/components/**/*.tsx' ':!*.stories.tsx' | grep -E '^-\s+[a-z][A-Za-z]*\??: .*;$'
+echo "MCP tools:";  gone packages/mcp-server/src/index.ts 'sugartown_[a-z_]+'
+echo "MCP inputs:"; git diff "$LAST..HEAD" -- packages/mcp-server/src/tools | grep -E '^-\s+[A-Za-z]+: z\.'
+```
+
+Read the `[Unreleased]` lines for the same thing: "Breaking", "removed", "renamed", "is gone".
+Check each hit against the table in §Version Conventions and sort it: **breaking**, or **not
+breaking** with the reason (moved, has a redirect, nothing used it).
+
 Output:
 - The [Unreleased] section content as the primary signal
 - Any changes found in git log that are missing from [Unreleased] (gaps to flag)
+- The breaking-change list, or "no breaking changes found"
 - No interpretation
 - No marketing language
 - No inferred intent
@@ -184,13 +217,21 @@ If violated → FAIL and output a rule violation report.
 
 ### STEP 3A — Generate CHANGELOG.md Entry (Canonical Ledger)
 
-**Version format:** Full releases are always MINOR bumps: `[X.(Y+1).0]` with date annotation.
+**Version:** read the current one from root `package.json`, then:
 
-- Current version: read from `package.json`. It will be at some patch level (e.g. `0.23.27`).
-- Next full release version: increment MINOR, reset PATCH to 0 (e.g. `0.24.0`).
-- Do NOT use the current patch version for the full release entry. Do NOT use date-only versions.
+| Step 0 found | Draft as | Example |
+|---|---|---|
+| No breaking change | MINOR, `X.(Y+1).0` | 0.45.0 → 0.46.0 |
+| One or more breaking changes | MAJOR, `(X+1).0.0` | 0.45.0 → 1.0.0 |
 
-The new MINOR entry replaces the `[Unreleased]` section — it is the same content, now versioned and dated.
+The first breaking change makes the release v1.0.0 (Bex, 2026-12-28). Bex confirms the version at
+the RELEASE REVIEW. Never use a patch number or a date-only version.
+
+**A MAJOR entry opens with a `#### Breaking` section**, above the surfaces. One line per breaking
+change: what broke, then `Migration:` and what someone has to do about it. "Migration: none needed,
+stored content was already moved" is a valid note. A missing note is not.
+
+The new entry replaces the `[Unreleased]` section — it is the same content, now versioned and dated.
 
 **Format:**
 
@@ -247,7 +288,7 @@ Brief descriptor. Aggregates vX.Y.1–vX.Y.Z (the patch mini-releases since the 
 - Must include refactors.
 - Must include migrations.
 - Must include bug fixes with the specific behavior that was broken and what was changed.
-- Must label breaking changes explicitly under `#### Breaking` or with a `**Breaking:**` prefix.
+- Must list every breaking change under `#### Breaking`, each with a migration note (above).
 - No marketing tone.
 - No summarization beyond grouping by surface and change type.
 - Supplementary blocks (canonical route tables, taxonomy surface tables, schema registry snapshots) are allowed after the bullet lists if they aid legibility — they are additive, not substitutes for bullets.
@@ -279,6 +320,12 @@ It may not introduce an item the CHANGELOG line doesn't already name.
 ## What this release is
 
 [1–3 sentence framing of the release's overall scope and significance.]
+
+---
+
+## Breaking changes
+
+[MAJOR releases only. Each item from the CHANGELOG `#### Breaking` section, with its migration note.]
 
 ---
 
@@ -382,12 +429,14 @@ On the ship branch, AI writes to disk in this order, copying the drafts verbatim
 4. Write `docs/release-notes/RELEASE_NOTES_vX.(Y+1).0.md` — permanent archive copy
 5. Bump version in `package.json` (root) from `X.Y.Z` → `X.(Y+1).0`
 6. Bump version in `apps/web/package.json` to `X.(Y+1).0`
-7. Commit exactly those files as `docs: release vX.(Y+1).0 — [brief descriptor]`. No question: the
+7. If `packages/design-system/` changed since the last release, bump its own `package.json` version
+   (§Version Conventions, "Design system version")
+8. Commit exactly those files as `docs: release vX.(Y+1).0 — [brief descriptor]`. No question: the
    commit reaches `main` only through the approval in ship step 3a.
 
 **Release notes file convention:**
-- `RELEASE_NOTES.md` (repo root) — always reflects the current MINOR release. Replaced on each full release.
-- `docs/release-notes/RELEASE_NOTES_vX.Y.0.md` — permanent per-MINOR-version archive. Never modified after creation.
+- `RELEASE_NOTES.md` (repo root) — always reflects the current release. Replaced on each full release.
+- `docs/release-notes/RELEASE_NOTES_vX.Y.0.md` — permanent per-version archive. Never modified after creation.
 - Filename format: `RELEASE_NOTES_vMAJOR.MINOR.0.md` (e.g. `RELEASE_NOTES_v0.24.0.md`).
 
 ---
@@ -396,9 +445,15 @@ On the ship branch, AI writes to disk in this order, copying the drafts verbatim
 
 Before the popup, AI prints:
 
-1. The version: `vX.Y.Z → vX.(Y+1).0`.
+1. The version: `vX.Y.Z → vX.(Y+1).0`, and the design system's if it changed. For a MAJOR draft, the
+   breaking changes, one line each with the migration note.
 2. Gaps from Step 0 (git changes missing from `[Unreleased]`), or "none".
 3. Links to `CHANGELOG.md` and `docs/release-notes/RELEASE_NOTES_vX.(Y+1).0.md` on the ship branch.
+
+**When the draft is MAJOR, the question offers both versions:** "Release text approved as v(X+1).0.0
+(Recommended)", "Nothing here is breaking, make it vX.(Y+1).0", "Needs edits, I'll list them". On the
+second, move each `#### Breaking` line to its surface, rename the files, change both versions, commit
+as `docs: edit release vX.(Y+1).0`, push, and ask again.
 
 "Needs edits, I'll list them": change the CHANGELOG entry first, rebuild the Release Notes from it
 (Artifact Hierarchy Rule), commit as `docs: edit release vX.(Y+1).0`, push, and let ship step 3a
@@ -441,6 +496,11 @@ Each `textSection` carries the Release Notes heading in its `heading` field and 
 Portable Text in its `content` field (not `body`). Every block needs `markDefs: []` and every span needs `marks: []`
 (`CLAUDE.md` §Portable Text blocks written via MCP). Use `h3` blocks for sub-headings and
 bullet list items for lists.
+
+**Link every `#n` in "Issues in this release" and "Related issues" to its GitHub issue.** The number
+is its own span, and its mark points at a `markDefs` entry on the same block:
+`{_key, _type: "link", type: "external", href: "https://github.com/bex-sugartown/sugartown/issues/n"}`.
+A `SUG-n` row has no GitHub issue and stays plain text.
 
 Then tell the human the draft exists and where: open **Release Note** in Studio, review it,
 and click Publish. **Do not publish.** A dismissed or unanswered prompt publishes nothing
@@ -488,6 +548,7 @@ Artifacts:
 Version bumps confirmed:
   ✅  package.json → X.(Y+1).0
   ✅  apps/web/package.json → X.(Y+1).0
+  ✅  packages/design-system/package.json → [new version, or "unchanged"]
 
 Release completeness (`pnpm check:release`):
   [paste its output. Only the published Sanity note may be outstanding.]
@@ -512,9 +573,10 @@ Fail if:
 - CHANGELOG omits a normalized change from Step 2.
 - Marketing language appears in CHANGELOG.
 - Roadmap/future language appears anywhere (except "Not in this release" — which describes deferrals, not promises).
-- Breaking changes exist but are not explicitly labeled.
+- A breaking change is not under `#### Breaking`, or has no migration note.
+- Step 0 found a breaking change and the review offered only a MINOR version.
 - Empty surfaces are included in CHANGELOG (e.g. `### apps/storybook` with no bullets).
-- The full release version is a patch number (e.g. `[0.23.27]`) — full releases must always be MINOR (`[0.24.0]`).
+- The release version is a patch number (e.g. `[0.23.27]`). A release is MINOR (`[0.24.0]`) or MAJOR (`[1.0.0]`).
 - `/st-release` publishes the Sanity `releaseNote`, or writes it by any tool that rewrites content. It creates a draft and stops.
 - A tag is created before the merge and a green CI run on `main`.
 
@@ -550,9 +612,35 @@ Ledger always precedes narrative.
 - Do NOT use date-only versions in the CHANGELOG header.
 - The Release Notes file header uses `vX.Y.Z` (with `v` prefix).
 - Increment guidance:
-  - `MINOR`: `/st-ship --release` — always `X.(Y+1).0`, aggregates all [Unreleased] changes into a single CHANGELOG entry with release notes. **There is no separate PATCH tier** — a per-epic patch bump was `/mini-release`'s job; retired 2026-08-19, SUG-100 S9. CHANGELOG lines accumulate in `[Unreleased]` until a release cuts them; nothing is versioned between releases.
-  - `MAJOR`: breaking schema changes, URL namespace changes, removed public APIs
-- When uncertain, ask the human before generating.
+  - `MINOR`: `/st-ship --release` when nothing in the release is breaking. `X.(Y+1).0`, aggregates all [Unreleased] changes into a single CHANGELOG entry with release notes. **There is no separate PATCH tier** — a per-epic patch bump was `/mini-release`'s job; retired 2026-08-19, SUG-100 S9. CHANGELOG lines accumulate in `[Unreleased]` until a release cuts them; nothing is versioned between releases.
+  - `MAJOR`: `/st-ship --release` when the release holds a breaking change. `(X+1).0.0`.
+- When uncertain whether a change is breaking, draft it as MAJOR and let the review decide.
+
+### What counts as breaking
+
+A change is breaking if it breaks something outside the change itself.
+
+| Surface | Breaking (MAJOR) | Not breaking |
+|---|---|---|
+| URLs (`apps/web/src/App.jsx`, `apps/web/src/lib/contentTypes.js`) | A route or namespace removed or renamed with no redirect | A new route, or a rename that has a redirect |
+| Sanity schema (`apps/studio/schemas/`) | A field or type removed or renamed, or a field's type changed, so stored content has to be migrated | An optional field or a new type; a removed field no document had filled in |
+| Design tokens (`--st-*`) | A token that something uses, removed or renamed | A new token, a value change, an unused token removed |
+| `@sugartown/design-system` | A component or prop removed or renamed | A new component, a new variant, an optional prop |
+| MCP server tools (`packages/mcp-server`) | A tool removed or renamed, or its inputs changed | A new tool |
+| Data other people read (`stats.json`) | A change to its structure, once anyone outside the repo reads it | New fields |
+
+### Design system version
+
+`packages/design-system/package.json` has its own version, separate from the site's (Bex,
+2026-12-28). It started at 1.0.0 and moves only in a release that changed the package:
+
+| Changed in the package since the last release | Bump |
+|---|---|
+| A breaking row above (component, prop or token) | MAJOR |
+| A new component, variant, prop or token | MINOR |
+| Anything else a user of the package could notice | PATCH |
+
+Docs, stories and tests alone do not bump it.
 
 ### Release model
 
@@ -561,6 +649,7 @@ invokes this flow unchanged; it does not reimplement it.
 
 | Command | Version bump | CHANGELOG | Release notes |
 |---------|-------------|-----------|---------------|
-| `/st-release` (via `/st-ship --release`) | MINOR (X.(Y+1).0) | Promotes `[Unreleased]` → `[X.(Y+1).0]`, resets `[Unreleased]` | Yes — derived from CHANGELOG |
+| `/st-release` (via `/st-ship --release`), nothing breaking | MINOR (X.(Y+1).0) | Promotes `[Unreleased]` → `[X.(Y+1).0]`, resets `[Unreleased]` | Yes — derived from CHANGELOG |
+| The same command, with a breaking change | MAJOR ((X+1).0.0) | The same, opening with `#### Breaking` | Yes, with a Breaking changes section |
 
-**[Unreleased] is the accumulation buffer.** Mini-releases do not touch CHANGELOG.md. The `[Unreleased]` section is maintained by the AI as changes ship (via epic close-out and backlog cleanup steps). When `/st-release` runs, it reads [Unreleased] as its primary signal, promotes the content to a MINOR entry, and resets [Unreleased] to an empty block.
+**[Unreleased] is the accumulation buffer.** Mini-releases do not touch CHANGELOG.md. The `[Unreleased]` section is maintained by the AI as changes ship (via epic close-out and backlog cleanup steps). When `/st-release` runs, it reads [Unreleased] as its primary signal, promotes the content to a versioned entry, and resets [Unreleased] to an empty block.

@@ -4,17 +4,16 @@
  */
 import { useParams } from 'react-router-dom'
 import { caseStudyBySlugQuery } from '../lib/queries'
-import { useEffect } from 'react'
 import { useSanityDoc, useDocHasDraft } from '../lib/useSanityDoc'
-import { setPreviewDoc } from '../lib/previewDoc'
+import { usePreviewDoc } from '../lib/previewDoc'
 import { useSiteSettings } from '../lib/SiteSettingsContext'
 import { resolveSeo } from '../lib/seo'
-import { getArchivePath } from '../lib/routes'
+import { getArchivePath, TYPE_LABELS } from '../lib/routes'
 import { generateJsonLd } from '../lib/jsonLd'
 import { seoShareImageUrl } from '../lib/shareImageUrl'
 import { extractLeadHero } from '../lib/heroUtils'
 import { getSidebarRowStart } from '../lib/getSidebarRowStart'
-import { CitationNote, CitationZone } from '../design-system'
+import PageCitations from '../components/PageCitations'
 import SeoHead from '../components/SeoHead'
 import Ledger from '../components/Ledger'
 import ContentNav from '../components/ContentNav'
@@ -29,11 +28,7 @@ export default function CaseStudyPage() {
   const { slug } = useParams()
   const { data: caseStudy, loading, notFound } = useSanityDoc(caseStudyBySlugQuery, { slug })
 
-  // Register doc for the preview banner Studio deep-link (dev-only; no-op in prod).
-  useEffect(() => {
-    if (caseStudy?._id) setPreviewDoc({ id: caseStudy._id, type: 'caseStudy' })
-    return () => setPreviewDoc(null)
-  }, [caseStudy?._id])
+  usePreviewDoc(caseStudy?._id, 'caseStudy')
   const siteSettings = useSiteSettings()
   const hasDraft = useDocHasDraft(caseStudy?._id)
 
@@ -73,7 +68,7 @@ export default function CaseStudyPage() {
 
         <Ledger
           authors={caseStudy.authors}
-          contentType="Case Study"
+          contentType={TYPE_LABELS.caseStudy}
           contentTypeHref={getArchivePath('caseStudy')}
           publishedAt={caseStudy.publishedAt}
           status={caseStudy.status}
@@ -110,29 +105,10 @@ export default function CaseStudyPage() {
           <PageSections sections={bodySections} context="detail" />
         )}
 
-        {caseStudy.citations?.length > 0 && (
-          <div className={styles.detailPageFullSpan}>
-            <CitationZone>
-              {caseStudy.citations.map((cite, i) => (
-                <CitationNote key={cite._key ?? i} index={i + 1}>
-                  {cite.text}
-                  {cite.url && (
-                    <>
-                      {' '}
-                      <a href={cite.url} target="_blank" rel="noopener noreferrer">
-                        {cite.label || cite.url}
-                      </a>
-                    </>
-                  )}
-                </CitationNote>
-              ))}
-            </CitationZone>
-          </div>
-        )}
+        <PageCitations citations={caseStudy.citations} className={styles.detailPageFullSpan} />
 
         <PageSidebar
           sections={restSections}
-          content={caseStudy.content}
           related={caseStudy.related}
           series={caseStudy.series}
           partNumber={caseStudy.partNumber}

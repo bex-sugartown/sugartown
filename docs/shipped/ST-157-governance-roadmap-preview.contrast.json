@@ -1,0 +1,86 @@
+{
+  "vspec": "ST-157-governance-roadmap-preview.vspec.html",
+  "pairs": [
+    {
+      "name": "Row title",
+      "cell": "roadmap",
+      "sub": ".rowTitle",
+      "prop": "color",
+      "min": 4.5,
+      "shade": false,
+      "pseudo": null
+    },
+    {
+      "name": "Row status",
+      "cell": "roadmap",
+      "sub": ".rowTag",
+      "prop": "color",
+      "min": 4.5,
+      "shade": false,
+      "pseudo": null
+    },
+    {
+      "name": "Row date",
+      "cell": "roadmap",
+      "sub": ".rowDate",
+      "prop": "color",
+      "min": 4.5,
+      "shade": false,
+      "pseudo": null
+    },
+    {
+      "name": "Column name",
+      "cell": "roadmap",
+      "sub": ".columnHeads",
+      "prop": "color",
+      "min": 4.5,
+      "shade": false,
+      "pseudo": null
+    },
+    {
+      "name": "Section title",
+      "cell": "roadmap",
+      "sub": ".title",
+      "prop": "color",
+      "min": 4.5,
+      "shade": false,
+      "pseudo": null
+    },
+    {
+      "name": "Section count",
+      "cell": "roadmap",
+      "sub": ".kicker",
+      "prop": "color",
+      "min": 4.5,
+      "shade": false,
+      "pseudo": null
+    },
+    {
+      "name": "Section number",
+      "cell": "roadmap",
+      "sub": ".number",
+      "prop": "color",
+      "min": 4.5,
+      "shade": false,
+      "pseudo": null
+    },
+    {
+      "name": "Button label",
+      "cell": "roadmap",
+      "sub": ".trustLinks a",
+      "prop": "color",
+      "min": 4.5,
+      "shade": false,
+      "pseudo": null
+    },
+    {
+      "name": "Button border",
+      "cell": "roadmap",
+      "sub": ".trustLinks a",
+      "prop": "border-top-color",
+      "min": 3,
+      "shade": false,
+      "pseudo": null
+    }
+  ]
+}

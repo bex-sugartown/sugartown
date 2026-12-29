@@ -1,55 +1,6 @@
 /* SiteGraphPage — SUG-81 Phase 3 / SUG-105 Phase 2
- * Page wrapper + heading use archivePage/archiveHeading/archiveDescription
+ * Page wrapper + heading use archivePage/archiveDescription
  * from pages.module.css for consistency with other archive pages. */
-
-/* ── Masthead — eyebrow + heading + kicker ───────────────────── */
-
-.masthead {
-  margin-bottom: 24px;
-}
-
-.eyebrow {
-  font-family: var(--st-font-family-mono);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--st-color-text-muted);
-  margin: 0 0 8px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.eyebrowLink {
-  color: var(--st-color-text-muted);
-  text-decoration: none;
-}
-
-@media (hover: hover) {
-  .eyebrowLink:hover {
-    color: var(--st-color-text-primary);
-  }
-}
-
-.eyebrowSep {
-  opacity: 0.4;
-}
-
-.eyebrowCurrent {
-  color: var(--st-color-brand-primary);
-}
-
-.kicker {
-  font-family: var(--st-font-family-mono);
-  font-size: 11px;
-  color: var(--st-color-text-muted);
-  margin: 8px 0 0;
-}
-
-.kickerFiltered {
-  color: var(--st-color-brand-primary);
-}
 
 /* ── Graph section: single outer border containing filter + graph + rail ── */
 
@@ -139,46 +90,6 @@
 
 .railCard {
   /* ContentCard fills naturally */
-}
-
-/* Linked type · project kicker above ContentCard in rail */
-.railKicker {
-  font-family: var(--st-font-family-mono);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin: 0 0 8px;
-  display: flex;
-  align-items: center;
-  gap: 0;
-}
-
-.railKickerType {
-  color: var(--st-color-text-muted);
-  text-decoration: none;
-}
-
-@media (hover: hover) {
-  .railKickerType:hover {
-    color: var(--st-color-text-primary);
-  }
-}
-
-.railKickerSep {
-  color: var(--st-color-text-muted);
-  opacity: 0.5;
-}
-
-.railKickerProject {
-  color: var(--st-color-brand-primary);
-  text-decoration: none;
-}
-
-@media (hover: hover) {
-  .railKickerProject:hover {
-    text-decoration: underline;
-  }
 }
 
 /* Hub card — project/category selected state */

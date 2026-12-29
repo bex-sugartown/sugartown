@@ -1,0 +1,7 @@
+{ "vspec": "ST-67-project-id-archive.vspec.html",
+  "pairs": [
+    { "name": "Project ID label, rest", "cell": "opt-a", "sub": ".rowTagText", "prop": "color", "min": 4.5 },
+    { "name": "Title, rest", "cell": "opt-a", "sub": ".rowTitle", "prop": "color", "min": 4.5 },
+    { "name": "Date, rest", "cell": "opt-a", "sub": ".rowDate", "prop": "color", "min": 4.5 },
+    { "name": "Column name", "cell": "opt-a", "sub": ".columnHeads span", "prop": "color", "min": 4.5 }
+  ] }

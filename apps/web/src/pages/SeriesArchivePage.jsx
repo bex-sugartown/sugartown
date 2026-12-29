@@ -4,6 +4,7 @@
 import { allSeriesQuery } from '../lib/queries'
 import { useSanityList } from '../lib/useSanityDoc'
 import { seriesRows, SERIES_COLUMNS, SERIES_LEDE } from '../lib/seriesRows'
+import { LIBRARY_CRUMB } from '../lib/routes'
 import SeoHead from '../components/SeoHead'
 import { Breadcrumb, List, PageHeader } from '../design-system'
 import pageStyles from './pages.module.css'
@@ -20,7 +21,7 @@ export default function SeriesArchivePage() {
       <SeoHead title="Series — Sugartown Digital" description={SERIES_LEDE} />
 
       <PageHeader
-        breadcrumb={<Breadcrumb items={[{ label: 'Library', href: '/library' }]} />}
+        breadcrumb={<Breadcrumb items={[LIBRARY_CRUMB]} />}
         title="Series"
         count={rows.length || undefined}
         description={SERIES_LEDE}

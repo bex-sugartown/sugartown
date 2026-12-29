@@ -21,14 +21,16 @@ All URLs are built via `getCanonicalPath({ docType, slug })` in `apps/web/src/li
 /case-studies/:slug                → CaseStudyPage
 /knowledge-graph                   → KnowledgeGraphArchivePage (archivePage doc)
 /nodes/:slug                       → NodePage
-/tags                              → TaxonomyPlaceholderPage
-/tags/:slug                        → TaxonomyPlaceholderPage
-/categories                        → TaxonomyPlaceholderPage
-/categories/:slug                  → TaxonomyPlaceholderPage
-/projects                          → TaxonomyPlaceholderPage
-/projects/:slug                    → TaxonomyPlaceholderPage
-/people                            → TaxonomyPlaceholderPage
-/people/:slug                      → TaxonomyPlaceholderPage
+/tags                              → TaxonomyArchivePage
+/tags/:slug                        → TaxonomyDetailPage
+/categories                        → TaxonomyArchivePage
+/categories/:slug                  → TaxonomyDetailPage
+/projects                          → TaxonomyArchivePage
+/projects/:slug                    → ProjectDetailPage
+/people                            → TaxonomyArchivePage
+/people/:slug                      → PersonProfilePage
+/tools                             → TaxonomyArchivePage
+/tools/:slug                       → ToolDetailPage
 *                                  → NotFoundPage (404)
 ```
 
@@ -50,16 +52,6 @@ caseStudy: 'case-studies'
 node:      'nodes'
 page:      ''           // root namespace
 ```
-
-### Deferred Routes
-
-These routes exist as `TaxonomyPlaceholderPage` — routing works but no content is rendered yet:
-- `/tags`, `/tags/:slug`
-- `/categories`, `/categories/:slug`
-- `/projects`, `/projects/:slug`
-- `/people`, `/people/:slug`
-
-Taxonomy detail pages are Stage 8 scope.
 
 ### Archive Pages Are Sanity Documents
 

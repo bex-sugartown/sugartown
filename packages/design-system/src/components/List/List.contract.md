@@ -2,7 +2,7 @@
 
 Contract format: `docs/briefs/design-system/ds-backbone-prd.md` §4. Props and Call sites are generated: run `pnpm validate:contracts -- --write List`, never edit them by hand.
 
-Last verified: 2026-12-27
+Last verified: 2026-12-28
 
 ## Meaning
 
@@ -83,7 +83,7 @@ List has one variant. Each row is set by its item:
 ## Call sites
 
 <!-- generated:calls -->
-List: 10 render sites in 9 files; ListItem: 1 render sites in 1 files, counted by `pnpm ds:usage List`, `pnpm ds:usage ListItem`.
+List: 11 render sites in 10 files; ListItem: 1 render sites in 1 files, counted by `pnpm ds:usage List`, `pnpm ds:usage ListItem`.
 <!-- /generated:calls -->
 
 ## Sources
@@ -91,4 +91,4 @@ List: 10 render sites in 9 files; ListItem: 1 render sites in 1 files, counted b
 - The register layout: SUG-167.
 - Rows without a link: SUG-231.
 - Column names: ST-275.
-- `apps/web/src/components/ContentList.jsx` maps content items to rows and is the only caller in the site.
+- `apps/web/src/components/ContentList.jsx` maps content items to rows. Pages with other data, such as the governance roadmap (#157), pass `items` themselves.

@@ -2,7 +2,7 @@
 
 Contract format: `docs/briefs/design-system/ds-backbone-prd.md` §4. Props and Call sites are generated: run `pnpm validate:contracts -- --write Swatch`, never edit them by hand.
 
-Last verified: 2026-12-25
+Last verified: 2026-12-28
 
 ## Meaning
 
@@ -51,7 +51,7 @@ None. A Swatch is not a control. Screen readers hear the label and skip the squa
 ## Call sites
 
 <!-- generated:calls -->
-110 render sites in 4 files, counted by `pnpm ds:usage Swatch`.
+108 render sites in 3 files, counted by `pnpm ds:usage Swatch`.
 <!-- /generated:calls -->
 
 ## Sources

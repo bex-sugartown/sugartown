@@ -4,7 +4,7 @@ import usePlatformHero from '../../components/PlatformLayout/PlatformHero'
 import { Callout, CodeBlock, Grid, SectionLabel, StatTile } from '@sugartown/design-system'
 import SchemaERD from '../../components/SchemaERD/SchemaERD'
 import { entities, relationships } from '../../data/schemaManifest'
-import { FIGJAM_URLS, PLATFORM_ROUTES } from '../../lib/routes'
+import { FIGJAM_URLS, PLATFORM_ROUTES, repoFileUrl } from '../../lib/routes'
 import styles from './PlatformHubPage.module.css'
 
 const ARTIFACTS = [
@@ -12,25 +12,25 @@ const ARTIFACTS = [
     eyebrow: 'PRD',
     title: 'CMS PRD',
     body: 'Product requirements for the Sanity CMS layer — schema strategy, section builder, and content types.',
-    href: 'https://github.com/bex-sugartown/sugartown/blob/main/docs/briefs/cms-prd.md',
+    href: repoFileUrl('docs/briefs/cms-prd.md'),
   },
   {
     eyebrow: 'Conventions',
     title: 'Schema Conventions',
     body: 'Field naming, preview blocks, paired schema rules, and taxonomy pre-flight checks.',
-    href: 'https://github.com/bex-sugartown/sugartown/blob/main/docs/conventions/schema-conventions.md',
+    href: repoFileUrl('docs/conventions/schema-conventions.md'),
   },
   {
     eyebrow: 'Conventions',
     title: 'Image Naming',
     body: 'Asset upload naming convention — docType prefix, subject, descriptor, index.',
-    href: 'https://github.com/bex-sugartown/sugartown/blob/main/docs/conventions/image-naming-convention.md',
+    href: repoFileUrl('docs/conventions/image-naming-convention.md'),
   },
   {
     eyebrow: 'Audit',
     title: 'Structured Content Audit',
     body: 'Inventory of all content types, field coverage, and migration decisions.',
-    href: 'https://github.com/bex-sugartown/sugartown/blob/main/docs/briefs/structured-content-audit.md',
+    href: repoFileUrl('docs/briefs/structured-content-audit.md'),
   },
 ]
 

@@ -15,42 +15,6 @@
   }
 }
 
-/* ── Page header ─────────────────────────────────────────── */
-
-.header {
-  margin-bottom: 2rem;
-}
-
-.eyebrow {
-  composes: monoLabel from '@sugartown/design-system/styles/type.module.css';
-  color: var(--st-color-brand-primary);
-  margin: 0 0 0.5rem;
-}
-
-.eyebrowLink {
-  color: inherit;
-  text-decoration: none;
-}
-@media (hover: hover) {
-  .eyebrowLink:hover {
-    text-decoration: underline;
-  }
-}
-
-.heading {
-  composes: heading2 from '@sugartown/design-system/styles/type.module.css';
-  color: var(--st-color-text-default);
-  margin: 0 0 0.75rem;
-}
-
-.intro {
-  font-size: 1rem;
-  line-height: 1.6;
-  color: var(--st-color-text-muted);
-  max-width: 60ch;
-  margin: 0;
-}
-
 /* ── Stats / artifact SectionContainer spacing ───────────────── */
 
 .statsSection {
@@ -61,6 +25,14 @@
 
 .section {
   margin-bottom: var(--st-space-section-break-detail);
+  scroll-margin-top: calc(var(--st-header-height) + 1.5rem); /* a #link lands below the sticky header (#578) */
+}
+
+/* Below this width the menu strip sits under the header, so a #link clears both */
+@media (max-width: 1023px) {
+  .section {
+    scroll-margin-top: calc(var(--st-header-height) + 3.25rem);
+  }
 }
 
 .section:last-child {
@@ -123,38 +95,6 @@
   margin: var(--st-space-3) 0 var(--st-space-2);
 }
 
-.inlineLink {
-  color: var(--st-color-link-default);
-  text-decoration: none;
-  border-bottom: 1px solid currentColor;
-}
-@media (hover: hover) {
-  .inlineLink:hover {
-    color: var(--st-color-link-hover);
-  }
-}
-
-/* ── Roadmap table helpers ──────────────────────────────── */
-
-.issueId {
-  font-family: var(--st-font-family-mono);
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--st-color-text-primary);
-  white-space: nowrap;
-}
-
-.priorityUrgent { background: var(--st-color-pink-100);  color: var(--st-color-pink-700); }
-.priorityHigh   { background: var(--st-color-amber-400); color: var(--st-color-amber-800); }
-.priorityMedium { background: var(--st-color-bg-subtle); color: var(--st-color-text-default); }
-.priorityLow    { background: var(--st-color-bg-subtle); color: var(--st-color-text-muted); }
-
-.labelChips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
-}
-
 /* Coverage key legend */
 .coverageKey {
   display: flex;
@@ -198,27 +138,10 @@
   color: var(--st-color-text-muted);
 }
 
-.statusCell {
-  font-family: var(--st-font-family-mono);
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  color: var(--st-color-text-muted);
-}
-
 .empty {
   font-size: 0.875rem;
   color: var(--st-color-text-muted);
   margin: 0;
-}
-
-/* Roadmap scroll container — needed for position: sticky on LaneHeader */
-.roadmapScroll {
-  overflow-y: auto;
-  max-height: 70vh;
-}
-.roadmapScroll:focus-visible {
-  outline: var(--st-focus-ring);
-  outline-offset: var(--st-focus-ring-offset);
 }
 
 /* Registry — schema object cell links */

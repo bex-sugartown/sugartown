@@ -2,8 +2,8 @@
  * RootPage — renders a Sanity `page` document fetched by slug.
  * Route: /:slug  (root pages like /about, /contact, etc.)
  */
-import { useLayoutEffect, useEffect } from 'react'
-import { setPreviewDoc } from '../lib/previewDoc'
+import { useLayoutEffect } from 'react'
+import { usePreviewDoc } from '../lib/previewDoc'
 import { useParams, useOutletContext } from 'react-router-dom'
 import { pageBySlugQuery } from '../lib/queries'
 import { useSanityDoc, useDocHasDraft } from '../lib/useSanityDoc'
@@ -16,7 +16,7 @@ import SeoHead from '../components/SeoHead'
 import PageSections from '../components/PageSections'
 import DraftBadge from '../components/DraftBadge'
 import PageSidebar, { hasSidebarContent } from '../components/PageSidebar'
-import { CitationNote, CitationZone } from '../design-system'
+import PageCitations from '../components/PageCitations'
 import Form from '../components/Form'
 import NotFoundPage from './NotFoundPage'
 import styles from './pages.module.css'
@@ -37,11 +37,7 @@ export default function RootPage({ slugOverride, hideSidebar = false } = {}) {
   const slug = slugOverride ?? slugParam
   const { data: page, loading, notFound } = useSanityDoc(pageBySlugQuery, { slug })
 
-  // Register doc for the preview banner Studio deep-link (dev-only; no-op in prod).
-  useEffect(() => {
-    if (page?._id) setPreviewDoc({ id: page._id, type: 'page' })
-    return () => setPreviewDoc(null)
-  }, [page?._id])
+  usePreviewDoc(page?._id, 'page')
   const siteSettings = useSiteSettings()
   const hasDraft = useDocHasDraft(page?._id)
 
@@ -108,25 +104,11 @@ export default function RootPage({ slugOverride, hideSidebar = false } = {}) {
           <PageSections sections={restSections} context="detail" />
         )}
 
-        {page.citations?.length > 0 && (
-          <div className={styles.detailPageFullSpan}>
-            <CitationZone>
-              {page.citations.map((cite, i) => (
-                <CitationNote key={cite._key ?? i} index={i + 1}>
-                  {cite.text}
-                  {cite.url && (
-                    <> <a href={cite.url} target="_blank" rel="noopener noreferrer">{cite.label || cite.url}</a></>
-                  )}
-                </CitationNote>
-              ))}
-            </CitationZone>
-          </div>
-        )}
+        <PageCitations citations={page.citations} className={styles.detailPageFullSpan} />
 
         {!hideSidebar && (
           <PageSidebar
             sections={restSections}
-            content={page.content}
             series={page.series}
             partNumber={page.partNumber}
             tools={page.tools}

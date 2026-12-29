@@ -1,26 +1,17 @@
 import { Link } from 'react-router-dom'
-import registryMd from '../../../../../docs/conventions/component-registry.md?raw'
 import SeoHead from '../../components/SeoHead'
 import usePlatformHero from '../../components/PlatformLayout/PlatformHero'
 import { Table, TableWrap, Callout, SectionLabel } from '@sugartown/design-system'
-import { parseRegistryMd, parseSchemaRefs } from '../../lib/registryParser'
+import { COVERAGE_KEY_SECTION, REGISTRY_SECTIONS } from '../../lib/registry'
+import { parseSchemaRefs } from '../../lib/registryParser'
 import { PLATFORM_ROUTES } from '../../lib/routes'
 import styles from './PlatformHubPage.module.css'
 
+// The page's introduction, and its search description
+const INTRO = 'Every component in the system, from contract to finished page: what it is for, where it lives, and whether Storybook shows it.'
+
 // Column names whose cells should render as ERD links
 const ERD_LINK_COLS = new Set(['Studio schema object', 'Schema type', 'Sanity data source'])
-
-const SECTIONS = parseRegistryMd(registryMd)
-
-const COVERAGE_KEY_SECTION = SECTIONS.find((s) => s.heading === 'Coverage key')
-
-// Headings to skip — preamble sections that have no table or are not registry tables
-const SKIP_HEADINGS = new Set(['Coverage key', 'Storybook story rule', 'Token files'])
-
-// Section number labels — assigned in render order to match §NN pattern
-const SECTION_NUMBERS = [
-  '§01', '§02', '§03', '§04', '§05', '§06',
-]
 
 function SchemaObjCell({ value }) {
   const refs = parseSchemaRefs(value)
@@ -71,18 +62,14 @@ function RegistryTable({ columns, rows, label }) {
 export default function DesignSystemRegistryPage() {
   usePlatformHero({
     title: 'Component Registry',
-    subtitle: 'Inventory of all DS primitives, web adapters, and app composites. Coverage, dark mode health, and architectural notes for every component in the system.',
+    subtitle: INTRO,
   })
-
-  const renderableSections = SECTIONS.filter(
-    (s) => s.table && !SKIP_HEADINGS.has(s.heading)
-  )
 
   return (
     <>
       <SeoHead
         title="Component Registry — Design System"
-        description="Sugartown design system component registry — live inventory of DS primitives, web adapters, and app composites."
+        description={INTRO}
       />
       <div className={styles.hub}>
 
@@ -103,12 +90,12 @@ export default function DesignSystemRegistryPage() {
           )}
         </section>
 
-        {renderableSections.map((section, i) => (
-          <section key={section.heading} className={styles.section}>
+        {REGISTRY_SECTIONS.map((section, i) => (
+          <section key={section.id} id={section.id} className={styles.section}>
             <SectionLabel
-              number={SECTION_NUMBERS[i]}
+              number={`§${String(i + 1).padStart(2, '0')}`}
               name={section.heading.toUpperCase()}
-              kicker={`${section.table.rows.length} components`}
+              kicker={`${section.liveCount} live${section.retiredCount ? ` · ${section.retiredCount} retired` : ''}`}
             />
             <RegistryTable
               columns={section.table.columns}

@@ -8,6 +8,8 @@
  *
  * SUG-166 follow-up.
  */
+import { useEffect } from 'react'
+
 const STUDIO_URL = import.meta.env.VITE_SANITY_STUDIO_URL || 'http://localhost:3333'
 
 let current = null
@@ -16,6 +18,14 @@ const listeners = new Set()
 export function setPreviewDoc(doc) {
   current = doc
   listeners.forEach((l) => l())
+}
+
+/** Register the page's document while it is on screen. `id` is undefined until it has loaded. */
+export function usePreviewDoc(id, type) {
+  useEffect(() => {
+    if (id) setPreviewDoc({ id, type })
+    return () => setPreviewDoc(null)
+  }, [id, type])
 }
 
 export function getPreviewDoc() {

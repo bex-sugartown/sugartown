@@ -1,24 +1,36 @@
+import { Link } from 'react-router-dom'
 import SeoHead from '../../components/SeoHead'
 import usePlatformHero from '../../components/PlatformLayout/PlatformHero'
 import { Table, TableWrap, Grid, SectionLabel, StatTile, Meter } from '@sugartown/design-system'
 import { MermaidDiagram } from '../../components/PageSections'
-import { PLATFORM_ROUTES, TRUST_LINKS, FIGJAM_URLS } from '../../lib/routes'
+import { PLATFORM_ROUTES, TRUST_LINKS, FIGJAM_URLS, repoFileUrl } from '../../lib/routes'
 import stats from '../../generated/stats.json'
 import { tokenSegments } from '../../lib/stats'
+import { REGISTRY_SECTIONS } from '../../lib/registry'
+import { REGISTRY_STORY } from '../../lib/registryStory'
 import styles from './PlatformHubPage.module.css'
+import tokenDiagram from '../../../../../docs/diagrams/diagram-platform-token-architecture.mmd?raw'
 
 const ds = stats.ds ?? {}
 const TOKEN_SEGMENTS = tokenSegments(ds)
 
-const REGISTRY_PREVIEW = [
-  { name: 'Card', desc: 'Content surface — folio, metadata, listing, and KPI variants.' },
-  { name: 'StatTile', desc: 'A number, or a short title, with its label. Sits in a hairline grid.' },
-  { name: 'SectionLabel', desc: '3-zone folio row: number · name (mono) | Cormorant title | kicker.' },
-]
-const REGISTRY_TOTAL = 42
+const REGISTRY_ROWS = REGISTRY_SECTIONS.map(({ heading, id, liveCount }) => ({
+  id,
+  name: heading,
+  desc: REGISTRY_STORY[heading],
+  count: liveCount,
+}))
 const REGISTRY_COLUMNS = [
-  { key: 'name', label: 'Component', width: '140px' },
-  { key: 'desc', label: 'Description' },
+  {
+    key: 'name',
+    label: 'Section',
+    width: '190px',
+    render: (name, row) => (
+      <Link to={`${PLATFORM_ROUTES.dsRegistry}#${row.id}`} className={styles.schemaObjLink}>{name}</Link>
+    ),
+  },
+  { key: 'desc', label: 'What it holds' },
+  { key: 'count', label: 'Count', width: '80px' },
 ]
 
 const ARTIFACTS = [
@@ -26,28 +38,25 @@ const ARTIFACTS = [
     eyebrow: 'PRD',
     title: 'Design System PRD',
     body: 'Pink Moon v3.0: sharp surfaces, hot colour signal, Cormorant Garamond headings, zero radius.',
-    href: 'https://github.com/bex-sugartown/sugartown/blob/main/docs/briefs/design-system/PROJ-003-design-system-prd.md',
+    href: repoFileUrl('docs/briefs/design-system/PROJ-003-design-system-prd.md'),
   },
   {
     eyebrow: 'Brand',
     title: 'Pink Moon Manifesto',
     body: 'Visual direction, typographic voice, and colour philosophy for the Athenaeum Tradition aesthetic.',
-    href: 'https://github.com/bex-sugartown/sugartown/blob/main/docs/briefs/design-system/PROJ-003-pink-moon-manifesto.md',
+    href: repoFileUrl('docs/briefs/design-system/PROJ-003-pink-moon-manifesto.md'),
   },
   {
     eyebrow: 'Conventions',
     title: 'Token Naming',
     body: 'Concept-not-placement naming rules for --st-* tokens. Covers semantic, primitive, and theme layers.',
-    href: 'https://github.com/bex-sugartown/sugartown/blob/main/docs/conventions/token-naming.md',
+    href: repoFileUrl('docs/conventions/token-naming.md'),
   },
 ]
 
 const TOKEN_DIAGRAM = {
   _key: 'ds-token-architecture',
-  code: `flowchart TB
-    BASE["Base Tokens\\ncolor.pink.500\\nradius.sm\\nspace.4"] -->|"map to intent"| SEMANTIC["Semantic Tokens\\ncolor.brand.primary\\ncolor.bg.canvas\\nradius.button"]
-    SEMANTIC -->|"scope to surface"| COMPONENT["Component Tokens\\ncard.bg\\ncard.radius\\npill.text"]
-    COMPONENT -->|"consumed by"| RENDER["React Components\\nCard · Button · Pill\\nCallout · Citation"]`,
+  code: tokenDiagram,
   width: null,
   caption: 'Token architecture',
 }
@@ -75,7 +84,6 @@ export default function DesignSystemPage() {
           <StatTile
             label="DS components"
             value={ds.dsComponents ?? '—'}
-            sub={ds.webAdapters != null ? `+ ${ds.webAdapters} web adapters` : undefined}
             href={PLATFORM_ROUTES.dsRegistry}
           />
           <StatTile
@@ -99,8 +107,8 @@ export default function DesignSystemPage() {
         </section>
 
         <section id="component-registry" className={styles.section}>
-          <SectionLabel level="h2" number="§02" name="COMPONENT REGISTRY" title="Primitives and adapters" kicker={ds.dsComponents ? `${REGISTRY_PREVIEW.length} of ${REGISTRY_TOTAL} shown` : 'Primitives and adapters'} />
-          <TableWrap><Table tone="subdued" columns={REGISTRY_COLUMNS} rows={REGISTRY_PREVIEW} /></TableWrap>
+          <SectionLabel level="h2" number="§02" name="COMPONENT REGISTRY" title="From contract to finished page" kicker={`${REGISTRY_ROWS.length} sections`} />
+          <TableWrap label="Component registry sections"><Table tone="subdued" variant="responsive" columns={REGISTRY_COLUMNS} rows={REGISTRY_ROWS} /></TableWrap>
           <div className={styles.trustLinks}>
             <a href={PLATFORM_ROUTES.dsRegistry} className={styles.trustLink}>
               Full registry ↗
@@ -109,14 +117,14 @@ export default function DesignSystemPage() {
         </section>
 
         <section id="architecture-figjam" className={styles.section}>
-          <SectionLabel level="h2" number="§03" name="ARCHITECTURE" title="Component layer diagram" kicker="FigJam" />
+          <SectionLabel level="h2" number="§03" name="ARCHITECTURE" title="Six layers, design source to contracts" kicker="FigJam" />
           <iframe
             className={styles.figJam}
             height="450"
             src={FIGJAM_URLS.dsArchitecture}
             allowFullScreen
             loading="lazy"
-            title="Sugartown Design System Architecture — FigJam"
+            title="Sugartown design system: six layers, from design source to component contracts"
           />
         </section>
 

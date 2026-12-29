@@ -14,13 +14,14 @@ import { useSanityDoc, useDocHasDraft } from '../lib/useSanityDoc'
 import { useSiteSettings } from '../lib/SiteSettingsContext'
 import { resolveSeo } from '../lib/seo'
 import { urlFor } from '../lib/sanity'
-import { getArchivePath } from '../lib/routes'
+import { getArchivePath, TYPE_LABELS } from '../lib/routes'
 import { generateJsonLd } from '../lib/jsonLd'
 import { seoShareImageUrl } from '../lib/shareImageUrl'
 import { extractLeadHero } from '../lib/heroUtils'
-import { useState, useEffect, useMemo } from 'react'
-import { setPreviewDoc } from '../lib/previewDoc'
-import { CitationNote, CitationZone, Media } from '../design-system'
+import { useState, useMemo } from 'react'
+import { usePreviewDoc } from '../lib/previewDoc'
+import { Media } from '../design-system'
+import PageCitations from '../components/PageCitations'
 import { aiMediaProps } from '../lib/provenance'
 import ImageExpandButton from '../components/ImageExpandButton'
 import ImageLightbox from '../components/ImageLightbox'
@@ -82,11 +83,7 @@ export default function ArticlePage() {
   const { slug } = useParams()
   const { data: post, loading, notFound } = useSanityDoc(articleBySlugQuery, { slug })
 
-  // Register doc for the preview banner Studio deep-link (dev-only; no-op in prod).
-  useEffect(() => {
-    if (post?._id) setPreviewDoc({ id: post._id, type: 'article' })
-    return () => setPreviewDoc(null)
-  }, [post?._id])
+  usePreviewDoc(post?._id, 'article')
   const siteSettings = useSiteSettings()
   const hasDraft = useDocHasDraft(post?._id)
   // Decode first: the token check must see the text PortableText will render (#317).
@@ -112,7 +109,7 @@ export default function ArticlePage() {
 
         <Ledger
           authors={post.authors}
-          contentType="Article"
+          contentType={TYPE_LABELS.article}
           contentTypeHref={getArchivePath('article')}
           publishedAt={post.publishedAt}
           status={post.status}
@@ -135,25 +132,7 @@ export default function ArticlePage() {
           </div>
         )}
 
-        {post.citations?.length > 0 && (
-          <div className={styles.detailPageFullSpan}>
-            <CitationZone>
-              {post.citations.map((cite, i) => (
-                <CitationNote key={cite._key ?? i} index={i + 1}>
-                  {cite.text}
-                  {cite.url && (
-                    <>
-                      {' '}
-                      <a href={cite.url} target="_blank" rel="noopener noreferrer">
-                        {cite.label || cite.url}
-                      </a>
-                    </>
-                  )}
-                </CitationNote>
-              ))}
-            </CitationZone>
-          </div>
-        )}
+        <PageCitations citations={post.citations} className={styles.detailPageFullSpan} />
 
         <PageSidebar
           sections={restSections}

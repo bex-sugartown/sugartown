@@ -14,14 +14,31 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ### apps/web
 
+- #67: each project on `/projects` shows its ID, such as PROJ-005, in place of the item count. (all 7 checked in the browser, desktop and phone, light and dark)
+- #315: code sweep of the page files: about 500 fewer lines, one shared block for page endnotes, one place for library and GitHub links, and unused pages, queries and styles removed, with every page looking the same. (37 pages of the site compared before and after)
 - #397: `/people` opens the one published profile and becomes a list when a second person is published; People, Categories, Projects and Tools use the same ruled list as `/series`; a profile shows titles and skills in the facts box, site links as small tags, and case studies first. (112 smoke tests pass, two of them for `/people` with one and two people)
 - #396: `/series` lists every series, series pages show Library / Series, and a piece in a series names it above the title with a link. (all 4 series with parts listed; checked in the browser at 1280px and 375px)
 - #244: buttons, card links and links in text can point at a series, tag, category, person, tool or project page and follow it if its address changes. (all 251 published pages of the 11 linkable types resolve to their canonical address; query output for 168 pages and lists identical before and after)
 - #335: the sitemap lists all 96 glossary terms, archive filter counts match the items shown, links to nodes skip an old redirect, and the contact form loads reCAPTCHA only when someone uses it; one registry of page types replaces nine lists. (query, SEO and JSON-LD output compared for all 213 detail pages; `pnpm test:smoke` 110 passed)
+- #331: a diagram drawn twice in the same instant no longer comes out blank. (new smoke spec `mermaid-render-id`: fails on the live site before the fix, passes after)
+- #360: the four diagrams on `/platform/` pages are read from source files in `docs/diagrams/`, and two outdated workflow diagrams moved to the archive. (labels and layout size of all four identical to the live site)
+- #157: the governance page shows the next five issues, with status and last update, and a button to all open issues on GitHub, in place of an 83-row scrolling box. (`test:smoke` 114 passed, incl. new `roadmap-preview`)
+- #576: the design system page's architecture diagram shows today's six layers, contracts included, under a title that says so. (every box, arrow and label checked against the repo: `docs/diagrams/redpen-platform-design-system-layers.md`)
+- #578: the design system page lists the component registry's seven sections, each with a count and a link to it, and the registry's rows match the code again. (every file and Storybook title in a live row exists; `test:smoke` 114 passed)
+- #580: the registry page has a new introduction, and the site no longer counts "web adapters", a layer that no longer exists. (`git grep` finds the phrase in sample and story text only)
+- #574: the token, monorepo and epic lifecycle diagrams on `/platform/` pages match the repo again, each with a claim table, and the monorepo page counts 4 apps and 5 packages. (every box, arrow and label checked: `docs/diagrams/redpen-platform-*.md`)
+- #326: the daily Lighthouse run keeps every failing check per page, and drafts an issue when one starts failing or keeps failing; `/st-morning` offers the drafts, and nothing is filed without a yes. (tried on two real reports: 19 checks failing, 18 drafts, 1 left out because #214 covers it)
+- #232: six unused classes are gone from the platform pages' shared stylesheet; nothing looks different. (no reference to any of them in the six pages that import it; `test:smoke` 114 passed)
 
 ### Other
 
+- #607: every new issue is marked Content or System, and `/st-p0` builds one queue at a time. (the edited commands were run against the live board)
+- #278: page visits are counted once a day without cookies, and an issue opens by itself when visits drop sharply or the count stops. (the stored Netlify token read real totals from GitHub on 2026-12-29; 6 tests, 2 liveness probes)
+- #584: a commit is blocked when a page or component stylesheet holds a class nothing uses; the last two are removed, with nothing looking different. (`validate:dead-refs` checks 42 stylesheets; the 3 that build class names at run time are listed and skipped)
+- #291: a change to any writing or shipping prompt, or to the AI image rules, now gets a step-by-step walkthrough before it is committed. (the image steps were walked with a mock article: 3 gaps found)
 - #243: a series in Studio lists its parts read-only, with part number, type and draft state; the link is set on each part only, and the hand-filled list is gone. (series query output for all 5 series identical before and after)
+- #197: the content ontology (every type, every link between types, and whether the site follows it) is now a generated file, and CI fails when it is out of date. (53 types and 90 links; built in under a second)
+- #199: a session can look up a content type, a link between types or a glossary term by name, and gets "not found" for anything that does not exist. (`sugartown_get_ontology`; 9 tests)
 - #535: changing the AI label's look or wording runs the check against the mark stamped into images again, at commit and in CI. (`test_stamp.py` fails when the hook pattern misses a file it reads: tried with two broken patterns)
 - #550: `/st-ship --release` cuts the version inside the ship, so the tag, milestone and GitHub Release finish in the same run. (v0.45.0 had been left on one machine)
 - #551: a ship asks for approval once, after its checks have run, in one popup for Chromatic, Visual QA, release text and merge. (the 2026-12-26 ship and release took 6 popups)
@@ -30,10 +47,17 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - #552: a pull request's checks no longer fail over things it did not change: an out-of-date orphan entry is a warning, and the daily stats PR skips the schema check. (4 of 8 red CI runs from 2026-12-22 to 2026-12-27 had these two causes)
 - #555: the `PR names an issue` check is retired; the PR template still asks for `Refs #N`. (failed twice, both times wrongly)
 - #556: Dependabot can update Storybook together with its add-ons again; our own package shared its name, so it was skipped. (Dependabot log: 1 of 74 direct dependencies never checked)
+- #77: a person's bio in Studio no longer offers citation and glossary marks, which had nowhere to point. Related fields, glossary sources and pages in the graph stay as they are, with the reasons recorded. (`docs/shipped/SUG-235-content-model-consistency.md`)
 - #299: the start review now asks for the stored shape of every document and object type an epic touches, read from real documents. (docs-only; the example query was run against articles)
 - #300: the three Sanity Functions no longer carry an npm lockfile, which would have made their next deploy fail. (`npm ci` fails and `npm i` works for all three in a copy; stamping code on that install makes copies identical to the live ones)
 - #301: 57 unused stamped image copies (11.8 MB) are deleted from Sanity. (146 file assets before, 89 after, 0 unused; all 89 still load)
 - #302: Studio and `validate:content` now flag an AI image whose stamped copies no longer match its picture, tool or version. (62 live images checked by checksum: 1 out of date, `composable-platform-framework`)
+- #359: a release with a breaking change is drafted as a major version, with what broke and how to move, and Bex confirms the number; the design system has its own version. The 2026-02-01 tag is now `baseline-2026-02-01`. (the check found all six planted breaks in a test commit)
+- #233: the rule for heading and label styles gives the import path used inside the design system, and says which heading size token the check allows. (docs-only)
+- #59: one page says which sites Sugartown runs, where each is hosted, which CMS owns which content and why there are two. (`docs/architecture/platform-topology.md`)
+- #132: the monthly evidence digest shows Claude Code tokens for the month so far and the month before, and the word count of `CLAUDE.md`. (December total matches a separate count of the same transcripts; an empty folder reads "unavailable")
+- #387: `pnpm vqa:flow` walks a listed click path, captures each screen, and writes a review sheet with room for a session's comments and Bex's. (first run: Library to knowledge graph, 13 captures)
+- #188: from the next release, each issue number in a release note on the site links to its GitHub issue. (same link format as the Changelog link on the live v0.45.0 note)
 
 ---
 
@@ -2929,7 +2953,7 @@ tags[]       → tag refs (neutral chip)
 
 Initial monorepo scaffold: `sugartown-frontend` and `sugartown-sanity` imported as git
 subtrees into a pnpm workspaces + Turborepo root. History from both repos preserved intact.
-Tag: `v1.0.0-baseline`
+Tag: `baseline-2026-02-01` (named `v1.0.0-baseline` until 2026-12-28, #359)
 
 Repos merged:
 - `sugartown-frontend` (Jan 19–31) → `apps/web`

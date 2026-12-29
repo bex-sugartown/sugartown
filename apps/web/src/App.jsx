@@ -22,13 +22,12 @@ const SeriesArchivePage = lazy(() => import('./pages/SeriesArchivePage'))
 const SeriesPage = lazy(() => import('./pages/SeriesPage'))
 const CaseStudyPage = lazy(() => import('./pages/CaseStudyPage'))
 const NodePage = lazy(() => import('./pages/NodePage'))
-const TaxonomyPlaceholderPage = lazy(() => import('./pages/TaxonomyPlaceholderPage'))
+const TaxonomyDetailPage = lazy(() => import('./pages/TaxonomyDetailPage'))
 const ToolDetailPage = lazy(() => import('./pages/ToolDetailPage'))
 const TaxonomyArchivePage = lazy(() => import('./pages/TaxonomyArchivePage'))
 const PersonProfilePage = lazy(() => import('./pages/PersonProfilePage'))
 const ProjectDetailPage = lazy(() => import('./pages/ProjectDetailPage'))
 const SiteGraphPage = lazy(() => import('./pages/SiteGraphPage'))
-const SchemaErdPage = lazy(() => import('./pages/SchemaErdPage'))
 const PlatformLayout = lazy(() => import('./components/PlatformLayout/PlatformLayout'))
 const GovernancePage = lazy(() => import('./pages/platform/GovernancePage'))
 const MonorepoPage = lazy(() => import('./pages/platform/MonorepoPage'))
@@ -154,9 +153,9 @@ function App() {
 
         {/* ── Taxonomy archive routes ─────────────────────────────────── */}
         <Route path="/tags" element={<TaxonomyArchivePage />} />
-        <Route path="/tags/:slug" element={<TaxonomyPlaceholderPage />} />
+        <Route path="/tags/:slug" element={<TaxonomyDetailPage />} />
         <Route path="/categories" element={<TaxonomyArchivePage />} />
-        <Route path="/categories/:slug" element={<TaxonomyPlaceholderPage />} />
+        <Route path="/categories/:slug" element={<TaxonomyDetailPage />} />
         <Route path="/projects" element={<TaxonomyArchivePage />} />
         <Route path="/projects/:slug" element={<ProjectDetailPage />} />
         <Route path="/people" element={<TaxonomyArchivePage />} />

@@ -1,0 +1,4 @@
+flowchart TB
+    BASE["Base Tokens\nst-color-pink-500\nst-color-midnight-800\nst-space-4"] -->|"map to intent"| SEMANTIC["Semantic Tokens\nst-color-brand-primary\nst-color-bg-surface\nst-radius-card"]
+    SEMANTIC -->|"scope to surface"| COMPONENT["Component Tokens\nst-card-bg\nst-card-radius\nst-citation-color"]
+    COMPONENT -->|"consumed by"| RENDER["React Components\nCard · Button · Chip\nCallout · Citation"]

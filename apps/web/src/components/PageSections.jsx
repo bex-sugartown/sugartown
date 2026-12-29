@@ -544,6 +544,7 @@ function ImageGallerySection({ section }) {
 // (architecture flow, release process, token architecture) at column +
 // wide width before merging.
 let mermaidPromise = null
+let mermaidRenderCount = 0
 function loadMermaid() {
   // One shared load per page: imports Mermaid and the ELK layout together and
   // registers ELK once, before any diagram renders.
@@ -647,8 +648,10 @@ function MermaidDiagram({ code, direction, caption, sectionId, className, _key }
         .join('\n')
         .replace(/:::\w+/g, '')
 
-      // Generate unique ID for each render to avoid collisions
-      const renderId = `${renderIdRef.current}-${Date.now()}`
+      // Mermaid draws into the first element on the page with this id, so a
+      // repeated id leaves a blank diagram (#331). Count renders: a timestamp
+      // repeats when two renders land in the same millisecond.
+      const renderId = `${renderIdRef.current}-${++mermaidRenderCount}`
       const { svg } = await mermaid.render(renderId, themedCode)
       if (containerRef.current) {
         containerRef.current.innerHTML = svg

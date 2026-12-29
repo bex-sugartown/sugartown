@@ -13,7 +13,8 @@ import { resolveSeo } from '../../lib/seo'
 import SeoHead from '../../components/SeoHead'
 import PageSections from '../../components/PageSections'
 import usePlatformHero from '../../components/PlatformLayout/PlatformHero'
-import { CitationNote, CitationZone } from '../../design-system'
+import PageCitations from '../../components/PageCitations'
+import { isHeroSection } from '../../lib/heroUtils'
 import NotFoundPage from '../NotFoundPage'
 import pageStyles from '../pages.module.css'
 
@@ -25,12 +26,12 @@ export default function SectionShowcasePage() {
 
   // Extract heroSection settings to drive the platform hero slot.
   // heroSection is filtered out of rendered content to avoid a duplicate header.
-  const heroSection = doc?.sections?.find(s => s._type === 'heroSection' || s._type === 'hero')
-  const contentSections = doc?.sections?.filter(s => s._type !== 'heroSection' && s._type !== 'hero') ?? []
+  const heroSection = doc?.sections?.find(isHeroSection)
+  const contentSections = doc?.sections?.filter(s => !isHeroSection(s)) ?? []
 
   usePlatformHero({
     title: heroSection?.heading ?? doc?.title ?? 'Section Module Showcase',
-    subtitle: heroSection?.subheading ?? doc?.description ?? null,
+    subtitle: heroSection?.subheading ?? null,
   })
 
   if (loading) return <div className={pageStyles.loadingPage}>Loading…</div>
@@ -44,18 +45,7 @@ export default function SectionShowcasePage() {
       {contentSections.length > 0 && (
         <PageSections sections={contentSections} context="detail" />
       )}
-      {doc.citations?.length > 0 && (
-        <CitationZone>
-          {doc.citations.map((cite, i) => (
-            <CitationNote key={cite._key ?? i} index={i + 1}>
-              {cite.text}
-              {cite.url && (
-                <> <a href={cite.url} target="_blank" rel="noopener noreferrer">{cite.label || cite.url}</a></>
-              )}
-            </CitationNote>
-          ))}
-        </CitationZone>
-      )}
+      <PageCitations citations={doc.citations} />
     </>
   )
 }

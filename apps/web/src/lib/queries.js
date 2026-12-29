@@ -736,21 +736,6 @@ export const allPersonsQuery = `
   }
 `
 
-export const personBySlugQuery = `
-  *[_type == "person" && slug.current == $slug][0] {
-    _id,
-    name,
-    "slug": slug.current,
-    titles,
-    bio,
-    image {
-      asset->{ _id, url },
-      alt
-    },
-    links[]{ label, url, kind }
-  }
-`
-
 /**
  * personProfileQuery
  * Fetches a full person profile by slug, including all Stage 7 fields and
@@ -993,27 +978,6 @@ export const allProjectsQuery = `
     "tools": tools[]->{${TOOL_FRAGMENT}},
     "count": count(*[_type in ["article","node","caseStudy"] && ^._id in ${TAXONOMY_REFS}]),
     "latest": (*[_type in ["article","node","caseStudy"] && ^._id in ${TAXONOMY_REFS} && defined(publishedAt)] | order(publishedAt desc))[0].publishedAt
-  }
-`
-
-/**
- * projectBySlugQuery
- * Fetches a project by slug.current — standard routing convention.
- * projectId (PROJ-XXX) is retained as operator-facing metadata, displayed
- * on the project detail page and Studio UI, but is not the URL key.
- */
-export const projectBySlugQuery = `
-  *[_type == "project" && slug.current == $slug][0] {
-    _id,
-    projectId,
-    name,
-    "slug": slug.current,
-    description,
-    status,
-    priority,
-    "colorHex": colorHex.hex,
-    kpis,
-    "tools": tools[]->{${TOOL_FRAGMENT}}
   }
 `
 

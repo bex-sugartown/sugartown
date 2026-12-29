@@ -15,9 +15,7 @@ const TAXONOMY_TYPES = contentModels.docTypes.filter((t) => t.group === 'taxonom
 
 function TypeBadge({ group }) {
   return (
-    <span className={pageStyles[`badge${group === 'taxonomy' ? 'Taxonomy' : 'Content'}`]}>
-      {group}
-    </span>
+    <span>{group}</span>
   )
 }
 

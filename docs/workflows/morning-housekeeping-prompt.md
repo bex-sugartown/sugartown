@@ -1,5 +1,5 @@
 # PROMPT — Sugartown Morning Housekeeping
-**Version:** v4 (2026-12-27)
+**Version:** v5 (2026-12-28)
 **Run with:** Claude Code (project context required)
 **When to use:** First thing in the morning, before starting new work
 
@@ -155,6 +155,17 @@ pnpm -s validate:links
 - A `⚠️` line from `validate:links` names an entry to delete from
   `apps/web/scripts/graph-orphans-allowlist.json`. Report it under Unfinished Business. This is the
   only place that warning is read.
+
+**Lighthouse drafts** (#326)
+```bash
+pnpm -s perf:audits
+```
+- Lists audits that newly fail, or have failed 3 or more daily runs with no issue open or closed in the last 14 days. It reads
+  `origin/main`, fetched above. "No Lighthouse audit record yet" means the daily run has not
+  written one to `main`: say so and move on.
+- Report the count under Unfinished Business, and offer the drafts in Phase 3. `(PAST DUE)` on the
+  last line means the 90-day check is due: count issues whose body starts `Lighthouse audit:`, and if
+  there are none, recommend retiring the tool.
 
 **Sanity Studio** — are there available package updates?
 Check the installed `sanity` version in `apps/studio/package.json` and note it in the briefing. A full upgrade check can be done manually if needed.
@@ -408,6 +419,18 @@ nothing left to decide, open no popup.
 **Stale dev servers and orphans** are one question: "Restart the N servers that are more than a day
 old?" Name each with its port and age. On yes, stop each with `preview_stop` if `preview_list` knows
 it, otherwise `kill <pid>`, then start it again with `preview_start`.
+
+**Lighthouse drafts** are one question with `multiSelect: true`: "File issues for these Lighthouse
+failures?" Offer the first 3 in the list (it is ordered with accessibility first and performance
+last), each with its plain-English meaning and page count, plus "File none, stop offering these". Say how
+many more are waiting. For each one chosen, with labels picked by `CLAUDE.md` §Issue status:
+```bash
+pnpm -s perf:audits --body <id> | gh issue create --title "$(pnpm -s perf:audits --title <id>)" --label <labels> --body-file -
+gh project item-add 1 --owner bex-sugartown --url <issue url>
+```
+For each one offered and not chosen, run `pnpm perf:audits --accept <id> --reason "Not filed"` (with
+her reason if she gave one), so the next morning offers the next three. Commit the file it names on
+a branch into `next`. A dismissed popup files and accepts nothing.
 
 **Hard rules for execution:**
 - Never `git push --force` under any circumstances

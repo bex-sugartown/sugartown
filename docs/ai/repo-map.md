@@ -46,17 +46,21 @@ path below exists; re-check with `ls` before adding one.
 | `pnpm validate:content` | `apps/web/scripts/validate-content.js` | missing slugs and required fields, orphaned taxonomy refs, duplicate slugs, HTML entities in Portable Text, image alt text and captions (check M; `--doc <slug>` at publish) |
 | `pnpm validate:tokens` | `apps/web/scripts/validate-tokens.js` | `var(--st-*)` references that resolve to nothing; `--strict-colors` adds raw colour values |
 | `pnpm validate:contrast` | `apps/web/scripts/validate-contrast.js` | colour token pairs below WCAG 2.2 AA (4.5:1 text, 3:1 chip border) across five themes; known failures in `contrast-allowlist.json` |
+| `pnpm --filter web validate:dead-refs` | `apps/web/scripts/validate-dead-refs.js` | a `styles.x` with no class, a component prop nothing reads, and a class in an `apps/web` stylesheet that nothing uses (#584) |
 | `pnpm validate:style-mirror` | `apps/web/scripts/validate-style-mirror.js` | drift between the two copies of the hand-authored style files |
 | `pnpm validate:story-titles` | `scripts/validate-story-titles.js` | a story title that does not start with one of the six sidebar categories |
 | `pnpm validate:variant-css` | `scripts/validate-variant-css.js` | a new `*badge*`, `*pill*` or `*chip*` class in a module stylesheet outside Chip that is not in `variant-css-allowlist.json` with a reason |
 | `pnpm validate:story-structure` | `scripts/validate-story-structure.js` | a component story file with no `Default`, `Default` not first, no Snapshot, or (Components) no Guidelines or Contract story; or any story file whose Controls hold a raw object editor, a box that changes nothing or a hidden row (#515); known breaks are in `story-structure-allowlist.json` (#434) |
 | `pnpm typecheck` | `tsc` in each workspace (`apps/web/tsconfig.json` for the site) | a type error, in `.js` and `.jsx` files too, including a prop a design-system component does not accept (#503) |
 | `pnpm validate:ds-props` | `scripts/validate-ds-props.js` | two prop faults `typecheck` cannot see in `apps/web`: an untyped Sanity value given to a prop the component forbids, and an undeclared `aria-*` attribute (#473, #510) |
+| `pnpm validate:ontology` | `scripts/generate-ontology.mjs --check` | `docs/briefs/data/ontology.json` (every type, every reference field, and whether a query follows it) differing from the schemas and `queries.js`; fix with `pnpm generate:ontology` |
 | `pnpm validate:registry-stories` | `scripts/validate-registry-stories.js` | a web-component row in `component-registry.md` whose story column disagrees with the story files |
 | `pnpm validate:liveness-probes` | `scripts/validate-liveness-probes.js` | a gate that stays green on known-bad input |
 | `pnpm validate:banned-words` | `scripts/validate-banned-words.js` | a word from the words-to-avoid list in instruction files (`CLAUDE.md`, `.claude/`, `docs/conventions/`, `docs/workflows/`, `docs/ai/`) |
 | `pnpm docs:skills-index --check` | `scripts/build-skills-index.js` | a stale skills index |
 | `pnpm audit:ceiling` | `scripts/check-audit-ceiling.js` | high or critical advisories in apps/web production dependencies above the ceiling in `audit-allowlist.json`; lapsed allowlist entries |
+| `pnpm perf:audits` | `scripts/perf-audits.js` | Lighthouse audits that newly fail, or fail 3 or more daily runs with no open issue; lists them as drafted issues, never files one or fails a run. `--accept <id> --reason "…"` records a known failure (#326) |
+| `pnpm check:traffic` | `scripts/check-traffic.js` | daily page visits below 40% of their 14-day median, or no count for 3 days; opens a `traffic-alert` issue from the daily stats run and never fails it (#278) |
 | `pnpm check:bundle` | `scripts/check-bundle-budget.js` | a gzipped apps/web entry chunk above `bundle-budget.json` (run after `pnpm build`) |
 | `pnpm knip:check` | `scripts/check-knip.js` | unused files, exports and dependencies (`knip.json`); advisory until 2027-01-04, then findings not in `knip-baseline.json` |
 

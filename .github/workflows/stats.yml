@@ -14,6 +14,7 @@ on:
 
 permissions:
   contents: write
+  issues: write  # #326: perf.js reads issues; #278: check-traffic.js opens the traffic-alert issue
 
 jobs:
   collect:
@@ -47,6 +48,10 @@ jobs:
 
       - name: Install Lighthouse CI
         run: pnpm add -g @lhci/cli
+
+      # #278: the visit count ends here, before Lighthouse adds its own visits.
+      - name: Note the start time
+        run: echo "STATS_STARTED_AT=$(date +%s)000" >> "$GITHUB_ENV"
 
       # #309: one step per form factor. As a single step, a mobile failure (one 404 URL)
       # exited the shell before the desktop line ran, and continue-on-error hid it:
@@ -149,6 +154,13 @@ jobs:
           fi
         env:
           GH_TOKEN: ${{ secrets.STATS_PR_TOKEN }}
+
+      # #278: advisory, always exits 0. Runs even when an earlier step failed.
+      - name: Check for a drop in visits
+        if: ${{ !cancelled() }}
+        run: pnpm check:traffic
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       # ST-159: the accessibility assertion fails the run (a red run in Actions;
       # ci-failure-alert.yml watches only 'CI', so there is no alert). It sits last

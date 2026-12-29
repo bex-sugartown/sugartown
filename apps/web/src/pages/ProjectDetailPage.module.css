@@ -1,44 +1,6 @@
-/* ProjectDetailPage.module.css
- *
- * Layout styles for /projects/:slug dedicated project detail pages.
- * Uses --st-* tokens only. No hardcoded hex colors.
- *
- * Structured metadata is rendered by Ledger — all card
- * field/chip styles live in Ledger.module.css.
- *
- * The accent bar uses --project-accent, set inline from colorHex
- * (with var(--st-color-brand-primary) as CSS fallback).
- */
+/* ProjectDetailPage.module.css: spacing between the content lists. The wrapper is
+ * pages.module.css .entityDetailPage; metadata styles live in Ledger.module.css. */
 
-/* #394: the page wrapper is pages.module.css .entityDetailPage, as on Tool and Person; the old .projectPage lacked width:100% and shrank inside the flex parent. */
-
-/* ── Colour accent bar — width + height override for project full-width bar ── */
-/* Structural base is in pages.module.css .accentBar */
-.accentBarProject {
-  height: 6px;
-  width: 100%;
-  background: var(--project-accent, var(--st-color-brand-primary));
-}
-
-/* ── Project name (h1) ───────────────────────────────────────────── */
-.projectName {
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
-  font-weight: 700;
-  line-height: 1.15;
-  margin: 0 0 1rem;
-  color: var(--st-color-text-default);
-}
-
-/* ── Description ─────────────────────────────────────────────────── */
-/* Editorial copy — sits between the h1 and the Ledger */
-.projectDescription {
-  font-size: 1rem;
-  color: var(--st-color-text-muted);
-  line-height: 1.65;
-  margin: 0 0 1.25rem;
-}
-
-/* ── Content sections ────────────────────────────────────────────── */
 .contentSection {
   margin-top: 2rem;
 }

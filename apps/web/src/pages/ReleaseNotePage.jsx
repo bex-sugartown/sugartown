@@ -6,7 +6,6 @@
  * Ledger carries Version and Released, sections render through PageSections.
  */
 import { useParams } from 'react-router-dom'
-import { useEffect } from 'react'
 import { releaseNoteBySlugQuery } from '../lib/queries'
 import { useSanityDoc, useDocHasDraft } from '../lib/useSanityDoc'
 import { useSiteSettings } from '../lib/SiteSettingsContext'
@@ -15,8 +14,8 @@ import { getArchivePath, TYPE_LABELS } from '../lib/routes'
 import { generateJsonLd } from '../lib/jsonLd'
 import { seoShareImageUrl } from '../lib/shareImageUrl'
 import { extractLeadHero } from '../lib/heroUtils'
-import { setPreviewDoc } from '../lib/previewDoc'
-import { CitationNote, CitationZone } from '../design-system'
+import { usePreviewDoc } from '../lib/previewDoc'
+import PageCitations from '../components/PageCitations'
 import SeoHead from '../components/SeoHead'
 import Ledger from '../components/Ledger'
 import ContentNav from '../components/ContentNav'
@@ -30,10 +29,7 @@ export default function ReleaseNotePage() {
   const { slug } = useParams()
   const { data: note, loading, notFound } = useSanityDoc(releaseNoteBySlugQuery, { slug })
 
-  useEffect(() => {
-    if (note?._id) setPreviewDoc({ id: note._id, type: 'releaseNote' })
-    return () => setPreviewDoc(null)
-  }, [note?._id])
+  usePreviewDoc(note?._id, 'releaseNote')
   const siteSettings = useSiteSettings()
   const hasDraft = useDocHasDraft(note?._id)
 
@@ -64,25 +60,7 @@ export default function ReleaseNotePage() {
           <PageSections sections={restSections} context="detail" />
         )}
 
-        {note.citations?.length > 0 && (
-          <div className={styles.detailPageFullSpan}>
-            <CitationZone>
-              {note.citations.map((cite, i) => (
-                <CitationNote key={cite._key ?? i} index={i + 1}>
-                  {cite.text}
-                  {cite.url && (
-                    <>
-                      {' '}
-                      <a href={cite.url} target="_blank" rel="noopener noreferrer">
-                        {cite.label || cite.url}
-                      </a>
-                    </>
-                  )}
-                </CitationNote>
-              ))}
-            </CitationZone>
-          </div>
-        )}
+        <PageCitations citations={note.citations} className={styles.detailPageFullSpan} />
 
         <PageSidebar
           sections={restSections}

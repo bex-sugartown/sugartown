@@ -8,16 +8,21 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { PortableText } from '@portabletext/react'
 import { allGlossaryTermsQuery } from '../lib/queries'
-import { getCanonicalPath } from '../lib/routes'
+import { getCanonicalPath, LIBRARY_CRUMB } from '../lib/routes'
 import { useSanityList } from '../lib/useSanityDoc'
 import { Breadcrumb, PageHeader, Chip, SectionLabel } from '../design-system'
 import AlphaFilter from '../components/AlphaFilter'
 import SeoHead from '../components/SeoHead'
 import { toPlainText } from '../lib/plainText'
+import pageStyles from './pages.module.css'
 import styles from './GlossaryPage.module.css'
 
 // A category with no colour gets a neutral dot, so every category chip has one (ST-424).
 const NO_CATEGORY_COLOR = 'var(--st-color-text-muted)'
+
+// Module-level: a new object per render makes PortableText remount every definition.
+/** @type {Partial<import('@portabletext/react').PortableTextReactComponents>} */
+const DEFINITION_COMPONENTS = { block: { normal: ({ children }) => <>{children}</> } }
 
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')
 
@@ -66,7 +71,8 @@ export default function GlossaryArchivePage() {
     ? ALPHABET.filter((l) => l === filterLetter && byLetter[l])
     : ALPHABET.filter((l) => byLetter[l])
 
-  const jsonLd = {
+  // Memoised: SeoHead rewrites the head tags whenever this object changes.
+  const jsonLd = useMemo(() => ({
     '@context': 'https://schema.org',
     '@type': 'DefinedTermSet',
     name: 'Sugartown Glossary',
@@ -78,7 +84,7 @@ export default function GlossaryArchivePage() {
       description: toPlainText(t.definition),
       url: `https://sugartown.io/glossary/${t.slug}`,
     })),
-  }
+  }), [terms])
 
   return (
     <>
@@ -88,9 +94,9 @@ export default function GlossaryArchivePage() {
         jsonLd={jsonLd}
       />
 
-      <main className={styles.archivePage}>
+      <main className={pageStyles.archivePage}>
         <PageHeader
-          breadcrumb={<Breadcrumb items={[{ label: 'Library', href: '/library' }]} />}
+          breadcrumb={<Breadcrumb items={[LIBRARY_CRUMB]} />}
           title="Glossary"
           count={terms.length}
           description="Controlled vocabulary for Sugartown Digital. Definitions for the terms, concepts, and patterns that appear across articles, case studies, and the knowledge graph. And, filed alongside them, the Bextionary: the coinages and in-jokes Sugartown actually runs on."
@@ -168,7 +174,7 @@ export default function GlossaryArchivePage() {
                     </dt>
                     <dd className={styles.termDd}>
                       {term.definition ? (
-                        <PortableText value={term.definition} components={{ block: { normal: ({ children }) => <>{children}</> } }} />
+                        <PortableText value={term.definition} components={DEFINITION_COMPONENTS} />
                       ) : null}
                     </dd>
                   </div>

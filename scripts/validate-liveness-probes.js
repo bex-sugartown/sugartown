@@ -40,7 +40,7 @@
  *   1 — at least one gate stayed green against a known-bad input, or a probe errored
  */
 
-import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'fs'
+import { readFileSync, readdirSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'fs'
 import { resolve, dirname } from 'path'
 import { fileURLToPath, pathToFileURL } from 'url'
 import { spawnSync } from 'child_process'
@@ -51,6 +51,9 @@ import { summariseReview } from '../apps/web/scripts/stats/code-health.js'
 import { judgeCeiling } from './check-audit-ceiling.js'
 import { judgeBundle } from './check-bundle-budget.js'
 import { runKnip, flattenKnip } from './check-knip.js'
+import { judgeTraffic } from './check-traffic.js'
+import { summariseDay } from '../apps/web/scripts/stats/traffic.js'
+import { draftsFrom, updateFailing } from '../apps/web/scripts/stats/perf-audits.js'
 import { staleStamp } from '../apps/studio/functions/stamp-ai-image/stamp-record.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
@@ -778,6 +781,25 @@ function schemaParityProbes() {
   ]
 }
 
+// ─── vqa:flow fixture (#387) ─────────────────────────────────────────────────
+// A page ten viewports tall, opened from disk, so the probes need no server.
+
+const FLOW_PROBE_DIR = 'scripts/.liveness-flow'
+const FLOW_PROBE_OUT = resolve(ROOT, FLOW_PROBE_DIR, 'out')
+const FLOW_PROBE = { cmd: 'node', args: ['scripts/vqa-screenshots.mjs', '--flow', `${FLOW_PROBE_DIR}/flow.json`, '--out', FLOW_PROBE_OUT] }
+
+const resetFlowProbeOutput = () => rmSync(FLOW_PROBE_OUT, { recursive: true, force: true })
+
+function writeFlowProbe(flow) {
+  const page = tempFile(
+    `${FLOW_PROBE_DIR}/page.html`,
+    `<!doctype html><script>document.documentElement.dataset.theme = localStorage.getItem('st-theme')</script>
+<body style="margin:0"><a href="#next">Next</a><div style="height:8980px"></div>`
+  )
+  tempFile(`${FLOW_PROBE_DIR}/flow.json`, JSON.stringify({ start: pathToFileURL(page).href, steps: [], ...flow }))
+  cleanups.push(resetFlowProbeOutput)
+}
+
 const PROBES = [
   {
     gate: 'validate:tokens',
@@ -1134,6 +1156,52 @@ const PROBES = [
   },
 
   {
+    gate: 'vqa:flow (missing step)',
+    why: 'a flow step that matches nothing must stop the run and be named (#387)',
+    run: () => {
+      const step = 'No such link'
+      writeFlowProbe({ steps: [{ text: 'Next' }] })
+      const probe = gateProbe({
+        ...FLOW_PROBE,
+        success: 'stopped at the missing step and named it',
+        breakIt: () => {
+          resetFlowProbeOutput()
+          writeFlowProbe({ steps: [{ text: step }] })
+        },
+      })
+      return probe.live && !probe.out.includes(step) ? { ...probe, live: false, detail: `did not name the step: ${probe.out.slice(-300)}` } : probe
+    },
+  },
+
+  {
+    gate: 'vqa:flow (capture cap)',
+    why: 'a flow over maxCaptures must stop at the cap and say TRUNCATED (#387)',
+    run: () => {
+      writeFlowProbe({ maxCaptures: 3, scrollSlices: 10 })
+      const res = run(FLOW_PROBE.cmd, FLOW_PROBE.args)
+      const pngs = existsSync(FLOW_PROBE_OUT) ? readdirSync(FLOW_PROBE_OUT).filter((f) => f.endsWith('.png')).length : 0
+      const live = res.code === 0 && pngs === 3 && res.out.includes('TRUNCATED at 3')
+      return { live, detail: live ? 'wrote exactly 3 captures and said TRUNCATED' : `${pngs} captures, exit ${res.code}: ${res.out.trim().slice(-300)}` }
+    },
+  },
+
+  {
+    gate: 'validate:ontology',
+    why: 'a reference field added to a schema without regenerating the ontology must be caught (#197)',
+    run: () =>
+      gateProbe({
+        cmd: 'node',
+        args: ['scripts/generate-ontology.mjs', '--check'],
+        success: 'caught the new reference field',
+        breakIt: () =>
+          mutateFile(
+            'apps/studio/schemas/documents/series.ts',
+            (src) => src.replace('fields: [', "fields: [\n    {name: 'livenessProbe', type: 'reference', to: [{type: 'tag'}]},")
+          ),
+      }),
+  },
+
+  {
     gate: 'validate:registry-stories',
     why: 'a registry row that lists a story the files do not have must be caught (#421)',
     run: () =>
@@ -1174,6 +1242,22 @@ const PROBES = [
             ].join('\n')
           )
         },
+      }),
+  },
+
+  {
+    gate: 'validate:dead-refs (unused class)',
+    why: 'a class in a page stylesheet that no page uses must be caught (#584)',
+    run: () =>
+      gateProbe({
+        cmd: 'pnpm',
+        args: ['--filter', 'web', 'validate:dead-refs'],
+        success: 'caught the unused class',
+        breakIt: () =>
+          mutateFile(
+            'apps/web/src/pages/SitemapPage.module.css',
+            (src) => `${src}\n.livenessProbe {\n  display: block;\n}\n`
+          ),
       }),
   },
 
@@ -1338,6 +1422,51 @@ const PROBES = [
       broken: 1001,
       fires: (r) => r.over,
       success: 'failed a padded chunk one byte over budget',
+    }),
+  },
+  {
+    gate: 'perf:audits',
+    why: 'a Lighthouse audit that starts failing must become one draft (#326)',
+    run: () => {
+      const lhr = (score) => ({
+        fetchTime: '2026-12-28T06:00:00.000Z',
+        categories: { accessibility: { auditRefs: [{ id: 'heading-order', group: 'a11y-navigation' }] } },
+        audits: { 'heading-order': { title: 'Heading order', scoreDisplayMode: 'binary', score } },
+      })
+      return ruleProbe({
+        judge: (score) => draftsFrom(updateFailing({}, [{ url: 'https://sugartown.io/', formFactor: 'mobile', result: lhr(score) }]), {}, {}),
+        clean: 1,
+        broken: 0,
+        fires: (drafts) => drafts.length === 1 && drafts[0].id === 'heading-order',
+        success: 'drafted the failing heading-order audit',
+      })
+    },
+  },
+  {
+    gate: 'check:traffic',
+    why: 'a day with no page visits must raise the traffic alert (#278)',
+    run: () => {
+      const day = (n, visits) => summariseDay(`2026-12-${String(n).padStart(2, '0')}`,
+        visits ? [{ key: 'https://sugartown.io/', count: visits }] : [])
+      const before = Array.from({ length: 14 }, (_, i) => day(i + 1, 50))
+      return ruleProbe({
+        judge: (visits) => judgeTraffic([...before, day(15, visits)], '2026-12-15'),
+        clean: 50,
+        broken: 0,
+        fires: (alert) => alert?.kind === 'drop',
+        success: 'raised the alert for a day with no visits',
+      })
+    },
+  },
+  {
+    gate: 'check:traffic (stopped)',
+    why: 'three days without a count must raise an alert (#278)',
+    run: () => ruleProbe({
+      judge: (today) => judgeTraffic([summariseDay('2026-12-10', [])], today),
+      clean: '2026-12-12',
+      broken: '2026-12-13',
+      fires: (alert) => alert?.kind === 'stopped',
+      success: 'raised the alert on the third day without a count',
     }),
   },
   {

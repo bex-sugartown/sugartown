@@ -29,7 +29,7 @@
 
 **Call `sugartown_get_epic()` and `sugartown_get_changelog(3)` at session start**, before acting.
 
-Local MCP server at `packages/mcp-server`, started by `.mcp.json`, which rebuilds it first. With no id, `sugartown_get_epic()` returns the issues In Progress on the project board. Tools: `sugartown_get_schema`, `sugartown_get_tokens`, `sugartown_get_component`, `sugartown_check_boundary`, `sugartown_get_rule`, `sugartown_validate_field`, `sugartown_get_epic`, `sugartown_get_changelog`.
+Local MCP server at `packages/mcp-server`, started by `.mcp.json`, which rebuilds it first. With no id, `sugartown_get_epic()` returns the issues In Progress on the project board. Tools: `sugartown_get_schema`, `sugartown_get_tokens`, `sugartown_get_component`, `sugartown_check_boundary`, `sugartown_get_rule`, `sugartown_validate_field`, `sugartown_get_epic`, `sugartown_get_changelog`, `sugartown_get_ontology`.
 
 ## MCP Tool Aliases
 When Bex uses a shorthand, map it to the full tool name:
@@ -41,6 +41,7 @@ When Bex uses a shorthand, map it to the full tool name:
   validatefield  → sugartown_validate_field
   getepic        → sugartown_get_epic
   getchangelog   → sugartown_get_changelog
+  getontology    → sugartown_get_ontology
 
 ## Path-scoped rules
 
@@ -248,6 +249,14 @@ Abandoning execution returns the issue to `Todo`, or `On Hold` if blocked. Never
 `In Progress`.
 
 **Label every issue you create, from the existing labels first.** Run `gh label list --limit 200`, pick each label that fits (a topic label such as `AI Ethics`, `a11y` or `Design System`, plus a type label such as `bug` or `chore`) and pass them as `--label`. Create a label only when none fits, and say so in the reply with the reason. `/st-new-epic` keeps its own stricter Step 1 rule (never creates labels); `/st-new-tool` and bare issues follow this one. An existing issue found with no labels gets the same treatment. (2026-12-16: 69 issues had no label, and a filter on `AI Ethics` missed 11 AI-image issues.)
+
+**Set `Track` on every issue you add to the board.** `Content` is work that ends in words or images Bex approves: articles, nodes, case studies, glossary terms, page copy. Everything else is `System`. The board's Content and System views each show one Track, so an issue without one is in neither. (2026-12-29: 29 of 65 open issues were content and sat in line with system work.)
+
+```bash
+# System: cf7ef0bd   Content: 9cce2665
+gh project item-edit --project-id PVT_kwHODqg2Fc4BP7M2 --id {item_id} \
+  --field-id PVTSSF_lAHODqg2Fc4BP7M2zhvYfaY --single-select-option-id cf7ef0bd
+```
 
 **An issue labelled `cloud` may run in a cloud session.** `docs/workflows/cloud-execution.md` is
 the procedure. A cloud session never closes its issue; a local session merges the branch and
@@ -465,7 +474,7 @@ The agent — or any subagent it spawns — never edits a rule-defining file (`.
 ### Rule-file followability walkthrough
 
 **Scope is the gate's scope above (which includes `.claude/rules/**`), plus `docs/workflows/**`,
-`docs/ship-prompt.md`, and `docs/switch-prompt.md`.** Wider on purpose: the gate governs *authority to edit*, this governs
+every prompt file at `docs/*-prompt.md`, and `docs/ai/ai-generated-images.md`.** Wider on purpose: the gate governs *authority to edit*, this governs
 *whether the result can be followed*, and these prompts are followed by later sessions exactly as
 this file is. Two of the first three runs found defects in prompt files. **Updated 2026-08-19:**
 `docs/mini-release-prompt.md` retired; `docs/ship-prompt.md` is its functional successor and

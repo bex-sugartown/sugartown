@@ -2,7 +2,7 @@
 
 Contract format: `docs/briefs/design-system/ds-backbone-prd.md` §4. Props and Call sites are generated: run `pnpm validate:contracts -- --write Table`, never edit them by hand.
 
-Last verified: 2026-12-25
+Last verified: 2026-12-28
 
 ## Meaning
 
@@ -86,7 +86,7 @@ With `variant="responsive"` and `columns`, the column names on the cards come fr
 ## Call sites
 
 <!-- generated:calls -->
-Table: 26 render sites in 9 files; TableWrap: 25 render sites in 9 files, counted by `pnpm ds:usage Table`, `pnpm ds:usage TableWrap`.
+Table: 25 render sites in 9 files; TableWrap: 24 render sites in 9 files, counted by `pnpm ds:usage Table`, `pnpm ds:usage TableWrap`.
 <!-- /generated:calls -->
 
 ## Sources

@@ -91,6 +91,21 @@ presents it to Bex; Bex gives the "Visual QA approved" sign-off. The subagent
 does not replace the human approval — it replaces the ad-hoc self-review that
 used to stand in for structured evidence.
 
+## Funnel review
+
+**To review a click path rather than one page, run `pnpm vqa:flow <flow.json>` with a dev or
+preview server running.** It follows only the steps in the flow file and writes PNGs,
+`manifest.json` and `review.md` to the output folder. Keep a reusable flow in `docs/flows/`, and
+any other in the issue's `docs/drafts/` folder.
+
+1. Open every PNG and fill the agent columns of `review.md`. A row you could not see is
+   Unverified (#156).
+2. Leave the human columns empty for Bex.
+3. File each finding Bex marks "issue". The review does not replace the Visual QA gate.
+
+If the run prints `TRUNCATED`, the cap was reached: raise `maxCaptures` in the flow file or split
+the flow before calling the review complete.
+
 ## What this does not do
 
 - Does not give the final sign-off — the human still approves.

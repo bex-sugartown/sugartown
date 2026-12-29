@@ -22,6 +22,11 @@ test('G3: object and section types are found by name', () => {
   assert.ok(getSchema('textSection').fields.find((f) => f.name === 'content')?.arrayOf?.includes('block'))
 })
 
+test('#77: a bio lists the same member types as other rich text', () => {
+  const of = (type: string, field: string) => getSchema(type).fields.find((f) => f.name === field)?.arrayOf
+  assert.deepEqual(of('person', 'bio'), of('textSection', 'content'))
+})
+
 test('G3: no type in the repo returns an unparsed field or a constant name as a title', () => {
   for (const t of listTypes()) {
     for (const f of flatten(getSchema(t.name).fields)) {

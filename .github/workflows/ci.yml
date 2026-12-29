@@ -115,6 +115,9 @@ jobs:
 
       - name: Validate story titles
         run: pnpm validate:story-titles
+      # #197: docs/briefs/data/ontology.json is generated from the schemas and queries.js.
+      - name: Validate ontology
+        run: pnpm validate:ontology
       - name: Validate registry stories
         run: pnpm validate:registry-stories
       - name: Validate variant CSS
