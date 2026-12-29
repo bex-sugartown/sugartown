@@ -6,6 +6,19 @@
 
 ---
 
+## The generated spec
+
+**This map is the human view of `docs/briefs/data/ontology.json`, which is generated and wins where the two differ.** `pnpm generate:ontology` rebuilds the file from `apps/studio/schemas/` and `apps/web/src/lib/queries.js`; `pnpm validate:ontology` fails CI when the committed copy is out of date (#197).
+
+| Generated tier | Meaning | Tier in this map |
+|---|---|---|
+| `query-supported` | A query in `queries.js` follows the reference. | 🟡 or 🟢 |
+| `id-only` | A query matches on the reference id but never follows it. | 🔴 |
+| `schema-only` | The field exists; no query in `queries.js` uses it. | 🔴 |
+| `orphaned` | No query returns a document that holds the field. | ⚫ |
+
+Only this map says whether a page shows the data (🟢 displayed): that takes a person reading the page. The tiers and notes below were checked by hand on 2026-07-19.
+
 ## What this is
 
 Sugartown's content ontology — which document types point at which, through which fields, and how far each connection actually got toward a reader — was never written down. It accreted epic by epic. This is the spec that would have preceded the build: every document type and taxonomy primitive as a node, every reference field as an edge, and for each edge, an honest answer to "does this actually work."
