@@ -77,6 +77,7 @@
     "validate:graph-agreement": "pnpm --filter web validate:graph-agreement",
     "check:reviewed": "node scripts/check-reviewed-trailer.js",
     "audit:ceiling": "node scripts/check-audit-ceiling.js",
+    "check:traffic": "node scripts/check-traffic.js",
     "perf:audits": "node scripts/perf-audits.js",
     "check:bundle": "node scripts/check-bundle-budget.js",
     "knip:check": "node scripts/check-knip.js",
