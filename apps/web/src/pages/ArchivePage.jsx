@@ -45,6 +45,7 @@ import { useSanityDoc, useSanityList, useDraftIds } from '../lib/useSanityDoc'
 import { useSiteSettings } from '../lib/SiteSettingsContext'
 import { resolveSeo } from '../lib/seo'
 import { generateJsonLd } from '../lib/jsonLd'
+import { LIBRARY_CRUMB, KNOWLEDGE_GRAPH_PATH } from '../lib/routes'
 import SeoHead from '../components/SeoHead'
 import ContentCard from '../components/ContentCard'
 import { fromContentItem } from '../lib/cardModel'
@@ -307,7 +308,7 @@ function ArchiveListing({ contentType, archiveDoc, archiveSlug }) {
     : null
 
   const contentTypeLabel = isMultiType ? 'ITEMS' : contentType === 'article' ? 'ARTICLES' : contentType === 'caseStudy' ? 'CASE STUDIES' : contentType === 'releaseNote' ? 'RELEASES' : 'NODES'
-  const graphCtaHref = isMultiType ? '/knowledge-graph' : `/knowledge-graph?type=${contentType}`
+  const graphCtaHref = isMultiType ? KNOWLEDGE_GRAPH_PATH : `${KNOWLEDGE_GRAPH_PATH}?type=${contentType}`
 
   return (
     <div className={styles.archiveSection}>
@@ -518,7 +519,7 @@ export default function ArchivePage({ archiveSlug }) {
       <SeoHead seo={seo} jsonLd={generateJsonLd(null, siteSettings)} />
 
       <PageHeader
-        breadcrumb={archiveSlug !== 'library' ? <Breadcrumb items={[{ label: 'Library', href: '/library' }]} /> : undefined}
+        breadcrumb={archiveSlug !== 'library' ? <Breadcrumb items={[LIBRARY_CRUMB]} /> : undefined}
         title={<>{heading}<DraftBadge docId={archiveDoc._id} /></>}
         italic
         description={!Array.isArray(subheading) ? (subheading || undefined) : undefined}

@@ -1,3 +1,4 @@
+import { repoFileUrl } from '../../lib/routes'
 import SeoHead from '../../components/SeoHead'
 import usePlatformHero from '../../components/PlatformLayout/PlatformHero'
 import { CodeBlock, Grid, SectionLabel, StatTile } from '@sugartown/design-system'
@@ -11,19 +12,19 @@ const ARTIFACTS = [
     eyebrow: 'PRD',
     title: 'Monorepo PRD',
     body: 'Monorepo architecture — pnpm workspaces, Turbo pipeline, package boundaries, and build conventions.',
-    href: 'https://github.com/bex-sugartown/sugartown/blob/main/docs/briefs/PROJ-005-monorepo-prd.md',
+    href: repoFileUrl('docs/briefs/PROJ-005-monorepo-prd.md'),
   },
   {
     eyebrow: 'Architecture',
     title: 'Monorepo Overview',
     body: 'Package topology, workspace structure, and dependency graph for the sugartown monorepo.',
-    href: 'https://github.com/bex-sugartown/sugartown/blob/main/docs/architecture/monorepo-overview.md',
+    href: repoFileUrl('docs/architecture/monorepo-overview.md'),
   },
   {
     eyebrow: 'Architecture',
     title: 'Architecture Diagram',
     body: 'System-level diagram of app, studio, design system, and tooling layers.',
-    href: 'https://github.com/bex-sugartown/sugartown/blob/main/docs/architecture/architecture-diagram.md',
+    href: repoFileUrl('docs/architecture/architecture-diagram.md'),
   },
 ]
 
@@ -31,7 +32,6 @@ const ARTIFACTS = [
 const ARCHITECTURE_DIAGRAM = {
   _key: 'mono-architecture-flow',
   code: architectureDiagram,
-  width: 'wide',
   caption: 'Architecture flow',
 }
 

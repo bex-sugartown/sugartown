@@ -12,6 +12,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { Breadcrumb, List, PageHeader } from '../design-system'
 import AlphaFilter from './AlphaFilter'
 import { taxonomyRows, TAXONOMY_COLUMNS } from '../lib/taxonomyRows'
+import pageStyles from '../pages/pages.module.css'
 import styles from '../pages/TaxonomyArchivePage.module.css'
 
 import { snapshotStory } from '@sugartown/storybook-docs'
@@ -73,7 +74,7 @@ const mockProjects = [
 /** @param {{ title: string, lede?: string, count: number, children: React.ReactNode }} props */
 function TaxonomyShell({ title, lede, count, children }) {
   return (
-    <main className={styles.archivePage}>
+    <main className={pageStyles.archivePage}>
       <PageHeader
         breadcrumb={<Breadcrumb items={[{ label: 'Library', href: '/library' }]} />}
         title={title}

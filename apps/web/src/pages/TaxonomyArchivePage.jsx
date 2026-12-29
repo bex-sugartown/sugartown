@@ -14,7 +14,7 @@
 import { useMemo, useState } from 'react'
 import { useLocation, Link, Navigate } from 'react-router-dom'
 import { useSanityList } from '../lib/useSanityDoc'
-import { getCanonicalPath } from '../lib/routes'
+import { getCanonicalPath, LIBRARY_CRUMB } from '../lib/routes'
 import { taxonomyRows, TAXONOMY_COLUMNS } from '../lib/taxonomyRows'
 import {
   allPersonsQuery,
@@ -64,6 +64,12 @@ const ARCHIVE_CONFIG = {
 
 // ─── Flat 3-col grid (Tags) ───────────────────────────────────────────────────
 
+/** The letter a name files under; anything that is not A to Z files under "#". */
+function letterOf(name) {
+  const first = name.charAt(0)
+  return /[A-Za-z]/.test(first) ? first.toUpperCase() : '#'
+}
+
 function FlatGrid({ list }) {
   const [filterLetter, setFilterLetter] = useState(null)
 
@@ -75,19 +81,14 @@ function FlatGrid({ list }) {
   const activeLetters = useMemo(() => {
     const s = new Set()
     sorted.forEach((doc) => {
-      const first = doc.name.charAt(0)
-      s.add(/[A-Za-z]/.test(first) ? first.toUpperCase() : '#')
+      s.add(letterOf(doc.name))
     })
     return s
   }, [sorted])
 
   const filtered = useMemo(() => {
     if (!filterLetter) return sorted
-    return sorted.filter((doc) => {
-      const first = doc.name.charAt(0)
-      const key = /[A-Za-z]/.test(first) ? first.toUpperCase() : '#'
-      return key === filterLetter
-    })
+    return sorted.filter((doc) => letterOf(doc.name) === filterLetter)
   }, [sorted, filterLetter])
 
   // Split alphabetical list into 3 balanced columns
@@ -107,7 +108,7 @@ function FlatGrid({ list }) {
         <AlphaFilter
           activeLetters={activeLetters}
           filterLetter={filterLetter}
-          onSelect={(l) => setFilterLetter(l === null ? null : l === filterLetter ? null : l)}
+          onSelect={(l) => setFilterLetter(l === filterLetter ? null : l)}
         />
       </div>
       <div className={filterLetter ? styles.indexGridSingle : styles.indexGrid}>
@@ -158,9 +159,9 @@ export default function TaxonomyArchivePage() {
   }
 
   return (
-    <main className={styles.archivePage}>
+    <main className={pageStyles.archivePage}>
       <PageHeader
-        breadcrumb={<Breadcrumb items={[{ label: 'Library', href: '/library' }]} />}
+        breadcrumb={<Breadcrumb items={[LIBRARY_CRUMB]} />}
         title={config.title}
         count={list.length > 0 ? list.length : undefined}
         description={config.lede ?? undefined}

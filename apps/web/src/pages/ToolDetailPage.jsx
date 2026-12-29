@@ -4,16 +4,16 @@
  *
  * SUG-104: folio (logo + identity: eyebrow + name + description + url)
  * then content sections by type using SectionLabel + Grid.
- * All layout via shared pageStyles — no page-specific CSS module needed.
+ * Layout is shared pageStyles; the CSS module holds the logo and link styles.
  */
-import { useParams, Link } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { Breadcrumb, PageHeader } from '../design-system'
 import { toolBySlugQuery } from '../lib/queries'
-import { useEffect } from 'react'
 import { useSanityDoc } from '../lib/useSanityDoc'
-import { setPreviewDoc } from '../lib/previewDoc'
+import { usePreviewDoc } from '../lib/previewDoc'
 import { useSiteSettings } from '../lib/SiteSettingsContext'
 import { generateJsonLd } from '../lib/jsonLd'
+import { LIBRARY_CRUMB } from '../lib/routes'
 import SeoHead from '../components/SeoHead'
 import ContentList from '../components/ContentList'
 import DraftBadge from '../components/DraftBadge'
@@ -21,9 +21,6 @@ import NotFoundPage from './NotFoundPage'
 import pageStyles from './pages.module.css'
 import styles from './ToolDetailPage.module.css'
 import { MIN_INDEXABLE_ITEMS } from '../lib/indexability'
-
-// ─── Constants ────────────────────────────────────────────────────────────────
-
 
 // ─── Display label maps ───────────────────────────────────────────────────────
 
@@ -71,11 +68,7 @@ export default function ToolDetailPage() {
   const { slug } = useParams()
   const { data: tool, loading, notFound } = useSanityDoc(toolBySlugQuery, { slug })
 
-  // Register doc for the preview banner Studio deep-link (dev-only; no-op in prod).
-  useEffect(() => {
-    if (tool?._id) setPreviewDoc({ id: tool._id, type: 'tool' })
-    return () => setPreviewDoc(null)
-  }, [tool?._id])
+  usePreviewDoc(tool?._id, 'tool')
   const siteSettings = useSiteSettings()
 
   const seo = buildToolSeo(tool ?? null, siteSettings)
@@ -105,7 +98,7 @@ export default function ToolDetailPage() {
 
       {/* ── Folio ─────────────────────────────────────────────────── */}
       <PageHeader
-        breadcrumb={<Breadcrumb items={[{ label: 'Library', href: '/library' }, { label: 'Tools & Platforms', href: '/tools' }]} />}
+        breadcrumb={<Breadcrumb items={[LIBRARY_CRUMB, { label: 'Tools & Platforms', href: '/tools' }]} />}
         media={logoUrl ? (
           <img
             src={logoUrl}

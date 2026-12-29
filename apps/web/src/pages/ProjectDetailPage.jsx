@@ -2,19 +2,17 @@
  * ProjectDetailPage — renders a dedicated detail page for a Sanity `project` document.
  * Route: /projects/:slug
  *
- * EPIC-0145: replaces TaxonomyPlaceholderPage for /projects/:slug.
- * Shows a colour-accented header, description, and a Ledger
- * with status / ID / priority / categories / tags / KPIs, then a unified
- * content timeline (articles + nodes + caseStudies) using ContentCard.
+ * Header tinted with the project colour, a Ledger (ID, status, taxonomy), then one
+ * ContentList per content type.
  */
-import { useParams, Link } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { Breadcrumb, PageHeader } from '../design-system'
 import { projectDetailQuery } from '../lib/queries'
-import { useEffect } from 'react'
 import { useSanityDoc } from '../lib/useSanityDoc'
-import { setPreviewDoc } from '../lib/previewDoc'
+import { usePreviewDoc } from '../lib/previewDoc'
 import { useSiteSettings } from '../lib/SiteSettingsContext'
 import { generateJsonLd } from '../lib/jsonLd'
+import { LIBRARY_CRUMB } from '../lib/routes'
 import SeoHead from '../components/SeoHead'
 import ContentList from '../components/ContentList'
 import Ledger from '../components/Ledger'
@@ -44,11 +42,7 @@ export default function ProjectDetailPage() {
   const { slug } = useParams()
   const { data: project, loading, notFound } = useSanityDoc(projectDetailQuery, { slug })
 
-  // Register doc for the preview banner Studio deep-link (dev-only; no-op in prod).
-  useEffect(() => {
-    if (project?._id) setPreviewDoc({ id: project._id, type: 'project' })
-    return () => setPreviewDoc(null)
-  }, [project?._id])
+  usePreviewDoc(project?._id, 'project')
   const siteSettings = useSiteSettings()
 
   const seo = buildProjectSeo(project ?? null, siteSettings)
@@ -61,7 +55,7 @@ export default function ProjectDetailPage() {
       <SeoHead seo={seo} jsonLd={generateJsonLd(project, siteSettings)} />
 
       <PageHeader
-        breadcrumb={<Breadcrumb items={[{ label: 'Library', href: '/library' }, { label: 'Projects', href: '/projects' }]} />}
+        breadcrumb={<Breadcrumb items={[LIBRARY_CRUMB, { label: 'Projects', href: '/projects' }]} />}
         title={project.name}
         description={project.description ?? undefined}
         tint={project.colorHex ?? undefined}

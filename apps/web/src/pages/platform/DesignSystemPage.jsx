@@ -3,7 +3,7 @@ import SeoHead from '../../components/SeoHead'
 import usePlatformHero from '../../components/PlatformLayout/PlatformHero'
 import { Table, TableWrap, Grid, SectionLabel, StatTile, Meter } from '@sugartown/design-system'
 import { MermaidDiagram } from '../../components/PageSections'
-import { PLATFORM_ROUTES, TRUST_LINKS, FIGJAM_URLS } from '../../lib/routes'
+import { PLATFORM_ROUTES, TRUST_LINKS, FIGJAM_URLS, repoFileUrl } from '../../lib/routes'
 import stats from '../../generated/stats.json'
 import { tokenSegments } from '../../lib/stats'
 import { REGISTRY_SECTIONS } from '../../lib/registry'
@@ -38,19 +38,19 @@ const ARTIFACTS = [
     eyebrow: 'PRD',
     title: 'Design System PRD',
     body: 'Pink Moon v3.0: sharp surfaces, hot colour signal, Cormorant Garamond headings, zero radius.',
-    href: 'https://github.com/bex-sugartown/sugartown/blob/main/docs/briefs/design-system/PROJ-003-design-system-prd.md',
+    href: repoFileUrl('docs/briefs/design-system/PROJ-003-design-system-prd.md'),
   },
   {
     eyebrow: 'Brand',
     title: 'Pink Moon Manifesto',
     body: 'Visual direction, typographic voice, and colour philosophy for the Athenaeum Tradition aesthetic.',
-    href: 'https://github.com/bex-sugartown/sugartown/blob/main/docs/briefs/design-system/PROJ-003-pink-moon-manifesto.md',
+    href: repoFileUrl('docs/briefs/design-system/PROJ-003-pink-moon-manifesto.md'),
   },
   {
     eyebrow: 'Conventions',
     title: 'Token Naming',
     body: 'Concept-not-placement naming rules for --st-* tokens. Covers semantic, primitive, and theme layers.',
-    href: 'https://github.com/bex-sugartown/sugartown/blob/main/docs/conventions/token-naming.md',
+    href: repoFileUrl('docs/conventions/token-naming.md'),
   },
 ]
 

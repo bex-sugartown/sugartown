@@ -4,16 +4,15 @@
  */
 import { useParams } from 'react-router-dom'
 import { nodeBySlugQuery } from '../lib/queries'
-import { useEffect } from 'react'
 import { useSanityDoc, useDocHasDraft } from '../lib/useSanityDoc'
-import { setPreviewDoc } from '../lib/previewDoc'
+import { usePreviewDoc } from '../lib/previewDoc'
 import { useSiteSettings } from '../lib/SiteSettingsContext'
 import { resolveSeo } from '../lib/seo'
-import { getArchivePath } from '../lib/routes'
+import { getArchivePath, TYPE_LABELS } from '../lib/routes'
 import { generateJsonLd } from '../lib/jsonLd'
 import { seoShareImageUrl } from '../lib/shareImageUrl'
 import { extractLeadHero } from '../lib/heroUtils'
-import { CitationNote, CitationZone } from '../design-system'
+import PageCitations from '../components/PageCitations'
 import SeoHead from '../components/SeoHead'
 import Ledger from '../components/Ledger'
 import ContentNav from '../components/ContentNav'
@@ -28,11 +27,7 @@ export default function NodePage() {
   const { slug } = useParams()
   const { data: node, loading, notFound } = useSanityDoc(nodeBySlugQuery, { slug })
 
-  // Register doc for the preview banner Studio deep-link (dev-only; no-op in prod).
-  useEffect(() => {
-    if (node?._id) setPreviewDoc({ id: node._id, type: 'node' })
-    return () => setPreviewDoc(null)
-  }, [node?._id])
+  usePreviewDoc(node?._id, 'node')
   const siteSettings = useSiteSettings()
   const hasDraft = useDocHasDraft(node?._id)
 
@@ -54,7 +49,7 @@ export default function NodePage() {
 
         <Ledger
           authors={node.authors}
-          contentType="Node"
+          contentType={TYPE_LABELS.node}
           contentTypeHref={getArchivePath('node')}
           publishedAt={node.publishedAt}
           status={node.status}
@@ -71,25 +66,7 @@ export default function NodePage() {
           <PageSections sections={restSections} context="detail" />
         )}
 
-        {node.citations?.length > 0 && (
-          <div className={styles.detailPageFullSpan}>
-            <CitationZone>
-              {node.citations.map((cite, i) => (
-                <CitationNote key={cite._key ?? i} index={i + 1}>
-                  {cite.text}
-                  {cite.url && (
-                    <>
-                      {' '}
-                      <a href={cite.url} target="_blank" rel="noopener noreferrer">
-                        {cite.label || cite.url}
-                      </a>
-                    </>
-                  )}
-                </CitationNote>
-              ))}
-            </CitationZone>
-          </div>
-        )}
+        <PageCitations citations={node.citations} className={styles.detailPageFullSpan} />
 
         <PageSidebar
           sections={restSections}

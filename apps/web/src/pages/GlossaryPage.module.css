@@ -1,12 +1,4 @@
 /* ── Glossary Archive ─────────────────────────────────────────────────── */
-.archivePage {
-  width: 100%;
-  max-width: 1164px; /* #389: same width as the other archives (pages.module.css .archivePage) */
-  margin: 0 auto;
-  padding: 3rem 1.5rem 5rem;
-  box-sizing: border-box;
-}
-
 .filterRow {
   display: flex;
   gap: 0.4rem;

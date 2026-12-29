@@ -45,6 +45,11 @@ export const SERIES_ROUTES = {
   root: '/series',
 }
 
+/** The library (every content type), its breadcrumb, and the site-wide graph. */
+export const LIBRARY_PATH = '/library'
+export const LIBRARY_CRUMB = { label: 'Library', href: LIBRARY_PATH }
+export const KNOWLEDGE_GRAPH_PATH = '/knowledge-graph'
+
 // ⚠️  PLURALIZATION WARNING: taxonomy prefixes are irregular (category → categories, person →
 // people). Never build a URL segment by adding 's' to a _type; read TAXONOMY_NAMESPACES.
 
@@ -83,6 +88,14 @@ export const FIGJAM_URLS = {
 
 // ─── External trust links ────────────────────────────────────────────────────
 
+const REPO_URL = 'https://github.com/bex-sugartown/sugartown'
+
+/** GitHub address of a file on `main`, e.g. repoFileUrl('docs/epic-template.md'). */
+export const repoFileUrl = (path) => `${REPO_URL}/blob/main/${path}`
+
+/** GitHub address of one issue. */
+export const issueUrl = (number) => `${REPO_URL}/issues/${number}`
+
 /**
  * TRUST_LINKS — canonical external URLs for trust/transparency surfaces.
  *
@@ -90,11 +103,12 @@ export const FIGJAM_URLS = {
  * Never hard-code these URLs in components — import from here.
  */
 export const TRUST_LINKS = {
-  changelog:  'https://github.com/bex-sugartown/sugartown/blob/main/CHANGELOG.md',
-  security:   'https://github.com/bex-sugartown/sugartown/security',
-  commits:    'https://github.com/bex-sugartown/sugartown/commits/main',
+  changelog:  repoFileUrl('CHANGELOG.md'),
+  security:   `${REPO_URL}/security`,
+  commits:    `${REPO_URL}/commits/main`,
   // The project board is private (404 for visitors, #168); open issues are public.
-  issues:     'https://github.com/bex-sugartown/sugartown/issues?q=is%3Aopen',
+  issues:     `${REPO_URL}/issues?q=is%3Aopen`,
+  ciRuns:     `${REPO_URL}/actions/workflows/ci.yml`,
   storybook:  'https://pinkmoon.sugartown.io/',
 }
 
@@ -126,8 +140,8 @@ export const FOOTER_UTILITY_LINKS = [
  */
 export const ARCHIVE_PATHS = [
   ...Object.values(TYPE_ARCHIVE_PATHS),
-  '/library',
-  '/knowledge-graph', // site-wide graph (SiteGraphPage — Phase 3; redirect to /nodes until live)
+  LIBRARY_PATH,
+  KNOWLEDGE_GRAPH_PATH, // site-wide graph (SiteGraphPage)
 ]
 
 // ─── Taxonomy base paths ─────────────────────────────────────────────────────

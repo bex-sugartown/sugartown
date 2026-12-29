@@ -163,14 +163,6 @@
   color: var(--st-color-text-default);
 }
 
-.detailFeaturedImage {
-  width: 100%;
-  max-height: 480px;
-  object-fit: cover;
-  border-radius: var(--st-radius-md);
-  margin-bottom: 2rem;
-}
-
 .inlineImage {
   margin: 1.5rem 0;
   position: relative; /* positioning context for the expand button (#165) */
@@ -201,15 +193,6 @@
   margin-bottom: 2rem;
   border-bottom: 1px solid var(--st-color-rule-section);
   padding-bottom: 2rem;
-}
-
-.detailMeta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
-  font-size: 0.875rem;
-  color: var(--st-color-text-muted);
-  margin-bottom: 2.5rem;
 }
 
 .detailContent {
@@ -267,17 +250,6 @@
   border-top-color: var(--st-color-pt-divider-dark-mid);
 }
 
-/* Divider between metadata fields and body content */
-.metadataDivider {
-  border: none;
-  border-top: 1px solid var(--st-color-pt-divider-light);
-  margin: var(--st-spacing-stack-lg) 0;
-}
-
-:global([data-theme="light-pink-moon"]) .metadataDivider {
-  border-top-color: var(--st-color-pt-divider-dark-subtle);
-}
-
 /* Collapse top margin on body content following metadata section */
 .detailContent + .detailContent > :first-child {
   margin-top: 0;
@@ -316,8 +288,6 @@
   padding: 3rem 1.5rem 5rem;
   box-sizing: border-box;
 }
-
-/* ── Archive section — bordered container wrapping toolbar + content ─ */
 
 /* ── Archive section — bordered container wrapping toolbar + content ─ */
 
@@ -646,16 +616,4 @@
 /* Content area padding inside the bordered section */
 .archiveSectionContent {
   padding: 24px;
-}
-
-/* ── Detail page shared header ────────────────────────────────────── */
-.detailHeader {
-  margin-bottom: 2.5rem;
-}
-
-/* Coloured accent bar — width and background set by the caller (inline style or local override) */
-.accentBar {
-  height: 4px;
-  border-radius: var(--st-radius-xs);
-  margin-bottom: 1.25rem;
 }

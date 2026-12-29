@@ -7,39 +7,17 @@
  */
 import { useParams } from 'react-router-dom'
 import { PortableText } from '@portabletext/react'
-import { SiGithub, SiX, SiInstagram, SiYoutube, SiFacebook, SiDribbble, SiBehance, SiBluesky, SiMastodon } from '@icons-pack/react-simple-icons'
-import { Globe, Mail, Rss, ExternalLink } from 'lucide-react'
-
-/**
- * Solid LinkedIn icon — Simple Icons v13 dropped SiLinkedin.
- * SVG path from Simple Icons (CC0 licence). Renders the filled "in" logotype.
- */
-function LinkedInIcon({ size = 24, color = 'currentColor', className, ...props }) {
-  return (
-    <svg
-      role="img"
-      viewBox="0 0 24 24"
-      width={size}
-      height={size}
-      fill={color}
-      className={className}
-      xmlns="http://www.w3.org/2000/svg"
-      {...props}
-    >
-      <title>LinkedIn</title>
-      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-    </svg>
-  )
-}
+import { ExternalLink } from 'lucide-react'
 import { Breadcrumb, Avatar, Chip, PageHeader } from '../design-system'
 import { detailPTComponents as sharedPTComponents } from '../lib/portableTextComponents'
 import { personProfileQuery } from '../lib/queries'
-import { useEffect } from 'react'
 import { useSanityDoc } from '../lib/useSanityDoc'
-import { setPreviewDoc } from '../lib/previewDoc'
+import { usePreviewDoc } from '../lib/previewDoc'
 import { useSiteSettings } from '../lib/SiteSettingsContext'
 import { urlFor } from '../lib/sanity'
 import { generateJsonLd } from '../lib/jsonLd'
+import { LIBRARY_CRUMB } from '../lib/routes'
+import { SOCIAL_ICONS } from '../lib/socialIcons'
 import SeoHead from '../components/SeoHead'
 import ContentList from '../components/ContentList'
 import Ledger from '../components/Ledger'
@@ -48,24 +26,22 @@ import NotFoundPage from './NotFoundPage'
 import styles from './PersonProfilePage.module.css'
 import pageStyles from './pages.module.css'
 
-// ─── Social link platform config ─────────────────────────────────────────────
-const PLATFORM_CONFIG = {
-  linkedin:  { label: 'LinkedIn',   icon: LinkedInIcon },
-  github:    { label: 'GitHub',     icon: SiGithub },
-  x:         { label: 'X',          icon: SiX },
-  twitter:   { label: 'Twitter/X',  icon: SiX },
-  instagram: { label: 'Instagram',  icon: SiInstagram },
-  youtube:   { label: 'YouTube',    icon: SiYoutube },
-  facebook:  { label: 'Facebook',   icon: SiFacebook },
-  dribbble:  { label: 'Dribbble',   icon: SiDribbble },
-  behance:   { label: 'Behance',    icon: SiBehance },
-  bluesky:   { label: 'Bluesky',    icon: SiBluesky },
-  mastodon:  { label: 'Mastodon',   icon: SiMastodon },
-  website:   { label: 'Website',    icon: Globe },
-  email:     { label: 'Email',      icon: Mail },
-  rss:       { label: 'RSS',        icon: Rss },
-  other:     { label: 'Link',       icon: ExternalLink },
-  external:  { label: 'Link',       icon: ExternalLink },
+// Reader-facing name per platform; the icons are shared with SocialLink.
+const PLATFORM_LABELS = {
+  linkedin:  'LinkedIn',
+  github:    'GitHub',
+  x:         'X',
+  twitter:   'Twitter/X',
+  instagram: 'Instagram',
+  youtube:   'YouTube',
+  facebook:  'Facebook',
+  dribbble:  'Dribbble',
+  behance:   'Behance',
+  bluesky:   'Bluesky',
+  mastodon:  'Mastodon',
+  website:   'Website',
+  email:     'Email',
+  rss:       'RSS',
 }
 
 function buildPersonSeo(person, siteSettings) {
@@ -87,11 +63,7 @@ export default function PersonProfilePage() {
   const { slug } = useParams()
   const { data: person, loading, notFound } = useSanityDoc(personProfileQuery, { slug })
 
-  // Register doc for the preview banner Studio deep-link (dev-only; no-op in prod).
-  useEffect(() => {
-    if (person?._id) setPreviewDoc({ id: person._id, type: 'person' })
-    return () => setPreviewDoc(null)
-  }, [person?._id])
+  usePreviewDoc(person?._id, 'person')
   const siteSettings = useSiteSettings()
 
   const seo = buildPersonSeo(person ?? null, siteSettings)
@@ -100,7 +72,7 @@ export default function PersonProfilePage() {
   if (notFound || !person) return <NotFoundPage />
 
   // While there is one person, /people redirects here, so a People crumb would link to this page.
-  const trail = [{ label: 'Library', href: '/library' }]
+  const trail = [LIBRARY_CRUMB]
   if (person.personCount > 1) trail.push({ label: 'People', href: '/people' })
 
   const displayName = person.shortName || person.name
@@ -146,9 +118,8 @@ export default function PersonProfilePage() {
           {person.socialLinks?.length > 0 && (
             <ul className={styles.socialLinks} aria-label="Social profiles">
               {person.socialLinks.map((link, i) => {
-                const config = PLATFORM_CONFIG[link.platform] || PLATFORM_CONFIG.other
-                const label = link.label || config.label || link.platform
-                const IconComponent = config.icon
+                const label = link.label || PLATFORM_LABELS[link.platform] || 'Link'
+                const IconComponent = SOCIAL_ICONS[link.platform] || ExternalLink
                 return (
                   <li key={i}>
                     <Chip variant="tag" size="sm" label={label} icon={<IconComponent color="currentColor" />} href={link.url} />

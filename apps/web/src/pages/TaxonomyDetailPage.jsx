@@ -1,15 +1,14 @@
 /**
- * TaxonomyDetailPage — unified detail page for all four taxonomy types.
+ * TaxonomyDetailPage — detail page for tags and categories. People, projects and tools have
+ * pages of their own.
  *
- * Routes served (via TaxonomyPlaceholderPage re-export):
+ * Routes served:
  *   /tags/:slug          → type: tag,      query by slug.current
  *   /categories/:slug    → type: category, query by slug.current
- *   /projects/:slug      → type: project,  query by projectId (e.g. PROJ-001)
- *   /people/:slug        → type: person,   query by slug.current
  *
  * Architecture:
  *   1. Derives taxonomy type from URL path segment (pathname.split('/')[1])
- *   2. Fetches the taxonomy document by slug (or projectId for projects)
+ *   2. Fetches the taxonomy document by slug
  *   3. Fetches all associated content via contentByTaxonomyQuery (_id match)
  *   4. Category only (SUG-222): also fetches glossaryTerm docs referencing this
  *      category via glossaryTermsByCategoryQuery — kept separate from
@@ -26,27 +25,25 @@
  * always [], so this reduces to the original items.length === 0 check.
  * Invalid slug: taxonomy doc not found → NotFoundPage (404)
  */
-import { useParams, useLocation, Link } from 'react-router-dom'
+import { useParams, useLocation } from 'react-router-dom'
 import { useSanityDoc, useSanityList } from '../lib/useSanityDoc'
 import { useFilterState } from '../lib/useFilterState'
 import { paginateItems } from '../lib/applyFilters'
 import {
   tagBySlugQuery,
   categoryBySlugQuery,
-  personBySlugQuery,
-  projectBySlugQuery,
-  toolBySlugQuery,
   contentByTaxonomyQuery,
   glossaryTermsByCategoryQuery,
 } from '../lib/queries'
 import { resolveSeo } from '../lib/seo'
 import { useSiteSettings } from '../lib/SiteSettingsContext'
+import { LIBRARY_CRUMB } from '../lib/routes'
 import SeoHead from '../components/SeoHead'
 import ContentList from '../components/ContentList'
 import GlossaryTermChip from '../components/GlossaryTermChip'
 import Pagination from '../components/Pagination'
 import NotFoundPage from './NotFoundPage'
-import { Breadcrumb, PageHeader, Chip, SectionLabel } from '../design-system'
+import { Breadcrumb, PageHeader, SectionLabel } from '../design-system'
 import pageStyles from './pages.module.css'
 import { MIN_INDEXABLE_ITEMS } from '../lib/indexability'
 
@@ -62,7 +59,6 @@ const TAXONOMY_CONFIG = {
     pluralLabel: 'Tags',
     archivePath: '/tags',
     query: tagBySlugQuery,
-    buildParams: (slug) => ({ slug }),
   },
   categories: {
     type: 'category',
@@ -70,55 +66,23 @@ const TAXONOMY_CONFIG = {
     pluralLabel: 'Categories',
     archivePath: '/categories',
     query: categoryBySlugQuery,
-    buildParams: (slug) => ({ slug }),
     // Category is the only taxonomy type glossaryTerm actually references
     // (glossaryTerm.categories[]) — SUG-222. Presence of this key is what
     // gates the "Glossary Terms" section and the "Content" sub-heading below;
     // other taxonomy types are unaffected.
     glossaryTermsQuery: glossaryTermsByCategoryQuery,
   },
-  people: {
-    type: 'person',
-    label: 'Person',
-    pluralLabel: 'People',
-    archivePath: '/people',
-    query: personBySlugQuery,
-    buildParams: (slug) => ({ slug }),
-  },
-  projects: {
-    type: 'project',
-    label: 'Project',
-    pluralLabel: 'Projects',
-    archivePath: '/projects',
-    query: projectBySlugQuery,
-    buildParams: (slug) => ({ slug }),
-  },
-  tools: {
-    type: 'tool',
-    label: 'Tool',
-    pluralLabel: 'Tools & Platforms',
-    archivePath: '/tools',
-    query: toolBySlugQuery,
-    buildParams: (slug) => ({ slug }),
-  },
 }
 
 // ─── TaxonomyHeader ───────────────────────────────────────────────────────────
 
 function TaxonomyHeader({ taxDoc, config, itemCount }) {
-  const name = taxDoc.name ?? taxDoc.title ?? taxDoc.projectId ?? 'Untitled'
+  const name = taxDoc.name ?? 'Untitled'
   const description = taxDoc.description ?? null
-  const backPath = config.archivePath
-
-  const breadcrumb = config.type === 'person' ? (
-    <Breadcrumb items={[{ label: config.pluralLabel, href: backPath }]} />
-  ) : (
-    <Breadcrumb items={[{ label: 'Library', href: '/library' }, { label: config.pluralLabel, href: backPath }]} />
-  )
 
   return (
     <PageHeader
-      breadcrumb={breadcrumb}
+      breadcrumb={<Breadcrumb items={[LIBRARY_CRUMB, { label: config.pluralLabel, href: config.archivePath }]} />}
       title={name}
       count={itemCount > 0 ? itemCount : undefined}
       description={description ?? undefined}
@@ -140,7 +104,7 @@ export default function TaxonomyDetailPage() {
   // Resolve query + params up front — fall back to null query if config is unknown
   // so hooks are always called unconditionally (React rules-of-hooks requirement).
   const query = config?.query ?? null
-  const params = config ? config.buildParams(slug) : {}
+  const params = config ? { slug } : {}
 
   // Fetch taxonomy document — query is null when config is unknown (returns { notFound: true })
   const { data: taxDoc, loading: taxLoading, notFound } = useSanityDoc(query, params)
@@ -153,8 +117,8 @@ export default function TaxonomyDetailPage() {
   )
 
   // Glossary terms referencing this taxonomy doc — category only (SUG-222).
-  // config?.glossaryTermsQuery is undefined for tags/projects/people/tools,
-  // so this resolves to a null query and terms stays [] for those types,
+  // config?.glossaryTermsQuery is undefined for tags,
+  // so this resolves to a null query and terms stays [] for them,
   // leaving their behavior unchanged.
   const { data: allTerms, loading: termsLoading } = useSanityList(
     taxonomyId && config?.glossaryTermsQuery ? config.glossaryTermsQuery : null,
