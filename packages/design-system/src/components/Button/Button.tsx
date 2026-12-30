@@ -24,6 +24,8 @@ export interface ButtonProps {
    */
   openInNewTab?: boolean;
   type?: 'button' | 'submit' | 'reset';
+  /** Marks a button as chosen or not, in a list where one of them is selected (#612). */
+  'aria-pressed'?: boolean;
 }
 
 /**

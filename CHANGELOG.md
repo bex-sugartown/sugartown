@@ -15,6 +15,11 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 ### apps/web
 
 - #590: person, project, tool and series pages use the shared SEO rules, glossary terms starting with a digit are listed, a case study with two lead cards no longer pushes its sidebar down, and the old graph view inside archives now opens the knowledge graph. (page tests 114 passed; build ok)
+- #592: the content check now reports a card image or share image with no alt text, and the draft template has a Caption column. (two new liveness probes pass; 6 live images fail the check until they get alt text)
+- #612: the knowledge graph has a Find in graph list, so a keyboard or screen reader can select and open any project, category or item; the Button component accepts aria-pressed. (click-path smoke 13/13; flow captures the selected state)
+- #597: the POC site builds from main again, and poc.sugartown.io shows the current theme. (Vercel setting; live `data-theme` read "light-pink-moon light-shop")
+- #616: the ship's review trailer template now gives a commit the coverage check accepts. (followability walkthrough in the commit)
+- #603: the schema diagram on /platform/cms draws the glossary related-content links it was missing. (6 links added, 3 body-text ones removed; relationships now read from ontology.json)
 - #615: on a phone, left-to-right diagrams are drawn top to bottom, so the governance diagrams can be read. (375px: drawn scale 0.12 and 0.15 before, 1.00 and 0.55 after)
 - #611: the knowledge graph opens with the legend clear of the dots, no hub label cut or covered, tag names on hover, and fullscreen keeps focus and scroll. (browser checks at 1280px and 375px; tag label #94a3b8 on #141830 in both themes; click-path smoke 12/12)
 - #610: the top menu, desktop and phone, marks the section you are in on every page under it, such as Library on the knowledge graph. (checked at 1280px and 375px; 141 unit tests)

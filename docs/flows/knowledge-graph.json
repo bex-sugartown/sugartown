@@ -8,6 +8,7 @@
     { "role": "button", "name": "Nodes", "label": "filter-nodes" },
     { "role": "button", "name": "All", "label": "filter-all" },
     { "selector": "main canvas", "label": "click-graph-centre" },
+    { "role": "button", "name": "Sugartown CMS", "label": "select-by-name" },
     { "role": "button", "name": "Fullscreen", "label": "fullscreen" }
   ]
 }
