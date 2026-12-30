@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" data-theme="light-pink-moon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ST-613 vspec: release notes under Platform</title>
+<link rel="stylesheet" href="../../apps/web/src/design-system/styles/tokens.css">
+<link rel="stylesheet" href="../../apps/web/src/design-system/styles/theme.pink-moon.css">
+<link rel="stylesheet" href="../conventions/doc-base.css">
+<style>
+/* Template-only styles. Every value is a Pink Moon token. The shared base is ../conventions/doc-base.css. */
+:root{--doc-max-width:1000px;--doc-line-height:1.5;--doc-h1-gap:var(--st-space-1);--doc-p-gap:var(--st-space-2)}
+h2{font-size:var(--st-font-size-xl);margin:var(--st-space-8) 0 var(--st-space-2);padding-top:var(--st-space-5);border-top:1px solid var(--st-color-rule-accent)}
+
+.vspecNote{background:var(--st-color-bg-surface);border:1px solid var(--st-color-border-strong);padding:var(--st-space-3) var(--st-space-4);margin:var(--st-space-4) 0;font-size:var(--st-font-size-sm)}
+.vspecPass,.vspecFail{font-weight:var(--st-font-weight-bold);padding:0 var(--st-space-2);border:2px solid var(--st-color-border-strong)}
+.vspecPass{border-color:var(--st-posture-strong)}
+.vspecFail{border-color:var(--st-color-error)}
+.vspecTag{display:inline-block;font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs);font-weight:var(--st-font-weight-bold);padding:var(--st-space-half) var(--st-space-2);border:1px solid var(--st-color-border-strong);color:var(--st-color-text-default);background:var(--st-color-bg-surface-strong)}
+.vspecTagAfter{border-color:var(--st-color-brand-primary);color:var(--st-color-text-brand)}
+.vspecPair{display:grid;grid-template-columns:1fr 1fr;gap:var(--st-space-4)}
+@media (max-width:768px){.vspecPair{grid-template-columns:1fr}}
+.vspecFrame{border:1px solid var(--st-color-border-default);background:var(--st-color-bg-surface);padding:var(--st-space-3);font-size:var(--st-font-size-sm)}
+.vspecCaption{font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs);color:var(--st-color-text-muted);margin-top:var(--st-space-2)}
+.vspecChecklist{list-style:none;padding:0;margin:var(--st-space-2) 0}
+.vspecChecklist li{padding:var(--st-space-1) 0}
+.vspecScreen{border:1px solid var(--st-color-border-strong);overflow:hidden;margin:var(--st-space-2) 0 var(--st-space-4)}
+.vspecScreen iframe{border:0;display:block;transform-origin:0 0}
+.vspecDesk{height:640px}
+.vspecDesk iframe{width:1280px;height:900px}
+.vspecPhone{width:392px;max-width:100%;height:780px}
+.vspecPhone iframe{width:390px;height:780px}
+.vspecSpec{padding:var(--st-space-2) var(--st-space-3);font-size:var(--st-font-size-sm)}
+</style>
+</head>
+<body>
+<main>
+<button class="docThemeToggle" id="themeToggle" aria-pressed="false">Switch to dark view</button>
+<h1>ST-613 · Release notes move under Platform</h1>
+<p>Issue #613. Phase 0 visual spec. Class names are the production names. Values are tokens unless marked. Code read from <code>origin/next</code> at 21d3b1bd.</p>
+<div class="vspecNote"><strong>Status:</strong> awaiting Bex sign-off. Nothing in <code>apps/web/src/</code> changes until the Phase 0 boxes are ticked. Seven open decisions are in section 9.</div>
+<h2>1. Interactive prototype</h2>
+<div id="prototype"><p>Each frame is the live page of 2026-12-30 (real header, hero, menu, titles and styles, captured with headless Playwright) with the change applied to it. Page 1 of 3 of the list; the other rows, sort and grid view do not work here. Links between list, one release (v0.45.0) and Governance work. On the phone frames, the "Platform" button opens the menu. The theme button at the top switches the frames too.</p>
+<h3>A. List, /platform/releases</h3>
+<p><span class="vspecTag vspecTagAfter">AFTER</span> Desktop, 1280px wide, scaled to fit. Scroll inside the frame. <a href="frame-list.html" target="_blank">Open full size</a></p>
+<div class="vspecScreen vspecDesk"><iframe src="frame-list.html" title="A. List, /platform/releases, desktop"></iframe></div>
+<p><span class="vspecTag vspecTagAfter">AFTER</span> Phone, 390px wide.</p>
+<div class="vspecScreen vspecPhone"><iframe src="frame-list.html" title="A. List, /platform/releases, phone"></iframe></div>
+<h3>B. One release, /platform/releases/release-note-v0-45-0 (recommended header)</h3>
+<p><span class="vspecTag vspecTagAfter">AFTER</span> Desktop, 1280px wide, scaled to fit. Scroll inside the frame. <a href="frame-detail.html" target="_blank">Open full size</a></p>
+<div class="vspecScreen vspecDesk"><iframe src="frame-detail.html" title="B. One release, /platform/releases/release-note-v0-45-0 (recommended header), desktop"></iframe></div>
+<p><span class="vspecTag vspecTagAfter">AFTER</span> Phone, 390px wide.</p>
+<div class="vspecScreen vspecPhone"><iframe src="frame-detail.html" title="B. One release, /platform/releases/release-note-v0-45-0 (recommended header), phone"></iframe></div>
+<h3>C. Governance, with the menu item and the "All release notes" link (under the Recent releases table)</h3>
+<p><span class="vspecTag vspecTagAfter">AFTER</span> Desktop, 1280px wide, scaled to fit. Scroll inside the frame. <a href="frame-governance.html" target="_blank">Open full size</a></p>
+<div class="vspecScreen vspecDesk"><iframe src="frame-governance.html" title="C. Governance, with the menu item and the "All release notes" link (under the Recent releases table), desktop"></iframe></div>
+<p><span class="vspecTag vspecTagAfter">AFTER</span> Phone, 390px wide.</p>
+<div class="vspecScreen vspecPhone"><iframe src="frame-governance.html" title="C. Governance, with the menu item and the "All release notes" link (under the Recent releases table), phone"></iframe></div>
+<h3>D. Alternative to B: the release keeps its own heading, no Platform band (decision 1)</h3>
+<p><span class="vspecTag vspecTagAfter">AFTER</span> Desktop, 1280px wide, scaled to fit. Scroll inside the frame. <a href="frame-detail-own-hero.html" target="_blank">Open full size</a></p>
+<div class="vspecScreen vspecDesk"><iframe src="frame-detail-own-hero.html" title="D. Alternative to B: the release keeps its own heading, no Platform band (decision 1), desktop"></iframe></div>
+<p><span class="vspecTag vspecTagAfter">AFTER</span> Phone, 390px wide.</p>
+<div class="vspecScreen vspecPhone"><iframe src="frame-detail-own-hero.html" title="D. Alternative to B: the release keeps its own heading, no Platform band (decision 1), phone"></iframe></div>
+</div>
+<h2>2. Before and after</h2>
+<div class="vspecPair">
+<div class="vspecFrame"><span class="vspecTag">BEFORE</span><figure style="margin:var(--st-space-2) 0 0"><img src="ST-613-before-live-2026-12-30-list.webp" alt="Release notes list today, with a Library back link and no left menu" style="max-width:100%"><figcaption class="vspecCaption">Captured 2026-12-30 · sugartown.io/releases</figcaption></figure></div>
+<div class="vspecFrame"><span class="vspecTag vspecTagAfter">AFTER</span><p>Frame A. Platform band, left menu, "Platform" back link.</p></div>
+</div><div class="vspecPair">
+<div class="vspecFrame"><span class="vspecTag">BEFORE</span><figure style="margin:var(--st-space-2) 0 0"><img src="ST-613-before-live-2026-12-30-detail.webp" alt="Release v0.45.0 today, centred heading, no left menu, no back link" style="max-width:100%"><figcaption class="vspecCaption">Captured 2026-12-30 · sugartown.io/releases/release-note-v0-45-0</figcaption></figure></div>
+<div class="vspecFrame"><span class="vspecTag vspecTagAfter">AFTER</span><p>Frame B (or D). Left menu, breadcrumb, "On this page" rail kept.</p></div>
+</div><div class="vspecPair">
+<div class="vspecFrame"><span class="vspecTag">BEFORE</span><figure style="margin:var(--st-space-2) 0 0"><img src="ST-613-before-live-2026-12-30-governance.webp" alt="Governance page today, left menu without Release notes" style="max-width:100%"><figcaption class="vspecCaption">Captured 2026-12-30 · sugartown.io/platform/governance</figcaption></figure></div>
+<div class="vspecFrame"><span class="vspecTag vspecTagAfter">AFTER</span><p>Frame C.</p></div>
+</div>
+<h2>3. Behaviour annotations</h2>
+<table>
+<tr><th>Item</th><th>Spec</th></tr>
+<tr><td>Active state</td><td>On the list and on every release: "Release notes" is the current item (2px pink left border, default text, weight 500, <code>aria-current="page"</code>) and the "Governance" label is pink. Today an item that is a full page is current only on an exact path match, and the label only under <code>/platform/governance</code> (<code>PlatformSidebar.jsx</code>), so both need the <code>/platform/releases/*</code> case. "Release notes" is never current on the Governance page.</td></tr>
+<tr><td>Hash/anchor behaviour</td><td>The menu item is a page, not an anchor: it opens <code>/platform/releases</code>. "On this page" items on a release jump to the heading and set <code>#heading</code>, same as today.</td></tr>
+<tr><td>Scroll-spy</td><td>Left menu: none on these pages (same as Component registry). Right rail: same as PageSidebar today. Build check: the left menu watches ids such as <code>roadmap</code>; a release heading with the same id must not light a Governance item.</td></tr>
+<tr><td>Sticky/fixed</td><td>Left menu and right rail are sticky, both from the existing Sidebar primitive. Each scrolls on its own if taller than the window.</td></tr>
+<tr><td>Mobile collapse</td><td>Below 1024px both rails hide. List: one "Platform" button in the strip under the header. One release: one strip with two buttons, "Platform" and "Contents" (decision 3). Each opens its own drawer. Today both pages would draw a fixed strip at the same position, one over the other.</td></tr>
+<tr><td>Click side-effects</td><td>Choosing "Release notes" loads the list at the top and closes the drawer (same as other menu pages). "All release notes" and the breadcrumb are same-tab, in-app links. Old <code>/releases</code> addresses: 301 from Netlify, and an in-app redirect for client-side links.</td></tr>
+</table>
+<h2>4. Contrast, measured</h2>
+<table>
+<tr><th>Pair</th><th>Light ratio</th><th>Dark ratio</th><th>Verdict</th></tr>
+<tr><td>Menu: current item "Release notes"</td><td>17.12</td><td>17.50</td><td><span class="vspecPass">Pass</span></td></tr>
+<tr><td>Menu: "Governance" label, section current</td><td>5.47</td><td>5.99</td><td><span class="vspecPass">Pass</span></td></tr>
+<tr><td>Menu: other items</td><td>4.68</td><td>7.24</td><td><span class="vspecPass">Pass</span></td></tr>
+<tr><td>Breadcrumb links</td><td>4.68</td><td>7.24</td><td><span class="vspecPass">Pass</span></td></tr>
+<tr><td>List column heads, version, date</td><td>4.68</td><td>7.24</td><td><span class="vspecPass">Pass</span></td></tr>
+<tr><td>List row title</td><td>17.12</td><td>17.50</td><td><span class="vspecPass">Pass</span></td></tr>
+<tr><td>"All release notes" link, at rest</td><td>4.68</td><td>7.24</td><td><span class="vspecPass">Pass</span></td></tr>
+<tr><td>"On this page" items</td><td>4.68</td><td>7.24</td><td><span class="vspecPass">Pass</span></td></tr>
+<tr><td>Phone strip button</td><td>18.75</td><td>12.08</td><td><span class="vspecPass">Pass</span></td></tr>
+</table>
+<p><strong>Measured</strong> 2026-12-30 on the computed colours of the frames, served on localhost. The platform band's white text sits on a photograph and gradient and is not measured; it is the same band as today.</p>
+<p><strong>Command for the specimens below:</strong> <code>pnpm --filter web validate:vspec-contrast ../../docs/drafts/ST-613/ST-613-platform-releases.contrast.json</code></p>
+<div class="vspecFrame"><div class="vspecSpec" data-cell="menu-current" style="color:var(--st-color-text-default);font-weight:500">Release notes (menu, current)</div><div class="vspecSpec" data-cell="menu-label" style="color:var(--st-color-text-brand);font-weight:700">GOVERNANCE (menu label, current)</div><div class="vspecSpec" data-cell="menu-item" style="color:var(--st-color-text-muted)">Roadmap (menu, other)</div><div class="vspecSpec" data-cell="crumb" style="color:var(--st-breadcrumb-link-color)">PLATFORM / RELEASE NOTES (breadcrumb)</div><div class="vspecSpec" data-cell="row-title" style="color:var(--st-color-text-primary)">Release Note — v0.45.0 (row title)</div><div class="vspecSpec" data-cell="row-meta" style="color:var(--st-color-text-muted)">V0.45.0 · 26 Dec 2026 (row version and date)</div><div class="vspecSpec" data-cell="all-link" style="color:var(--st-color-text-muted);font-weight:700">ALL RELEASE NOTES (link at rest)</div><div class="vspecSpec" data-cell="all-hover" style="color:var(--st-color-text-brand);font-weight:700">ALL RELEASE NOTES (link hover, as proposed)</div></div>
+<h2>5. Class naming table</h2>
+<table>
+<tr><th>Class or selector</th><th>Closest existing pattern</th><th>Decision</th></tr>
+<tr><td>No new class</td><td><code>Breadcrumb</code>, <code>.archiveSection</code> and toolbar, <code>.detailPage[data-has-margin]</code>, <code>.trustLink</code>, SidebarNav link classes, ContentsStrip <code>.strip</code></td><td>All reused. A plain <code>div</code> wraps breadcrumb and page; <code>.hub</code> is not used, because its own side padding would leave 262px of text on a 390px phone (measured while building the frames).</td></tr>
+<tr><td><code>.detailPage[data-nested]</code> (new modifier, pages.module.css)</td><td><code>.detailPage[data-no-sidebar]</code></td><td>Removes the page's own max width and side padding, which the Platform column already supplies.</td></tr>
+<tr><td><code>.strip</code> gains <code>gap: var(--st-space-2)</code></td><td><code>.strip</code></td><td>Extend. Room between the two phone buttons.</td></tr>
+</table>
+<h2>6. Component choice audit</h2>
+<table>
+<tr><th>Need</th><th>Candidates</th><th>Decision</th></tr>
+<tr><td>List of releases</td><td>DS <code>List</code> through <code>ContentList</code>; <code>ContentCard</code> grid</td><td>Reuse the listing as it is (same rows, sort, view toggle, pagination). It moves from inside <code>ArchivePage</code> to be rendered in PlatformLayout.</td></tr>
+<tr><td>Page band</td><td><code>usePlatformHero</code>; the release's own <code>heroSection</code></td><td>Reuse <code>usePlatformHero</code> (decision 1). No new component.</td></tr>
+<tr><td>Back link</td><td>DS <code>Breadcrumb</code>; <code>.backLink</code></td><td><code>Breadcrumb</code>, unchanged.</td></tr>
+<tr><td>Menu item</td><td><code>PlatformSidebar</code> NAV_SECTIONS</td><td>One data row, plus the current-state rule in section 3.</td></tr>
+<tr><td>Two phone buttons</td><td><code>ContentsStrip</code> twice; one strip with two triggers; a new toolbar</td><td>Extend <code>ContentsStrip</code> so one strip holds both triggers. The exact prop is a build choice; no new component.</td></tr>
+<tr><td>"All release notes"</td><td><code>.trustLink</code>; DS <code>Button</code> tertiary</td><td><code>.trustLink</code>, first in the row that already holds "Full changelog".</td></tr>
+</table>
+<h2>7. Token list</h2>
+<table>
+<tr><th>Role</th><th>Tokens</th></tr>
+<tr><td>Text</td><td><code>--st-color-text-default</code>, <code>--st-color-text-muted</code>, <code>--st-color-text-brand</code>, <code>--st-color-text-primary</code></td></tr>
+<tr><td>Menu border</td><td><code>--st-color-brand-primary</code></td></tr>
+<tr><td>Breadcrumb</td><td><code>--st-breadcrumb-*</code> (component tokens, unchanged)</td></tr>
+<tr><td>Spacing</td><td><code>--st-space-2</code>, <code>--st-space-4</code>, <code>--st-space-sidebar</code>, <code>--st-space-sidebar-gap</code>, <code>--st-space-section-break-detail</code></td></tr>
+</table>
+<h2>8. Governance checks</h2>
+<table>
+<tr><th>Check</th><th>Applies</th><th>Evidence</th></tr>
+<tr><td>Phase 0 trigger (unreviewed visual format)</td><td>Yes</td><td>Issue #613, Visual section</td></tr>
+<tr><td>Nav annotations (six)</td><td>Yes</td><td>Section 3</td></tr>
+<tr><td>Interactive prototype</td><td>Yes (drawer, sticky)</td><td>Section 1, <code>frame.js</code></td></tr>
+<tr><td>CSS class reuse audit</td><td>Yes</td><td>Section 5</td></tr>
+<tr><td>Component choice audit</td><td>Yes</td><td>Section 6</td></tr>
+<tr><td>Content Write Gate</td><td>Not for this spec</td><td>Reads of published Sanity content only. New reader-facing strings are in code: decision 6.</td></tr>
+<tr><td>Rule-file write gate</td><td>At build, if the ship or release prompts change</td><td><code>git grep "/releases" origin/next -- docs/ship-prompt.md docs/workflows .claude</code> found no old address to change.</td></tr>
+<tr><td>Diagram red-pen gate</td><td>No</td><td>No diagram</td></tr>
+</table>
+<h2>9. Decisions answered</h2>
+<ol><li><strong>Header of one release:</strong> Recommended: the Platform band with the version as title and the release's scope line under it (frame B), like every other Platform page. Cost: the content starts about 400px lower than in frame D, and the scope line is large and long on a phone. <em>Open.</em></li><li><strong>"On this page" rail on one release:</strong> Recommended: keep it (frames B, D). Other Platform pages have no right rail; a release has about ten headings. Cost: three columns, so the text column is 693px at 1280px and 517px at 1024px. <em>Open.</em></li><li><strong>Two menus on a phone:</strong> Recommended: one strip, two buttons. Cost: a small change to ContentsStrip. The other way is to put "On this page" inside the Platform drawer. <em>Open.</em></li><li><strong>Breadcrumb:</strong> Recommended: "← Platform" on the list, "← Platform / Release notes" on a release. A release page has no back link today, so this one is new. <em>Open.</em></li><li><strong>Menu position:</strong> Recommended: directly after "Recent releases", as drawn. It is the one item in that group that opens a page; the others jump down the Governance page. <em>Open.</em></li><li><strong>Line under "Release notes":</strong> Recommended copy: "What shipped in each version of this site, newest first." The list has no description today. The other choice is title only. <em>Open.</em></li><li><strong>Hover colour of the links under the table:</strong> Recommended: change <code>.trustLink:hover</code> from <code>--st-color-brand-primary</code> to <code>--st-color-text-brand</code>. The current hover colour is 3.2:1 on the light background (comment in PlatformSidebar.module.css, #271), and the new link would inherit it. It also changes "Full changelog", "Commit log" and every other use. <em>Open.</em></li></ol>
+<h2>10. Change-specific sections</h2>
+<h3>Addresses and readers of the old path (for the build, not a visual choice)</h3>
+<ul>
+<li>The header menu's "Release Notes" item points at the <code>releases</code> archivePage document, which <code>getCanonicalPath</code> turns into <code>/releases</code> (<code>routes.js</code>). It must resolve to the new address.</li>
+<li>The namespace also works as an archivePage slug: <code>App.jsx</code>, <code>prerender-index-routes.mjs</code> (<code>path.slice(1)</code>) and <code>urls-rules.js</code> assume the path is the slug. With a two-segment path the list would not be prerendered and <code>validate:urls</code> would warn.</li>
+<li>A Netlify 301 does not catch a link clicked inside the app, so <code>App.jsx</code> also needs redirect routes for <code>/releases</code> and <code>/releases/:slug</code>.</li>
+<li>One published node, <code>poc-platform-agnostic-by-design</code>, links to <code>/releases/release-note-v0-25-0</code> in its text (Sanity query, 2026-12-30). The 301 covers it; changing it is a content edit.</li>
+<li>Already done in Studio: the Library's content types hold no release note, and the header's Platform menu has "Release Notes" (Sanity query, 2026-12-30).</li>
+</ul>
+<h2>11. Phase 0 checklist</h2>
+<ul class="vspecChecklist"><li>[ ] vspec reviewed</li><li>[ ] class table approved</li><li>[ ] component choice audit approved</li><li>[ ] open decisions answered</li></ul>
+</main>
+<script src="../conventions/doc-theme-toggle.js"></script>
+<script>
+(function () {
+  var frames = document.querySelectorAll('.vspecScreen iframe')
+  function fit () { frames.forEach(function (f) { var box = f.parentElement, s = Math.min(1, box.clientWidth / f.offsetWidth); f.style.transform = 'scale(' + s + ')'; if (box.classList.contains('vspecDesk')) box.style.height = Math.round(f.offsetHeight * s) + 'px' }) }
+  function theme () { var t = document.documentElement.getAttribute('data-theme'); frames.forEach(function (f) { f.contentWindow.postMessage(t, '*') }) }
+  new MutationObserver(theme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+  frames.forEach(function (f) { f.addEventListener('load', theme) })
+  addEventListener('resize', fit); fit()
+})()
+</script>
+</body>
+</html>
