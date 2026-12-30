@@ -82,7 +82,9 @@ export default function ToolDetailPage() {
   const kindLabel = KIND_LABELS[tool.kind] ?? tool.kind ?? null
   const eyebrow   = [typeLabel, kindLabel].filter(Boolean).join(' · ')
 
-  const logoUrl = tool.logo?.asset?.url ?? null
+  // Raster logos are drawn at 72px, so ask for three times that; an SVG takes no size (#630).
+  const logoAsset = tool.logo?.asset?.url ?? null
+  const logoUrl = !logoAsset || logoAsset.endsWith('.svg') ? logoAsset : `${logoAsset}?w=216&fit=max&auto=format`
 
   return (
     <main className={pageStyles.entityDetailPage}>

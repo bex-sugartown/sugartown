@@ -13,18 +13,13 @@ import { articleBySlugQuery } from '../lib/queries'
 import { useSanityDoc, useDocHasDraft } from '../lib/useSanityDoc'
 import { useSiteSettings } from '../lib/SiteSettingsContext'
 import { resolveSeo } from '../lib/seo'
-import { urlFor } from '../lib/sanity'
 import { getArchivePath, TYPE_LABELS } from '../lib/routes'
 import { generateJsonLd } from '../lib/jsonLd'
 import { seoShareImageUrl } from '../lib/shareImageUrl'
 import { extractLeadHero } from '../lib/heroUtils'
-import { useState, useMemo } from 'react'
+import { useMemo } from 'react'
 import { usePreviewDoc } from '../lib/previewDoc'
-import { Media } from '../design-system'
 import PageCitations from '../components/PageCitations'
-import { aiMediaProps } from '../lib/provenance'
-import ImageExpandButton from '../components/ImageExpandButton'
-import ImageLightbox from '../components/ImageLightbox'
 import SeoHead from '../components/SeoHead'
 import Ledger from '../components/Ledger'
 import ContentNav from '../components/ContentNav'
@@ -33,49 +28,15 @@ import DraftBadge from '../components/DraftBadge'
 import PageSidebar, { hasSidebarContent } from '../components/PageSidebar'
 import NotFoundPage from './NotFoundPage'
 import styles from './pages.module.css'
+import InlineImage from '../components/InlineImage'
 import { withTldr } from '../lib/tldr'
-
-function ArticleInlineImage({ value }) {
-  const [lightboxOpen, setLightboxOpen] = useState(false)
-
-  if (!value?.asset) return null
-  const imgSrc = urlFor(value.asset).width(900).auto('format').url()
-
-  return (
-    <>
-      <figure
-        className={`${styles.inlineImage} ${styles.inlineImageClickable}`}
-        onClick={() => setLightboxOpen(true)}
-      >
-        <Media
-          src={imgSrc}
-          alt={value.alt ?? ''}
-          overlay={value.overlay}
-          {...aiMediaProps(value)}
-          className={styles.inlineImageImg}
-        />
-        <ImageExpandButton onExpand={() => setLightboxOpen(true)} />
-        {value.caption && (
-          <figcaption className={styles.inlineImageCaption}>{value.caption}</figcaption>
-        )}
-      </figure>
-      {lightboxOpen && (
-        <ImageLightbox
-          images={[value]}
-          initialIndex={0}
-          onClose={() => setLightboxOpen(false)}
-        />
-      )}
-    </>
-  )
-}
 
 /** @satisfies {Partial<import('@portabletext/react').PortableTextReactComponents>} */
 const portableTextComponents = {
   ...sharedPTComponents,
   types: {
     ...sharedPTComponents.types,
-    richImage: ({ value }) => <ArticleInlineImage value={value} />,
+    richImage: ({ value }) => <InlineImage value={value} classes={styles} />,
   },
 }
 

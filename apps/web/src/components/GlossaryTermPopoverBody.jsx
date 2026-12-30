@@ -6,7 +6,7 @@
  */
 import { Link } from 'react-router-dom'
 import { toPlainText } from '../lib/plainText'
-import styles from '../pages/GlossaryPage.module.css'
+import styles from './GlossaryTerm.module.css'
 
 export default function GlossaryTermPopoverBody({ term, abbreviation, preview, href }) {
   const text = toPlainText(preview)

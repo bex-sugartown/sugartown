@@ -7,7 +7,7 @@ import { trackCtaClick } from '../lib/trackCtaClick'
 import { useReleaseNoteHref } from '../lib/useReleaseNoteHref'
 import { formatDate } from '../lib/formatDate'
 import { PortableText } from '@portabletext/react'
-import { Button, ButtonGroup, Media, Inset, Callout, Accordion, Grid, SectionLabel, MediaLabel } from '../design-system'
+import { Button, ButtonGroup, Media, Inset, Callout, Accordion, MediaLabel } from '../design-system'
 import { getOverlayStyles, parseOverlay, ensureSvgFilter } from '@sugartown/design-system'
 import { mapCtaStyle } from '../lib/ctaVariant'
 import { aiLabelProps, aiMediaProps } from '../lib/provenance'
@@ -20,6 +20,7 @@ import RichText from './RichText'
 import CardBuilderSection from './CardBuilderSection'
 import ImageLightbox from './ImageLightbox'
 import ImageExpandButton from './ImageExpandButton'
+import InlineImage from './InlineImage'
 import { LinkAnnotation } from './portableTextComponents'
 import sharedPTComponents, { headingAnchor } from '../lib/portableTextComponents'
 import { useThemeChange } from '../lib/useThemeChange'
@@ -32,52 +33,6 @@ const TrustReportSection = lazy(() => import('./TrustReportSection'))
 // Hero fine print: "November 14, 2025"
 /** @type {Intl.DateTimeFormatOptions} */
 const LONG_DATE = { year: 'numeric', month: 'long', day: 'numeric' }
-
-/**
- * InlineImage — richImage block in PortableText with lightbox support.
- * Clicks open a full-size lightbox view (no link on the image).
- */
-function InlineImage({ value }) {
-  const [lightboxOpen, setLightboxOpen] = useState(false)
-
-  if (!value?.asset) return null
-  const imgSrc = urlFor(value.asset).width(900).auto('format').url()
-
-  // Pass intrinsic dimensions to Media so the browser can reserve space
-  // before the image loads (SUG-63 Phase 1b — prevents CLS from unsized images).
-  // GROQ projects asset.asset->metadata.dimensions as `value.dimensions`.
-  const { width, height } = value.dimensions ?? {}
-
-  return (
-    <>
-      <figure
-        className={`${styles.inlineImage} ${styles.inlineImageClickable}`}
-        onClick={() => setLightboxOpen(true)}
-      >
-        <Media
-          src={imgSrc}
-          alt={value.alt ?? ''}
-          overlay={value.overlay}
-          {...aiMediaProps(value)}
-          className={styles.inlineImageImg}
-          width={width}
-          height={height}
-        />
-        <ImageExpandButton onExpand={() => setLightboxOpen(true)} />
-        {value.caption && (
-          <figcaption className={styles.inlineImageCaption}>{value.caption}</figcaption>
-        )}
-      </figure>
-      {lightboxOpen && (
-        <ImageLightbox
-          images={[value]}
-          initialIndex={0}
-          onClose={() => setLightboxOpen(false)}
-        />
-      )}
-    </>
-  )
-}
 
 // Portable Text components for text sections: the shared marks and block types
 // (lib/portableTextComponents), with this stylesheet's classes on headings, links and emphasis.
@@ -103,7 +58,7 @@ const portableTextComponents = {
   types: {
     ...sharedPTComponents.types,
     // richImage blocks inline in textSection.content — clickable lightbox for full-size view
-    richImage: ({ value }) => <InlineImage value={value} />,
+    richImage: ({ value }) => <InlineImage value={value} classes={styles} dimensions={value.dimensions} />,
   },
 }
 
@@ -590,8 +545,23 @@ function MermaidDiagram({ code, direction, caption, sectionId, className, _key }
   const fallbackId = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   const renderIdRef = useRef(`mermaid-${_key || fallbackId}`)
 
+  // Mermaid and its layout engine are about 775 KB gzipped, so they load only once a
+  // diagram is within a screen of view (#630).
+  const sectionRef = useRef(/** @type {HTMLElement | null} */ (null))
+  const [isNear, setIsNear] = useState(() => typeof IntersectionObserver === 'undefined')
+  useEffect(() => {
+    const el = sectionRef.current
+    if (isNear || !el) return
+    const observer = new IntersectionObserver(
+      (entries) => { if (entries.some((e) => e.isIntersecting)) setIsNear(true) },
+      { rootMargin: '1000px 0px' },
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [isNear, code])
+
   const renderDiagram = useCallback(async () => {
-    if (!resolvedCode || !containerRef.current) return
+    if (!isNear || !resolvedCode || !containerRef.current) return
     setError(null)
     try {
       const mermaid = await loadMermaid()
@@ -673,7 +643,7 @@ function MermaidDiagram({ code, direction, caption, sectionId, className, _key }
     } catch (err) {
       setError(err.message || 'Failed to render diagram')
     }
-  }, [resolvedCode])
+  }, [resolvedCode, isNear])
 
   useEffect(() => {
     renderDiagram()
@@ -684,6 +654,7 @@ function MermaidDiagram({ code, direction, caption, sectionId, className, _key }
 
   return (
     <section
+      ref={sectionRef}
       className={[styles.mermaidSection, className].filter(Boolean).join(' ')}
       id={sectionId}
     >

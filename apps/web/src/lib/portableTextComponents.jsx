@@ -9,17 +9,14 @@
  * Page-specific type handlers (e.g. richImage in ArticlePage) can be merged
  * via spread: { ...portableTextComponents, types: { ...portableTextComponents.types, richImage: … } }
  */
-import { CodeBlock, CitationMarker, Media } from '../design-system'
-import { aiMediaProps } from './provenance'
+import { CodeBlock, CitationMarker } from '../design-system'
 import { LinkAnnotation, TableBlock } from '../components/portableTextComponents'
 import Divider from '../components/Divider'
-import ImageLightbox from '../components/ImageLightbox'
-import { urlFor } from './sanity'
-import ImageExpandButton from '../components/ImageExpandButton'
+import InlineImage from '../components/InlineImage'
 import { headingSlug } from './plainText'
 import GlossaryTermAnnotation from '../components/GlossaryTermAnnotation'
 
-import { useState, Children } from 'react'
+import { Children } from 'react'
 import type from '@sugartown/design-system/styles/type.module.css'
 
 /**
@@ -47,46 +44,6 @@ function isEmptyBlock(children) {
 /** Anchor id for a rendered heading; PageSidebar's contents list builds the same one. */
 export function headingAnchor(children) {
   return headingSlug(extractText(Children.toArray(children)))
-}
-
-/**
- * SharedInlineImage — richImage block with overlay + lightbox.
- * Default renderer for pages that don't override with CSS modules.
- */
-function SharedInlineImage({ value }) {
-  const [lightboxOpen, setLightboxOpen] = useState(false)
-
-  if (!value?.asset) return null
-  const imgSrc = urlFor(value.asset).width(900).auto('format').url()
-
-  return (
-    <>
-      <figure
-        style={{ margin: '1.5rem 0', cursor: 'zoom-in', position: 'relative' }}
-        onClick={() => setLightboxOpen(true)}
-      >
-        <Media
-          src={imgSrc}
-          alt={value.alt ?? ''}
-          overlay={value.overlay}
-          {...aiMediaProps(value)}
-        />
-        <ImageExpandButton onExpand={() => setLightboxOpen(true)} />
-        {value.caption && (
-          <figcaption style={{ fontSize: '0.85rem', color: 'var(--st-color-text-muted, #555)', marginTop: '0.5rem', textAlign: 'center', fontStyle: 'italic' }}>
-            {value.caption}
-          </figcaption>
-        )}
-      </figure>
-      {lightboxOpen && (
-        <ImageLightbox
-          images={[value]}
-          initialIndex={0}
-          onClose={() => setLightboxOpen(false)}
-        />
-      )}
-    </>
-  )
 }
 
 /** @satisfies {Partial<import('@portabletext/react').PortableTextReactComponents>} */
@@ -118,7 +75,7 @@ const portableTextComponents = {
   },
   types: {
     // richImage blocks — overlay support + lightbox on click
-    richImage: ({ value }) => <SharedInlineImage value={value} />,
+    richImage: ({ value }) => <InlineImage value={value} />,
     // Divider — horizontal rule between content blocks
     divider: ({ value }) => <Divider value={value} />,
     // Code blocks from Sanity's code input plugin — DS CodeBlock with overflow containment
