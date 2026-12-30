@@ -15,7 +15,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 ### apps/web
 
 - #590: person, project, tool and series pages use the shared SEO rules, glossary terms starting with a digit are listed, a case study with two lead cards no longer pushes its sidebar down, and the old graph view inside archives now opens the knowledge graph. (page tests 114 passed; build ok)
-- #592: the content check now reports a card image or share image with no alt text, and the draft template has a Caption column. (two new liveness probes pass; 6 live images fail the check until they get alt text)
+- #592: the content check now reports a card image or share image with no alt text, and the draft template has a Caption column. (two new liveness probes pass; the live images it flagged now have alt text)
 - #612: the knowledge graph has a Find in graph list, so a keyboard or screen reader can select and open any project, category or item; the Button component accepts aria-pressed. (click-path smoke 13/13; flow captures the selected state)
 - #597: the POC site builds from main again, and poc.sugartown.io shows the current theme. (Vercel setting; live `data-theme` read "light-pink-moon light-shop")
 - #616: the ship's review trailer template now gives a commit the coverage check accepts. (followability walkthrough in the commit)

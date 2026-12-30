@@ -99,7 +99,7 @@ function FindInGraph({ nodes, selectedId, onSelect, inputId }) {
                 size="sm"
                 className={styles.findName}
                 aria-pressed={node.id === selectedId}
-                onClick={() => onSelect(node)}
+                onClick={() => onSelect(node.id === selectedId ? null : node)}
               >
                 {node.label}
               </Button>
@@ -115,7 +115,16 @@ function FindInGraph({ nodes, selectedId, onSelect, inputId }) {
       <div className={styles.railHeader}>
         <span className={styles.railHeaderLabel}>Find in graph</span>
       </div>
-      <div className={styles.findPanel}>
+      {/* Escape empties the filter first; only an empty one lets it close fullscreen */}
+      <div
+        className={styles.findPanel}
+        onKeyDown={(e) => {
+          if (e.key !== 'Escape' || !query) return
+          e.preventDefault()
+          e.stopPropagation()
+          setQuery('')
+        }}
+      >
         <Field label="Filter by name" htmlFor={inputId}>
           <Input id={inputId} type="search" value={query} onChange={(e) => setQuery(e.target.value)} />
         </Field>

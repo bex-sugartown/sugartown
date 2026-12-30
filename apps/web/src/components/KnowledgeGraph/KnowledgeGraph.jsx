@@ -159,7 +159,7 @@ export default function KnowledgeGraph({
     // Per-docType color for item nodes (site graph); fall back to type-level then item default
     const nodeC   = colors[node.docType] ?? colors[node.type] ?? colors.item
     const isHov   = hoveredRef.current === node
-    const isSel   = selectedId != null ? node.id === selectedId : selected?.id === node.id
+    const isSel   = node.id === (selectedId !== undefined ? selectedId : selected?.id)
     const isLight = luminance(colors.bg) > 0.5
 
     // Selection / hover rings
@@ -249,7 +249,7 @@ export default function KnowledgeGraph({
     ctx.textBaseline = 'top'
     for (const node of fgData.nodes) {
       const isActive = hoveredRef.current === node ||
-        (selectedId != null ? node.id === selectedId : selected?.id === node.id)
+        node.id === (selectedId !== undefined ? selectedId : selected?.id)
       if (!HUB_FONT[node.type] || !(isActive || shown.has(node.id))) continue
       ctx.font = hubFont(node.type)
       // Outlined in the panel colour, so a label stays legible over a dot of its own colour

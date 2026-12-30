@@ -473,8 +473,6 @@
   border-radius: 2px;
 }
 
-/* ── Graph view two-column layout ─────────────────────────────────── */
-
 /* Left group: toggle buttons + divider + FilterStrip — all on one line */
 .archiveToolbarLeft {
   display: flex;
