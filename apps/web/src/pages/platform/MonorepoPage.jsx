@@ -1,4 +1,6 @@
 import { repoFileUrl } from '../../lib/routes'
+import stats from '../../generated/stats.json'
+import { formatMeasuredDate, statsMeasuredAt } from '../../lib/stats'
 import SeoHead from '../../components/SeoHead'
 import usePlatformHero from '../../components/PlatformLayout/PlatformHero'
 import { CodeBlock, Grid, SectionLabel, StatTile } from '@sugartown/design-system'
@@ -35,10 +37,19 @@ const ARCHITECTURE_DIAGRAM = {
   caption: 'Architecture flow',
 }
 
+// Counted from the workspaces at build time (scripts/stats/repo.js, #38).
+const { apps, packages, sharedPackages } = /** @type {Partial<Record<string, number>>} */ (stats.repo ?? {})
+const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine']
+const word = (n) => WORDS[n] ?? String(n)
+const sentence = (text) => text.charAt(0).toUpperCase() + text.slice(1)
+const counted = apps != null && packages != null
+const WHO = counted ? sentence(`${word(apps)} apps and ${word(packages)} packages`) : 'Apps and packages'
+const measuredLabel = formatMeasuredDate(statsMeasuredAt(stats, []))
+
 export default function MonorepoPage() {
   usePlatformHero({
     title: 'Monorepo',
-    subtitle: 'pnpm workspaces + Turborepo. Four apps and five packages share a single dependency graph with cached builds, enforced boundaries, and a gated release process.',
+    subtitle: `pnpm workspaces + Turborepo. ${WHO} share a single dependency graph with cached builds, enforced boundaries, and a gated release process.`,
   })
   return (
     <>
@@ -48,15 +59,18 @@ export default function MonorepoPage() {
       />
       <div className={styles.hub}>
 
-        <Grid spacing="0" accentTop accentColor="ink" tabletColumns={2} className={styles.statsSection}>
-          <StatTile label="Packages" value="5" />
-          <StatTile label="Apps" value="4" />
-          <StatTile label="Shared libs" value="2" />
-          <StatTile label="Apps + packages" value="9" />
-        </Grid>
+        <div className={styles.statsSection}>
+          <Grid spacing="0" accentTop accentColor="ink" tabletColumns={2}>
+            <StatTile label="Packages" value={packages ?? '—'} />
+            <StatTile label="Apps" value={apps ?? '—'} />
+            <StatTile label="Shared packages" value={sharedPackages ?? '—'} />
+            <StatTile label="Apps + packages" value={counted ? apps + packages : '—'} />
+          </Grid>
+          {measuredLabel && <p className={styles.sectionLede}>Measured {measuredLabel}</p>}
+        </div>
 
         <section id="workspace-topology" className={styles.section}>
-          <SectionLabel level="h2" number="§01" name="ARCHITECTURE" title="Workspace topology" kicker="4 apps, 5 packages" />
+          <SectionLabel level="h2" number="§01" name="ARCHITECTURE" title="Workspace topology" kicker={counted ? `${apps} apps, ${packages} packages` : 'Apps and packages'} />
           <MermaidDiagram
             _key={ARCHITECTURE_DIAGRAM._key}
             code={ARCHITECTURE_DIAGRAM.code}

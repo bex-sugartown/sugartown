@@ -14,6 +14,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ### apps/web
 
+- #38: the Monorepo page's counts are read from the workspaces, its rows and Design System's carry a measured date, and the Storybook story count shows. (checked in the browser: 5 packages, 4 apps, 4 shared, 505 stories)
 - #40: Library and Case studies cards show the piece's hero image as a thumbnail, with the editor's crop and focal point; Articles follow once the Studio switch is on. (checked in the browser; Nodes stays off)
 - #613: release notes are under Platform at /platform/releases, with its menu and header, and every old /releases address redirects. (checked in the browser on the list and v0.45.0)
 - #630: diagram code (about 775 KB gzipped) loads only when a diagram is near the screen, tool logos load at the size drawn, three inline image renderers are one, and glossary popover styles moved out of the page stylesheet. (checked in the browser on the showcase page, a node and /tools/sfmc)
