@@ -268,7 +268,7 @@ function shareImageMeta(share) {
   ].filter(Boolean).map((tag) => `\n  ${tag}`).join('')
 }
 
-function buildHtml({ title, description, canonicalUrl, share, bodyHtml, assets, jsonLd = null, ogType = 'article', robots = null }) {
+function buildHtml({ title, description, canonicalUrl, share, bodyHtml, assets, jsonLd = null, ogType = 'article', robots = null, exactTitle = null }) {
   const safeTitle = escHtml(title)
   const safeDesc  = escAttr(description || '')
   const safeUrl   = escAttr(canonicalUrl)
@@ -283,7 +283,7 @@ function buildHtml({ title, description, canonicalUrl, share, bodyHtml, assets, 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${escHtml(buildSeoTitle(title) || 'Sugartown Digital')}</title>
+  <title>${escHtml(exactTitle || buildSeoTitle(title) || 'Sugartown Digital')}</title>
   <meta name="description" content="${safeDesc}" />${robots ? `\n  <meta name="robots" content="${escAttr(robots)}" />` : ''}
   <link rel="canonical" href="${safeUrl}" />
   <meta property="og:type" content="${ogType}" />
@@ -362,7 +362,7 @@ const PAGE_QUERY = `*[
 
 const PERSON_QUERY = `*[
   _type == "person" && defined(slug.current) && !(_id in path("drafts.**"))
-]{ _type, ${JSONLD_PERSON_PROJECTION} }`
+]{ _type, seo { autoGenerate, title, description }, ${JSONLD_PERSON_PROJECTION} }`
 
 const GLOSSARY_QUERY = `*[
   _type == "glossaryTerm" && defined(slug.current) && !(_id in path("drafts.**"))
@@ -379,7 +379,7 @@ const PROJECT_QUERY = `*[
   _type == "project" && defined(slug.current) && !(_id in path("drafts.**"))
 ]{
   _id, _type, name, "slug": slug.current, description,
-  seo { metaTitle, metaDescription, openGraph { image { ${SHARE_IMAGE_FIELDS} } } }
+  seo { autoGenerate, title, description, openGraph { image { ${SHARE_IMAGE_FIELDS} } } }
 }`
 
 const TOOL_QUERY = `*[
@@ -463,8 +463,9 @@ async function run() {
   const personRoutes = people.map(doc => ({
     doc,
     path: getCanonicalPath({ docType: 'person', slug: doc.slug }),
-    title: doc.name || '',
-    description: doc.headline || '',
+    title: doc.shortName || doc.name || '',
+    exactTitle: doc.seo?.autoGenerate === false ? doc.seo?.title : null,
+    description: doc.seo?.description || doc.headline || '',
     bodyHtml: [`<h1>${escHtml(doc.name)}</h1>`, doc.headline ? `<p>${escHtml(doc.headline)}</p>` : ''].filter(Boolean).join('\n'),
     jsonLd: generateJsonLd(doc, site),
     ogType: 'profile',
@@ -515,8 +516,9 @@ async function run() {
   const projectRoutes = projects.map(doc => ({
     doc,
     path: getCanonicalPath({ docType: 'project', slug: doc.slug }),
-    title: doc.seo?.metaTitle || doc.name || '',
-    description: doc.seo?.metaDescription ?? doc.description ?? '',
+    title: doc.name || '',
+    exactTitle: doc.seo?.autoGenerate === false ? doc.seo?.title : null,
+    description: doc.seo?.description || doc.description || '',
     bodyHtml: [`<h1>${escHtml(doc.name)}</h1>`, doc.description ? `<p>${escHtml(doc.description)}</p>` : ''].filter(Boolean).join('\n'),
     jsonLd: generateJsonLd(doc, site),
     ogType: 'website',
@@ -557,12 +559,13 @@ async function run() {
   let written = 0
   let withImage = 0
 
-  for (const { doc, path, title, description, bodyHtml, jsonLd, ogType, robots } of routes) {
+  for (const { doc, path, title, exactTitle, description, bodyHtml, jsonLd, ogType, robots } of routes) {
     if (!doc.slug) continue
     const share = shareImageTags(resolveShareImage(doc, siteShare), urlFor)
     if (share) withImage++
     const html = buildHtml({
       title,
+      exactTitle,
       description,
       canonicalUrl: `${SITE_URL}${path}`,
       share,

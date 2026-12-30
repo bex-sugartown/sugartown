@@ -38,9 +38,9 @@
  *   - Pagination renders page navigation
  *   - GROQ slice cap removed — all published items fetched for filtering accuracy
  */
-import { useState, useCallback, useMemo } from 'react'
+import { useState, useMemo } from 'react'
 import Drawer from '../components/Drawer'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Navigate, useSearchParams } from 'react-router-dom'
 import { useSanityDoc, useSanityList, useDraftIds } from '../lib/useSanityDoc'
 import { useSiteSettings } from '../lib/SiteSettingsContext'
 import { resolveSeo } from '../lib/seo'
@@ -64,8 +64,6 @@ import { PortableText } from '@portabletext/react'
 import portableTextComponents from '../lib/portableTextComponents'
 import NotFoundPage from './NotFoundPage'
 import { X, Check, ListFilter } from 'lucide-react'
-import KnowledgeGraph from '../components/KnowledgeGraph/KnowledgeGraph'
-import statsJson from '../generated/stats.json'
 import { Breadcrumb, PageHeader } from '../design-system'
 import styles from './pages.module.css'
 
@@ -217,7 +215,7 @@ function ArchiveListing({ contentType, archiveDoc, archiveSlug }) {
       // sessionStorage not available
     }
     // The reader's own choice now outranks a ?layout= that arrived with the link (ST-321 review).
-    // Skipped when absent: two same-tick URL updates overwrite each other (see leaveGraphView).
+    // Skipped when absent: two same-tick URL updates overwrite each other.
     if (new URLSearchParams(window.location.search).has('layout')) {
       setSearchParams(prev => {
         const next = new URLSearchParams(prev)
@@ -227,49 +225,7 @@ function ArchiveListing({ contentType, archiveDoc, archiveSlug }) {
     }
   }
 
-  // Graph ↔ grid view toggle — persisted in ?view=graph URL param
   const [searchParams, setSearchParams] = useSearchParams()
-  const view = searchParams.get('view') === 'graph' ? 'graph' : 'grid'
-  // Multi-type archives allow graph view regardless of type; single-type only for nodes
-  const isGraphView = view === 'graph' && (isMultiType || contentType === 'node')
-
-  // Node-only graph for single-type /nodes archive
-  const nodeGraph = useMemo(() => {
-    if (!statsJson?.siteGraph?.nodes) return null
-    const nodes = statsJson.siteGraph.nodes.filter(
-      n => n.type !== 'item' || n.docType === 'node'
-    )
-    const nodeIds = new Set(nodes.map(n => n.id))
-    const edges = (statsJson.siteGraph.edges ?? []).filter(
-      e => nodeIds.has(e.source) && nodeIds.has(e.target)
-    )
-    return { ...statsJson.siteGraph, nodes, edges }
-  }, [])
-
-  // Full siteGraph for multi-type archives (Library)
-  const fullGraph = useMemo(() => statsJson?.siteGraph ?? null, [])
-
-  // Selected graph node (full node object) for card rail
-  const [selectedGraphNode, setSelectedGraphNode] = useState(/** @type {any} */ (null))
-  const handleNodeClick = useCallback((node) => {
-    setSelectedGraphNode(node ?? null)
-  }, [])
-
-  // Leaving graph view keeps a selected category or project hub as an active filter (ST-321).
-  // One URL update, so the view change and the filter cannot overwrite each other.
-  const leaveGraphView = () => {
-    const hub = selectedGraphNode
-    setSelectedGraphNode(null)
-    setSearchParams(prev => {
-      const next = new URLSearchParams(prev)
-      next.delete('view')
-      if (hub?.type === 'category' || hub?.type === 'project') {
-        next.set(hub.type, hub.id.slice(hub.type.length + 1))
-        next.delete('page')
-      }
-      return next
-    }, { replace: true })
-  }
 
   // ── Mobile filter drawer ───────────────────────────────────────────────────
   const [filterDrawerOpen, setFilterDrawerOpen] = useState(false)
@@ -303,40 +259,34 @@ function ArchiveListing({ contentType, archiveDoc, archiveSlug }) {
 
   // #356: /releases is a static page (vspec ST-147 §1, decided 2026-10-11): no filter UI
   const hasFilterUI = contentType !== 'releaseNote' && filterModel.facets.some((f) => f.options.length > 0)
-  const selectedItem = selectedGraphNode?.type === 'item'
-    ? (allItems ?? []).find(i => i.slug === selectedGraphNode.id.replace(/^item:/, '')) ?? null
-    : null
-
   const contentTypeLabel = isMultiType ? 'ITEMS' : contentType === 'article' ? 'ARTICLES' : contentType === 'caseStudy' ? 'CASE STUDIES' : contentType === 'releaseNote' ? 'RELEASES' : 'NODES'
   const graphCtaHref = isMultiType ? KNOWLEDGE_GRAPH_PATH : `${KNOWLEDGE_GRAPH_PATH}?type=${contentType}`
+
+  // The graph view inside an archive is retired (#590): an old ?view=graph link goes to the graph page.
+  if (searchParams.get('view') === 'graph' && contentType !== 'releaseNote') return <Navigate to={graphCtaHref} replace />
 
   return (
     <div className={styles.archiveSection}>
       <div className={styles.archiveToolbar}>
         {/* Release notes carry no taxonomy to connect, and the graph excludes them (stats/graph.js). */}
         <ViewToggle
-          value={isGraphView ? 'graph' : layout}
-          onChange={(next) => { if (isGraphView) leaveGraphView(); handleLayoutChange(next) }}
+          value={layout}
+          onChange={handleLayoutChange}
           showGraph={contentType !== 'releaseNote'}
           graphHref={graphCtaHref}
           graphLabel="View in knowledge graph"
         />
         <span className={styles.archiveToolbarKicker}>{totalItems} {contentTypeLabel}</span>
-        {/* Sort is hidden in graph view, which has no ordered list. The empty span keeps the count centred. */}
-        {isGraphView ? (
-          <span />
-        ) : (
-          <div className={styles.archiveSort}>
-            <span className={styles.archiveToolbarKicker}>Sort by</span>
-            <SegmentedControl
-              options={SORT_OPTIONS.map((o) => ({ value: o.key, label: o.label }))}
-              value={sort.key}
-              onChange={setSort}
-              aria-label="Sort by"
-              activeDirection={sort.dir}
-            />
-          </div>
-        )}
+        <div className={styles.archiveSort}>
+          <span className={styles.archiveToolbarKicker}>Sort by</span>
+          <SegmentedControl
+            options={SORT_OPTIONS.map((o) => ({ value: o.key, label: o.label }))}
+            value={sort.key}
+            onChange={setSort}
+            aria-label="Sort by"
+            activeDirection={sort.dir}
+          />
+        </div>
       </div>
 
       {/* Mobile filter strip — hidden ≥768px via CSS */}
@@ -387,107 +337,72 @@ function ArchiveListing({ contentType, archiveDoc, archiveSlug }) {
       )}
 
       <div className={styles.archiveSectionContent}>
-      {isGraphView ? (
-        <div className={styles.graphViewLayout}>
-          <div className={styles.graphPane}>
-            {(isMultiType ? fullGraph : nodeGraph) && (
-              <KnowledgeGraph
-                graphData={isMultiType ? fullGraph : nodeGraph}
-                onNodeClick={handleNodeClick}
-              />
-            )}
-          </div>
-          <div className={styles.graphCardRail}>
-            {!selectedGraphNode && (
-              <div className={styles.graphCardRailHint}>
-                Select a node to preview
-              </div>
-            )}
-            {selectedGraphNode?.type === 'item' && selectedItem && (
-              <ContentCard
-                card={fromContentItem(selectedItem, { showHeroImage: false, showExcerpt: false })}
-                density="compact"
-              />
-            )}
-            {(selectedGraphNode?.type === 'project' || selectedGraphNode?.type === 'category') && (
-              <div className={styles.graphHubCard}>
-                <span className={styles.graphHubCardType}>{selectedGraphNode.type}</span>
-                <p className={styles.graphHubCardTitle}>{selectedGraphNode.label}</p>
-                <Link to={selectedGraphNode.href} className={styles.graphHubCardCta}>
-                  View {selectedGraphNode.label} →
-                </Link>
-              </div>
-            )}
-          </div>
-        </div>
-      ) : (
-        <div className={styles.archiveLayout}>
-          {/* FilterBar — only render if facets have options */}
-          {hasFilterUI && (
-            <FilterBar
-              filterModel={filterModel}
-              activeFilters={activeFilters}
-              onFilterChange={setFilter}
-              onClearAll={clearAll}
+      <div className={styles.archiveLayout}>
+        {/* FilterBar — only render if facets have options */}
+        {hasFilterUI && (
+          <FilterBar
+            filterModel={filterModel}
+            activeFilters={activeFilters}
+            onFilterChange={setFilter}
+            onClearAll={clearAll}
+          />
+        )}
+
+        <div className={styles.archiveContent}>
+          {/* Empty state */}
+          {pageItems.length === 0 ? (
+            <div className={styles.archiveEmpty}>
+              {hasActiveFilters ? (
+                <>
+                  <p>No results for the selected filters.</p>
+                  <button
+                    type="button"
+                    onClick={clearAll}
+                    className={styles.clearFiltersLink}
+                  >
+                    Clear filters
+                  </button>
+                </>
+              ) : (
+                <p>Nothing published yet. Check back soon.</p>
+              )}
+            </div>
+          ) : layout === 'list' ? (
+            <ContentList
+              items={pageItems}
+              docType={isMultiType ? undefined : contentType}
+              dateField={dateFieldFor(sort.key)}
+              columnHeads={{ tag: isMultiType ? 'Type' : contentType === 'releaseNote' ? 'Version' : 'Category', title: 'Title', date: getSortOption(sort.key).columnHead }}
             />
+          ) : (
+            <div className={styles.archiveGrid} data-layout={layout}>
+              {pageItems.map((item) => (
+                <ContentCard
+                  key={item._id}
+                  card={fromContentItem(item, {
+                    docType: item._type,
+                    showExcerpt: archiveDoc?.cardOptions?.showExcerpt ?? true,
+                    showHeroImage: archiveDoc?.cardOptions?.showHeroImage ?? true,
+                    imageOverride: archiveDoc?.cardOptions?.imageOverride,
+                    draftIds,
+                    dateField: dateFieldFor(sort.key),
+                    dateLabel: getSortOption(sort.key).dateLabel,
+                  })}
+                />
+              ))}
+            </div>
           )}
 
-          <div className={styles.archiveContent}>
-            {/* Empty state */}
-            {pageItems.length === 0 ? (
-              <div className={styles.archiveEmpty}>
-                {hasActiveFilters ? (
-                  <>
-                    <p>No results for the selected filters.</p>
-                    <button
-                      type="button"
-                      onClick={clearAll}
-                      className={styles.clearFiltersLink}
-                    >
-                      Clear filters
-                    </button>
-                  </>
-                ) : (
-                  <p>Nothing published yet. Check back soon.</p>
-                )}
-              </div>
-            ) : layout === 'list' ? (
-              <ContentList
-                items={pageItems}
-                docType={isMultiType ? undefined : contentType}
-                dateField={dateFieldFor(sort.key)}
-                columnHeads={{ tag: isMultiType ? 'Type' : contentType === 'releaseNote' ? 'Version' : 'Category', title: 'Title', date: getSortOption(sort.key).columnHead }}
-              />
-            ) : (
-              <div className={styles.archiveGrid} data-layout={layout}>
-                {pageItems.map((item) => (
-                  <ContentCard
-                    key={item._id}
-                    card={fromContentItem(item, {
-                      docType: item._type,
-                      showExcerpt: archiveDoc?.cardOptions?.showExcerpt ?? true,
-                      showHeroImage: archiveDoc?.cardOptions?.showHeroImage ?? true,
-                      imageOverride: archiveDoc?.cardOptions?.imageOverride,
-                      draftIds,
-                      dateField: dateFieldFor(sort.key),
-                      dateLabel: getSortOption(sort.key).dateLabel,
-                    })}
-                  />
-                ))}
-              </div>
-            )}
-
-            {/* Pagination */}
-            {totalPages > 1 && (
-              <Pagination
-                currentPage={currentPage}
-                totalPages={totalPages}
-                onPageChange={setPage}
-              />
-            )}
-          </div>
+          {/* Pagination */}
+          {totalPages > 1 && (
+            <Pagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              onPageChange={setPage}
+            />
+          )}
         </div>
-      )}
+      </div>
       </div>{/* /archiveSectionContent */}
     </div>
   )

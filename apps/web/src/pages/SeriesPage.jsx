@@ -11,6 +11,7 @@ import { usePreviewDoc } from '../lib/previewDoc'
 import { useSiteSettings } from '../lib/SiteSettingsContext'
 import { SERIES_ROUTES, LIBRARY_CRUMB } from '../lib/routes'
 import { partRows, PART_COLUMNS } from '../lib/seriesRows'
+import { resolveSeo } from '../lib/seo'
 import SeoHead from '../components/SeoHead'
 import NotFoundPage from './NotFoundPage'
 import { Breadcrumb, List, PageHeader } from '../design-system'
@@ -18,16 +19,8 @@ import pageStyles from './pages.module.css'
 
 function buildSeriesSeo(series, siteSettings) {
   if (!series) return null
-  const siteSuffix = siteSettings?.siteTitle ? ` — ${siteSettings.siteTitle}` : ''
-  const title = `${series.title}${siteSuffix}`
-  const description = series.description ?? null
-  return {
-    title,
-    description,
-    canonicalUrl: null,
-    robots: { index: series.parts?.length > 0, follow: true },
-    openGraph: { title, description, type: 'website', image: null },
-  }
+  const seo = resolveSeo({ ...series, excerpt: series.description }, siteSettings)
+  return { ...seo, robots: { index: series.parts?.length > 0, follow: true } }
 }
 
 export default function SeriesPage() {

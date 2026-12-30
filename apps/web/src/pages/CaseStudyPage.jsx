@@ -55,10 +55,10 @@ export default function CaseStudyPage() {
   const bodySections  = nonCalloutSections.slice(leadStatCount)
 
   // Full-span rows before the two-column split: Ledger (always) + optional
-  // challenge block + each lead stat card. Sidebar starts one row past them.
+  // challenge block + the lead stat cards, which share one wrapper. Sidebar starts one row past them.
   // ST-292: the TL;DR shares the challenge row (one full-span row, TL;DR above Challenge).
   const leadRows = withTldr(challengeSection ? [challengeSection] : [], caseStudy.tldr)
-  const sidebarRow = getSidebarRowStart(1 + (leadRows.length > 0 ? 1 : 0) + leadStatCount)
+  const sidebarRow = getSidebarRowStart(1 + (leadRows.length > 0 ? 1 : 0) + (leadStatCards.length > 0 ? 1 : 0))
 
   return (
     <main>

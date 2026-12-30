@@ -28,7 +28,7 @@ const DEFINITION_COMPONENTS = {
   block: { normal: ({ children }) => <>{children}</> },
 }
 
-const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')
+const ALPHABET = '#ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')
 
 export default function GlossaryArchivePage() {
   const { data: terms, loading } = useSanityList(allGlossaryTermsQuery)
@@ -62,7 +62,9 @@ export default function GlossaryArchivePage() {
   const byLetter = useMemo(() => {
     const map = {}
     filtered.forEach((t) => {
-      const letter = (t.term?.[0] ?? '#').toUpperCase()
+      const first = (t.term?.[0] ?? '').toUpperCase()
+      // Digits and symbols share the '#' group (#590)
+      const letter = /[A-Z]/.test(first) ? first : '#'
       if (!map[letter]) map[letter] = []
       map[letter].push(t)
     })

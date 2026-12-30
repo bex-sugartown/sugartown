@@ -14,6 +14,7 @@ import { usePreviewDoc } from '../lib/previewDoc'
 import { useSiteSettings } from '../lib/SiteSettingsContext'
 import { generateJsonLd } from '../lib/jsonLd'
 import { LIBRARY_CRUMB } from '../lib/routes'
+import { resolveSeo } from '../lib/seo'
 import SeoHead from '../components/SeoHead'
 import ContentList from '../components/ContentList'
 import DraftBadge from '../components/DraftBadge'
@@ -50,16 +51,7 @@ const KIND_LABELS = {
 
 function buildToolSeo(tool, siteSettings) {
   if (!tool) return null
-  const siteSuffix = siteSettings?.siteTitle ? ` — ${siteSettings.siteTitle}` : ''
-  const title = tool.name + siteSuffix
-  const description = tool.description ?? null
-  return {
-    title,
-    description,
-    canonicalUrl: null,
-    robots: { index: true, follow: true },
-    openGraph: { title, description, type: 'website', image: null },
-  }
+  return resolveSeo({ ...tool, excerpt: tool.description }, siteSettings)
 }
 
 // ─── Component ────────────────────────────────────────────────────────────────

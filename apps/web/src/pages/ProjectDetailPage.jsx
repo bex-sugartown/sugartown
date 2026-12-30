@@ -13,6 +13,7 @@ import { usePreviewDoc } from '../lib/previewDoc'
 import { useSiteSettings } from '../lib/SiteSettingsContext'
 import { generateJsonLd } from '../lib/jsonLd'
 import { LIBRARY_CRUMB } from '../lib/routes'
+import { resolveSeo } from '../lib/seo'
 import SeoHead from '../components/SeoHead'
 import ContentList from '../components/ContentList'
 import Ledger from '../components/Ledger'
@@ -24,16 +25,7 @@ import pageStyles from './pages.module.css'
 
 function buildProjectSeo(project, siteSettings) {
   if (!project) return null
-  const siteSuffix  = siteSettings?.siteTitle ? ` — ${siteSettings.siteTitle}` : ''
-  const title       = (project.seo?.metaTitle || project.name) + siteSuffix
-  const description = project.seo?.metaDescription ?? project.description ?? null
-  return {
-    title,
-    description,
-    canonicalUrl: null,
-    robots: { index: true, follow: true },
-    openGraph: { title, description, type: 'website', image: null },
-  }
+  return resolveSeo({ ...project, excerpt: project.description }, siteSettings)
 }
 
 // ─── Component ────────────────────────────────────────────────────────────────
