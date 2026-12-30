@@ -14,6 +14,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ### apps/web
 
+- #609: archive filters show the first 8 options of each group with a Show all button, Category sits above Status and Tool, and a pressed outline button is readable in light. (the /library column was 4610px tall in the spec, 1899px measured after)
 - #625: the Content Models page lists every type a glossary term's related content can link to, seven in place of one. (targets now read from ontology.json; only that field's list changed, others reordered)
 - #623: the monorepo diagram can be read on a phone, and the other platform diagrams are drawn wider there; desktop is unchanged. (375px: labels 5px before, 13px after, measured on the spec render)
 - #635: Chromatic now records each ship build under the real commit, so accepted changes should stop coming back. (first confirmed by the next ship's build log)

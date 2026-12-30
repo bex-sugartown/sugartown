@@ -118,6 +118,24 @@
   background: var(--st-color-canvas);
 }
 
+/* ─── Show all / Show fewer (#609) ───────────────────────────────────────────── */
+
+.optionFooter {
+  display: flex;
+  flex-direction: column;
+  padding: var(--st-space-2) var(--st-space-4);
+  border-top: 1px solid var(--st-color-rule-accent);
+  background: var(--st-color-canvas);
+}
+
+.optionFooter[hidden] {
+  display: none;
+}
+
+.optionFooter > button {
+  scroll-margin: var(--st-header-height) 0 var(--st-space-4);
+}
+
 /* ─── Checkbox ───────────────────────────────────────────────────────────────── */
 
 .optionCheckbox {
