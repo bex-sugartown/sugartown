@@ -14,6 +14,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ### apps/web
 
+- #625: the Content Models page lists every type a glossary term's related content can link to, seven in place of one. (targets now read from ontology.json; only that field's list changed, others reordered)
 - #623: the monorepo diagram can be read on a phone, and the other platform diagrams are drawn wider there; desktop is unchanged. (375px: labels 5px before, 13px after, measured on the spec render)
 - #635: Chromatic now records each ship build under the real commit, so accepted changes should stop coming back. (first confirmed by the next ship's build log)
 - #590: person, project, tool and series pages use the shared SEO rules, glossary terms starting with a digit are listed, a case study with two lead cards no longer pushes its sidebar down, and the old graph view inside archives now opens the knowledge graph. (page tests 114 passed; build ok)
