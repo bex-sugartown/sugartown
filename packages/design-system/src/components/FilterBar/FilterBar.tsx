@@ -1,4 +1,6 @@
-import React from 'react';
+import React, { useId, useRef, useState } from 'react';
+import { ChevronDown, ChevronUp } from 'lucide-react';
+import { Button } from '../Button/Button';
 import styles from './FilterBar.module.css';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -57,6 +59,9 @@ export interface FilterBarProps {
 
 // ─── FacetGroup — one <fieldset> per facet ────────────────────────────────────
 
+/** Options a closed group shows. A ticked option past this is shown too (#609). */
+const COLLAPSED_COUNT = 8;
+
 interface FacetGroupProps {
   facet: FilterFacet;
   activeFilters: Record<string, string[]>;
@@ -65,17 +70,35 @@ interface FacetGroupProps {
 
 const FacetGroup: React.FC<FacetGroupProps> = ({ facet, activeFilters, onFilterChange }) => {
   const activeValues = activeFilters[facet.id] ?? [];
+  const [open, setOpen] = useState(false);
+  // The drawer and the column both render the bar, so ids need a prefix of their own.
+  const uid = useId();
+  const listId = `${uid}-${facet.id}`;
+  const footer = useRef<HTMLDivElement>(null);
+
+  // Reference facets use slug as the URL param value; enum facets fall back to id.
+  const valueOf = (option: FilterOption) => option.slug ?? option.id;
+  const isTicked = (option: FilterOption) => activeValues.includes(valueOf(option));
+  const shown = open
+    ? facet.options
+    : facet.options.filter((option, i) => i < COLLAPSED_COUNT || isTicked(option));
+  const canHide = facet.options.some((option, i) => i >= COLLAPSED_COUNT && !isTicked(option));
+  const toggleLabel = open ? 'Show fewer' : `Show all ${facet.options.length}`;
+
+  const toggle = () => {
+    setOpen(!open);
+    // Closing shortens the list above the button, which can leave it off screen.
+    if (open) requestAnimationFrame(() => footer.current?.scrollIntoView({ block: 'nearest' }));
+  };
 
   return (
     <fieldset className={styles.facetGroup}>
       <legend className={styles.facetLabel}>{facet.label}</legend>
-      <ul className={styles.optionList} role="list">
-        {facet.options.map((option) => {
-          // Reference facets use slug as the URL param value;
-          // enum facets fall back to id.
-          const paramValue = option.slug ?? option.id;
-          const checked = activeValues.includes(paramValue);
-          const inputId = `filter-${facet.id}-${paramValue}`;
+      <ul className={styles.optionList} role="list" id={listId}>
+        {shown.map((option) => {
+          const paramValue = valueOf(option);
+          const checked = isTicked(option);
+          const inputId = `${listId}-${paramValue}`;
 
           return (
             <li key={option.id} className={styles.optionItem}>
@@ -85,7 +108,14 @@ const FacetGroup: React.FC<FacetGroupProps> = ({ facet, activeFilters, onFilterC
                 name={facet.id}
                 value={paramValue}
                 checked={checked}
-                onChange={(e) => onFilterChange(facet.id, paramValue, e.target.checked)}
+                onChange={(e) => {
+                  // Unticking a row ranked past the closed list removes it, so focus moves to the button.
+                  if (!open && !e.target.checked && facet.options.indexOf(option) >= COLLAPSED_COUNT) {
+                    // After the re-render: the button can be hidden until this row is unticked.
+                    requestAnimationFrame(() => footer.current?.querySelector('button')?.focus());
+                  }
+                  onFilterChange(facet.id, paramValue, e.target.checked);
+                }}
                 className={styles.optionCheckbox}
               />
               <label
@@ -111,6 +141,21 @@ const FacetGroup: React.FC<FacetGroupProps> = ({ facet, activeFilters, onFilterC
           );
         })}
       </ul>
+      {facet.options.length > COLLAPSED_COUNT && (
+        <div ref={footer} className={styles.optionFooter} hidden={!canHide}>
+          <Button
+            variant="tertiary"
+            size="sm"
+            onClick={toggle}
+            aria-expanded={open}
+            aria-controls={listId}
+            aria-label={`${toggleLabel}, ${facet.label}`}
+            iconAfter={open ? <ChevronUp size={14} aria-hidden="true" /> : <ChevronDown size={14} aria-hidden="true" />}
+          >
+            {toggleLabel}
+          </Button>
+        </div>
+      )}
     </fieldset>
   );
 };

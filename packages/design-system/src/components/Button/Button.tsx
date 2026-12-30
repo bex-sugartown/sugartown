@@ -26,6 +26,10 @@ export interface ButtonProps {
   type?: 'button' | 'submit' | 'reset';
   /** Marks a button as chosen or not, in a list where one of them is selected (#612). */
   'aria-pressed'?: boolean;
+  /** A button that opens and closes something: whether it is open, and the id of what it opens (#609). */
+  'aria-expanded'?: boolean;
+  'aria-controls'?: string;
+  'aria-label'?: string;
 }
 
 /**

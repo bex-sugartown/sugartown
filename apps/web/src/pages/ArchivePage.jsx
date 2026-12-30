@@ -319,6 +319,7 @@ function ArchiveListing({ contentType, archiveDoc, archiveSlug }) {
         >
           <div style={{ flex: 1, overflowY: 'auto' }}>
             <FilterBar
+              key={archiveSlug}
               filterModel={filterModel}
               activeFilters={activeFilters}
               onFilterChange={setFilter}
@@ -341,6 +342,7 @@ function ArchiveListing({ contentType, archiveDoc, archiveSlug }) {
         {/* FilterBar — only render if facets have options */}
         {hasFilterUI && (
           <FilterBar
+            key={archiveSlug}
             filterModel={filterModel}
             activeFilters={activeFilters}
             onFilterChange={setFilter}
