@@ -14,6 +14,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ### apps/web
 
+- #603: the schema diagram on /platform/cms draws the glossary related-content links it was missing. (6 links added, 3 body-text ones removed; relationships now read from ontology.json)
 - #610: the top menu, desktop and phone, marks the section you are in on every page under it, such as Library on the knowledge graph. (checked at 1280px and 375px; 141 unit tests)
 - #594: links to other terms inside a glossary definition work again. (both live cases checked in the browser: link and popover)
 - #617: a whole-queue `/st-p0` run asks everything it can before it starts. (mock run walked through; not yet run live)

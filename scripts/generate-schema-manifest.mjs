@@ -3,8 +3,8 @@
  * generate-schema-manifest.mjs
  *
  * Walks apps/studio/schemas/documents/ and apps/studio/schemas/objects/,
- * parses field names and types from the TypeScript source via regex, and
- * emits apps/web/src/data/schemaManifest.js.
+ * parses field names and types from the TypeScript source via regex, takes the
+ * links between types from docs/briefs/data/ontology.json, and emits apps/web/src/data/schemaManifest.js.
  *
  * Runs automatically at build time (wired into apps/web/package.json build script).
  * Also available manually: node scripts/generate-schema-manifest.mjs
@@ -12,8 +12,7 @@
  *
  * Output is gitignored — do not commit schemaManifest.js directly.
  *
- * Relationship inference: any defineField with type: 'reference' and a
- * to: [{type: 'X'}] block emits a relationships[] entry.
+ * Every reference field in the ontology outside body text becomes a relationships[] entry.
  */
 
 import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'fs'
@@ -26,6 +25,7 @@ const DOCUMENTS_DIR = join(ROOT, 'apps/studio/schemas/documents')
 const OBJECTS_DIR = join(ROOT, 'apps/studio/schemas/objects')
 const SECTIONS_DIR = join(ROOT, 'apps/studio/schemas/sections')
 const OUTPUT = join(ROOT, 'apps/web/src/data/schemaManifest.js')
+const ONTOLOGY = join(ROOT, 'docs/briefs/data/ontology.json')
 
 // ── Group assignment ───────────────────────────────────────────────────────
 // Override the default (documents→content, objects→atoms) for specific types.
@@ -81,15 +81,6 @@ function parseFields(src) {
   return fields.filter(Boolean)
 }
 
-/** `to: INTERNAL_LINK_TARGETS`: the list lives in its own file, so read it from there. */
-function sharedTargets(block) {
-  if (!/to\s*:\s*INTERNAL_LINK_TARGETS\b/.test(block)) return null
-  const src = readFileSync(join(OBJECTS_DIR, 'internalLinkTargets.ts'), 'utf8')
-  const list = src.match(/INTERNAL_LINK_TARGETS\s*=\s*\[([^\]]+)\]/)
-  if (!list) throw new Error('internalLinkTargets.ts: INTERNAL_LINK_TARGETS list not found')
-  return list
-}
-
 function parseFieldBlock(block) {
   const nameM = block.match(/name\s*:\s*['"]([^'"]+)['"]/)
   if (!nameM) return null
@@ -102,17 +93,28 @@ function parseFieldBlock(block) {
   // Detect array wrapper: defineArrayMember or the field is inside an array block
   const isArray = /defineArrayMember/.test(block) || /of\s*:\s*\[/.test(block)
 
-  // Extract reference targets: to: [{type: 'X'}, {type: 'Y'}]
-  const refsTo = []
-  if (fieldType === 'reference' || block.includes("type: 'reference'")) {
-    const toM = block.match(/to\s*:\s*\[([^\]]+)\]/) ?? sharedTargets(block)
-    if (toM) {
-      const targets = [...toM[1].matchAll(/type\s*:\s*['"]([^'"]+)['"]/g)]
-      refsTo.push(...targets.map((t) => t[1]))
-    }
-  }
+  return { name, type: fieldType, isRequired, isArray }
+}
 
-  return { name, type: fieldType, isRequired, isArray, refsTo }
+// ── Links ──────────────────────────────────────────────────────────────────
+// Which field points at what comes from the ontology, which loads the real schema
+// (`pnpm generate:ontology`; `pnpm validate:ontology` keeps it current). Reading it from
+// the source text missed targets declared any other way (#603). Links inside body text
+// are left out: they would join almost every type to every other.
+const linkEdges = JSON.parse(readFileSync(ONTOLOGY, 'utf8')).edges.filter(
+  (edge) => !edge.field.includes('.markDefs'),
+)
+
+/** `taxonomyFilters.tags[]` is `['taxonomyFilters', 'tags']`. */
+const segments = (path) => path.split('.').map((part) => part.replace('[]', ''))
+
+/** Attach each field's targets, and whether it holds many of them. */
+function withTargets(typeName, fields) {
+  return fields.map((f) => {
+    const edges = linkEdges.filter((e) => e.from === typeName && segments(e.field).includes(f.name))
+    const refsTo = [...new Set(edges.flatMap((e) => e.to))]
+    return { ...f, refsTo, isArray: f.isArray || edges.some((e) => e.field.endsWith('[]')) }
+  })
 }
 
 /** Format a field entry as a human-readable string (matching existing manifest style). */
@@ -155,7 +157,7 @@ function processDir(dir, defaultKind, defaultGroup) {
       }
     }
 
-    results.push({ typeName, kind, group, fields })
+    results.push({ typeName, kind, group, fields: withTargets(typeName, fields) })
   }
 
   return results
@@ -164,27 +166,20 @@ function processDir(dir, defaultKind, defaultGroup) {
 // ── Derive relationships ───────────────────────────────────────────────────
 
 function deriveRelationships(allTypes) {
-  const rels = []
   const typeNames = new Set(allTypes.map((t) => t.typeName))
 
-  for (const { typeName: from, fields } of allTypes) {
-    for (const f of fields) {
-      if (!f.refsTo.length) continue
-      for (const to of f.refsTo) {
-        if (!typeNames.has(to)) continue
-        const isSelf = from === to
-        const isMany = f.isArray
-        rels.push({
-          from,
-          to,
-          label: f.name,
-          type: isSelf ? 'self' : isMany ? 'many' : 'one',
-        })
-      }
-    }
-  }
-
-  return rels
+  return linkEdges.flatMap(({ from, field, to: targets }) =>
+    typeNames.has(from)
+      ? targets
+          .filter((to) => typeNames.has(to))
+          .map((to) => ({
+            from,
+            to,
+            label: segments(field).at(-1),
+            type: from === to ? 'self' : field.includes('[]') ? 'many' : 'one',
+          }))
+      : [],
+  )
 }
 
 // ── Emit JS ────────────────────────────────────────────────────────────────
