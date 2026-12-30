@@ -229,3 +229,19 @@ test('term popover stays inside a phone-width viewport (#386)', async ({ browser
   expect(box!.x + box!.width).toBeLessThanOrEqual(375)
   await ctx.close()
 })
+
+// #612: the graph's dots are canvas pixels, so the name list is the keyboard route to them.
+test('graph name list: a project is found, selected and opened with the keyboard', async ({ page }) => {
+  await page.goto('/knowledge-graph')
+  await page.getByRole('searchbox', { name: 'Filter by name' }).fill('Sugartown CMS')
+  const name = page.getByRole('button', { name: 'Sugartown CMS', exact: true })
+  await name.focus()
+  await page.keyboard.press('Enter')
+  await expect(name).toHaveAttribute('aria-pressed', 'true')
+  const selected = page.getByRole('region', { name: 'Selected', exact: true })
+  await expect(selected).toBeFocused()
+  await expect(selected).toContainText('Sugartown CMS')
+  await selected.getByRole('link', { name: /View project/ }).focus()
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL(/\/projects\//)
+})

@@ -14,6 +14,8 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ### apps/web
 
+- #612: the knowledge graph has a Find in graph list, so a keyboard or screen reader can select and open any project, category or item; the Button component accepts aria-pressed. (click-path smoke 13/13; flow captures the selected state)
+- #597: the POC site builds from main again, and poc.sugartown.io shows the current theme. (Vercel setting; live `data-theme` read "light-pink-moon light-shop")
 - #616: the ship's review trailer template now gives a commit the coverage check accepts. (followability walkthrough in the commit)
 - #603: the schema diagram on /platform/cms draws the glossary related-content links it was missing. (6 links added, 3 body-text ones removed; relationships now read from ontology.json)
 - #615: on a phone, left-to-right diagrams are drawn top to bottom, so the governance diagrams can be read. (375px: drawn scale 0.12 and 0.15 before, 1.00 and 0.55 after)

@@ -313,10 +313,12 @@ export default function KnowledgeGraph({
   const handleNodeClick = useCallback(node => {
     // The parent callback runs here, not inside the state updater: an updater that sets the
     // parent's state raised "Cannot update a component while rendering a different component".
-    const next = selected?.id === node.id ? null : node
+    // The parent's selection wins: a name chosen in its list never passed through here
+    const currentId = selectedId !== undefined ? selectedId : selected?.id
+    const next = currentId === node.id ? null : node
     setSelected(next)
     onNodeClick?.(next)
-  }, [selected, onNodeClick])
+  }, [selected, selectedId, onNodeClick])
 
   const handleNodeHover = useCallback(node => {
     hoveredRef.current = node
