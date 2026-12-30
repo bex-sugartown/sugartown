@@ -15,7 +15,7 @@ import React from 'react'
  *   /articles/:slug      → ArticlePage.jsx
  *   /nodes/:slug         → NodePage.jsx
  *   /case-studies/:slug  → CaseStudyPage.jsx
- *   /releases/:slug      → ReleaseNotePage.jsx
+ *   /platform/releases/:slug → ReleaseNotePage.jsx
  */
 import { MemoryRouter } from 'react-router-dom'
 import { HeroSection } from './PageSections'
@@ -204,7 +204,7 @@ export const CaseStudyShell = {
 // ─── Release Note Shell ───────────────────────────────────────────────────────
 
 export const ReleaseNoteShell = {
-  name: 'Release Note Shell (/releases/:slug)',
+  name: 'Release Note Shell (/platform/releases/:slug)',
   render: () => (
     <main>
       <LeadHero
@@ -217,7 +217,7 @@ export const ReleaseNoteShell = {
         <Ledger
           authors={mockAuthors}
           contentType="Release Note"
-          contentTypeHref="/releases"
+          contentTypeHref="/platform/releases"
           version="0.36.0"
           publishedAt="2026-09-19T09:00:00Z"
         />

@@ -1,8 +1,8 @@
 /**
  * ReleaseNotePage — renders a single Sanity `releaseNote` document.
- * Route: /releases/:slug
+ * Route: /platform/releases/:slug (inside PlatformLayout, #613)
  *
- * Same shell as ArticlePage (vspec ST-147): hero heading is the page title,
+ * The note's hero heading and subheading fill the Platform band (vspec ST-613);
  * Ledger carries Version and Released, sections render through PageSections.
  */
 import { useParams } from 'react-router-dom'
@@ -10,7 +10,9 @@ import { releaseNoteBySlugQuery } from '../lib/queries'
 import { useSanityDoc, useDocHasDraft } from '../lib/useSanityDoc'
 import { useSiteSettings } from '../lib/SiteSettingsContext'
 import { resolveSeo } from '../lib/seo'
-import { getArchivePath, TYPE_LABELS } from '../lib/routes'
+import { getArchivePath, PLATFORM_CRUMB, TYPE_LABELS } from '../lib/routes'
+import usePlatformHero from '../components/PlatformLayout/PlatformHero'
+import { Breadcrumb } from '../design-system'
 import { generateJsonLd } from '../lib/jsonLd'
 import { seoShareImageUrl } from '../lib/shareImageUrl'
 import { extractLeadHero } from '../lib/heroUtils'
@@ -30,22 +32,34 @@ export default function ReleaseNotePage() {
   const { data: note, loading, notFound } = useSanityDoc(releaseNoteBySlugQuery, { slug })
 
   usePreviewDoc(note?._id, 'releaseNote')
+
+  if (loading) return <div className={styles.loadingPage}>Loading…</div>
+  if (notFound || !note) return <NotFoundPage />
+
+  return <ReleaseNote note={note} />
+}
+
+function ReleaseNote({ note }) {
   const siteSettings = useSiteSettings()
   const hasDraft = useDocHasDraft(note?._id)
 
   const seo = resolveSeo(note ?? null, siteSettings)
 
-  if (loading) return <div className={styles.loadingPage}>Loading…</div>
-  if (notFound || !note) return <NotFoundPage />
-
-  const { leadHero, restSections, heroImageUrl } = extractLeadHero(note.sections)
+  const { leadHero, restSections } = extractLeadHero(note.sections)
+  usePlatformHero({
+    title: leadHero?.heading || note.version,
+    subtitle: typeof leadHero?.subheading === 'string' ? leadHero.subheading : undefined,
+  })
   const showMargin = hasSidebarContent({ ...note, sections: restSections })
 
   return (
-    <main>
-      <SeoHead seo={seo} heroImageUrl={heroImageUrl} jsonLd={generateJsonLd(note, siteSettings, { imageUrl: seoShareImageUrl(seo) })} />
-      {leadHero && <PageSections sections={[leadHero]} docMeta={{ docType: 'releaseNote', date: note.publishedAt }} />}
-      <div className={styles.detailPage} data-has-margin={showMargin || undefined}>
+    <div>
+      <SeoHead seo={seo} jsonLd={generateJsonLd(note, siteSettings, { imageUrl: seoShareImageUrl(seo) })} />
+      <div style={{ marginBottom: 'var(--st-space-4)' }}>
+        <Breadcrumb
+        items={[PLATFORM_CRUMB, { label: 'Release notes', href: getArchivePath('releaseNote') }]} />
+      </div>
+      <div className={styles.detailPage} data-has-margin={showMargin || undefined} data-nested>
 
         <Ledger
           authors={note.authors}
@@ -72,6 +86,6 @@ export default function ReleaseNotePage() {
           <ContentNav prev={note.prev} next={note.next} docType="releaseNote" />
         </div>
       </div>
-    </main>
+    </div>
   )
 }

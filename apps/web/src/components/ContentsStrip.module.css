@@ -9,6 +9,12 @@
   background: var(--st-color-bg-surface);
   border-bottom: 1px solid var(--st-color-border-subtle);
   padding: 6px var(--st-page-gutter);
+  gap: var(--st-space-2);
+}
+
+/* A second trigger portalled in from the page (#613) */
+.slot {
+  display: contents;
 }
 
 /* Hidden above the sidebar's breakpoint — sidebar rail takes over */

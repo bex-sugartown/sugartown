@@ -18,7 +18,7 @@
  * Not covered here: /tags, /categories, /projects, /people, /tools and /glossary. The taxonomy
  * index pages set no SEO of their own and the glossary page hard-codes its strings in JSX.
  */
-import { readFileSync, writeFileSync, existsSync } from 'fs'
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'fs'
 import { resolve, dirname } from 'path'
 import { fileURLToPath, pathToFileURL } from 'url'
 
@@ -75,7 +75,7 @@ async function run() {
     return
   }
   const m = await import(pathToFileURL(SSR_ENTRY).href)
-  const { client, pageBySlugQuery, siteSettingsQuery, archivePageBySlugQuery, resolveSeo, generateJsonLd, ARCHIVE_PATHS, SHARE_IMAGE_FIELDS, shareImageTags, urlFor } = m
+  const { client, pageBySlugQuery, siteSettingsQuery, archivePageBySlugQuery, resolveSeo, generateJsonLd, ARCHIVE_PATHS, archiveSlugForPath, SHARE_IMAGE_FIELDS, shareImageTags, urlFor } = m
 
   const settings = await client.fetch(siteSettingsQuery)
   const shareSite = await client.fetch(`*[_type == "siteSettings"][0]{ defaultOgImage { ${SHARE_IMAGE_FIELDS} } }`)
@@ -104,7 +104,7 @@ async function run() {
   const shell = readFileSync(resolve(DIST, 'app.html'), 'utf-8')
   let written = 0
   for (const path of ARCHIVE_PATHS) {
-    const slug = path.slice(1)
+    const slug = archiveSlugForPath(path)
     const doc = await client.fetch(archivePageBySlugQuery, { slug })
     if (!doc) {
       console.warn(`    ⚠️  ${path}: no published archivePage, skipped`)
@@ -114,7 +114,9 @@ async function run() {
     const share = shareImageTags(seo.openGraph.image, urlFor)
     const body = `<h1>${escHtml(doc.title)}</h1>${doc.description ? `<p>${escHtml(doc.description)}</p>` : ''}`
     const html = applyHead(shell, seo, share, jsonLd).replace('<div id="root"></div>', `<div id="root"><main>${body}</main></div>`)
-    writeFileSync(resolve(DIST, `${slug}.html`), html, 'utf-8')
+    const file = resolve(DIST, `${path.slice(1)}.html`)
+    mkdirSync(dirname(file), { recursive: true })
+    writeFileSync(file, html, 'utf-8')
     written++
     console.log(`    ${path}  title: "${seo.title}"`)
   }

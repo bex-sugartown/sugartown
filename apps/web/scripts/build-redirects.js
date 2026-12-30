@@ -124,7 +124,8 @@ function formatRule(redirect) {
     return null
   }
 
-  return `${fromPath}  ${toPath}  ${statusCode}`
+  // Stored redirects may still point at the old release note address: go straight there (#613)
+  return `${fromPath}  ${toPath.replace(/^\/releases(?=\/|$)/, '/platform/releases')}  ${statusCode}`
 }
 
 /**
@@ -160,6 +161,10 @@ const STRUCTURAL_REDIRECTS = [
   '',
   '# WP /gem/ prefix — "gem" was the WP custom post type for knowledge-graph nodes',
   '/gem/*  /knowledge-graph/:splat  301',
+  '',
+  '# Release notes moved under Platform (#613).',
+  '/releases  /platform/releases  301',
+  '/releases/*  /platform/releases/:splat  301',
   '',
   '# WP /case-study/ prefix (singular) — WP default for custom post types',
   '/case-study/*  /case-studies/:splat  301',

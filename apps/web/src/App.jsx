@@ -60,6 +60,11 @@ function KnowledgeGraphSlugRedirect() {
   return <Navigate to={`/nodes/${slug}`} replace />
 }
 
+function ReleasesRedirect() {
+  const { pathname, search, hash } = useLocation()
+  return <Navigate to={`/platform${pathname}${search}${hash}`} replace />
+}
+
 function App() {
   const { pathname } = useLocation()
   // #236: start from the build-time snapshot so the header paints with the page instead of
@@ -130,8 +135,9 @@ function App() {
         <Route path="/series" element={<SeriesArchivePage />} />
         <Route path="/series/:slug" element={<SeriesPage />} />
 
-        <Route path="/releases" element={<ArchivePage archiveSlug="releases" />} />
-        <Route path="/releases/:slug" element={<ReleaseNotePage />} />
+        {/* Release notes moved under /platform (#613); Netlify 301s cold requests */}
+        <Route path="/releases" element={<ReleasesRedirect />} />
+        <Route path="/releases/:slug" element={<ReleasesRedirect />} />
 
         <Route path="/case-studies" element={<ArchivePage archiveSlug="case-studies" />} />
         <Route path="/case-studies/:slug" element={<CaseStudyPage />} />
@@ -173,6 +179,8 @@ function App() {
             {/* /platform/schema → /platform/cms redirect (SUG-111) */}
             <Route path="schema" element={<Navigate to="/platform/cms" replace />} />
             <Route path="governance" element={<GovernancePage />} />
+            <Route path="releases" element={<ArchivePage archiveSlug="releases" />} />
+            <Route path="releases/:slug" element={<ReleaseNotePage />} />
             <Route path="monorepo" element={<MonorepoPage />} />
             <Route path="cms" element={<CmsPage />} />
             <Route path="design-system" element={<DesignSystemPage />} />

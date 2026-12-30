@@ -13,6 +13,7 @@
 import {
   ARCHIVE_PATHS,
   RESERVED_ROOT_SEGMENTS,
+  archiveSlugForPath,
   getCanonicalPath as routesCanonicalPath,
   validateNavItem,
 } from '../../src/lib/routes.js'
@@ -35,8 +36,9 @@ function judgeNavLink(link, publishedArchiveSlugs) {
   const { valid, reason } = validateNavItem(link.url)
   let archiveWarning = null
   if (valid && link.url) {
-    const stripped = link.url.replace(/^\/|\/$/g, '')
-    if (ARCHIVE_PATHS.includes(`/${stripped}`) && !publishedArchiveSlugs.has(stripped)) {
+    const path = `/${link.url.replace(/^\/|\/$/g, '')}`
+    const stripped = archiveSlugForPath(path)
+    if (ARCHIVE_PATHS.includes(path) && !publishedArchiveSlugs.has(stripped)) {
       archiveWarning = `no published archivePage doc with slug "${stripped}" — route will 404`
     }
   }

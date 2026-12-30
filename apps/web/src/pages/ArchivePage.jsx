@@ -42,10 +42,11 @@ import { useState, useMemo } from 'react'
 import Drawer from '../components/Drawer'
 import { Navigate, useSearchParams } from 'react-router-dom'
 import { useSanityDoc, useSanityList, useDraftIds } from '../lib/useSanityDoc'
+import usePlatformHero from '../components/PlatformLayout/PlatformHero'
 import { useSiteSettings } from '../lib/SiteSettingsContext'
 import { resolveSeo } from '../lib/seo'
 import { generateJsonLd } from '../lib/jsonLd'
-import { LIBRARY_CRUMB, KNOWLEDGE_GRAPH_PATH } from '../lib/routes'
+import { LIBRARY_CRUMB, PLATFORM_CRUMB, KNOWLEDGE_GRAPH_PATH } from '../lib/routes'
 import SeoHead from '../components/SeoHead'
 import ContentCard from '../components/ContentCard'
 import { fromContentItem } from '../lib/cardModel'
@@ -410,6 +411,25 @@ function ArchiveListing({ contentType, archiveDoc, archiveSlug }) {
   )
 }
 
+// ─── PlatformArchive — an archive inside PlatformLayout (#613) ───────────────
+
+function PlatformArchive({ archiveDoc, archiveSlug, seo }) {
+  const siteSettings = useSiteSettings()
+  usePlatformHero({
+    title: archiveDoc.hero?.heading || archiveDoc.title,
+    subtitle: 'What shipped in each version of this site, newest first.',
+  })
+  return (
+    <div>
+      <SeoHead seo={seo} jsonLd={generateJsonLd(null, siteSettings)} />
+      <div style={{ marginBottom: 'var(--st-space-4)' }}>
+        <Breadcrumb items={[PLATFORM_CRUMB]} />
+      </div>
+      <ArchiveListing contentType="releaseNote" archiveDoc={archiveDoc} archiveSlug={archiveSlug} />
+    </div>
+  )
+}
+
 // ─── ArchivePage — main component ─────────────────────────────────────────────
 
 export default function ArchivePage({ archiveSlug }) {
@@ -426,6 +446,10 @@ export default function ArchivePage({ archiveSlug }) {
   if (notFound || !archiveDoc) return <NotFoundPage />
 
   const primaryType = archiveDoc.contentTypes?.[0]
+
+  if (primaryType === 'releaseNote') {
+    return <PlatformArchive archiveDoc={archiveDoc} archiveSlug={archiveSlug} seo={seo} />
+  }
 
   // Hero heading: prefer hero.heading override, fall back to doc title
   const heading = archiveDoc.hero?.heading || archiveDoc.title

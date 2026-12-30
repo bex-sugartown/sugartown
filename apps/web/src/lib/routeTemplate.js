@@ -34,7 +34,8 @@ export function routeTemplate(pathname) {
   const path = typeof pathname === 'string' && pathname.length > 1 ? pathname.replace(/\/+$/, '') : '/'
   if (FIXED_PATHS.has(path)) return path
   const segments = path.split('/').filter(Boolean)
-  if (segments.length === 2 && DETAIL_NAMESPACES.has(segments[0])) return `/${segments[0]}/:slug`
+  const parent = segments.slice(0, -1).join('/')
+  if (DETAIL_NAMESPACES.has(parent)) return `/${parent}/:slug`
   if (segments.length === 1) return '/:slug'
   return '/:other'
 }
