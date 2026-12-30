@@ -683,6 +683,11 @@ export const caseStudyBySlugQuery = `
 
 // ---- ARCHIVE PAGES ----
 
+/** The hero image an archive card shows as its thumbnail (#40). */
+export const CARD_HERO_PROJECTION = `"heroImage": sections[_type in ["heroSection", "hero"]][0].backgroundImage {
+  asset, hotspot, crop, alt, aiGenerated, aiTool, ${AI_PROVENANCE_PROJECTION}
+}`
+
 /**
  * archivePageBySlugQuery
  * Fetches an archivePage doc by its slug (no slashes).

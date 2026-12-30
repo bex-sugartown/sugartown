@@ -54,7 +54,7 @@ import ContentList from '../components/ContentList'
 import { FilterBar, Button, Chip, SegmentedControl } from '../design-system'
 import ViewToggle from '../components/ViewToggle'
 import Pagination from '../components/Pagination'
-import { archivePageBySlugQuery, ARCHIVE_FACET_FIELDS } from '../lib/queries'
+import { archivePageBySlugQuery, ARCHIVE_FACET_FIELDS, CARD_HERO_PROJECTION } from '../lib/queries'
 import { buildFilterModel } from '../lib/filterModel'
 import { useFilterState } from '../lib/useFilterState'
 import { useSortState } from '../lib/useSortState'
@@ -89,6 +89,7 @@ const ARCHIVE_QUERIES = {
       excerpt,
       publishedAt,
       _updatedAt,
+      ${CARD_HERO_PROJECTION},
       ${ARCHIVE_FACET_FIELDS}
     }
   `,
@@ -103,6 +104,7 @@ const ARCHIVE_QUERIES = {
       conversationType,
       publishedAt,
       _updatedAt,
+      ${CARD_HERO_PROJECTION},
       ${ARCHIVE_FACET_FIELDS}
     }
   `,
@@ -130,6 +132,7 @@ const ARCHIVE_QUERIES = {
       role,
       publishedAt,
       _updatedAt,
+      ${CARD_HERO_PROJECTION},
       ${ARCHIVE_FACET_FIELDS}
     }
   `,

@@ -60,6 +60,7 @@ export function fromContentItem(item, {
   const imageUrl = showHeroImage
     ? (item.cardImageUrl ?? imageOverride?.asset?.url)
     : null
+  const heroImage = showHeroImage ? heroThumbnail(item.heroImage) : undefined
   const chip = (type) => (ref) => ({ label: ref.name, href: getCanonicalPath({ docType: type, slug: ref.slug }) })
 
   return {
@@ -79,7 +80,7 @@ export function fromContentItem(item, {
     showFolio: true,
     status: suppressStatus ? undefined : isDraftOnly ? 'draft' : item.status?.toLowerCase(),
     excerpt: showExcerpt && item.excerpt?.trim() ? decodeHtml(item.excerpt) : undefined,
-    image: imageUrl ? { url: imageUrl, alt: (item.cardImageUrl && item.cardImageAlt) || '' } : undefined,
+    image: imageUrl ? { url: imageUrl, alt: (item.cardImageUrl && item.cardImageAlt) || '' } : heroImage,
     tools: limitChips((item.tools ?? []).filter((t) => t?.name).map(chip('tool')), maxChips),
     tags: limitChips([...otherProjects.map(chip('project')), ...(item.tags ?? []).map(chip('tag'))], maxChips),
     category: item.categories?.length
@@ -117,6 +118,24 @@ function builderImage(image, overlay) {
     label: aiLabelProps(image, { interactive: false }),
     overlay,
     hotspot: image.hotspot,
+  }
+}
+
+/**
+ * A piece's hero image as its card thumbnail (#40): plain, with the editor's crop and focal point.
+ * A flagged AI image is served from its stamped copy, which the crop cannot apply to.
+ */
+function heroThumbnail(image) {
+  if (!image?.asset) return undefined
+  const card = builderImage(image)
+  if (!card || stampedCopies(image)) return card
+  const { left = 0, right = 0, top = 0, bottom = 0 } = image.crop ?? {}
+  const within = (value, start, end) => Math.min(1, Math.max(0, (value - start) / (1 - start - end || 1)))
+  return {
+    ...card,
+    url: urlFor(image).width(600).quality(75).url(),
+    // The focal point is stored against the whole image, and the URL above serves the cropped one
+    hotspot: image.hotspot && { x: within(image.hotspot.x, left, right), y: within(image.hotspot.y, top, bottom) },
   }
 }
 
