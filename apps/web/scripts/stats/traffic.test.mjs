@@ -64,3 +64,19 @@ test('no visits is a zero; an error or an unexpected reply is not', async () => 
   await assert.rejects(collectTraffic({ env, now, fetchImpl: async () => ({ ok: true, json: async () => ({}) }) }), /unexpected/)
   await assert.rejects(collectTraffic({ env: {}, now }), /not set/)
 })
+
+test('a window with too many addresses for one query is counted in halves, and a full hour of them fails', async () => {
+  const windows = []
+  const fetchImpl = async (url) => {
+    const query = new URL(url).searchParams
+    const [from, to] = [Number(query.get('from_ts')), Number(query.get('to_ts'))]
+    if ((to - from) / 3600e3 > 12) return reply([row('/', 1)], true)
+    windows.push([from, to])
+    return reply([row('/', 3)])
+  }
+  const out = await collectTraffic({ env, now, fetchImpl })
+  assert.equal(out.history[0].htmlBrowserRequests, 6)
+  assert.deepEqual(windows.map(([from]) => from), [START - 22 * 3600e3, START - 11 * 3600e3 + 1])
+  assert.equal(windows[1][1], START)
+  await assert.rejects(collectTraffic({ env, now, fetchImpl: async () => reply([], true) }), /in one hour/)
+})

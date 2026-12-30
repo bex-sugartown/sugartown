@@ -29,14 +29,14 @@ function median(values) {
 }
 
 /** The alert the history calls for today, or null. */
-export function judgeTraffic(history, today) {
+export function judgeTraffic(history, today, error) {
   const latest = history.at(-1)
   const age = latest ? Math.round((Date.parse(today) - Date.parse(latest.date)) / DAY) : Infinity
   if (age >= STOPPED_AFTER_DAYS) {
     return {
       kind: 'stopped',
       title: 'The daily visitor count has stopped',
-      body: `${latest ? `The last day counted is ${latest.date}.` : 'No day has ever been counted.'} The reason is in the "Collect all stats" step of the latest [stats run](https://github.com/bex-sugartown/sugartown/actions/workflows/stats.yml), on the line starting "traffic collector failed". The likely cause is an expired NETLIFY_AUTH_TOKEN secret.`,
+      body: `${latest ? `The last day counted is ${latest.date}.` : 'No day has ever been counted.'} ${error ? `The collector's error: "${error}".` : 'The collector reported no error.'} The log is in the "Collect all stats" step of the latest [stats run](https://github.com/bex-sugartown/sugartown/actions/workflows/stats.yml).`,
     }
   }
   const before = history.slice(0, -1).slice(-BASELINE_DAYS)
@@ -66,7 +66,7 @@ function report(alert) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   try {
     const { traffic } = JSON.parse(readFileSync(STATS, 'utf-8'))
-    const alert = judgeTraffic(traffic?.history ?? [], new Date().toISOString().slice(0, 10))
+    const alert = judgeTraffic(traffic?.history ?? [], new Date().toISOString().slice(0, 10), traffic?.error)
     if (!alert) console.log(`check:traffic — nothing to report (${traffic.history.length} days counted)`)
     else {
       console.log(`::warning::${alert.title}. ${alert.body}`)
