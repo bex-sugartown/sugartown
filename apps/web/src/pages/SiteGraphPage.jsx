@@ -25,7 +25,7 @@ import { fromContentItem } from '../lib/cardModel'
 import FilterStrip from '../components/FilterStrip'
 import portableTextComponents from '../lib/portableTextComponents'
 import statsJson from '../generated/stats.json'
-import { Breadcrumb, IconButton, PageHeader } from '../design-system'
+import { Accordion, Breadcrumb, Button, Field, IconButton, Input, PageHeader } from '../design-system'
 import ViewToggle from '../components/ViewToggle'
 import styles from './SiteGraphPage.module.css'
 import pageStyles from './pages.module.css'
@@ -64,6 +64,73 @@ function archiveViewHrefs(archiveHref, selectedNode) {
   const filter = isHub ? { [selectedNode.type]: selectedNode.id.slice(selectedNode.type.length + 1) } : {}
   const build = layout => `${archiveHref}?${new URLSearchParams({ ...filter, layout })}`
   return { gridHref: build('grid'), listHref: build('list') }
+}
+
+const FIND_GROUPS = [
+  { id: 'project', label: 'Projects' },
+  { id: 'category', label: 'Categories' },
+  { id: 'article', label: 'Articles' },
+  { id: 'caseStudy', label: 'Case Studies' },
+  { id: 'node', label: 'Nodes' },
+]
+
+/**
+ * The keyboard and screen reader route into the graph, whose dots are canvas pixels: every
+ * project, category and item in view, by name (#612). Choosing one is the same as a click.
+ */
+function FindInGraph({ nodes, selectedId, onSelect, inputId }) {
+  const [query, setQuery] = useState('')
+  const needle = query.trim().toLowerCase()
+  const items = FIND_GROUPS.flatMap(({ id, label }) => {
+    const matches = nodes
+      .filter((node) => (node.type === 'item' ? node.docType : node.type) === id)
+      .filter((node) => node.label.toLowerCase().includes(needle))
+      .sort((a, b) => a.label.localeCompare(b.label))
+    if (matches.length === 0) return []
+    return [{
+      id,
+      trigger: <>{label} <span className={styles.findCount}>{matches.length}</span></>,
+      content: (
+        <ul className={styles.findList}>
+          {matches.map((node) => (
+            <li key={node.id}>
+              <Button
+                variant="tertiary"
+                size="sm"
+                className={styles.findName}
+                aria-pressed={node.id === selectedId}
+                onClick={() => onSelect(node)}
+              >
+                {node.label}
+              </Button>
+            </li>
+          ))}
+        </ul>
+      ),
+    }]
+  })
+
+  return (
+    <>
+      <div className={styles.railHeader}>
+        <span className={styles.railHeaderLabel}>Find in graph</span>
+      </div>
+      <div className={styles.findPanel}>
+        <Field label="Filter by name" htmlFor={inputId}>
+          <Input id={inputId} type="search" value={query} onChange={(e) => setQuery(e.target.value)} />
+        </Field>
+        {/* Remounted when a filter starts or ends, so every group with a match opens */}
+        <Accordion
+          key={needle ? 'filtering' : 'browsing'}
+          multi
+          headingLevel={2}
+          defaultOpen={needle ? FIND_GROUPS.map((group) => group.id) : ['project']}
+          items={items}
+        />
+        {items.length === 0 && <p className={styles.railHint}>No names match.</p>}
+      </div>
+    </>
+  )
 }
 
 function filterGraph(siteGraph, typeFilter) {
@@ -250,7 +317,8 @@ export default function SiteGraphPage() {
           />
         </div>
 
-        <div className={styles.rail} ref={railRef} aria-live="polite" aria-atomic="false" tabIndex={-1}>
+        <div className={styles.rail}>
+          <div className={styles.railSelected} ref={railRef} role="region" aria-label="Selected" aria-live="polite" tabIndex={-1}>
           <div className={styles.railHeader}>
             <span className={styles.railHeaderLabel}>Selected</span>
           </div>
@@ -258,7 +326,7 @@ export default function SiteGraphPage() {
           <div className={styles.railBody}>
             {!selectedNode && (
               <div className={styles.railEmpty}>
-                <p className={styles.railHint}>Click any node to explore it</p>
+                <p className={styles.railHint}>Click a dot, or choose a name below</p>
               </div>
             )}
 
@@ -294,6 +362,13 @@ export default function SiteGraphPage() {
               </div>
             )}
           </div>
+          </div>
+          <FindInGraph
+            nodes={graphData?.nodes ?? []}
+            selectedId={selectedNode?.id}
+            onSelect={handleNodeClick}
+            inputId="graph-find"
+          />
         </div>
       </div>
       </div>{/* /graphSection */}
@@ -323,14 +398,15 @@ export default function SiteGraphPage() {
                 onNodeClick={handleNodeClick}
               />
             </div>
-            <div className={styles.fsRail} ref={fsRailRef} aria-live="polite" tabIndex={-1}>
+            <div className={styles.fsRail}>
+              <div className={styles.railSelected} ref={fsRailRef} role="region" aria-label="Selected" aria-live="polite" tabIndex={-1}>
               <div className={styles.railHeader}>
                 <span className={styles.railHeaderLabel}>Selected</span>
               </div>
               <div className={styles.railBody}>
                 {!selectedNode && (
                   <div className={styles.railEmpty}>
-                    <p className={styles.railHint}>Click any node to explore it</p>
+                    <p className={styles.railHint}>Click a dot, or choose a name below</p>
                   </div>
                 )}
                 {selectedNode && selectedNode.type === 'item' && (
@@ -359,6 +435,13 @@ export default function SiteGraphPage() {
                   </div>
                 )}
               </div>
+              </div>
+              <FindInGraph
+                nodes={graphData?.nodes ?? []}
+                selectedId={selectedNode?.id}
+                onSelect={handleNodeClick}
+                inputId="graph-find-fullscreen"
+              />
             </div>
           </div>
         </div>
