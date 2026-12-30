@@ -118,13 +118,11 @@ test('graph project hub, then Grid view: archive opens in grid layout with the p
   expect(await itemCount(page)).toBeGreaterThan(0)
 })
 
-test('archive graph view, select a category hub, then Grid view: the category stays an active filter', async ({ page }) => {
+test('an old ?view=graph archive link opens the knowledge graph page (#590)', async ({ page }) => {
   await page.goto('/library?view=graph')
-  const { slug } = await clickHub(page, 'category')
-  await page.getByRole('button', { name: 'Grid view' }).click()
-
-  await expect(page).toHaveURL(new RegExp(`/library\\?category=${slug}$`))
-  await expect(page.locator(`input[type="checkbox"][name="category"][value="${slug}"]`).first()).toBeChecked()
+  await expect(page).toHaveURL(/\/knowledge-graph$/)
+  await page.goto('/nodes?view=graph')
+  await expect(page).toHaveURL(/\/knowledge-graph\?type=node$/)
 })
 
 for (const [view, stored] of [['list', 'grid'], ['grid', 'list']]) {
