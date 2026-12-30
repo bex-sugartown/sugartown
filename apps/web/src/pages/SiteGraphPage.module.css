@@ -88,6 +88,7 @@
   text-transform: none;
   letter-spacing: normal;
   color: var(--st-color-text-default);
+  font-weight: var(--st-font-weight-normal);
   width: 100%;
   justify-content: flex-start;
   text-align: left;
@@ -97,7 +98,7 @@
 
 .findList .findName[aria-pressed="true"] {
   border-color: var(--st-color-pink-500);
-  font-weight: 700;
+  font-weight: var(--st-font-weight-bold);
 }
 
 /* Persistent label strip at top — always visible */
