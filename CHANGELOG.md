@@ -14,6 +14,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ### apps/web
 
+- #623: the monorepo diagram can be read on a phone, and the other platform diagrams are drawn wider there; desktop is unchanged. (375px: labels 5px before, 13px after, measured on the spec render)
 - #635: Chromatic now records each ship build under the real commit, so accepted changes should stop coming back. (first confirmed by the next ship's build log)
 - #590: person, project, tool and series pages use the shared SEO rules, glossary terms starting with a digit are listed, a case study with two lead cards no longer pushes its sidebar down, and the old graph view inside archives now opens the knowledge graph. (page tests 114 passed; build ok)
 - #592: the content check now reports a card image or share image with no alt text, and the draft template has a Caption column. (two new liveness probes pass; the live images it flagged now have alt text)

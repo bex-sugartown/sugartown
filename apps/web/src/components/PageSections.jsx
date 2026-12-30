@@ -577,9 +577,11 @@ function MermaidDiagram({ code, direction, caption, sectionId, className, _key }
   // Patch the layout direction into the first flowchart/graph line: top to bottom on a phone,
   // otherwise as the section says
   const layout = isPhone ? 'TD' : direction && (direction === 'horizontal' ? 'LR' : 'TD')
-  const resolvedCode = layout && code
+  let resolvedCode = layout && code
     ? code.replace(/^(\s*)(flowchart|graph)\s+\w+/m, `$1$2 ${layout}`)
     : code
+  // Boxes inside a group sit side by side and set the diagram's width, so they stack too (#623)
+  if (isPhone && resolvedCode) resolvedCode = resolvedCode.replace(/^(\s*)direction\s+LR\b/gm, '$1direction TB')
 
   const containerRef = useRef(/** @type {HTMLDivElement | null} */ (null))
   const [error, setError] = useState(/** @type {string | null} */ (null))
