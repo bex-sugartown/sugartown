@@ -49,6 +49,10 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - #326: the daily Lighthouse run keeps every failing check per page, and drafts an issue when one starts failing or keeps failing; `/st-morning` offers the drafts, and nothing is filed without a yes. (tried on two real reports: 19 checks failing, 18 drafts, 1 left out because #214 covers it)
 - #232: six unused classes are gone from the platform pages' shared stylesheet; nothing looks different. (no reference to any of them in the six pages that import it; `test:smoke` 114 passed)
 
+### apps/studio
+
+- #601: a glossary term's definition no longer offers the citation mark, which had nowhere to point; glossary links stay. (no published term used it: 0 of 96 on 2026-12-29)
+
 ### Other
 
 - #633: the daily visit count can read a day with more than 5,000 addresses, and its alert quotes the real error. (7 tests; the live count is confirmed by the first stats run after the ship)
