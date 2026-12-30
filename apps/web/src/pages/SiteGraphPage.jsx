@@ -17,6 +17,8 @@ import { resolveSeo } from '../lib/seo'
 import { generateJsonLd } from '../lib/jsonLd'
 import { LIBRARY_CRUMB, LIBRARY_PATH, getArchivePath } from '../lib/routes'
 import SeoHead from '../components/SeoHead'
+import { useBodyScrollLock } from '../lib/useBodyScrollLock'
+import { trapTab } from '../lib/trapTab'
 import KnowledgeGraph from '../components/KnowledgeGraph/KnowledgeGraph'
 import ContentCard from '../components/ContentCard'
 import { fromContentItem } from '../lib/cardModel'
@@ -107,6 +109,7 @@ export default function SiteGraphPage() {
   })
   const [selectedNode, setSelectedNode] = useState(/** @type {any} */ (null))
   const railRef                         = useRef(/** @type {any} */ (null))
+  const fsRailRef                       = useRef(/** @type {HTMLDivElement | null} */ (null))
   const { data: allItems, loading }     = useSanityList(allSiteItemsQuery)
   const { data: archiveDoc }            = useSanityDoc(archivePageBySlugQuery, { slug: 'knowledge-graph' })
   const siteSettings                    = useSiteSettings()
@@ -141,8 +144,23 @@ export default function SiteGraphPage() {
 
   const [isFullscreen, setIsFullscreen] = useState(false)
 
-  const handleEmbiggen = useCallback(() => setIsFullscreen(true), [])
+  const openerRef = useRef(/** @type {HTMLElement | null} */ (null))
+  const closeRef = useRef(/** @type {HTMLButtonElement | null} */ (null))
+
+  // Handed the button itself: Safari does not focus a clicked button
+  const handleEmbiggen = useCallback((button) => {
+    openerRef.current = button
+    setIsFullscreen(true)
+  }, [])
   const handleClose    = useCallback(() => setIsFullscreen(false), [])
+
+  // Fullscreen is a modal: the page behind does not scroll, focus starts inside and returns on close (#611)
+  useBodyScrollLock(isFullscreen)
+  useEffect(() => {
+    if (!isFullscreen) return
+    closeRef.current?.focus()
+    return () => openerRef.current?.focus()
+  }, [isFullscreen])
 
   // Close on Escape key
   useEffect(() => {
@@ -165,7 +183,7 @@ export default function SiteGraphPage() {
     if (node) {
       // Move focus to rail so keyboard users can read the selection
       requestAnimationFrame(() => {
-        railRef.current?.focus()
+        ;(fsRailRef.current ?? railRef.current)?.focus()
       })
     }
   }, [])
@@ -281,7 +299,7 @@ export default function SiteGraphPage() {
       </div>{/* /graphSection */}
 
       {isFullscreen && (
-        <div className={styles.fullscreenOverlay} role="dialog" aria-label="Knowledge graph fullscreen" aria-modal="true">
+        <div className={styles.fullscreenOverlay} role="dialog" aria-label="Knowledge graph fullscreen" aria-modal="true" tabIndex={-1} onKeyDown={trapTab}>
           <div className={styles.fsHeader}>
             <FilterStrip
               filters={FILTER_TYPES}
@@ -290,7 +308,7 @@ export default function SiteGraphPage() {
               count={filterCount}
               className={styles.fsFilterStrip}
             />
-            <IconButton onClick={handleClose} aria-label="Exit fullscreen">
+            <IconButton ref={closeRef} onClick={handleClose} aria-label="Exit fullscreen">
               <X size={16} aria-hidden="true" />
             </IconButton>
           </div>
@@ -300,13 +318,12 @@ export default function SiteGraphPage() {
                 graphData={graphData}
                 colorTokens={COLOR_TOKENS}
                 showLegend
-                legendTop
                 fillHeight
                 selectedId={selectedNode?.id ?? null}
                 onNodeClick={handleNodeClick}
               />
             </div>
-            <div className={styles.fsRail}>
+            <div className={styles.fsRail} ref={fsRailRef} aria-live="polite" tabIndex={-1}>
               <div className={styles.railHeader}>
                 <span className={styles.railHeaderLabel}>Selected</span>
               </div>
