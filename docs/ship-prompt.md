@@ -227,9 +227,10 @@ After delivering the briefing, run these steps in order without asking between t
    - Run `/code-review high origin/main..HEAD`. It catches problems between issues that each
      issue's own review (close-out step 1c) could not see.
    - Fix each finding or decline it with a reason. Commit the fixes with the trailer
-     `Reviewed: code-review high <origin/main sha>..HEAD; found N, fixed N, declined N`. With
+     `Reviewed: code-review high <base>..HEAD; found N, fixed N, declined N`, where `<base>` is what
+     `git merge-base origin/main HEAD` prints (a trailer that names a branch covers nothing). With
      nothing to fix, make an empty commit carrying the trailer. The second `-m` is the body:
-     `git commit --allow-empty -m "chore(ship): review origin/main..HEAD" -m "Reviewed: code-review high <origin/main sha>..HEAD; found N, fixed 0, declined N"`
+     `git commit --allow-empty -m "chore(ship): review origin/main..HEAD" -m "Reviewed: code-review high $(git merge-base origin/main HEAD)..HEAD; found N, fixed 0, declined N"`
    - Report the counts and any declined findings in Phase 4.
    - Then run `pnpm check:reviewed origin/main..HEAD`. It must exit 0 before the push.
 
