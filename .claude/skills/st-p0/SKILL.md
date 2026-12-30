@@ -157,9 +157,24 @@ time.
 
 - **One issue or batch:** execute it as if Bex had typed "execute #N" (`CLAUDE.md` §Issue status =
   workflow stage, `docs/workflows/ship-and-close-out.md` §2).
-- **The whole queue:** do the same for each entry in order. Start the next as soon as a PR is open
+- **The whole queue:** run Step 8a first, then do the same for each entry in order. Start the next as soon as a PR is open
   and its background merge is set, unless it depends on that PR: then wait for the merge.
-- Stop only for a Tier 1 gate (`docs/conventions/human-gate-conventions.md`) or a choice listed
-  under "Needs you". Ask it when its issue is reached, then carry on.
+- After Step 8a, stop only for what could not be known at the start, or for a Tier 1 gate
+  (`docs/conventions/human-gate-conventions.md`) that Step 8a could not clear.
 - A queue never ships. End with the list of PRs merged and suggest `/st-ship`.
 - **Not now:** say which words start it: "execute #N" or "execute batch A in a single PR".
+
+## Step 8a: Ask everything first (whole queue only)
+
+Before changing code or a rule file for any queued issue (vspecs and scratchpad drafts are allowed):
+
+1. **Read every queued issue and the files it names**, and list what each needs from Bex: choices,
+   vspec sign-offs, rule-file diffs, Sanity copy and new CSS class or component names.
+2. **Prepare what she has to look at.** Build each vspec in `docs/drafts/`, and make each diff and
+   copy table from a scratchpad copy.
+3. **Ask it all in one sitting**, as many `AskUserQuestion` calls in a row as it takes. Name the
+   issue in each question and link what is to be reviewed.
+4. **Start the queue** once every question is answered. An issue still waiting on an answer moves
+   to the end; say which.
+
+This does not move any gate: publishing, Visual QA and Chromatic still happen where they did.
