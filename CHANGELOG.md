@@ -14,6 +14,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ### apps/web
 
+- #615: on a phone, left-to-right diagrams are drawn top to bottom, so the governance diagrams can be read. (375px: drawn scale 0.12 and 0.15 before, 1.00 and 0.55 after)
 - #611: the knowledge graph opens with the legend clear of the dots, no hub label cut or covered, tag names on hover, and fullscreen keeps focus and scroll. (browser checks at 1280px and 375px; tag label #94a3b8 on #141830 in both themes; click-path smoke 12/12)
 - #610: the top menu, desktop and phone, marks the section you are in on every page under it, such as Library on the knowledge graph. (checked at 1280px and 375px; 141 unit tests)
 - #594: links to other terms inside a glossary definition work again. (both live cases checked in the browser: link and popover)
