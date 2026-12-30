@@ -10,12 +10,22 @@ import { useEffect, useRef, useState, useCallback, useMemo } from 'react'
 import { Maximize2 } from 'lucide-react'
 import { IconButton } from '@sugartown/design-system'
 import { useThemeChange } from '../../lib/useThemeChange'
+import { HUB_FONT, fitView, hubFont, visibleLabelIds } from './graphLabels'
 import styles from './KnowledgeGraph.module.css'
 
 // Node visual radii by type
 const RADIUS = { project: 18, category: 12, tag: 8, item: 6 }
 // Stable accessor: an inline arrow would be a changed prop, and a repaint, on every render
 const NODE_CANVAS_MODE = () => 'replace'
+
+// Width of a hub label in graph units, measured off screen so the fit and the draw agree.
+let measureContext
+function measureLabel(node) {
+  measureContext ??= document.createElement('canvas').getContext('2d')
+  if (!measureContext) return 0
+  measureContext.font = hubFont(node.type)
+  return measureContext.measureText(node.label).width
+}
 
 // Resolve a CSS custom property chain to a computed rgb() colour.
 // Uses a probe element so the browser resolves all var() references.
@@ -51,7 +61,7 @@ function rRect(ctx, x, y, w, h, r) {
 }
 
 /** @param {{ graphData: any, onNodeClick?: (node: any) => void, colorTokens?: Record<string, string>, showLegend?: boolean,
- *   selectedId?: string | null, onEmbiggen?: () => void, className?: string, fillHeight?: boolean, legendTop?: boolean }} props */
+ *   selectedId?: string | null, onEmbiggen?: (button: HTMLButtonElement | null) => void, className?: string, fillHeight?: boolean }} props */
 export default function KnowledgeGraph({
   graphData,
   onNodeClick,
@@ -61,7 +71,6 @@ export default function KnowledgeGraph({
   onEmbiggen,  // callback to trigger fullscreen mode from parent
   className = '',
   fillHeight = false,  // when true, canvas height tracks container instead of fixed 520
-  legendTop = false,   // when true, legend anchors to top-left instead of bottom-left
 }) {
   const [FG, setFG]             = useState(/** @type {any} */ (null))
   const [colors, setColors]     = useState(/** @type {Record<string, string> | null} */ (null))
@@ -71,6 +80,8 @@ export default function KnowledgeGraph({
   const hoveredRef              = useRef(/** @type {any} */ (null))
   const fgRef                   = useRef(/** @type {any} */ (null))
   const zoomRef                 = useRef(1)
+  const embiggenRef             = useRef(/** @type {HTMLButtonElement | null} */ (null))
+  const legendRef               = useRef(/** @type {HTMLDivElement | null} */ (null))
 
   // SSR-safe dynamic import — react-force-graph-2d accesses window at module level
   useEffect(() => {
@@ -89,6 +100,7 @@ export default function KnowledgeGraph({
       membership: resolveToken('--st-graph-edge-membership'),
       lateral:    resolveToken('--st-graph-edge-lateral'),
       bg:         resolveToken('--st-graph-bg'),
+      tagLabel:   resolveToken('--st-kg-legend-color'),
     }
     if (colorTokens) {
       for (const [docType, token] of Object.entries(colorTokens)) {
@@ -194,22 +206,14 @@ export default function KnowledgeGraph({
         ctx.fillStyle = 'rgba(255,255,255,0.12)'
         ctx.fill()
       }
-      ctx.font = `italic 9px "IBM Plex Mono", monospace`
-      ctx.textAlign = 'center'
-      ctx.textBaseline = 'top'
-      ctx.fillStyle = nodeC
-      ctx.fillText(`#${node.label}`, node.x, node.y + r + 3)
+      if (isHov || isSel) {
+        ctx.font = `italic 9px "IBM Plex Mono", monospace`
+        ctx.textAlign = 'center'
+        ctx.textBaseline = 'top'
+        ctx.fillStyle = colors.tagLabel
+        ctx.fillText(`#${node.label}`, node.x, node.y + r + 3)
+      }
       return
-    }
-
-    // Hub labels — always visible below node
-    if (node.type === 'project' || node.type === 'category') {
-      const fs = node.type === 'project' ? 11 : 10
-      ctx.font = `600 ${fs}px "IBM Plex Mono", monospace`
-      ctx.textAlign = 'center'
-      ctx.textBaseline = 'top'
-      ctx.fillStyle = nodeC
-      ctx.fillText(node.label, node.x, node.y + r + 4)
     }
 
     // Item label pill — hover/selection only
@@ -235,6 +239,28 @@ export default function KnowledgeGraph({
       ctx.fillText(label, node.x, by + py)
     }
   }, [colors, selected, selectedId])
+
+  // Hub labels are drawn after every dot, so no dot covers one. A category label that would
+  // cover another label waits for hover or selection (#611)
+  const handleRenderFramePost = useCallback((ctx) => {
+    if (!colors) return
+    const shown = visibleLabelIds(fgData.nodes, RADIUS, measureLabel)
+    ctx.textAlign = 'center'
+    ctx.textBaseline = 'top'
+    for (const node of fgData.nodes) {
+      const isActive = hoveredRef.current === node ||
+        (selectedId != null ? node.id === selectedId : selected?.id === node.id)
+      if (!HUB_FONT[node.type] || !(isActive || shown.has(node.id))) continue
+      ctx.font = hubFont(node.type)
+      // Outlined in the panel colour, so a label stays legible over a dot of its own colour
+      ctx.strokeStyle = colors.bg
+      ctx.lineWidth = 3
+      ctx.lineJoin = 'round'
+      ctx.strokeText(node.label, node.x, node.y + RADIUS[node.type] + 4)
+      ctx.fillStyle = colors[node.type]
+      ctx.fillText(node.label, node.x, node.y + RADIUS[node.type] + 4)
+    }
+  }, [fgData, colors, selected, selectedId])
 
   // Larger pointer area for small item nodes
   const nodePointerAreaPaint = useCallback((node, color, ctx) => {
@@ -262,9 +288,18 @@ export default function KnowledgeGraph({
     instance.d3Force('link').distance(50)
   }, [])
 
+  // Fit dots and labels beside the legend; on a narrow frame, under it (#611)
   const handleEngineStop = useCallback(() => {
-    fgRef.current?.zoomToFit(400, 20)
-  }, [])
+    const legend = legendRef.current
+    const beside = legend && legend.offsetWidth < dims.width * 0.35
+    const insets = { top: 16, right: 56, bottom: 16, left: 16 }
+    if (legend && beside) insets.left = legend.offsetLeft + legend.offsetWidth + 16
+    if (legend && !beside) insets.top = legend.offsetTop + legend.offsetHeight + 8
+    const view = fitView(fgData.nodes, RADIUS, measureLabel, dims, insets)
+    if (!view) return
+    fgRef.current?.centerAt(view.x, view.y, 400)
+    fgRef.current?.zoom(view.zoom, 400)
+  }, [fgData, dims])
 
   const handleZoom = useCallback(({ k }) => { zoomRef.current = k }, [])
 
@@ -294,6 +329,8 @@ export default function KnowledgeGraph({
     if (containerRef.current) containerRef.current.__graphData = fgData
   }, [fgData])
 
+  const hasTags = fgData.nodes.some(n => n.type === 'tag')
+
   return (
     <div className={`${styles.wrap} ${fillHeight ? styles.wrapFill : ''} ${className}`}>
       <div className={`${styles.canvasWrap} ${fillHeight ? styles.canvasWrapFill : ''}`} ref={containerRef}>
@@ -317,6 +354,7 @@ export default function KnowledgeGraph({
             onNodeClick={handleNodeClick}
             onNodeHover={handleNodeHover}
             onEngineStop={handleEngineStop}
+            onRenderFramePost={handleRenderFramePost}
             onZoom={handleZoom}
             cooldownTicks={300}
             d3AlphaDecay={0.028}
@@ -328,19 +366,19 @@ export default function KnowledgeGraph({
           <IconButton onClick={handleZoomIn} aria-label="Zoom in">+</IconButton>
           <IconButton onClick={handleZoomOut} aria-label="Zoom out">−</IconButton>
           {onEmbiggen && (
-            <IconButton onClick={onEmbiggen} aria-label="Fullscreen">
+            <IconButton ref={embiggenRef} onClick={() => onEmbiggen(embiggenRef.current)} aria-label="Fullscreen">
               <Maximize2 size={14} strokeWidth={1.5} aria-hidden="true" />
             </IconButton>
           )}
         </div>
         {showLegend && (
-          <div className={`${styles.legend} ${legendTop ? styles.legendTopLeft : ''}`}>
+          <div className={styles.legend} ref={legendRef}>
             <span className={styles.legendItem}><span className={styles.dotProject} />Project hub</span>
             <span className={styles.legendItem}><span className={styles.dotCategory} />Category hub</span>
             <span className={styles.legendItem}><span className={styles.dotArticle} />Article</span>
             <span className={styles.legendItem}><span className={styles.dotCase} />Case Study</span>
             <span className={styles.legendItem}><span className={styles.dotNode} />Node</span>
-            <span className={styles.legendItem}><span className={styles.dotTag} />Shared tags</span>
+            {hasTags && <span className={styles.legendItem}><span className={styles.dotTag} />Shared tags</span>}
           </div>
         )}
       </div>
