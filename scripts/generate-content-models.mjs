@@ -27,6 +27,15 @@ const __dirname = dirname(fileURLToPath(import.meta.url))
 const ROOT = join(__dirname, '..')
 const DOCUMENTS_DIR = join(ROOT, 'apps/studio/schemas/documents')
 const OUTPUT = join(ROOT, 'apps/web/src/data/content-models.json')
+// Link targets come from the ontology, which reads the loaded schema. Reading them from the source
+// text saw only the first `to:` of an array with several reference members (#625).
+const { edges } = JSON.parse(readFileSync(join(ROOT, 'docs/briefs/data/ontology.json'), 'utf8'))
+
+/** Types a field links to directly, as a reference or a list of references. */
+const linkTargets = (type, name) =>
+  [...new Set(edges
+    .filter((e) => e.from === type && (e.field === name || e.field === `${name}[]`))
+    .flatMap((e) => e.to))]
 
 // ── Doc types to include ───────────────────────────────────────────────────
 // Content-facing types with public routes. Infra, deprecated, and internal
@@ -246,7 +255,10 @@ for (const file of files) {
   if (!typeName || !INCLUDE_TYPES.has(typeName)) continue
 
   const typeTitle = parseTypeTitle(src) ?? typeName
-  const fields = parseTopLevelFields(src)
+  const fields = parseTopLevelFields(src).map((field) => {
+    const targets = linkTargets(typeName, field.name)
+    return targets.length ? { ...field, refsTo: targets } : field
+  })
   const group = TAXONOMY_TYPES.has(typeName) ? 'taxonomy' : 'content'
 
   typeMap.set(typeName, {
