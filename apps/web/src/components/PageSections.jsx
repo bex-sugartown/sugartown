@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useCallback, useId, lazy, Suspense } from 'react'
+import { useState, useRef, useEffect, useCallback, useId, lazy, Suspense, useSyncExternalStore } from 'react'
 import { preload } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { urlFor } from '../lib/sanity'
@@ -562,11 +562,23 @@ function loadMermaid() {
   return mermaidPromise
 }
 
+// A phone column is under 200px wide, so a left-to-right diagram shrinks past reading (#615)
+const PHONE_DIAGRAM_MEDIA = '(max-width: 767px)'
+function subscribeToPhoneWidth(onChange) {
+  const query = window.matchMedia(PHONE_DIAGRAM_MEDIA)
+  query.addEventListener('change', onChange)
+  return () => query.removeEventListener('change', onChange)
+}
+const isPhoneWidth = () => window.matchMedia(PHONE_DIAGRAM_MEDIA).matches
+
 /** @param {{ code: any, direction?: string, caption?: any, sectionId?: string, className?: string, _key?: string }} props */
 function MermaidDiagram({ code, direction, caption, sectionId, className, _key }) {
-  // Patch the layout direction into the first flowchart/graph line if specified
-  const resolvedCode = direction && code
-    ? code.replace(/^(flowchart|graph)\s+\w+/m, `$1 ${direction === 'horizontal' ? 'LR' : 'TD'}`)
+  const isPhone = useSyncExternalStore(subscribeToPhoneWidth, isPhoneWidth, () => false)
+  // Patch the layout direction into the first flowchart/graph line: top to bottom on a phone,
+  // otherwise as the section says
+  const layout = isPhone ? 'TD' : direction && (direction === 'horizontal' ? 'LR' : 'TD')
+  const resolvedCode = layout && code
+    ? code.replace(/^(\s*)(flowchart|graph)\s+\w+/m, `$1$2 ${layout}`)
     : code
 
   const containerRef = useRef(/** @type {HTMLDivElement | null} */ (null))
