@@ -14,6 +14,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ### apps/web
 
+- #610: the top menu, desktop and phone, marks the section you are in on every page under it, such as Library on the knowledge graph. (checked at 1280px and 375px; 141 unit tests)
 - #617: a whole-queue `/st-p0` run asks everything it can before it starts. (mock run walked through; not yet run live)
 - #67: each project on `/projects` shows its ID, such as PROJ-005, in place of the item count. (all 7 checked in the browser, desktop and phone, light and dark)
 - #315: code sweep of the page files: about 500 fewer lines, one shared block for page endnotes, one place for library and GitHub links, and unused pages, queries and styles removed, with every page looking the same. (37 pages of the site compared before and after)
