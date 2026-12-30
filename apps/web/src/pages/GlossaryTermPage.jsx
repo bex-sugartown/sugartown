@@ -24,7 +24,10 @@ import styles from './GlossaryPage.module.css'
 
 // Module-level: a new object per render makes PortableText remount the text.
 /** @type {Partial<import('@portabletext/react').PortableTextReactComponents>} */
-const DEFINITION_COMPONENTS = { block: { normal: ({ children }) => <p>{children}</p> } }
+const DEFINITION_COMPONENTS = {
+  ...sharedPTComponents,
+  block: { normal: ({ children }) => <p>{children}</p> },
+}
 
 // Sanity values are inconsistent: some carry pre-typed slashes ("/ˌkaʊ…/"),
 // some don't ("'nōd"). Strip surrounding slashes; the template adds its own.

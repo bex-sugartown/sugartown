@@ -1159,7 +1159,7 @@ export const allGlossaryTermsQuery = `
     "slug": slug.current,
     abbreviation,
     status,
-    definition,
+    "definition": definition${PT_CONTENT_PROJECTION},
     "categories": categories[]->{_id, name, "slug": slug.current, "colorHex": colorHex.hex, description}
   }
 `
@@ -1175,8 +1175,8 @@ export const glossaryTermBySlugQuery = `
     "slug": slug.current,
     abbreviation,
     pronunciation,
-    definition,
-    extendedDefinition,
+    "definition": definition${PT_CONTENT_PROJECTION},
+    "extendedDefinition": extendedDefinition${PT_CONTENT_PROJECTION},
     "categories": categories[]->{_id, name, "slug": slug.current},
     "relatedTerms": relatedTerms[_type == "glossaryTermRef"]-> {
       _id,
