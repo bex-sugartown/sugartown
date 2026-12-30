@@ -33,6 +33,13 @@ export default function ReleaseNotePage() {
 
   usePreviewDoc(note?._id, 'releaseNote')
 
+  // Set while loading too, so the band does not arrive late and push the page down (#613)
+  const { leadHero } = extractLeadHero(note?.sections)
+  usePlatformHero({
+    title: leadHero?.heading || note?.version || 'Release notes',
+    subtitle: typeof leadHero?.subheading === 'string' ? leadHero.subheading : undefined,
+  })
+
   if (loading) return <div className={styles.loadingPage}>Loading…</div>
   if (notFound || !note) return <NotFoundPage />
 
@@ -45,19 +52,14 @@ function ReleaseNote({ note }) {
 
   const seo = resolveSeo(note ?? null, siteSettings)
 
-  const { leadHero, restSections } = extractLeadHero(note.sections)
-  usePlatformHero({
-    title: leadHero?.heading || note.version,
-    subtitle: typeof leadHero?.subheading === 'string' ? leadHero.subheading : undefined,
-  })
+  const { restSections } = extractLeadHero(note.sections)
   const showMargin = hasSidebarContent({ ...note, sections: restSections })
 
   return (
     <div>
       <SeoHead seo={seo} jsonLd={generateJsonLd(note, siteSettings, { imageUrl: seoShareImageUrl(seo) })} />
       <div style={{ marginBottom: 'var(--st-space-4)' }}>
-        <Breadcrumb
-        items={[PLATFORM_CRUMB, { label: 'Release notes', href: getArchivePath('releaseNote') }]} />
+        <Breadcrumb items={[PLATFORM_CRUMB, { label: 'Release notes', href: getArchivePath('releaseNote') }]} />
       </div>
       <div className={styles.detailPage} data-has-margin={showMargin || undefined} data-nested>
 

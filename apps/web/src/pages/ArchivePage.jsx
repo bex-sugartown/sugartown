@@ -415,10 +415,6 @@ function ArchiveListing({ contentType, archiveDoc, archiveSlug }) {
 
 function PlatformArchive({ archiveDoc, archiveSlug, seo }) {
   const siteSettings = useSiteSettings()
-  usePlatformHero({
-    title: archiveDoc.hero?.heading || archiveDoc.title,
-    subtitle: 'What shipped in each version of this site, newest first.',
-  })
   return (
     <div>
       <SeoHead seo={seo} jsonLd={generateJsonLd(null, siteSettings)} />
@@ -441,8 +437,15 @@ export default function ArchivePage({ archiveSlug }) {
 
   const seo = resolveSeo(archiveDoc ?? null, siteSettings)
 
-  // archivePage not found or unpublished → 404
+  // Only PlatformLayout takes this, so it does nothing on the other archives. Set while loading
+  // too, so the band does not arrive late and push the page down (#613).
+  usePlatformHero({
+    title: archiveDoc?.hero?.heading || archiveDoc?.title || 'Release notes',
+    subtitle: 'What shipped in each version of this site, newest first.',
+  })
+
   if (loading) return <div className={styles.loadingPage}>Loading…</div>
+  // archivePage not found or unpublished → 404
   if (notFound || !archiveDoc) return <NotFoundPage />
 
   const primaryType = archiveDoc.contentTypes?.[0]

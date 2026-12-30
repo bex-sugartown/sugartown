@@ -9,7 +9,6 @@ import SidebarNav from '../../design-system/components/sidebar-nav/SidebarNav'
 import styles from './PlatformSidebar.module.css'
 
 const RELEASES_PATH = /** @type {string} */ (getArchivePath('releaseNote'))
-//DEL getArchivePath('releaseNote')
 
 const NAV_SECTIONS = [
   {
