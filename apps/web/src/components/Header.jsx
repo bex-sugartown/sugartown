@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { resolveNavLink } from '../lib/resolveNavUrl'
-import { Link as RouterLink } from 'react-router-dom'
+import { getActiveNavIndex } from '../lib/navSection'
+import { Link as RouterLink, useLocation } from 'react-router-dom'
 import { urlFor } from '../lib/sanity'
 import { Button, Container } from '../design-system'
 import { Menu } from 'lucide-react'
@@ -17,6 +18,7 @@ export default function Header({ siteSettings }) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const headerRef = useRef(/** @type {HTMLElement | null} */ (null))
+  const { pathname } = useLocation()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 4)
@@ -39,6 +41,8 @@ export default function Header({ siteSettings }) {
   if (!siteSettings) return null
 
   const { siteLogo, siteTitle, primaryNav, headerCta, preheader, footerColumns, socialLinks, copyrightText } = siteSettings
+
+  const activeNavIndex = getActiveNavIndex(primaryNav?.items, pathname)
 
   const ctaElement = headerCta?.url ? (
     <Button
@@ -77,6 +81,7 @@ export default function Header({ siteSettings }) {
                 return (
                   <NavigationItem
                     key={index}
+                    current={index === activeNavIndex}
                     label={item.label}
                     url={url}
                     openInNewTab={openInNewTab}
