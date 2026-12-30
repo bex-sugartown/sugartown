@@ -12,7 +12,7 @@
     "build": "pnpm --filter @sugartown/design-system build && node ../../scripts/generate-schema-manifest.mjs && node ../../scripts/generate-content-models.mjs && node scripts/build-redirects.js && vite build && node scripts/prerender-content.mjs && node scripts/build-sitemap.js && node scripts/build-page-snapshots.mjs && node scripts/prerender-index-routes.mjs && node scripts/build-route-manifest.mjs",
     "lint": "eslint .",
     "typecheck": "node ../../scripts/generate-schema-manifest.mjs && tsc --noEmit",
-    "test:unit": "node --test \"src/lib/**/*.test.js\" \"netlify/**/*.test.mjs\" \"scripts/stats/**/*.test.mjs\"",
+    "test:unit": "node --test \"src/lib/**/*.test.js\" \"src/components/**/*.test.js\" \"netlify/**/*.test.mjs\" \"scripts/stats/**/*.test.mjs\"",
     "preview": "vite preview",
     "validate:urls": "node scripts/validate-urls.js",
     "validate:links": "node scripts/validate-graph-links.js",
