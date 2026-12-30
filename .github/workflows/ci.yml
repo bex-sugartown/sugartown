@@ -299,6 +299,8 @@ jobs:
     # PRs into next skip it, and so does the push to main. It checks out the PR head, not
     # GitHub's merge ref, so a build /st-ship step 2d already made on that commit is reused
     # (#366), and the head is a parent of the merge commit, so the baseline carries forward.
+    # #635: the CLI reads the merge ref from the Actions environment whatever is checked out, so the
+    # Run Chromatic step names the PR head commit and branch. Without them accepted changes came back.
     # #463: CHROMATIC_PAUSED (repository variable) stops every Chromatic run while the free-plan
     # allowance is spent. Turn it off in GitHub Settings > Secrets and variables > Actions.
     # #453: a Dependabot run has no CHROMATIC_PROJECT_TOKEN, and its security PRs open against main.
@@ -336,6 +338,10 @@ jobs:
         run: pnpm --filter storybook chromatic --exit-zero-on-changes
         env:
           CHROMATIC_PROJECT_TOKEN: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+          # #635: the CLI uses these only when all three are set.
+          CHROMATIC_SHA: ${{ github.event.pull_request.head.sha }}
+          CHROMATIC_BRANCH: ${{ github.head_ref }}
+          CHROMATIC_SLUG: ${{ github.repository }}
           # On a push to main, origin/main already equals HEAD, so the script's default
           # base sees no changes and skips every time (#324). Diff against what the push
           # replaced instead. Empty on pull_request, where origin/main is the right base.
