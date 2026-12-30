@@ -26,7 +26,7 @@ export function resolveNavLink(item) {
     case 'internal':
       // page docs live at /:slug (root namespace)
       return {
-        url: internalPage?.slug ? getCanonicalPath({ docType: 'page', slug: internalPage.slug }) : null,
+        url: internalPage?.slug ? getCanonicalPath({ docType: internalPage._type ?? 'page', slug: internalPage.slug }) : null,
         openInNewTab: false
       }
 

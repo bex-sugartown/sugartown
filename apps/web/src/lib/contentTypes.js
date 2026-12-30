@@ -8,16 +8,17 @@
  *   plural     group heading on /sitemap
  *   namespace  first URL segment of a detail page; none means the page sits at /:slug
  *   archive    true when /<namespace> is an archivePage listing of this type
+ *   archiveSlug  the archivePage's slug, when it is not the namespace (#613)
  *   taxonomy   true for the five taxonomy types
  *   sitemap    false keeps the type out of /sitemap and sitemap.xml (a series with no parts is left out too)
  *
  * The order is the group order on /sitemap.
  */
-/** @type {Record<string, { label: string, plural: string, namespace?: string, archive?: boolean, taxonomy?: boolean, sitemap?: boolean }>} */
+/** @type {Record<string, { label: string, plural: string, namespace?: string, archive?: boolean, taxonomy?: boolean, sitemap?: boolean, archiveSlug?: string }>} */
 export const CONTENT_TYPES = {
   article:      { label: 'Article',      plural: 'Articles',        namespace: 'articles',     archive: true },
   caseStudy:    { label: 'Case Study',   plural: 'Case Studies',    namespace: 'case-studies', archive: true },
-  releaseNote:  { label: 'Release Note', plural: 'Release Notes',   namespace: 'releases',     archive: true },
+  releaseNote:  { label: 'Release Note', plural: 'Release Notes',   namespace: 'platform/releases', archive: true, archiveSlug: 'releases' },
   node:         { label: 'Node',         plural: 'Knowledge Graph', namespace: 'nodes',        archive: true },
   glossaryTerm: { label: 'Term',         plural: 'Glossary',        namespace: 'glossary' },
   series:       { label: 'Series',       plural: 'Series',          namespace: 'series' },
@@ -51,6 +52,11 @@ export const TAXONOMY_NAMESPACES = mapTypes((t) => t.namespace, (t) => Boolean(t
 
 /** Archive landing path per content type. */
 export const TYPE_ARCHIVE_PATHS = mapTypes((t) => `/${t.namespace}`, (t) => Boolean(t.archive))
+
+/** { archivePage slug: its path }, for the archives whose path is not /<slug>. */
+export const MOVED_ARCHIVE_PATHS = Object.fromEntries(
+  entries.filter(([, t]) => t.archive && t.archiveSlug).map(([, t]) => [t.archiveSlug, `/${t.namespace}`]),
+)
 
 /** Types listed on /sitemap and in sitemap.xml, in group order. */
 export const SITEMAP_TYPES = entries.filter(([, t]) => t.sitemap !== false).map(([type]) => type)

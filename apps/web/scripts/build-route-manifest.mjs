@@ -25,7 +25,7 @@ const DIST = resolve(WEB, 'dist')
 export const PREFIX_TYPES = {
   '/articles': 'article',
   '/series': 'series',
-  '/releases': 'releaseNote',
+  '/platform/releases': 'releaseNote',
   '/case-studies': 'caseStudy',
   '/nodes': 'node',
   '/glossary': 'glossaryTerm',
@@ -36,7 +36,7 @@ export const PREFIX_TYPES = {
   '/tools': 'tool',
 }
 // Routes that only <Navigate>, so any slug is a real route.
-export const REDIRECT_PREFIXES = ['/blog', '/post', '/knowledge-graph']
+export const REDIRECT_PREFIXES = ['/blog', '/post', '/knowledge-graph', '/releases']
 
 function loadEnv() {
   try {
@@ -60,9 +60,10 @@ export function routesFromAppSource(source) {
   const staticPaths = new Set(absolute.filter((p) => !p.includes(':') && p !== '*'))
   // The only nested group is /platform (index + relative children).
   if (relative.length && !staticPaths.has('/platform')) throw new Error('relative <Route path> found outside /platform')
-  for (const r of relative) staticPaths.add(`/platform/${r}`)
-  const prefixes = absolute
-    .filter((p) => /^\/[^/:]+\/:slug$/.test(p))
+  const nested = relative.map((r) => `/platform/${r}`)
+  for (const p of nested) if (!p.includes(':')) staticPaths.add(p)
+  const prefixes = [...absolute, ...nested]
+    .filter((p) => /^\/(platform\/)?[^/:]+\/:slug$/.test(p))
     .map((p) => p.replace('/:slug', ''))
   return { staticPaths: [...staticPaths].sort(), prefixes: [...new Set(prefixes)], hasRootSlug: absolute.includes('/:slug') }
 }

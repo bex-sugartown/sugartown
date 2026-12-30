@@ -5,7 +5,7 @@ import { Button, Table, TableWrap, Chip, Callout, Grid, List, SectionLabel, Stat
 import { MermaidDiagram } from '../../components/PageSections'
 import CwvSnapshot from '../../components/CwvSnapshot'
 import { releaseKindChipProps } from '../../lib/releaseKindChip'
-import { PLATFORM_ROUTES, TRUST_LINKS, getCanonicalPath, repoFileUrl, issueUrl } from '../../lib/routes'
+import { PLATFORM_ROUTES, TRUST_LINKS, getCanonicalPath, repoFileUrl, issueUrl, getArchivePath } from '../../lib/routes'
 import { useSanityList } from '../../lib/useSanityDoc'
 import { releaseNoteSlugsQuery } from '../../lib/queries'
 import stats from '../../generated/stats.json'
@@ -235,6 +235,7 @@ export default function GovernancePage() {
           />
           <TableWrap><Table tone="subdued" variant="responsive" columns={releaseColumns(slugByVersion)} rows={RECENT_RELEASES} /></TableWrap>
           <div className={styles.trustLinks}>
+            <Link to={getArchivePath('releaseNote')} className={styles.trustLink}>All release notes</Link>
             <a href={TRUST_LINKS.changelog} className={styles.trustLink} target="_blank" rel="noreferrer">Full changelog</a>
             <a href={TRUST_LINKS.commits}   className={styles.trustLink} target="_blank" rel="noreferrer">Commit log</a>
           </div>

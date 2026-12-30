@@ -2,13 +2,13 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { TYPE_NAMESPACES, TAXONOMY_NAMESPACES, SITEMAP_TYPES, SERIES_PARTS } from './contentTypes.js'
-import { getArchivePath, getCanonicalPath } from './routes.js'
+import { getArchivePath, getCanonicalPath, archiveSlugForPath, RESERVED_ROOT_SEGMENTS } from './routes.js'
 import { sitemapQuery, linkItemUrlExpr } from './queries.js'
 
 // The published URLs. A change here breaks live links, so it needs a redirect.
 test('namespaces are the published URL prefixes', () => {
   assert.deepEqual(TYPE_NAMESPACES, {
-    article: 'articles', caseStudy: 'case-studies', releaseNote: 'releases', node: 'nodes',
+    article: 'articles', caseStudy: 'case-studies', releaseNote: 'platform/releases', node: 'nodes',
     glossaryTerm: 'glossary', series: 'series',
   })
   assert.deepEqual(TAXONOMY_NAMESPACES, {
@@ -17,7 +17,7 @@ test('namespaces are the published URL prefixes', () => {
 })
 
 test('only archived types have an archive path', () => {
-  assert.equal(getArchivePath('releaseNote'), '/releases')
+  assert.equal(getArchivePath('releaseNote'), '/platform/releases')
   for (const type of ['page', 'series', 'glossaryTerm', 'tag', 'nope']) assert.equal(getArchivePath(type), null, type)
 })
 
@@ -41,4 +41,13 @@ test('every type a Studio link can pick resolves in GROQ to the path the app bui
     const inGroq = expr.match(new RegExp(`_type == "${type}" => "([^"]+)"`))?.[1] ?? ''
     assert.equal(`/${inGroq}x`, getCanonicalPath({ docType: type, slug: 'x' }), type)
   }
+})
+
+test('release notes live under /platform, and their archive page keeps the slug "releases" (#613)', () => {
+  assert.equal(getCanonicalPath({ docType: 'releaseNote', slug: 'v1' }), '/platform/releases/v1')
+  assert.equal(getCanonicalPath({ docType: 'archivePage', slug: 'releases' }), '/platform/releases')
+  assert.equal(getCanonicalPath({ docType: 'archivePage', slug: 'articles' }), '/articles')
+  assert.equal(archiveSlugForPath('/platform/releases'), 'releases')
+  assert.ok(RESERVED_ROOT_SEGMENTS.includes('releases'))
+  assert.ok(!RESERVED_ROOT_SEGMENTS.includes('platform'))
 })

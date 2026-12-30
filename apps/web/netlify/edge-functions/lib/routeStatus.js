@@ -27,13 +27,14 @@ export function checkAgainstManifest(pathname, manifest) {
     if (manifest.rootSlugs.includes(parts[0])) return { verdict: 'known' }
     return { verdict: 'unknown', type: manifest.rootType, slug: parts[0] }
   }
-  if (parts.length === 2) {
-    const prefix = `/${parts[0]}`
+  if (parts.length >= 2) {
+    const prefix = `/${parts.slice(0, -1).join('/')}`
+    const slug = parts[parts.length - 1]
     if (manifest.anyPrefixes.includes(prefix)) return { verdict: 'known' }
     const slugs = manifest.prefixes[prefix]
     if (slugs) {
-      if (slugs.includes(parts[1])) return { verdict: 'known' }
-      return { verdict: 'unknown', type: manifest.types[prefix], slug: parts[1] }
+      if (slugs.includes(slug)) return { verdict: 'known' }
+      return { verdict: 'unknown', type: manifest.types[prefix], slug }
     }
   }
   // Multi-segment path outside every known pattern: nothing in Sanity can match it.

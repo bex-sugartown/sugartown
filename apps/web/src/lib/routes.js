@@ -10,7 +10,7 @@
  *   /:slug                    → page type (root pages: /about, /contact, etc.)
  *   /articles/:slug           → article type
  *   /case-studies/:slug       → caseStudy type
- *   /releases/:slug           → releaseNote type
+ *   /platform/releases/:slug  → releaseNote type (moved from /releases, #613)
  *   /nodes/:slug              → node type (knowledge graph)
  *   /series/:slug             → series type
  *   /series                   → series index (code-routed)
@@ -25,7 +25,7 @@
  *   /tools/:slug              → tool taxonomy detail
  */
 
-import { TYPE_LABELS, TYPE_NAMESPACES, TAXONOMY_NAMESPACES, TYPE_ARCHIVE_PATHS } from './contentTypes.js'
+import { MOVED_ARCHIVE_PATHS, TYPE_LABELS, TYPE_NAMESPACES, TAXONOMY_NAMESPACES, TYPE_ARCHIVE_PATHS } from './contentTypes.js'
 
 // ─── Namespace prefixes ──────────────────────────────────────────────────────
 // Derived from the registry in contentTypes.js; add or change a type there.
@@ -48,6 +48,13 @@ export const SERIES_ROUTES = {
 /** The library (every content type), its breadcrumb, and the site-wide graph. */
 export const LIBRARY_PATH = '/library'
 export const LIBRARY_CRUMB = { label: 'Library', href: LIBRARY_PATH }
+export const PLATFORM_CRUMB = { label: 'Platform', href: '/platform' }
+
+/** The archivePage slug behind an archive path: '/platform/releases' → 'releases'. */
+export function archiveSlugForPath(path) {
+  const moved = Object.entries(MOVED_ARCHIVE_PATHS).find(([, p]) => p === path)
+  return moved ? moved[0] : path.replace(/^\//, '')
+}
 export const KNOWLEDGE_GRAPH_PATH = '/knowledge-graph'
 
 // ⚠️  PLURALIZATION WARNING: taxonomy prefixes are irregular (category → categories, person →
@@ -164,8 +171,10 @@ export const RESERVED_ROOT_SEGMENTS = [
     ...Object.values(TYPE_NAMESPACES),
     ...ARCHIVE_PATHS.map((p) => p.replace(/^\//, '')),
     ...TAXONOMY_BASE_PATHS.map((p) => p.replace(/^\//, '')),
+    ...Object.keys(MOVED_ARCHIVE_PATHS), // the old addresses still redirect
   ]),
-]
+// A path under /platform is not a root segment: "platform" itself is a page doc.
+].filter((segment) => !segment.includes('/'))
 
 // ─── Slug normalization ───────────────────────────────────────────────────────
 
@@ -206,6 +215,8 @@ export function getCanonicalPath({ docType, slug }) {
     console.warn(`[routes] getCanonicalPath: empty slug for docType="${docType}"`)
     return '/'
   }
+
+  if (docType === 'archivePage' && MOVED_ARCHIVE_PATHS[s]) return MOVED_ARCHIVE_PATHS[s]
 
   if (docType === 'page' || docType === 'archivePage') {
     return `/${s}`

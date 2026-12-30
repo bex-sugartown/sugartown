@@ -52,3 +52,11 @@ test('sanity URL carries the type and slug as JSON params', () => {
   assert.equal(url.searchParams.get('$type'), '"tag"')
   assert.equal(url.searchParams.get('$slug'), '"x"')
 })
+
+test('release notes are checked under their two-segment prefix (#613)', async () => {
+  const m = { ...manifest, prefixes: { '/platform/releases': ['v1'] }, anyPrefixes: ['/releases'], types: { '/platform/releases': 'releaseNote' } }
+  assert.equal(await decideStatus('/platform/releases/v1', m, async () => false), 200)
+  assert.equal(await decideStatus('/releases/v1', m, async () => false), 200)
+  assert.equal(await decideStatus('/platform/releases/nope', m, async () => false), 404)
+  assert.equal(await decideStatus('/platform/releases/new', m, async (type, slug) => type === 'releaseNote' && slug === 'new'), 200)
+})

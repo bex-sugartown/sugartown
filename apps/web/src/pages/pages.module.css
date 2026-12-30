@@ -122,6 +122,13 @@
   }
 }
 
+/* Inside the Platform column, which already sets the width and side padding (#613) */
+.detailPage[data-nested],
+.detailPage[data-nested][data-has-margin] {
+  max-width: none;
+  padding: 0;
+}
+
 /* Ledger sits outside .detailContext (not covered by flex gap).
    Needs its own bottom margin to separate from the first section. */
 .detailPage > aside:first-child,

@@ -42,10 +42,11 @@ import { useState, useMemo } from 'react'
 import Drawer from '../components/Drawer'
 import { Navigate, useSearchParams } from 'react-router-dom'
 import { useSanityDoc, useSanityList, useDraftIds } from '../lib/useSanityDoc'
+import usePlatformHero from '../components/PlatformLayout/PlatformHero'
 import { useSiteSettings } from '../lib/SiteSettingsContext'
 import { resolveSeo } from '../lib/seo'
 import { generateJsonLd } from '../lib/jsonLd'
-import { LIBRARY_CRUMB, KNOWLEDGE_GRAPH_PATH } from '../lib/routes'
+import { LIBRARY_CRUMB, PLATFORM_CRUMB, KNOWLEDGE_GRAPH_PATH } from '../lib/routes'
 import SeoHead from '../components/SeoHead'
 import ContentCard from '../components/ContentCard'
 import { fromContentItem } from '../lib/cardModel'
@@ -410,6 +411,21 @@ function ArchiveListing({ contentType, archiveDoc, archiveSlug }) {
   )
 }
 
+// ─── PlatformArchive — an archive inside PlatformLayout (#613) ───────────────
+
+function PlatformArchive({ archiveDoc, archiveSlug, seo }) {
+  const siteSettings = useSiteSettings()
+  return (
+    <div>
+      <SeoHead seo={seo} jsonLd={generateJsonLd(null, siteSettings)} />
+      <div style={{ marginBottom: 'var(--st-space-4)' }}>
+        <Breadcrumb items={[PLATFORM_CRUMB]} />
+      </div>
+      <ArchiveListing contentType="releaseNote" archiveDoc={archiveDoc} archiveSlug={archiveSlug} />
+    </div>
+  )
+}
+
 // ─── ArchivePage — main component ─────────────────────────────────────────────
 
 export default function ArchivePage({ archiveSlug }) {
@@ -421,11 +437,22 @@ export default function ArchivePage({ archiveSlug }) {
 
   const seo = resolveSeo(archiveDoc ?? null, siteSettings)
 
-  // archivePage not found or unpublished → 404
+  // Only PlatformLayout takes this, so it does nothing on the other archives. Set while loading
+  // too, so the band does not arrive late and push the page down (#613).
+  usePlatformHero({
+    title: archiveDoc?.hero?.heading || archiveDoc?.title || 'Release notes',
+    subtitle: 'What shipped in each version of this site, newest first.',
+  })
+
   if (loading) return <div className={styles.loadingPage}>Loading…</div>
+  // archivePage not found or unpublished → 404
   if (notFound || !archiveDoc) return <NotFoundPage />
 
   const primaryType = archiveDoc.contentTypes?.[0]
+
+  if (primaryType === 'releaseNote') {
+    return <PlatformArchive archiveDoc={archiveDoc} archiveSlug={archiveSlug} seo={seo} />
+  }
 
   // Hero heading: prefer hero.heading override, fall back to doc title
   const heading = archiveDoc.hero?.heading || archiveDoc.title
