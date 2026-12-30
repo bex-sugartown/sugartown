@@ -946,7 +946,7 @@
       "to": [
         "glossaryTerm"
       ],
-      "tier": "schema-only"
+      "tier": "query-supported"
     },
     {
       "id": "glossaryTerm.definition[].markDefs.link.internalRef",
@@ -965,7 +965,7 @@
         "tag",
         "tool"
       ],
-      "tier": "schema-only"
+      "tier": "query-supported"
     },
     {
       "id": "glossaryTerm.extendedDefinition[].markDefs.glossaryTermRef.term",
@@ -974,7 +974,7 @@
       "to": [
         "glossaryTerm"
       ],
-      "tier": "schema-only"
+      "tier": "query-supported"
     },
     {
       "id": "glossaryTerm.extendedDefinition[].markDefs.link.internalRef",
@@ -993,7 +993,7 @@
         "tag",
         "tool"
       ],
-      "tier": "schema-only"
+      "tier": "query-supported"
     },
     {
       "id": "glossaryTerm.relatedContent[]",

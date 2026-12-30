@@ -64,6 +64,7 @@ const meta: Meta<typeof Button> = {
     onClick: noControl('Called on click, on a button and on a link. A link still navigates'),
     className: noControl('A layout class from the parent'),
     style: noControl('Inline layout styles from the parent, such as `flex: 1` in a row of buttons'),
+    'aria-pressed': noControl('Marks the button as chosen or not, in a list where one is selected'),
   },
   args: { onClick: fn() },
   tags: ['autodocs'],

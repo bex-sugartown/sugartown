@@ -615,6 +615,7 @@ export const allSeriesQuery = `
 export const seriesBySlugQuery = `
   *[_type == "series" && slug.current == $slug][0] {
     _id,
+    _type,
     title,
     "slug": slug.current,
     description,
@@ -749,6 +750,7 @@ export const allPersonsQuery = `
 export const personProfileQuery = `
   *[_type == "person" && slug.current == $slug][0] {
     _id,
+    _type,
     name,
     shortName,
     "slug": slug.current,
@@ -773,7 +775,7 @@ export const personProfileQuery = `
     },
     links[]{ label, url, kind },
     "personCount": count(*[_type == "person" && defined(slug.current)]),
-    seo,
+    ${SEO_FRAGMENT},
     "articles": *[_type == "article" && ^._id in ${TAXONOMY_REFS}] | order(publishedAt desc) {
       _id,
       _type,
@@ -826,7 +828,7 @@ export const projectDetailQuery = `
     categories[]->{${CATEGORY_FRAGMENT}},
     tags[]->{${TAG_FRAGMENT}},
     "tools": tools[]->{${TOOL_FRAGMENT}},
-    seo,
+    ${SEO_FRAGMENT},
     "articles": *[_type == "article" && ^._id in ${TAXONOMY_REFS}] | order(publishedAt desc) {
       _id,
       _type,
@@ -1159,7 +1161,7 @@ export const allGlossaryTermsQuery = `
     "slug": slug.current,
     abbreviation,
     status,
-    definition,
+    "definition": definition${PT_CONTENT_PROJECTION},
     "categories": categories[]->{_id, name, "slug": slug.current, "colorHex": colorHex.hex, description}
   }
 `
@@ -1175,8 +1177,8 @@ export const glossaryTermBySlugQuery = `
     "slug": slug.current,
     abbreviation,
     pronunciation,
-    definition,
-    extendedDefinition,
+    "definition": definition${PT_CONTENT_PROJECTION},
+    "extendedDefinition": extendedDefinition${PT_CONTENT_PROJECTION},
     "categories": categories[]->{_id, name, "slug": slug.current},
     "relatedTerms": relatedTerms[_type == "glossaryTermRef"]-> {
       _id,

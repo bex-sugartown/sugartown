@@ -14,6 +14,7 @@ import { Breadcrumb, PageHeader, Chip, SectionLabel } from '../design-system'
 import AlphaFilter from '../components/AlphaFilter'
 import SeoHead from '../components/SeoHead'
 import { toPlainText } from '../lib/plainText'
+import { detailPTComponents } from '../lib/portableTextComponents'
 import pageStyles from './pages.module.css'
 import styles from './GlossaryPage.module.css'
 
@@ -22,9 +23,12 @@ const NO_CATEGORY_COLOR = 'var(--st-color-text-muted)'
 
 // Module-level: a new object per render makes PortableText remount every definition.
 /** @type {Partial<import('@portabletext/react').PortableTextReactComponents>} */
-const DEFINITION_COMPONENTS = { block: { normal: ({ children }) => <>{children}</> } }
+const DEFINITION_COMPONENTS = {
+  ...detailPTComponents,
+  block: { normal: ({ children }) => <>{children}</> },
+}
 
-const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')
+const ALPHABET = '#ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')
 
 export default function GlossaryArchivePage() {
   const { data: terms, loading } = useSanityList(allGlossaryTermsQuery)
@@ -58,7 +62,9 @@ export default function GlossaryArchivePage() {
   const byLetter = useMemo(() => {
     const map = {}
     filtered.forEach((t) => {
-      const letter = (t.term?.[0] ?? '#').toUpperCase()
+      const first = (t.term?.[0] ?? '').toUpperCase()
+      // Digits and symbols share the '#' group (#590)
+      const letter = /[A-Z]/.test(first) ? first : '#'
       if (!map[letter]) map[letter] = []
       map[letter].push(t)
     })

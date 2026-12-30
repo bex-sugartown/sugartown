@@ -18,6 +18,7 @@ import { urlFor } from '../lib/sanity'
 import { generateJsonLd } from '../lib/jsonLd'
 import { LIBRARY_CRUMB } from '../lib/routes'
 import { SOCIAL_ICONS } from '../lib/socialIcons'
+import { resolveSeo } from '../lib/seo'
 import SeoHead from '../components/SeoHead'
 import ContentList from '../components/ContentList'
 import Ledger from '../components/Ledger'
@@ -46,15 +47,8 @@ const PLATFORM_LABELS = {
 
 function buildPersonSeo(person, siteSettings) {
   if (!person) return null
-  const title = `${person.shortName || person.name}${siteSettings?.siteTitle ? ` — ${siteSettings.siteTitle}` : ''}`
-  const description = person.headline ?? null
-  return {
-    title,
-    description,
-    canonicalUrl: null,
-    robots: { index: true, follow: true },
-    openGraph: { title, description, type: 'profile', image: null },
-  }
+  const seo = resolveSeo({ ...person, title: person.shortName || person.name, excerpt: person.headline }, siteSettings)
+  return { ...seo, openGraph: { ...seo.openGraph, type: 'profile' } }
 }
 
 // ─── Component ────────────────────────────────────────────────────────────────

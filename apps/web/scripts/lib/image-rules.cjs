@@ -63,7 +63,10 @@ const RULES = {
   'stamps-unflagged': 'stamped copies attached, but AI-Generated is off',
 }
 
-/** Every image in a document tree: richImage, galleryImage, and a hero section's backgroundImage. */
+/**
+ * Every image in a document tree: richImage, galleryImage, a hero section's backgroundImage, a
+ * card's image and the share image (seo.openGraph.image).
+ */
 function collectImages(node, out = [], path = '') {
   if (Array.isArray(node)) {
     node.forEach((n, i) => collectImages(n, out, `${path}[${n?._key ? `_key=="${n._key}"` : i}]`))
@@ -74,6 +77,11 @@ function collectImages(node, out = [], path = '') {
     out.push({ kind: node._type, img: node, path })
   } else if ((node._type === 'heroSection' || node._type === 'hero') && node.backgroundImage?.asset) {
     out.push({ kind: 'heroBackground', img: node.backgroundImage, path: `${path}.backgroundImage` })
+  } else if (node._type === 'cardBuilderItem' && node.image?.asset) {
+    out.push({ kind: 'cardImage', img: node.image, path: `${path}.image` })
+  }
+  if (node.openGraph?.image?.asset) {
+    out.push({ kind: 'shareImage', img: node.openGraph.image, path: `${path ? `${path}.` : ''}openGraph.image` })
   }
   for (const [k, v] of Object.entries(node)) {
     if (k === 'backgroundImage' && (node._type === 'heroSection' || node._type === 'hero')) continue
@@ -82,7 +90,7 @@ function collectImages(node, out = [], path = '') {
   return out
 }
 
-/** Rule ids one image breaks. Hero backgrounds have no caption or credit field, and no limits. */
+/** Rule ids one image breaks. Hero backgrounds, card images and share images have no caption or credit field, and no limits. */
 function judgeImage(kind, img, { limits, tools }, isStale) {
   const hits = []
   const lim = limits[kind]

@@ -213,3 +213,14 @@ Not checked: whether any extension found an inert gate at author time.
 
 **Decisions:** the probes stay for now (Bex). Next check date: 2026-12-30 (60 days). #96 and #97 are cancelled: their gate was a written yes from this epic.
 
+
+## Kill-criterion verdict, 2026-12-30
+
+**Verdict (Bex): keep the probes, and retire the kill criterion with no further check date.**
+
+| Measure | Result | Command |
+|---|---|---|
+| "Liveness probes" step in CI runs on `main` since 2026-10-31 | 68 passed, 1 failed | `gh run list --workflow CI --branch main --limit 300 --created '>=2026-10-31'`, then `gh api repos/bex-sugartown/sugartown/actions/runs/{id}/jobs` per run |
+| The one failure (2026-11-24, run 45437236840) | a probe's own command failed on a clean tree; no inert gate caught | `gh run view 45437236840 --log-failed` |
+
+Not checked: whether a probe found an inert gate while a check was being written.

@@ -48,7 +48,57 @@
   background: var(--st-color-bg-surface);
   display: flex;
   flex-direction: column;
-  min-height: 200px;
+  max-height: 520px; /* the graph's height on a phone, where the panel sits under it */
+}
+
+@media (min-width: 768px) {
+  .rail {
+    height: 520px;
+  }
+}
+
+/* Selected keeps its height up to a point; the name list scrolls in what is left (#612) */
+.railSelected {
+  flex: 0 1 auto;
+  max-height: 60%;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.findPanel {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--st-space-3);
+}
+
+.findCount {
+  color: var(--st-color-text-muted);
+}
+
+.findList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Reads as a list of names, not a stack of buttons: the vspec's plain row (#612) */
+.findList .findName {
+  font-family: var(--st-font-family-ui);
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--st-color-text-default);
+  font-weight: var(--st-font-weight-normal);
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  border-width: 0 0 0 2px;
+  border-color: transparent;
+}
+
+.findList .findName[aria-pressed="true"] {
+  border-color: var(--st-color-pink-500);
+  font-weight: var(--st-font-weight-bold);
 }
 
 /* Persistent label strip at top — always visible */
@@ -189,5 +239,5 @@
   background: var(--st-color-bg-surface);
   display: flex;
   flex-direction: column;
-  overflow-y: auto;
+  min-height: 0;
 }
