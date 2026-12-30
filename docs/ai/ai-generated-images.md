@@ -49,6 +49,7 @@ The schema leaves the caption optional; this rule makes it required. Image types
 | Readable | Alt text says the image is AI-generated | `[script]` | `alt-no-ai` |
 | Readable | Alt text says what is visible in generic terms ("fashion doll"), not what it references | `[review]` | |
 | Readable | Caption present, 200 characters or fewer, names the tool, not a copy of the alt | `[script]` | `caption-missing`, `caption-too-long`, `caption-no-tool`, `caption-copies-alt` |
+| Readable | With the AI tool set to "Other", the caption names the tool that was used | `[review]` | none: "Other" names no tool to look for |
 | Readable | Credit, if used, 100 characters or fewer | `[script]` | `credit-too-long` |
 | Safe | No brand name in alt text, caption or credit | `[review]` | |
 | Safe | No "vintage ad", "original toy" or "historical photo" | `[script]` | `banned-wording` |
