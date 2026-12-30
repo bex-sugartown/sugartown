@@ -1159,7 +1159,7 @@ export const allGlossaryTermsQuery = `
     "slug": slug.current,
     abbreviation,
     status,
-    definition,
+    "definition": definition${PT_CONTENT_PROJECTION},
     "categories": categories[]->{_id, name, "slug": slug.current, "colorHex": colorHex.hex, description}
   }
 `
