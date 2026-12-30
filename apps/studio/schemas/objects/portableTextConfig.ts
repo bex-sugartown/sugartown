@@ -479,7 +479,34 @@ export const standardPortableText = [standardBlock, ...standardExtras]
 export const uncitedPortableText = [
   defineArrayMember({
     ...standardBlock,
-    marks: {...standardBlock.marks, annotations: [standardLink]},
+    marks: {...standardBlock.marks!, annotations: [standardLink]},
+  }),
+  ...standardExtras,
+]
+
+/**
+ * Glossary text - the summary and standard settings without the citation mark. A glossary term
+ * has `sources[]` and no `citations[]`, so a numbered mark would lead nowhere (#601).
+ */
+export const termDefinitionPortableText = summaryPortableText.map((member) =>
+  'marks' in member && member.marks
+    ? defineArrayMember({
+        ...member,
+        marks: {
+          ...member.marks,
+          annotations: member.marks.annotations!.filter((mark) => mark.name !== 'citationRef'),
+        },
+      })
+    : member,
+)
+
+export const termExtendedPortableText = [
+  defineArrayMember({
+    ...standardBlock,
+    marks: {
+      ...standardBlock.marks!,
+      annotations: standardBlock.marks!.annotations!.filter((mark) => mark.name !== 'citationRef'),
+    },
   }),
   ...standardExtras,
 ]
