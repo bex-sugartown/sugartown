@@ -1,16 +1,17 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
-import { NavLink, Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { validateNavItem } from '../../lib/routes'
 import { isExternalUrl } from '../../lib/linkUtils'
 import { resolveNavLink } from '../../lib/resolveNavUrl'
+import { navAriaCurrent } from '../../lib/navSection'
 import styles from './NavigationItem.module.css'
 
 /**
  * NavigationItem
  *
- * Renders a nav link using React Router's NavLink for internal paths
- * (automatic active state via `aria-current`) or a plain <a> for
- * external URLs.
+ * Renders a nav link using React Router's Link for internal paths or a plain
+ * <a> for external URLs. `current` marks the item as holding the page shown
+ * (lib/navSection.js decides which one).
  *
  * Dropdown behaviour:
  *   - If `children[]` exist AND the parent has a URL → hover opens dropdown.
@@ -21,8 +22,11 @@ import styles from './NavigationItem.module.css'
  * External detection delegated to shared linkUtils.isExternalUrl().
  * Dev-only: warns via console if `url` is not a canonical path.
  */
-export default function NavigationItem({ label, url, openInNewTab, children }) {
+export default function NavigationItem({ label, url, openInNewTab, children, current = false }) {
   const [open, setOpen] = useState(false)
+  const { pathname } = useLocation()
+  const ariaCurrent = navAriaCurrent(url, pathname, current)
+  const activeClass = ariaCurrent ? styles.active : ''
   const dropdownRef = useRef(/** @type {HTMLDivElement | null} */ (null))
   const hoverTimeoutRef = useRef(/** @type {ReturnType<typeof setTimeout> | null} */ (null))
 
@@ -111,7 +115,8 @@ export default function NavigationItem({ label, url, openInNewTab, children }) {
     if (!url) {
       return (
         <span
-          className={`${styles.navItem} ${styles.dropdownTrigger}`}
+          className={`${styles.navItem} ${activeClass} ${styles.dropdownTrigger}`}
+          aria-current={ariaCurrent}
           role="button"
           tabIndex={0}
           aria-expanded={hasChildren ? open : undefined}
@@ -126,16 +131,14 @@ export default function NavigationItem({ label, url, openInNewTab, children }) {
     }
 
     return (
-      <NavLink
+      <Link
         to={url}
-        className={({ isActive }) =>
-          `${styles.navItem} ${isActive ? styles.active : ''} ${hasChildren ? styles.dropdownTrigger : ''}`
-        }
-        end={url === '/'}
+        className={`${styles.navItem} ${activeClass} ${hasChildren ? styles.dropdownTrigger : ''}`}
+        aria-current={ariaCurrent}
       >
         {label}
         {chevron}
-      </NavLink>
+      </Link>
     )
   }
 
@@ -208,15 +211,9 @@ export default function NavigationItem({ label, url, openInNewTab, children }) {
     }
 
     return (
-      <NavLink
-        to={url}
-        className={({ isActive }) =>
-          `${styles.navItem} ${isActive ? styles.active : ''}`
-        }
-        end={url === '/'}
-      >
+      <Link to={url} className={`${styles.navItem} ${activeClass}`} aria-current={ariaCurrent}>
         {label}
-      </NavLink>
+      </Link>
     )
   }
 

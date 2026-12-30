@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { NavLink } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { ChevronDown } from 'lucide-react'
 import { resolveNavLink } from '../lib/resolveNavUrl'
+import { getActiveNavIndex, navAriaCurrent } from '../lib/navSection'
 import { isExternalUrl } from '../lib/linkUtils'
 import Divider from './Divider'
 import SocialLink from './atoms/SocialLink'
@@ -20,6 +21,8 @@ export default function DrawerNav({
   onClose,
 }) {
   const [expandedIndex, setExpandedIndex] = useState(-1)
+  const { pathname } = useLocation()
+  const activeIndex = getActiveNavIndex(items, pathname)
 
   const toggleAccordion = (index) => {
     setExpandedIndex(prev => prev === index ? -1 : index)
@@ -48,6 +51,19 @@ export default function DrawerNav({
     )
   }
 
+  // A top item is current for its whole section, so it cannot use NavLink's own match.
+  function renderTopLink(url, label, openInNewTab, index) {
+    const ariaCurrent = navAriaCurrent(url, pathname, index === activeIndex)
+    const className = `${styles.navItem} ${ariaCurrent ? styles.active : ''}`
+    if (!url) return <span className={className} aria-current={ariaCurrent}>{label}</span>
+    if (isExternalUrl(url) || openInNewTab) return renderLink(url, label, openInNewTab, className)
+    return (
+      <Link to={url} className={className} aria-current={ariaCurrent} onClick={handleLinkClick}>
+        {label}
+      </Link>
+    )
+  }
+
   return (
     <>
       <nav className={styles.navList} aria-label="Main">
@@ -61,7 +77,7 @@ export default function DrawerNav({
             return (
               <div key={index}>
                 <div className={styles.navItemRow}>
-                  {renderLink(url, item.label, openInNewTab, styles.navItem)}
+                  {renderTopLink(url, item.label, openInNewTab, index)}
                 </div>
                 {!isLast && MENU_LINE}
               </div>
@@ -72,11 +88,7 @@ export default function DrawerNav({
             <div key={index}>
               <div className={styles.navItemRow}>
                 <div className={styles.accordionHeader}>
-                  {url ? (
-                    renderLink(url, item.label, openInNewTab, styles.navItem)
-                  ) : (
-                    <span className={styles.navItem}>{item.label}</span>
-                  )}
+                  {renderTopLink(url, item.label, openInNewTab, index)}
                   <button
                     className={`${styles.accordionToggle} ${isExpanded ? styles.accordionToggleOpen : ''}`}
                     onClick={() => toggleAccordion(index)}

@@ -15,6 +15,8 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 ### apps/web
 
 - #611: the knowledge graph opens with the legend clear of the dots, no hub label cut or covered, tag names on hover, and fullscreen keeps focus and scroll. (browser checks at 1280px and 375px; tag label #94a3b8 on #141830 in both themes; click-path smoke 12/12)
+- #610: the top menu, desktop and phone, marks the section you are in on every page under it, such as Library on the knowledge graph. (checked at 1280px and 375px; 141 unit tests)
+- #594: links to other terms inside a glossary definition work again. (both live cases checked in the browser: link and popover)
 - #617: a whole-queue `/st-p0` run asks everything it can before it starts. (mock run walked through; not yet run live)
 - #67: each project on `/projects` shows its ID, such as PROJ-005, in place of the item count. (all 7 checked in the browser, desktop and phone, light and dark)
 - #315: code sweep of the page files: about 500 fewer lines, one shared block for page endnotes, one place for library and GitHub links, and unused pages, queries and styles removed, with every page looking the same. (37 pages of the site compared before and after)
