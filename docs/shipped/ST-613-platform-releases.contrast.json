@@ -1,0 +1,53 @@
+{
+ "vspec": "ST-613-platform-releases.vspec.html",
+ "pairs": [
+  {
+   "name": "Release notes (menu, current)",
+   "cell": "menu-current",
+   "prop": "color",
+   "min": 4.5
+  },
+  {
+   "name": "GOVERNANCE (menu label, current)",
+   "cell": "menu-label",
+   "prop": "color",
+   "min": 4.5
+  },
+  {
+   "name": "Roadmap (menu, other)",
+   "cell": "menu-item",
+   "prop": "color",
+   "min": 4.5
+  },
+  {
+   "name": "PLATFORM / RELEASE NOTES (breadcrumb)",
+   "cell": "crumb",
+   "prop": "color",
+   "min": 4.5
+  },
+  {
+   "name": "Release Note — v0.45.0 (row title)",
+   "cell": "row-title",
+   "prop": "color",
+   "min": 4.5
+  },
+  {
+   "name": "V0.45.0 · 26 Dec 2026 (row version and date)",
+   "cell": "row-meta",
+   "prop": "color",
+   "min": 4.5
+  },
+  {
+   "name": "ALL RELEASE NOTES (link at rest)",
+   "cell": "all-link",
+   "prop": "color",
+   "min": 4.5
+  },
+  {
+   "name": "ALL RELEASE NOTES (link hover, as proposed)",
+   "cell": "all-hover",
+   "prop": "color",
+   "min": 4.5
+  }
+ ]
+}
