@@ -558,7 +558,7 @@ function MermaidDiagram({ code, direction, caption, sectionId, className, _key }
     )
     observer.observe(el)
     return () => observer.disconnect()
-  }, [isNear])
+  }, [isNear, code])
 
   const renderDiagram = useCallback(async () => {
     if (!isNear || !resolvedCode || !containerRef.current) return
