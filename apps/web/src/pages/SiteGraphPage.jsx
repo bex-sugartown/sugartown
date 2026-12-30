@@ -17,13 +17,15 @@ import { resolveSeo } from '../lib/seo'
 import { generateJsonLd } from '../lib/jsonLd'
 import { LIBRARY_CRUMB, LIBRARY_PATH, getArchivePath } from '../lib/routes'
 import SeoHead from '../components/SeoHead'
+import { useBodyScrollLock } from '../lib/useBodyScrollLock'
+import { trapTab } from '../lib/trapTab'
 import KnowledgeGraph from '../components/KnowledgeGraph/KnowledgeGraph'
 import ContentCard from '../components/ContentCard'
 import { fromContentItem } from '../lib/cardModel'
 import FilterStrip from '../components/FilterStrip'
 import portableTextComponents from '../lib/portableTextComponents'
 import statsJson from '../generated/stats.json'
-import { Breadcrumb, IconButton, PageHeader } from '../design-system'
+import { Accordion, Breadcrumb, Button, Field, IconButton, Input, PageHeader } from '../design-system'
 import ViewToggle from '../components/ViewToggle'
 import styles from './SiteGraphPage.module.css'
 import pageStyles from './pages.module.css'
@@ -62,6 +64,73 @@ function archiveViewHrefs(archiveHref, selectedNode) {
   const filter = isHub ? { [selectedNode.type]: selectedNode.id.slice(selectedNode.type.length + 1) } : {}
   const build = layout => `${archiveHref}?${new URLSearchParams({ ...filter, layout })}`
   return { gridHref: build('grid'), listHref: build('list') }
+}
+
+const FIND_GROUPS = [
+  { id: 'project', label: 'Projects' },
+  { id: 'category', label: 'Categories' },
+  { id: 'article', label: 'Articles' },
+  { id: 'caseStudy', label: 'Case Studies' },
+  { id: 'node', label: 'Nodes' },
+]
+
+/**
+ * The keyboard and screen reader route into the graph, whose dots are canvas pixels: every
+ * project, category and item in view, by name (#612). Choosing one is the same as a click.
+ */
+function FindInGraph({ nodes, selectedId, onSelect, inputId }) {
+  const [query, setQuery] = useState('')
+  const needle = query.trim().toLowerCase()
+  const items = FIND_GROUPS.flatMap(({ id, label }) => {
+    const matches = nodes
+      .filter((node) => (node.type === 'item' ? node.docType : node.type) === id)
+      .filter((node) => node.label.toLowerCase().includes(needle))
+      .sort((a, b) => a.label.localeCompare(b.label))
+    if (matches.length === 0) return []
+    return [{
+      id,
+      trigger: <>{label} <span className={styles.findCount}>{matches.length}</span></>,
+      content: (
+        <ul className={styles.findList}>
+          {matches.map((node) => (
+            <li key={node.id}>
+              <Button
+                variant="tertiary"
+                size="sm"
+                className={styles.findName}
+                aria-pressed={node.id === selectedId}
+                onClick={() => onSelect(node)}
+              >
+                {node.label}
+              </Button>
+            </li>
+          ))}
+        </ul>
+      ),
+    }]
+  })
+
+  return (
+    <>
+      <div className={styles.railHeader}>
+        <span className={styles.railHeaderLabel}>Find in graph</span>
+      </div>
+      <div className={styles.findPanel}>
+        <Field label="Filter by name" htmlFor={inputId}>
+          <Input id={inputId} type="search" value={query} onChange={(e) => setQuery(e.target.value)} />
+        </Field>
+        {/* Remounted when a filter starts or ends, so every group with a match opens */}
+        <Accordion
+          key={needle ? 'filtering' : 'browsing'}
+          multi
+          headingLevel={2}
+          defaultOpen={needle ? FIND_GROUPS.map((group) => group.id) : ['project']}
+          items={items}
+        />
+        {items.length === 0 && <p className={styles.railHint}>No names match.</p>}
+      </div>
+    </>
+  )
 }
 
 function filterGraph(siteGraph, typeFilter) {
@@ -107,6 +176,7 @@ export default function SiteGraphPage() {
   })
   const [selectedNode, setSelectedNode] = useState(/** @type {any} */ (null))
   const railRef                         = useRef(/** @type {any} */ (null))
+  const fsRailRef                       = useRef(/** @type {HTMLDivElement | null} */ (null))
   const { data: allItems, loading }     = useSanityList(allSiteItemsQuery)
   const { data: archiveDoc }            = useSanityDoc(archivePageBySlugQuery, { slug: 'knowledge-graph' })
   const siteSettings                    = useSiteSettings()
@@ -141,8 +211,23 @@ export default function SiteGraphPage() {
 
   const [isFullscreen, setIsFullscreen] = useState(false)
 
-  const handleEmbiggen = useCallback(() => setIsFullscreen(true), [])
+  const openerRef = useRef(/** @type {HTMLElement | null} */ (null))
+  const closeRef = useRef(/** @type {HTMLButtonElement | null} */ (null))
+
+  // Handed the button itself: Safari does not focus a clicked button
+  const handleEmbiggen = useCallback((button) => {
+    openerRef.current = button
+    setIsFullscreen(true)
+  }, [])
   const handleClose    = useCallback(() => setIsFullscreen(false), [])
+
+  // Fullscreen is a modal: the page behind does not scroll, focus starts inside and returns on close (#611)
+  useBodyScrollLock(isFullscreen)
+  useEffect(() => {
+    if (!isFullscreen) return
+    closeRef.current?.focus()
+    return () => openerRef.current?.focus()
+  }, [isFullscreen])
 
   // Close on Escape key
   useEffect(() => {
@@ -165,7 +250,7 @@ export default function SiteGraphPage() {
     if (node) {
       // Move focus to rail so keyboard users can read the selection
       requestAnimationFrame(() => {
-        railRef.current?.focus()
+        ;(fsRailRef.current ?? railRef.current)?.focus()
       })
     }
   }, [])
@@ -232,7 +317,8 @@ export default function SiteGraphPage() {
           />
         </div>
 
-        <div className={styles.rail} ref={railRef} aria-live="polite" aria-atomic="false" tabIndex={-1}>
+        <div className={styles.rail}>
+          <div className={styles.railSelected} ref={railRef} role="region" aria-label="Selected" aria-live="polite" tabIndex={-1}>
           <div className={styles.railHeader}>
             <span className={styles.railHeaderLabel}>Selected</span>
           </div>
@@ -240,7 +326,7 @@ export default function SiteGraphPage() {
           <div className={styles.railBody}>
             {!selectedNode && (
               <div className={styles.railEmpty}>
-                <p className={styles.railHint}>Click any node to explore it</p>
+                <p className={styles.railHint}>Click a dot, or choose a name below</p>
               </div>
             )}
 
@@ -276,12 +362,19 @@ export default function SiteGraphPage() {
               </div>
             )}
           </div>
+          </div>
+          <FindInGraph
+            nodes={graphData?.nodes ?? []}
+            selectedId={selectedNode?.id}
+            onSelect={handleNodeClick}
+            inputId="graph-find"
+          />
         </div>
       </div>
       </div>{/* /graphSection */}
 
       {isFullscreen && (
-        <div className={styles.fullscreenOverlay} role="dialog" aria-label="Knowledge graph fullscreen" aria-modal="true">
+        <div className={styles.fullscreenOverlay} role="dialog" aria-label="Knowledge graph fullscreen" aria-modal="true" tabIndex={-1} onKeyDown={trapTab}>
           <div className={styles.fsHeader}>
             <FilterStrip
               filters={FILTER_TYPES}
@@ -290,7 +383,7 @@ export default function SiteGraphPage() {
               count={filterCount}
               className={styles.fsFilterStrip}
             />
-            <IconButton onClick={handleClose} aria-label="Exit fullscreen">
+            <IconButton ref={closeRef} onClick={handleClose} aria-label="Exit fullscreen">
               <X size={16} aria-hidden="true" />
             </IconButton>
           </div>
@@ -300,20 +393,20 @@ export default function SiteGraphPage() {
                 graphData={graphData}
                 colorTokens={COLOR_TOKENS}
                 showLegend
-                legendTop
                 fillHeight
                 selectedId={selectedNode?.id ?? null}
                 onNodeClick={handleNodeClick}
               />
             </div>
             <div className={styles.fsRail}>
+              <div className={styles.railSelected} ref={fsRailRef} role="region" aria-label="Selected" aria-live="polite" tabIndex={-1}>
               <div className={styles.railHeader}>
                 <span className={styles.railHeaderLabel}>Selected</span>
               </div>
               <div className={styles.railBody}>
                 {!selectedNode && (
                   <div className={styles.railEmpty}>
-                    <p className={styles.railHint}>Click any node to explore it</p>
+                    <p className={styles.railHint}>Click a dot, or choose a name below</p>
                   </div>
                 )}
                 {selectedNode && selectedNode.type === 'item' && (
@@ -342,6 +435,13 @@ export default function SiteGraphPage() {
                   </div>
                 )}
               </div>
+              </div>
+              <FindInGraph
+                nodes={graphData?.nodes ?? []}
+                selectedId={selectedNode?.id}
+                onSelect={handleNodeClick}
+                inputId="graph-find-fullscreen"
+              />
             </div>
           </div>
         </div>
