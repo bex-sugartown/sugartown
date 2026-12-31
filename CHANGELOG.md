@@ -12,6 +12,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #671: diagrams draw for readers who have reduced motion turned on; they were blank. (same size with the setting on and off, one page test)
 - SUG-36: the search page can show cited AI answers above its results, hidden until a key is added. (#39 phase 3; 16 design views compared)
 - #196: an answer service that quotes only published pages is built and switched off until a key is added. (right page found for 30 of 30 questions; live answers untested, #667)
 - SUG-36: Site search. A search button on every page opens `/search`, which finds any published page as you type; two articles missing from the sitemap are back in it. (23 of 25 test searches, #39 phases 1 and 2)
