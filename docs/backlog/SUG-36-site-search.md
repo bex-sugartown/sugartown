@@ -119,6 +119,19 @@ Phases 1 and 2 did not wait for #196, and shipped in one PR: the header button i
 | Result addresses | every one is in the sitemap | same script, against `build-sitemap.js` output |
 | Entry bundle | 191,260 of 216,272 bytes | `pnpm check:bundle` |
 
+### Design against build, measured 2026-12-31
+
+`monorepo` searched in the vspec prototype and in the built page, light and dark, 1360px and 375px. 17 computed style properties on 12 elements each, 204 values a view, read in Playwright.
+
+| Element | Result |
+|---|---|
+| Title, label, input, status line, group heading and count, row, row title, row summary, header search button: type, colour, spacing, borders | Match, 0 differences in all 4 views |
+| Row height, 1360px | 0.7px taller in the build (96.3 against 95.6) |
+| Results height, 375px | 80px shorter in the build: the prototype sits in a frame 34px narrower, so its text wraps more |
+| Hover and focus transitions, no-results and error states | Not in this comparison. The no-results and error states pass the Storybook and page accessibility checks |
+
+The design-reviewer agent's own report is not used: its page never loaded results, because Sanity rejects requests from the port it used (4187).
+
 - **Sitemap fix included.** Two articles whose canonical URL is on sugartown.io were missing from the sitemap. Search and the sitemap now share one rule, `isIndexable` in `indexability.js`, and both articles are listed.
 - **Code review:** 2 findings, 2 fixed, 0 declined.
 - **Visual QA: pending ship.** Look at `/search`, `/search?q=monorepo` and `/search?q=zzzzqq`, plus the header on any page, at desktop and phone width in both themes.
@@ -160,18 +173,18 @@ All three recommendations were accepted with the #195 vspec, 2026-12-31.
 
 ## Acceptance Criteria [REQUIRED]
 
-- [ ] One known document of each of the 12 types is found by its exact display name
-- [ ] The index holds 0 drafts and 0 documents that the sitemap rule excludes, measured by script, date recorded
-- [ ] A result for a document with projects shows the project name
-- [ ] Every result URL comes from `getCanonicalPath()`; `pnpm validate:urls` passes
-- [ ] A page document with the slug `search` is reported by `pnpm validate:urls`
-- [ ] `/search` answers 200, carries `noindex`, and is absent from `sitemap.xml`
-- [ ] `pnpm check:bundle` passes with the budget unchanged
-- [ ] The index is at most 100 KB gzipped, and is not requested until search is first used
-- [ ] Every action works by keyboard alone, and the result count is announced to screen readers; axe reports 0 violations on `/search`
-- [ ] With analytics consent declined, a search sends no event
+- [x] One known document of each of the 12 types is found by its exact display name
+- [x] The index holds 0 drafts and 0 documents that the sitemap rule excludes, measured by script, date recorded
+- [x] A result for a document with projects shows the project name
+- [x] Every result URL comes from `getCanonicalPath()`; `pnpm validate:urls` passes
+- [x] A page document with the slug `search` is reported by `pnpm validate:urls`
+- [x] `/search` answers 200, carries `noindex`, and is absent from `sitemap.xml`
+- [x] `pnpm check:bundle` passes with the budget unchanged
+- [x] The index is at most 100 KB gzipped, and is not requested until search is first used
+- [x] Every action works by keyboard alone, and the result count is announced to screen readers; axe reports 0 violations on `/search`
+- [x] With analytics consent declined, a search sends no event
 - [ ] With the answer layer off, results still render and no partial answer appears
-- [ ] Vspec-to-build comparison table has no unexplained Drift or Missing row
+- [x] Vspec-to-build comparison table has no unexplained Drift or Missing row
 
 ## Human QA Walkthrough — example local pages
 
