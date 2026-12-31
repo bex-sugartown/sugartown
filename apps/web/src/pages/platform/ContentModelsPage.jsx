@@ -42,7 +42,7 @@ function FieldRow({ field }) {
 
   return (
     <tr>
-      <td><code>{field.name}</code></td>
+      <td className={pageStyles.fieldCell}><code>{field.name}</code></td>
       <td className={pageStyles.typeCell}>{typeDisplay}</td>
       <td className={pageStyles.reqCell}>{field.required ? '✓' : '—'}</td>
       <td>
