@@ -1,14 +1,21 @@
 {
-  "generatedAt": "2026-12-30T13:43:23.649Z",
+  "generatedAt": "2026-12-31T14:56:55.389Z",
   "release": {
     "current": {
-      "version": "0.45.0",
-      "date": "2026-12-26",
-      "descriptor": "Aggregates the [Unreleased] changes since v0.44.0 (2026-12-20): one card pattern and one number tile across the site, written contracts for 39 design-system components, type checks over all of the site's code, a batch of keyboard, phone and dark-theme fixes, and a `next` branch so many issues ship in one deploy.",
+      "version": "0.46.0",
+      "date": "2026-12-31",
+      "descriptor": "Aggregates the [Unreleased] changes since v0.45.0 (2026-12-26): release notes move under Platform, archive cards and filters get thumbnails and a Show all button, the knowledge graph and diagrams work better on phones and with a keyboard, page visits are counted, and shipping asks for one approval.",
       "kind": "MINOR",
-      "issueId": "SUG-204"
+      "issueId": "SUG-235"
     },
     "latestN": [
+      {
+        "version": "0.46.0",
+        "date": "2026-12-31",
+        "descriptor": "Aggregates the [Unreleased] changes since v0.45.0 (2026-12-26): release notes move under Platform, archive cards and filters get thumbnails and a Show all button, the knowledge graph and diagrams work better on phones and with a keyboard, page visits are counted, and shipping asks for one approval.",
+        "kind": "MINOR",
+        "issueId": "SUG-235"
+      },
       {
         "version": "0.45.0",
         "date": "2026-12-26",
@@ -36,13 +43,6 @@
         "descriptor": "Measured and dated stats on /platform, a Code health section, code review and CI budgets, image provenance stamping, TL;DR fields, archive sorting, region-aware analytics, and accessibility fixes across governance, tables and Storybook. Aggregates everything since v0.41.0.",
         "kind": "MINOR",
         "issueId": "ST-316"
-      },
-      {
-        "version": "0.41.0",
-        "date": "2026-11-24",
-        "descriptor": "Interaction states across the design system, inbound-visibility work (prerendered structured data, real 404, redirects), contrast and accessibility fixes, Storybook accessibility and interaction testing, and CI and validator hardening. Aggregates everything since v0.40.0.",
-        "kind": "MINOR",
-        "issueId": "ST-202"
       }
     ],
     "latestPatches": [
@@ -104,9 +104,9 @@
       }
     ],
     "count": {
-      "total": 44,
+      "total": 45,
       "major": 0,
-      "minor": 38,
+      "minor": 39,
       "patch": 6
     }
   },
@@ -130,12 +130,15 @@
     "tokenCompliance": 98
   },
   "storybook": {
-    "stories": 504,
+    "stories": 505,
     "components": 94
   },
   "repo": {
-    "commits": 4324,
-    "epicsShipped": 139
+    "commits": 4421,
+    "epicsShipped": 139,
+    "apps": 4,
+    "packages": 5,
+    "sharedPackages": 4
   },
   "perf": {
     "stale": false,
@@ -1592,10 +1595,10 @@
     }
   },
   "crux": {
-    "fetchedAt": "2026-12-30T13:42:45.851Z",
+    "fetchedAt": "2026-12-31T14:56:48.045Z",
     "origin": "https://sugartown.io",
     "available": false,
-    "reason": "no-data"
+    "reason": "no-api-key"
   },
   "fieldVitals": {
     "fetchedAt": "2026-12-30T13:42:45.859Z",
@@ -1667,7 +1670,7 @@
     "lastCommit": "2026-12-29T17:44:24Z"
   },
   "sanity": {
-    "fetchedAt": "2026-12-30T13:43:15.141Z",
+    "fetchedAt": "2026-12-31T14:56:53.378Z",
     "counts": {
       "article": 19,
       "node": 53,
@@ -1681,7 +1684,7 @@
     }
   },
   "siteGraph": {
-    "generatedAt": "2026-12-30T13:43:15.300Z",
+    "generatedAt": "2026-12-31T14:56:53.632Z",
     "nodes": [
       {
         "id": "project:sugartown-cms",
@@ -8775,15 +8778,15 @@
     ]
   },
   "codeHealth": {
-    "measuredAt": "2026-12-30T13:43:21.323Z",
+    "measuredAt": "2026-12-31T14:56:53.701Z",
     "review": {
-      "codeCommits": 234,
-      "reviewed": 230,
-      "coveragePct": 98,
+      "codeCommits": 262,
+      "reviewed": 255,
+      "coveragePct": 97,
       "findings": {
-        "found": 300,
-        "fixed": 187,
-        "declined": 111,
+        "found": 315,
+        "fixed": 200,
+        "declined": 113,
         "uncountedTrailers": 12
       },
       "since": "2026-12-04",
@@ -8798,20 +8801,20 @@
       "scope": "apps/web production dependencies"
     },
     "tests": {
-      "unitFiles": 40,
+      "unitFiles": 44,
       "smokeSpecs": 22,
       "scope": "tracked test files; smoke specs in tests/smoke"
     },
     "bundle": {
-      "value": 190240,
+      "value": 190263,
       "budget": 216272,
-      "measuredAt": "2026-12-30T13:42:41.317Z",
+      "measuredAt": "2026-12-31T14:51:01.812Z",
       "scope": "apps/web entry chunk, gzipped"
     },
     "unused": {
-      "value": 77,
+      "value": 76,
       "byType": {
-        "exports": 58,
+        "exports": 57,
         "types": 19
       },
       "advisoryUntil": "2027-01-04",
