@@ -14,7 +14,8 @@
 import { SEO_FRAGMENT, SITE_SEO_FRAGMENT } from './seo.js'
 import { AI_PROVENANCE_PROJECTION } from './shareImage.js'
 import { JSONLD_PRIMARY_PERSON_SELECT } from './jsonLdQueries.js'
-import { MOVED_ARCHIVE_PATHS, TYPE_NAMESPACES, TAXONOMY_NAMESPACES, SITEMAP_TYPES, TAXONOMY_REFS, SERIES_PARTS } from './contentTypes.js'
+import { MOVED_ARCHIVE_PATHS, TYPE_NAMESPACES, TAXONOMY_NAMESPACES, SEARCH_TYPES, SITEMAP_TYPES, TAXONOMY_REFS, SERIES_PARTS } from './contentTypes.js'
+import { INDEXABILITY_FIELDS } from './indexability.js'
 
 // ---- TAXONOMY FRAGMENTS (centralized — use in every query that expands categories/projects) ----
 // Stage 4: PERSON_FRAGMENT and TAG_FRAGMENT added alongside existing fragments.
@@ -1108,6 +1109,22 @@ export const sitemapQuery = `
       "totalPublished": count(*[${SITEMAP_FILTER}]),
       "hiddenFromSearch": count(*[${SITEMAP_FILTER} && seo.noIndex == true])
     }
+  }
+`
+
+// ── Site search (#39) ───────────────────────────────────────────────────────
+// Every page search can return, read once when /search opens. lib/siteSearch.js drops the ones
+// the site marks noindex. The homepage is left out: its page doc has no address of its own.
+export const siteSearchQuery = `
+  *[_type in ${JSON.stringify(SEARCH_TYPES)} && defined(slug.current) && !(_id in path("drafts.**"))
+    && !(_type == "page" && slug.current == "home")] {
+    _id,
+    _type,
+    "title": coalesce(title, term, name),
+    "slug": slug.current,
+    "summary": coalesce(excerpt, summary, pt::text(definition), description, headline),
+    "label": coalesce(projects[0]->name, categories[0]->name),
+    "date": coalesce(publishedAt, releasedAt),${INDEXABILITY_FIELDS}
   }
 `
 

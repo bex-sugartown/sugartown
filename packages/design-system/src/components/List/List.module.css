@@ -136,6 +136,17 @@
   color: var(--st-color-text-primary);
   transition: color 120ms ease;
 }
+/* Inline-block, so the title's hover underline does not run through the summary. */
+.rowSummary {
+  display: inline-block;
+  width: 100%;
+  margin-top: var(--st-space-1);
+  font-family: var(--st-font-family-ui);
+  font-size: var(--st-font-size-sm);
+  font-weight: var(--st-font-weight-normal);
+  line-height: 1.45;
+  color: var(--st-color-text-muted);
+}
 .rowDate {
   flex: 0 0 auto;
   white-space: nowrap;
@@ -183,6 +194,11 @@
   .rowLink:hover .rowDate {
     color: var(--st-color-text-muted);
     text-decoration: none;
+  }
+}
+@media (hover: hover) {
+  .rowLink:hover .rowSummary {
+    color: var(--st-color-ink);
   }
 }
 /* Dark canvas: pale lime wash with ink tag/date (title stays brand pink). */
@@ -274,6 +290,10 @@
   text-decoration-color: var(--st-color-pink);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
+}
+
+.rowLink:active .rowSummary {
+  color: var(--st-color-ink);
 }
 
 /* Focus (ST-252): the module owns its ring; negative offset keeps it inside the row. */

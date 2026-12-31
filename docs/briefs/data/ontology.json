@@ -1278,7 +1278,7 @@
       "to": [
         "category"
       ],
-      "tier": "schema-only"
+      "tier": "query-supported"
     },
     {
       "id": "page.parent",
@@ -1296,7 +1296,7 @@
       "to": [
         "project"
       ],
-      "tier": "schema-only"
+      "tier": "query-supported"
     },
     {
       "id": "page.related[]",
