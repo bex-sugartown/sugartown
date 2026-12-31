@@ -151,6 +151,20 @@ filed without them, and its start review had to add them.)
 
 ---
 
+## Variant: rule rollout
+
+Use this when the issue introduces a content or process rule, not only the tool that checks it. File it with the eight sections plus these two, placed before section 1.
+
+**Rule lines.** The problem and done-when, then one line per rule. Tag each `[script]`, `[review]` or `[Bex]` and name the rule file and section it lives in. Link to the section; copy nothing else.
+
+**Audit.** The command that checks everything already live, and the count it returned, with the date.
+
+The check in the eight sections covers every `[script]` line. Write the check and run the audit before any content announces the rule. (#116 announced an image workflow 85 days before its check existed.)
+
+Retire this variant if three rule rollouts filed with it each still need more than one red-pen round, or if it is unused for 90 days.
+
+---
+
 ## STEP 2 — CREATE THE ISSUE
 
 ```bash
@@ -222,8 +236,9 @@ doc hard stop reads `docs/backlog/ST-{n}-*.md`. A tool has no such file, so that
 fire and this one takes its place.
 
 Before executing a tool issue — "execute {n}", "build it", "start" — read the issue body and
-check that all eight sections, the acceptance criteria and the Visual line are answered. If any
-is missing, or contains `TODO`:
+check that all eight sections, the acceptance criteria and the Visual line are answered. A rule
+rollout also needs its rule lines, each with an owner tag and a named check for every `[script]`
+line, and its audit command with a count. If any is missing, or contains `TODO`:
 
 1. Stop. Write no script, no hook, no config.
 2. Say which sections are unanswered.
