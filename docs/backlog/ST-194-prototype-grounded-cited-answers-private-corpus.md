@@ -29,6 +29,7 @@ Not applicable, no content piece.
 - [ ] Build a fixed test set: 30 questions, 10 out-of-scope questions, 3 restricted-tier canaries — layer: tooling
 - [ ] Run each candidate retrieval method against the set and record grounding, "not covered" behaviour and cost — layer: tooling
 - [ ] Run Sanity Context as a candidate in phases per `docs/briefs/st-194-sanity-context-brief.md`: Phases 1 and 2 on public Sugartown content only; Phase 3 (private corpus) only after Bex approves third-party data handling — layer: tooling
+- [ ] Record whether each method can also return a ranked results list for a one-word query, including a misspelled one, since #39 uses the same method for site search — layer: tooling
 - [ ] Write the findings record and update Open Decision 2 in the PRD — layer: docs
 
 ## Phases
@@ -42,6 +43,7 @@ Single phase.
 - [ ] 0 restricted-tier canaries retrieved by a lower tier
 - [ ] The model never scores or recommends; a check confirms it
 - [ ] Findings record states the recommended method and the cost of each rejected one
+- [ ] Findings record states whether the recommended method serves site search (#39), or names the one that should
 - [ ] No client name or confidential detail appears in any file committed to this repo
 - [ ] Sanity Context's run records the plan tier used, chunk count and per-run cost, and states whether the private corpus was ever uploaded to it
 
@@ -53,7 +55,7 @@ Not applicable — no shared CSS, token, or multi-page component changes.
 
 - **Content Write Gate:** does not fire; nothing is written to Sanity.
 - **Schema changes:** none.
-- **Upstream dependencies:** none blocking. Informs #195 and #196.
+- **Upstream dependencies:** none blocking. Informs #195 and #196, and blocks #39.
 - **Sanity Context brief:** `docs/briefs/st-194-sanity-context-brief.md` holds the architecture diagram, benefits, risks, claims to verify and phase plan. Added 2026-11-23.
 - **Confidentiality:** corpus and results stay in the private project's repo. Sanity Context is a third-party host, so the private corpus does not go to it without Bex's explicit approval (brief risk R1). Only a generic findings summary comes back here.
 - **Activation audit:** read the PRD §3 prototype rules, and the private project's rules file for its confidentiality tiers, before building.

@@ -116,7 +116,7 @@ Each benefit is tied to the ST-194 acceptance criterion it could help meet. A be
 | R6 | A weak model picks the wrong tool or writes bad GROQ | Low | Run with the same model across candidates and record the model. |
 | R7 | Context duplicates `llms.txt` and JSON-LD for agents | Low | Treat as overlap, not conflict. The findings record states whether Context makes either redundant. |
 
-What Context does not cover: writes, drafting, publishing, repo governance (that stays in `packages/mcp-server`), or site visitor search (SUG-36 stays a client-side index decision).
+What Context does not cover: writes, drafting, publishing, repo governance (that stays in `packages/mcp-server`), or a ranked results list for site search, unless the ST-194 run shows it can (since 2026-12-31 SUG-36 uses the method ST-194 recommends).
 
 ## 6. Claims to verify, and how
 
@@ -161,7 +161,7 @@ If it fails grounding or out-of-scope, record why and reject. If it passes, it b
 
 This brief changes no Sanity schema, GROQ query, React component or published content. ST-194 stays a findings epic. The only changes are a test harness (tooling) and a findings document.
 
-This brief does not decide: a public answer surface (ST-195, ST-196), a model provider, whether to expose a public Context endpoint, or the private corpus question. It does not replace the SUG-36 site search decision.
+This brief does not decide: a public answer surface (ST-195, ST-196), a model provider, whether to expose a public Context endpoint, or the private corpus question. Site search (SUG-36) takes its method from the ST-194 findings, not from this brief.
 
 ## 10. Open questions for Bex
 

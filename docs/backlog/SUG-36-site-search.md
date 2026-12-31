@@ -1,250 +1,193 @@
-# Site-Wide Content Search
-
-**Issue:** [#39](https://github.com/bex-sugartown/sugartown/issues/39) (ST-39; GitHub is the tracker, the Linear link below is historical)
-**Linear Issue:** [SUG-36](https://linear.app/sugartown/issue/SUG-36/site-wide-content-search)
-**Status:** Backlog
-**Priority:** Low (high user value, no existing infrastructure — design spike needed first)
-**Date logged:** 2026-03-26
-
+---
+**Epic:** SUG-36 — Site-wide content search and answer surface
+**Issue:** [#39](https://github.com/bex-sugartown/sugartown/issues/39)
+**Status:** Backlog, waiting on #194 and #195
+**Priority:** Low
+**Merge strategy:** (a) Merge-as-you-go — each phase merges into `next` through its own PR
+**Visual:** yes
+**Vspec:** `docs/drafts/ST-195/ST-195-answer-surface-phase-0-vspec.vspec.html` (owned by #195)
+**Aligned:** 2026-12-31
 ---
 
-## Problem Statement
+# SUG-36 — Site-wide content search and answer surface
 
-Sugartown has no search. With 218+ published URLs across 10 document types, 90+ tags, 30+ tools, and a growing glossary, users have no way to find content except browsing archives or following taxonomy links. For a site built around discoverability and knowledge management, this is a significant gap.
+One place on the site where a reader types a word or a question and gets matching content, and later a cited answer.
 
----
+## Decision: one surface (2026-12-31)
 
-## Design Spike: Three Open Questions
+**Search and "ask the content a question" are one surface, built by this epic.** Bex decided this on 2026-12-31. It settles Open Decision 5 in `docs/briefs/north-star-ontology-second-brain-prd.md`. The cost, accepted with the decision: search waits for #194 and #195.
 
-### Q1. Search engine — build or buy?
+| Issue | Owns |
+|---|---|
+| #194 | Choosing the retrieval method, for ranked search results as well as answers |
+| #195 | The approved vspec for the whole surface: entry point, results, answer |
+| **#39 (this epic)** | Building the surface and the search results in it |
+| #196 | The answer layer that fills the answer region |
 
-| Option | Description | Pros | Cons |
-|--------|-------------|------|------|
-| **A. Sanity text search API** | GROQ `match` operator + `text::query()` against published content | Zero infrastructure, already have the client, free | Limited relevance ranking, no fuzzy matching, API latency on each keystroke, no offline, query complexity scales with content types |
-| **B. Client-side index (Fuse.js)** | Build-time JSON manifest → shipped as static asset → Fuse.js in-browser | Zero runtime cost, instant results, offline-capable, full control over ranking | Index file size grows with content (~50-100KB for current corpus), build-time dependency, no server-side fallback, stale until next deploy |
-| **C. Hosted search (Algolia / Typesense)** | Managed search index, push content on publish via webhook | Best relevance, typo tolerance, faceted search, analytics | External dependency, cost ($0 free tier → $$$), vendor lock-in, webhook infrastructure needed, overkill for current scale |
-| **D. Hybrid: Fuse.js now, Algolia later** | Start with B for launch, migrate to C when content corpus outgrows client-side index | Ship fast, defer cost/complexity | Two implementations to maintain during transition |
+## Model & Mode [REQUIRED]
 
-**Recommendation: Option B (Fuse.js) with a migration path to D.**
+`/model sonnet`. The two ambiguous choices, retrieval method and layout, are settled by #194 and #195 before this epic starts.
 
-At ~220 documents, a client-side JSON index is well within performance budget. Fuse.js handles fuzzy matching, weighted fields, and threshold tuning. The build-time generation pattern already exists (`build-sitemap.js`, `build-redirects.js`) — a `build-search-index.js` fits the same pipeline. Revisit when content exceeds 500+ documents or faceted search becomes a requirement.
+## Background [REQUIRED]
 
-### Q2. Scope — what gets indexed?
+The site has no site-wide search. A reader can browse archives, follow taxonomy links, or use one of two narrower tools:
 
-**Phase 1 (minimum viable):**
-- Articles (title, excerpt, tags, categories)
-- Nodes (title, excerpt, tags, categories, status)
-- Case studies (title, excerpt, tags, categories, project)
+| Existing tool | Where | What it does | What it leaves out |
+|---|---|---|---|
+| Archive filters | `/library` and the archives, `apps/web/src/pages/ArchivePage.jsx` | Filters articles, nodes, case studies and release notes by facet | No text input; no glossary, pages, tools or tags |
+| Find in graph (#612) | `/knowledge-graph`, `FindInGraph` in `apps/web/src/pages/SiteGraphPage.jsx` | Matches names of projects, categories, articles, case studies and nodes | Matches names only, and only on that page |
 
-**Phase 2 (full coverage):**
-- Pages (title, excerpt)
-- Glossary terms (term, definition, abbreviation) — when SUG-35 ships
-- Taxonomy items (tag names, tool names, category names)
+Existing pieces this epic builds on:
 
-**Field weighting (Fuse.js `keys` config):**
-```js
-keys: [
-  { name: 'title',    weight: 1.0 },  // exact title match = top result
-  { name: 'excerpt',  weight: 0.5 },  // body summary
-  { name: 'tags',     weight: 0.3 },  // classification metadata
-  { name: 'category', weight: 0.3 },
-  { name: 'project',  weight: 0.2 },
-  { name: 'tools',    weight: 0.2 },
-]
-```
+- `apps/web/src/lib/contentTypes.js`: the one registry of routed types, labels and URL namespaces
+- `getCanonicalPath()` in `apps/web/src/lib/routes.js`: the only place result URLs come from
+- `Input` with `type="search"`, `Field` and `Accordion` in `packages/design-system`, already used together by `FindInGraph`
+- `MIN_INDEXABLE_ITEMS` in `apps/web/src/lib/indexability.js`: the rule that marks thin taxonomy pages `noindex`
 
-### Q3. UI surface — where does search live?
+### Published content, measured 2026-12-31
 
-| Pattern | Description | Pros | Cons |
-|---------|-------------|------|------|
-| **A. Nav bar search field** | Persistent input in the main navigation | Always visible, standard pattern | Eats nav space, mobile hamburger conflict |
-| **B. Search icon → expanding input** | Icon in nav, click to expand inline field | Space-efficient, clean nav | Extra click, discoverability tradeoff |
-| **C. Dedicated `/search` page** | Full page with results list | Room for filters/facets, deep-linkable | Navigates away from current context |
-| **D. Command palette (⌘K)** | Overlay modal triggered by keyboard shortcut or nav icon | Power-user friendly, modern, non-destructive | Discoverability for non-keyboard users, accessibility complexity |
-| **E. B + C combined** | Icon triggers inline quick results (top 5), "See all results" links to full `/search` page | Best of both — quick access + full results | Two surfaces to maintain |
+Counted from the public Sanity API, dataset `production`, documents with a slug. 367 in total.
 
-**Recommendation: Option E (icon + dedicated page).** The nav icon provides quick access with a compact dropdown showing top 5 results. Pressing Enter or clicking "See all results" navigates to `/search?q=...` for the full results page with content type grouping. The `/search` page is deep-linkable and works without JS (shows empty state with instruction).
+| Type | Count | Display field | Summary field |
+|---|---|---|---|
+| glossaryTerm | 96 | `term` | `definition` (Portable Text) |
+| tag | 63 | `name` | `description` (2 of 63) |
+| tool | 63 | `name` | `description` (50 of 63) |
+| node | 53 | `title` | `excerpt` (51 of 53) |
+| releaseNote | 27 | `title` | `summary` |
+| article | 19 | `title` | `excerpt` |
+| category | 14 | `name` | `description` (11 of 14) |
+| page | 11 | `title` | none |
+| caseStudy | 8 | `title` | `excerpt` |
+| project | 7 | `name` | `description` (6 of 7) |
+| series | 5 | `title` | `description` (3 of 5) |
+| person | 1 | `name` | `headline` |
 
----
+A result with an empty summary field shows its name and type only. The vspec must cover that case.
 
-## Proposed Architecture
+Index size, as gzipped JSON of the same query results:
 
-### Build Layer — `build-search-index.js`
+| Index | Documents | Gzipped |
+|---|---|---|
+| Articles, nodes, case studies | 80 | 16 KB |
+| All 12 types | 367 | 41 KB |
+| Articles, nodes, case studies with full body text | 80 | 130 KB |
 
-New build-time script following the `build-sitemap.js` / `build-redirects.js` pattern:
+## Objective [REQUIRED]
 
-```
-build-search-index.js
-├── Query Sanity for all published content (articles, nodes, caseStudies)
-├── Project into search-friendly shape (title, excerpt, slug, type, tags[], category, tools[])
-├── Flatten tag/tool/category references to plain strings for Fuse.js
-├── Write dist/search-index.json
-└── Log stats: {totalIndexed, byType, fileSize}
-```
+After this epic a reader can open search from any page, type a word, and reach any published article, node, case study, release note, page, glossary term, series or taxonomy page. The same surface holds a region for cited answers, filled when #196 is ready.
 
-**Pipeline integration:**
-```json
-"build": "node scripts/build-redirects.js && vite build && node scripts/build-sitemap.js && node scripts/build-search-index.js"
-```
+- **Data layer:** no Sanity schema change.
+- **Query layer:** one new GROQ query that builds the search index across the 12 types above.
+- **Render layer:** a header entry point, a `/search` page, and an answer region, all as drawn in the #195 vspec.
 
-Runs after `vite build` (writes to `dist/`) — same as sitemap.
+## Scope [REQUIRED]
 
-### Query Layer — GROQ
+Every item names its phase.
 
-```groq
-// searchIndexQuery — build-time only, not used at runtime
-*[_type in ["article", "caseStudy", "node"] && !(_id in path("drafts.**"))] | order(_type asc, title asc) {
-  _id,
-  _type,
-  title,
-  "slug": slug.current,
-  "excerpt": coalesce(excerpt, pt::text(content[0..2])),
-  "tags": tags[]->name,
-  "category": categories[0]->name,
-  "tools": tools[]->name,
-  "project": project->name,
-  _updatedAt
-}
-```
+- [ ] Search index query over all 12 types, mapping `title`, `name` and `term` to one display field, and reading `projects[]->name` (not `project`, which no document uses) (Phase 1)
+- [ ] Index leaves out drafts, documents set to `noIndex`, and taxonomy or series pages the site already marks `noindex` as thin, using the same rule as the sitemap (Phase 1)
+- [ ] Search engine chosen by #194, loaded on first use and never in the entry bundle (Phase 1)
+- [ ] `/search` page: results from `?q=`, grouped by type, with loading, no-query, no-results and error states (Phase 1)
+- [ ] Route registration: `<Route path="/search">` before `/:slug` in `App.jsx`, a path constant in `routes.js`, and `search` added to `RESERVED_ROOT_SEGMENTS` (Phase 1)
+- [ ] `/search` is `noindex` and stays out of `sitemap.xml` (Phase 1)
+- [ ] Smoke test: a known term finds its document; a nonsense term shows the no-results state (Phase 1)
+- [ ] Header entry point on desktop, and in the mobile drawer (`DrawerNav.jsx`) (Phase 2)
+- [ ] Quick results and keyboard behaviour as the vspec states, following the ARIA combobox pattern if it shows suggestions (Phase 2)
+- [ ] Search events sent to analytics only when consent is granted, following `apps/web/src/lib/trackCtaClick.js` (Phase 2)
+- [ ] Answer region connected to the #196 layer, with search results as the fallback when it is off or returns "not covered" (Phase 3)
 
-### Client Layer — React
+## Phases [REQUIRED]
 
-**New files:**
+| Phase | What ships at the end of it | Gate | Done |
+|---|---|---|---|
+| 0 | Nothing here. #195 delivers the vspec | Bex signs off the #195 vspec | [ ] |
+| 1 | `/search` returns results for all 12 types | none | [ ] |
+| 2 | Search opens from the header on every page | none | [ ] |
+| 3 | Cited answers appear above the results | #196 is `Done` | [ ] |
 
-1. **`apps/web/src/lib/useSearch.js`** — custom hook
-   - Lazy-loads `search-index.json` on first invocation (not at app boot)
-   - Initializes Fuse.js instance with configured keys/weights/threshold
-   - Returns `{ search(query), results, isLoading, isReady }`
-   - Debounced input (300ms) to prevent excessive re-scoring
-   - Memoized Fuse instance — only rebuilt when index changes
+Phases 1 and 2 do not wait for #196.
 
-2. **`apps/web/src/components/SearchInput.jsx`** — nav bar component
-   - Search icon button in nav → expands to input on click
-   - Compact dropdown: top 5 results with title, type badge, excerpt snippet
-   - Enter key → navigates to `/search?q=...`
-   - Escape key → closes dropdown and collapses input
-   - Results link via `getCanonicalPath()` (never hardcoded URLs)
+## User Story Decomposition
 
-3. **`apps/web/src/pages/SearchPage.jsx`** — `/search`
-   - Reads `q` param from URL search params
-   - Full results list grouped by content type (articles, nodes, case studies)
-   - Each result: title (linked), type badge, excerpt, date, tags
-   - Empty state: "No results for '{query}'" with suggestions
-   - No-query state: "Search Sugartown — articles, case studies, and knowledge graph nodes"
-   - SeoHead: `noIndex: true` (search results pages shouldn't be indexed)
+The epic has more than 5 Scope items, so each one names its phase above. No sub-issues are filed.
 
-### Route Registration
+## Open questions
 
-```jsx
-// App.jsx — code-driven pages section (before /:slug catch-all)
-<Route path="/search" element={<SearchPage />} />
-```
+Answer these in the #195 vspec review, before Phase 1.
 
-```js
-// routes.js — STATIC_ROUTES addition
-{ path: '/search', label: 'Search' }
-```
-
-### CSS / Design
-
-Search results reuse existing design tokens — no new token surface needed:
-- Result cards: minimal list style (not full Card component)
-- Type badges: reuse `CONTENT_TYPE_LABELS` from ContentCard
-- Highlight matched text in results using `<mark>` element
-- `--st-color-brand-primary` for matched text highlight background
-
----
-
-## Accessibility Requirements
-
-- Search input: `role="search"`, `aria-label="Search site content"`
-- Dropdown results: `role="listbox"`, `aria-activedescendant` for keyboard nav
-- Arrow keys navigate results, Enter selects, Escape closes
-- Screen reader announcement: "N results for {query}" via `aria-live="polite"`
-- `/search` page: semantic heading hierarchy, skip link target
-- No autofocus on page load (WCAG 2.4.3) — focus on explicit interaction only
-
----
-
-## Performance Budget
-
-- **Index file size:** Target < 100KB gzipped for Phase 1 (~220 docs)
-- **Time to first result:** < 100ms after index loaded (Fuse.js is synchronous)
-- **Index load strategy:** Lazy — fetched on first search interaction, cached in memory
-- **Build time impact:** < 5s added to build pipeline (single Sanity query + JSON write)
-
----
-
-## Phased Delivery
-
-### Phase 1 — Foundation (MVP)
-- `build-search-index.js` in build pipeline
-- `searchIndexQuery` in queries.js
-- `useSearch` hook with Fuse.js
-- `/search` page with full results
-- Route registration
-- Index: articles + nodes + case studies (3 content types)
-- Basic relevance: title > excerpt > tags > category
-
-### Phase 2 — Nav Integration
-- `SearchInput` component in nav bar
-- Quick results dropdown (top 5)
-- Keyboard shortcuts (⌘K or `/` to focus)
-- Mobile: search icon in hamburger menu
-
-### Phase 3 — Expanded Coverage
-- Add pages, glossary terms (SUG-35), taxonomy items to index
-- Content type filter tabs on `/search` page
-- Search analytics (track popular queries — could inform content strategy)
-- Highlight matched terms in result excerpts
-- "Did you mean?" fuzzy suggestion for zero-result queries
-
-### Phase 4 — Migration Evaluation
-- Assess whether Fuse.js still meets needs at 500+ documents
-- Evaluate Algolia/Typesense if faceted search, analytics, or query volume warrants it
-- Build abstraction: `useSearch` hook API stays the same, only the engine changes
-
----
+| # | Question | Recommendation |
+|---|---|---|
+| 1 | How does the index stay current? A file made at build time misses anything published since the last deploy | Fetch the index from Sanity when search first opens. At 41 KB it is small, and it is never out of date |
+| 2 | Does search include body text? | Not at first. It makes the index about eight times larger for articles, nodes and case studies |
+| 3 | Should Find in graph stay separate? | Yes. It selects a dot on the graph; site search opens a page |
 
 ## Dependencies
 
-- **Build pipeline pattern:** `build-sitemap.js` as reference (same Sanity query → static file pattern)
-- **Route registry:** `routes.js` for `getCanonicalPath()` in result links
-- **Content types:** articles, caseStudies, nodes must have `title`, `slug`, `excerpt` or `content` fields
-- **Fuse.js:** `pnpm add fuse.js` in `apps/web` — lightweight (~25KB minified)
-- **SUG-35 (glossary):** Phase 3 depends on glossary terms existing in Sanity
+| Item | Kind |
+|---|---|
+| #194 retrieval prototype | **Blocks Phase 1** |
+| #195 surface vspec | **Blocks Phase 1** |
+| #196 answer layer | **Blocks Phase 3 only** |
+| Glossary (SUG-35) | Met: 96 terms published |
 
----
+## Related issues
 
-## Relationship to Other Epics
+| Issue | Why it matters here |
+|---|---|
+| #37 (SUG-18) | The Studio field `showSearchBox` on archive pages does nothing on the site. If #37 connects it, it should use the same matching rules as this epic |
+| #384 | Lists taxonomy pages with no content. The thin-page rule in Scope keeps them out of results |
+| #41 (SUG-51) | Page nesting changes page URLs. Results use `getCanonicalPath()`, so the change reaches them if #41 updates that function |
+| #612 | Find in graph: the existing search input, grouped list and Escape behaviour to match |
 
-```
-SUG-15 (Sitemap)        SUG-36 (Search)           SUG-35 (Glossary)
-  ↓                        ↓                          ↓
-"What pages exist?"     "Find content by query"     "What do terms mean?"
-  ↓                        ↓                          ↓
-Build-time XML          Build-time JSON index       Runtime GROQ queries
-  ↓                        ↓                          ↓
-Crawlers & governance   Users & editors             Readers & SEO
-```
+## Acceptance Criteria [REQUIRED]
 
-All three share the build-time Sanity query pattern — the search index is a sibling of the sitemap, generated from the same content corpus.
+- [ ] One known document of each of the 12 types is found by its exact display name
+- [ ] The index holds 0 drafts and 0 documents that the sitemap rule excludes, measured by script, date recorded
+- [ ] A result for a document with projects shows the project name
+- [ ] Every result URL comes from `getCanonicalPath()`; `pnpm validate:urls` passes
+- [ ] A page document with the slug `search` is reported by `pnpm validate:urls`
+- [ ] `/search` answers 200, carries `noindex`, and is absent from `sitemap.xml`
+- [ ] `pnpm check:bundle` passes with the budget unchanged
+- [ ] The index is at most 100 KB gzipped, and is not requested until search is first used
+- [ ] Every action works by keyboard alone, and the result count is announced to screen readers; axe reports 0 violations on `/search`
+- [ ] With analytics consent declined, a search sends no event
+- [ ] With the answer layer off, results still render and no partial answer appears
+- [ ] Vspec-to-build comparison table has no unexplained Drift or Missing row
 
----
+## Human QA Walkthrough — example local pages
 
-## Not in Scope
+Refresh this table from `apps/web/src/App.jsx` at activation. The header is on every page, so one page of each kind is a check that nothing else moved.
 
-- **Full-text body search** — indexing raw PortableText blocks is expensive and low-signal. Title + excerpt + metadata is sufficient for discovery.
-- **Search-as-you-type in Studio** — Sanity Studio has its own search. This is web-only.
-- **AI/semantic search** — no vector embeddings or LLM-powered search. Keyword + fuzzy matching is appropriate for this corpus size.
-- **URL search / redirect lookup** — the sitemap page (SUG-15) serves this governance need.
-- **Search engine indexing** — that's the sitemap's job. This epic is user-facing search.
+| Page type | Example local URL | Expected result |
+|---|---|---|
+| Search, no query | `http://localhost:5173/search` | Input and prompt text, no results |
+| Search, with query | `http://localhost:5173/search?q=monorepo` | Results grouped by type |
+| Search, no match | `http://localhost:5173/search?q=zzzzqq` | No-results state |
+| Home | `http://localhost:5173/` | Entry point in the header; rest unchanged |
+| Archive | `http://localhost:5173/library` | Entry point in the header; filters unchanged |
+| Graph | `http://localhost:5173/knowledge-graph` | Entry point in the header; Find in graph unchanged |
 
----
+Check each at desktop and phone width, in light and dark themes.
 
-## Post-Epic Close-Out
+## Technical notes
 
-1. Move `docs/backlog/SUG-36-site-search.md` → `docs/shipped/SUG-36-site-search.md`
-2. Commit: `docs: ship SUG-36 Site Search`
-3. Run `/mini-release SUG-36 Site Search`
-4. Transition SUG-36 to **Done** in Linear
+- **Routing:** `apps/web/scripts/build-route-manifest.mjs` reads static routes from `App.jsx`, so `/search` gets a real 200 with no extra step.
+- **Sitemap:** the `STATIC_ROUTES` list lives in `apps/web/scripts/build-sitemap.js`. Do not add `/search` to it.
+- **JavaScript:** `/search` needs JavaScript. Without it, readers use the archives and `/sitemap`.
+- **Accessibility:** the `search` role goes on the form, not on the input. No combobox or listbox exists in the repo today, so quick results would be a new pattern and need the component choice audit in `.claude/rules/react.md`.
+- **Header:** `Header.jsx` holds the logo, navigation, CTA, theme toggle and menu button. The vspec must show the entry point fitting beside them.
+- **Schema changes:** none. **Content Write Gate:** does not fire.
+
+## Non-Goals [REQUIRED]
+
+- Choosing the retrieval method (#194) or designing the surface (#195)
+- Building the answer layer (#196)
+- Search inside Sanity Studio, which has its own
+- Connecting `showSearchBox` on archive pages (#37)
+- Replacing archive filters or Find in graph
+- Any Sanity schema change
+
+## History
+
+The first version of this doc, dated 2026-03-26, recommended Fuse.js with a build-time index as a separate feature. The full text is in git: `git show 0351410e:docs/backlog/SUG-36-site-search.md`.

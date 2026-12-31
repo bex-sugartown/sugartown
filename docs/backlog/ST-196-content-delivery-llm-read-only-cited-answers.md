@@ -17,7 +17,7 @@ This is the lead theme of `docs/briefs/north-star-ontology-second-brain-prd.md`.
 
 ## Objective
 
-After this epic a query returns an answer built only from published documents, each sentence linked to its source, or "not covered". The epic touches the retrieval and answer layer and its tests. Rendering belongs to the answer-surface implementation epic that follows #195. It adds no Sanity schema field, and nothing the layer produces is written to Sanity.
+After this epic a query returns an answer built only from published documents, each sentence linked to its source, or "not covered". The epic touches the retrieval and answer layer and its tests. Rendering belongs to #39 Phase 3, which builds the surface designed in #195. It adds no Sanity schema field, and nothing the layer produces is written to Sanity.
 
 ## Metadata plan
 

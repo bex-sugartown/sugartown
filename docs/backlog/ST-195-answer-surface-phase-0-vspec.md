@@ -5,7 +5,7 @@
 **Priority:** ⚪ Later
 **Merge strategy:** (b) Single close-out — one long-lived branch, one CHANGELOG line at the end
 **Visual:** yes
-**Vspec:** `docs/drafts/ST-195-answer-surface-phase-0-vspec.vspec.html`
+**Vspec:** `docs/drafts/ST-195/ST-195-answer-surface-phase-0-vspec.vspec.html`
 ---
 
 # ST-195 — Answer surface: Phase 0 vspec for asking the content a question
@@ -14,11 +14,11 @@ A reader-facing surface where a visitor asks a question and sees a cited answer,
 
 ## Background
 
-The north-star PRD adds a read-only content-delivery LLM. Any surface that shows its answers is a new visual format, so the Phase 0 visual spec gate applies (`CLAUDE.md` §Phase 0 visual spec gate). Site search (#39, SUG-36) has no engine or surface yet, and PRD Open Decision 5 asks whether the two fold together.
+The north-star PRD adds a read-only content-delivery LLM. Any surface that shows its answers is a new visual format, so the Phase 0 visual spec gate applies (`CLAUDE.md` §Phase 0 visual spec gate). Site search (#39, SUG-36) has no engine or surface yet. Bex decided on 2026-12-31 that search and answers are one surface (PRD Open Decision 5), so this vspec covers both and #39 builds it.
 
 ## Objective
 
-After this epic there is an approved vspec for the answer surface, with the six navigation-annotation items answered if it contains a nav surface, and a decision on its relationship to site search. No JSX, CSS or schema is written. The epic touches the vspec file and the epic docs only.
+After this epic there is an approved vspec for the combined search and answer surface, with the six navigation-annotation items answered for its header entry point. No JSX, CSS or schema is written. The epic touches the vspec file and the epic docs only.
 
 ## Metadata plan
 
@@ -26,7 +26,11 @@ Not applicable, no content piece.
 
 ## Scope
 
-- [ ] Decide fold-in versus separate surface with #39 and record it — layer: docs
+- [x] Decide fold-in versus separate surface with #39 and record it — layer: docs (2026-12-31: one surface, built by #39)
+- [ ] Vspec: header entry point on desktop and in the mobile drawer, beside the logo, navigation, CTA and theme toggle — layer: design
+- [ ] Vspec: `/search` results grouped by type, with no-query, no-results, loading and error states — layer: design
+- [ ] Vspec: the surface with search results only, since #39 ships them before answers exist — layer: design
+- [ ] Answer the open questions in `docs/backlog/SUG-36-site-search.md` — layer: docs
 - [ ] Vspec: input, answer, per-sentence citations, "not covered" state, loading and error states, mobile collapse — layer: design
 - [ ] Vspec: AI labelling per `ai-ethics-and-operations.md` principle 13, naming sources used — layer: design
 - [ ] Vspec: accessibility annotations for keyboard order and screen reader announcement of answers — layer: design
@@ -41,7 +45,8 @@ Single phase.
 - [ ] Vspec exists at the path above and Bex has signed off in the Phase 0 gate
 - [ ] Every class name in the vspec is semantic and passes the CSS reuse audit
 - [ ] The "not covered" state is shown, not implied
-- [ ] Relationship to #39 is recorded in both epic docs
+- [ ] The vspec shows the surface both with and without an answer
+- [x] Relationship to #39 is recorded in both epic docs
 
 ## Human QA Walkthrough — example local pages
 
@@ -51,7 +56,7 @@ Not applicable — no shared CSS, token, or multi-page component changes at this
 
 - **Content Write Gate:** does not fire.
 - **Schema changes:** none.
-- **Upstream dependencies:** #194 prototype result informs what the surface can promise; #39 decision.
+- **Upstream dependencies:** #194 prototype result informs what the surface can promise. The #39 decision is made. #39 is blocked on this vspec.
 - **Activation audits:** read `.claude/rules/react.md` §Component choice gate and `.claude/rules/css-layout.md` §CSS class pre-implementation reuse audit (both path-scoped and not loaded at Phase 0).
 
 ## Model & Mode [REQUIRED]
