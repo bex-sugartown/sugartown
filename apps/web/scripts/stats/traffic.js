@@ -87,12 +87,13 @@ async function fetchUrlTotals(options) {
 async function queryUrlTotals({ siteId, token, from, to, fetchImpl }) {
   const items = []
   for (let page = 1; page <= MAX_PAGES; page++) {
-    // The time window goes in the address; paging goes in the body. Netlify ignores it anywhere else (#656).
+    // Sorted by address, because most counts tie and tied rows could move between pages.
+    // The time window goes in the address; paging goes in the body. Netlify ignores paging in the address (#656).
     const query = new URLSearchParams({ from_ts: from, to_ts: to })
     const res = await fetchImpl(`https://api.netlify.com/api/v1/sites/${siteId}/observability/query/topk?${query}`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ data: [{ attributes: { queries: [{ name: 'urls', page, per_page: PER_PAGE, filters: FILTERS }] } }] }),
+      body: JSON.stringify({ data: [{ attributes: { queries: [{ name: 'urls', page, per_page: PER_PAGE, filters: FILTERS, sort_by: [{ field: 'Key', order: 'ASC' }] }] } }] }),
       signal: AbortSignal.timeout(30_000),
     })
     if (!res.ok) throw new Error(`Netlify request totals returned ${res.status}`)
