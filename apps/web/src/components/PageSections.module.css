@@ -755,7 +755,8 @@
   overflow-x: auto;
   max-width: 100%;
   display: flex;
-  justify-content: center;
+  /* `safe` keeps the left edge in reach when the drawing is wider than the box (#637) */
+  justify-content: safe center;
 }
 
 .mermaidContainer :global(svg) {

@@ -12,6 +12,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #637: wide diagrams are readable on a phone: grouped boxes stack and the diagram scrolls sideways instead of shrinking. (scale 0.33 to 0.75 at 375px)
 - #296: the new-tool prompt has a rule-rollout variant: rule lines with owners, and an audit count, before anything is announced. (prompt only)
 - #644: on phones the Contents button stays below the header on first load. (header and strip both at 225px at 375px)
 - #656: the daily visit count asks Netlify for its pages of results correctly, so a day can be counted again. (7 collector tests; paging format checked against the live API)

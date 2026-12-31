@@ -1535,10 +1535,10 @@
     }
   },
   "crux": {
-    "fetchedAt": "2026-12-30T13:42:45.851Z",
+    "fetchedAt": "2026-12-31T14:56:48.045Z",
     "origin": "https://sugartown.io",
     "available": false,
-    "reason": "no-data"
+    "reason": "no-api-key"
   },
   "security": {
     "fetchedAt": "2026-12-30T13:43:13.934Z",
@@ -1564,7 +1564,7 @@
     "lastCommit": "2026-12-29T17:44:24Z"
   },
   "sanity": {
-    "fetchedAt": "2026-12-30T13:43:15.141Z",
+    "fetchedAt": "2026-12-31T14:56:53.378Z",
     "counts": {
       "article": 19,
       "node": 53,
@@ -1578,7 +1578,7 @@
     }
   },
   "siteGraph": {
-    "generatedAt": "2026-12-30T13:43:15.300Z",
+    "generatedAt": "2026-12-31T14:56:53.632Z",
     "nodes": [
       {
         "id": "project:sugartown-cms",
@@ -8677,7 +8677,7 @@
       }
     ]
   },
-  "updatedAt": "2026-12-30T13:43:23.647Z",
+  "updatedAt": "2026-12-31T14:56:55.388Z",
   "githubRoadmap": {
     "fetchedAt": "2026-12-30T13:43:21.312Z",
     "inProgress": [],
@@ -9440,15 +9440,15 @@
     }
   },
   "codeHealth": {
-    "measuredAt": "2026-12-30T13:43:21.323Z",
+    "measuredAt": "2026-12-31T14:56:53.701Z",
     "review": {
-      "codeCommits": 234,
-      "reviewed": 230,
-      "coveragePct": 98,
+      "codeCommits": 262,
+      "reviewed": 255,
+      "coveragePct": 97,
       "findings": {
-        "found": 300,
-        "fixed": 187,
-        "declined": 111,
+        "found": 315,
+        "fixed": 200,
+        "declined": 113,
         "uncountedTrailers": 12
       },
       "since": "2026-12-04",
@@ -9463,20 +9463,20 @@
       "scope": "apps/web production dependencies"
     },
     "tests": {
-      "unitFiles": 40,
+      "unitFiles": 44,
       "smokeSpecs": 22,
       "scope": "tracked test files; smoke specs in tests/smoke"
     },
     "bundle": {
-      "value": 190240,
+      "value": 190263,
       "budget": 216272,
-      "measuredAt": "2026-12-30T13:42:41.317Z",
+      "measuredAt": "2026-12-31T14:51:01.812Z",
       "scope": "apps/web entry chunk, gzipped"
     },
     "unused": {
-      "value": 77,
+      "value": 76,
       "byType": {
-        "exports": 58,
+        "exports": 57,
         "types": 19
       },
       "advisoryUntil": "2027-01-04",
