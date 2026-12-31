@@ -51,6 +51,21 @@
   word-break: break-word;
 }
 
+/* Narrow screens: the label column leaves the body too little width, so it
+   becomes a strip above it, as banner does (#653). */
+@media (max-width: 640px) {
+  .callout { grid-template-columns: 1fr; }
+  .labelCol {
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding-block: 0.6rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--st-color-rule-accent);
+  }
+}
+
 /* ── Body column ──────────────────────────────────────────────────────────── */
 .body {
   background: var(--st-metadata-body-bg);  /* white light / midnight-700 dark */

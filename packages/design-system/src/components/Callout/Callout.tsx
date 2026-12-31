@@ -68,7 +68,10 @@ export function Callout({
         {number && <span className={styles.number}>{number}</span>}
         <span className={styles.label}>{label}</span>
       </div>
-      <div className={styles.body}>{children}</div>
+      <div className={styles.body}>
+        {/* One block child: .body is a flex column, which would otherwise put each inline element on its own line. */}
+        <div>{children}</div>
+      </div>
     </aside>
   );
 }
