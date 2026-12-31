@@ -12,6 +12,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #195: the design for the site search page and AI answers is approved. (14 of 14 contrast pairs pass in both themes)
 - #194: site search and cited answers need no hosted search service; a small in-browser index covers search. (23 of 25 test searches, 40 answer questions)
 - #637: wide diagrams are readable on a phone: grouped boxes stack and the diagram scrolls sideways instead of shrinking. (scale 0.33 to 0.75 at 375px)
 - #296: the new-tool prompt has a rule-rollout variant: rule lines with owners, and an audit count, before anything is announced. (prompt only)

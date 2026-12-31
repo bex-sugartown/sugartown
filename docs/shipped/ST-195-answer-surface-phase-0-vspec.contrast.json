@@ -1,0 +1,99 @@
+{
+ "vspec": "ST-195-answer-surface-phase-0-vspec.vspec.html",
+ "pairs": [
+  {
+   "name": "Page title, large text",
+   "cell": "title",
+   "prop": "color",
+   "min": 3
+  },
+  {
+   "name": "Box label",
+   "cell": "label",
+   "prop": "color",
+   "min": 4.5
+  },
+  {
+   "name": "Result count",
+   "cell": "status",
+   "prop": "color",
+   "min": 4.5
+  },
+  {
+   "name": "Menu item",
+   "cell": "nav",
+   "prop": "color",
+   "min": 4.5
+  },
+  {
+   "name": "Row label",
+   "cell": "row",
+   "sub": ".List_rowTag",
+   "prop": "color",
+   "min": 4.5
+  },
+  {
+   "name": "Row title",
+   "cell": "row",
+   "sub": ".List_rowTitle",
+   "prop": "color",
+   "min": 4.5
+  },
+  {
+   "name": "Row summary",
+   "cell": "row",
+   "sub": ".List_rowSummary",
+   "prop": "color",
+   "min": 4.5
+  },
+  {
+   "name": "AI answer label",
+   "cell": "answer",
+   "sub": ".Callout_label",
+   "prop": "color",
+   "min": 4.5
+  },
+  {
+   "name": "Answer text",
+   "cell": "answer",
+   "sub": ".Callout_body p",
+   "prop": "color",
+   "min": 4.5
+  },
+  {
+   "name": "Citation number",
+   "cell": "answer",
+   "sub": ".Citation_markerLink",
+   "prop": "color",
+   "min": 4.5
+  },
+  {
+   "name": "Source link",
+   "cell": "answer",
+   "sub": ".Citation_note a",
+   "prop": "color",
+   "min": 4.5
+  },
+  {
+   "name": "Source type and AI note",
+   "cell": "answer",
+   "sub": ".Citation_note",
+   "prop": "color",
+   "min": 4.5
+  },
+  {
+   "name": "Not covered text",
+   "cell": "notcovered",
+   "sub": ".Callout_body",
+   "prop": "color",
+   "min": 4.5
+  },
+  {
+   "name": "Error text",
+   "cell": "error",
+   "sub": ".Callout_body",
+   "prop": "color",
+   "min": 4.5
+  }
+ ]
+}
