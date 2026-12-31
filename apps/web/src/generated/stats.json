@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T17:45:55.954Z",
+  "generatedAt": "2026-12-30T13:43:23.649Z",
   "release": {
     "current": {
       "version": "0.45.0",
@@ -130,11 +130,11 @@
     "tokenCompliance": 98
   },
   "storybook": {
-    "stories": 505,
+    "stories": 504,
     "components": 94
   },
   "repo": {
-    "commits": 4390,
+    "commits": 4324,
     "epicsShipped": 139
   },
   "perf": {
@@ -1592,10 +1592,10 @@
     }
   },
   "crux": {
-    "fetchedAt": "2026-12-30T17:45:48.707Z",
+    "fetchedAt": "2026-12-30T13:42:45.851Z",
     "origin": "https://sugartown.io",
     "available": false,
-    "reason": "no-api-key"
+    "reason": "no-data"
   },
   "fieldVitals": {
     "fetchedAt": "2026-12-30T13:42:45.859Z",
@@ -1667,7 +1667,7 @@
     "lastCommit": "2026-12-29T17:44:24Z"
   },
   "sanity": {
-    "fetchedAt": "2026-12-30T17:45:54.082Z",
+    "fetchedAt": "2026-12-30T13:43:15.141Z",
     "counts": {
       "article": 19,
       "node": 53,
@@ -1681,7 +1681,7 @@
     }
   },
   "siteGraph": {
-    "generatedAt": "2026-12-30T17:45:54.337Z",
+    "generatedAt": "2026-12-30T13:43:15.300Z",
     "nodes": [
       {
         "id": "project:sugartown-cms",
@@ -8775,15 +8775,15 @@
     ]
   },
   "codeHealth": {
-    "measuredAt": "2026-12-30T17:45:54.367Z",
+    "measuredAt": "2026-12-30T13:43:21.323Z",
     "review": {
-      "codeCommits": 252,
-      "reviewed": 242,
-      "coveragePct": 96,
+      "codeCommits": 234,
+      "reviewed": 230,
+      "coveragePct": 98,
       "findings": {
-        "found": 311,
-        "fixed": 197,
-        "declined": 112,
+        "found": 300,
+        "fixed": 187,
+        "declined": 111,
         "uncountedTrailers": 12
       },
       "since": "2026-12-04",
@@ -8798,20 +8798,20 @@
       "scope": "apps/web production dependencies"
     },
     "tests": {
-      "unitFiles": 42,
+      "unitFiles": 40,
       "smokeSpecs": 22,
       "scope": "tracked test files; smoke specs in tests/smoke"
     },
     "bundle": {
-      "value": 190090,
+      "value": 190240,
       "budget": 216272,
-      "measuredAt": "2026-12-30T17:43:59.884Z",
+      "measuredAt": "2026-12-30T13:42:41.317Z",
       "scope": "apps/web entry chunk, gzipped"
     },
     "unused": {
-      "value": 76,
+      "value": 77,
       "byType": {
-        "exports": 57,
+        "exports": 58,
         "types": 19
       },
       "advisoryUntil": "2027-01-04",

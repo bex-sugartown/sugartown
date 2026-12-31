@@ -124,8 +124,10 @@ function formatRule(redirect) {
     return null
   }
 
-  // Stored redirects may still point at the old release note address: go straight there (#613)
-  return `${fromPath}  ${toPath.replace(/^\/releases(?=\/|$)/, '/platform/releases')}  ${statusCode}`
+  // Stored redirects may still use the old release note address. The /releases/* rule sits above
+  // them, so both ends move: a visitor on the old address reaches /platform/releases first (#613)
+  const moved = (path) => path.replace(/^\/releases(?=\/|$)/, '/platform/releases')
+  return `${moved(fromPath)}  ${moved(toPath)}  ${statusCode}`
 }
 
 /**
