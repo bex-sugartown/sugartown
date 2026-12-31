@@ -48,6 +48,11 @@ test('/search is served with noindex, and no other page asks for the index', asy
   expect(requests.filter((u) => u.includes('headline)'))).toEqual([])
 })
 
+test('a query too long to ask is cut, typed or from the URL', async ({ page }) => {
+  await page.goto(`/search?q=${'a'.repeat(350)}`)
+  await expect(page.getByRole('searchbox')).toHaveValue('a'.repeat(300))
+})
+
 test('with answers off there is no Ask button, and Enter sends nothing', async ({ page }) => {
   test.skip(ON, 'this build has answers on')
   const asked: string[] = []

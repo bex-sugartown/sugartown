@@ -203,7 +203,7 @@ export function SearchView({ value, onChange = () => {}, results = null, failed 
 export default function SearchPage() {
   const location = useLocation()
   const [params, setParams] = useSearchParams()
-  const urlQuery = params.get('q') ?? ''
+  const urlQuery = (params.get('q') ?? '').slice(0, MAX_QUESTION_LENGTH)
   const typed = Boolean(location.state?.typed)
 
   // The box leads and the URL follows. Any other navigation, such as the header's search button,

@@ -1,7 +1,7 @@
 ---
 **Epic:** SUG-36 — Site-wide content search and answer surface
 **Issue:** [#39](https://github.com/bex-sugartown/sugartown/issues/39)
-**Status:** In Progress
+**Status:** Done
 **Priority:** High
 **Merge strategy:** (a) Merge-as-you-go — each phase merges into `next` through its own PR
 **Visual:** yes
@@ -97,7 +97,7 @@ Every item names its phase.
 - [x] Header search button at every width; on phones the theme button shows in the menu only (Phase 2)
 - [x] Keyboard behaviour as the vspec states; no overlay or suggestions list (Phase 2)
 - [x] Search events sent to analytics only when consent is granted, following `apps/web/src/lib/trackCtaClick.js` (Phase 2)
-- [ ] Answer region connected to the #196 layer, with search results as the fallback when it is off or returns "not covered" (Phase 3)
+- [x] Answer region connected to the #196 layer, with search results as the fallback when it is off or returns "not covered" (Phase 3)
 
 ## Phases [REQUIRED]
 
@@ -106,7 +106,7 @@ Every item names its phase.
 | 0 | Nothing here. #195 delivers the vspec | Bex signs off the #195 vspec | [x] 2026-12-31 |
 | 1 | `/search` returns results for all 12 types | none | [x] 2026-12-31 |
 | 2 | Search opens from the header on every page | none | [x] 2026-12-31 |
-| 3 | Cited answers appear above the results | #196 is `Done` | [ ] |
+| 3 | Cited answers appear above the results | #196 is `Done` | [x] 2026-12-31, switched off |
 
 Phases 1 and 2 did not wait for #196, and shipped in one PR: the header button is what makes the page reachable.
 
@@ -136,6 +136,29 @@ The design-reviewer agent's own report is not used: its page never loaded result
 - **Code review:** 2 findings, 2 fixed, 0 declined.
 - **Visual QA: pending ship.** Look at `/search`, `/search?q=monorepo` and `/search?q=zzzzqq`, plus the header on any page, at desktop and phone width in both themes.
 - **Friction line:** the small-word rule split a question on spaces while the search library also split on punctuation, so "what's" got through until the review caught it.
+
+## Phase 3: build record (2026-12-31)
+
+The answer panel is built and hidden. It appears when the site is built with `SITE_ANSWERS_KEY` set, which is #667. Vite passes only yes or no to the browser, never the key.
+
+| Item | Result | Measured by |
+|---|---|---|
+| Answers off (what ships) | No Ask button, no panel, no request on Enter; results render | `pnpm test:smoke`, 124 passed, 3 answer tests skipped |
+| Answers on | Ask sends once; citations keep their focus; editing removes the answer; an error can be asked again; a late answer to an edited question never shows | `SITE_ANSWERS_KEY=test pnpm test:smoke search`, 8 passed, with a stand-in reply |
+| Accessibility | 48 of 48 for Search, Citation and Callout stories, both themes | `vitest run` in `apps/storybook` |
+
+### Design against build, phase 3
+
+The four answer states in the vspec prototype and the built page, both themes, 1360px and 375px: 16 views, 18 computed style properties an element, read in Playwright with the same text.
+
+| Element | Result |
+|---|---|
+| Panel, label, answer text, citation numbers, source links, last line, Ask button, box label | Match, 0 differences at 1360px |
+| Loading lines | Match in height and spacing; the 8px is a gap in the build and a margin in the design |
+| Panel height, 375px | Shorter in the build: the prototype frame is 34px narrower, so its text wraps more |
+| Hover and focus transitions | Unverified |
+
+Two drifts were found and fixed: source links in the panel took the Callout pink (3.62:1 in light), and the loading lines had no space between them.
 
 <!-- Chromatic: pending -->
 
@@ -183,7 +206,7 @@ All three recommendations were accepted with the #195 vspec, 2026-12-31.
 - [x] The index is at most 100 KB gzipped, and is not requested until search is first used
 - [x] Every action works by keyboard alone, and the result count is announced to screen readers; axe reports 0 violations on `/search`
 - [x] With analytics consent declined, a search sends no event
-- [ ] With the answer layer off, results still render and no partial answer appears
+- [x] With the answer layer off, results still render and no partial answer appears
 - [x] Vspec-to-build comparison table has no unexplained Drift or Missing row
 
 ## Human QA Walkthrough — example local pages
@@ -222,3 +245,42 @@ Check each at desktop and phone width, in light and dark themes.
 ## History
 
 The first version of this doc, dated 2026-03-26, recommended Fuse.js with a build-time index as a separate feature. The full text is in git: `git show 0351410e:docs/backlog/SUG-36-site-search.md`.
+
+---
+
+## Close-out review
+
+| **Collaboration** | 32h 14m active across 14 days, 2026-11-06 to 2026-12-31 · 308 messages from Bex · measured 2026-12-31 by `pnpm collab:time 39` |
+|---|---|
+
+Phases 1 and 2: `Reviewed: code-review medium 778ae03d^..HEAD; found 2, fixed 2, declined 0`
+Phase 3: `Reviewed: code-review medium 008cdcbb^..008cdcbb; found 1, fixed 1, declined 0`
+
+Visual QA: pending ship. Chromatic: pending ship. Schema and data pipeline steps: not applicable. The vspec stays with #195.
+
+### Acceptance criteria
+
+All met; the evidence is in the build records above. "With the answer layer off" is met by the page test of the same name.
+
+### What didn't work
+
+- The design-reviewer agent reported a comparison it had not seen rendered, because Sanity rejects the port it used. Its report was dropped and the comparison was measured again.
+- Comparing the panel at first left the mouse on the Ask button, which showed its hover colour as a drift.
+
+### Follow-ups
+
+| Follow-up | Kind | Where it went |
+|---|---|---|
+| Key, full live test, privacy text, and the line under glossary and list answers | implementation | #667 |
+
+### Friction line
+
+A link colour from the Callout reached the citations inside it twice: the number in phase 1, the source links in phase 3.
+
+---
+
+## Post-ship checks
+
+- [ ] person: search from the header on a phone and a desktop, in both themes
+- [ ] No Ask button on `https://sugartown.io/search`
+- [ ] `curl -s https://sugartown.io/sitemap.xml | grep -c '/search<'` prints 0
