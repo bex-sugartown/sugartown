@@ -1,9 +1,9 @@
 # ST-194 + Sanity Context: Prototype Brief
 
-**Status:** Draft
+**Status:** Not run. Bex decided on 2026-12-31 to test Sanity Context only if the cheaper methods failed, and they passed (`docs/shipped/ST-194-prototype-grounded-cited-answers-private-corpus.md`). Reopen if #196 cannot meet its criteria
 **Date:** 2026-11-23
 **Owner:** Bex Head
-**Epic:** [ST-194](../backlog/ST-194-prototype-grounded-cited-answers-private-corpus.md) (issue #194)
+**Epic:** [ST-194](../shipped/ST-194-prototype-grounded-cited-answers-private-corpus.md) (issue #194)
 **Parent PRD:** [north-star-ontology-second-brain-prd.md](north-star-ontology-second-brain-prd.md), Open Decision 2
 **Project ID:** N/A — a prototype input to an existing epic, not a project
 **Source:** https://www.sanity.io/context and https://www.sanity.io/docs/context/introduction, read 2026-11-23. Every claim about Context below is from those pages and is **unverified by test** until the claims table in section 6 says otherwise.
@@ -176,7 +176,7 @@ This brief does not decide: a public answer surface (ST-195, ST-196), a model pr
 
 | Document | Relationship |
 |---|---|
-| [ST-194](../backlog/ST-194-prototype-grounded-cited-answers-private-corpus.md) | The epic this brief feeds |
+| [ST-194](../shipped/ST-194-prototype-grounded-cited-answers-private-corpus.md) | The epic this brief feeds |
 | [north-star-ontology-second-brain-prd.md](north-star-ontology-second-brain-prd.md) | Open Decision 2 |
 | [SUG-36 site search](../backlog/SUG-36-site-search.md) | Client-side index candidate, human-facing search |
 | [sanity-ai-content-pipeline-ai-prd.md](sanity-ai-content-pipeline-ai-prd.md) | Write-side AI options. Context is read-side and does not overlap |

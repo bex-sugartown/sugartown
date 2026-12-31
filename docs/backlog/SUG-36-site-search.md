@@ -1,8 +1,8 @@
 ---
 **Epic:** SUG-36 — Site-wide content search and answer surface
 **Issue:** [#39](https://github.com/bex-sugartown/sugartown/issues/39)
-**Status:** Backlog, waiting on #194 and #195
-**Priority:** Low
+**Status:** Todo, waiting on #195
+**Priority:** High
 **Merge strategy:** (a) Merge-as-you-go — each phase merges into `next` through its own PR
 **Visual:** yes
 **Vspec:** `docs/drafts/ST-195/ST-195-answer-surface-phase-0-vspec.vspec.html` (owned by #195)
@@ -87,7 +87,7 @@ Every item names its phase.
 
 - [ ] Search index query over all 12 types, mapping `title`, `name` and `term` to one display field, and reading `projects[]->name` (not `project`, which no document uses) (Phase 1)
 - [ ] Index leaves out drafts, documents set to `noIndex`, and taxonomy or series pages the site already marks `noindex` as thin, using the same rule as the sitemap (Phase 1)
-- [ ] Search engine chosen by #194, loaded on first use and never in the entry bundle (Phase 1)
+- [ ] Search engine MiniSearch over names and summaries, as #194 found (23 of 25 test searches, 34 KB), loaded on first use and never in the entry bundle (Phase 1)
 - [ ] `/search` page: results from `?q=`, grouped by type, with loading, no-query, no-results and error states (Phase 1)
 - [ ] Route registration: `<Route path="/search">` before `/:slug` in `App.jsx`, a path constant in `routes.js`, and `search` added to `RESERVED_ROOT_SEGMENTS` (Phase 1)
 - [ ] `/search` is `noindex` and stays out of `sitemap.xml` (Phase 1)
@@ -126,7 +126,7 @@ Answer these in the #195 vspec review, before Phase 1.
 
 | Item | Kind |
 |---|---|
-| #194 retrieval prototype | **Blocks Phase 1** |
+| #194 retrieval prototype | Met 2026-12-31: in-browser index of names and summaries |
 | #195 surface vspec | **Blocks Phase 1** |
 | #196 answer layer | **Blocks Phase 3 only** |
 | Glossary (SUG-35) | Met: 96 terms published |
