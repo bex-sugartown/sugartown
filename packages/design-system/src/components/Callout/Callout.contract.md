@@ -2,7 +2,7 @@
 
 Contract format: `docs/briefs/design-system/ds-backbone-prd.md` §4. Props and Call sites are generated: run `pnpm validate:contracts -- --write Callout`, never edit them by hand.
 
-Last verified: 2026-12-25
+Last verified: 2026-12-31
 
 ## Meaning
 
@@ -33,7 +33,7 @@ Callout is the boxed note that pulls one point out of the text around it, with a
 | `danger` | Maroon top rule | Loss or harm |
 | `banner` | A flat strip, with the label beside the text and above it on narrow screens | A message about the page or site |
 
-The first four have a label column. `title` is the label. Without one the label is the variant's name. With one, only the colour shows the variant, so word the title to say what kind of point it is. `number` adds a folio above the label. `banner` has no default label, and draws `title` only when it is set.
+The first four have a label column, which becomes a strip above the text at 640px and below. `title` is the label. Without one the label is the variant's name. With one, only the colour shows the variant, so word the title to say what kind of point it is. `number` adds a folio above the label. `banner` has no default label, and draws `title` only when it is set.
 
 The body goes in `children`.
 
