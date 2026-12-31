@@ -40,3 +40,20 @@ test('a diagram rendered twice in the same millisecond is not blank', async ({ p
 
   expect(nodes).toBeGreaterThan(0)
 })
+
+/**
+ * #671: the reduced-motion rule in globals.css once gave every element a 0.01ms transition, so Mermaid
+ * measured its boxes before they resized: a blank diagram 16,000 units wide.
+ */
+test('a diagram is the same size with reduced motion on', async ({ browser }) => {
+  const viewBoxes = await Promise.all((['reduce', 'no-preference'] as const).map(async (reducedMotion) => {
+    const page = await browser.newPage({ reducedMotion })
+    await page.goto('/platform/monorepo')
+    const svg = page.locator('section [role="img"] svg')
+    await svg.waitFor()
+    const viewBox = await svg.getAttribute('viewBox')
+    await page.close()
+    return viewBox
+  }))
+  expect(viewBoxes[0]).toBe(viewBoxes[1])
+})
