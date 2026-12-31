@@ -85,18 +85,18 @@ After this epic a reader can open search from any page, type a word, and reach a
 
 Every item names its phase.
 
-- [ ] Search index query over all 12 types, mapping `title`, `name` and `term` to one display field, and reading `projects[]->name` (not `project`, which no document uses) (Phase 1)
-- [ ] Index leaves out drafts, documents set to `noIndex`, and taxonomy or series pages the site already marks `noindex` as thin, using the same rule as the sitemap (Phase 1)
-- [ ] Search engine MiniSearch over names and summaries, as #194 found (23 of 25 test searches, 34 KB), loaded on first use and never in the entry bundle (Phase 1)
-- [ ] `/search` page: results from `?q=`, grouped by type, with loading, no-query, no-results and error states (Phase 1)
-- [ ] Route registration: `<Route path="/search">` before `/:slug` in `App.jsx`, a path constant in `routes.js`, and `search` added to `RESERVED_ROOT_SEGMENTS` (Phase 1)
-- [ ] `/search` is `noindex` and stays out of `sitemap.xml` (Phase 1)
-- [ ] Smoke test: a known term finds its document; a nonsense term shows the no-results state (Phase 1)
-- [ ] DS `List` takes an optional `summary` on each item, and its contract says so (Phase 1)
-- [ ] A citation number inside a Callout keeps its own colour, 6.12:1 in light instead of 3.62:1 (Phase 1)
-- [ ] Header search button at every width; on phones the theme button shows in the menu only (Phase 2)
-- [ ] Keyboard behaviour as the vspec states; no overlay or suggestions list (Phase 2)
-- [ ] Search events sent to analytics only when consent is granted, following `apps/web/src/lib/trackCtaClick.js` (Phase 2)
+- [x] Search index query over all 12 types, mapping `title`, `name` and `term` to one display field, and reading `projects[]->name` (not `project`, which no document uses) (Phase 1)
+- [x] Index leaves out drafts, documents set to `noIndex`, and taxonomy or series pages the site already marks `noindex` as thin, using the same rule as the sitemap (Phase 1)
+- [x] Search engine MiniSearch over names and summaries, as #194 found (23 of 25 test searches, 34 KB), loaded on first use and never in the entry bundle (Phase 1)
+- [x] `/search` page: results from `?q=`, grouped by type, with loading, no-query, no-results and error states (Phase 1)
+- [x] Route registration: `<Route path="/search">` before `/:slug` in `App.jsx`, a path constant in `routes.js`, and `search` added to `RESERVED_ROOT_SEGMENTS` (Phase 1)
+- [x] `/search` is `noindex` and stays out of `sitemap.xml` (Phase 1)
+- [x] Smoke test: a known term finds its document; a nonsense term shows the no-results state (Phase 1)
+- [x] DS `List` takes an optional `summary` on each item, and its contract says so (Phase 1)
+- [x] A citation number inside a Callout keeps its own colour, 6.12:1 in light instead of 3.62:1 (Phase 1)
+- [x] Header search button at every width; on phones the theme button shows in the menu only (Phase 2)
+- [x] Keyboard behaviour as the vspec states; no overlay or suggestions list (Phase 2)
+- [x] Search events sent to analytics only when consent is granted, following `apps/web/src/lib/trackCtaClick.js` (Phase 2)
 - [ ] Answer region connected to the #196 layer, with search results as the fallback when it is off or returns "not covered" (Phase 3)
 
 ## Phases [REQUIRED]
@@ -104,11 +104,27 @@ Every item names its phase.
 | Phase | What ships at the end of it | Gate | Done |
 |---|---|---|---|
 | 0 | Nothing here. #195 delivers the vspec | Bex signs off the #195 vspec | [x] 2026-12-31 |
-| 1 | `/search` returns results for all 12 types | none | [ ] |
-| 2 | Search opens from the header on every page | none | [ ] |
+| 1 | `/search` returns results for all 12 types | none | [x] 2026-12-31 |
+| 2 | Search opens from the header on every page | none | [x] 2026-12-31 |
 | 3 | Cited answers appear above the results | #196 is `Done` | [ ] |
 
-Phases 1 and 2 do not wait for #196.
+Phases 1 and 2 did not wait for #196, and shipped in one PR: the header button is what makes the page reachable.
+
+## Phases 1 and 2: build record (2026-12-31)
+
+| Item | Result | Measured by |
+|---|---|---|
+| Search quality | 23 of 25 test searches in the top 5, as in #194 | the #194 search set, run on `siteSearch.js` |
+| Index | 366 documents, about 41.5 KB gzipped, 297 pages listed, each found by its own name | script over published content |
+| Result addresses | every one is in the sitemap | same script, against `build-sitemap.js` output |
+| Entry bundle | 191,260 of 216,272 bytes | `pnpm check:bundle` |
+
+- **Sitemap fix included.** Two articles whose canonical URL is on sugartown.io were missing from the sitemap. Search and the sitemap now share one rule, `isIndexable` in `indexability.js`, and both articles are listed.
+- **Code review:** 2 findings, 2 fixed, 0 declined.
+- **Visual QA: pending ship.** Look at `/search`, `/search?q=monorepo` and `/search?q=zzzzqq`, plus the header on any page, at desktop and phone width in both themes.
+- **Friction line:** the small-word rule split a question on spaces while the search library also split on punctuation, so "what's" got through until the review caught it.
+
+<!-- Chromatic: pending -->
 
 ## User Story Decomposition
 
