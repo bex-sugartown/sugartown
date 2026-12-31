@@ -12,76 +12,111 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+---
+
+## [0.46.0] — 2026-12-31
+
+Aggregates the [Unreleased] changes since v0.45.0 (2026-12-26): release notes move under Platform, archive cards and filters get thumbnails and a Show all button, the knowledge graph and diagrams work better on phones and with a keyboard, page visits are counted, and shipping asks for one approval.
+
 ### apps/web
 
-- #38: the Monorepo page's counts are read from the workspaces, its rows and Design System's carry a measured date, and the Storybook story count shows. (checked in the browser: 5 packages, 4 apps, 4 shared, 505 stories)
+#### Added
 - #40: Library and Case studies cards show the piece's hero image as a thumbnail, with the editor's crop and focal point; Articles follow once the Studio switch is on. (checked in the browser; Nodes stays off)
+- #396: `/series` lists every series, series pages show Library / Series, and a piece in a series names it above the title with a link. (all 4 series with parts listed; checked in the browser at 1280px and 375px)
+- #612: the knowledge graph has a Find in graph list, so a keyboard or screen reader can select and open any project, category or item; the Button component accepts aria-pressed. (click-path smoke 13/13; flow captures the selected state)
+- #244: buttons, card links and links in text can point at a series, tag, category, person, tool or project page and follow it if its address changes. (all 251 published pages of the 11 linkable types resolve to their canonical address; query output for 168 pages and lists identical before and after)
+- #188: from the next release, each issue number in a release note on the site links to its GitHub issue. (same link format as the Changelog link on the live v0.45.0 note)
+
+#### Changed
 - #613: release notes are under Platform at /platform/releases, with its menu and header, and every old /releases address redirects. (checked in the browser on the list and v0.45.0)
-- #630: diagram code (about 775 KB gzipped) loads only when a diagram is near the screen, tool logos load at the size drawn, three inline image renderers are one, and glossary popover styles moved out of the page stylesheet. (checked in the browser on the showcase page, a node and /tools/sfmc)
 - #609: archive filters show the first 8 options of each group with a Show all button, Category sits above Status and Tool, and a pressed outline button is readable in light. (the /library column was 4610px tall in the spec, 1899px measured after)
+- #630: diagram code (about 775 KB gzipped) loads only when a diagram is near the screen, tool logos load at the size drawn, three inline image renderers are one, and glossary popover styles moved out of the page stylesheet. (checked in the browser on the showcase page, a node and /tools/sfmc)
+- #397: `/people` opens the one published profile and becomes a list when a second person is published; People, Categories, Projects and Tools use the same ruled list as `/series`; a profile shows titles and skills in the facts box, site links as small tags, and case studies first. (112 smoke tests pass, two of them for `/people` with one and two people)
+- #67: each project on `/projects` shows its ID, such as PROJ-005, in place of the item count. (all 7 checked in the browser, desktop and phone, light and dark)
+- #157: the governance page shows the next five issues, with status and last update, and a button to all open issues on GitHub, in place of an 83-row scrolling box. (`test:smoke` 114 passed, incl. new `roadmap-preview`)
+- #360: the four diagrams on `/platform/` pages are read from source files in `docs/diagrams/`, and two outdated workflow diagrams moved to the archive. (labels and layout size of all four identical to the live site)
+- #315: code sweep of the page files: about 500 fewer lines, one shared block for page endnotes, one place for library and GitHub links, and unused pages, queries and styles removed, with every page looking the same. (37 pages of the site compared before and after)
+- #578: the design system page lists the component registry's seven sections, each with a count and a link to it, and the registry's rows match the code again. (every file and Storybook title in a live row exists; `test:smoke` 114 passed)
+- #580: the registry page has a new introduction, and the site no longer counts "web adapters", a layer that no longer exists. (`git grep` finds the phrase in sample and story text only)
+- #232: six unused classes are gone from the platform pages' shared stylesheet; nothing looks different. (no reference to any of them in the six pages that import it; `test:smoke` 114 passed)
+
+#### Fixed
+- #38: the Monorepo page's counts are read from the workspaces, its rows and Design System's carry a measured date, and the Storybook story count shows. (checked in the browser: 5 packages, 4 apps, 4 shared, 505 stories)
 - #625: the Content Models page lists every type a glossary term's related content can link to, seven in place of one. (targets now read from ontology.json; only that field's list changed, others reordered)
 - #623: the monorepo diagram can be read on a phone, and the other platform diagrams are drawn wider there; desktop is unchanged. (375px: labels 5px before, 13px after, measured on the spec render)
-- #635: Chromatic now records each ship build under the real commit, so accepted changes should stop coming back. (first confirmed by the next ship's build log)
 - #590: person, project, tool and series pages use the shared SEO rules, glossary terms starting with a digit are listed, a case study with two lead cards no longer pushes its sidebar down, and the old graph view inside archives now opens the knowledge graph. (page tests 114 passed; build ok)
-- #592: the content check now reports a card image or share image with no alt text, and the draft template has a Caption column. (two new liveness probes pass; the live images it flagged now have alt text)
-- #612: the knowledge graph has a Find in graph list, so a keyboard or screen reader can select and open any project, category or item; the Button component accepts aria-pressed. (click-path smoke 13/13; flow captures the selected state)
-- #597: the POC site builds from main again, and poc.sugartown.io shows the current theme. (Vercel setting; live `data-theme` read "light-pink-moon light-shop")
-- #616: the ship's review trailer template now gives a commit the coverage check accepts. (followability walkthrough in the commit)
 - #603: the schema diagram on /platform/cms draws the glossary related-content links it was missing. (6 links added, 3 body-text ones removed; relationships now read from ontology.json)
 - #615: on a phone, left-to-right diagrams are drawn top to bottom, so the governance diagrams can be read. (375px: drawn scale 0.12 and 0.15 before, 1.00 and 0.55 after)
 - #611: the knowledge graph opens with the legend clear of the dots, no hub label cut or covered, tag names on hover, and fullscreen keeps focus and scroll. (browser checks at 1280px and 375px; tag label #94a3b8 on #141830 in both themes; click-path smoke 12/12)
 - #610: the top menu, desktop and phone, marks the section you are in on every page under it, such as Library on the knowledge graph. (checked at 1280px and 375px; 141 unit tests)
 - #594: links to other terms inside a glossary definition work again. (both live cases checked in the browser: link and popover)
-- #617: a whole-queue `/st-p0` run asks everything it can before it starts. (mock run walked through; not yet run live)
-- #67: each project on `/projects` shows its ID, such as PROJ-005, in place of the item count. (all 7 checked in the browser, desktop and phone, light and dark)
-- #315: code sweep of the page files: about 500 fewer lines, one shared block for page endnotes, one place for library and GitHub links, and unused pages, queries and styles removed, with every page looking the same. (37 pages of the site compared before and after)
-- #397: `/people` opens the one published profile and becomes a list when a second person is published; People, Categories, Projects and Tools use the same ruled list as `/series`; a profile shows titles and skills in the facts box, site links as small tags, and case studies first. (112 smoke tests pass, two of them for `/people` with one and two people)
-- #396: `/series` lists every series, series pages show Library / Series, and a piece in a series names it above the title with a link. (all 4 series with parts listed; checked in the browser at 1280px and 375px)
-- #244: buttons, card links and links in text can point at a series, tag, category, person, tool or project page and follow it if its address changes. (all 251 published pages of the 11 linkable types resolve to their canonical address; query output for 168 pages and lists identical before and after)
 - #335: the sitemap lists all 96 glossary terms, archive filter counts match the items shown, links to nodes skip an old redirect, and the contact form loads reCAPTCHA only when someone uses it; one registry of page types replaces nine lists. (query, SEO and JSON-LD output compared for all 213 detail pages; `pnpm test:smoke` 110 passed)
 - #331: a diagram drawn twice in the same instant no longer comes out blank. (new smoke spec `mermaid-render-id`: fails on the live site before the fix, passes after)
-- #360: the four diagrams on `/platform/` pages are read from source files in `docs/diagrams/`, and two outdated workflow diagrams moved to the archive. (labels and layout size of all four identical to the live site)
-- #157: the governance page shows the next five issues, with status and last update, and a button to all open issues on GitHub, in place of an 83-row scrolling box. (`test:smoke` 114 passed, incl. new `roadmap-preview`)
 - #576: the design system page's architecture diagram shows today's six layers, contracts included, under a title that says so. (every box, arrow and label checked against the repo: `docs/diagrams/redpen-platform-design-system-layers.md`)
-- #578: the design system page lists the component registry's seven sections, each with a count and a link to it, and the registry's rows match the code again. (every file and Storybook title in a live row exists; `test:smoke` 114 passed)
-- #580: the registry page has a new introduction, and the site no longer counts "web adapters", a layer that no longer exists. (`git grep` finds the phrase in sample and story text only)
 - #574: the token, monorepo and epic lifecycle diagrams on `/platform/` pages match the repo again, each with a claim table, and the monorepo page counts 4 apps and 5 packages. (every box, arrow and label checked: `docs/diagrams/redpen-platform-*.md`)
-- #326: the daily Lighthouse run keeps every failing check per page, and drafts an issue when one starts failing or keeps failing; `/st-morning` offers the drafts, and nothing is filed without a yes. (tried on two real reports: 19 checks failing, 18 drafts, 1 left out because #214 covers it)
-- #232: six unused classes are gone from the platform pages' shared stylesheet; nothing looks different. (no reference to any of them in the six pages that import it; `test:smoke` 114 passed)
+- #597: the POC site builds from main again, and poc.sugartown.io shows the current theme. (Vercel setting; live `data-theme` read "light-pink-moon light-shop")
 
 ### apps/studio
 
+#### Added
+- #302: Studio and `validate:content` now flag an AI image whose stamped copies no longer match its picture, tool or version. (62 live images checked by checksum: 1 out of date, `composable-platform-framework`)
+
+#### Changed
+- #243: a series in Studio lists its parts read-only, with part number, type and draft state; the link is set on each part only, and the hand-filled list is gone. (series query output for all 5 series identical before and after)
+- #77: a person's bio in Studio no longer offers citation and glossary marks, which had nowhere to point. Related fields, glossary sources and pages in the graph stay as they are, with the reasons recorded. (`docs/shipped/SUG-235-content-model-consistency.md`)
+
+#### Fixed
 - #601: a glossary term's definition no longer offers the citation mark, which had nowhere to point; glossary links stay. (no published term used it: 0 of 96 on 2026-12-29)
+
+### packages/design-system (1.1.0)
+
+#### Added
+- #609: FilterBar shows the first 8 options of each group with a Show all button; Button accepts `aria-expanded`, `aria-controls` and `aria-label`.
+- #612: Button accepts `aria-pressed`.
+
+#### Fixed
+- #609: a pressed tertiary button is readable in the light theme. (muted text under the pressed shade was 3.63:1)
+
+### Sanity production data
+
+- #301: 57 unused stamped image copies (11.8 MB) are deleted from Sanity. (146 file assets before, 89 after, 0 unused; all 89 still load)
 
 ### Other
 
-- #633: the daily visit count can read a day with more than 5,000 addresses, and its alert quotes the real error. (7 tests; the live count is confirmed by the first stats run after the ship)
-- #607: every new issue is marked Content or System, and `/st-p0` builds one queue at a time. (the edited commands were run against the live board)
+#### Added
 - #278: page visits are counted once a day without cookies, and an issue opens by itself when visits drop sharply or the count stops. (the stored Netlify token read real totals from GitHub on 2026-12-29; 6 tests, 2 liveness probes)
-- #584: a commit is blocked when a page or component stylesheet holds a class nothing uses; the last two are removed, with nothing looking different. (`validate:dead-refs` checks 42 stylesheets; the 3 that build class names at run time are listed and skipped)
-- #291: a change to any writing or shipping prompt, or to the AI image rules, now gets a step-by-step walkthrough before it is committed. (the image steps were walked with a mock article: 3 gaps found)
-- #243: a series in Studio lists its parts read-only, with part number, type and draft state; the link is set on each part only, and the hand-filled list is gone. (series query output for all 5 series identical before and after)
+- #326: the daily Lighthouse run keeps every failing check per page, and drafts an issue when one starts failing or keeps failing; `/st-morning` offers the drafts, and nothing is filed without a yes. (tried on two real reports: 19 checks failing, 18 drafts, 1 left out because #214 covers it)
+- #592: the content check now reports a card image or share image with no alt text, and the draft template has a Caption column. (two new liveness probes pass; the live images it flagged now have alt text)
 - #197: the content ontology (every type, every link between types, and whether the site follows it) is now a generated file, and CI fails when it is out of date. (53 types and 90 links; built in under a second)
 - #199: a session can look up a content type, a link between types or a glossary term by name, and gets "not found" for anything that does not exist. (`sugartown_get_ontology`; 9 tests)
-- #535: changing the AI label's look or wording runs the check against the mark stamped into images again, at commit and in CI. (`test_stamp.py` fails when the hook pattern misses a file it reads: tried with two broken patterns)
+- #387: `pnpm vqa:flow` walks a listed click path, captures each screen, and writes a review sheet with room for a session's comments and Bex's. (first run: Library to knowledge graph, 13 captures)
+- #132: the monthly evidence digest shows Claude Code tokens for the month so far and the month before, and the word count of `CLAUDE.md`. (December total matches a separate count of the same transcripts; an empty folder reads "unavailable")
+- #59: one page says which sites Sugartown runs, where each is hosted, which CMS owns which content and why there are two. (`docs/architecture/platform-topology.md`)
+- #584: a commit is blocked when a page or component stylesheet holds a class nothing uses; the last two are removed, with nothing looking different. (`validate:dead-refs` checks 42 stylesheets; the 3 that build class names at run time are listed and skipped)
+
+#### Changed
 - #550: `/st-ship --release` cuts the version inside the ship, so the tag, milestone and GitHub Release finish in the same run. (v0.45.0 had been left on one machine)
 - #551: a ship asks for approval once, after its checks have run, in one popup for Chromatic, Visual QA, release text and merge. (the 2026-12-26 ship and release took 6 popups)
 - #553: `/st-morning` does safe tidying itself, reports it, and opens at most one popup. (11 popups over the three mornings before)
 - #554: `/st-p0` applies a plain re-order without asking, then offers to start the first item or the whole queue.
-- #552: a pull request's checks no longer fail over things it did not change: an out-of-date orphan entry is a warning, and the daily stats PR skips the schema check. (4 of 8 red CI runs from 2026-12-22 to 2026-12-27 had these two causes)
-- #555: the `PR names an issue` check is retired; the PR template still asks for `Refs #N`. (failed twice, both times wrongly)
-- #556: Dependabot can update Storybook together with its add-ons again; our own package shared its name, so it was skipped. (Dependabot log: 1 of 74 direct dependencies never checked)
-- #77: a person's bio in Studio no longer offers citation and glossary marks, which had nowhere to point. Related fields, glossary sources and pages in the graph stay as they are, with the reasons recorded. (`docs/shipped/SUG-235-content-model-consistency.md`)
+- #607: every new issue is marked Content or System, and `/st-p0` builds one queue at a time. (the edited commands were run against the live board)
+- #617: a whole-queue `/st-p0` run asks everything it can before it starts. (mock run walked through; not yet run live)
+- #291: a change to any writing or shipping prompt, or to the AI image rules, now gets a step-by-step walkthrough before it is committed. (the image steps were walked with a mock article: 3 gaps found)
 - #299: the start review now asks for the stored shape of every document and object type an epic touches, read from real documents. (docs-only; the example query was run against articles)
-- #300: the three Sanity Functions no longer carry an npm lockfile, which would have made their next deploy fail. (`npm ci` fails and `npm i` works for all three in a copy; stamping code on that install makes copies identical to the live ones)
-- #301: 57 unused stamped image copies (11.8 MB) are deleted from Sanity. (146 file assets before, 89 after, 0 unused; all 89 still load)
-- #302: Studio and `validate:content` now flag an AI image whose stamped copies no longer match its picture, tool or version. (62 live images checked by checksum: 1 out of date, `composable-platform-framework`)
 - #359: a release with a breaking change is drafted as a major version, with what broke and how to move, and Bex confirms the number; the design system has its own version. The 2026-02-01 tag is now `baseline-2026-02-01`. (the check found all six planted breaks in a test commit)
 - #233: the rule for heading and label styles gives the import path used inside the design system, and says which heading size token the check allows. (docs-only)
-- #59: one page says which sites Sugartown runs, where each is hosted, which CMS owns which content and why there are two. (`docs/architecture/platform-topology.md`)
-- #132: the monthly evidence digest shows Claude Code tokens for the month so far and the month before, and the word count of `CLAUDE.md`. (December total matches a separate count of the same transcripts; an empty folder reads "unavailable")
-- #387: `pnpm vqa:flow` walks a listed click path, captures each screen, and writes a review sheet with room for a session's comments and Bex's. (first run: Library to knowledge graph, 13 captures)
-- #188: from the next release, each issue number in a release note on the site links to its GitHub issue. (same link format as the Changelog link on the live v0.45.0 note)
+
+#### Fixed
+- #633: the daily visit count can read a day with more than 5,000 addresses, and its alert quotes the real error. (7 tests; the live count is confirmed by the first stats run after the ship)
+- #635: Chromatic now records each ship build under the real commit, so accepted changes should stop coming back. (first confirmed by the next ship's build log)
+- #552: a pull request's checks no longer fail over things it did not change: an out-of-date orphan entry is a warning, and the daily stats PR skips the schema check. (4 of 8 red CI runs from 2026-12-22 to 2026-12-27 had these two causes)
+- #556: Dependabot can update Storybook together with its add-ons again; our own package shared its name, so it was skipped. (Dependabot log: 1 of 74 direct dependencies never checked)
+- #300: the three Sanity Functions no longer carry an npm lockfile, which would have made their next deploy fail. (`npm ci` fails and `npm i` works for all three in a copy; stamping code on that install makes copies identical to the live ones)
+- #535: changing the AI label's look or wording runs the check against the mark stamped into images again, at commit and in CI. (`test_stamp.py` fails when the hook pattern misses a file it reads: tried with two broken patterns)
+- #616: the ship's review trailer template now gives a commit the coverage check accepts. (followability walkthrough in the commit)
+
+#### Removed
+- #555: the `PR names an issue` check is retired; the PR template still asks for `Refs #N`. (failed twice, both times wrongly)
 
 ---
 

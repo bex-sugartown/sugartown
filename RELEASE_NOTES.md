@@ -1,73 +1,68 @@
-# Release Notes — v0.45.0
+# Release Notes — v0.46.0
 
-**Date:** 2026-12-26
-**Scope:** Sugartown monorepo (apps/web, apps/studio, packages/design-system, apps/storybook, repo tooling and rules)
+**Date:** 2026-12-31
+**Scope:** Sugartown monorepo (apps/web, apps/studio, packages/design-system 1.1.0, repo tooling and rules)
 
 ---
 
 ## What this release is
 
-Every card on the site is now drawn by one pattern and every number tile by one component, and 39 design-system components have a written contract that says what each is for. Phones, keyboard users and the dark theme get a batch of fixes, and issues now collect on a `next` branch so many of them ship in one deploy.
+Release notes now live under Platform, archive cards show the hero image and long filter groups collapse, and the knowledge graph and diagrams work better on phones and with a keyboard. Page visits are counted once a day, and a ship asks for one approval.
 
 ---
 
 ## What changed
 
-### One card, one number tile (#472, #443, #476, #474, #511)
+### Release notes under Platform (#613)
 
-Card is now a frame with slots, and ContentCard draws every card on the site. Card went from 31 props to 12, and its `elevated` setting, which drew no thumbnail, is gone. On cards built in the editor, the Tools and Tags chips sit straight after the text, with one line above the citations instead of two. StatTile replaces StatCard, the old Tile and Metric, and has hover, pressed and focus states wherever a tile is a link. Button declares every prop its callers use, and its `onClick` runs on a link as well as on a button. Settings that no page used are gone from 18 components, and the group filters on `/platform/cms` are the same chips as the site's other filters. These are breaking changes for anyone calling the removed props.
+Release notes are at `/platform/releases`, inside the Platform menu and header. Every old `/releases` address redirects, including redirects already stored in Sanity.
 
-### The details panel is called Ledger (#477)
+### Archive cards and filters (#40, #609)
 
-The metadata panel on every detail page is now Ledger, built from the design system's DescriptionList. Its values line up in every row, the last row's label band runs to the edge, and the right border is no longer doubled.
+Library and Case studies cards show the piece's hero image as a thumbnail, with the editor's crop and focal point. Articles follow once the switch is on in Studio. Each filter group shows its first 8 options with a Show all button, and Category sits above Status and Tool.
 
-### Browsing the glossary, tags and graph (#73, #482, #383)
+### Diagrams and page speed (#623, #615, #630, #331, #360)
 
-The glossary's letter filter has its own label, and its A to Z letters are real headings with a clearer line beside each. Tag pages and the library show each item's type. A tag that shares a glossary term's name says how many items it leads to. On the knowledge graph, List view and Grid view open the archive in that layout even when nothing is selected.
+The platform diagrams can be read on a phone. Diagram code, about 775 KB gzipped, loads only when a diagram is near the screen. A diagram drawn twice in the same instant no longer comes out blank, and the four `/platform/` diagrams are read from source files.
 
-### Phones, keyboard and dark theme (#499, #525, #486, #507, #508, #509, #392, #500, #510, #514)
+### Knowledge graph and navigation (#611, #612, #610, #594)
 
-On phones, archive cards fit the screen instead of being cut off at the right. In the dark theme, the phone menu and filter panels have a solid background, so the page no longer shows through, and the line above the first accordion question shows. Links inside closed menus and closed accordion panels no longer take keyboard focus. The contact form marks its three required fields before anyone presses Send. The platform side menu is one named region, and its links no longer reload the site. Close buttons match the site's other icon buttons, pressing a large card shades all of it, and 27 small component faults are fixed. The Divider line comes in grey as well as pink.
+The graph opens with its legend clear of the dots and no hub label cut. A new Find in graph list lets a keyboard or screen reader select and open any item. The top menu marks the section you are in, and links inside glossary definitions work again.
 
-### Contracts and Storybook (#432, #434, #438, #445, #450, #471, #506, #515, #395, #440, #483, #484, #485, #371, #530, #545, #501)
+### People, series and projects (#397, #396, #67, #244, #590)
 
-For 39 components, Storybook says what each is for and not for, read from a contract that a check compares with the code. Every component opens on one example, and its Controls hold only choices that change what you see. Page templates match the live pages, and stories are named for what they show. Nine components no page uses are kept, each with its reason. The Drawer page opens at the top with a working `open` switch, tall stories keep one background colour, and the Story coverage figure reads 100% again.
+`/series` lists every series. `/people` opens the one published profile and becomes a list when there are two. Projects show their ID. Buttons and links can point at a taxonomy or series page and follow it if its address changes.
 
-### Checks that fail earlier (#503, #473, #436, #155, #468, #457, #527, #496, #382)
+### Platform pages (#157, #576, #578, #580, #574, #603, #625, #38)
 
-A type error anywhere in the site's code now fails the commit and CI; the 378 that existed are fixed. A wrong prop on a design-system component fails too. `pnpm ds:usage` lists every place a component is used. A full visual-test build cannot grow past 110 snapshots. Pull request checks run as two jobs side by side: 663 seconds before, 350 after. The AI label stamped into images is the same width on Linux and macOS.
+Governance shows the next five issues and a link to all of them. The design system and monorepo pages match the repo again, with counts read from the workspaces and a measured date.
 
-### Studio colours (#452)
+### Studio and content checks (#601, #77, #243, #302, #592)
 
-The Brand Color picker on a category or project offers the eight Sugartown colours as swatches, where the list was empty.
+Glossary definitions and person bios no longer offer marks that had nowhere to point. A series lists its parts read-only. Studio and the content check flag an AI image whose stamped copies are out of date, and a card or share image with no alt text.
 
-### Shipping and working rules (#455, #456, #461, #463, #453, #435, #433, #437, #148, #493, #494, #495, #497, #254, #479, #537)
+### Measuring the site (#278, #633, #326)
 
-Feature pull requests merge into `next`, and one pull request takes `next` to `main`, so any number of issues costs one Netlify deploy. Visual QA and Chromatic run once per ship. Changing a design-system component starts from a list of its uses and one written target. Dependabot pull requests have their own secrets, and `/st-p0` puts the next issues in order.
+Page visits are counted once a day without cookies, and an issue opens by itself when visits drop sharply. The daily Lighthouse run keeps every failing check and drafts an issue when one starts failing.
+
+### Shipping and tooling (#550, #551, #553, #554, #607, #617, #359, #197, #199, #387, #635)
+
+`/st-ship --release` cuts the version inside the ship, and the ship asks for approval once. The content ontology is a generated file that CI checks. A release with a breaking change is drafted as a major version.
 
 ---
 
 ## Not in this release
 
-- The old address `/tags/monorepo` still opens the tag page: its redirect to the glossary term is not live (#73).
-- Dependabot pull requests reaching green without a person is configured but not yet shown on a real one (#453).
-- `pnpm validate:contracts` reports problems but does not fail a commit until 2027-01-20 (#432).
-- Taxonomy pages that no content references stay on an allowlist: #384.
-- List rows that are link-only, have no tag or carry a badge: #269.
-- The pre-commit AI-provenance check watches a folder that no longer exists: #535.
+- Articles cards show thumbnails only after the Studio switch is turned on and published (#40).
+- The redirect drafter needs its Function deployed before a renamed release note drafts the new address (#613).
+- On a phone, the Contents strip overlaps the header until the first scroll (#644).
+- The benchmark report on the platform pages (#38).
 
 ---
 
 ## Validator state at release
 
-Run on 2026-12-26 on `main` at 0b069155:
-
-- `pnpm validate:content`: 0 errors, 4 warnings (draft-only documents, unpublished).
-- `pnpm validate:tokens`, `validate:tokens:strict`, `validate:style-mirror`, `validate:snapshots` (88 of 110 snapshotted stories), `validate:story-titles` (93 story files), `validate:story-structure` (93 files, 0 allowlisted breaks), `validate:variant-css` (95 stylesheets, 16 allowlisted classes), `validate:registry-stories` (34 story files), `validate:contracts` (39 of 39) and `validate:ds-props` (293 render sites): pass.
-- `pnpm validate:schema-parity`: local and deployed schemas match.
-- `pnpm lint`: 0 errors, 19 warnings across studio, storybook-docs and contentful-poc.
-- `pnpm check:reviewed origin/main..HEAD` before the merge: 16 of 16 commits reviewed.
-- CI on `main` after the merge (run 51990477283): success.
+`pnpm validate:content`: 0 errors, 4 warnings (four unpublished drafts). `pnpm validate:tokens`: pass. `pnpm lint`: 0 errors. Unit tests: 148 pass.
 
 ---
 
@@ -75,68 +70,70 @@ Run on 2026-12-26 on `main` at 0b069155:
 
 | ID | Title | State |
 |---|---|---|
-| #73 | SUG-228: Taxonomy & Glossary Browsing UX Audit: chip colors, duplicate views, naming collisions | Closed |
-| #148 | Design system docs research and PRD | Closed |
-| #155 | Chromatic snapshot cap: fail the build when snapshots exceed the budget | Closed |
-| #254 | Document that the web dev server serves the built design-system package | Closed |
-| #371 | Nav Drawer: closed | Closed |
-| #382 | stamp-ai-image mark-box tests fail on the Linux CI runner (4 of 23) | Closed |
-| #383 | Graph view toggle: list link with no node selected lands in the stored layout, not list | Closed |
-| #392 | Check Accordion's top border in dark mode (ink on midnight) | Closed |
-| #395 | Storybook: add the hero to content detail stories and stories for release notes and categories | Closed |
-| #432 | PRD: DS backbone, a strict rulebook for use, implementation and documentation | Closed |
-| #433 | One source for Storybook story structure: fold storybook-section-rules.md into .claude/rules/storybook.md | Closed |
-| #434 | validate:story-structure: Default first, Snapshot, Guidelines, with a shrinking allowlist | Closed |
-| #435 | DS change protocol: name the whole target API once, make illegal states type errors, change all call sites in one PR | Closed |
-| #436 | pnpm ds:usage <Component>: list every render site and the props passed | Closed |
-| #437 | Brief template for directing a session on DS work | Closed |
-| #438 | Guidelines with use-for and not-for for every Components entry, not only Chip | Closed |
-| #440 | Stories and the docs template still name stories by usage context (PageHeader, storybook-docs-template.html) | Closed |
-| #443 | Card variant="elevated" draws no thumbnail though it is the canonical name for default | Closed |
-| #445 | Generate component-registry columns from contracts | Closed |
-| #450 | Clear the story-structure allowlist (17 entries) | Closed |
-| #452 | Studio colour swatches on category and project render empty | Closed |
-| #453 | Dependabot PRs get no Actions secrets, so required CI fails | Closed |
-| #455 | Ship model: feature PRs into next, one ship PR into main, one deploy | Closed |
-| #456 | Align ship-model consumers with next: epic template, VQA, epics rule, cloud hand-back, switch, morning | Closed |
-| #457 | CI check: a PR names the issue it serves (Refs #N) | Closed |
-| #461 | Ship model: fix five review findings before the first next → main ship | Closed |
-| #463 | Chromatic pause switch until the 2027-01-14 reset, and skip .github/ changes | Closed |
-| #468 | Commit Storybook's storybook.lock and skip Chromatic when only it changes | Closed |
-| #471 | Audit Card and related components, and write a contract-review checklist before #438 | Closed |
-| #472 | Card: slotted frame, with ContentCard as the one card pattern | Closed |
-| #473 | Type checks on DS props do not reach apps/web JSX callers | Closed |
-| #474 | Button forwards undeclared props through ...rest; declare what callers rely on | Closed |
-| #476 | Stat family: StatTile primitive with slots, StatTileSection pattern, split TrustReportSection | Closed |
-| #477 | MetadataCard: rename to Ledger and compose it from DescriptionList | Closed |
-| #479 | Ignore the AGENTS.md that next dev generates in the Contentful POC | Closed |
-| #482 | Storybook and DS cleanup: every entry is a base component or a real composite | Closed |
-| #483 | Move or fold six misplaced Storybook entries | Closed |
-| #484 | Decide whether SidebarNav and Sidebar stay two components | Closed |
-| #485 | Keep or remove nine design-system components with no production use | Closed |
-| #486 | Use IconButton for the fullscreen graph and Drawer close buttons | Closed |
-| #493 | Merge into next on green, and turn on Auto-fix, without asking | Closed |
-| #494 | Small related issues may share one PR into next | Closed |
-| #495 | One approval round per issue, small decisions before large reviews | Closed |
-| #496 | Split the main CI job in two and stop the second site build | Closed |
-| #497 | Skip local page tests when no web or design-system code changed | Closed |
-| #499 | Archive cards are cut off at the right edge on phones | Closed |
-| #500 | Pressed shade does not cover large cards | Closed |
-| #501 | Story coverage should count components shown in a parent story | Closed |
-| #503 | Type-check all of apps/web, not only design-system props | Closed |
-| #506 | Contracts for the seven Components entries no page uses | Closed |
-| #507 | Closed Drawer and Accordion panels still take keyboard focus | Closed |
-| #508 | Contact form does not say which fields are required | Closed |
-| #509 | Platform side menu: navigation regions with no name | Closed |
-| #510 | Small component faults found in the contract reviews | Closed |
-| #511 | Unused props and variants: remove or keep, and correct wrong comments | Closed |
-| #514 | Divider: add grey next to pink, solid and subtle | Closed |
-| #515 | Storybook Controls: one rule for which props get a control, and fix the pages that break it | Closed |
-| #525 | The open menu panel is see-through in dark mode | Closed |
-| #527 | Clear 16 unused-code findings before the check starts failing on 2027-01-04 | Closed |
-| #530 | Storybook Drawer: the open control does not match the panel (Docs page, and after Close) | Closed |
-| #537 | /st-p0: prioritize the board into an ordered Todo queue with a PR plan | Closed |
-| #545 | Storybook: tall stories turn grey below the first screen in the light theme | Closed |
+| #38 | SUG-019: KPI dashboards: one stat family for /platform, then the benchmark report | Open |
+| #40 | SUG-050: Card image from hero section: auto-derive card thumbnail | Closed |
+| #59 | SUG-182: docs/architecture: platform topology page documenting permanent parallel surfaces | Closed |
+| #67 | SUG-205: Show the Project ID (PROJ-XXX) on the /projects archive | Closed |
+| #77 | SUG-235: Content-model consistency: related fields, glossary sources, pages in the graph, person.bio | Closed |
+| #132 | Evidence digest cost line: monthly Claude Code tokens and CLAUDE.md word count | Closed |
+| #157 | Governance roadmap shows a preview and links to the GitHub board | Closed |
+| #188 | Add an issues field to the Sanity releaseNote type so the site can show issue numbers | Closed |
+| #197 | validate:ontology: generate and CI-diff the content ontology spec | Closed |
+| #199 | MCP tool sugartown_get_ontology: read-only ontology lookup | Closed |
+| #214 | Agentic Browsing: ard-schema check fails (no /.well-known/ard.json) | Open |
+| #232 | Delete unused .heading and .priorityBadge in PlatformHubPage.module.css (ST-227 follow-up) | Closed |
+| #233 | tokens.md type-bundle rule: add the DS import path, say heading-4 is exempt (ST-227 follow-up) | Closed |
+| #243 | Series document shows its parts read-only, set from the article side only | Closed |
+| #244 | Internal links can pick series and taxonomy pages | Closed |
+| #278 | Daily cookie-free visitor count: Netlify log count with drop alert | Closed |
+| #291 | Followability walkthrough scope omits docs/write-pipeline-prompt.md and docs/ai/ai-generated-images.md | Closed |
+| #299 | Start review: list the stored shape of every type the Scope touches | Closed |
+| #300 | stamp-ai-image Function: decide on its package-lock.json | Closed |
+| #301 | Delete the unused Menlo-marked AI image copies | Closed |
+| #302 | Studio: warn when AI image stamped copies are stale | Closed |
+| #315 | Two-weekly code sweep: /simplify and /security-review on one package in rotation | Closed |
+| #326 | perf:audits: track failing Lighthouse audits (incl. Agentic Browsing) from the daily run and draft issues | Closed |
+| #331 | Governance release process diagram rendered blank once in dark mode (not reproduced) | Closed |
+| #335 | Code sweep findings not fixed in the sweep: apps/web/src/lib and apps/web/src/components (#315 trials) | Closed |
+| #359 | /st-release MAJOR path: define breaking changes and plan v1.0.0 | Closed |
+| #360 | Workflow diagrams: refresh or retire the August SVGs; settle where inline Mermaid sources live | Closed |
+| #387 | vqa:flow: click through a funnel, capture each screen with scroll slices, write an agent and human review sheet | Closed |
+| #396 | Add a /series archive and fix the series page breadcrumb | Closed |
+| #397 | People: breadcrumb under Library and redirect /people to the profile while there is one person | Closed |
+| #535 | Pre-commit AI-provenance check watches a folder that no longer exists | Closed |
+| #550 | Cut the release inside the ship, and carry v0.45.0 into the next one | Closed |
+| #551 | One approval per ship | Closed |
+| #552 | Checks fail only for the pull request's own faults | Closed |
+| #553 | /st-morning does safe tidying itself and asks at most once | Closed |
+| #554 | /st-p0 re-orders without asking and offers to start the queue | Closed |
+| #555 | Retire the "PR names an issue" check | Closed |
+| #556 | Dependabot updates the Storybook add-ons but not Storybook | Closed |
+| #574 | Three platform page diagrams have no claim table, and two look out of date | Closed |
+| #576 | Design system architecture diagram: update the FigJam board and fix its section title | Closed |
+| #578 | Component registry: list its seven sections on the design system page, and correct the registry | Closed |
+| #580 | Registry page and design system stats still mention web adapters | Closed |
+| #584 | validate:dead-refs: also catch classes in page stylesheets that nothing uses | Closed |
+| #590 | Code sweep findings not fixed in the sweep: apps/web/src/pages (#315) | Closed |
+| #592 | Image rules: draft template has no caption column, and the image check skips card and share images | Closed |
+| #594 | Glossary: links to other terms inside a definition show as plain text | Closed |
+| #597 | poc.sugartown.io serves an old build: the shop theme is missing | Closed |
+| #601 | Glossary terms offer a citation mark that has nowhere to point | Closed |
+| #603 | Schema diagram on /platform/cms misses five glossary links; three scripts parse the schemas | Closed |
+| #607 | Set Track on every new issue; /st-p0 queues one Track | Closed |
+| #609 | Archive filters: show the top 8 options per group, with a Show all button | Closed |
+| #610 | Top menu: mark the current section on every page in its menu | Closed |
+| #611 | Knowledge graph: legend out of view, labels cut and overlapping, faint tags | Closed |
+| #612 | Knowledge graph: Find in graph list for keyboard and screen reader users | Closed |
+| #613 | Move release notes under Platform: /platform/releases, with redirects | Closed |
+| #615 | Governance diagrams are too small to read on a phone | Closed |
+| #616 | Ship prompt step 2c: the review trailer names a commit check:reviewed rejects | Closed |
+| #617 | /st-p0 whole-queue run asks everything before it starts | Closed |
+| #623 | Monorepo diagram is too small to read on a phone | Closed |
+| #625 | Content Models page misses link targets the schema has | Closed |
+| #630 | Page speed and duplicated page code left over from the code sweep | Closed |
+| #633 | The daily visitor count has stopped | Closed |
+| #635 | Chromatic records a commit that is not in the repo, so accepted changes come back | Closed |
+| SUG-235 | SUG-235: Content-model consistency: related fields, glossary sources, pages in the graph, person.bio | Shipped |
 
 ---
 
@@ -144,10 +141,28 @@ Run on 2026-12-26 on `main` at 0b069155:
 
 | ID | Title | State | Relation |
 |---|---|---|---|
-| #66 | SUG-204: DS Usage Docs: Deferred Phases (SUG-152 continuation) | Closed | related to #148 |
-| #269 | List variant: link-only, tag-less and badge rows | Open | related to #438 |
-| #321 | Knowledge graph linking audit and taxonomy click-path QA | Closed | related to #73, #383 |
-| #384 | Taxonomy pages no content references: 12 dead-end click paths found by validate:links | Open | related to #73 |
-| #400 | Storybook organization audit: categories, merges and variants | Closed | related to #432, #433, #434, #435, #436, #437, #438 |
-| #447 | Article: Contracts at Both Ends | Open | related to #432 |
-| #535 | Pre-commit AI-provenance check watches a folder that no longer exists | Open | related to #382 |
+| #48 | SUG-154: Platform KPI Benchmark Report: Solo PM vs Team Velocity | Closed | related to #38 |
+| #78 | SUG-236: Pages as knowledge-graph nodes: consume page related/relatedTerms + harden person.bio annotations | Closed | related to #77 |
+| #80 | SUG-249: Rescope to incorporate /platform dashboards | Closed | related to #38 |
+| #116 | Node: AI Illustration Review: red-pen pass and image metadata before publish | Closed | related to #291 |
+| #148 | Design system docs research and PRD | Closed | related to #576 |
+| #204 | AI image stamping: automatic on AI-Generated, with confirm, test first, then backfill | Closed | related to #299 |
+| #227 | Heading, label and focus-ring bundles: one definition each (SUG-206 follow-up) | Closed | related to #232 |
+| #274 | PageSections mermaid config requests elk layout, but no elk package is installed | Closed | related to #331 |
+| #293 | Recover campaign tracking under cookie consent | Closed | related to #278 |
+| #313 | Code review at Done and at ship: /code-review on every issue range and every ship batch | Closed | related to #616 |
+| #336 | PlatformHero fallback band renders unstyled (class names do not exist) | Closed | related to #335 |
+| #337 | Table tone is ignored on detail pages (lib serializer drops it) | Closed | related to #335 |
+| #338 | Drawer scroll-lock cleanup can unlock the page under an open lightbox | Closed | related to #335 |
+| #343 | Taxonomy pages flash an empty list before loading (useSanityList loading flag) | Closed | related to #315 |
+| #358 | /st-release fewer approvals: one release review, auto-publish GitHub Release | Closed | related to #360 |
+| #382 | stamp-ai-image mark-box tests fail on the Linux CI runner (4 of 23) | Closed | related to #535 |
+| #384 | Taxonomy pages no content references: 12 dead-end click paths found by validate:links | Open | related to #552 |
+| #453 | Dependabot PRs get no Actions secrets, so required CI fails | Closed | related to #556 |
+| #455 | Ship model: feature PRs into next, one ship PR into main, one deploy | Closed | related to #550 |
+| #457 | CI check: a PR names the issue it serves (Refs #N) | Closed | related to #555 |
+| #495 | One approval round per issue, small decisions before large reviews | Closed | related to #551 |
+| #537 | /st-p0: prioritize the board into an ordered Todo queue with a PR plan | Closed | related to #554 |
+| #605 | Governance page: one line showing the daily visit count | Open | related to #278 |
+| #637 | Two article and node diagrams are too small to read on a phone | Open | related to #623 |
+| #644 | bug(web): the phone Contents strip overlaps the header until the first scroll | Open | related to #613 |
