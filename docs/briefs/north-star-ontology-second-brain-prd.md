@@ -165,7 +165,7 @@ Medium effort. Each makes the graph complete and consistent enough to cite.
 
 ### Later: north star
 
-Filed 2026-11-06 as issues #194 to #200, all Backlog and Low priority. #39 is an existing epic and a decision, not a new issue. Each waits on the prototype result or the ontology spec.
+Filed 2026-11-06 as issues #194 to #200, all Backlog and Low priority. #39 is an existing epic, not a new issue. Each waits on the prototype result or the ontology spec.
 
 | Proposed epic | Depends on | Goal served |
 |---------------|-----------|-------------|
@@ -174,9 +174,9 @@ Filed 2026-11-06 as issues #194 to #200, all Backlog and Low priority. #39 is an
 | #198 Definition versioning and a dependents command (tool) | Ontology spec | Drift is catchable (US-004) |
 | #199 Ontology tool in the MCP server, read-only (tool) | SUG-225, ontology spec | Referee for sessions |
 | #200 Second-brain check: AI-edited notes against the ontology (tool) | Ontology spec | US-005 |
-| #195 Answer surface vspec (Phase 0 gate) | Prototype result, #39 decision | Ask the site a question |
+| #195 Search and answer surface vspec (Phase 0 gate) | Prototype result | Ask the site a question |
 | #196 Delivery LLM, read-only, cited, published only | All of the above | Ask the site a question |
-| #39 (SUG-36) Site-wide search: fold in or keep separate | Decision 5 | Ask the site a question |
+| #39 (SUG-36) Search and answer surface, built as one | #194, #195; #196 for answers | Ask the site a question |
 
 ### Labels
 
@@ -198,7 +198,7 @@ Quick wins and gap fillers run in any order and need no prototype. North-star it
 | 2 | Is retrieval infrastructure needed at all | Plain-text/context approach, client-side index (SUG-36 option B), Sanity embeddings, hosted search | Bex | Prototype result, run first on the private evaluation project (section 3) |
 | 3 | Where definitions are versioned | Field on `glossaryTerm`, generated spec file, both | Bex | FSD |
 | 4 | Visitor-facing or editor-facing first | Public answer surface, or an editor/MCP tool first | Bex | Before epic split |
-| 5 | Relationship to SUG-36 | Fold into site search, or keep as a separate surface | Bex | Before epic split |
+| 5 | ~~Relationship to SUG-36~~ Decided 2026-12-31: one surface for search and answers, built by #39 | Fold into site search, or keep as a separate surface | Bex | Done |
 | 6 | Vault-LD adoption | Adopt, borrow ideas, ignore | Bex | After decision 1 |
 | 7 | Ontology change that shifts meaning unnoticed | Source-post comment raises that an AI can nudge a person's reading, who then edits the ontology. Needs a human-review rule for ontology edits | Bex | FSD |
 
