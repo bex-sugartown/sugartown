@@ -1,0 +1,69 @@
+{
+  "vspec": "ST-609-filter-show-all.vspec.html",
+  "pairs": [
+    {
+      "name": "Button label, rest",
+      "cell": "rest",
+      "sub": ".button",
+      "prop": "color",
+      "min": 4.5,
+      "shade": false
+    },
+    {
+      "name": "Button label, hover",
+      "cell": "hover",
+      "sub": ".button",
+      "prop": "color",
+      "min": 4.5,
+      "shade": false
+    },
+    {
+      "name": "Button label, pressed",
+      "cell": "pressed",
+      "sub": ".button",
+      "prop": "color",
+      "min": 4.5,
+      "shade": true
+    },
+    {
+      "name": "Button border, rest",
+      "cell": "rest",
+      "sub": ".button",
+      "prop": "border-top-color",
+      "min": 3,
+      "shade": false
+    },
+    {
+      "name": "Option name",
+      "cell": "proto",
+      "sub": ".optionName",
+      "prop": "color",
+      "min": 4.5,
+      "shade": false
+    },
+    {
+      "name": "Option count",
+      "cell": "proto",
+      "sub": ".optionCount",
+      "prop": "color",
+      "min": 4.5,
+      "shade": false
+    },
+    {
+      "name": "Group label",
+      "cell": "proto",
+      "sub": ".facetLabel",
+      "prop": "color",
+      "min": 4.5,
+      "shade": false
+    },
+    {
+      "name": "Filter title",
+      "cell": "proto",
+      "sub": ".filterTitle",
+      "prop": "color",
+      "min": 4.5,
+      "shade": false
+    }
+  ]
+}

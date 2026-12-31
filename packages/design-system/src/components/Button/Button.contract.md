@@ -2,7 +2,7 @@
 
 Contract format: `docs/briefs/design-system/ds-backbone-prd.md` §4. Props and Call sites are generated: run `pnpm validate:contracts -- --write Button`, never edit them by hand.
 
-Last verified: 2026-12-28
+Last verified: 2026-12-30
 
 ## Meaning
 
@@ -69,12 +69,16 @@ Sizes: `sm`, `md` (default), `lg`. No production caller passes `size="lg"` or `t
 | `href` | `string` | no |  | Destination. |
 | `openInNewTab` | `boolean` | no |  | Forces external-style rendering (`target="_blank" rel="noopener noreferrer"`) even for an internal href. |
 | `type` | `'button' \| 'submit' \| 'reset'` | no | `'button'` |  |
+| `aria-pressed` | `boolean` | no |  | Marks a button as chosen or not, in a list where one of them is selected (#612). |
+| `aria-expanded` | `boolean` | no |  | A button that opens and closes something: whether it is open, and the id of what it opens (#609). |
+| `aria-controls` | `string` | no |  |  |
+| `aria-label` | `string` | no |  |  |
 <!-- /generated:props -->
 
 ## Call sites
 
 <!-- generated:calls -->
-43 render sites in 15 files, counted by `pnpm ds:usage Button`.
+45 render sites in 17 files, counted by `pnpm ds:usage Button`.
 <!-- /generated:calls -->
 
 ## Sources

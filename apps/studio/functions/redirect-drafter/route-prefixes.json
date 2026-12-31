@@ -5,7 +5,7 @@
   "node": "nodes",
   "series": "series",
   "glossaryTerm": "glossary",
-  "releaseNote": "releases",
+  "releaseNote": "platform/releases",
   "tag": "tags",
   "category": "categories",
   "person": "people",

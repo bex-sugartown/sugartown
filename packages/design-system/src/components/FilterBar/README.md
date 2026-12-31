@@ -20,13 +20,15 @@ Extracted from `COMPONENT_CONTRACTS.md` (SUG-21).
 └─────────────────────────────────────┘
 ```
 
+A group with more than 8 options shows the first 8 and any ticked one, then a "Show all N" button (`.optionFooter`, DS `Button` tertiary). The open state lives in the group.
+
 ## Props
 
 | Prop | Type | Notes |
 |---|---|---|
 | `filterModel` | `FilterModel \| null \| undefined` | Returns null when empty/null |
 | `activeFilters` | `Record<string, string[]>` | `{ facetId: [value, ...] }` |
-| `onFilterChange` | `(facetId, value, checked) => void` | Controlled — no internal state |
+| `onFilterChange` | `(facetId, value, checked) => void` | Controlled: the parent holds the ticked values |
 | `onClearAll` | `() => void` | Called when "Clear all" is clicked |
 
 ## Token Consumption

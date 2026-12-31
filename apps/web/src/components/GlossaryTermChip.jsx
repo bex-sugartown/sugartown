@@ -11,9 +11,9 @@ import { createPortal } from 'react-dom'
 import { Chip } from '../design-system'
 import { getCanonicalPath } from '../lib/routes'
 import GlossaryTermPopoverBody from './GlossaryTermPopoverBody'
-import styles from '../pages/GlossaryPage.module.css'
+import styles from './GlossaryTerm.module.css'
 
-const POPOVER_WIDTH = 280 // matches .glossaryPopover in GlossaryPage.module.css
+const POPOVER_WIDTH = 280 // matches .glossaryPopover in GlossaryTerm.module.css
 const EDGE_GAP = 8
 
 export default function GlossaryTermChip({ term }) {

@@ -119,7 +119,8 @@ export async function run(outputPath = OUTPUT_PATH, lastGoodPath = LAST_GOOD_PAT
       // Collector failed — use last-good if available, otherwise existing stats
       if (fallback) {
         console.log(`  [stats] ${name}: stale — falling back to last-good`)
-        networkResults[name] = fallback
+        // check:traffic quotes today's reason, so it travels with the old counts (#633)
+        networkResults[name] = name === 'traffic' ? { ...fallback, error: fresh.error } : fallback
       } else {
         networkResults[name] = fresh
       }

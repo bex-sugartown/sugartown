@@ -108,7 +108,7 @@
 
 .tertiary:active:not(:disabled):not([aria-disabled="true"]) {
   border-color: var(--st-color-border-medium);
-  color: var(--st-color-text-muted);
+  color: var(--st-color-text-default); /* muted text under the pressed shade was 3.63:1 in light (#609) */
   box-shadow: inset 0 0 0 100px var(--st-state-pressed-shade);
 }
 

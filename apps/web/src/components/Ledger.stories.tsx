@@ -193,7 +193,7 @@ export const FieldsOnly: Story = {
   args: {
     authors: [PERSON_BEX],
     contentType: 'Release Note',
-    contentTypeHref: '/releases',
+    contentTypeHref: '/platform/releases',
     version: '0.36.0',
     publishedAt: '2026-12-24',
   },

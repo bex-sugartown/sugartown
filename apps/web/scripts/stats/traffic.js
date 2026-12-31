@@ -26,6 +26,8 @@ const HISTORY_DAYS = 90
 const TOP_PAGES = 5
 const PER_PAGE = 100
 const MAX_PAGES = 50
+/** A window with more addresses than one query returns is counted in halves, down to this size. */
+const MIN_SLICE_HOURS = 1
 const HOSTS = new Set(['sugartown.io', 'www.sugartown.io'])
 const FILTERS = [
   { field: 'UserAgentCategory', op: '=', value: 'browser' },
@@ -62,8 +64,27 @@ export function summariseDay(date, items) {
   }
 }
 
-/** Every URL total in the window. An empty list is a real zero; a missing list is an error. */
-async function fetchUrlTotals({ siteId, token, from, to, fetchImpl }) {
+/**
+ * Every URL total in the window. An empty list is a real zero; a missing list is an error.
+ * Scanners request thousands of addresses a day, so one query may not hold them all (#633).
+ * An address in both halves comes back twice; summariseDay adds the two.
+ */
+async function fetchUrlTotals(options) {
+  const { from, to } = options
+  const items = await queryUrlTotals(options)
+  if (items) return items
+  if ((to - from) / HOUR <= MIN_SLICE_HOURS) {
+    throw new Error(`Netlify request totals ran past ${MAX_PAGES * PER_PAGE} addresses in one hour`)
+  }
+  const mid = Math.floor((from + to) / 2)
+  return [
+    ...await fetchUrlTotals({ ...options, to: mid }),
+    ...await fetchUrlTotals({ ...options, from: mid + 1 }),
+  ]
+}
+
+/** One query's totals, or null when the window holds more addresses than it returns. */
+async function queryUrlTotals({ siteId, token, from, to, fetchImpl }) {
   const items = []
   for (let page = 1; page <= MAX_PAGES; page++) {
     const query = new URLSearchParams({ from_ts: from, to_ts: to, page, per_page: PER_PAGE })
@@ -81,7 +102,7 @@ async function fetchUrlTotals({ siteId, token, from, to, fetchImpl }) {
     items.push(...rows)
     if (!meta.has_next_page) return items
   }
-  throw new Error(`Netlify request totals ran past ${MAX_PAGES * PER_PAGE} addresses`)
+  return null
 }
 
 /** Adds today's count to the history. Throws on any Netlify error; collect-stats.js keeps the last good data. */

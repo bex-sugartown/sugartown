@@ -8,7 +8,7 @@ import { example, examples, noControl, snapshotStory } from '@sugartown/storyboo
 /**
  * ## FilterBar
  *
- * No variant prop: FilterBar has a single visual form, so Default is its only story (#440).
+ * No variant prop: FilterBar has a single visual form. LongGroup shows what a group past eight options adds (#609).
  *
  * Each facet (`filterModel.facets[]`) renders as a `<fieldset>` of
  * checkboxes — every facet supports selecting more than one option at
@@ -51,6 +51,14 @@ const MOCK_FILTER_MODEL: FilterModel = {
   ],
 };
 
+// A facet longer than eight, with one ticked option past the eighth (#609).
+const LONG_FACET = {
+  id: 'tools',
+  label: 'Tool / Platform',
+  options: ['Sanity', 'React', 'Figma', 'Netlify', 'Storybook', 'Vite', 'Shopify', 'Contentful', 'Jira', 'Miro', 'Notion', 'Vercel']
+    .map((label, i) => ({ id: label, label, slug: label.toLowerCase(), count: 24 - i * 2 })),
+};
+
 const CHECKED = {
   'Four checked': { categories: ['engineering', 'strategy'], projects: ['brand-strategy'], tags: ['accessibility'] },
   'None checked': {},
@@ -85,7 +93,7 @@ const meta: Meta<typeof FilterBarDemo> = {
   tags: ['autodocs'],
   argTypes: {
     filterModel: examples(
-      { 'Three facets': MOCK_FILTER_MODEL, 'One facet': { facets: MOCK_FILTER_MODEL.facets.slice(0, 1) } },
+      { 'Three facets': MOCK_FILTER_MODEL, 'One facet': { facets: MOCK_FILTER_MODEL.facets.slice(0, 1) }, 'Long facet': { facets: [LONG_FACET] } },
       'The facets, each { id, label, options }; each option is { id, label, slug?, count, colorHex? }. Renders nothing when null or empty.',
     ),
     activeFilters: examples(CHECKED, 'The checked values by facet id. A facet can have more than one, because every facet is a set of checkboxes.'),
@@ -137,5 +145,18 @@ export const Default: Story = {
   },
 };
 
+/** A group longer than eight closes to eight plus anything ticked, with a button to show the rest. */
+export const LongGroup: Story = {
+  args: { filterModel: example('Long facet'), activeFilters: { tools: ['notion'] } },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getAllByRole('checkbox')).toHaveLength(9);
+    await userEvent.click(canvas.getByRole('button', { name: 'Show all 12, Tool / Platform' }));
+    await expect(canvas.getAllByRole('checkbox')).toHaveLength(12);
+    await userEvent.click(canvas.getByRole('button', { name: 'Show fewer, Tool / Platform' }));
+    await expect(canvas.getAllByRole('checkbox')).toHaveLength(9);
+  },
+};
+
 // #353: the file's one Chromatic snapshot, built from the stories above.
-export const Snapshot = snapshotStory(meta, { Default })
+export const Snapshot = snapshotStory(meta, { Default, LongGroup })

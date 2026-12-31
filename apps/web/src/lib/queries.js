@@ -14,7 +14,7 @@
 import { SEO_FRAGMENT, SITE_SEO_FRAGMENT } from './seo.js'
 import { AI_PROVENANCE_PROJECTION } from './shareImage.js'
 import { JSONLD_PRIMARY_PERSON_SELECT } from './jsonLdQueries.js'
-import { TYPE_NAMESPACES, TAXONOMY_NAMESPACES, SITEMAP_TYPES, TAXONOMY_REFS, SERIES_PARTS } from './contentTypes.js'
+import { MOVED_ARCHIVE_PATHS, TYPE_NAMESPACES, TAXONOMY_NAMESPACES, SITEMAP_TYPES, TAXONOMY_REFS, SERIES_PARTS } from './contentTypes.js'
 
 // ---- TAXONOMY FRAGMENTS (centralized — use in every query that expands categories/projects) ----
 // Stage 4: PERSON_FRAGMENT and TAG_FRAGMENT added alongside existing fragments.
@@ -148,7 +148,9 @@ const TAXONOMY_FRAGMENT = `
 /** GROQ inside the referenced doc: its canonical path. Null when the doc has no slug. */
 const CANONICAL_PATH_EXPR = `"/" + select(${Object.entries({ ...TYPE_NAMESPACES, ...TAXONOMY_NAMESPACES })
   .map(([type, ns]) => `_type == "${type}" => "${ns}/"`)
-  .join(', ')}, "") + slug.current`
+  .join(', ')}, ${Object.entries(MOVED_ARCHIVE_PATHS)
+  .map(([slug, path]) => `_type == "archivePage" && slug.current == "${slug}" => "${path.slice(1, -slug.length)}", `)
+  .join('')}"") + slug.current`
 
 /** The select() that turns a linkItem into a URL. `at` is the path to the linkItem, '' inside it. */
 export const linkItemUrlExpr = (at) => `select(
@@ -559,7 +561,7 @@ export const releaseNoteByVersionQuery = `
   }
 `
 
-/** Published release notes keyed by version, for linking release tables to /releases/<slug>. */
+/** Published release notes keyed by version, for linking release tables to /platform/releases/<slug>. */
 export const releaseNoteSlugsQuery = `
   *[_type == "releaseNote" && defined(slug.current) && defined(version)] {
     version,
@@ -680,6 +682,11 @@ export const caseStudyBySlugQuery = `
 `
 
 // ---- ARCHIVE PAGES ----
+
+/** The hero image an archive card shows as its thumbnail (#40). */
+export const CARD_HERO_PROJECTION = `"heroImage": sections[_type in ["heroSection", "hero"]][0].backgroundImage {
+  asset, hotspot, crop, alt, aiGenerated, aiTool, ${AI_PROVENANCE_PROJECTION}
+}`
 
 /**
  * archivePageBySlugQuery

@@ -14,7 +14,7 @@ import { Link } from 'react-router-dom'
 import { getCanonicalPath } from '../lib/routes'
 import { AnchorContext } from '../lib/AnchorContext'
 import GlossaryTermPopoverBody from './GlossaryTermPopoverBody'
-import styles from '../pages/GlossaryPage.module.css'
+import styles from './GlossaryTerm.module.css'
 
 export default function GlossaryTermAnnotation({ value, children }) {
   const termRef = value?.term

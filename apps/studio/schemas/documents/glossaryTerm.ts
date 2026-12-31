@@ -1,12 +1,12 @@
 import {defineType, defineField} from 'sanity'
 import {BookIcon} from '@sanity/icons'
-import {summaryPortableText, standardPortableText} from '../objects/portableTextConfig'
+import {termDefinitionPortableText, termExtendedPortableText} from '../objects/portableTextConfig'
 
 /**
  * GlossaryTerm Document
  *
  * Controlled vocabulary for Sugartown Digital. Each term has a concise definition
- * (summaryPortableText) and an optional extended deep-dive (standardPortableText).
+ * (termDefinitionPortableText) and an optional extended deep-dive (termExtendedPortableText).
  *
  * Relations are stored HERE and surfaced bidirectionally via GROQ reverse lookups
  * at read time — no duplicate fields on tag/category/tool/article/etc.
@@ -65,7 +65,7 @@ export default defineType({
       name: 'definition',
       title: 'Definition',
       type: 'array',
-      of: summaryPortableText,
+      of: termDefinitionPortableText,
       description: 'Concise definition (1–3 sentences). Reader-facing.',
       validation: (Rule) => Rule.required().error('Definition is required'),
       group: ['all', 'basics'],
@@ -74,7 +74,7 @@ export default defineType({
       name: 'extendedDefinition',
       title: 'Extended Definition',
       type: 'array',
-      of: standardPortableText,
+      of: termExtendedPortableText,
       description: 'Optional deep-dive explanation with examples and context.',
       group: ['all', 'basics'],
     }),

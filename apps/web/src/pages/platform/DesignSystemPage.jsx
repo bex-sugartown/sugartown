@@ -5,7 +5,7 @@ import { Table, TableWrap, Grid, SectionLabel, StatTile, Meter } from '@sugartow
 import { MermaidDiagram } from '../../components/PageSections'
 import { PLATFORM_ROUTES, TRUST_LINKS, FIGJAM_URLS, repoFileUrl } from '../../lib/routes'
 import stats from '../../generated/stats.json'
-import { tokenSegments } from '../../lib/stats'
+import { formatMeasuredDate, statsMeasuredAt, tokenSegments } from '../../lib/stats'
 import { REGISTRY_SECTIONS } from '../../lib/registry'
 import { REGISTRY_STORY } from '../../lib/registryStory'
 import styles from './PlatformHubPage.module.css'
@@ -13,6 +13,8 @@ import tokenDiagram from '../../../../../docs/diagrams/diagram-platform-token-ar
 
 const ds = stats.ds ?? {}
 const TOKEN_SEGMENTS = tokenSegments(ds)
+const stories = stats.storybook?.stories
+const measuredLabel = formatMeasuredDate(statsMeasuredAt(stats, []))
 
 const REGISTRY_ROWS = REGISTRY_SECTIONS.map(({ heading, id, liveCount }) => ({
   id,
@@ -74,32 +76,35 @@ export default function DesignSystemPage() {
       />
       <div className={styles.hub}>
 
-        <Grid spacing="0" accentTop accentColor="ink" tabletColumns={2} className={styles.statsSection}>
-          <StatTile
-            label="Design tokens"
-            value={ds.tokens?.total ?? '—'}
-            bar={TOKEN_SEGMENTS && <Meter label="Tokens by layer" segments={TOKEN_SEGMENTS} />}
-            href={TRUST_LINKS.storybook}
-          />
-          <StatTile
-            label="DS components"
-            value={ds.dsComponents ?? '—'}
-            href={PLATFORM_ROUTES.dsRegistry}
-          />
-          <StatTile
-            label="Story coverage"
-            value={ds.dsComponents ? Math.round((ds.dsComponentsWithStories / ds.dsComponents) * 100) : '—'}
-            unit={ds.dsComponents ? '%' : undefined}
-            sub={ds.dsComponentsWithStories != null && ds.dsComponents != null ? `${ds.dsComponentsWithStories} of ${ds.dsComponents} DS components` : undefined}
-            href={TRUST_LINKS.storybook}
-          />
-          <StatTile
-            label="Token compliance"
-            value={ds.tokenCompliance ?? '—'}
-            unit={ds.tokenCompliance != null ? '%' : undefined}
-            sub="CSS var refs using --st-* tokens"
-          />
-        </Grid>
+        <div className={styles.statsSection}>
+          <Grid spacing="0" accentTop accentColor="ink" tabletColumns={2}>
+            <StatTile
+              label="Design tokens"
+              value={ds.tokens?.total ?? '—'}
+              bar={TOKEN_SEGMENTS && <Meter label="Tokens by layer" segments={TOKEN_SEGMENTS} />}
+              href={TRUST_LINKS.storybook}
+            />
+            <StatTile
+              label="DS components"
+              value={ds.dsComponents ?? '—'}
+              href={PLATFORM_ROUTES.dsRegistry}
+            />
+            <StatTile
+              label="Story coverage"
+              value={ds.dsComponents ? Math.round((ds.dsComponentsWithStories / ds.dsComponents) * 100) : '—'}
+              unit={ds.dsComponents ? '%' : undefined}
+              sub={ds.dsComponentsWithStories != null && ds.dsComponents != null ? `${ds.dsComponentsWithStories} of ${ds.dsComponents} DS components` : undefined}
+              href={TRUST_LINKS.storybook}
+            />
+            <StatTile
+              label="Token compliance"
+              value={ds.tokenCompliance ?? '—'}
+              unit={ds.tokenCompliance != null ? '%' : undefined}
+              sub="CSS var refs using --st-* tokens"
+            />
+          </Grid>
+          {measuredLabel && <p className={styles.sectionLede}>Measured {measuredLabel}</p>}
+        </div>
 
         <section id="token-architecture" className={styles.section}>
           <SectionLabel level="h2" number="§01" name="TOKEN ARCHITECTURE" title="Base → semantic → component" kicker={ds.tokens?.total ? `${ds.tokens.total} tokens` : 'Base → semantic → component'} />
@@ -129,7 +134,7 @@ export default function DesignSystemPage() {
         </section>
 
         <section id="storybook" className={styles.section}>
-          <SectionLabel level="h2" number="§04" name="STORYBOOK" title="Live component catalogue" kicker={ds.stories ? `${ds.stories} stories` : 'Live component catalogue'} />
+          <SectionLabel level="h2" number="§04" name="STORYBOOK" title="Live component catalogue" kicker={stories ? `${stories} stories` : 'Live component catalogue'} />
           <div className={styles.trustLinks}>
             <a href={TRUST_LINKS.storybook} className={styles.trustLink} target="_blank" rel="noreferrer">
               pinkmoon.sugartown.io ↗

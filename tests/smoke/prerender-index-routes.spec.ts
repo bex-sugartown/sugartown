@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test'
 // #256: the homepage and the archive index pages must carry title, description, canonical and an
 // H1 in the HTML itself. `request.get` never runs the page's scripts, so these read the served file.
 
-const ROUTES = ['/', '/articles', '/case-studies', '/releases', '/nodes', '/library', '/knowledge-graph'] as const
+const ROUTES = ['/', '/articles', '/case-studies', '/platform/releases', '/nodes', '/library', '/knowledge-graph'] as const
 
 for (const route of ROUTES) {
   test(`${route} serves title, description, canonical and H1 without client JS`, async ({ request }) => {

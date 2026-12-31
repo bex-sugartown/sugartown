@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en" data-theme="light-pink-moon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ST-609 vspec: Show all in archive filters</title>
+<link rel="stylesheet" href="../../apps/web/src/design-system/styles/tokens.css">
+<link rel="stylesheet" href="../../apps/web/src/design-system/styles/theme.pink-moon.css">
+<link rel="stylesheet" href="../conventions/doc-base.css">
+<link rel="stylesheet" href="../../packages/design-system/src/styles/type.module.css">
+<link rel="stylesheet" href="../../packages/design-system/src/components/FilterBar/FilterBar.module.css">
+<link rel="stylesheet" href="../../packages/design-system/src/components/Button/Button.module.css">
+<style>
+/* Template-only styles (vspec*), plus the ONE proposed production class: .optionFooter. */
+:root{--doc-max-width:1000px;--doc-line-height:1.5;--doc-h1-gap:var(--st-space-1);--doc-p-gap:var(--st-space-2)}
+h2{font-size:var(--st-font-size-xl);margin:var(--st-space-8) 0 var(--st-space-2);padding-top:var(--st-space-5);border-top:1px solid var(--st-color-rule-accent)}
+h3{font-size:var(--st-font-size-md);margin:var(--st-space-5) 0 var(--st-space-2)}
+
+/* PROPOSED (FilterBar.module.css) */
+.optionFooter{display:flex;flex-direction:column;padding:var(--st-space-2) var(--st-space-4);border-top:1px solid var(--st-color-rule-accent);background:var(--st-color-canvas)}
+.optionFooter > button{scroll-margin:var(--st-header-height) 0 var(--st-space-4)}
+
+.vspecNote{background:var(--st-color-bg-surface);border:1px solid var(--st-color-border-strong);padding:var(--st-space-3) var(--st-space-4);margin:var(--st-space-4) 0;font-size:var(--st-font-size-sm)}
+.vspecTag{display:inline-block;font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs);font-weight:var(--st-font-weight-bold);padding:var(--st-space-half) var(--st-space-2);border:1px solid var(--st-color-border-strong);color:var(--st-color-text-default);background:var(--st-color-bg-surface-strong)}
+.vspecTagAfter{border-color:var(--st-color-brand-primary);color:var(--st-color-text-brand)}
+.vspecPair{display:grid;grid-template-columns:1fr 1fr;gap:var(--st-space-4);align-items:start}
+@media (max-width:768px){.vspecPair{grid-template-columns:1fr}}
+.vspecFrame{border:1px solid var(--st-color-border-default);background:var(--st-color-bg-surface);padding:var(--st-space-3);font-size:var(--st-font-size-sm)}
+.vspecCaption{font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs);color:var(--st-color-text-muted);margin:var(--st-space-2) 0}
+.vspecChecklist{list-style:none;padding:0;margin:var(--st-space-2) 0}
+.vspecChecklist li{padding:var(--st-space-1) 0}
+.vspecControls{display:flex;flex-wrap:wrap;gap:var(--st-space-2);align-items:center;margin-bottom:var(--st-space-3);font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs)}
+.vspecControls button,.vspecControls select{font:inherit;padding:var(--st-space-1) var(--st-space-3);border:1px solid var(--st-color-border-strong);background:var(--st-color-bg-surface);color:var(--st-color-text-default);cursor:pointer}
+.vspecStage{display:flex;flex-wrap:wrap;gap:var(--st-space-6);align-items:flex-start}
+.vspecColumn{width:220px;flex:0 0 220px;line-height:var(--st-line-height-normal)}
+.vspecColumn ul,.vspecPhone ul{margin:0}
+.vspecPhone{width:319px;max-width:100%;height:812px;display:flex;flex-direction:column;border:1px solid var(--st-color-border-strong);background:var(--st-color-bg-surface);line-height:var(--st-line-height-normal)}
+[data-theme="dark-pink-moon"] .vspecPhone{background:var(--st-color-midnight-800)}
+.vspecPhoneHead{padding:var(--st-spacing-inset-md);border-bottom:1px solid var(--st-color-border-subtle);display:flex;justify-content:space-between;color:var(--st-color-text-muted)}
+.vspecPhoneBody{flex:1;overflow-y:auto}
+.vspecPhoneFoot{border-top:1px solid var(--st-color-border-subtle);padding:12px 16px;display:flex;gap:8px}
+.vspecMeasure{font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs)}
+.vspecShot{max-height:720px;overflow:auto;border:1px solid var(--st-color-border-default)}
+.vspecStates{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--st-space-3)}
+@media (max-width:768px){.vspecStates{grid-template-columns:1fr 1fr}}
+.vspecStates .optionFooter{border:1px solid var(--st-color-rule-accent)}
+/* Frozen copies of Button.module.css states, so they can be seen and measured */
+.vspecHover{border-color:var(--st-color-border-medium)!important;color:var(--st-color-text-muted)!important}
+.vspecPressed{border-color:var(--st-color-border-medium)!important;color:var(--st-color-text-default)!important;box-shadow:inset 0 0 0 100px var(--st-state-pressed-shade)}
+.vspecFocus{outline:var(--st-focus-ring);outline-offset:var(--st-focus-ring-offset)}
+</style>
+</head>
+<body>
+<main>
+<button class="docThemeToggle" id="themeToggle" aria-pressed="false">Switch to dark view</button>
+<h1>ST-609 · Archive filters: top 8 per group, then “Show all N”</h1>
+<p>Issue #609. Phase 0 visual spec, 2026-12-30. Class names are the production names. Values are tokens unless marked. Option labels, counts and swatches were read from sugartown.io on 2026-12-30.</p>
+<div class="vspecNote"><strong>Status:</strong> awaiting sign-off. No implementation file has changed. Open decisions are in section 9; the prototype draws the recommended answer for each.</div>
+
+<h2>1. Interactive prototype</h2>
+<div class="vspecControls">
+  <label for="archiveSel">Archive</label>
+  <select id="archiveSel"><option value="library">/library</option><option value="articles">/articles</option><option value="nodes">/nodes</option><option value="case-studies">/case-studies</option></select>
+  <button type="button" id="deepLink">Arrive with ?tools=shopify&amp;category=project-management</button>
+  <button type="button" id="reset">Reset</button>
+  <label for="orderSel">Order</label>
+  <select id="orderSel"><option value="proposed">Proposed (A)</option><option value="typefirst">Alternative (B): Category after Type</option><option value="today">Today</option></select>
+</div>
+<p class="vspecCaption" id="urlLine" aria-live="polite"></p>
+<p class="vspecCaption">Ticking here shows the filter state only. Counts do not change, the same as live.</p>
+<div class="vspecFrame" data-cell="proto">
+  <div class="vspecStage">
+    <div><p class="vspecCaption">DESKTOP · column 220px</p><div class="vspecColumn" id="desk"></div></div>
+    <div><p class="vspecCaption">PHONE · drawer at a 375px screen</p>
+      <div class="vspecPhone">
+        <div class="vspecPhoneHead"><span class="monoLabel" id="drawerTitle">Filter library</span><span aria-hidden="true">✕</span></div>
+        <div class="vspecPhoneBody" id="phone"></div>
+        <div class="vspecPhoneFoot"><button type="button" class="button tertiary sm" style="flex:1" id="drawerClear">✕ Clear all</button><button type="button" class="button primary sm" style="flex:1">Done ✓</button></div>
+      </div>
+      <p class="vspecMeasure" id="measure" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+
+<h2>2. Before and after</h2>
+<div class="vspecPair">
+  <div class="vspecFrame"><span class="vspecTag">BEFORE</span>
+    <figure style="margin:var(--st-space-2) 0 0"><div class="vspecShot"><img src="ST-609-before-live-2026-12-30-column.webp" alt="Live /library filter column: every option of every group listed, 4610px tall. Tool / Platform runs 45 rows before Category begins."></div><figcaption class="vspecCaption">Captured 2026-12-30 · sugartown.io/library, filter column, whole (scroll the box). 220 × 4610px; the cards beside it are 2603px.</figcaption></figure>
+    <figure style="margin:var(--st-space-4) 0 0"><img src="ST-609-before-live-2026-12-30-desktop.webp" alt="Live /library at 1280px wide: filter column beside the cards."><figcaption class="vspecCaption">Captured 2026-12-30 · 1280 × 900</figcaption></figure>
+    <figure style="margin:var(--st-space-4) 0 0"><img style="max-width:319px" src="ST-609-before-live-2026-12-30-phone.webp" alt="Live /library filter drawer on a 375px screen: Author, Type, Project, Status, then Tool / Platform starting at the bottom edge."><figcaption class="vspecCaption">Captured 2026-12-30 · filter drawer, 375 × 812</figcaption></figure>
+  </div>
+  <div class="vspecFrame"><span class="vspecTag vspecTagAfter">AFTER</span>
+    <p>The prototype in section 1. Measured on it, /library, collapsed, nothing ticked:</p>
+    <table id="afterTable"></table>
+    <div class="vspecCaption">Source: section 1, offsets from the top of the column. “Today” figures: headless Chromium on sugartown.io/library, 2026-12-30.</div>
+  </div>
+</div>
+
+<h2>3. Behaviour annotations</h2>
+<table>
+<tr><th>Item</th><th>Spec</th></tr>
+<tr><td>Active state</td><td>No change: a ticked box fills with brand primary. A ticked option is rendered whether the group is open or not, in its own place in the count order (after the first 8 when it ranks lower). It does not take one of the 8 places.</td></tr>
+<tr><td>Hash/anchor behaviour</td><td>No anchors. Open or closed is not written to the URL. Filter params work as today; an address with a filter set shows that row ticked while the group stays closed.</td></tr>
+<tr><td>Scroll-spy</td><td>Not applicable: nothing tracks scroll.</td></tr>
+<tr><td>Sticky/fixed</td><td>No change: the column scrolls with the page. In the drawer the header and footer stay put.</td></tr>
+<tr><td>Mobile collapse</td><td>Below 768px the column is in the drawer, same component, same 8. Closing the drawer keeps groups open; a reload or a new archive starts closed. The desktop column and the drawer keep their own open state.</td></tr>
+<tr><td>Click side-effects</td><td>“Show all N” opens the group in place; focus stays on the button, which moves to the end of the list and reads “Show fewer”. “Show fewer” closes it and scrolls the button back into view if it left the screen (<code>scrollIntoView({block:'nearest'})</code>). No page reset, no filter change. Unticking a hidden-rank option while the group is closed removes its row, and focus moves to that group’s button (decision 3).</td></tr>
+<tr><td>Keyboard and screen reader</td><td>A native button after the list: Tab reaches it after the last shown option; Enter and Space toggle. <code>aria-expanded</code> true/false, <code>aria-controls</code> the list. Accessible name includes the group: “Show all 45, Tool / Platform”. Hidden rows are not rendered, so they cannot take focus.</td></tr>
+<tr><td>When there is no button</td><td>A group with 8 or fewer options. Also a group where every option past the 8th is already ticked (nothing is hidden).</td></tr>
+</table>
+
+<h2>4. Contrast, measured</h2>
+<table id="contrastTable"><tr><th>Pair</th><th>Light ratio</th><th>Dark ratio</th><th>Verdict</th></tr><tr><td>Button label, rest</td><td>5.47</td><td>14.99</td><td>Pass (min 4.5)</td></tr><tr><td>Button label, hover</td><td>4.68</td><td>6.81</td><td>Pass (min 4.5)</td></tr><tr><td>Button label, pressed (proposed colour)</td><td>13.28</td><td>11.73</td><td>Pass (min 4.5)</td></tr><tr><td>Button border, rest</td><td>5.47</td><td>14.99</td><td>Pass (min 3)</td></tr><tr><td>Option name</td><td>18.35</td><td>14.04</td><td>Pass (min 4.5)</td></tr><tr><td>Option count</td><td>7.49</td><td>5.81</td><td>Pass (min 4.5)</td></tr><tr><td>Group label</td><td>15.08</td><td>17.5</td><td>Pass (min 4.5)</td></tr><tr><td>Filter title</td><td>6.98</td><td>8.05</td><td>Pass (min 4.5)</td></tr></table>
+<p><strong>Command:</strong> <code>pnpm --filter web validate:vspec-contrast ../../docs/drafts/ST-609/ST-609-filter-show-all.contrast.json</code> (2026-12-30)</p>
+<h3>Button states</h3>
+<div class="vspecFrame">
+  <div class="vspecStates">
+    <div data-cell="rest"><p class="vspecCaption">Rest</p><div class="optionFooter"><button type="button" class="button tertiary sm">Show all 45</button></div></div>
+    <div data-cell="hover"><p class="vspecCaption">Hover</p><div class="optionFooter"><button type="button" class="button tertiary sm vspecHover">Show all 45</button></div></div>
+    <div data-cell="pressed"><p class="vspecCaption">Pressed</p><div class="optionFooter"><button type="button" class="button tertiary sm vspecPressed">Show all 45</button></div></div>
+    <div data-cell="focus"><p class="vspecCaption">Keyboard focus</p><div class="optionFooter"><button type="button" class="button tertiary sm vspecFocus">Show all 45</button></div></div>
+  </div>
+</div>
+
+<p><strong>One pair failed and is drawn fixed.</strong> DS Button’s tertiary pressed label (muted text under the pressed shade) measures 3.63:1 in light, under 4.5. It is an existing Button style, on every tertiary button. The pressed sample above uses <code>--st-color-text-default</code> instead (decision 6).</p>
+
+<h2>5. Class naming table</h2>
+<table>
+<tr><th>Class</th><th>Closest existing pattern</th><th>Decision</th></tr>
+<tr><td><code>.optionFooter</code> (FilterBar.module.css)</td><td><code>.filterHeader</code> (a padded, ruled strip), <code>.optionItem</code> (a padded row). Neither fits: the first is a title row split left and right, the second is a list item with alternating fill and is not a button.</td><td>New. Layout only: padding, top rule, canvas fill. The look of the button is DS Button’s.</td></tr>
+</table>
+
+<h2>6. Component choice audit</h2>
+<table>
+<tr><th>Candidate</th><th>Fits?</th><th>Why</th></tr>
+<tr><td>DS <code>Button</code> (tertiary, sm)</td><td>Yes, used</td><td>A native button with the ghost look, all states, and it passes <code>aria-*</code> through. Full width comes from the parent’s flex column.</td></tr>
+<tr><td>DS <code>Accordion</code></td><td>No</td><td>Opens or closes a whole panel from its header. Here the first 8 rows always show.</td></tr>
+<tr><td>FilterBar <code>.clearAllButton</code></td><td>No</td><td>A one-off quiet button. Reusing it would be a second button look for the same job.</td></tr>
+<tr><td><code>Chip</code></td><td>No</td><td>A label or filter token, not a list disclosure.</td></tr>
+</table>
+<h3>DS change protocol</h3>
+<p><code>pnpm ds:usage FilterBar</code> (2026-12-30): 4 render sites in 3 files: <code>ArchivePage.jsx</code> (drawer and column), <code>ArchivePage.stories.jsx</code>, <code>FilterBar.stories.tsx</code>. Each passes <code>filterModel activeFilters onFilterChange onClearAll</code>.</p>
+<table>
+<tr><th>Target API</th><th>Change</th></tr>
+<tr><td>Props</td><td>None added, removed or renamed. No call site changes.</td></tr>
+<tr><td>Behaviour</td><td>Each group renders 8 options plus any ticked ones; open state is held inside the group. The 8 is a constant in FilterBar, not a prop (no caller needs another number).</td></tr>
+<tr><td>Ids</td><td>Input and list ids gain a <code>useId</code> prefix (decision 5).</td></tr>
+<tr><td>Button (decision 6)</td><td>No prop change. One colour in the tertiary pressed rule.</td></tr>
+<tr><td>Outside the DS</td><td>The default facet order in <code>apps/web/src/lib/filterModel.js</code>. FilterBar README; a multi-case FilterBar story covering closed, open and ticked-past-8.</td></tr>
+</table>
+
+<h2>7. Token list</h2>
+<table>
+<tr><th>Role</th><th>Tokens</th></tr>
+<tr><td><code>.optionFooter</code></td><td><code>--st-space-2</code>, <code>--st-space-4</code>, <code>--st-color-rule-accent</code>, <code>--st-color-canvas</code></td></tr>
+<tr><td>Scroll margin on the button</td><td><code>--st-header-height</code>, <code>--st-space-4</code></td></tr>
+<tr><td>Button (existing Button rules)</td><td><code>--st-button-tertiary-border</code>, <code>--st-button-tertiary-text</code>, <code>--st-color-border-medium</code>, <code>--st-color-text-muted</code>, <code>--st-state-pressed-shade</code>, <code>--st-focus-ring</code>, <code>--st-focus-ring-offset</code></td></tr>
+</table>
+
+<h2>8. Governance checks</h2>
+<table>
+<tr><th>Check</th><th>Applies</th><th>Evidence</th></tr>
+<tr><td>Phase 0 trigger</td><td>Yes</td><td>New control in the filter column; issue #609 asks for an approved vspec.</td></tr>
+<tr><td>Nav annotations (six)</td><td>Yes</td><td>Section 3</td></tr>
+<tr><td>Interactive prototype</td><td>Yes (expand and collapse)</td><td>Section 1</td></tr>
+<tr><td>CSS class reuse audit</td><td>Yes</td><td>Section 5</td></tr>
+<tr><td>Component choice audit, DS change protocol</td><td>Yes</td><td>Section 6</td></tr>
+<tr><td>Content Write Gate</td><td>No</td><td>No Sanity write. Public query 2026-12-30: all 7 archivePage docs have <code>filterConfig.facets: null</code>, so the live order is the code default.</td></tr>
+<tr><td>Rule-file write gate</td><td>No</td><td>The issue’s scope names no rule file.</td></tr>
+<tr><td>Diagram red-pen gate</td><td>No</td><td>No diagram.</td></tr>
+<tr><td>Chromatic</td><td>At ship</td><td>DS component CSS and TSX change.</td></tr>
+</table>
+
+<h2>9. Decisions</h2>
+<ol>
+<li><strong>Group order (open).</strong> A, recommended: Author, Type, Project, <em>Category</em>, Status, Tool / Platform, Tag, Client. It does what the issue asks and moves one group. B: Category straight after Type, above Project: Category is reached sooner, but Project (6 options) drops down. Switch with “Order” in section 1. Both change the default order on every archive with filters.</li>
+<li><strong>Button look (open).</strong> Recommended: DS Button, tertiary, small, full width of the column. Cost: up to three pink (light) or lime (dark) outlined buttons in the column, which is louder than a text link. The other choice, a text link, is a new button look and needs a Button variant.</li>
+<li><strong>Unticking a row that then hides (open).</strong> Recommended: the row goes, focus moves to the group’s button. Cost: a mis-click needs “Show all” to tick it again. Other choice: keep the row until the group is next opened or closed, which needs extra state.</li>
+<li><strong>A group of 9 or 10 (open).</strong> Recommended: the rule as written, 8 or fewer has no button, so a group of 9 hides one row (Category on /articles has 10 and hides 2). Other choice: only collapse from 11 up, which contradicts the acceptance criterion.</li>
+<li><strong>Duplicate ids (open).</strong> Live /library has two elements with id <code>filter-tools-sanity</code> (drawer copy and column copy), so a click on a column label acts on the hidden drawer’s box. Recommended: fix it here with <code>useId</code>, because <code>aria-controls</code> needs unique ids anyway. Cost: a few more lines in this change.</li>
+<li><strong>Button pressed contrast (open).</strong> Recommended: in <code>Button.module.css</code>, the tertiary <code>:active</code> label becomes <code>--st-color-text-default</code>. Cost: it changes the pressed look of every tertiary button on the site, (<code>git grep 'variant="tertiary"'</code> on origin/next, stories excluded: 7 lines, 2026-12-30), so <code>pnpm ds:usage Button</code> and its call-site list join this PR. Other choice: ship with 3.63:1 while pressed and file a separate issue, which the vspec rules do not allow without your say.</li>
+</ol>
+
+<h2>10. Change-specific sections</h2>
+<h3>Which groups get a button, live data 2026-12-30</h3>
+<table id="countTable"></table>
+<p>The issue lists <code>/nodes</code>, which is checked above. <code>/knowledge-graph</code> and <code>/releases</code> show no FilterBar.</p>
+
+<h2>11. Phase 0 checklist</h2>
+<ul class="vspecChecklist">
+<li>[ ] vspec reviewed</li>
+<li>[ ] class table approved (<code>.optionFooter</code>)</li>
+<li>[ ] component choice audit approved</li>
+<li>[ ] open decisions answered</li>
+</ul>
+</main>
+<script src="../conventions/doc-theme-toggle.js"></script>
+<script>
+var DATA={"library": {"Author": [["Becky Alice Head", "80", "", "bex"]], "Type": [["Node", "53", "", "node"], ["Article", "19", "", "article"], ["Case Study", "8", "", "caseStudy"]], "Project": [["Sugartown CMS", "31", "#d1ff1d", "sugartown-cms"], ["Pink Moon Design System", "18", "#ff247d", "sugartown-design-system"], ["Knowledge Graph Viz", "9", "#7c3aed", "knowledge-graph-viz"], ["The Resume Factory", "9", "#2bd4aa", "resume-factory"], ["Mini-repo", "6", "#2bd4aa", "mini-repo"], ["POC: Contentful + Vercel", "4", "#6ce324", "poc"]], "Status": [["deprecated", "16", "", "deprecated"], ["operationalized", "16", "", "operationalized"], ["exploring", "10", "", "exploring"], ["validated", "6", "", "validated"], ["evergreen", "5", "", "evergreen"]], "Tool / Platform": [["Claude Code", "24", "", "claude-code"], ["Gemini", "22", "", "gemini"], ["Claude", "21", "", "claude"], ["Sanity", "16", "", "sanity"], ["ChatGPT", "11", "", "chatgpt"], ["Python", "10", "", "python"], ["Contentful", "7", "", "contentful"], ["Storybook", "7", "", "storybook"], ["CSS", "6", "", "css"], ["React", "6", "", "react"], ["WordPress", "6", "", "wordpress"], ["Claude Design", "5", "", "claude-design"], ["GitHub", "4", "", "github"], ["Mermaid", "3", "", "mermaid"], ["Riversand", "3", "", "riversand"], ["Storyblok", "3", "", "storyblok"], ["Turborepo", "3", "", "turborepo"], ["AEM Assets", "2", "", "aem-assets"], ["Figma / FigJam", "2", "", "figma"], ["Google", "2", "", "google"], ["TypeScript", "2", "", "typescript"], ["Vercel", "2", "", "vercel"], ["Vite", "2", "", "vite"], ["Acquia", "1", "", "acquia"], ["Apple", "1", "", "apple"], ["Celum", "1", "", "celum"], ["ChatGPT (Canvas)", "1", "", "chatgpt-canvas"], ["commercetools", "1", "", "commercetools"], ["CWV", "1", "", "cwv"], ["DevTools", "1", "", "devtools"], ["Drupal", "1", "", "drupal"], ["Eraser.io", "1", "", "eraser-io"], ["Evernote", "1", "", "evernote"], ["eWinery", "1", "", "ewinery"], ["FileMaker Pro", "1", "", "filemaker-pro"], ["Linear", "1", "", "linear"], ["Netlify", "1", "", "netlify"], ["NetworkX", "1", "", "networkx"], ["Next.js", "1", "", "next-js"], ["Notion", "1", "", "notion"], ["OpenAI Codex", "1", "", "codex"], ["Oracle ATG", "1", "", "oracle-atg"], ["SFCC", "1", "", "sfcc"], ["SFMC", "1", "", "sfmc"], ["Shopify", "1", "", "shopify"]], "Category": [["Governance", "19", "#1e1e1e", "governance"], ["Design Systems", "17", "#ff247d", "design-systems"], ["Product & Platform Strategy", "16", "", "product-platform-strategy"], ["Content Architecture", "15", "#0066CC", "content-architecture"], ["Engineering & DX", "13", "#01977a", "engineering-dx"], ["AI", "11", "#b91c68", "ai"], ["Career Engineering", "9", "", "career-engineering"], ["Documentation", "9", "#94A3B8", "documentation"], ["Ways of Working", "7", "", "ways-of-working"], ["Sugartown Notes", "5", "", "sugartown-notes"], ["Visualization", "4", "", "visualization"], ["E-Commerce", "1", "#0592d9", "e-commerce"], ["Project Management", "1", "#2BD4AA", "project-management"]], "Tag": [["Headless", "20", "", "headless"], ["agentic caucus", "14", "", "agentic-caucus"], ["system thinking", "14", "", "system-thinking"], ["Architecture", "13", "", "architecture"], ["Design Tokens", "13", "", "design-tokens"], ["AI Collaboration", "12", "", "ai-collaboration"], ["Content Modeling", "11", "", "content-modeling"], ["Post Mortem", "11", "", "post-mortem"], ["AI Workflows", "10", "", "ai-workflows"], ["Vendor Evaluation", "10", "", "vendor-evaluation"], ["migration", "8", "", "migration"], ["process insight", "8", "", "process-insight"], ["resume-as-code", "8", "", "resume-as-code"], ["tech debt", "8", "", "tech-debt"], ["release management", "7", "", "release-management"], ["version control", "7", "", "version-control"], ["platform strategy", "6", "", "platform-strategy"], ["tooling", "6", "", "tooling"], ["AI Automation", "5", "", "ai-automation"], ["data science", "5", "", "data-science"], ["Design Ops", "5", "", "design-ops"], ["Reusable", "5", "", "reusable"], ["Stakeholder Alignment", "5", "", "stakeholder-alignment"], ["AI Entropy", "4", "", "ai-entropy"], ["Audit", "4", "", "audit"], ["Digital Transformation", "4", "", "digital-transformation"], ["PRD", "4", "", "prd"], ["prompt engineering", "4", "", "prompt-engineering"], ["table", "4", "", "table"], ["Workflow", "4", "", "workflow"], ["AI Ethics", "3", "", "ai-ethics"], ["AI Limitations", "3", "", "ai-limitations"], ["automation", "3", "", "Automation"], ["content ops", "3", "", "content-ops"], ["debugging", "3", "", "debugging"], ["metadata strategy", "3", "", "metadata-strategy"], ["POC", "3", "", "poc"], ["refactoring", "3", "", "refactoring"], ["RFP", "3", "", "rfp"], ["Roadmap", "3", "", "roadmap"], ["taxonomy", "3", "", "taxonomy"], ["ux", "3", "", "ux"], ["ATS", "2", "", "ats"], ["best practices", "2", "", "best-practices"], ["core web vitals", "2", "", "core-web-vitals"], ["customer journey", "2", "", "customer-journey"], ["dashboards", "2", "", "dashboards"], ["omnichannel", "2", "", "omnichannel"], ["prioritization", "2", "", "prioritization"], ["Requirements", "2", "", "requirements"], ["scope creep", "2", "", "scope-creep"], ["SEO", "2", "", "seo"], ["#resist", "1", "", "resist"], ["Agile", "1", "", "agile"], ["AI Hallucinations", "1", "", "ai-hallucinations"], ["API", "1", "", "api"], ["blob", "1", "", "blob"], ["britbox", "1", "", "britbox"], ["Cross-functional Collaboration", "1", "", "cross-functional-collaboration"], ["em dash", "1", "", "em-dash"], ["Retrospective", "1", "", "retrospective"]], "Client": [["<Redacted>", "2", "", "<Redacted>"], ["Backroads", "1", "", "Backroads"], ["Bare Minerals", "1", "", "Bare Minerals"], ["FX Networks", "1", "", "FX Networks"], ["Lyris, Inc.", "1", "", "Lyris, Inc."], ["Sugartown ", "1", "", "Sugartown "], ["Treasury Wine Estates", "1", "", "Treasury Wine Estates"]]}, "articles": {"Author": [["Becky Alice Head", "19", "", "bex"]], "Type": [["Article", "19", "", "article"]], "Project": [["Sugartown CMS", "5", "#d1ff1d", "sugartown-cms"], ["Pink Moon Design System", "4", "#ff247d", "sugartown-design-system"], ["The Resume Factory", "3", "#2bd4aa", "resume-factory"], ["Mini-repo", "2", "#2bd4aa", "mini-repo"], ["POC: Contentful + Vercel", "2", "#6ce324", "poc"], ["Knowledge Graph Viz", "1", "#7c3aed", "knowledge-graph-viz"]], "Tool / Platform": [["Claude Code", "9", "", "claude-code"], ["Sanity", "6", "", "sanity"], ["Claude", "5", "", "claude"], ["Contentful", "4", "", "contentful"], ["Claude Design", "2", "", "claude-design"], ["Gemini", "2", "", "gemini"], ["Riversand", "2", "", "riversand"], ["Storyblok", "2", "", "storyblok"], ["AEM Assets", "1", "", "aem-assets"], ["Apple", "1", "", "apple"], ["ChatGPT", "1", "", "chatgpt"], ["CWV", "1", "", "cwv"], ["Evernote", "1", "", "evernote"], ["Figma / FigJam", "1", "", "figma"], ["GitHub", "1", "", "github"], ["Google", "1", "", "google"], ["Notion", "1", "", "notion"], ["Python", "1", "", "python"], ["React", "1", "", "react"], ["Storybook", "1", "", "storybook"], ["Turborepo", "1", "", "turborepo"], ["Vercel", "1", "", "vercel"], ["WordPress", "1", "", "wordpress"]], "Category": [["Content Architecture", "7", "#0066CC", "content-architecture"], ["Product & Platform Strategy", "7", "", "product-platform-strategy"], ["AI", "6", "#b91c68", "ai"], ["Career Engineering", "3", "", "career-engineering"], ["Design Systems", "3", "#ff247d", "design-systems"], ["Engineering & DX", "2", "#01977a", "engineering-dx"], ["Sugartown Notes", "2", "", "sugartown-notes"], ["Documentation", "1", "#94A3B8", "documentation"], ["Governance", "1", "#1e1e1e", "governance"], ["Ways of Working", "1", "", "ways-of-working"]], "Tag": [["Headless", "7", "", "headless"], ["agentic caucus", "6", "", "agentic-caucus"], ["AI Collaboration", "6", "", "ai-collaboration"], ["Content Modeling", "6", "", "content-modeling"], ["AI Workflows", "5", "", "ai-workflows"], ["data science", "3", "", "data-science"], ["platform strategy", "3", "", "platform-strategy"], ["process insight", "3", "", "process-insight"], ["Vendor Evaluation", "3", "", "vendor-evaluation"], ["Architecture", "2", "", "architecture"], ["ATS", "2", "", "ats"], ["Design Tokens", "2", "", "design-tokens"], ["migration", "2", "", "migration"], ["POC", "2", "", "poc"], ["Post Mortem", "2", "", "post-mortem"], ["resume-as-code", "2", "", "resume-as-code"], ["SEO", "2", "", "seo"], ["Stakeholder Alignment", "2", "", "stakeholder-alignment"], ["system thinking", "2", "", "system-thinking"], ["table", "2", "", "table"], ["#resist", "1", "", "resist"], ["AI Entropy", "1", "", "ai-entropy"], ["API", "1", "", "api"], ["blob", "1", "", "blob"], ["core web vitals", "1", "", "core-web-vitals"], ["customer journey", "1", "", "customer-journey"], ["dashboards", "1", "", "dashboards"], ["Design Ops", "1", "", "design-ops"], ["Digital Transformation", "1", "", "digital-transformation"], ["omnichannel", "1", "", "omnichannel"], ["prompt engineering", "1", "", "prompt-engineering"], ["Requirements", "1", "", "requirements"], ["Retrospective", "1", "", "retrospective"], ["tech debt", "1", "", "tech-debt"], ["ux", "1", "", "ux"], ["version control", "1", "", "version-control"]]}, "case-studies": {"Author": [["Becky Alice Head", "8", "", "bex"]], "Type": [["Case Study", "8", "", "caseStudy"]], "Project": [["Pink Moon Design System", "1", "#ff247d", "sugartown-design-system"], ["POC: Contentful + Vercel", "1", "#6ce324", "poc"], ["Sugartown CMS", "1", "#d1ff1d", "sugartown-cms"]], "Tool / Platform": [["Contentful", "2", "", "contentful"], ["Storybook", "2", "", "storybook"], ["Acquia", "1", "", "acquia"], ["AEM Assets", "1", "", "aem-assets"], ["Celum", "1", "", "celum"], ["Claude Code", "1", "", "claude-code"], ["commercetools", "1", "", "commercetools"], ["CSS", "1", "", "css"], ["Drupal", "1", "", "drupal"], ["eWinery", "1", "", "ewinery"], ["FileMaker Pro", "1", "", "filemaker-pro"], ["GitHub", "1", "", "github"], ["Google", "1", "", "google"], ["Oracle ATG", "1", "", "oracle-atg"], ["React", "1", "", "react"], ["Riversand", "1", "", "riversand"], ["Sanity", "1", "", "sanity"], ["SFCC", "1", "", "sfcc"], ["SFMC", "1", "", "sfmc"], ["Storyblok", "1", "", "storyblok"], ["Turborepo", "1", "", "turborepo"], ["TypeScript", "1", "", "typescript"], ["Vite", "1", "", "vite"]], "Category": [["Product & Platform Strategy", "5", "", "product-platform-strategy"], ["Content Architecture", "4", "#0066CC", "content-architecture"], ["Design Systems", "2", "#ff247d", "design-systems"], ["Ways of Working", "2", "", "ways-of-working"], ["E-Commerce", "1", "#0592d9", "e-commerce"], ["Project Management", "1", "#2BD4AA", "project-management"]], "Tag": [["Vendor Evaluation", "4", "", "vendor-evaluation"], ["Digital Transformation", "3", "", "digital-transformation"], ["Headless", "3", "", "headless"], ["RFP", "3", "", "rfp"], ["Architecture", "2", "", "architecture"], ["Design Ops", "2", "", "design-ops"], ["Design Tokens", "2", "", "design-tokens"], ["migration", "2", "", "migration"], ["prioritization", "2", "", "prioritization"], ["Stakeholder Alignment", "2", "", "stakeholder-alignment"], ["Agile", "1", "", "agile"], ["AI Collaboration", "1", "", "ai-collaboration"], ["Audit", "1", "", "audit"], ["customer journey", "1", "", "customer-journey"], ["omnichannel", "1", "", "omnichannel"], ["Requirements", "1", "", "requirements"], ["taxonomy", "1", "", "taxonomy"], ["tech debt", "1", "", "tech-debt"], ["tooling", "1", "", "tooling"], ["ux", "1", "", "ux"], ["Workflow", "1", "", "workflow"]], "Client": [["<Redacted>", "2", "", "<Redacted>"], ["Backroads", "1", "", "Backroads"], ["Bare Minerals", "1", "", "Bare Minerals"], ["FX Networks", "1", "", "FX Networks"], ["Lyris, Inc.", "1", "", "Lyris, Inc."], ["Sugartown ", "1", "", "Sugartown "], ["Treasury Wine Estates", "1", "", "Treasury Wine Estates"]]}, "nodes": {"Author": [["Becky Alice Head", "53", "", "bex"]], "Type": [["Node", "53", "", "node"]], "Project": [["Sugartown CMS", "25", "#d1ff1d", "sugartown-cms"], ["Pink Moon Design System", "13", "#ff247d", "sugartown-design-system"], ["Knowledge Graph Viz", "8", "#7c3aed", "knowledge-graph-viz"], ["The Resume Factory", "6", "#2bd4aa", "resume-factory"], ["Mini-repo", "4", "#2bd4aa", "mini-repo"], ["POC: Contentful + Vercel", "1", "#6ce324", "poc"]], "Status": [["deprecated", "16", "", "deprecated"], ["operationalized", "16", "", "operationalized"], ["exploring", "10", "", "exploring"], ["validated", "6", "", "validated"], ["evergreen", "5", "", "evergreen"]], "Tool / Platform": [["Gemini", "20", "", "gemini"], ["Claude", "16", "", "claude"], ["Claude Code", "14", "", "claude-code"], ["ChatGPT", "10", "", "chatgpt"], ["Python", "9", "", "python"], ["Sanity", "9", "", "sanity"], ["CSS", "5", "", "css"], ["WordPress", "5", "", "wordpress"], ["React", "4", "", "react"], ["Storybook", "4", "", "storybook"], ["Claude Design", "3", "", "claude-design"], ["Mermaid", "3", "", "mermaid"], ["GitHub", "2", "", "github"], ["ChatGPT (Canvas)", "1", "", "chatgpt-canvas"], ["Contentful", "1", "", "contentful"], ["DevTools", "1", "", "devtools"], ["Eraser.io", "1", "", "eraser-io"], ["Figma / FigJam", "1", "", "figma"], ["Linear", "1", "", "linear"], ["Netlify", "1", "", "netlify"], ["NetworkX", "1", "", "networkx"], ["Next.js", "1", "", "next-js"], ["OpenAI Codex", "1", "", "codex"], ["Shopify", "1", "", "shopify"], ["Turborepo", "1", "", "turborepo"], ["TypeScript", "1", "", "typescript"], ["Vercel", "1", "", "vercel"], ["Vite", "1", "", "vite"]], "Category": [["Governance", "18", "#1e1e1e", "governance"], ["Design Systems", "12", "#ff247d", "design-systems"], ["Engineering & DX", "11", "#01977a", "engineering-dx"], ["Documentation", "8", "#94A3B8", "documentation"], ["Career Engineering", "6", "", "career-engineering"], ["AI", "5", "#b91c68", "ai"], ["Content Architecture", "4", "#0066CC", "content-architecture"], ["Product & Platform Strategy", "4", "", "product-platform-strategy"], ["Visualization", "4", "", "visualization"], ["Ways of Working", "4", "", "ways-of-working"], ["Sugartown Notes", "3", "", "sugartown-notes"]], "Tag": [["system thinking", "12", "", "system-thinking"], ["Headless", "10", "", "headless"], ["Architecture", "9", "", "architecture"], ["Design Tokens", "9", "", "design-tokens"], ["Post Mortem", "9", "", "post-mortem"], ["agentic caucus", "8", "", "agentic-caucus"], ["release management", "7", "", "release-management"], ["resume-as-code", "6", "", "resume-as-code"], ["tech debt", "6", "", "tech-debt"], ["version control", "6", "", "version-control"], ["AI Automation", "5", "", "ai-automation"], ["AI Collaboration", "5", "", "ai-collaboration"], ["AI Workflows", "5", "", "ai-workflows"], ["Content Modeling", "5", "", "content-modeling"], ["process insight", "5", "", "process-insight"], ["Reusable", "5", "", "reusable"], ["tooling", "5", "", "tooling"], ["migration", "4", "", "migration"], ["PRD", "4", "", "prd"], ["AI Entropy", "3", "", "ai-entropy"], ["AI Ethics", "3", "", "ai-ethics"], ["AI Limitations", "3", "", "ai-limitations"], ["Audit", "3", "", "audit"], ["automation", "3", "", "Automation"], ["content ops", "3", "", "content-ops"], ["debugging", "3", "", "debugging"], ["metadata strategy", "3", "", "metadata-strategy"], ["platform strategy", "3", "", "platform-strategy"], ["prompt engineering", "3", "", "prompt-engineering"], ["refactoring", "3", "", "refactoring"], ["Roadmap", "3", "", "roadmap"], ["Vendor Evaluation", "3", "", "vendor-evaluation"], ["Workflow", "3", "", "workflow"], ["best practices", "2", "", "best-practices"], ["data science", "2", "", "data-science"], ["Design Ops", "2", "", "design-ops"], ["scope creep", "2", "", "scope-creep"], ["table", "2", "", "table"], ["taxonomy", "2", "", "taxonomy"], ["AI Hallucinations", "1", "", "ai-hallucinations"], ["britbox", "1", "", "britbox"], ["core web vitals", "1", "", "core-web-vitals"], ["Cross-functional Collaboration", "1", "", "cross-functional-collaboration"], ["dashboards", "1", "", "dashboards"], ["em dash", "1", "", "em-dash"], ["POC", "1", "", "poc"], ["Stakeholder Alignment", "1", "", "stakeholder-alignment"], ["ux", "1", "", "ux"]]}};
+var LIMIT=8, FIXTURE_ORDER={today:['Author','Type','Project','Status','Tool / Platform','Category','Tag','Client'],
+ proposed:['Author','Type','Project','Category','Status','Tool / Platform','Tag','Client'],
+ typefirst:['Author','Type','Category','Project','Status','Tool / Platform','Tag','Client']};
+var archive='library', order='proposed', active={}, open={desk:{},phone:{}};
+function el(tag,attrs,text){var e=document.createElement(tag);for(var k in attrs||{})e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e;}
+function slugId(s){return s.replace(/[^a-z0-9]+/gi,'-').toLowerCase();}
+function render(where,focus){
+  var host=document.getElementById(where);
+  var bar=el('aside',{'class':'filterBar','aria-label':'Filter content ('+where+')'});
+  var head=el('div',{'class':'filterHeader'});head.appendChild(el('span',{'class':'filterTitle monoLabel'},'Filter'));
+  if(Object.keys(active).some(function(k){return active[k].length})){var c=el('button',{type:'button','class':'clearAllButton'},'Clear all');c.onclick=function(){active={};renderAll();};head.appendChild(c);}
+  bar.appendChild(head);
+  var list=el('div',{'class':'facetList'});
+  FIXTURE_ORDER[order].forEach(function(label){
+    var opts=DATA[archive][label]; if(!opts)return;
+    var sel=active[label]||[], isOpen=!!open[where][label];
+    var shown=opts.filter(function(o,i){return isOpen||i<LIMIT||sel.indexOf(o[3])>-1;});
+    var canHide=opts.some(function(o,i){return i>=LIMIT&&sel.indexOf(o[3])<0;});
+    var fs=el('fieldset',{'class':'facetGroup','data-facet':label});
+    fs.appendChild(el('legend',{'class':'facetLabel monoLabel'},label));
+    var listId=where+'-list-'+slugId(label);
+    var ul=el('ul',{'class':'optionList',role:'list',id:listId});
+    shown.forEach(function(o){
+      var id=where+'-'+slugId(label)+'-'+slugId(o[3]);
+      var li=el('li',{'class':'optionItem'});
+      var input=el('input',{type:'checkbox',id:id,'class':'optionCheckbox',value:o[3]});input.checked=sel.indexOf(o[3])>-1;
+      input.onchange=function(){
+        var cur=(active[label]||[]).filter(function(v){return v!==o[3]});if(input.checked)cur.push(o[3]);active[label]=cur;
+        var gone=!input.checked&&!open[where][label]&&opts.indexOf(o)>=LIMIT;
+        renderAll({where:where,facet:label,target:gone?null:id});
+      };
+      var lab=el('label',{'for':id,'class':'optionLabel'});if(o[2])lab.style.setProperty('--chip-color',o[2]);
+      lab.appendChild(el('span',{'class':'optionSwatch'+(o[2]?' optionSwatchColored':''),'aria-hidden':'true'}));
+      lab.appendChild(el('span',{'class':'optionName'},o[0]));
+      lab.appendChild(el('span',{'class':'optionCount','aria-label':o[1]+' items'},'('+o[1]+')'));
+      li.appendChild(input);li.appendChild(lab);ul.appendChild(li);
+    });
+    fs.appendChild(ul);
+    if(order!=='today'&&opts.length>LIMIT&&canHide){
+      var foot=el('div',{'class':'optionFooter'});
+      var text=isOpen?'Show fewer':'Show all '+opts.length;
+      var btn=el('button',{type:'button','class':'button tertiary sm','aria-expanded':String(isOpen),'aria-controls':listId,'aria-label':text+', '+label},text+(isOpen?' ▴':' ▾'));
+      btn.onclick=function(){open[where][label]=!isOpen;render(where,{where:where,facet:label,target:'btn'});measure();};
+      foot.appendChild(btn);fs.appendChild(foot);
+    }
+    list.appendChild(fs);
+  });
+  bar.appendChild(list);
+  var scroll=host.scrollTop;host.textContent='';host.appendChild(bar);host.scrollTop=scroll;
+  if(focus&&focus.where===where){
+    var t=focus.target&&focus.target!=='btn'?document.getElementById(focus.target):null;
+    if(!t){var f=host.querySelector('[data-facet="'+focus.facet+'"] .optionFooter button');t=f;}
+    if(t){t.focus({preventScroll:true});if(focus.target==='btn'&&!open[where][focus.facet])t.scrollIntoView({block:'nearest'});}
+  }
+}
+function offsets(){
+  var bar=document.querySelector('#desk .filterBar'),top=bar.getBoundingClientRect().top,o={column:Math.round(bar.getBoundingClientRect().height)};
+  bar.querySelectorAll('fieldset').forEach(function(f){o[f.dataset.facet]=Math.round(f.getBoundingClientRect().top-top);});return o;
+}
+function measure(){var o=offsets();document.getElementById('measure').textContent='Column '+o.column+'px · Category starts at '+o.Category+'px';}
+function renderAll(focus){
+  render('desk',focus);render('phone',focus);measure();
+  var q=Object.keys(active).filter(function(k){return active[k].length}).map(function(k){var p={'Tool / Platform':'tools',Type:'contentType'}[k]||k.toLowerCase();return p+'='+active[k].join(',');});
+  document.getElementById('urlLine').textContent='/'+archive+(q.length?'?'+q.join('&'):'');
+}
+function reset(){active={};open={desk:{},phone:{}};}
+document.getElementById('archiveSel').onchange=function(e){archive=e.target.value;reset();document.getElementById('drawerTitle').textContent='Filter '+{library:'library',articles:'articles',nodes:'nodes','case-studies':'case studies'}[archive];renderAll();};
+document.getElementById('orderSel').onchange=function(e){order=e.target.value;renderAll();};
+document.getElementById('reset').onclick=function(){reset();renderAll();};
+document.getElementById('drawerClear').onclick=function(){active={};renderAll();};
+document.getElementById('deepLink').onclick=function(){reset();archive='library';document.getElementById('archiveSel').value='library';document.getElementById('drawerTitle').textContent='Filter library';active={'Tool / Platform':['shopify'],Category:['project-management']};renderAll();};
+window.addEventListener('load',function(){
+  renderAll();var o=offsets();
+  var rows=[['','Today','Proposed (A)'],['Column height','4610px',o.column+'px'],['Category starts at','2016px',o.Category+'px'],['Status starts at','476px',o.Status+'px'],['Tool / Platform starts at','658px',o['Tool / Platform']+'px'],['Tag starts at','2473px',o.Tag+'px']];
+  var t=document.getElementById('afterTable');
+  rows.forEach(function(r,i){var tr=el('tr');r.forEach(function(c){tr.appendChild(el(i?'td':'th',{},c));});t.appendChild(tr);});
+  var ct=document.getElementById('countTable'),hdr=el('tr');['Group','/library','/articles','/nodes','/case-studies'].forEach(function(h){hdr.appendChild(el('th',{},h));});ct.appendChild(hdr);
+  FIXTURE_ORDER.proposed.forEach(function(g){var tr=el('tr');tr.appendChild(el('td',{},g));['library','articles','nodes','case-studies'].forEach(function(a){var n=(DATA[a][g]||[]).length;tr.appendChild(el('td',{},n?n+(n>LIMIT?' · button':''):'no group'));});ct.appendChild(tr);});
+});
+</script>
+</body>
+</html>

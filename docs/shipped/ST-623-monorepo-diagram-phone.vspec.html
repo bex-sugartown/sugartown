@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en" data-theme="light-pink-moon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ST-623 vspec: monorepo diagram on a phone</title>
+<link rel="stylesheet" href="../../apps/web/src/design-system/styles/tokens.css">
+<link rel="stylesheet" href="../../apps/web/src/design-system/styles/theme.pink-moon.css">
+<link rel="stylesheet" href="../conventions/doc-base.css">
+<style>
+/* Template-only styles. Every value is a Pink Moon token. The shared base is ../conventions/doc-base.css. */
+:root{--doc-max-width:1000px;--doc-line-height:1.5;--doc-h1-gap:var(--st-space-1);--doc-p-gap:var(--st-space-2)}
+h2{font-size:var(--st-font-size-xl);margin:var(--st-space-8) 0 var(--st-space-2);padding-top:var(--st-space-5);border-top:1px solid var(--st-color-rule-accent)}
+
+.vspecNote{background:var(--st-color-bg-surface);border:1px solid var(--st-color-border-strong);padding:var(--st-space-3) var(--st-space-4);margin:var(--st-space-4) 0;font-size:var(--st-font-size-sm)}
+.vspecPass,.vspecFail{font-weight:var(--st-font-weight-bold);padding:0 var(--st-space-2);border:2px solid var(--st-color-border-strong)}
+.vspecPass{border-color:var(--st-posture-strong)}
+.vspecFail{border-color:var(--st-color-error)}
+.vspecTag{display:inline-block;font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs);font-weight:var(--st-font-weight-bold);padding:var(--st-space-half) var(--st-space-2);border:1px solid var(--st-color-border-strong);color:var(--st-color-text-default);background:var(--st-color-bg-surface-strong)}
+.vspecTagAfter{border-color:var(--st-color-brand-primary);color:var(--st-color-text-brand)}
+.vspecPair{display:grid;grid-template-columns:1fr 1fr;gap:var(--st-space-4)}
+@media (max-width:768px){.vspecPair{grid-template-columns:1fr}}
+.vspecFrame{border:1px solid var(--st-color-border-default);background:var(--st-color-bg-surface);padding:var(--st-space-3);font-size:var(--st-font-size-sm)}
+.vspecCaption{font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs);color:var(--st-color-text-muted);margin-top:var(--st-space-2)}
+.vspecChecklist{list-style:none;padding:0;margin:var(--st-space-2) 0}
+.vspecChecklist li{padding:var(--st-space-1) 0}
+.vspecPhone{width:247px;max-width:100%;height:auto;display:block}
+.vspecWide{width:100%;height:auto;display:block}
+.vspecRow{display:flex;flex-wrap:wrap;gap:var(--st-space-5);align-items:flex-start}
+.vspecRow figure{margin:0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media (max-width:768px){table{display:block;overflow-x:auto}code,h3{overflow-wrap:anywhere}}
+</style>
+</head>
+<body>
+<main>
+<button class="docThemeToggle" id="themeToggle" aria-pressed="false">Switch to dark view</button>
+<h1>ST-623 · Monorepo diagram readable on a phone</h1>
+<p>Issue #623. Phase 0 visual spec. Phone only (767px and below). Desktop does not change.</p>
+<div class="vspecNote"><strong>Status:</strong> awaiting Bex sign-off. No implementation file has changed. Two open decisions, in section 9.</div>
+<div class="vspecNote"><strong>Result at 375px:</strong> scale 0.315 → 0.823. Labels 5.0px → 13.2px. No word, box or arrow changes. Cost: the diagram gets taller, 438px → 1368px (about 1.7 screens of a 812px phone).</div>
+
+<h2>1. Interactive prototype</h2>
+<p>No interaction trigger fires, so no script beyond the theme toggle. Both themes are shown. These are renders by the live site's own Mermaid bundle with the proposed source swapped in.</p>
+<div class="vspecFrame vspecRow" id="prototype"><figure><span class="vspecTag vspecTagAfter">AFTER · light</span><img class="vspecPhone" src="ST-623-after-375-light.webp" alt="Proposed diagram on a 375px phone, light theme: every box on its own row" style="margin-top:var(--st-space-2)"><figcaption class="vspecCaption">375px, shown at true size · light</figcaption></figure><figure><span class="vspecTag vspecTagAfter">AFTER · dark</span><img class="vspecPhone" src="ST-623-after-375-dark.webp" alt="Proposed diagram on a 375px phone, dark theme: every box on its own row" style="margin-top:var(--st-space-2)"><figcaption class="vspecCaption">375px, shown at true size · dark</figcaption></figure></div>
+
+<h2>2. Before and after</h2>
+<h3>375px, light</h3><div class="vspecRow"><figure><span class="vspecTag">BEFORE</span><img class="vspecPhone" src="ST-623-before-live-2026-12-30-375-light.webp" alt="Live diagram at 375px, light: drawn 183px wide, labels about 5px" style="margin-top:var(--st-space-2)"><figcaption class="vspecCaption">Captured 2026-12-30 · sugartown.io/platform/monorepo · 183px wide, labels 5.0px</figcaption></figure><figure><span class="vspecTag vspecTagAfter">AFTER</span><img class="vspecPhone" src="ST-623-after-375-light.webp" alt="Proposed diagram at 375px, light: drawn 247px wide, labels about 13px" style="margin-top:var(--st-space-2)"><figcaption class="vspecCaption">247px wide, labels 13.2px</figcaption></figure></div><h3>375px, dark</h3><div class="vspecRow"><figure><span class="vspecTag">BEFORE</span><img class="vspecPhone" src="ST-623-before-live-2026-12-30-375-dark.webp" alt="Live diagram at 375px, dark: drawn 183px wide, labels about 5px" style="margin-top:var(--st-space-2)"><figcaption class="vspecCaption">Captured 2026-12-30 · sugartown.io/platform/monorepo · 183px wide, labels 5.0px</figcaption></figure><figure><span class="vspecTag vspecTagAfter">AFTER</span><img class="vspecPhone" src="ST-623-after-375-dark.webp" alt="Proposed diagram at 375px, dark: drawn 247px wide, labels about 13px" style="margin-top:var(--st-space-2)"><figcaption class="vspecCaption">247px wide, labels 13.2px</figcaption></figure></div>
+<h3>1280px, light</h3><div class="vspecPair"><figure><span class="vspecTag">BEFORE</span><img class="vspecWide" src="ST-623-before-live-2026-12-30-1280-light.webp" alt="Live diagram on desktop, light" style="margin-top:var(--st-space-2)"><figcaption class="vspecCaption">Captured 2026-12-30 · scale 1.000, 581 × 1391</figcaption></figure><figure><span class="vspecTag vspecTagAfter">AFTER</span><img class="vspecWide" src="ST-623-after-1280-light.webp" alt="Desktop diagram with the proposal, light: unchanged" style="margin-top:var(--st-space-2)"><figcaption class="vspecCaption">Proposed style rule present, committed source · pixel-identical to Before</figcaption></figure></div><h3>1280px, dark</h3><div class="vspecPair"><figure><span class="vspecTag">BEFORE</span><img class="vspecWide" src="ST-623-before-live-2026-12-30-1280-dark.webp" alt="Live diagram on desktop, dark" style="margin-top:var(--st-space-2)"><figcaption class="vspecCaption">Captured 2026-12-30 · scale 1.000, 581 × 1391</figcaption></figure><figure><span class="vspecTag vspecTagAfter">AFTER</span><img class="vspecWide" src="ST-623-after-1280-dark.webp" alt="Desktop diagram with the proposal, dark: unchanged" style="margin-top:var(--st-space-2)"><figcaption class="vspecCaption">Proposed style rule present, committed source · pixel-identical to Before</figcaption></figure></div>
+
+<h2>3. Behaviour annotations</h2>
+<p>Not applicable: the diagram is a static image, not a navigation surface.</p>
+<table>
+<tr><th>Item</th><th>Spec</th></tr>
+<tr><td>Active state</td><td>None</td></tr>
+<tr><td>Hash/anchor behaviour</td><td>Unchanged: <code>#workspace-topology</code></td></tr>
+<tr><td>Scroll-spy</td><td>Unchanged</td></tr>
+<tr><td>Sticky/fixed</td><td>None</td></tr>
+<tr><td>Mobile collapse</td><td>At 767px and below every group stacks one box per row. No sideways scrolling (page scroll width 375 at 375)</td></tr>
+<tr><td>Click side-effects</td><td>None</td></tr>
+</table>
+
+<h2>4. Contrast, measured</h2>
+<p>Colours do not change. Figures are for the diagram as rendered on 2026-12-30.</p>
+<table>
+<tr><th>Pair</th><th>Light ratio</th><th>Dark ratio</th><th>Verdict</th></tr>
+<tr><td>Box text on box fill</td><td>11.91</td><td>13.57</td><td><span class="vspecPass">Pass</span></td></tr>
+<tr><td>Group title on group fill</td><td>11.28</td><td>14.43</td><td><span class="vspecPass">Pass</span></td></tr>
+<tr><td>Arrow label on label fill</td><td>14.88</td><td>17.50</td><td><span class="vspecPass">Pass</span></td></tr>
+<tr><td>Box border on group fill (non-text)</td><td>5.47</td><td>5.13</td><td><span class="vspecPass">Pass</span></td></tr>
+<tr><td>Arrow on page (non-text)</td><td>5.47</td><td>5.99</td><td><span class="vspecPass">Pass</span></td></tr>
+</table>
+<p><strong>Command:</strong> computed colours read with headless Playwright (<code>getComputedStyle</code> on the live SVG), ratios by the WCAG formula. No <code>validate:vspec-contrast</code> sidecar: this file shows images, so there is no live text to measure.</p>
+
+<h2>5. Class naming table</h2>
+<p>No new class. The padding rule is a descendant selector on two existing classes in <code>PlatformHubPage.module.css</code>:</p>
+<pre>@media (max-width: 767px) {
+  .hub .section > section { padding-inline: 0; }
+}</pre>
+<table>
+<tr><th>Class</th><th>Closest existing pattern</th><th>Decision</th></tr>
+<tr><td><code>.hub</code>, <code>.section</code></td><td>Already hold the platform page gutter and section spacing</td><td>Reuse. The hub already has the page gutter, so the diagram's own side padding is a second one (32px each side at 375)</td></tr>
+</table>
+
+<h2>6. Component choice audit</h2>
+<p>No new component. <code>MermaidDiagram</code> (in <code>PageSections.jsx</code>) already rewrites the first flowchart line to <code>TD</code> on a phone (#615). The proposal extends that rewrite to the direction lines inside groups:</p>
+<pre>if (isPhone) resolvedCode = resolvedCode.replace(/^(\s*)direction\s+LR\b/gm, '$1direction TB')</pre>
+<p>The committed <code>.mmd</code> file does not change. <code>ST-623-proposed-phone-render.mmd</code> beside this file is what a phone would draw.</p>
+
+<h2>7. Token list</h2>
+<table>
+<tr><th>Role</th><th>Tokens</th></tr>
+<tr><td>Side padding on a phone</td><td>Literal <code>0</code>, replacing <code>var(--st-page-gutter)</code>. No new token</td></tr>
+<tr><td>Diagram colours and font</td><td>Unchanged</td></tr>
+</table>
+
+<h2>8. Governance checks</h2>
+<table>
+<tr><th>Check</th><th>Applies</th><th>Evidence</th></tr>
+<tr><td>Phase 0 trigger (unreviewed visual format)</td><td>Yes</td><td>This file</td></tr>
+<tr><td>Nav annotations (six)</td><td>No</td><td>Section 3</td></tr>
+<tr><td>Interactive prototype</td><td>No</td><td>Section 1</td></tr>
+<tr><td>CSS class reuse audit</td><td>Yes, no new class</td><td>Section 5</td></tr>
+<tr><td>Component choice audit</td><td>Yes, no new component</td><td>Section 6</td></tr>
+<tr><td>Content Write Gate</td><td>No</td><td>No Sanity write</td></tr>
+<tr><td>Rule-file write gate</td><td>No</td><td>No rule file in scope</td></tr>
+<tr><td>Diagram red-pen gate</td><td>No new claim table</td><td><code>diff</code> of the committed source and the phone render: only the four direction lines differ. No label, box or arrow changes, so <code>docs/diagrams/redpen-platform-architecture-flow.md</code> still covers it</td></tr>
+<tr><td>Chromatic</td><td>Yes at build time</td><td>Touches <code>PageSections.jsx</code> and a stylesheet: bank for the ship</td></tr>
+</table>
+
+<h2>9. Decisions answered</h2>
+<ol>
+<li><strong>Open. Where to stack the boxes.</strong> Recommended: in <code>MermaidDiagram</code>, for every diagram on a phone (one line, no second source to keep in step). Cost: it also applies to any future diagram with a left-to-right group. Alternative: only this diagram, through a new prop.</li>
+<li><strong>Open. Remove the doubled side padding on platform pages.</strong> Recommended: yes. Without it this diagram reaches 0.610 (labels 9.8px) instead of 0.823 (13.2px). Cost: the governance and design system diagrams also get wider (section 10).</li>
+</ol>
+<p>The pictures above are drawn with both recommendations.</p>
+
+<h2>10. Change-specific sections</h2>
+<h3>Options measured at 375px</h3>
+<table>
+<tr><th>Option</th><th>Drawn width</th><th>Scale</th><th>Label size</th></tr>
+<tr><td>Live today</td><td>183px</td><td>0.315</td><td>5.0px</td></tr>
+<tr><td>Padding removed only</td><td>247px</td><td>0.425</td><td>6.8px</td></tr>
+<tr><td>Boxes stacked only</td><td>183px</td><td>0.610</td><td>9.8px</td></tr>
+<tr><td><strong>Stacked and padding removed (proposed)</strong></td><td>247px</td><td>0.823</td><td>13.2px</td></tr>
+<tr><td>Proposed, plus long labels wrapped</td><td>247px</td><td>0.833</td><td>13.3px (not worth a source change)</td></tr>
+</table>
+<h3>Proposed, at other phone widths</h3>
+<table>
+<tr><th>Screen</th><th>Live scale</th><th>Proposed scale</th><th>Proposed label size</th></tr>
+<tr><td>320px</td><td>0.220</td><td>0.640</td><td>10.2px (small)</td></tr>
+<tr><td>375px</td><td>0.315</td><td>0.823</td><td>13.2px</td></tr>
+<tr><td>390px</td><td>0.341</td><td>0.873</td><td>14.0px</td></tr>
+</table>
+<h3>Published diagrams with groups elsewhere</h3>
+<p>The article <code>core-web-vitals-dont-belong-to-frontend</code> and the node <code>architecture-insight-the-sugartown-2-0-system-contract</code> have left-to-right groups. With the rewrite applied at 375px both measured the same as live (scale 0.329, 311 × 338), so the change does not fix or visibly resize them. They are still unreadable on a phone and are outside #623.</p>
+<h3>Other platform diagrams the padding rule widens</h3>
+<p>The release process diagram on the governance page is already at scale 1.000 and stays there.</p>
+<h3>/platform/governance, AI governance diagram, light</h3><div class="vspecRow"><figure><span class="vspecTag">BEFORE</span><img class="vspecPhone" src="ST-623-gov-before-light.webp" alt="Live, light" style="margin-top:var(--st-space-2)"><figcaption class="vspecCaption">Live 2026-12-30 · scale 0.553</figcaption></figure><figure><span class="vspecTag vspecTagAfter">AFTER</span><img class="vspecPhone" src="ST-623-gov-after-light.webp" alt="With the padding rule, light" style="margin-top:var(--st-space-2)"><figcaption class="vspecCaption">scale 0.747</figcaption></figure></div><h3>/platform/governance, AI governance diagram, dark</h3><div class="vspecRow"><figure><span class="vspecTag">BEFORE</span><img class="vspecPhone" src="ST-623-gov-before-dark.webp" alt="Live, dark" style="margin-top:var(--st-space-2)"><figcaption class="vspecCaption">Live 2026-12-30 · scale 0.553</figcaption></figure><figure><span class="vspecTag vspecTagAfter">AFTER</span><img class="vspecPhone" src="ST-623-gov-after-dark.webp" alt="With the padding rule, dark" style="margin-top:var(--st-space-2)"><figcaption class="vspecCaption">scale 0.747</figcaption></figure></div><h3>/platform/design-system, token diagram, light</h3><div class="vspecRow"><figure><span class="vspecTag">BEFORE</span><img class="vspecPhone" src="ST-623-ds-before-light.webp" alt="Live, light" style="margin-top:var(--st-space-2)"><figcaption class="vspecCaption">Live 2026-12-30 · scale 0.718</figcaption></figure><figure><span class="vspecTag vspecTagAfter">AFTER</span><img class="vspecPhone" src="ST-623-ds-after-light.webp" alt="With the padding rule, light" style="margin-top:var(--st-space-2)"><figcaption class="vspecCaption">scale 0.969</figcaption></figure></div><h3>/platform/design-system, token diagram, dark</h3><div class="vspecRow"><figure><span class="vspecTag">BEFORE</span><img class="vspecPhone" src="ST-623-ds-before-dark.webp" alt="Live, dark" style="margin-top:var(--st-space-2)"><figcaption class="vspecCaption">Live 2026-12-30 · scale 0.718</figcaption></figure><figure><span class="vspecTag vspecTagAfter">AFTER</span><img class="vspecPhone" src="ST-623-ds-after-dark.webp" alt="With the padding rule, dark" style="margin-top:var(--st-space-2)"><figcaption class="vspecCaption">scale 0.969</figcaption></figure></div>
+
+<h2>11. Phase 0 checklist</h2>
+<ul class="vspecChecklist">
+<li>[ ] vspec reviewed</li>
+<li>[ ] class table approved</li>
+<li>[ ] component choice audit approved</li>
+<li>[ ] open decisions answered</li>
+</ul>
+</main>
+<script src="../conventions/doc-theme-toggle.js"></script>
+</body>
+</html>

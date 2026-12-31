@@ -2,11 +2,13 @@ import { useState, useEffect } from 'react'
 import { NavLink, useMatch, useLocation } from 'react-router-dom'
 import Drawer from '../Drawer'
 import ContentsStrip from '../ContentsStrip'
-import { PLATFORM_ROUTES, TRUST_LINKS } from '../../lib/routes'
+import { PLATFORM_ROUTES, TRUST_LINKS, getArchivePath } from '../../lib/routes'
 import useScrollspy from '../../lib/useScrollspy'
 import { Sidebar } from '@sugartown/design-system'
 import SidebarNav from '../../design-system/components/sidebar-nav/SidebarNav'
 import styles from './PlatformSidebar.module.css'
+
+const RELEASES_PATH = /** @type {string} */ (getArchivePath('releaseNote'))
 
 const NAV_SECTIONS = [
   {
@@ -19,6 +21,8 @@ const NAV_SECTIONS = [
     to: PLATFORM_ROUTES.governance,
     items: [
       { label: 'Recent releases', to: `${PLATFORM_ROUTES.governance}#recent-releases` },
+      // A page of its own: current on the list and on every release under it (#613)
+      { label: 'Release notes', to: RELEASES_PATH },
       { label: 'Roadmap', to: `${PLATFORM_ROUTES.governance}#roadmap` },
       { label: 'Release process', to: `${PLATFORM_ROUTES.governance}#release-process` },
       { label: 'Site performance', to: `${PLATFORM_ROUTES.governance}#site-performance` },
@@ -84,6 +88,8 @@ function useActiveSection() {
 
   // scrollActiveId wins once the observer fires; fall back to hash seed until then. A hash that
   // no menu item points at, such as a registry section, leaves the page's own item marked (#578).
+  // A release heading can share an id with a Governance section, so nothing is watched there (#613)
+  if (pathname.startsWith(RELEASES_PATH)) return null
   return scrollActiveId ?? (hashId && ALL_HASH_IDS.includes(hashId) ? hashId : null)
 }
 
@@ -94,9 +100,10 @@ function SidebarSection({ section, activeId }) {
 
   // For sub-items that are full routes (no hash), scrollspy never fires — derive
   // active state from the current pathname instead.
-  const resolvedActiveId = activeId ?? (
-    section.items?.find((item) => item.to && !item.to.includes('#') && pathname === item.to)?.to ?? null
-  )
+  const under = (to) => pathname === to || pathname.startsWith(`${to}/`)
+  const pageItem = section.items?.find((item) => item.to && !item.to.includes('#') && under(item.to))
+  const resolvedActiveId = activeId ?? pageItem?.to ?? null
+  const holdsReleases = pageItem?.to === RELEASES_PATH
 
   if (!section.items?.length) {
     return (
@@ -121,7 +128,7 @@ function SidebarSection({ section, activeId }) {
         end
         onClick={() => window.scrollTo(0, 0)}
         className={({ isActive }) =>
-          `${styles.sectionLabel} ${isActive ? styles.sectionLabelActive : ''}`
+          `${styles.sectionLabel} ${isActive || holdsReleases ? styles.sectionLabelActive : ''}`
         }
       >
         {section.label}
@@ -141,7 +148,7 @@ function SidebarSection({ section, activeId }) {
   )
 }
 
-export default function PlatformSidebar() {
+export default function PlatformSidebar({ stripSlotRef }) {
   const activeId = useActiveSection()
   const { pathname } = useLocation()
   const [drawerOpen, setDrawerOpen] = useState(false)
@@ -163,6 +170,7 @@ export default function PlatformSidebar() {
         open={drawerOpen}
         onOpen={() => setDrawerOpen(true)}
         breakpoint="lg"
+        slotRef={stripSlotRef}
       />
       <Drawer
         label="Platform navigation"

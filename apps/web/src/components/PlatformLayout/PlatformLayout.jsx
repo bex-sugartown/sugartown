@@ -5,6 +5,7 @@ import { useSanityDoc } from '../../lib/useSanityDoc'
 import { extractLeadHero } from '../../lib/heroUtils'
 import PlatformSidebar from './PlatformSidebar'
 import { Stack, Container } from '../../design-system'
+import { StripSlotContext } from '../../lib/stripSlot'
 
 function useHashScroll() {
   const { hash, pathname } = useLocation()
@@ -25,6 +26,7 @@ function useHashScroll() {
 export default function PlatformLayout() {
   useHashScroll()
   const [heroSlot, setHeroSlot] = useState(null)
+  const [stripSlot, setStripSlot] = useState(/** @type {HTMLElement | null} */ (null))
   const { data: platformPage, loading: platformLoading } = useSanityDoc(platformHeroQuery)
   const { leadHero: platformHeroSection } = extractLeadHero(platformPage?.sections)
 
@@ -37,13 +39,16 @@ export default function PlatformLayout() {
       {heroSlot}
       <Container size="site" style={{ paddingBlockStart: 'var(--st-space-section-break-detail)' }}>
         <Stack direction={{ base: 'vertical', lg: 'horizontal' }} gap="4" align="start">
-          <PlatformSidebar />
+          <PlatformSidebar stripSlotRef={setStripSlot} />
           {/* #340: width 100% caps <main> at the column when the Stack is vertical (below lg).
               align="start" otherwise sizes it to its widest content, so a wide table pushed the
               page to 655px on a 375px phone instead of scrolling inside its TableWrap. In the
               horizontal layout flex: 1 sets the width and this has no effect. */}
           <main style={{ flex: 1, minWidth: 0, width: '100%' }}>
-            <Outlet context={{ setHeroSlot, platformHeroSection }} />
+            {/* A page's own "Contents" trigger joins the Platform strip (#613) */}
+            <StripSlotContext.Provider value={stripSlot}>
+              <Outlet context={{ setHeroSlot, platformHeroSection }} />
+            </StripSlotContext.Provider>
           </main>
         </Stack>
       </Container>
