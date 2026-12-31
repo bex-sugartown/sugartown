@@ -31,9 +31,15 @@ test('a day adds up one page under its different addresses and lists the top fiv
 
 test('reads every page of results and stores totals only', async () => {
   const calls = []
-  const fetchImpl = async (url) => { calls.push(new URL(url)); return calls.length === 1 ? reply([row('/', 5)], true) : reply([row('/about', 1)]) }
+  const pages = []
+  const fetchImpl = async (url, { body }) => {
+    calls.push(new URL(url))
+    const [{ page, per_page }] = JSON.parse(body).data[0].attributes.queries
+    pages.push([page, per_page])
+    return page === 1 ? reply([row('/', 5)], true) : reply([row('/about', 1)])
+  }
   const out = await collectTraffic({ env, now, fetchImpl })
-  assert.equal(calls.length, 2)
+  assert.deepEqual(pages, [[1, 100], [2, 100]])
   assert.equal(Number(calls[0].searchParams.get('to_ts')), START)
   assert.equal(Number(calls[0].searchParams.get('from_ts')), START - 22 * 3600e3)
   assert.deepEqual(Object.keys(out), ['fetchedAt', 'history'])
