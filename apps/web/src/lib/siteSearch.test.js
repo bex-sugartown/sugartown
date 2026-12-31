@@ -42,9 +42,11 @@ test('misspellings, word starts, accents and summary words match; nonsense does 
 })
 
 test('small words are ignored, unless the query has no others', () => {
-  const search = buildSearch([doc('page', 'About'), doc('node', 'Zebra', { summary: 'A note about it' })])
+  const search = buildSearch([doc('page', 'About'), doc('node', 'Zebra', { summary: 'A note about it' }), doc('node', 'What it costs')])
   assert.equal(search('about').groups[0].type, 'page')
-  assert.deepEqual(rowsOf(search('what is the zebra about?')).map((r) => r.title), ['Zebra'])
+  for (const q of ['what is the zebra about?', "what's a zebra", 'what’s a zebra?']) {
+    assert.deepEqual(rowsOf(search(q)).map((r) => r.title), ['Zebra'], q)
+  }
 })
 
 test('a long summary is cut on a word, an empty one is left out', () => {

@@ -25,6 +25,21 @@
   color: var(--st-color-text-muted);
 }
 
+/* The body-copy link look, as in .detailContent a (pages.module.css) */
+.resultStatus a {
+  color: var(--st-color-link-default);
+  text-decoration: underline;
+  text-decoration-color: var(--st-color-brand-primary);
+  text-decoration-thickness: 1px;
+  text-underline-offset: var(--st-link-underline-offset);
+}
+
+@media (hover: hover) {
+  .resultStatus a:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
 .resultGroups {
   display: flex;
   flex-direction: column;

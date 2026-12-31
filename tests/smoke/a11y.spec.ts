@@ -37,6 +37,7 @@ const ROUTES: { path: string; key?: string; act?: (page: Page) => Promise<void>;
   { path: '/platform/governance', ready: (p) => p.getByRole('heading', { level: 1 }).waitFor() },
   { path: '/platform/design-system/registry', ready: (p) => p.getByRole('heading', { level: 1 }).waitFor() },
   { path: '/search?q=monorepo', key: '/search', ready: (p) => p.getByRole('heading', { level: 2, name: 'Glossary' }).waitFor() },
+  { path: '/search?q=zzzzqq', key: '/search no results', ready: (p) => p.getByText('Nothing matches').waitFor() },
   { path: '/this-route-does-not-exist-smoke-test', ready: (p) => p.getByRole('heading', { level: 1 }).waitFor() },
 ]
 

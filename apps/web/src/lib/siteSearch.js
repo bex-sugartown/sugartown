@@ -18,7 +18,8 @@ const SUMMARY_LENGTH = 190
 
 const STOP_WORDS = new Set(
   ('what which who when where why how did does do is are was were the a an and or of to in on for it that this ' +
-    'with by at as from many much long each about has have had be').split(' '),
+    'with by at as from many much long each about has have had be ' +
+    's t').split(' '), // the ends of "what's" and "don't": words split at the apostrophe
 )
 
 /** Longer pieces rank above a release note with the same match. */
@@ -28,8 +29,8 @@ const plain = (term) => term.normalize('NFD').replace(/[\u0300-\u036f'’]/g, ''
 
 /** Drops small words from a query, unless it has no others: "about" must still find the About page. */
 function queryWords(query) {
-  const words = query.split(/\s+/)
-  const rest = words.filter((word) => !STOP_WORDS.has(plain(word).replace(/[^a-z0-9]/g, '')))
+  const words = query.split(/[\s\p{P}]+/u) // where MiniSearch splits them
+  const rest = words.filter((word) => word && !STOP_WORDS.has(plain(word)))
   return (rest.length ? rest : words).join(' ')
 }
 
