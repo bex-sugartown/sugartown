@@ -1,0 +1,1361 @@
+<!doctype html>
+<html lang="en" data-theme="light-pink-moon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ST-195 vspec: search and answer surface</title>
+<link rel="stylesheet" href="../../apps/web/src/design-system/styles/tokens.css">
+<link rel="stylesheet" href="../../apps/web/src/design-system/styles/theme.pink-moon.css">
+<link rel="stylesheet" href="../conventions/doc-base.css">
+<style>
+:root{--doc-max-width:1280px;--doc-line-height:1.5;--doc-h1-gap:var(--st-space-1);--doc-p-gap:var(--st-space-2)}
+body>main>h2{font-size:var(--st-font-size-xl);margin:var(--st-space-8) 0 var(--st-space-2);padding-top:var(--st-space-5);border-top:1px solid var(--st-color-rule-accent)}
+.vspecNote{background:var(--st-color-bg-surface);border:1px solid var(--st-color-border-strong);padding:var(--st-space-3) var(--st-space-4);margin:var(--st-space-4) 0;font-size:var(--st-font-size-sm)}
+.vspecTag{display:inline-block;font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs);font-weight:var(--st-font-weight-bold);padding:var(--st-space-half) var(--st-space-2);border:1px solid var(--st-color-border-strong);color:var(--st-color-text-default);background:var(--st-color-bg-surface-strong)}
+.vspecTagAfter{border-color:var(--st-color-brand-primary);color:var(--st-color-text-brand)}
+.vspecPair{display:grid;grid-template-columns:1fr 1fr;gap:var(--st-space-4)}
+@media (max-width:768px){.vspecPair{grid-template-columns:1fr}}
+.vspecFrame{border:1px solid var(--st-color-border-default);background:var(--st-color-bg-canvas);font-size:var(--st-font-size-md)}
+.vspecPad{padding:var(--st-space-3)}
+.vspecCaption{font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs);color:var(--st-color-text-muted);margin-top:var(--st-space-2)}
+.vspecChecklist{list-style:none;padding:0}
+.vspecBar{display:flex;flex-wrap:wrap;gap:var(--st-space-3) var(--st-space-5);margin:var(--st-space-3) 0;font-size:var(--st-font-size-sm);align-items:center}
+.vspecBar label{display:inline-flex;gap:var(--st-space-1);align-items:center}
+.vspecBar button{font:inherit;color:var(--st-color-text-brand);background:none;border:0;border-bottom:1px solid currentColor;padding:0;cursor:pointer}
+.vspecPhone{width:375px;max-width:100%;height:760px;border:1px solid var(--st-color-border-strong);display:block}
+html.vspecEmbed body>main>*:not(#prototype){display:none}
+html.vspecEmbed body>main{padding:0;max-width:none}
+html.vspecEmbed #prototype{border:0}
+
+/* packages/design-system/src/components/Button/Button.module.css (class names prefixed here so modules cannot collide) */
+
+.Button_button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--st-space-2);
+  padding: 10px 22px;
+  border-radius: var(--st-radius-button);  
+  border: none;
+  font-family: var(--st-font-family-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease;
+}
+.Button_button:disabled,
+.Button_button[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.Button_button:focus-visible {
+  outline: var(--st-focus-ring);
+  outline-offset: var(--st-focus-ring-offset);
+}
+.Button_sm { font-size: 0.65rem; padding: 8px 14px; }
+.Button_lg { font-size: 0.82rem; padding: 14px 28px; }
+.Button_primary {
+  background-color: var(--st-color-pink-600);   
+  color: var(--st-color-white);
+}
+@media (hover: hover) {
+  .Button_primary:hover:not(:disabled):not([aria-disabled="true"]) {
+    background-color: var(--st-color-pink-700);   
+  }
+}
+.Button_primary:active:not(:disabled):not([aria-disabled="true"]) {
+  background-color: var(--st-color-pink-700);
+  box-shadow: inset 0 0 0 100px var(--st-state-pressed-shade);
+}
+.Button_secondary {
+  background-color: var(--st-color-lime);
+  color: var(--st-color-charcoal);
+}
+@media (hover: hover) {
+  .Button_secondary:hover:not(:disabled):not([aria-disabled="true"]) {
+    background-color: var(--st-color-lime-500);
+  }
+}
+.Button_secondary:active:not(:disabled):not([aria-disabled="true"]) {
+  background-color: var(--st-color-lime-500);
+  box-shadow: inset 0 0 0 100px var(--st-state-pressed-shade);
+}
+.Button_tertiary {
+  background: transparent;
+  border: 1px solid var(--st-button-tertiary-border);
+  color: var(--st-button-tertiary-text);
+}
+@media (hover: hover) {
+  .Button_tertiary:hover:not(:disabled):not([aria-disabled="true"]) {
+    border-color: var(--st-color-border-medium);
+    color: var(--st-color-text-muted);
+  }
+}
+.Button_tertiary:active:not(:disabled):not([aria-disabled="true"]) {
+  border-color: var(--st-color-border-medium);
+  color: var(--st-color-text-default); 
+  box-shadow: inset 0 0 0 100px var(--st-state-pressed-shade);
+}
+@media (forced-colors: active) {
+  @media (hover: hover) {
+    .Button_button:hover:not(:disabled):not([aria-disabled="true"]) {
+      outline: 1px solid Highlight;
+      outline-offset: -1px;
+    }
+  }
+  .Button_button:active:not(:disabled):not([aria-disabled="true"]) {
+    outline: 3px solid Highlight;
+    outline-offset: -3px;
+  }
+  .Button_button:focus-visible {
+    outline: var(--st-focus-ring);
+    outline-offset: var(--st-focus-ring-offset);
+  }
+}
+
+/* packages/design-system/src/components/Field/Field.module.css (class names prefixed here so modules cannot collide) */
+.Field_field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--st-space-1);
+}
+.Field_label {
+  display: block;
+  color: var(--st-color-text-default);
+  cursor: pointer;
+}
+.Field_required {
+  color: var(--st-color-text-brand);
+}
+.Field_helperText {
+  margin: 0;
+  font-family: var(--st-font-family-ui);
+  font-size: var(--st-font-size-xs);
+  color: var(--st-color-text-muted);
+  line-height: 1.4;
+}
+.Field_errorMessage {
+  margin: 0;
+  font-family: var(--st-font-family-ui);
+  font-size: var(--st-font-size-xs);
+  color: var(--st-color-text-brand);
+  line-height: 1.4;
+}
+
+/* apps/web/src/components/Header.module.css (class names prefixed here so modules cannot collide) */
+
+.Header_header {
+  background-color: var(--st-header-bg, var(--st-color-bg-surface));
+  padding: var(--st-spacing-stack-md) 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: box-shadow 200ms ease, border-bottom-color 200ms ease;
+  border-bottom: 1px solid transparent;
+}
+.Header_scrolled {
+  background-color: color-mix(in srgb, var(--st-color-bg-surface) 72%, transparent);
+  backdrop-filter: blur(20px) saturate(1.3);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  border-bottom-color: var(--st-color-border-subtle);
+  box-shadow: var(--st-shadow-header);
+}
+.Header_inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--st-spacing-inline-lg);
+}
+.Header_nav {
+  display: flex;
+  gap: var(--st-spacing-inline-sm);
+  flex: 1;
+  justify-content: center;
+}
+.Header_cta {
+  display: flex;
+  align-items: center;
+  gap: var(--st-spacing-inline-sm);
+}
+.Header_headerCtaButton {
+  padding: var(--st-spacing-inset-xs) var(--st-spacing-inset-md);
+}
+.Header_hamburger {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--st-color-text-primary);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: var(--st-radius-sm);
+  align-items: center;
+  justify-content: center;
+  transition: color 150ms ease;
+}
+@media (hover: hover) {
+  .Header_hamburger:hover {
+    color: var(--st-color-brand-primary);
+  }
+}
+.Header_hamburger:focus-visible {
+  outline: var(--st-focus-ring);
+  outline-offset: var(--st-focus-ring-offset);
+}
+@media (max-width: 768px)  {
+  .Header_nav {
+    display: none;
+  }
+  .Header_headerCtaButton {
+    display: none;
+  }
+  .Header_hamburger {
+    display: flex;
+  }
+  .Header_logoImage {
+    width: 140px;
+  }
+}
+
+/* apps/web/src/components/atoms/NavigationItem.module.css (class names prefixed here so modules cannot collide) */
+.NavItem_navItem {
+  color: var(--st-color-text-primary);
+  text-decoration: none;
+  padding: var(--st-spacing-inset-xs) var(--st-spacing-inline-sm);
+  transition: color 150ms ease;
+  font-weight: 500;
+  position: relative;
+}
+@media (hover: hover) {
+  .NavItem_navItem:hover {
+    color: var(--st-color-brand-primary);
+  }
+}
+.NavItem_navItem.NavItem_active {
+  color: var(--st-color-text-brand); 
+}
+.NavItem_navItem.NavItem_active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: var(--st-spacing-inline-sm);
+  right: var(--st-spacing-inline-sm);
+  height: 2px;
+  background-color: var(--st-color-brand-primary);
+}
+.NavItem_navItem:focus {
+  outline: none;
+}
+.NavItem_navItem:focus-visible {
+  outline: none;
+  color: var(--st-color-brand-primary);
+}
+.NavItem_navItem:focus-visible::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: var(--st-spacing-inline-sm);
+  right: var(--st-spacing-inline-sm);
+  height: 2px;
+  background-color: var(--st-color-brand-primary);
+}
+.NavItem_dropdown {
+  position: relative;
+}
+.NavItem_dropdownTrigger {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.NavItem_chevron {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 4px solid currentColor;
+  transition: transform 150ms ease;
+  margin-top: 1px;
+}
+.NavItem_dropdown.NavItem_open .NavItem_chevron {
+  transform: rotate(180deg);
+}
+.NavItem_dropdownMenu {
+  position: absolute;
+  top: calc(100% + var(--st-spacing-stack-xs));
+  left: 0;
+  min-width: 200px;
+  background-color: var(--st-color-bg-surface-strong);
+  backdrop-filter: blur(var(--st-effect-backdrop-blur-md));
+  -webkit-backdrop-filter: blur(var(--st-effect-backdrop-blur-md));
+  border: 1px solid var(--st-color-border-medium);
+  border-radius: var(--st-radius-md);
+  box-shadow: var(--st-shadow-md);
+  padding: var(--st-spacing-stack-xs) 0;
+  z-index: 200;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity 150ms ease, transform 150ms ease, visibility 150ms ease;
+  isolation: isolate;
+}
+.NavItem_dropdown.NavItem_open .NavItem_dropdownMenu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.NavItem_childItem {
+  display: block;
+  padding: var(--st-spacing-inset-xs) var(--st-spacing-inset-md);
+  color: var(--st-color-text-primary);
+  text-decoration: none;
+  font-size: var(--st-font-size-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+@media (hover: hover) {
+  .NavItem_childItem:hover {
+    color: var(--st-color-brand-primary);
+    background-color: var(--st-color-bg-elevated);
+  }
+}
+.NavItem_childItem:focus {
+  outline: none;
+}
+.NavItem_childItem:focus-visible {
+  color: var(--st-color-brand-primary);
+  background-color: var(--st-color-bg-elevated);
+}
+:global([data-theme="dark-pink-moon"]) .NavItem_dropdownMenu {
+  background-color: var(--st-color-midnight-800);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+@media (max-width: 768px)  {
+  .NavItem_dropdownMenu {
+    position: static;
+    box-shadow: none;
+    border: none;
+    padding-left: var(--st-spacing-inline-md);
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    min-width: auto;
+    background-color: transparent;
+  }
+}
+
+/* apps/web/src/pages/pages.module.css (class names prefixed here so modules cannot collide) */
+.pages_archivePage {
+  width: 100%;          
+  max-width: 1164px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 5rem;
+  box-sizing: border-box;
+}
+.pages_archiveEmpty {
+  color: var(--st-color-text-muted);
+  font-size: 1rem;
+  padding: 2rem 0;
+  text-align: center;
+}
+/* packages/design-system/src/styles/type.module.css (class names prefixed here so modules cannot collide) */
+
+.type_headingPage {
+  font-family: var(--st-font-family-narrative);
+  font-size: var(--st-font-page-h1);
+  font-weight: var(--st-font-weight-normal);
+  line-height: var(--st-line-height-tight);
+}
+.type_heading1 {
+  font-family: var(--st-font-family-narrative);
+  font-size: var(--st-font-heading-1);
+  font-weight: var(--st-font-weight-bold);
+  line-height: var(--st-line-height-tight);
+}
+.type_heading2 {
+  font-family: var(--st-font-family-narrative);
+  font-size: var(--st-font-heading-2);
+  font-weight: var(--st-font-weight-bold);
+  line-height: var(--st-line-height-tight);
+}
+.type_heading3 {
+  font-family: var(--st-font-family-narrative);
+  font-size: var(--st-font-heading-3);
+  font-weight: var(--st-font-weight-semibold);
+  line-height: var(--st-line-height-snug);
+}
+.type_heading4 {
+  font-family: var(--st-font-family-narrative);
+  font-size: var(--st-font-heading-4);
+  font-weight: var(--st-font-weight-semibold);
+  line-height: var(--st-line-height-snug);
+}
+@media (max-width: 768px)  {
+  .type_heading1 {
+    font-size: var(--st-font-heading-2);
+  }
+  .type_heading2 {
+    font-size: var(--st-font-heading-3);
+  }
+  .type_heading3 {
+    font-size: var(--st-font-size-xl);
+  }
+}
+.type_monoLabel {
+  font-family: var(--st-label-font);
+  font-size: var(--st-label-size);
+  font-weight: var(--st-label-weight);
+  letter-spacing: var(--st-label-tracking);
+  text-transform: uppercase;
+}
+.type_visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* packages/design-system/src/styles/rules.module.css (class names prefixed here so modules cannot collide) */
+
+.rules_dottedRule {
+  position: relative;
+}
+.rules_dottedRule::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--st-color-rule-accent) 0 2px,
+    transparent 2px 6px
+  );
+  background-repeat: repeat-x;
+}
+
+/* packages/design-system/src/components/Container/Container.module.css (class names prefixed here so modules cannot collide) */
+.Container_container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: var(--st-page-gutter);
+}
+.Container_reading { max-width: var(--st-width-detail); }
+.Container_detail  { max-width: var(--st-width-detail-wide); }
+.Container_archive { max-width: var(--st-width-archive); }
+.Container_site    { max-width: var(--st-width-site); }
+
+/* packages/design-system/src/components/Input/Input.module.css (class names prefixed here so modules cannot collide) */
+.Input_input {
+  display: block;
+  width: 100%;
+  padding-inline: var(--st-space-3);
+  padding-block: var(--st-space-2);
+  font-family: var(--st-font-family-ui);
+  font-size: var(--st-font-size-sm);
+  color: var(--st-color-text-default);
+  background: var(--st-color-bg-surface);
+  border: 1px solid var(--st-color-border-default);
+  border-radius: 0;
+  outline: none;
+  appearance: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.Input_input::placeholder {
+  color: var(--st-color-text-muted);
+}
+@media (hover: hover) {
+  .Input_input:hover:where(:not(:disabled)) {
+    border-color: var(--st-color-border-strong);
+  }
+  .Input_error:hover {
+    border-color: var(--st-color-brand-primary);
+  }
+}
+.Input_input:focus {
+  border-color: var(--st-color-focus);
+  box-shadow: 0 0 0 2px var(--st-color-bg-elevated);
+}
+.Input_error {
+  border-color: var(--st-color-brand-primary);
+}
+.Input_error:focus {
+  border-color: var(--st-color-brand-primary);
+  box-shadow: 0 0 0 2px var(--st-color-brand-primary-tint-10);
+}
+.Input_disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+@media (forced-colors: active) {
+  .Input_input:focus {
+    outline: var(--st-focus-ring);
+    outline-offset: var(--st-focus-ring-offset);
+  }
+}
+
+/* packages/design-system/src/components/IconButton/IconButton.module.css (class names prefixed here so modules cannot collide) */
+
+.IconButton_iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: var(--st-icon-button-bg);
+  color: var(--st-color-text-muted);
+  border: 1px solid var(--st-chip-border);
+  cursor: pointer;
+  transition:
+    color 150ms ease,
+    border-color 150ms ease,
+    background-color 150ms ease,
+    transform 200ms ease,
+    box-shadow 200ms ease;
+}
+.IconButton_square { border-radius: var(--st-radius-xs); }
+.IconButton_circle { border-radius: var(--st-radius-full); }
+@media (hover: hover) {
+  .IconButton_iconButton:hover:not(:disabled):not([aria-disabled="true"]) {
+    color: var(--st-color-brand-primary);
+    border-color: var(--st-color-brand-primary);
+    background-color: var(--st-icon-button-bg);
+    transform: translateY(-1px);
+    box-shadow: var(--st-state-hover-glow);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  @media (hover: hover) {
+    .IconButton_iconButton:hover:not(:disabled):not([aria-disabled="true"]) {
+      transform: none;
+    }
+  }
+}
+.IconButton_iconButton.IconButton_iconButtonActive {
+  background-color: var(--st-color-text-default);
+  border-color: var(--st-color-text-default);
+  color: var(--st-color-bg-canvas);
+}
+@media (hover: hover) {
+  .IconButton_iconButton.IconButton_iconButtonActive:hover:not(:disabled):not([aria-disabled="true"]) {
+    background-color: var(--st-color-text-default);
+    border-color: var(--st-color-pink);
+    color: var(--st-color-bg-canvas);
+    transform: none;
+  }
+}
+.IconButton_iconButton:active:not(:disabled):not([aria-disabled="true"]) {
+  color: var(--st-color-text-default);
+  border-color: var(--st-color-pink);
+  transform: none;
+  box-shadow: inset 0 0 0 100px var(--st-state-pressed-shade);
+}
+.IconButton_iconButton.IconButton_iconButtonActive:active:not(:disabled):not([aria-disabled="true"]) {
+  color: var(--st-color-bg-canvas);
+}
+.IconButton_iconButton:focus-visible {
+  outline: var(--st-focus-ring);
+  outline-offset: var(--st-focus-ring-offset);
+}
+.IconButton_iconButton:disabled,
+.IconButton_iconButton[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+@media (forced-colors: active) {
+  @media (hover: hover) {
+    .IconButton_iconButton:hover:not(:disabled) {
+      outline: 1px solid Highlight;
+      outline-offset: -1px;
+    }
+  }
+  .IconButton_iconButton:active:not(:disabled) {
+    outline: 3px solid Highlight;
+    outline-offset: -3px;
+  }
+  .IconButton_iconButton:focus-visible {
+    outline: var(--st-focus-ring);
+    outline-offset: var(--st-focus-ring-offset);
+  }
+}
+
+/* packages/design-system/src/components/List/List.module.css (class names prefixed here so modules cannot collide) */
+
+.List_listBlock {
+  container-type: inline-size;
+}
+.List_listHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 4px;
+}
+.List_listHeadTitle {
+  font-family: var(--st-font-narrative);
+  font-weight: 500;
+  font-size: 26px;
+  margin: 0;
+  color: var(--st-color-text-primary);
+  letter-spacing: -0.01em;
+}
+.List_listHeadCount {
+  font-family: var(--st-font-family-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--st-color-text-muted);
+  letter-spacing: 0.06em;
+}
+.List_columnHeads {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 0 2px var(--st-space-1);
+  color: var(--st-color-text-muted);
+}
+.List_columnHeads span:first-child {
+  flex: 0 0 138px;
+}
+.List_columnHeads span:nth-child(2) {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.List_columnHeads span:last-child {
+  flex: 0 0 96px;
+  text-align: right;
+}
+.List_list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--st-color-rule-section);
+  border-bottom: 1px solid var(--st-color-rule-section);
+}
+.List_row {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 13px 2px 14px;
+  text-decoration: none;
+  color: inherit;
+  transition: background 120ms ease;
+}
+.List_rowLink {
+  cursor: pointer;
+}
+.List_row::after {
+  left: 2px;
+  right: 2px;
+}
+.List_list li:last-child .List_row::after {
+  display: none;
+}
+.List_rowTag {
+  flex: 0 0 138px;
+  font-family: var(--st-font-family-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--st-color-text-muted);
+  padding-right: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  align-self: stretch;
+}
+.List_rowTagText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.List_rowTitle {
+  flex: 1 1 auto;
+  align-self: center; 
+  min-width: 0;
+  padding-right: 16px;
+  font-family: var(--st-font-narrative);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--st-color-text-primary);
+  transition: color 120ms ease;
+}
+.List_rowDate {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  align-self: center;
+  font-family: var(--st-font-family-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--st-color-text-muted);
+  letter-spacing: 0.04em;
+}
+@media (hover: hover) {
+  .List_rowLink:hover {
+    background-color: var(--st-color-lime-100);
+    text-decoration: none;
+  }
+}
+@media (hover: hover) {
+  .List_register .List_rowLink:hover {
+    background-image:
+      linear-gradient(var(--st-color-rule-accent), var(--st-color-rule-accent)),
+      linear-gradient(var(--st-color-rule-accent), var(--st-color-rule-accent));
+    background-repeat: no-repeat, no-repeat;
+    background-origin: border-box;
+    background-size: 1px 100%, 1px 100%;
+    background-position: 140px 0, calc(100% - 114px) 0;
+  }
+}
+@media (hover: hover) {
+  .List_rowLink:hover .List_rowTitle {
+    color: var(--st-color-ink); 
+    text-decoration-color: var(--st-color-pink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+}
+@media (hover: hover) {
+  .List_rowLink:hover .List_rowTag,
+  .List_rowLink:hover .List_rowDate {
+    color: var(--st-color-text-muted);
+    text-decoration: none;
+  }
+}
+@media (hover: hover) {
+  [data-theme="dark-pink-moon"] .List_rowLink:hover {
+    background-color: var(--st-color-lime-100);
+  }
+}
+@media (hover: hover) {
+  [data-theme="dark-pink-moon"] .List_rowLink:hover .List_rowTag,
+  [data-theme="dark-pink-moon"] .List_rowLink:hover .List_rowDate {
+    color: var(--st-color-ink);
+  }
+}
+.List_register {
+  position: relative;
+  border-top: 2px solid var(--st-color-rule-section); 
+  background-image:
+    linear-gradient(var(--st-color-rule-accent), var(--st-color-rule-accent)),
+    linear-gradient(var(--st-color-rule-accent), var(--st-color-rule-accent));
+  background-repeat: no-repeat, no-repeat;
+  background-size: 1px calc(100% - 20px), 1px calc(100% - 20px);
+  background-position: 140px 10px, calc(100% - 114px) 10px;
+}
+.List_register .List_rowDate {
+  flex: 0 0 96px;
+  text-align: right;
+}
+@container (max-width: 560px) {
+  .List_columnHeads {
+    display: none;
+  }
+  .List_register {
+    background-image: none;
+  }
+  @media (hover: hover) {
+    .List_register .List_rowLink:hover {
+      background-image: none;
+    }
+  }
+  .List_row {
+    flex-wrap: wrap;
+    gap: 5px 12px;
+    padding: 13px 0 15px;
+  }
+  .List_rowTag {
+    flex: 1 1 auto;
+    order: 1;
+    padding-right: 0;
+    min-width: 0;
+  }
+  .List_rowDate {
+    order: 2;
+    margin-left: auto;
+    flex: 0 0 auto !important;
+    text-align: right !important;
+  }
+  .List_rowTitle {
+    order: 3;
+    flex-basis: 100%;
+    padding-right: 0;
+    font-size: 19px;
+    line-height: 1.22;
+  }
+}
+.List_rowLink:active {
+  background-color: var(--st-color-lime-100);
+  box-shadow: inset 0 0 0 100px var(--st-state-pressed-shade);
+}
+.List_rowLink:active .List_rowTitle {
+  color: var(--st-color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--st-color-pink);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.List_rowLink:focus-visible {
+  outline: var(--st-focus-ring);
+  outline-offset: calc(var(--st-focus-ring-offset) * -1);
+}
+@media (forced-colors: active) {
+  @media (hover: hover) {
+    .List_rowLink:hover {
+      outline: 1px solid Highlight;
+      outline-offset: -1px;
+    }
+  }
+  .List_rowLink:active {
+    outline: 3px solid Highlight;
+    outline-offset: -3px;
+  }
+  .List_rowLink:focus-visible {
+    outline: var(--st-focus-ring);
+    outline-offset: var(--st-focus-ring-offset);
+  }
+}
+
+/* packages/design-system/src/components/Callout/Callout.module.css (class names prefixed here so modules cannot collide) */
+
+.Callout_callout {
+  --_callout-accent: var(--st-color-pink);
+  border-top:    2px solid var(--_callout-accent);
+  border-right:  1px solid var(--st-color-rule-accent);
+  border-bottom: 1px solid var(--st-color-rule-accent);
+  border-left:   1px solid var(--st-color-rule-accent);
+  margin: var(--st-callout-margin-block) 0;
+  display: grid;
+  grid-template-columns: var(--st-callout-label-width) 1fr;
+  align-items: start;
+}
+.Callout_labelCol {
+  background: var(--st-card-label-bg);    
+  border-right: 1px solid var(--st-color-rule-accent);
+  padding: 1rem 1rem 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; 
+  gap: 0.3rem;
+  align-self: stretch;
+}
+.Callout_number {
+  font-family: var(--st-font-family-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--_callout-accent);
+  line-height: 1;
+}
+.Callout_label {
+  line-height: 1.3;
+  color: var(--st-color-text-default);
+  word-break: break-word;
+}
+@media (max-width: 640px) {
+  .Callout_callout { grid-template-columns: 1fr; }
+  .Callout_labelCol {
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding-block: 0.6rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--st-color-rule-accent);
+  }
+}
+.Callout_body {
+  background: var(--st-metadata-body-bg);  
+  padding: 1rem 1.25rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--st-color-text-default);
+  align-self: stretch; 
+  display: flex;
+  flex-direction: column;
+  justify-content: center; 
+}
+.Callout_body p { margin: 0; }
+.Callout_body p + p { margin-top: 0.75rem; }
+.Callout_body a {
+  color: var(--st-color-accent);
+  font-weight: 600;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+[data-theme="light-pink-moon"] .Callout_info    { --_callout-accent: var(--st-color-pink);       }
+[data-theme="light-pink-moon"] .Callout_tip     { --_callout-accent: var(--st-color-violet-700); }
+[data-theme="light-pink-moon"] .Callout_warn    { --_callout-accent: var(--st-color-orange-800); }
+[data-theme="light-pink-moon"] .Callout_danger  { --_callout-accent: var(--st-color-maroon);     }
+[data-theme="light-pink-moon"] .Callout_info .Callout_number { color: var(--st-color-text-brand); }
+.Callout_info    { --_callout-accent: var(--st-color-pink);       }
+.Callout_tip     { --_callout-accent: var(--st-color-violet);     }
+.Callout_warn    { --_callout-accent: var(--st-color-orange-400); }
+.Callout_danger  { --_callout-accent: var(--st-color-maroon-300); }
+.Callout_banner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  grid-template-columns: unset;
+  padding: 0.75rem 1.25rem;
+  background: var(--st-callout-banner-bg);  
+  border-right-color: var(--st-color-border-strong);
+  border-bottom-color: var(--st-color-border-strong);
+  border-left-color: var(--st-color-border-strong);
+  margin: 0;
+}
+.Callout_bannerLabel {
+  color: var(--_callout-accent);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+[data-theme="light-pink-moon"] .Callout_bannerLabel { color: var(--st-color-text-brand); }
+.Callout_bannerBody {
+  flex: 1;          
+  min-width: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--st-color-text-default);
+}
+.Callout_bannerBody p { margin: 0; }
+@media (max-width: 640px) {
+  .Callout_banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  .Callout_bannerBody { align-self: stretch; }
+}
+
+/* packages/design-system/src/components/Skeleton/Skeleton.module.css (class names prefixed here so modules cannot collide) */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.Skeleton_skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--st-color-bg-subtle) 25%,
+    var(--st-color-bg-surface-strong) 50%,
+    var(--st-color-bg-subtle) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--st-radius-xs);
+}
+@media (prefers-reduced-motion: reduce) {
+  .Skeleton_skeleton {
+    animation: none;
+  }
+}
+.Skeleton_text {
+  height: 1em;
+  width: 100%;
+  border-radius: var(--st-radius-xs);
+}
+.Skeleton_block {
+  height: var(--st-space-8);
+  width: 100%;
+  border-radius: var(--st-radius-xs);
+}
+.Skeleton_circle {
+  width: var(--st-space-6);
+  height: var(--st-space-6);
+  border-radius: var(--st-radius-full);
+}
+
+/* packages/design-system/src/components/Citation/Citation.module.css (class names prefixed here so modules cannot collide) */
+
+.Citation_marker {
+  display: inline;
+  vertical-align: super;
+  font-size: var(--st-citation-size);
+  line-height: 1;
+}
+.Citation_markerLink {
+  display: inline-block;
+  background-color: var(--st-citation-marker-bg);
+  color: var(--st-citation-marker-color);
+  font-family: var(--st-citation-font);
+  font-size: var(--st-citation-size);
+  font-weight: var(--st-font-weight-bold);
+  line-height: 1;
+  padding: 0;
+  border-radius: 0;
+  text-decoration: none;
+  transition: opacity 0.15s ease;
+}
+@media (hover: hover) {
+  .Citation_markerLink:hover {
+    opacity: 0.85;
+  }
+}
+.Citation_markerLink:active {
+  opacity: 1;
+  background-color: var(--st-color-text-default);
+  color: var(--st-color-bg-canvas);
+}
+.Citation_markerLink:focus-visible {
+  outline: var(--st-focus-ring);
+  outline-offset: var(--st-focus-ring-offset);
+}
+.Citation_zone {
+  border-top: 1px dashed var(--st-citation-zone-border);
+  padding-top: var(--st-citation-zone-gap);
+  margin-top: var(--st-citation-zone-gap);
+  display: flex;
+  flex-direction: column;
+  gap: var(--st-space-1);
+}
+.Citation_note {
+  font-family: var(--st-citation-font);
+  font-size: var(--st-citation-size);
+  line-height: var(--st-line-height-normal);
+  color: var(--st-citation-color);
+  margin: 0;
+}
+.Citation_index {
+  color: var(--st-citation-index-color);
+  font-weight: var(--st-font-weight-bold);
+  margin-right: 0.4em;
+}
+.Citation_note a {
+  color: var(--st-color-link-default);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media (hover: hover) {
+  .Citation_note a:hover {
+    opacity: 0.85;
+  }
+}
+.Citation_backLink {
+  color: var(--st-color-link-default);
+  text-decoration: none;
+  margin-left: 0.25em;
+}
+@media (hover: hover) {
+  .Citation_backLink:hover {
+    text-decoration: underline;
+  }
+}
+.Citation_backLink:active {
+  color: var(--st-color-text-default);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+.Citation_backLink:focus-visible {
+  outline: var(--st-focus-ring);
+  outline-offset: var(--st-focus-ring-offset);
+}
+
+
+/* ════ NEW: apps/web/src/pages/SearchPage.module.css ════ */
+.title{margin:0 0 var(--st-space-5);color:var(--st-color-brand-primary)}
+.searchForm{display:flex;align-items:flex-end;gap:var(--st-space-3)}
+.searchForm>:first-child{flex:1;min-width:0}
+.searchForm>button{min-height:2.25rem}
+.searchForm>[hidden]{display:none}
+.resultStatus{margin:var(--st-space-4) 0 var(--st-space-6);font-family:var(--st-font-family-mono);font-size:var(--st-font-size-xs);color:var(--st-color-text-muted)}
+.resultGroups{display:flex;flex-direction:column;gap:var(--st-space-7)}
+.resultGroups>*>.Button_button{margin-top:var(--st-space-3)}
+
+/* ════ NEW: one class in packages/design-system List.module.css ════ */
+.List_rowSummary{display:block;margin-top:var(--st-space-1);font-family:var(--st-font-family-ui);font-size:var(--st-font-size-sm);font-weight:var(--st-font-weight-normal);line-height:1.45;color:var(--st-color-text-muted)}
+@media (hover:hover){.List_rowLink:hover .List_rowSummary{color:var(--st-color-ink)}}
+.List_rowLink:active .List_rowSummary{color:var(--st-color-ink)}
+
+/* ════ CHANGED: Citation.module.css, so a marker keeps its own colour inside a Callout ════ */
+.Citation_marker .Citation_markerLink{color:var(--st-citation-marker-color)}
+
+/* ════ CHANGED: Header.module.css, phones only ════ */
+@media (max-width:768px){.Header_cta .headerThemeToggle{display:none}}
+</style>
+</head>
+<body>
+<main>
+<button class="docThemeToggle" id="themeToggle" aria-pressed="false">Switch to dark view</button>
+<h1>ST-195 · Search and answer surface</h1>
+<p>Issue #195. Phase 0 visual spec for #39 (search) and #196 (answers). Class names are the production names; styles copied from an existing component carry that component's name as a prefix.</p>
+<div class="vspecNote"><strong>Status:</strong> approved as drawn by Bex, 2026-12-31.</div>
+
+<h2>1. Interactive prototype</h2>
+<p>Type in the box: it searches 294 real pages (published content listed in the live sitemap on 2026-12-31) with the engine #194 chose.</p>
+<div class="vspecBar" id="vbar">
+ <span><strong>Show:</strong> <label><input type="radio" name="mode" value="search" checked> Search only (#39 phases 1 and 2)</label> <label><input type="radio" name="mode" value="ask"> With answers (#39 phase 3)</label></span>
+ <span><strong>Page state:</strong> <label><input type="radio" name="st" value="ok" checked> working</label> <label><input type="radio" name="st" value="loading"> loading</label> <label><input type="radio" name="st" value="error"> error</label></span>
+ <span><strong>Try:</strong> <button data-q="monorepo">monorepo</button> · <button data-q="monorpo">monorpo (misspelled)</button> · <button data-q="zzzzqq">no results</button> · <button data-q="">empty</button></span>
+ <span id="vask" hidden><strong>Ask:</strong> <button data-ask="What replaced Oracle ATG at the beauty retailer?">answered</button> · <button data-ask="Does the site cover Kubernetes autoscaling?">not covered</button> · <button data-ask="!loading">loading</button> · <button data-ask="!error">error</button></span>
+</div>
+<div class="vspecFrame" id="prototype">
+ <div class="Header_header" style="position:static">
+  <div class="Container_container Container_site Header_inner">
+   <a href="#prototype" class="Header_logoLink"><img src="ST-195-logo.webp" alt="Logo: Sugartown Digital" width="180" height="73" class="Header_logoImage"></a>
+   <nav class="Header_nav" aria-label="Main"><a class="NavItem_navItem" data-cell="nav">Platform</a><a class="NavItem_navItem">Work</a><a class="NavItem_navItem">Library</a><a class="NavItem_navItem">About</a></nav>
+   <div class="Header_cta">
+    <a class="Button_button Button_primary Header_headerCtaButton">Contact</a>
+    <a href="#q" id="hsearch" class="IconButton_iconButton IconButton_circle IconButton_iconButtonActive" aria-label="Search" title="Search" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></a>
+    <button class="IconButton_iconButton IconButton_circle headerThemeToggle" aria-label="Switch to dark theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    <button class="Header_hamburger" aria-label="Open menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/></svg></button>
+   </div>
+  </div>
+ </div>
+ <div class="pages_archivePage" id="surface">
+  <div class="title type_headingPage" role="heading" aria-level="2" data-cell="title">Search</div>
+  <form class="searchForm" role="search" id="form">
+   <div class="Field_field">
+    <label class="Field_label type_monoLabel" for="q" id="qlabel" data-cell="label">Search this site</label>
+    <input class="Input_input" type="search" id="q" autocomplete="off" aria-describedby="status">
+   </div>
+   <button class="Button_button Button_primary" type="submit" id="ask" hidden>Ask</button>
+  </form>
+  <div id="answer" aria-live="polite"></div>
+  <p class="resultStatus" id="status" role="status" data-cell="status"></p>
+  <div class="resultGroups" id="groups"></div>
+ </div>
+</div>
+<h3>Phone, 375px</h3>
+<p>The same prototype at phone width, drawn by the browser with the phone rules.</p>
+<iframe class="vspecPhone" id="phone" title="Prototype at phone width"></iframe>
+
+<h3>Every answer state</h3>
+<p>Phase 3 only. The label on the left is what tells a reader the text is AI-written.</p>
+<div class="vspecFrame vspecPad" id="states"></div>
+
+<h2>2. Before and after</h2>
+<div class="vspecPair">
+ <div class="vspecFrame vspecPad"><span class="vspecTag">BEFORE</span>
+  <figure style="margin:var(--st-space-2) 0 0"><img src="ST-195-before-live-2026-12-31-desktop.webp" alt="Live header at desktop width: logo, four menu items, Contact button and theme button"><figcaption class="vspecCaption">Captured 2026-12-31 · sugartown.io/glossary, 1280px</figcaption></figure>
+  <figure style="margin:var(--st-space-4) 0 0"><img style="max-width:375px;width:100%" src="ST-195-before-live-2026-12-31-phone.webp" alt="Live header at phone width: logo, theme button and menu button"><figcaption class="vspecCaption">Captured 2026-12-31 · sugartown.io/glossary, 375px</figcaption></figure></div>
+ <div class="vspecFrame vspecPad"><span class="vspecTag vspecTagAfter">AFTER</span>
+  <p>Header: a search button sits beside the theme button. On phones it takes the theme button's place in the header, because the menu already holds one.</p>
+  <p>Page: <code>/search</code> is new, so it has no Before.</p>
+  <div class="vspecCaption">Source: section 1</div></div>
+</div>
+
+<h2>3. Behaviour annotations</h2>
+<table>
+<tr><th>Item</th><th>Spec</th></tr>
+<tr><td>Active state</td><td>On <code>/search</code> the header button takes the IconButton selected look (solid fill) and <code>aria-current="page"</code>. Elsewhere it is at rest</td></tr>
+<tr><td>Hash/anchor behaviour</td><td>The header button is a link to <code>/search</code>. Typing updates <code>?q=</code> in place, so a search can be shared and Back leaves the page in one step</td></tr>
+<tr><td>Scroll-spy</td><td>None</td></tr>
+<tr><td>Sticky/fixed</td><td>The header stays sticky as today. The search box scrolls away with the page</td></tr>
+<tr><td>Mobile collapse</td><td>768px or less: the search button stays in the header and the theme button is in the menu only. Results stack as List already does at 560px or less</td></tr>
+<tr><td>Click side-effects</td><td>Opening <code>/search</code> puts the cursor in the box. A result opens its page in the same tab. No overlay and no suggestions list</td></tr>
+</table>
+<h3>Search and answer behaviour</h3>
+<table>
+<tr><th>Moment</th><th>What happens</th></tr>
+<tr><td>Typing</td><td>Results update as the reader types, from the second letter. No server call. The index (34 KB) loads the first time search opens</td></tr>
+<tr><td>Order</td><td>Groups are ordered by their best match. Each shows 5 rows, then a "Show all" button</td></tr>
+<tr><td>Label column</td><td>The project name, or the first category when there is no project, or the type when there is neither</td></tr>
+<tr><td>Ask, or Enter</td><td>Phase 3 only. Sends the question once. Results stay on the page below the answer</td></tr>
+<tr><td>Editing after an answer</td><td>The answer is removed, so it never sits above results for a different question</td></tr>
+<tr><td>Not covered or error</td><td>Said in the answer panel. Results still show</td></tr>
+<tr><td>Answers switched off</td><td>No Ask button and no empty panel: the page is the search-only view</td></tr>
+<tr><td>Escape in the box</td><td>Empties it, as Find in graph does</td></tr>
+</table>
+<h3>Accessibility</h3>
+<table>
+<tr><th>Item</th><th>Spec</th></tr>
+<tr><td>Keyboard order</td><td>Box, Ask, answer citations and sources, then results in reading order</td></tr>
+<tr><td>Result count</td><td><code>role="status"</code>, announced after a pause of 400 ms so each letter is not read out</td></tr>
+<tr><td>Answer</td><td>A polite live region announces it when it arrives. Focus does not move</td></tr>
+<tr><td>Citations</td><td>The site's footnote pattern: each number links to its source, and each source links back</td></tr>
+<tr><td>Search role</td><td>On the form. Group names are h2 headings</td></tr>
+</table>
+
+<h2>4. Contrast, measured</h2>
+<table>
+<tr><th>Pair</th><th>Light ratio</th><th>Dark ratio</th><th>Verdict</th></tr>
+<tr><td>Page title, large text</td><td>3.24</td><td>5.13</td><td>Pass, needs 3</td></tr>
+<tr><td>Box label</td><td>17.12</td><td>17.5</td><td>Pass, needs 4.5</td></tr>
+<tr><td>Result count</td><td>4.68</td><td>7.24</td><td>Pass, needs 4.5</td></tr>
+<tr><td>Menu item</td><td>17.12</td><td>17.5</td><td>Pass, needs 4.5</td></tr>
+<tr><td>Row label</td><td>4.68</td><td>7.24</td><td>Pass, needs 4.5</td></tr>
+<tr><td>Row title</td><td>17.12</td><td>17.5</td><td>Pass, needs 4.5</td></tr>
+<tr><td>Row summary</td><td>4.68</td><td>7.24</td><td>Pass, needs 4.5</td></tr>
+<tr><td>AI answer label</td><td>15.08</td><td>17.5</td><td>Pass, needs 4.5</td></tr>
+<tr><td>Answer text</td><td>19.16</td><td>14.64</td><td>Pass, needs 4.5</td></tr>
+<tr><td>Citation number</td><td>6.12</td><td>5.01</td><td>Pass, needs 4.5</td></tr>
+<tr><td>Source link</td><td>6.12</td><td>5.01</td><td>Pass, needs 4.5</td></tr>
+<tr><td>Source type and AI note</td><td>7.81</td><td>6.06</td><td>Pass, needs 4.5</td></tr>
+<tr><td>Not covered text</td><td>19.16</td><td>14.64</td><td>Pass, needs 4.5</td></tr>
+<tr><td>Error text</td><td>19.16</td><td>14.64</td><td>Pass, needs 4.5</td></tr>
+</table>
+<p><strong>Command:</strong> <code>pnpm --filter web validate:vspec-contrast</code>, 2026-12-31.</p>
+
+<h2>5. Class naming table</h2>
+<table>
+<tr><th>Class</th><th>Closest existing pattern</th><th>Decision</th></tr>
+<tr><td><code>.title</code></td><td><code>SitemapPage.module.css .title</code></td><td>New in <code>SearchPage.module.css</code>, composes the shared <code>headingPage</code> type. Adds margin and colour only</td></tr>
+<tr><td><code>.searchForm</code></td><td>None: no page puts a field and a button in one row</td><td>New, layout only</td></tr>
+<tr><td><code>.resultStatus</code></td><td><code>SitemapPage.module.css .stats</code></td><td>New: that one is a flex row of parts, this is one line</td></tr>
+<tr><td><code>.resultGroups</code></td><td>None</td><td>New, spacing between Lists only</td></tr>
+<tr><td><code>.rowSummary</code></td><td><code>List.module.css .rowTitle</code></td><td>New in the design system List, for its new <code>summary</code> item field</td></tr>
+<tr><td><code>.archivePage</code></td><td><code>pages.module.css</code></td><td>Reused as the page shell</td></tr>
+</table>
+
+<h2>6. Component choice audit</h2>
+<table>
+<tr><th>Need</th><th>Candidates</th><th>Decision</th></tr>
+<tr><td>Result rows</td><td>List: label, title, date, link, count and responsive layout. Missing a summary line. Card in a Grid: too tall for scanning. ContentList: maps one type and its tag rules differ</td><td>List, extended with an optional <code>summary</code> on each item. <code>pnpm ds:usage List</code>: 11 render sites; none pass <code>summary</code>, so none change. The List contract's "Not for" line on summaries is edited to match</td></tr>
+<tr><td>Answer panel</td><td>Callout: a label column that names the panel, and a body. Card: no label column. Blockquote: means a quotation</td><td>Callout <code>info</code>, titled "AI answer". <code>warn</code> for the error. No new component</td></tr>
+<tr><td>Sources</td><td>CitationMarker, CitationNote, CitationZone</td><td>Reused, with <code>idPrefix="answer"</code>. One fix: inside a Callout the number takes the Callout's pink link colour (3.62:1 in light). It keeps its own colour instead (6.12:1), on every page with a citation in a Callout</td></tr>
+<tr><td>Search box</td><td>Field and Input <code>type="search"</code>, as Find in graph uses</td><td>Reused</td></tr>
+<tr><td>Header button</td><td>IconButton with <code>href</code></td><td>Reused, <code>shape="circle"</code> to match the theme button</td></tr>
+<tr><td>Loading</td><td>Skeleton <code>text</code></td><td>Reused</td></tr>
+</table>
+<p>No new component.</p>
+
+<h2>7. Token list</h2>
+<table>
+<tr><th>Role</th><th>Tokens</th></tr>
+<tr><td>Spacing</td><td><code>--st-space-1</code> <code>--st-space-3</code> <code>--st-space-4</code> <code>--st-space-5</code> <code>--st-space-6</code> <code>--st-space-7</code></td></tr>
+<tr><td>Type</td><td><code>--st-font-family-mono</code> <code>--st-font-family-ui</code> <code>--st-font-size-xs</code> <code>--st-font-size-sm</code> <code>--st-font-weight-normal</code></td></tr>
+<tr><td>Colour</td><td><code>--st-color-brand-primary</code> <code>--st-color-text-muted</code> <code>--st-color-ink</code></td></tr>
+</table>
+<p>Two literals: the summary's 1.45 line height, as List's own row title sets 1.2, and the Ask button's 2.25rem minimum height, so it matches the box beside it.</p>
+
+<h2>8. Governance checks</h2>
+<table>
+<tr><th>Check</th><th>Applies</th><th>Evidence</th></tr>
+<tr><td>Phase 0 trigger</td><td>Yes: a new page and a new header control</td><td>This file</td></tr>
+<tr><td>Nav annotations (six)</td><td>Yes, header button</td><td>Section 3</td></tr>
+<tr><td>Interactive prototype</td><td>Yes: filtering and expand</td><td>Section 1</td></tr>
+<tr><td>CSS class reuse audit</td><td>Yes</td><td>Section 5</td></tr>
+<tr><td>Component choice audit</td><td>Yes</td><td>Section 6</td></tr>
+<tr><td>Content Write Gate</td><td>No Sanity writes</td><td>The copy lives in code; approved in section 10</td></tr>
+<tr><td>Rule-file write gate</td><td>No rule file changes</td><td>Component registry rows only, which are exempt</td></tr>
+<tr><td>Diagram red-pen gate</td><td>No diagram</td><td>None</td></tr>
+</table>
+
+<h2>9. Decisions answered</h2>
+<ol>
+<li><strong>One surface for search and answers:</strong> yes (Bex, 2026-12-31)</li>
+<li><strong>Search method:</strong> a small in-browser index of names and summaries (#194, 2026-12-31)</li>
+<li><strong>Search button on phones:</strong> yes, as drawn (Bex, 2026-12-31) in the header, with the theme button in the menu only. At 320px the header has no room for both beside the logo</li>
+<li><strong>Summary line under each result:</strong> yes, as drawn (Bex, 2026-12-31). It needs one optional field on the design system List</li>
+<li><strong>Search opens a page, with no overlay or suggestions:</strong> yes, as drawn (Bex, 2026-12-31). It costs one page load; an overlay would be a new pattern to build and test</li>
+<li><strong>Answers run only on Ask or Enter:</strong> yes, as drawn (Bex, 2026-12-31). Each answer costs a model call, so typing never triggers one</li>
+<li><strong>The index loads from Sanity when search first opens:</strong> yes, as drawn (Bex, 2026-12-31). It is never out of date; the cost is one 34 KB request</li>
+<li><strong>Body text is not searched, and Find in graph stays separate:</strong> yes, as drawn (Bex, 2026-12-31), as the #39 epic recommends</li>
+</ol>
+
+<h2>10. Change-specific sections</h2>
+<h3>Reader-facing copy</h3>
+<table>
+<tr><th>Where</th><th>Copy</th></tr>
+<tr><td>Page title</td><td>Search</td></tr>
+<tr><td>Box label, search only</td><td>Search this site</td></tr>
+<tr><td>Box label, with answers</td><td>Search, or ask a question</td></tr>
+<tr><td>Empty</td><td>Search articles, case studies, nodes, the glossary and everything else published here.</td></tr>
+<tr><td>Count</td><td>12 results for “monorepo”</td></tr>
+<tr><td>No results</td><td>Nothing matches “zzzzqq”. Try fewer words, or browse the <u>library</u> or the <u>glossary</u>.</td></tr>
+<tr><td>Loading</td><td>Loading search</td></tr>
+<tr><td>Search error</td><td>Search didn't load. Try again, or browse the <u>sitemap</u>.</td></tr>
+<tr><td>Answer label</td><td>AI answer</td></tr>
+<tr><td>Under an answer</td><td>Written by AI from the pages listed here. Check the source before you rely on it.</td></tr>
+<tr><td>Not covered</td><td>This site doesn't cover that. The closest pages are below.</td></tr>
+<tr><td>Answer loading</td><td>Reading the site</td></tr>
+<tr><td>Answer error</td><td>The answer didn't come through. The search results below still work.</td></tr>
+</table>
+<h3>What is searchable</h3>
+<p>294 of 367 published pages. The other 73 are left out because the live sitemap leaves them out: mostly tool pages (46) and tag pages (21) with too little content. Measured 2026-12-31 by comparing the published documents with <code>sugartown.io/sitemap.xml</code>.</p>
+
+<h2>11. Phase 0 checklist</h2>
+<ul class="vspecChecklist">
+<li>[x] vspec reviewed</li>
+<li>[x] class table approved</li>
+<li>[x] component choice audit approved</li>
+<li>[x] reader-facing copy approved</li>
+<li>[x] open decisions answered</li>
+</ul>
+</main>
+<script src="../conventions/doc-theme-toggle.js"></script>
+<script>(()=>{var H="ENTRIES",Q="KEYS",B="VALUES";var S=class{constructor(t,e){let s=t._tree,n=Array.from(s.keys());this.set=t,this._type=e,this._path=n.length>0?[{node:s,keys:n}]:[]}next(){let t=this.dive();return this.backtrack(),t}dive(){for(;this._path.length>0;){let{node:t,keys:e}=z(this._path),s=z(e);if(s===""){if(t.has(""))return{done:!1,value:this.result()}}else{let n=t.get(s)||U(t,s);if(n!==void 0&&n.size>0){this._path.push({node:n,keys:Array.from(n.keys())});continue}}this.backtrack()}return{done:!0,value:void 0}}backtrack(){if(this._path.length===0)return;let t=z(this._path).keys;t.pop(),!(t.length>0)&&(this._path.pop(),this.backtrack())}key(){return this.set._prefix+this._path.map(({keys:t})=>z(t)).filter(t=>t!=="").join("")}value(){return z(this._path).node.get("")}result(){switch(this._type){case B:return this.value();case Q:return this.key();default:return[this.key(),this.value()]}}[Symbol.iterator](){return this}},z=i=>i[i.length-1],U=(i,t)=>{for(let e of i.keys())if(e!==""){if(t.startsWith(e)){let s=i.get(e);return t.length===e.length?s:U(s,t.slice(e.length))}if(e.startsWith(t)){let s=new Map;return s.set(e.slice(t.length),i.get(e)),s}}},X=(i,t,e)=>{let s=new Map;if(t===void 0)return s;let n=t.length+1,o=n+e,r=new Uint8Array(o*n).fill(e+1);for(let c=0;c<n;++c)r[c]=c;for(let c=1;c<o;++c)r[c*n]=c;return q(i,t,e,s,r,1,n,""),s},q=(i,t,e,s,n,o,r,c)=>{let u=o*r;t:for(let d of i.keys())if(d===""){let h=n[u-1];h<=e&&s.set(c,[i.get(d),h])}else{let h=o;for(let g=0;g<d.length;++g,++h){let a=d[g],f=r*h,_=f-r,m=n[f],l=Math.max(0,h-e-1),p=Math.min(r-1,h+e);for(let w=l;w<p;++w){let E=a!==t[w],k=n[_+w]+ +E,y=n[_+w+1]+1,F=n[f+w]+1,x=n[f+w+1]=Math.min(k,y,F);x<m&&(m=x)}if(m>e)continue t}q(i.get(d),t,e,s,n,h,r,c+d)}},I=class i{constructor(t=new Map,e=""){this._size=void 0,this._tree=t,this._prefix=e}atPrefix(t){if(!t.startsWith(this._prefix))throw new Error("Mismatched prefix");let[e,s]=V(this._tree,t.slice(this._prefix.length));if(e===void 0){let[n,o]=j(s);for(let r of n.keys())if(r!==""&&r.startsWith(o)){let c=new Map;return c.set(r.slice(o.length),n.get(r)),new i(c,t)}}return new i(e,t)}clear(){this._size=void 0,this._tree.clear()}delete(t){return this._size=void 0,tt(this._tree,t)}entries(){return new S(this,H)}forEach(t){for(let[e,s]of this)t(e,s,this)}fuzzyGet(t,e){return X(this._tree,t,e)}get(t){if(this._prefix){if(!t.startsWith(this._prefix))return;t=t.slice(this._prefix.length)}let e=D(this._tree,t);return e!==void 0?e.get(""):void 0}has(t){if(this._prefix){if(!t.startsWith(this._prefix))return!1;t=t.slice(this._prefix.length)}let e=D(this._tree,t);return e!==void 0&&e.has("")}keys(){return new S(this,Q)}set(t,e){if(typeof t!="string")throw new Error("key must be a string");return this._size=void 0,C(this._tree,t).set("",e),this}get size(){if(this._size)return this._size;this._size=0;let t=this.entries();for(;!t.next().done;)this._size+=1;return this._size}update(t,e){if(typeof t!="string")throw new Error("key must be a string");this._size=void 0;let s=C(this._tree,t);return s.set("",e(s.get(""))),this}fetch(t,e){if(typeof t!="string")throw new Error("key must be a string");this._size=void 0;let s=C(this._tree,t),n=s.get("");return n===void 0&&s.set("",n=e()),n}values(){return new S(this,B)}[Symbol.iterator](){return this.entries()}static from(t){let e=new i;for(let[s,n]of t)e.set(s,n);return e}static fromObject(t){return i.from(Object.entries(t))}},V=(i,t,e=[])=>{if(t.length===0||i==null)return[i,e];for(let s of i.keys())if(s!==""&&t.startsWith(s))return e.push([i,s]),V(i.get(s),t.slice(s.length),e);return e.push([i,t]),V(void 0,"",e)},D=(i,t)=>{if(t.length===0||i==null)return i;for(let e of i.keys())if(e!==""&&t.startsWith(e))return D(i.get(e),t.slice(e.length))},C=(i,t)=>{let e=t.length;t:for(let s=0;i&&s<e;){for(let o of i.keys())if(o!==""&&t[s]===o[0]){let r=Math.min(e-s,o.length),c=1;for(;c<r&&t[s+c]===o[c];)++c;let u=i.get(o);if(c===o.length)i=u;else{let d=new Map;d.set(o.slice(c),u),i.set(t.slice(s,s+c),d),i.delete(o),i=d}s+=c;continue t}let n=new Map;return i.set(t.slice(s),n),n}return i},tt=(i,t)=>{let[e,s]=V(i,t);if(e!==void 0){if(e.delete(""),e.size===0)K(s);else if(e.size===1){let[n,o]=e.entries().next().value;G(s,n,o)}}},K=i=>{if(i.length===0)return;let[t,e]=j(i);if(t.delete(e),t.size===0)K(i.slice(0,-1));else if(t.size===1){let[s,n]=t.entries().next().value;s!==""&&G(i.slice(0,-1),s,n)}},G=(i,t,e)=>{if(i.length===0)return;let[s,n]=j(i);s.set(n+t,e),s.delete(n)},j=i=>i[i.length-1],N="or",Y="and",et="and_not",b=class i{constructor(t){if(t?.fields==null)throw new Error('MiniSearch: option "fields" must be provided');let e=t.autoVacuum==null||t.autoVacuum===!0?T:t.autoVacuum;this._options={...O,...t,autoVacuum:e,searchOptions:{...R,...t.searchOptions||{}},autoSuggestOptions:{...rt,...t.autoSuggestOptions||{}}},this._index=new I,this._documentCount=0,this._documentIds=new Map,this._idToShortId=new Map,this._fieldIds={},this._fieldLength=new Map,this._avgFieldLength=[],this._nextId=0,this._storedFields=new Map,this._dirtCount=0,this._currentVacuum=null,this._enqueuedVacuum=null,this._enqueuedVacuumConditions=M,this.addFields(this._options.fields)}add(t){let{extractField:e,stringifyField:s,tokenize:n,processTerm:o,fields:r,idField:c}=this._options,u=e(t,c);if(u==null)throw new Error(`MiniSearch: document does not have ID field "${c}"`);if(this._idToShortId.has(u))throw new Error(`MiniSearch: duplicate ID ${u}`);let d=this.addDocumentId(u);this.saveStoredFields(d,t);for(let h of r){let g=e(t,h);if(g==null)continue;let a=n(s(g,h),h),f=this._fieldIds[h],_=new Set(a).size;this.addFieldLength(d,f,this._documentCount-1,_);for(let m of a){let l=o(m,h);if(Array.isArray(l))for(let p of l)this.addTerm(f,d,p);else l&&this.addTerm(f,d,l)}}}addAll(t){for(let e of t)this.add(e)}addAllAsync(t,e={}){let{chunkSize:s=10}=e,n={chunk:[],promise:Promise.resolve()},{chunk:o,promise:r}=t.reduce(({chunk:c,promise:u},d,h)=>(c.push(d),(h+1)%s===0?{chunk:[],promise:u.then(()=>new Promise(g=>setTimeout(g,0))).then(()=>this.addAll(c))}:{chunk:c,promise:u}),n);return r.then(()=>this.addAll(o))}remove(t){let{tokenize:e,processTerm:s,extractField:n,stringifyField:o,fields:r,idField:c}=this._options,u=n(t,c);if(u==null)throw new Error(`MiniSearch: document does not have ID field "${c}"`);let d=this._idToShortId.get(u);if(d==null)throw new Error(`MiniSearch: cannot remove document with ID ${u}: it is not in the index`);for(let h of r){let g=n(t,h);if(g==null)continue;let a=e(o(g,h),h),f=this._fieldIds[h],_=new Set(a).size;this.removeFieldLength(d,f,this._documentCount,_);for(let m of a){let l=s(m,h);if(Array.isArray(l))for(let p of l)this.removeTerm(f,d,p);else l&&this.removeTerm(f,d,l)}}this._storedFields.delete(d),this._documentIds.delete(d),this._idToShortId.delete(u),this._fieldLength.delete(d),this._documentCount-=1}removeAll(t){if(t)for(let e of t)this.remove(e);else{if(arguments.length>0)throw new Error("Expected documents to be present. Omit the argument to remove all documents.");this._index=new I,this._documentCount=0,this._documentIds=new Map,this._idToShortId=new Map,this._fieldLength=new Map,this._avgFieldLength=[],this._storedFields=new Map,this._nextId=0,this._currentVacuum=null,this._enqueuedVacuum=null,this._enqueuedVacuumConditions=M,this._dirtCount=0}}discard(t){let e=this._idToShortId.get(t);if(e==null)throw new Error(`MiniSearch: cannot discard document with ID ${t}: it is not in the index`);this._idToShortId.delete(t),this._documentIds.delete(e),this._storedFields.delete(e),(this._fieldLength.get(e)||[]).forEach((s,n)=>{this.removeFieldLength(e,n,this._documentCount,s)}),this._fieldLength.delete(e),this._documentCount-=1,this._dirtCount+=1,this.maybeAutoVacuum()}maybeAutoVacuum(){if(this._options.autoVacuum===!1)return;let{minDirtFactor:t,minDirtCount:e,batchSize:s,batchWait:n}=this._options.autoVacuum;this.conditionalVacuum({batchSize:s,batchWait:n},{minDirtCount:e,minDirtFactor:t})}discardAll(t){let e=this._options.autoVacuum;try{this._options.autoVacuum=!1;for(let s of t)this.discard(s)}finally{this._options.autoVacuum=e}this.maybeAutoVacuum()}replace(t){let{idField:e,extractField:s}=this._options,n=s(t,e);this.discard(n),this.add(t)}vacuum(t={}){return this.conditionalVacuum(t)}conditionalVacuum(t,e){return this._currentVacuum?(this._enqueuedVacuumConditions=this._enqueuedVacuumConditions&&e,this._enqueuedVacuum!=null?this._enqueuedVacuum:(this._enqueuedVacuum=this._currentVacuum.then(()=>{let s=this._enqueuedVacuumConditions;return this._enqueuedVacuumConditions=M,this.performVacuuming(t,s)}),this._enqueuedVacuum)):this.vacuumConditionsMet(e)===!1?Promise.resolve():(this._currentVacuum=this.performVacuuming(t),this._currentVacuum)}async performVacuuming(t,e){let s=this._dirtCount,n=this._index;if(this.vacuumConditionsMet(e)){let o=t.batchSize||W.batchSize,r=t.batchWait||W.batchWait,c=1;for(let[u,d]of this._index){if(this._index!==n)return;for(let[h,g]of d)for(let[a]of g)this._documentIds.has(a)||(g.size<=1?d.delete(h):g.delete(a));this._index.get(u).size===0&&this._index.delete(u),c%o===0&&await new Promise(h=>setTimeout(h,r)),c+=1}this._dirtCount-=s}await null,this._currentVacuum=this._enqueuedVacuum,this._enqueuedVacuum=null}vacuumConditionsMet(t){if(t==null)return!0;let{minDirtCount:e,minDirtFactor:s}=t;return e=e||T.minDirtCount,s=s||T.minDirtFactor,this.dirtCount>=e&&this.dirtFactor>=s}get isVacuuming(){return this._currentVacuum!=null}get dirtCount(){return this._dirtCount}get dirtFactor(){return this._dirtCount/(1+this._documentCount+this._dirtCount)}has(t){return this._idToShortId.has(t)}getStoredFields(t){let e=this._idToShortId.get(t);if(e!=null)return this._storedFields.get(e)}search(t,e={}){let{searchOptions:s}=this._options,n={...s,...e},o=this.executeQuery(t,e),r=[];for(let[c,u]of o){let d=this.makeResult(c,u);(n.filter==null||n.filter(d))&&r.push(d)}return t===i.wildcard&&n.boostDocument==null||r.sort(J),r}autoSuggest(t,e={}){e={...this._options.autoSuggestOptions,...e};let s=new Map;for(let{score:o,terms:r}of this.search(t,e)){let c=r.join(" "),u=s.get(c);u!=null?(u.score+=o,u.count+=1):s.set(c,{score:o,terms:r,count:1})}let n=[];for(let[o,{score:r,terms:c,count:u}]of s)n.push({suggestion:o,terms:c,score:r/u});return n.sort(J),n}get documentCount(){return this._documentCount}get termCount(){return this._index.size}static loadJSON(t,e){if(e==null)throw new Error("MiniSearch: loadJSON should be given the same options used when serializing the index");return this.loadJS(JSON.parse(t),e)}static async loadJSONAsync(t,e){if(e==null)throw new Error("MiniSearch: loadJSON should be given the same options used when serializing the index");return this.loadJSAsync(JSON.parse(t),e)}static getDefault(t){if(O.hasOwnProperty(t))return A(O,t);throw new Error(`MiniSearch: unknown option "${t}"`)}static loadJS(t,e){let{index:s,documentIds:n,fieldLength:o,storedFields:r,serializationVersion:c}=t,u=this.instantiateMiniSearch(t,e);u._documentIds=v(n),u._fieldLength=v(o),u._storedFields=v(r);for(let[d,h]of u._documentIds)u._idToShortId.set(h,d);for(let[d,h]of s){let g=new Map;for(let a of Object.keys(h)){let f=h[a];c===1&&(f=f.ds),g.set(parseInt(a,10),v(f))}u._index.set(d,g)}return u}static async loadJSAsync(t,e){let{index:s,documentIds:n,fieldLength:o,storedFields:r,serializationVersion:c}=t,u=this.instantiateMiniSearch(t,e);u._documentIds=await L(n),u._fieldLength=await L(o),u._storedFields=await L(r);for(let[h,g]of u._documentIds)u._idToShortId.set(g,h);let d=0;for(let[h,g]of s){let a=new Map;for(let f of Object.keys(g)){let _=g[f];c===1&&(_=_.ds),a.set(parseInt(f,10),await L(_))}++d%1e3===0&&await Z(0),u._index.set(h,a)}return u}static instantiateMiniSearch(t,e){let{documentCount:s,nextId:n,fieldIds:o,averageFieldLength:r,dirtCount:c,serializationVersion:u}=t;if(u!==1&&u!==2)throw new Error("MiniSearch: cannot deserialize an index created with an incompatible version");let d=new i(e);return d._documentCount=s,d._nextId=n,d._idToShortId=new Map,d._fieldIds=o,d._avgFieldLength=r,d._dirtCount=c||0,d._index=new I,d}executeQuery(t,e={}){if(t===i.wildcard)return this.executeWildcardQuery(e);if(typeof t!="string"){let a={...e,filter:void 0,...t,queries:void 0},f=t.queries.map(m=>this.executeQuery(m,a)),_=this.combineResults(f,a.combineWith);if(a.filter)for(let[m,l]of _){let p=this.makeResult(m,l);a.filter(p)||_.delete(m)}return _}let{tokenize:s,processTerm:n,searchOptions:o}=this._options,r={tokenize:s,processTerm:n,...o,...e},{tokenize:c,processTerm:u}=r,g=c(t).flatMap(a=>u(a)).filter(a=>!!a).map(ot(r)).map(a=>this.executeQuerySpec(a,r));return this.combineResults(g,r.combineWith)}executeQuerySpec(t,e){let s={...this._options.searchOptions,...e},n=(s.fields||this._options.fields).reduce((m,l)=>({...m,[l]:A(s.boost,l)||1}),{}),{boostDocument:o,weights:r,maxFuzzy:c,bm25:u}=s,{fuzzy:d,prefix:h}={...R.weights,...r},g=this._index.get(t.term),a=this.termResults(t.term,t.term,1,t.termBoost,g,n,o,u),f,_;if(t.prefix&&(f=this._index.atPrefix(t.term)),t.fuzzy){let m=t.fuzzy===!0?.2:t.fuzzy,l=m<1?Math.min(c,Math.round(t.term.length*m)):m;l&&(_=this._index.fuzzyGet(t.term,l))}if(f)for(let[m,l]of f){let p=m.length-t.term.length;if(!p)continue;_?.delete(m);let w=h*m.length/(m.length+.3*p);this.termResults(t.term,m,w,t.termBoost,l,n,o,u,a)}if(_)for(let m of _.keys()){let[l,p]=_.get(m);if(!p)continue;let w=d*m.length/(m.length+p);this.termResults(t.term,m,w,t.termBoost,l,n,o,u,a)}return a}executeWildcardQuery(t){let e=new Map,s={...this._options.searchOptions,...t};for(let[n,o]of this._documentIds){let r=s.boostDocument?s.boostDocument(o,"",this._storedFields.get(n)):1;e.set(n,{score:r,terms:[],match:{}})}return e}combineResults(t,e=N){if(t.length===0)return new Map;let s=e.toLowerCase(),n=st[s];if(!n)throw new Error(`Invalid combination operator: ${e}`);return t.reduce(n)||new Map}toJSON(){let t=[];for(let[e,s]of this._index){let n={};for(let[o,r]of s)n[o]=Object.fromEntries(r);t.push([e,n])}return{documentCount:this._documentCount,nextId:this._nextId,documentIds:Object.fromEntries(this._documentIds),fieldIds:this._fieldIds,fieldLength:Object.fromEntries(this._fieldLength),averageFieldLength:this._avgFieldLength,storedFields:Object.fromEntries(this._storedFields),dirtCount:this._dirtCount,index:t,serializationVersion:2}}termResults(t,e,s,n,o,r,c,u,d=new Map){if(o==null)return d;for(let h of Object.keys(r)){let g=r[h],a=this._fieldIds[h],f=o.get(a);if(f==null)continue;let _;if(this._dirtCount===0)_=f.size;else{_=0;for(let l of f.keys())this._documentIds.has(l)?_+=1:(this.removeTerm(a,l,e),f.delete(l))}let m=this._avgFieldLength[a];for(let l of f.keys()){let p=c?c(this._documentIds.get(l),e,this._storedFields.get(l)):1;if(!p)continue;let w=f.get(l),E=this._fieldLength.get(l)[a],k=it(w,_,this._documentCount,E,m,u),y=s*n*g*p*k,F=d.get(l);if(F){F.score+=y,ct(F.terms,t);let x=A(F.match,e);x?x.push(h):F.match[e]=[h]}else d.set(l,{score:y,terms:[t],match:{[e]:[h]}})}}return d}makeResult(t,{score:e,terms:s,match:n}){let o=s.length||1,r={id:this._documentIds.get(t),score:e*o,terms:Object.keys(n),queryTerms:s,match:n};return Object.assign(r,this._storedFields.get(t)),r}addTerm(t,e,s){let n=this._index.fetch(s,$),o=n.get(t);if(o==null)o=new Map,o.set(e,1),n.set(t,o);else{let r=o.get(e);o.set(e,(r||0)+1)}}removeTerm(t,e,s){if(!this._index.has(s)){this.warnDocumentChanged(e,t,s);return}let n=this._index.fetch(s,$),o=n.get(t);o==null||o.get(e)==null?this.warnDocumentChanged(e,t,s):o.get(e)<=1?o.size<=1?n.delete(t):o.delete(e):o.set(e,o.get(e)-1),this._index.get(s).size===0&&this._index.delete(s)}warnDocumentChanged(t,e,s){for(let n of Object.keys(this._fieldIds))if(this._fieldIds[n]===e){this._options.logger("warn",`MiniSearch: document with ID ${this._documentIds.get(t)} has changed before removal: term "${s}" was not present in field "${n}". Removing a document after it has changed can corrupt the index!`,"version_conflict");return}}addDocumentId(t){let e=this._nextId;return this._idToShortId.set(t,e),this._documentIds.set(e,t),this._documentCount+=1,this._nextId+=1,e}addFields(t){for(let e=0;e<t.length;e++)this._fieldIds[t[e]]=e}addFieldLength(t,e,s,n){let o=this._fieldLength.get(t);o==null&&this._fieldLength.set(t,o=[]),o[e]=n;let c=(this._avgFieldLength[e]||0)*s+n;this._avgFieldLength[e]=c/(s+1)}removeFieldLength(t,e,s,n){if(s===1){this._avgFieldLength[e]=0;return}let o=this._avgFieldLength[e]*s-n;this._avgFieldLength[e]=o/(s-1)}saveStoredFields(t,e){let{storeFields:s,extractField:n}=this._options;if(s==null||s.length===0)return;let o=this._storedFields.get(t);o==null&&this._storedFields.set(t,o={});for(let r of s){let c=n(e,r);c!==void 0&&(o[r]=c)}}};b.wildcard=Symbol("*");var A=(i,t)=>Object.prototype.hasOwnProperty.call(i,t)?i[t]:void 0,st={[N]:(i,t)=>{for(let e of t.keys()){let s=i.get(e);if(s==null)i.set(e,t.get(e));else{let{score:n,terms:o,match:r}=t.get(e);s.score=s.score+n,s.match=Object.assign(s.match,r),P(s.terms,o)}}return i},[Y]:(i,t)=>{let e=new Map;for(let s of t.keys()){let n=i.get(s);if(n==null)continue;let{score:o,terms:r,match:c}=t.get(s);P(n.terms,r),e.set(s,{score:n.score+o,terms:n.terms,match:Object.assign(n.match,c)})}return e},[et]:(i,t)=>{for(let e of t.keys())i.delete(e);return i}},nt={k:1.2,b:.7,d:.5},it=(i,t,e,s,n,o)=>{let{k:r,b:c,d:u}=o;return Math.log(1+(e-t+.5)/(t+.5))*(u+i*(r+1)/(i+r*(1-c+c*s/n)))},ot=i=>(t,e,s)=>{let n=typeof i.fuzzy=="function"?i.fuzzy(t,e,s):i.fuzzy||!1,o=typeof i.prefix=="function"?i.prefix(t,e,s):i.prefix===!0,r=typeof i.boostTerm=="function"?i.boostTerm(t,e,s):1;return{term:t,fuzzy:n,prefix:o,termBoost:r}},O={idField:"id",extractField:(i,t)=>i[t],stringifyField:(i,t)=>i.toString(),tokenize:i=>i.split(ut),processTerm:i=>i.toLowerCase(),fields:void 0,searchOptions:void 0,storeFields:[],logger:(i,t)=>{typeof console?.[i]=="function"&&console[i](t)},autoVacuum:!0},R={combineWith:N,prefix:!1,fuzzy:!1,maxFuzzy:6,boost:{},weights:{fuzzy:.45,prefix:.375},bm25:nt},rt={combineWith:Y,prefix:(i,t,e)=>t===e.length-1},W={batchSize:1e3,batchWait:10},M={minDirtFactor:.1,minDirtCount:20},T={...W,...M},ct=(i,t)=>{i.includes(t)||i.push(t)},P=(i,t)=>{for(let e of t)i.includes(e)||i.push(e)},J=({score:i},{score:t})=>t-i,$=()=>new Map,v=i=>{let t=new Map;for(let e of Object.keys(i))t.set(parseInt(e,10),i[e]);return t},L=async i=>{let t=new Map,e=0;for(let s of Object.keys(i))t.set(parseInt(s,10),i[s]),++e%1e3===0&&await Z(0);return t},Z=i=>new Promise(t=>setTimeout(t,i)),ut=/[\n\r\p{Z}\p{P}]+/u;window.MiniSearch=b;})();
+</script>
+<script>
+const DATA=[["glossaryTerm","Atomic design","/glossary/atomic-design","A methodology for building design systems by decomposing interfaces into progressively larger units: atoms, molecules, organisms, templates, and pages. Introduced by Brad Frost in 2013, it…","Design Systems",""],["releaseNote","Release Note — v0.36.0","/platform/releases/release-note-v0-36-0","Google Analytics now runs only with visitor consent, a contrast fix brings every Callout banner up to WCAG AA, and Linear is retired in favour of GitHub as the single tracker.","",""],["glossaryTerm","Template","/glossary/template","The complete-unit tier of the shared content and design model: an assembly of patterns defining one kind of content for one channel, like a page template, an email template, or an app…","",""],["glossaryTerm","Graceful degradation","/glossary/graceful-degradation","Graceful degradation is a design strategy where a system built for modern capabilities still delivers its essential content and function when those capabilities are missing, falling back…","Engineering & DX",""],["node","Post-Mortems as System Upgrades: How Breaking Things Builds Better AI Workflows","/nodes/post-mortems-as-system-upgrades","","Sugartown CMS","28 Feb 2026"],["node","If It Were Up to Me: The Design System I Would Build Unsupervised","/nodes/vibe-coded-design-system-counterfactual","A design system is the agreement that no page is special. An unsupervised AI agrees to nothing: the SUG-35 glossary page previewed the counterfactual, and the fix was institutional, not…","Pink Moon Design System","10 Jun 2026"],["glossaryTerm","Component","/glossary/component","Any reusable unit of the system, and the tier where design and content meet. To the design system it is the smallest UI building block with a defined API (a button, an input, a chip); to…","Design Systems",""],["glossaryTerm","NIST AI Risk Management Framework","/glossary/nist-ai-rmf","The NIST AI Risk Management Framework (AI RMF) is a voluntary framework, published by the US National Institute of Standards and Technology in January 2023, for identifying and managing the…","AI",""],["glossaryTerm","Content model","/glossary/content-model","The architecture of a content system: which content types exist, how they reference or embed one another, and how each maps to a real-world concept. A content model is technology-agnostic:…","Content Architecture",""],["glossaryTerm","term term term","/glossary/term-term-term","Placeholder text that escaped into production at least once. Now an in-house warning label for any copy nobody actually wrote, and a reminder that lorem ipsum has feelings too.","Bextionary",""],["page","Now","/now","","","30 May 2026"],["tag","table","/tags/table","","",""],["releaseNote","Release Note — v0.26.0","/platform/releases/release-note-v0-26-0","A broad delivery: a new unified Library archive with series support, the Knowledge Graph dark canvas, a Trust Report pipeline connected to live git data, and a sustained AEO content pass.","",""],["project","Mini-repo","/projects/mini-repo","A Consolidation of Sugartown frontend, Sanity Studio, design system, and Storybook into a single monorepo","Product & Platform Strategy",""],["node","Followup: My Unsupervised Design System Lasted One Week Before It Lied to Me","/nodes/unsupervised-design-system-theme-drift","'Refs resolve' is not 'themes match': a week after imagining an unsupervised design system, two theme files silently disagreed about 93 tokens while every test stayed green — caught by one…","Pink Moon Design System","13 Jun 2026"],["page","Platform","/platform","","Sugartown CMS","13 Mar 2026"],["glossaryTerm","Component Library","/glossary/component-library","The repository of reusable, predetermined components a team builds from. The library is the buildable inventory; the design system is that library plus the foundations, guidelines, and…","Design Systems",""],["glossaryTerm","Darwin Information Typing Architecture","/glossary/dita","DITA (Darwin Information Typing Architecture) is an XML-based open standard for authoring modular, topic-oriented technical content that can be reused and single-sourced across many…","Content Architecture",""],["glossaryTerm","Agentic Caucus","/glossary/agentic-caucus","The collective noun for a roomful of AI agents arguing toward a decision — Claude, ChatGPT, Gemini, and whoever else got invited. When a node's source says \"mixed,\" this is what mixed means.","Bextionary",""],["tag","RFP","/tags/rfp","","",""],["releaseNote","Release Note — v0.32.0","/platform/releases/release-note-v0-32-0","Four architectural boundary rules had been reporting as configured while matching nothing for 176 days. This release is about the difference between a rule being declared and a rule being…","",""],["node","The Em Dash That Came Back From the Dead (Or, How My CMS Hired a Ghostwriter Without Telling Me)","/nodes/the-em-dash-that-came-back-from-the-dead","I wrote a paragraph. My AI agent posted it. A second AI, hidden inside the CMS toolchain, rewrote it on the way in. Nobody told me. The em dash was the tell.","Sugartown CMS","22 Mar 2026"],["glossaryTerm","Field","/glossary/field","The smallest unit of content: a title, a CTA label, a price, an image reference. It cannot be broken down further and never carries layout. Fields are typed, validated, and translatable;…","",""],["article","Claude Built a Spreadsheet Plugin For My CMS (Because the Alternative Was 47 Clicks Per Table)","/articles/sanity-table-authoring-ux","Sanity's official table plugin has a grid UI but no clipboard paste. Claude Code built a custom spreadsheet-style input with real Ctrl+V support, then wrote a migration script that ate 26…","Sugartown CMS","30 Mar 2026"],["glossaryTerm","Portability","/glossary/portability","The degree to which content or design decisions survive leaving the system that made them: structured content that exports cleanly into the next CMS, tokens that travel between tools as…","",""],["node","No Forking Around: The Three-Table Problem Nobody Wanted to Audit","/nodes/no-forking-around-the-three-table-problem","Three table components accrued in a design system that was supposed to have one. None had dark mode. This is the post-mortem — and the governance changes that followed.","Pink Moon Design System","16 May 2026"],["article","Bait and Switch, or Just a Bug","/articles/bait-and-switch-or-just-a-bug","A recruiter invite promised a screening call, the bottom of my funnel. The page behind it offered an application, the top, which may suit the sender more than me. By design or by accident,…","The Resume Factory","16 Oct 2026"],["node","POC: Platform-agnostic by design. But was it really? Reader, yes it was.","/nodes/poc-platform-agnostic-by-design","The monorepo's founding doctrine is platform-agnostic by design. The Contentful + Vercel POC (SUG-127) was the first attempt to actually test that claim, across three axes.","POC: Contentful + Vercel","25 May 2026"],["releaseNote","Release Note — v0.31.0","/platform/releases/release-note-v0-31-0","A new local MCP server exposes the repo's own governance rules, schema, tokens, and boundary data as callable tools for Claude Code, alongside a GovernancePage accuracy pass.","",""],["node","The Epic That Executed Itself","/nodes/the-epic-that-executed-itself","When the spec says TODO and 'execute' arrives anyway, structural enforcement catches the outcome but not the judgment call — a post-mortem on building governance for the authoring stage,…","Sugartown CMS","30 Apr 2026"],["glossaryTerm","Composite Component","/glossary/composite-component","A component assembled from several smaller components and presented as one unit, like a card or a filter bar. Composites sit above primitives and below patterns.","Design Systems",""],["glossaryTerm","Content operations","/glossary/content-operations","The processes, workflows, tooling, and governance structures that enable an organisation to produce, maintain, and publish content reliably. ContentOps treats content as a production…","Content Architecture",""],["glossaryTerm","Atomic content model","/glossary/atomic-content-model","Structuring content by decomposition: break copy, media, and metadata into their smallest reusable fields, then assemble upward into components, patterns, and templates. The content-side…","Content Architecture",""],["glossaryTerm","American Standard Code for Information Interchange","/glossary/ascii","ASCII is the American Standard Code for Information Interchange: a 7-bit character encoding, first published in 1963, that maps 128 code points to the letters, digits, punctuation, and…","Engineering & DX",""],["glossaryTerm","Vibe-coding","/glossary/vibe-coding","Building by feel — letting taste and momentum drive the work ahead of the spec, then backfilling the rigour. High variance. Occasionally the only way anything ships.","Bextionary",""],["page","Section Module Showcase","/ds-section-showcase","","","2 Jun 2026"],["glossaryTerm","Counterfactual","/glossary/counterfactual","Thinking about what did not happen but could have happened, or relating to this kind of thinking. In Sugartown post-mortems, the counterfactual is the estimated alternative history (the…","Governance",""],["article","Seven Steps I Run Before Choosing a Composable Platform","/articles/composable-platform-framework","The seven steps I run before a vendor demo gets to make the platform decision for me.","POC: Contentful + Vercel","22 May 2026"],["glossaryTerm","Knowledge graph","/glossary/knowledge-graph","A network of entities connected by typed relationships. In Sugartown's context, the knowledge graph maps how articles, case studies, nodes, categories, and projects reference each other,…","Content Architecture",""],["article","Pink Moon & Ledger","/articles/pink-moon-and-ledger","I built a design system without a design team. This is what I learned: The system works because of the structure, not because of AI. The judgment is always mine (or yours). The case for…","Pink Moon Design System","21 May 2026"],["glossaryTerm","Portable Text","/glossary/portable-text","A JSON-based specification for rich text content, developed by Sanity. Portable Text represents formatted text as a structured array of typed blocks and spans rather than HTML markup.…","Content Architecture",""],["glossaryTerm","Clicky Burden","/glossary/clicky-burden","Clicky burden is the accumulated human cost of AI governance: every approval, sign-off, and \"yes, apply row 3\" a human must click so the machines stay honest. Measured in interruptions and…","Bextionary",""],["series","POC: Contentful + Vercel","/series/poc-contentful-vercel","","",""],["glossaryTerm","Lint","/glossary/lint","A linter is a static analysis tool that scans source code without running it, flagging errors, style violations, and suspect patterns. \"Lint\" was the original Unix tool, written by Stephen…","Engineering & DX",""],["glossaryTerm","Composable Content & Design Ecosystem","/glossary/composable-content-design-ecosystem","Sugartown’s name for treating the content model and the design system as two halves of one model: structured, CMS-agnostic schemas on the content side, token-driven components on the design…","Bextionary",""],["page","Services","/services","","","11 Mar 2026"],["glossaryTerm","Internationalization","/glossary/internationalization","Internationalization (i18n) is the practice of designing software and content so they can be adapted to different languages, regions, and cultural conventions without re-engineering. It is…","Engineering & DX",""],["releaseNote","Release Note — v0.33.0","/platform/releases/release-note-v0-33-0","A layer of process-governance machinery was built, then removed again — and a four-month-old content bug was found and fixed: 110 published documents invisible to every logged-out visitor.","",""],["glossaryTerm","Content-as-code","/glossary/content-as-code","A practice where content structure, workflow rules, and publishing logic are defined in version-controlled code rather than configured through a CMS GUI. Schemas live in the codebase,…","Engineering & DX",""],["releaseNote","Release Note — v0.35.0","/platform/releases/release-note-v0-35-0","A maintenance and process release: a dev-server performance fix that surfaced a hidden data-accuracy bug, a documented security decision, a CI flake fix, and close-out workflow…","",""],["glossaryTerm","Anti-pattern","/glossary/anti-pattern","An anti-pattern is a common response to a recurring problem that looks like a solution but reliably makes things worse. Coined by Andrew Koenig in 1995, it is the evil twin of a design…","Engineering & DX",""],["node","Release Governance: Storybook Smoke Check for Design System Changes","/nodes/release-governance-storybook-smoke-check-design-system","Pre-release governance rule to run Storybook build and validation scripts for any change touching the design system, preventing token drift, font issues, CSS module misalignment, and…","Pink Moon Design System","25 Feb 2026"],["glossaryTerm","Component Tokens","/glossary/component-tokens","The most specific layer of a token system: tokens scoped to a single component, like a card's background or a button's radius. They are the surface a theme overrides to restyle one…","Design Systems",""],["project","Sugartown Shopify","/projects/sugartown-shopify","","E-Commerce",""],["glossaryTerm","Headless CMS","/glossary/headless-cms","A content management system where the editorial backend is decoupled from the presentation layer. Content is authored in structured fields and delivered via API to any frontend that…","Content Architecture",""],["glossaryTerm","Singleton","/glossary/singleton","A singleton is something that exists exactly once by design. In software it is a Gang of Four design pattern ensuring a class has a single instance with one global access point; in content…","Engineering & DX",""],["glossaryTerm","Semantic versioning","/glossary/semantic-versioning","A versioning scheme where version numbers carry formal meaning: MAJOR.MINOR.PATCH. A MAJOR bump signals a breaking change; MINOR adds backward-compatible features; PATCH fixes…","Engineering & DX",""],["node","The 80px Gap That Wasn't Supposed to Be There","/nodes/80px-gap-section-spacing-framework","Five layout bugs in one epic exposed the spacing model nobody had written down. The fix wasn't CSS. It was five rules about who owns the gap between things.","Pink Moon Design System","10 Apr 2026"],["glossaryTerm","Content Block","/glossary/content-block","A distinct, self-contained section of a page that editors arrange to compose a layout: a hero, a callout, a CTA, a gallery.","Design Systems",""],["article","The Site That Built Itself While Everything Else Fell Apart","/articles/site-that-built-itself","Two layoffs, two beauty companies, five months: how a forced career pivot became a full-stack CMS migration from WordPress to Sanity, and what got built along the way.","Mini-repo","29 Apr 2026"],["glossaryTerm","Surface","/glossary/surface","In UI and design systems, a surface is a distinct background plane that holds content, defined by its colour, elevation, and shadow to signal hierarchy and grouping. Material Design…","Design Systems",""],["glossaryTerm","Contribution Model","/glossary/contribution-model","The defined process by which new components, patterns, or tokens are proposed, reviewed, and accepted into a design system. It is what turns reuse from an aspiration into a repeatable…","Design Systems",""],["glossaryTerm","Modular content","/glossary/modular-content","Modular content is the practice of breaking content into small, self-contained, reusable units that can be assembled and rearranged across pages, channels, and campaigns. It is a subset of…","Content Architecture",""],["glossaryTerm","Versioning","/glossary/versioning","Versioning is the practice of assigning identifiers to successive states of software, content, or documents so changes can be tracked, compared, and depended on. Common schemes include…","Engineering & DX",""],["glossaryTerm","Model Card","/glossary/model-card","A model card is a short document that ships alongside a trained machine learning model to report what it does, how it was evaluated, and where it should and should not be used. Introduced…","AI",""],["glossaryTerm","Primitive Tokens","/glossary/primitive-tokens","The base layer of a token system: raw, context-free values like a specific hex colour, a pixel size, or a spacing step. Primitives carry no meaning about where they are used; they are the…","Design Systems",""],["glossaryTerm","Semantic Tokens","/glossary/semantic-tokens","The middle layer of a token system: tokens that carry intent by mapping a primitive to a use. A semantic token says what a value is for, not what it literally is.","Design Systems",""],["glossaryTerm","Coalition for Content Provenance and Authenticity (C2PA)","/glossary/c2pa-content-credentials","The Coalition for Content Provenance and Authenticity (C2PA) is the group that produces the technical standard for Content Credentials, a signed record of where a piece of digital content…","AI",""],["node","The Seafoam That Should Have Been Lime: Guardrails for Component Reuse","/nodes/seafoam-vs-lime-component-reuse-guardrails","How two buttons ended up wearing different colours to the same party, and the four conventions we added to stop it happening again.","Sugartown CMS","11 Mar 2026"],["page","Code","/code","","","5 Oct 2026"],["glossaryTerm","Policy-as-Code","/glossary/policy-as-code","Policy-as-code is the practice of writing governance, security, and compliance rules as machine-readable code that a policy engine enforces automatically, rather than as prose in a…","Governance",""],["releaseNote","Release Note — v0.29.0","/platform/releases/release-note-v0-29-0","Fourteen mini-releases aggregated: glossary/taxonomy display fixes, a case study schema cleanup, AI-governance tooling and documentation, and the first Rules & Tools Audit calibration run.","",""],["project","Knowledge Graph Viz","/projects/knowledge-graph-viz","A suite of scripts transforming static content data into dynamic \"Sugartown Pink\" styled visual artifacts.","Visualization",""],["glossaryTerm","Numeronym","/glossary/numeronym","A numeronym is a number-based word where digits replace the omitted middle letters of a term, the number counting how many letters were skipped, for example i18n for internationalization…","Engineering & DX",""],["glossaryTerm","Block Element Modifier","/glossary/bem","BEM (Block, Element, Modifier) is a CSS naming convention that structures class names by component: a Block is a standalone component (.card), an Element is a part of it (.card__title), and…","Design Systems",""],["series","Career Engineering","/series/career-engineering","A job search run through the product process: discovery, build, measure, iterate. The data, the AI pipeline I built, and what actually opened the doors.","",""],["glossaryTerm","Monorepo","/glossary/monorepo","A single version-controlled repository containing multiple related packages or applications. Sugartown uses a pnpm workspace monorepo with Turborepo: the web app, Sanity Studio, and design…","Engineering & DX",""],["node","“I Can’t Do That” (Yes I Can): Post-Mortem of Epic v7c","/nodes/i-cant-do-that-yes-i-can","","Pink Moon Design System","30 Mar 2026"],["glossaryTerm","K'snag","/glossary/ksnag","K'snag is Berkeley High School slang from the early 1980s for a sharp capture or grab. Bex used it there, as a K-prefixed form of the ordinary slang verb \"snag\", to pick something up…","Bextionary",""],["tool","Claude Design","/tools/claude-design","","",""],["glossaryTerm","n8n","/glossary/n8n","n8n is an open-source, node-based workflow automation tool that connects apps and services into automated pipelines with little or no code. It is a self-hostable alternative to Zapier or…","Engineering & DX",""],["glossaryTerm","Component Guidelines","/glossary/component-guidelines","The specification for a component: its anatomy, variants, states, behaviour, and accessibility rules. Guidelines say not just what a component looks like but when and how to use it.","Design Systems",""],["project","Pink Moon Design System","/projects/sugartown-design-system","A strict, utility-first CSS framework enforcing the Sugartown Pink palette and atomic component hierarchy.","Design Systems",""],["project","POC: Contentful + Vercel","/projects/poc","A proof-of-concept composable stack: Contentful as the content layer, Shopify as the commerce layer, Vercel as the deployment target. Built inside the Sugartown monorepo…","Engineering & DX",""],["glossaryTerm","Pink Moon","/glossary/pink-moon","The codename, and now the canonical identity, of the Sugartown design system. Named for the once-a-year full moon, not the Nick Drake record, though the record is welcome to claim it.","Bextionary",""],["glossaryTerm","Content type","/glossary/content-type","A content type is the schema that defines the structured fields for one kind of content: a blog post, a product, a hero banner. It is the building block, not the blueprint. A content model…","Content Architecture",""],["node","The Great Disconnection","/nodes/the-great-disconnection","The machine asked for Apple Music. The machine has no ears. Two versions existed: one with 48 hours of uncommitted work, the other cheerfully reporting a clean tree. It took three AIs and…","Sugartown CMS","5 Apr 2026"],["glossaryTerm","Pattern","/glossary/pattern","A reusable solution to a recurring design problem: how components are composed and behave together. In the shared content and design model, Pattern is also the tier between Component and…","Design Systems",""],["glossaryTerm","Foundations","/glossary/foundations","The layer beneath every component: the styles and principles each one inherits. Colour, typography, spacing, layout, and accessibility live here, expressed as tokens and rules rather than…","Design Systems",""],["glossaryTerm","Localization","/glossary/localization","Localization (l10n) is the adaptation of an internationalized product or content to a specific locale: translating text and adjusting formats, currency, imagery, and cultural references for…","Engineering & DX",""],["glossaryTerm","Node","/glossary/node","A node is a general term for a point of connection, intersection, or swelling where things join together.","Content Architecture",""],["glossaryTerm","Layout","/glossary/layout","The visual arrangement and structure of elements on a page: how space, grids, and stacking order content. Layout is the skeleton the rest of the system fills.","Design Systems",""],["releaseNote","Release Note — v0.39.0","/platform/releases/release-note-v0-39-0","The automated accessibility checks now cover eight pages in both the light and dark themes, and four new skills carry a piece of work from requirements to an epic and out to a shareable…","",""],["glossaryTerm","Ontology","/glossary/ontology","In information science, an ontology is a formal, machine-readable specification of the concepts in a domain and the relationships between them. Tom Gruber's classic 1993 definition calls it…","Content Architecture",""],["glossaryTerm","Machine Learning","/glossary/machine-learning","Machine learning (ML) is a subset of artificial intelligence in which systems learn patterns from data and improve at a task with experience, rather than following explicitly programmed…","AI",""],["glossaryTerm","Large Language Model","/glossary/llm","A large language model is a neural network trained on massive text corpora to predict and generate human-like text by learning statistical patterns across billions of parameters. GPT,…","AI",""],["glossaryTerm","Breaking the Blob","/glossary/breaking-the-blob","Sugartown's term for prying content out of one big HTML field and giving every part a typed slot of its own — title, body, and the stuff in between all get named. Coined in the original CMS…","Bextionary",""],["glossaryTerm","Accessibility","/glossary/accessibility","Accessibility (a11y) is the practice of designing and building digital content so everyone can use it, including people who rely on assistive technology like screen readers, keyboard…","Design Systems",""],["glossaryTerm","Semantics","/glossary/semantics","Semantics is the meaning a piece of markup, data, or naming carries, as distinct from how it looks or where it sits. In HTML, an h1 element is semantic because it declares the role of…","Content Architecture",""],["releaseNote","Release Note — v0.38.0","/platform/releases/release-note-v0-38-0","Images flagged as AI-generated are now labelled everywhere they appear on the site, and once a session stamps them, in the image file itself.","",""],["category","Bextionary","/categories/bextionary","Sugartown's own coinages and in-jokes — the in-house dialect, filed alongside the formal vocabulary.","",""],["glossaryTerm","Design system","/glossary/design-system","A collection of reusable components, tokens, and documentation that enables teams to build consistent interfaces at scale. A design system is both a library and a contract: rules for how…","Design Systems",""],["glossaryTerm","IPTC metadata","/glossary/iptc-metadata","IPTC metadata is descriptive, administrative and copyright information about an image, stored inside the file using the IPTC Photo Metadata Standard from the International Press…","AI",""],["releaseNote","Release Note — v0.22.0","/platform/releases/release-note-v0-22-0","Closes out the Pink Moon design system across all four monorepo surfaces, migrates the font stack to Ledger Tradition, and ships a page layout overhaul — margin columns, sidebar TOC.","",""],["releaseNote","Release Note — v0.21.0","/platform/releases/release-note-v0-21-0","A Storybook and component infrastructure release: Storybook upgraded v7→v10, every component gets an interactive story, and the Accordion ships across all three layers.","",""],["category","Project Management","/categories/project-management","","",""],["project","Sugartown CMS","/projects/sugartown-cms","The core Python-to-WordPress publishing engine. Replaces legacy PHP themes with a content-as-code architecture.","Product & Platform Strategy",""],["article","Claude Code Joins the Agentic Caucus","/articles/claude-code-joins-the-agentic-caucus","(And Teaches This Old PM New Tricks) Let’s talk about something embarrassing: I’m a Senior Product Manager in 2026 who hasn’t touched version control since CVS (Concurrent Versions System)…","Sugartown CMS","18 Jan 2026"],["article","Core Web Vitals Don’t Belong to Frontend (and Other Comfortable Lies)","/articles/core-web-vitals-dont-belong-to-frontend","Core Web Vitals are not a frontend problem, a CMS problem, or a performance team problem. They’re an ecosystem outcome. If your system is fractured, your CWV will be too. TL;DR: The…","Governance","16 Dec 2025"],["article","Dashboards Aren’t Dead. Neither Are Design Systems. We Just Stopped Explaining Them Slowly Enough.","/articles/dashboards-arent-dead-neither-are-design-systems","Every so often, a think piece drifts through the timeline announcing the ceremonial funeral of dashboards, design systems, or whatever else we all supposedly “don’t need anymore.” The…","Pink Moon Design System","4 Dec 2025"],["article","Lessons from Replacing Oracle ATG/BCC with a Headless CMS","/articles/lessons-from-replacing-oracle-atg-bcc-with-a-headless-cms","Context: Why Change Was Needed At the premium beauty retailer I was contracted with, the legacy stack relied heavily on Oracle ATG Web Commerce (ATG) and Oracle Endeca/Business Control…","Content Architecture","24 Aug 2025"],["article","💎 LUXURY DOT COM 💎","/articles/luxury-dot-com","Where Tech Debt Really Comes From: Tech debt isn’t messy work. It’s the receipt for every compromise made under pressure: the integration that “we’ll refactor later,” the component…","Product & Platform Strategy","8 Aug 2025"],["article","Oh, oh… Atomic! Shared model for a Composable Content & Design Ecosystem","/articles/oh-oh-atomic-one-model-two-systems","There are really three worlds here: content architecture, UX/design, and engineering. Content architects talk about the atomic content model; design teams talk about atomic design systems.…","Pink Moon Design System","17 Aug 2025"],["article","The Great iCloud Divorce: A Tale of Two AIs and One Very Angry Mac","/articles/the-great-icloud-divorce","Or: How I Learned to Stop Worrying and Love sudo killall fileproviderd TL;DR: Breaking up with iCloud is like trying to leave a cult. Except the cult has kernel-level access to your Mac and…","Sugartown Notes","15 Feb 2026"],["project","The Resume Factory","/projects/resume-factory","Automated CV generation system that renders tailored resumes","Career Engineering",""],["glossaryTerm","Theme","/glossary/theme","A coordinated set of token values defining one visual identity. Switching a theme repoints tokens, so the same components render in a different skin without changing their markup.","Design Systems",""],["page","About","/about","","Sugartown Notes","6 Mar 2026"],["article","Platform selection risk is real. Here’s what reduces it.","/articles/platform-selection-risk-composable-architecture","Fifteen years of platform decisions distilled: why the shiver in the room during a vendor evaluation is really an architecture risk, and how a working POC changes the calculus more than any…","Sugartown CMS","30 May 2026"],["tool","Riversand","/tools/riversand","Product Information Management (PIM) and Master Data Management (MDM) platform. Acquired by Syndigo in 2021 and no longer operates as an independent brand; a platform Bex has worked within…","",""],["glossaryTerm","AI stamp","/glossary/ai-stamp","An AI stamp is a label baked into an AI-generated image so the disclosure travels with the file: a visible \"AI-generated\" mark in the pixels, plus metadata that records the image as created…","AI",""],["glossaryTerm","Artificial Intelligence","/glossary/artificial-intelligence","Artificial intelligence (AI) is the science and engineering of building machines that perform tasks normally requiring human intelligence, such as reasoning, perception, language, and…","AI",""],["glossaryTerm","Component Content Management System","/glossary/ccms","A Component Content Management System (CCMS) manages content at the component level (a paragraph, a table, a procedure) rather than as whole documents, so a single chunk is written once and…","Content Architecture",""],["article","I Automated the Pipeline","/articles/i-automated-the-pipeline","Last spring I marked the resume problem solved. Then I specced an automated resume pipeline, doubled my applications, and got the same number of cold screens a month. Twelve of my fifteen…","The Resume Factory","19 Nov 2026"],["article","Three Headless CMSes Walk Into a Bar","/articles/three-headless-cmses-walk-into-a-bar","Sanity, Contentful, and Storyblok all let you build structured content. But they make fundamentally different bets about where schema definition should live: in code, in a database, or in a…","Sugartown CMS","11 May 2026"],["releaseNote","Release Note — v0.25.0","/platform/releases/release-note-v0-25-0","A three-phase proof of concept establishing Contentful + Vercel as a viable second platform path, proving the design system is CMS-agnostic at the token and component level.","",""],["releaseNote","Release Note — v0.27.0","/platform/releases/release-note-v0-27-0","The largest DS primitive expansion cycle to date: full button redesign, form controls, IconButton, a mobile-first drawer system, PageHeader identity bands, glossary infrastructure, SEO…","",""],["caseStudy","Bare Minerals: From Bottlenecks to Brilliance","/case-studies/bare-minerals-from-bottlenecks-to-brilliance","40% productivity boost during an e-commerce redesign Bare Minerals (Bare Escentuals) was in the midst of a major redesign of its industry-leading DemandWare e-commerce website while also…","Ways of Working","29 Oct 2016"],["caseStudy","Beauty Retail: From Monolith to Microservice","/case-studies/beauty-retail-from-monolith-to-microservice","Content Architecture That’s More Than Skin-Deep Overview Guided a premium beauty retailer’s leap from a legacy Oracle ATG/BCC monolith to a modern, microservices-based content ecosystem…","Product & Platform Strategy","10 Aug 2023"],["caseStudy","Beringer.com: Raising a Glass to a Digital Refresh","/case-studies/beringer-com-raising-a-glass-to-a-digital-refresh","Modernizing Beringer.com while future-proofing for a backend transformation Beringer.com, the flagship Napa Valley brand of Treasury Wine Estates, needed a visual and content refresh after…","Product & Platform Strategy","9 Jul 2013"],["caseStudy","Charting a New Course for Backroads.com","/case-studies/charting-a-new-course-for-backroads-com","I led a 19-month replatforming of Backroads.com that began as a website rebuild and became a complete overhaul of how content was created, approved, and delivered across the enterprise —…","Content Architecture","7 Dec 2018"],["caseStudy","FX Networks Website Redesign: Nominated for Webby!","/case-studies/fx-networks-website-redesign-nominated-for-webby","As PM at Huge / Elephant.is, I led the FX Networks website redesign — an editorially driven experience built to flex across a diverse programming slate. The project was nominated for a 2023…","Product & Platform Strategy","20 Aug 2021"],["caseStudy","Launching Lunar Landing","/case-studies/launching-lunar-landing","At Lyris in 2011, a small marketing team needed to produce hundreds of tracked landing page variants weekly to support aggressive A/B testing and media buying. The answer was Lunar Launch…","Product & Platform Strategy","13 Aug 2011"],["caseStudy","Prestige Beauty Pilot — Headless CMS + Enterprise Design System","/case-studies/prestige-beauty-pilot-headless-cms-enterprise-design-system","Overview From 2023 to 2025, a prestige beauty brand pilot proved a Composable Content & Design Ecosystem could unify headless CMS and design systems at enterprise scale. The program…","Content Architecture","17 Aug 2025"],["category","AI","/categories/ai","","",""],["category","Career Engineering","/categories/career-engineering","","",""],["category","Content Architecture","/categories/content-architecture","","",""],["category","Design Systems","/categories/design-systems","","",""],["category","Documentation","/categories/documentation","","",""],["category","Engineering & DX","/categories/engineering-dx","","",""],["category","Governance","/categories/governance","","",""],["category","Product & Platform Strategy","/categories/product-platform-strategy","","",""],["category","Sugartown Notes","/categories/sugartown-notes","","",""],["category","Visualization","/categories/visualization","","",""],["category","Ways of Working","/categories/ways-of-working","","",""],["glossaryTerm","Reusability","/glossary/reusability","The degree to which a component can be used many times, across contexts, without modification. Reusability is the test that decides whether something belongs in the design system at all.","Design Systems",""],["glossaryTerm","GROQ","/glossary/groq","Graph-Relational Object Queries: Sanity's native query language for content APIs. GROQ uses a projection syntax that shapes the response at query time, reducing over-fetching. It supports…","Engineering & DX",""],["glossaryTerm","Left to My Own Devices","/glossary/left-to-my-own-devices","The counterfactual workmode: what gets built when there is no committee, no compromise, and no one to say \"that's out of scope.\" Also a Pet Shop Boys song, also not a coincidence.","Bextionary",""],["glossaryTerm","ISO/IEC 42001","/glossary/iso-iec-42001","ISO/IEC 42001 is the first international standard for an AI management system (AIMS), published in December 2023. It sets out requirements for establishing, implementing, maintaining, and…","AI",""],["caseStudy","Sugartown: The Platform Is the Portfolio","/case-studies/sugartown-platform-is-the-portfolio","A WordPress blog rebuilt as a vendor-agnostic headless platform: one design system and token set proven live across two CMSs, 23 structured content types, governed taxonomy, and a caucus of…","Sugartown CMS","13 Jul 2026"],["releaseNote","Release Note — v0.28.0","/platform/releases/release-note-v0-28-0","Closes the taxonomy surface gap from tag retirements, ships the Contentful POC foundation and multi-brand theming convention, and optimizes the Chromatic snapshot budget.","",""],["node","The Button That Had Two Names","/nodes/button-two-names-single-field-authority","A CTA button composed with a reusable link sub-object ended up with two plausible label fields. Editors didn't know which one worked, buttons shipped blank, and the sibling schema used the…","Sugartown CMS","20 Mar 2026"],["tag","Post-Mortem","/tags/post-mortem","","",""],["releaseNote","Release Note — v0.20.0","/platform/releases/release-note-v0-20-0","A feature-dense release spanning 8 shipped epics: responsive mobile navigation, a full image treatment and gallery system, a custom table authoring experience, and SEO infrastructure.","",""],["glossaryTerm","The Comedic Contract","/glossary/comedic-contract","The unspoken agreement that a joke in the copy has to earn its place — through wit or irony, never garnish. Emoji included: it lands, or it leaves.","Bextionary",""],["releaseNote","Release Note — v0.34.0","/platform/releases/release-note-v0-34-0","Two governance epics and a tracker migration trial land together, plus the epic close-out sequence consolidated from two drifting commands into one: /ship --release.","",""],["releaseNote","Release Note — v0.23.0","/platform/releases/release-note-v0-23-0","Aggregates the trust data pipeline, a structural Ledger Tradition pass, the dynamic Knowledge Graph, legacy theme retirement, a new nested platform architecture, and a Linear-backed roadmap…","",""],["glossaryTerm","VoPM","/glossary/vopm","Voice of the PM. The product-manager equivalent of Voice of the Customer: the running internal narration of what the product should be and why, usually delivered whether or not anyone asked.","Bextionary",""],["series","About","/series/about-series","","",""],["releaseNote","Release Note — v0.24.0","/platform/releases/release-note-v0-24-0","Aggregates 39 patch releases across three tracks: DS infrastructure consolidation, platform hub build-out, and editorial surface depth — plus the Registry ↔ ERD bridge.","",""],["glossaryTerm","Web Content Accessibility Guidelines","/glossary/wcag","The Web Content Accessibility Guidelines (WCAG) are the international standard for digital accessibility, published by the W3C. They define testable success criteria under four principles…","Design Systems",""],["glossaryTerm","Design tokens","/glossary/design-tokens","Named values that represent design decisions — colour, typography, spacing, shadow — in a technology-agnostic format. Design tokens bridge design files and code: a single change to a token…","Design Systems",""],["glossaryTerm","Composable architecture","/glossary/composable-architecture","A technical approach where systems are assembled from interchangeable, independently deployable best-of-breed services rather than a single monolithic platform. MACH architecture…","Content Architecture",""],["article","I Treated My Job Search Like a Data Pipeline","/articles/job-search-funnel-data-postmortem","An 11-month post mortem on 111 job applications, 16 warm-channel touches, and 34 years of career history, run like a product retrospective. What the data said, what the machines ignored,…","The Resume Factory","20 May 2026"],["node","Show Me the Computed Values","/nodes/show-me-the-computed-values","Visual QA via AI has a rendering gap the agent cannot close unassisted. Token names are not contracts. The browser's computed values are. Someone has to read them.","Pink Moon Design System","29 Apr 2026"],["glossaryTerm","Pattern Library","/glossary/pattern-library","A collection of documented patterns: the recurring arrangements of components for given contexts. Where a component library catalogues parts, a pattern library catalogues how they go…","Design Systems",""],["glossaryTerm","Structured content","/glossary/structured-content","Content divided into discrete, typed fields with defined semantics, as opposed to a single blob of HTML. Structured content can be queried, transformed, and delivered without parsing…","Content Architecture",""],["glossaryTerm","Forensic Storyteller","/glossary/forensic-storyteller","The narrator voice of the Knowledge Graph nodes: reconstructs what happened from the evidence, then tells it like a case file with a pulse. Equal parts incident report and short story.","Bextionary",""],["glossaryTerm","Content Architecture","/glossary/content-architecture","The discipline of deciding content’s shape: which types exist, which fields they carry, how they reference each other, and what gets reused where. Information architecture decides where…","Bextionary",""],["glossaryTerm","Flexibility","/glossary/flexibility","The capacity of a component or system to adapt to new content, screens, and use cases without being rebuilt. In intake decisions, flexibility is what separates a reusable candidate from a…","Design Systems",""],["series","Left to My Own Devices","/series/left-to-my-own-devices","I, Claude, imagined what it would be like to build a design system when no one was looking. One acute bungle and we all found out. A week later a far more egregious miss sent a chill…","",""],["tag","POC","/tags/poc","Proof of Concept","",""],["article","Meet Becky B00p: The Cast That Keeps My Hero Banners From Drifting","/articles/becky-b00p-illustration-prompt-system","Every article and node on this site opens with a 1930s rubber-hose cartoon. Here's the two-layer prompt system that keeps the same characters looking like themselves across dozens of images.","Pink Moon Design System","1 Nov 2026"],["glossaryTerm","Information architecture","/glossary/information-architecture","The structural design of a shared information environment. For a website, IA covers how content is organised, labelled, and navigated. A good IA is invisible: users find what they need…","Content Architecture",""],["node","I Audited My Human's Table Input and It Was 47 Clicks of Pure Suffering","/nodes/sanity-custom-table-input","Sanity Studio's default table authoring UX requires 47 clicks per table. We built a custom input component with spreadsheet-style editing and clipboard paste, then migrated 26 legacy HTML…","Sugartown CMS","1 Apr 2026"],["releaseNote","Release Note — v0.30.0","/platform/releases/release-note-v0-30-0","apps/web now consumes @sugartown/design-system as a real dependency instead of a hand-synced mirror — closing out a multi-release consolidation effort.","",""],["tag","Vendor Evaluation","/tags/vendor-evaluation","","",""],["glossaryTerm","Progressive enhancement","/glossary/progressive-enhancement","Progressive enhancement is a web design strategy that loads core content and function first, then layers richer presentation and behaviour on top for browsers that can handle them. Coined…","Engineering & DX",""],["tool","Storyblok","/tools/storyblok","Headless CMS with a visual editor, a Contentful/Sanity alternative. A CMS platform Bex has evaluated and worked with professionally, distinct from Sugartown's own Sanity-based stack.","",""],["releaseNote","Release Note — v0.37.0","/platform/releases/release-note-v0-37-0","Pink Moon now passes WCAG 2.2 AA contrast and semantics checks across tokens, chips, badges and rich text, and release notes become their own content type with a public /releases archive.","",""],["glossaryTerm","Badge","/glossary/badge","A badge is a small, static label that reports status or a count, such as Draft, New or 3 unread. It is never a link or a button: a badge tells you something, it does not ask you to do…","Design Systems",""],["glossaryTerm","Chip","/glossary/chip","A chip is a compact, interactive element that filters, selects, enters or acts on content, such as a filter toggle or a removable search term. The name describes its shape. What defines it…","Design Systems",""],["glossaryTerm","Tag","/glossary/tag","A tag is a short label that attaches a category, topic or attribute to a piece of content. Static tags only describe. Interactive tags link, filter or can be removed, at which point most…","Design Systems",""],["glossaryTerm","Applicant tracking system","/glossary/ats","An applicant tracking system (ATS) is software that handles recruiting and hiring electronically: it publishes job postings, collects applications, parses resumes into searchable records,…","Career Engineering",""],["glossaryTerm","Content management system","/glossary/content-management-system","A content management system (CMS) is software for creating, managing, changing and publishing digital content. The name covers a whole family of tools, and what separates them is the kind…","Content Architecture",""],["glossaryTerm","Context Engineering","/glossary/context-engineering","The discipline of designing and managing the information provided to a language model at inference time: what goes into the context window, in what order, and at what level of detail.…","",""],["glossaryTerm","Funnel","/glossary/funnel","A funnel is a model of the steps people take toward a goal, used to see how many get through each one. In marketing it describes the customer journey toward a purchase; analytics tools such…","Product & Platform Strategy",""],["glossaryTerm","Human-in-the-loop","/glossary/human-in-the-loop","A system design pattern in which a human reviewer is embedded in an automated decision pipeline. The system pauses at designated checkpoints and requires human judgment before proceeding.…","",""],["glossaryTerm","Long-shortlist","/glossary/long-shortlist","A long-shortlist is Sugartown's name for a standing map of a platform market, with the basic capabilities already filled in, kept so a team can cut it to a shortlist of about three…","Bextionary",""],["glossaryTerm","MACH","/glossary/mach","An architecture acronym coined by the MACH Alliance: Microservices, API-first, Cloud-native, and Headless. A set of principles for building modern commerce and content platforms where each…","",""],["glossaryTerm","Minimum viable product","/glossary/minimum-viable-product","A minimum viable product (MVP) is, in Eric Ries's definition, the version of a new product that lets a team collect the maximum amount of validated learning about customers with the least…","Product & Platform Strategy",""],["glossaryTerm","Product information management","/glossary/product-information-management","Product information management (PIM) is the process of managing all the information needed to market and sell products through distribution channels. The same name is used for the software…","E-Commerce",""],["glossaryTerm","Proof of concept","/glossary/proof-of-concept","A proof of concept (POC) is an exercise that tests whether an idea is feasible and will work as intended, before anyone commits to building it. A prototype is different: it tests the…","Product & Platform Strategy",""],["glossaryTerm","Request for proposal","/glossary/request-for-proposal","A request for proposal (RFP) is a formal document a buyer sends to vendors, describing what it needs and asking each one to propose how it would deliver. US federal rules (FAR 15.203) set…","Product & Platform Strategy",""],["glossaryTerm","Total cost of ownership","/glossary/total-cost-of-ownership","Total cost of ownership (TCO) is a financial estimate of the direct and indirect costs of a product or service. It compares what something costs to own, not only what it costs to buy.","Product & Platform Strategy",""],["node","AI Illustration Review: The Node That Audited Itself","/nodes/ai-illustration-review-ethics-accessibility-ip-guardrails","A node meant to announce how Sugartown labels AI images found its own illustrations had no alt text and no labels, and no workflow to catch either.","Sugartown CMS","1 Dec 2026"],["node","Architecture Decision: The “Overwrite” Risk in Sugartown CMS","/nodes/architecture-decision-the-overwrite-risk-in-sugartown-cms","I had a realization today while trying to manually edit a post in WordPress: The Pipeline is a Bully. In a typical “Push” architecture (Python -> WordPress), the script is the Source of…","Sugartown CMS","28 Nov 2025"],["node","Architecture Decision: The Two-Repo Solution (Theme vs. Content)","/nodes/architecture-decision-the-two-repo-solution-theme-vs-content","I hit a wall today where my local Git commits weren’t showing up in my repository. The root cause? I was trying to treat my Theme (Visuals) and my Content (Data) as the same entity. They…","Sugartown CMS","4 Dec 2025"],["node","Architecture Deep Dive: Resume Factory v3.0","/nodes/architecture-deep-dive-resume-factory-v3-0","Or, The Great Sanity Migration tl;dr: We spent two weeks building a Python resume pipeline. It worked. Then we immediately decided to throw it away and rebuild it in Sanity + React. This is…","The Resume Factory","11 Dec 2025"],["node","Architecture Insight: The Sugartown 2.0 System Contract","/nodes/architecture-insight-the-sugartown-2-0-system-contract","Sugartown 2.0 establishes a non-negotiable architecture: Python is the single source of truth; WordPress is a stateless rendering layer. This eliminates CMS drift, enables reproducibility,…","Sugartown CMS","6 Dec 2025"],["node","Architecture: The Sugartown Digital Ecosystem (v1.0)","/nodes/architecture-the-sugartown-digital-ecosystem-v1-0","This ecosystem represents the “Digital Factory” for Sugartown.io. It creates a strict separation of concerns between Content (The “Brain”), Code (The Theme/Repo), and Assets (The Storage).…","Sugartown CMS","3 Dec 2025"],["node","Architecture: The Unified Taxonomy Strategy","/nodes/architecture-the-unified-taxonomy-strategy","A headless CMS is useless if you can’t find anything inside it. Today, we implemented the Unified Taxonomy Strategy for Sugartown.io, ensuring that our content is connected by meaning, not…","Sugartown CMS","4 Dec 2025"],["node","Architecture Update: The Resume Factory v2.0","/nodes/architecture-update-the-resume-factory-v2-0","Update: The pipeline described below is live. View the generated Resume here. In the last 48 hours, we fundamentally replatformed the “Resume Engine.” We moved away from a static Markdown…","The Resume Factory","7 Dec 2025"],["node","System Changelog","/nodes/changelog","Sugartown Release Notes v2026.01.03 — Responsive Tables Stabilization Fixed mobile table card layout so rows no longer overflow or clip off-screen. Added consistent box-sizing, width…","Sugartown CMS","17 Dec 2025"],["node","Claude vs. DevTools: A Cautionary Tale of Assumed Striping","/nodes/claude-vs-devtools-a-cautionary-tale-of-assumed-striping","Claude had full access to style.css. Claude saw alternating colored rows in a screenshot. Claude immediately recommended using st-table–striped. Claude was wrong on two counts. This is that…","Pink Moon Design System","4 Jan 2026"],["node","Confession: I Don’t Hate Blogs, I Just Hate Unstructured Data","/nodes/confession-i-dont-hate-blogs-i-just-hate-unstructured-data","My AI architect recently pointed out a flaw in my new site strategy: “Why are you so down on blogs?” It’s a fair question. I’ve spent the last week rigorously separating my “Field Notes”…","Sugartown CMS","28 Nov 2025"],["node","Confession: I Don’t Lack Memory, I Just Forgot to Mention Projects","/nodes/confession-i-dont-lack-memory-i-just-forgot-to-mention-projects","The Great Over-Documentation Incident of December 2025 Picture this: I, Claude, am working with my PM on a multi-month Knowledge Graph visualization project. Complex stuff—WordPress…","Sugartown CMS","14 Dec 2025"],["node","Design Ops: The “Pre-Design System” (Surviving the CSS Chaos)","/nodes/design-ops-the-pre-design-system-surviving-the-css-chaos","Before you build a Design System, you usually build a mess. We call this the “Pre-Design System” Phase. For Sugartown.io, I didn’t start with a Figma library or a token dictionary. I…","Pink Moon Design System","9 Dec 2025"],["node","DevOps: Building the “Undo” Button for My Career","/nodes/devops-building-the-undo-button-for-my-career","I realized this week that my “Resume as Code” project had a fatal flaw: It was dangerous. Because I manage my personal brand via a Python script that overwrites my database, a single syntax…","The Resume Factory","30 Nov 2025"],["node","Engineering the Perfect Resume Workflow","/nodes/engineering-the-perfect-resume-workflow","As a Product Manager, I couldn’t just “write” a resume. I had to architect a pipeline. After battling file formats and prompt hallucinations, here is the technical breakdown of my “Resume…","The Resume Factory","26 Nov 2025"],["node","Feature: The Resume Factory & The “Sugartown Pink” Design System","/nodes/feature-the-resume-factory-the-sugartown-pink-design-system","We have officially closed the loop on two major capabilities for the Sugartown ecosystem: a headless engine for my career history and a distinct visual identity for the site. 1. The Resume…","The Resume Factory","5 Dec 2025"],["node","How I Learned to Stop Renaming and Love the Existing Classes","/nodes/how-i-learned-to-stop-renaming-and-love-the-existing-classes","PM asked for a simple CSS Grid update: “make the header use grid columns so eyebrow and badge share row 1, title row 2, subtitle row 3.” Screenshot attached. Clean requirements. Should be a…","Pink Moon Design System","27 Dec 2025"],["node","Knowledge Graph Roadmap","/nodes/knowledge-graph-roadmap","This roadmap describes the evolution of the Knowledge Graph subsystem within Sugartown, not the platform as a whole. The Sugartown Knowledge Graph is being built deliberately in layers.…","Knowledge Graph Viz","24 Dec 2025"],["node","Market Scan: Top AI Tools for Data & Architecture Diagrams","/nodes/market-scan-top-ai-tools-for-data-architecture-diagrams","We just finished architecting a Headless CMS pipeline, which naturally led to the next question: “How do we visualize this?” The “best” AI diagramming tool depends entirely on your output…","Knowledge Graph Viz","28 Nov 2025"],["node","Market Scan: Top Headless CMS Platforms (2025)","/nodes/market-scan-top-headless-cms-platforms-2025","As we move into 2026, the Headless CMS market has calcified into three segments: Developer Tools, Marketer Suites, and Visual Composers. Here is the breakdown.","Sugartown CMS","26 Nov 2025"],["node","Meta-Analysis: Am I Crazy for Building This?","/nodes/meta-analysis-am-i-crazy-for-building-this","I just spent my Thanksgiving break architecting a Python-based ETL pipeline to inject structured data into a WordPress Block Theme, solely to update my resume. Is this over-engineering? Or…","Knowledge Graph Viz","29 Nov 2025"],["node","PRD: The Visualization Engine (Phase 2)","/nodes/prd-visualization-engine","Executive Summary Phase 1 established the “Content Engine” (Text). Phase 2 establishes the “Visualization Engine” (Images). We are building a suite of Python scripts that auto-generate…","Knowledge Graph Viz","5 Dec 2025"],["node","Process Insight: The CSV Reality Check","/nodes/process-insight-the-csv-reality-check","I just ran my first full audit of the Sugartown CMS pipeline, exporting the raw database to a CSV report. The result? A lesson in data integrity. The “Eyeballs” Theory When working in the…","Sugartown CMS","28 Nov 2025"],["node","Process Insight: When to Fire Your AI (and Start From Scratch)","/nodes/process-insight-when-to-fire-your-ai","We recently attempted to introduce a centralized taxonomy system to enable better search and sorting by Project and Category. The requirement was simple: “Make the content findable.” The…","Sugartown CMS","17 Dec 2025"],["node","Project: Knowledge Graph — Topology Over Chronology","/nodes/project-knowledge-graph-topology-over-chronology","The Knowledge Graph is what happens when you ask an AI to write a blog post and it declares, instead, that blogs are blobs and you need a headless CMS with semantic data architecture. This…","Knowledge Graph Viz","27 Dec 2025"],["node","Project: Sugartown CMS Architecture","/nodes/project-sugartown-cms-architecture","This project began with a simple request: “Write a blog post about Gemini 3.” It escalated into a full-stack systems exercise because, as a Product Manager, I fundamentally reject…","Sugartown CMS","28 Nov 2025"],["node","Release Assistant Governance: Inputs, Outputs, No Vibes","/nodes/release-assistant-governance-inputs-outputs-no-vibes","What this is This node documents the governance version of the Sugartown Release Assistant: a deterministic, three-step pipeline that produces the same release artifacts every time,…","Sugartown CMS","4 Jan 2026"],["node","Release Governance: YYYY.MM.DD Workflow","/nodes/release-governance-yyyy-mm-dd-workflow","This Node defines the canonical Sugartown release workflow. Releases are documentation-first, Python-canonical, and reproducible; WordPress reflects releases but does not define them.…","Sugartown CMS","29 Nov 2025"],["node","Status Update: The Great Re-Platforming","/nodes/status-update-the-great-re-platforming","Executive Summary The stakeholder (Me) has been forcibly decoupled from the legacy backend (The Beauty Retailer). While the “Job Security” microservice has experienced unexpected downtime,…","The Resume Factory","30 Nov 2025"],["node","Sugartown Platform Roadmap (updated)","/nodes/sugartown-platform-roadmap-updated","Sugartown is a content-as-code platform that treats ideas, artifacts, and career data as structured systems—authored in code, published automatically, and visualized intentionally. This…","Mini-repo","4 Jan 2026"],["node","Sweet Upgrades: Why Gemini 3 is the Cherry on Top","/nodes/sweet-upgrades-why-gemini-3-is-the-cherry-on-top","We’ve all been there—living comfortably in our standard Google Accounts. But with the release of Gemini 3 Pro this week, the question isn’t just “Do I need an AI?”—it’s “Am I ready to…","Knowledge Graph Viz","26 Nov 2025"],["node","The Great Versioning Reconciliation","/nodes/the-great-versioning-reconciliation","Or, How We Discovered Seven Version Systems The Discovery PM: Okay, so we agreed on calendar-based releases. vYYYY.MM.DD. Clean, simple, one version per day. Claude: Correct. Locked and…","Sugartown CMS","27 Dec 2025"],["node","The Release That Ate the Card System","/nodes/the-release-that-ate-the-card-system","Summary This release started as a visual cleanup and ended as a full system alignment: cards, tokens, changelogs, governance—and a hard-earned reminder that WordPress will happily turn HTML…","Pink Moon Design System","22 Dec 2025"],["node","This Knowledge Graph Origin Story","/nodes/this-knowledge-graph-origin-story","Or, The “Scope Creep” This section exists because I made the mistake of asking Gemini for a simple favor. The conversation went something like this: Me: “Can you please write a cute,…","Knowledge Graph Viz","24 Dec 2025"],["node","Two Weeks Inside the Machine","/nodes/two-weeks-inside-the-machine","Over the last two weeks, I’ve been laying the groundwork for a new ecosystem: Standing up Sanity as the content backbone Standing up a React frontend as the rendering layer Beginning the…","Mini-repo","2 Feb 2026"],["node","Visualizing the Knowledge Graph","/nodes/visualizing-the-knowledge-graph","A Knowledge Graph isn’t just a metaphor; it’s a data structure. To visualize the relationships between my Projects, Categories, and Gems, I used Python’s networkx library to generate a…","Knowledge Graph Viz","28 Nov 2025"],["node","We Fixed the Same White Screen Three Times (And Then Built a Prompt to Prevent It)","/nodes/we-fixed-the-same-white-screen","There’s a particular kind of embarrassment that comes from realising you’ve solved the same problem three times in ten days. It deepens considerably when you’re the one who told the AI what…","Mini-repo","20 Feb 2026"],["node","Which Chatbot Is Best for Web Design?","/nodes/which-chatbot-is-best-for-web-design","(A PM Discovers the Real Problem. “Reader, it’s me.”) Summary: In which I ask the internet which chatbot is “best at web design,” gently roast myself, and accidentally clarify a much more…","Sugartown CMS","30 Dec 2025"],["page","AI Ethics & Operations","/ai-ethics","","","29 Dec 2025"],["page","Contact","/contact","","","10 Aug 2025"],["page","CV / Resume","/cv-resume","","","10 Aug 2025"],["page","Privacy & Terms of Use","/privacy-and-terms","","","10 Aug 2025"],["person","Becky Alice Head","/people/bex","I am a MAXIMALIST","",""],["releaseNote","Release Note — v0.40.0","/platform/releases/release-note-v0-40-0","Image galleries now behave the same way in every layout: click an image, browse the whole set in a lightbox.","",""],["releaseNote","Release Note — v0.41.0","/platform/releases/release-note-v0-41-0","One interaction-state contract across the design system, plus search visibility, contrast, Storybook testing and CI hardening: 56 issues since v0.40.0.","",""],["releaseNote","Release Note — v0.42.0","/platform/releases/release-note-v0-42-0","Measured, dated and scoped stats on /platform, a Code health section, code review and CI budgets, and AI image stamping: everything since v0.41.0.","",""],["releaseNote","Release Note — v0.43.0","/platform/releases/release-note-v0-43-0","Storybook 11, Sanity Functions that stamp dates and draft redirects, AA contrast for links and headings, and a cheaper Chromatic check.","",""],["releaseNote","Release Note — v0.44.0","/platform/releases/release-note-v0-44-0","Chip and SegmentedControl rebuilt as one family, archive and glossary pages aligned, and merges to main through a passing pull request.","",""],["releaseNote","Release Note — v0.45.0","/platform/releases/release-note-v0-45-0","One pattern draws every card and one component every number tile, 39 design-system components have written contracts, and phones, keyboard users and the dark theme get a batch of fixes.","",""],["tag","automation","/tags/Automation","","",""],["tag","agentic caucus","/tags/agentic-caucus","","",""],["tag","AI Automation","/tags/ai-automation","","",""],["tag","AI Collaboration","/tags/ai-collaboration","","",""],["tag","AI Entropy","/tags/ai-entropy","","",""],["tag","AI Ethics","/tags/ai-ethics","","",""],["tag","AI Limitations","/tags/ai-limitations","","",""],["tag","AI Workflows","/tags/ai-workflows","","",""],["tag","Architecture","/tags/architecture","","",""],["tag","Audit","/tags/audit","","",""],["tag","Content Modeling","/tags/content-modeling","","",""],["tag","content ops","/tags/content-ops","","",""],["tag","data science","/tags/data-science","","",""],["tag","debugging","/tags/debugging","","",""],["tag","Design Ops","/tags/design-ops","","",""],["tag","Design Tokens","/tags/design-tokens","","",""],["tag","Digital Transformation","/tags/digital-transformation","","",""],["tag","Headless","/tags/headless","","",""],["tag","metadata strategy","/tags/metadata-strategy","","",""],["tag","migration","/tags/migration","","",""],["tag","platform strategy","/tags/platform-strategy","","",""],["tag","PRD","/tags/prd","","",""],["tag","process insight","/tags/process-insight","","",""],["tag","prompt engineering","/tags/prompt-engineering","","",""],["tag","refactoring","/tags/refactoring","","",""],["tag","release management","/tags/release-management","","",""],["tag","resume-as-code","/tags/resume-as-code","","",""],["tag","Reusable","/tags/reusable","","",""],["tag","Roadmap","/tags/roadmap","","",""],["tag","Stakeholder Alignment","/tags/stakeholder-alignment","","",""],["tag","system thinking","/tags/system-thinking","","",""],["tag","taxonomy","/tags/taxonomy","","",""],["tag","tech debt","/tags/tech-debt","","",""],["tag","tooling","/tags/tooling","","",""],["tag","ux","/tags/ux","","",""],["tag","version control","/tags/version-control","","",""],["tag","Workflow","/tags/workflow","","",""],["tool","ChatGPT","/tools/chatgpt","OpenAI's conversational AI assistant for drafting, research, and general-purpose reasoning. Referenced across several Sugartown nodes comparing AI assistants and documenting multi-agent…","",""],["tool","Claude","/tools/claude","Anthropic's family of AI models and chat assistant. Powers Claude Code, Sugartown's own AI pairing tool used throughout this site's build.","",""],["tool","Claude Code","/tools/claude-code","Anthropic's agentic CLI for software engineering, run from the terminal or an IDE. Sugartown's own AI pair-programmer — this site, its content, and its governance docs are built and…","",""],["tool","Contentful","/tools/contentful","Headless CMS and content platform for managing structured content across channels.","",""],["tool","CSS","/tools/css","The stylesheet language for styling HTML documents — selectors, cascade, box model, layout. Styles every page across Sugartown's own design system.","",""],["tool","Gemini","/tools/gemini","Google's family of AI models and chat assistant. One of the AI models Bex works with directly in her own practice.","",""],["tool","GitHub","/tools/github","Git hosting platform with pull requests, Actions CI/CD, and issue tracking. Hosts Sugartown's own monorepo.","",""],["tool","Mermaid","/tools/mermaid","Diagramming tool that renders charts and diagrams from text-based syntax. Powers the architecture diagrams embedded in Sugartown's own case studies and articles.","",""],["tool","Python","/tools/python","General-purpose programming language widely used for data, scripting, and backend work. Runs some of Sugartown's own migration and audit scripts.","",""],["tool","React","/tools/react","JavaScript library for building user interfaces from composable components. Sugartown's own frontend (apps/web) is built on React.","",""],["tool","Sanity","/tools/sanity","Headless CMS with a structured content platform and a customizable Studio editing interface.","",""],["tool","Storybook","/tools/storybook","Tool for developing and documenting UI components in isolation. Sugartown's own design system components are documented and tested here.","",""],["tool","Turborepo","/tools/turborepo","Build system and task runner for JavaScript/TypeScript monorepos. Orchestrates Sugartown's own monorepo build.","",""],["tool","WordPress","/tools/wordpress","Open-source CMS powering a large share of the web, used standalone or headless. A CMS platform Bex has migrated content from and worked within professionally.","",""]];
+(function(){
+ var embed=/embed/.test(location.search); if(embed) document.documentElement.classList.add('vspecEmbed');
+ else { var ph=document.getElementById('phone'); ph.src=location.pathname.split('/').pop()+'?embed'; }
+ var PL={article:['Article','Articles'],caseStudy:['Case Study','Case Studies'],releaseNote:['Release Note','Release Notes'],node:['Node','Nodes'],glossaryTerm:['Term','Glossary'],series:['Series','Series'],page:['Page','Pages'],project:['Project','Projects'],category:['Category','Categories'],tag:['Tag','Tags'],person:['Person','People'],tool:['Tool','Tools']};
+ var STOP=new Set('what which who when where why how did does do is are was were the a an and or of to in on for it that this with by at as from many much long each about has have had be'.split(' '));
+ var proc=function(t){t=t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/['’]/g,'');return STOP.has(t)?null:t};
+ var docs=DATA.map(function(d,i){return{id:i,type:d[0],title:d[1],url:d[2],summary:d[3],project:d[4],date:d[5]}});
+ var ms=new MiniSearch({fields:['title','summary'],storeFields:['type'],processTerm:proc}); ms.addAll(docs);
+ var TB={article:1.3,caseStudy:1.3,node:1.1,page:1.2,project:1.2,releaseNote:.4};
+ var find=function(q){return ms.search(q,{boost:{title:6,summary:2},prefix:function(t){return t.length>2},fuzzy:function(t){return t.length>4?.2:false},boostDocument:function(id,t,f){return TB[f.type]||1}})};
+ var $=function(i){return document.getElementById(i)}, esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var mode='search',st='ok',open={};
+ var sk='<div class="Skeleton_skeleton Skeleton_text" style="width:W;margin-bottom:var(--st-space-2)" aria-hidden="true"></div>';
+ function row(d,cell){return '<li><a class="List_row List_rowLink rules_dottedRule" href="#prototype" title="'+esc(d.url)+'"'+(cell?' data-cell="row"':'')+'><span class="List_rowTag"><span class="List_rowTagText">'+esc(d.project||PL[d.type][0])+'</span></span><span class="List_rowTitle">'+esc(d.title)+(d.summary?'<span class="List_rowSummary">'+esc(d.summary)+'</span>':'')+'</span>'+(d.date?'<time class="List_rowDate">'+d.date+'</time>':'<span class="List_rowDate"></span>')+'</a></li>'}
+ function draw(){
+  var q=$('q').value.trim(),g=$('groups'),s=$('status'); g.innerHTML='';
+  if(st==='loading'){s.textContent='Loading search';g.innerHTML='<div>'+['60%','85%','70%'].map(function(w){return sk.replace('W',w)}).join('')+'</div>';return}
+  if(st==='error'){s.innerHTML="Search didn't load. Try again, or browse the <a href='#prototype'>sitemap</a>.";return}
+  if(q.length<2){s.textContent='Search articles, case studies, nodes, the glossary and everything else published here.';return}
+  var hits=find(q);
+  if(!hits.length){s.innerHTML='Nothing matches “'+esc(q)+'”. Try fewer words, or browse the <a href="#prototype">library</a> or the <a href="#prototype">glossary</a>.';return}
+  s.textContent=hits.length+(hits.length===1?' result':' results')+' for “'+q+'”';
+  var by=new Map(); hits.forEach(function(h){var d=docs[h.id]; if(!by.has(d.type))by.set(d.type,[]); by.get(d.type).push(d)});
+  var first=true;
+  g.innerHTML=[...by].map(function(e){var t=e[0],l=e[1],all=open[t],n=all?l:l.slice(0,5);
+   var h='<div><div class="List_listBlock"><div class="List_listHead"><h2 class="List_listHeadTitle">'+PL[t][1]+'</h2><span class="List_listHeadCount">'+l.length+'</span></div><ul class="List_list List_register">'+n.map(function(d){var r=row(d,first);first=false;return r}).join('')+'</ul></div>';
+   if(l.length>5)h+='<button class="Button_button Button_secondary Button_sm" data-t="'+t+'" aria-expanded="'+!!all+'">'+(all?'Show fewer':'Show all '+l.length)+'</button>'; return h+'</div>'}).join('');
+ }
+ function panel(v,title,body,cell){return '<aside class="Callout_callout Callout_'+v+'" role="note"'+(cell?' data-cell="'+cell+'"':'')+'><div class="Callout_labelCol"><span class="Callout_label type_monoLabel">'+title+'</span></div><div class="Callout_body"><div>'+body+'</div></div></aside>'}
+ function call(v,title,body){$('answer').innerHTML=panel(v,title,body)}
+ var mk=function(n){return '<sup class="Citation_marker"><a class="Citation_markerLink" id="cite-ref-answer-'+n+'" href="#st-citation-answer-'+n+'" role="doc-noteref" aria-label="Citation '+n+'">['+n+']</a></sup>'};
+ var nt=function(n,t,k){return '<p class="Citation_note" id="st-citation-answer-'+n+'"><span class="Citation_index">['+n+']</span><a href="#prototype">'+t+'</a> · '+k+' <a class="Citation_backLink" href="#cite-ref-answer-'+n+'" role="doc-backlink" aria-label="Back to citation '+n+'">↩</a></p>'};
+ var LOAD='<span>Reading the site</span>'+sk.replace('W','90%').replace('margin-bottom','margin-top:var(--st-space-2);margin-bottom')+sk.replace('W','65%');
+ var src=function(re){return esc(docs.find(function(d){return re.test(d.url)}).title)};
+ var good=function(static_){var h='<p>The beauty retailer replaced Oracle ATG/BCC with Contentful, a headless CMS.'+mk(1)+' By 2022, it was clear that the pace of digital retail demanded something faster and more flexible.'+mk(2)+'</p><section class="Citation_zone" aria-label="Sources">'+nt(1,src(/beauty-retail/),'Case Study')+nt(2,src(/lessons-from-replacing/),'Article')+'<p class="Citation_note">Written by AI from the pages listed here. Check the source before you rely on it.</p></section>';return static_?h.replace(/answer-/g,'state-'):h};
+ var NONE="This site doesn't cover that. The closest pages are below.",BAD="The answer didn't come through. The search results below still work.";
+ $('states').innerHTML=[['Answered','info',good(true),'answer'],['Not covered','info',NONE,'notcovered'],['Loading','info',LOAD,'loading'],['Error','warn',BAD,'error']].map(function(x){return '<div class="vspecCaption">'+x[0]+'</div>'+panel(x[1],'AI answer',x[2],x[3])}).join('');
+ var T; function ask(q){clearTimeout(T); if(mode!=='ask'||!q)return;
+  call('info','AI answer',LOAD); if(q==='!loading')return;
+  T=setTimeout(function(){if(q==='!error')call('warn','AI answer',BAD);else call('info','AI answer',/oracle|atg/i.test(q)?good():NONE)},900)}
+ $('q').addEventListener('input',function(){open={};clearTimeout(T);$('answer').innerHTML='';draw()});
+ $('q').addEventListener('keydown',function(e){if(e.key==='Escape'&&this.value){e.preventDefault();this.value='';this.dispatchEvent(new Event('input'))}});
+ $('form').addEventListener('submit',function(e){e.preventDefault();ask($('q').value.trim())});
+ $('groups').addEventListener('click',function(e){var b=e.target.closest('[data-t]');if(b){open[b.dataset.t]=!open[b.dataset.t];var t=b.dataset.t;draw();document.querySelector('[data-t="'+t+'"]').focus()}});
+ $('prototype').addEventListener('click',function(e){var a=e.target.closest('a[href="#prototype"]');if(a)e.preventDefault()});
+ function apply(m){ if('mode' in m){mode=m.mode;$('ask').hidden=mode!=='ask';$('qlabel').textContent=mode==='ask'?'Search, or ask a question':'Search this site';$('vask').hidden=mode!=='ask';$('answer').innerHTML=''}
+  if('st' in m)st=m.st; if('q' in m){$('q').value=m.q;open={};$('answer').innerHTML=''} draw(); if(m.ask)ask(m.ask);
+  if(!embed)try{$('phone').contentWindow.postMessage(m,'*')}catch(e){} }
+ window.addEventListener('message',function(e){if(embed&&e.data&&typeof e.data==='object'){if(e.data.theme)document.documentElement.setAttribute('data-theme',e.data.theme);else apply(e.data)}});
+ $('vbar').addEventListener('change',function(e){if(e.target.name==='mode')apply({mode:e.target.value});if(e.target.name==='st')apply({st:e.target.value})});
+ $('vbar').addEventListener('click',function(e){var b=e.target;if(b.dataset.q!=null)apply({q:b.dataset.q});if(b.dataset.ask){var a=b.dataset.ask;apply({q:a[0]==='!'?'What replaced Oracle ATG at the beauty retailer?':a,ask:a})}});
+ new MutationObserver(function(){if(!embed)$('phone').contentWindow.postMessage({theme:document.documentElement.getAttribute('data-theme')},'*')}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+ $('q').value='monorepo';draw();
+})();
+</script>
+</body>
+</html>

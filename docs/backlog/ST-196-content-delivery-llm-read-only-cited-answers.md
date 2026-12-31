@@ -55,7 +55,7 @@ Not applicable — no shared CSS, token, or multi-page component changes.
 
 - **Content Write Gate / Human-Publishes Rule:** the layer is read-only and creates no documents.
 - **Schema changes:** none.
-- **Upstream dependencies:** #194 is done and #197 is shipped; blocked on #195 for rendering. Reads edges marked displayed in the ontology map only.
+- **Upstream dependencies:** #194 is done and #197 is shipped; #195 is approved. Bex decided on 2026-12-31 to build this switched off and add the paid API key later, so the live 30-question run waits for that key. Reads edges marked displayed in the ontology map only.
 - **Activation audits:** re-read `apps/web/src/lib/contentState.js` and confirm production forces `published`.
 - **Carbon cost:** pick the cheapest method that meets the criteria.
 

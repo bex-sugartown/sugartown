@@ -1,11 +1,11 @@
 ---
 **Epic:** SUG-36 — Site-wide content search and answer surface
 **Issue:** [#39](https://github.com/bex-sugartown/sugartown/issues/39)
-**Status:** Todo, waiting on #195
+**Status:** In Progress
 **Priority:** High
 **Merge strategy:** (a) Merge-as-you-go — each phase merges into `next` through its own PR
 **Visual:** yes
-**Vspec:** `docs/drafts/ST-195/ST-195-answer-surface-phase-0-vspec.vspec.html` (owned by #195)
+**Vspec:** `docs/shipped/ST-195-answer-surface-phase-0-vspec.vspec.html` (#195, approved 2026-12-31)
 **Aligned:** 2026-12-31
 ---
 
@@ -92,8 +92,10 @@ Every item names its phase.
 - [ ] Route registration: `<Route path="/search">` before `/:slug` in `App.jsx`, a path constant in `routes.js`, and `search` added to `RESERVED_ROOT_SEGMENTS` (Phase 1)
 - [ ] `/search` is `noindex` and stays out of `sitemap.xml` (Phase 1)
 - [ ] Smoke test: a known term finds its document; a nonsense term shows the no-results state (Phase 1)
-- [ ] Header entry point on desktop, and in the mobile drawer (`DrawerNav.jsx`) (Phase 2)
-- [ ] Quick results and keyboard behaviour as the vspec states, following the ARIA combobox pattern if it shows suggestions (Phase 2)
+- [ ] DS `List` takes an optional `summary` on each item, and its contract says so (Phase 1)
+- [ ] A citation number inside a Callout keeps its own colour, 6.12:1 in light instead of 3.62:1 (Phase 1)
+- [ ] Header search button at every width; on phones the theme button shows in the menu only (Phase 2)
+- [ ] Keyboard behaviour as the vspec states; no overlay or suggestions list (Phase 2)
 - [ ] Search events sent to analytics only when consent is granted, following `apps/web/src/lib/trackCtaClick.js` (Phase 2)
 - [ ] Answer region connected to the #196 layer, with search results as the fallback when it is off or returns "not covered" (Phase 3)
 
@@ -101,7 +103,7 @@ Every item names its phase.
 
 | Phase | What ships at the end of it | Gate | Done |
 |---|---|---|---|
-| 0 | Nothing here. #195 delivers the vspec | Bex signs off the #195 vspec | [ ] |
+| 0 | Nothing here. #195 delivers the vspec | Bex signs off the #195 vspec | [x] 2026-12-31 |
 | 1 | `/search` returns results for all 12 types | none | [ ] |
 | 2 | Search opens from the header on every page | none | [ ] |
 | 3 | Cited answers appear above the results | #196 is `Done` | [ ] |
@@ -114,7 +116,7 @@ The epic has more than 5 Scope items, so each one names its phase above. No sub-
 
 ## Open questions
 
-Answer these in the #195 vspec review, before Phase 1.
+All three recommendations were accepted with the #195 vspec, 2026-12-31.
 
 | # | Question | Recommendation |
 |---|---|---|
@@ -127,7 +129,7 @@ Answer these in the #195 vspec review, before Phase 1.
 | Item | Kind |
 |---|---|
 | #194 retrieval prototype | Met 2026-12-31: in-browser index of names and summaries |
-| #195 surface vspec | **Blocks Phase 1** |
+| #195 surface vspec | Met 2026-12-31 |
 | #196 answer layer | **Blocks Phase 3 only** |
 | Glossary (SUG-35) | Met: 96 terms published |
 
