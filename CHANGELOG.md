@@ -13,6 +13,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 ## [Unreleased]
 
 - #653: callouts keep inline code and links in the sentence, and on phones the label sits above the text. (checked at desktop and 375px)
+- #651: field names in the Content Models tables no longer break mid-word. (175 field cells, 0 wrapped, checked locally)
 - #649: section headers on platform pages wrap on phones instead of clipping the right-hand text. (no header overflows on any platform page at 320px or 375px)
 
 ---
