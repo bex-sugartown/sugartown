@@ -16,6 +16,10 @@ export default async (request) => {
   const key = process.env.SITE_ANSWERS_KEY
   if (!key) return reply({ error: 'off' }, 503)
 
+  // Browsers send this type to another site only with that site's permission, so no other page can
+  // spend on answers through its own visitors.
+  if (!/^application\/json\b/i.test(request.headers.get('content-type') ?? '')) return reply({ error: 'bad request' }, 415)
+
   let question
   try {
     question = (await request.json())?.question

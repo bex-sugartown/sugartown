@@ -12,6 +12,9 @@ import { toSource } from './content.js'
 /** Lower case, no accents, apostrophes or punctuation: "K'snag?" and "ksnag" are one name. */
 const normal = (text) => plain(text).replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
 
+/** "The Comedic Contract" and "comedic contract" are one term. */
+const bare = (name) => normal(name).replace(/^(?:a|an|the) (?=.)/, '')
+
 const DEFINITION_QUESTION = [
   /^(?:what|who) (?:is|are) (?:(?:a|an|the) )?(.+)$/,
   /^whats (?:(?:a|an|the) )?(.+)$/,
@@ -21,9 +24,9 @@ const DEFINITION_QUESTION = [
 
 export function definitionAnswer(question, { docs }) {
   const asked = normal(question)
-  const names = [asked, ...DEFINITION_QUESTION.map((pattern) => asked.match(pattern)?.[1])].filter(Boolean)
+  const names = [asked, ...DEFINITION_QUESTION.map((pattern) => asked.match(pattern)?.[1])].filter(Boolean).map(bare)
   const term = docs.find(
-    (doc) => doc._type === 'glossaryTerm' && [doc.title, doc.abbreviation].some((name) => name && names.includes(normal(name))),
+    (doc) => doc._type === 'glossaryTerm' && [doc.title, doc.abbreviation].some((name) => name && names.includes(bare(name))),
   )
   const definition = toPlainText(term?.definition)
   return definition ? { covered: true, sentences: [{ text: definition, cites: [1] }], sources: [toSource(term)] } : null
@@ -49,6 +52,8 @@ const FILLER = new Set(
   ('list show name give me please all every there here site sugartown website you your published use uses used using ' +
     'tagged filed under linked').split(' '),
 )
+/** Small words that still narrow a list: "which case studies are long" is not a request for all of them. */
+const CONDITIONS = new Set('long much many each when where who why how from as at by'.split(' '))
 const LISTED_BY_NAME = 8
 
 const joined = (names) => // titles are quoted: some end in a full stop
@@ -71,7 +76,7 @@ export function listAnswer(question, { docs }) {
   const name = names.sort((a, b) => b.length - a.length)[0]
 
   const left = (name ? rest.replace(` ${normal(name)} `, ' ') : rest).split(' ')
-  if (left.some((word) => word && !FILLER.has(word) && !STOP_WORDS.has(word))) return NOT_COVERED
+  if (left.some((word) => word && !FILLER.has(word) && (CONDITIONS.has(word) || !STOP_WORDS.has(word)))) return NOT_COVERED
 
   const found = name ? all.filter((doc) => facts(doc).some((fact) => normal(fact) === normal(name))) : all
   if (!found.length) return NOT_COVERED

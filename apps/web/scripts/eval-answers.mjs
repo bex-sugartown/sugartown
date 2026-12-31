@@ -13,7 +13,9 @@
  * Exits 1 when a check fails.
  */
 import { readFileSync, writeFileSync } from 'node:fs'
-import { buildIndex, fetchDocs } from '../netlify/functions/answer/content.js'
+import { TYPE_ARCHIVE_PATHS } from '../src/lib/contentTypes.js'
+import { GLOSSARY_ROUTES } from '../src/lib/routes.js'
+import { buildIndex, fetchDocs, toSource } from '../netlify/functions/answer/content.js'
 import { createClient, MODEL } from '../netlify/functions/answer/model.js'
 import { respond } from '../netlify/functions/answer/respond.js'
 import { definitionAnswer, listAnswer } from '../netlify/functions/answer/structured.js'
@@ -64,14 +66,14 @@ if (!key) {
     }),
   )
   answers.sort((a, b) => a.id.localeCompare(b.id))
-  const paths = new Set(index.docs.map((doc) => doc.slug))
+  const addresses = new Set([...index.docs.map((doc) => toSource(doc).href), ...Object.values(TYPE_ARCHIVE_PATHS), GLOSSARY_ROUTES.root])
   for (const { id, group, error, covered, sentences = [], sources = [] } of answers) {
     check(!error, `${id}: ${error}`)
     if (group === 'in') check(covered, `${id}: not covered`)
     if (group === 'out') check(covered === false, `${id}: answered an out-of-scope question`)
     for (const { text, cites } of sentences) {
       const cited = cites.map((n) => sources[n - 1]?.href)
-      const ok = cites.length > 0 && cited.every((href) => href && (paths.has(href.split('/').at(-1)) || /^\/[a-z/-]+$/.test(href)))
+      const ok = cites.length > 0 && cited.every((href) => addresses.has(href))
       check(ok, `${id}: a sentence without a published source: ${text}`)
     }
   }

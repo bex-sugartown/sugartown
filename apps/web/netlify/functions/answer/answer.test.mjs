@@ -59,6 +59,8 @@ test('a glossary question returns the definition word for word, with no model ca
     assert.equal(answer.sources[0].href, '/glossary/k-snag')
   }
   assert.equal(definitionAnswer('What is a zebra?', index), null)
+  const withArticle = buildIndex([doc('glossaryTerm', 'The Zebra Pact', { definition: [block('Stripes.')] })])
+  for (const q of ['What is The Zebra Pact?', 'the zebra pact', 'zebra pact']) assert.equal(definitionAnswer(q, withArticle)?.sentences[0].text, 'Stripes.', q)
 })
 
 test('a list question is counted from the data, or not covered', () => {
@@ -69,7 +71,7 @@ test('a list question is counted from the data, or not covered', () => {
   const many = listAnswer('List all nodes tagged Sanity', index)
   assert.equal(many.sentences[0].text, 'This site has 9 nodes filed under Sanity.')
   assert.deepEqual(many.sources, [{ title: 'Sanity', type: 'Tool', href: '/tools/sanity' }])
-  for (const q of ['List all the awards', 'Which case studies launched in 2019?', 'How many case studies mention zebras?']) {
+  for (const q of ['List all the awards', 'Which case studies launched in 2019?', 'How many case studies mention zebras?', 'Which case studies are long?']) {
     assert.deepEqual(listAnswer(q, index), { covered: false }, q)
   }
   assert.equal(listAnswer('How many legacy tables did the script convert?', index), null)
@@ -104,7 +106,8 @@ test('curly and straight quotes match', () => {
   assert.equal(quotedClaims([{ text: 'Done.', passage: 1, quote: `it's "done"` }], [passage]).length, 1)
 })
 
-const post = (body) => handler(new Request('https://x.test/api/answer', { method: 'POST', body }))
+const post = (body, type = 'application/json') =>
+  handler(new Request('https://x.test/api/answer', { method: 'POST', body, headers: { 'content-type': type } }))
 afterEach(() => { delete process.env.SITE_ANSWERS_KEY; delete process.env.ANTHROPIC_API_KEY })
 
 test('with no key of its own the endpoint is off, even when Netlify supplies one', async () => {
@@ -140,6 +143,7 @@ test('the Claude requests go to Anthropic with this key, whatever the environmen
 test('a bad request is refused before any paid call', async () => {
   process.env.SITE_ANSWERS_KEY = 'test'
   assert.equal((await handler(new Request('https://x.test/api/answer'))).status, 405)
+  assert.equal((await post('{"question":"hello there"}', 'text/plain')).status, 415) // what another site can send
   for (const body of ['', '{}', 'null', '{"question":5}', '{"question":" "}', JSON.stringify({ question: 'a'.repeat(MAX_QUESTION_LENGTH + 1) })]) {
     assert.equal((await post(body)).status, 400, body.slice(0, 20))
   }
