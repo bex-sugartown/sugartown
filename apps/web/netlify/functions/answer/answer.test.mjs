@@ -1,6 +1,7 @@
 import { afterEach, test } from 'node:test'
 import assert from 'node:assert/strict'
-import handler, { config, MAX_QUESTION_LENGTH } from './answer.mjs'
+import { MAX_QUESTION_LENGTH } from '../../../src/lib/askSite.js'
+import handler, { config } from './answer.mjs'
 import { buildIndex, CONTENT_QUERY, fetchDocs, paragraphs, toPassages } from './content.js'
 import { createClient, MODEL } from './model.js'
 import { quotedClaims, respond } from './respond.js'

@@ -3,11 +3,10 @@
 //
 // SITE_ANSWERS_KEY is the on switch: with no key every request gets a 503 and the search page keeps
 // its results. It is deliberately not ANTHROPIC_API_KEY, which Netlify's AI Gateway can set by itself.
+import { MAX_QUESTION_LENGTH } from '../../../src/lib/askSite.js'
 import { getIndex } from './content.js'
 import { createClient } from './model.js'
 import { respond } from './respond.js'
-
-export const MAX_QUESTION_LENGTH = 300
 
 const reply = (body, status = 200) => Response.json(body, { status, headers: { 'cache-control': 'no-store' } })
 

@@ -85,6 +85,11 @@
   text-underline-offset: 2px;
 }
 
+/* Two classes, for the reason .marker .markerLink has them: Callout's link colour would win (#39: 3.62:1 in light). */
+.zone .note a:not(:active) {
+  color: var(--st-color-link-default);
+}
+
 @media (hover: hover) {
   .note a:hover {
     opacity: 0.85;

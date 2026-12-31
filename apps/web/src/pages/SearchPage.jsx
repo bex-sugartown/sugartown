@@ -2,13 +2,17 @@
  * SearchPage — /search (#39). Results come as the reader types, from an index built in the browser
  * the first time search opens (lib/siteSearch.js). The query lives in ?q=, so a search can be shared.
  *
+ * With answers on, Ask or Enter also sends the question to /api/answer (lib/askSite.js). Each answer
+ * costs a model call, so typing never sends one.
+ *
  * SearchView draws every state and holds no data logic, so the Pages/Search story can show them all.
  */
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import typeStyles from '@sugartown/design-system/styles/type.module.css'
 import SeoHead from '../components/SeoHead'
-import { Button, Field, Input, List, Skeleton } from '../design-system'
+import { Button, Callout, CitationMarker, CitationNote, CitationZone, Field, Input, List, Skeleton } from '../design-system'
+import { ANSWERS_ON, askSite, MAX_QUESTION_LENGTH } from '../lib/askSite'
 import { siteSearchQuery } from '../lib/queries'
 import { GLOSSARY_ROUTES, LIBRARY_PATH, SITEMAP_PATH } from '../lib/routes'
 import { client } from '../lib/sanity'
@@ -61,6 +65,48 @@ function ResultGroup({ label, rows }) {
   )
 }
 
+/** @param {{ answer: { state: 'loading' } | { state: 'failed' } | ({ state: 'done' } & import('../lib/askSite').SiteAnswer) }} props */
+function AnswerPanel({ answer }) {
+  if (answer.state === 'loading') {
+    return (
+      <Callout title="AI answer">
+        <span>Reading the site</span>
+        <div className={styles.answerLoading}>
+          <Skeleton width="90%" />
+          <Skeleton width="65%" />
+        </div>
+      </Callout>
+    )
+  }
+  if (answer.state === 'failed') {
+    return <Callout variant="warn" title="AI answer">The answer didn&apos;t come through. The search results below still work.</Callout>
+  }
+  if (!answer.covered) {
+    return <Callout title="AI answer">This site doesn&apos;t cover that. The closest pages are below.</Callout>
+  }
+  return (
+    <Callout title="AI answer">
+      <p>
+        {answer.sentences.map(({ text, cites }, i) => (
+          <Fragment key={i}>
+            {i > 0 && ' '}
+            {text}
+            {cites.map((n) => <CitationMarker key={n} index={n} idPrefix="answer" />)}
+          </Fragment>
+        ))}
+      </p>
+      <CitationZone>
+        {answer.sources.map(({ title, type, href }, i) => (
+          <CitationNote key={href} index={i + 1} idPrefix="answer">
+            <Link to={href}>{title}</Link> · {type}
+          </CitationNote>
+        ))}
+        <p className={styles.answerNote}>Written by AI from the pages listed here. Check the source before you rely on it.</p>
+      </CitationZone>
+    </Callout>
+  )
+}
+
 function statusFor({ query, results, failed }) {
   if (failed) {
     return {
@@ -94,9 +140,12 @@ function statusFor({ query, results, failed }) {
  *   results?: ReturnType<ReturnType<typeof buildSearch>> | null,
  *   failed?: boolean,
  *   formRef?: import('react').Ref<HTMLFormElement>,
+ *   answersOn?: boolean,
+ *   answer?: import('react').ComponentProps<typeof AnswerPanel>['answer'] | null,
+ *   onAsk?: () => void,
  * }} props `results` is null until the index has loaded.
  */
-export function SearchView({ value, onChange = () => {}, results = null, failed = false, formRef }) {
+export function SearchView({ value, onChange = () => {}, results = null, failed = false, formRef, answersOn = false, answer = null, onAsk = () => {} }) {
   const query = value.trim()
   const searching = !failed && query.length >= MIN_QUERY_LENGTH
   const status = statusFor({ query, results, failed })
@@ -109,24 +158,29 @@ export function SearchView({ value, onChange = () => {}, results = null, failed 
         ref={formRef}
         className={styles.searchForm}
         role="search"
-        onSubmit={(e) => e.preventDefault()}
+        onSubmit={(e) => {
+          e.preventDefault()
+          if (answersOn && query.length >= MIN_QUERY_LENGTH) onAsk()
+        }}
         onKeyDown={(e) => {
           if (e.key !== 'Escape' || !value) return
           e.preventDefault()
           onChange('')
         }}
       >
-        <Field label="Search this site" htmlFor="site-search">
+        <Field label={answersOn ? 'Search, or ask a question' : 'Search this site'} htmlFor="site-search">
           <Input
             id="site-search"
             type="search"
             autoComplete="off"
             aria-describedby="site-search-status"
             value={value}
-            onChange={(e) => onChange(e.target.value)}
+            onChange={(e) => onChange(e.target.value.slice(0, MAX_QUESTION_LENGTH))}
           />
         </Field>
+        {answersOn && <Button type="submit">Ask</Button>}
       </form>
+      {answersOn && <div aria-live="polite">{answer && <AnswerPanel answer={answer} />}</div>}
       <p id="site-search-status" className={styles.resultStatus}>{status.node}</p>
       {/* Read out once typing pauses, not on every letter */}
       <p className={typeStyles.visuallyHidden} role="status">{announced}</p>
@@ -172,8 +226,9 @@ export default function SearchPage() {
 
   const formRef = useRef(/** @type {HTMLFormElement | null} */ (null))
   useEffect(() => {
-    if (!typed) formRef.current?.querySelector('input')?.focus({ preventScroll: true })
-  }, [location.key, typed])
+    // A citation link changes only the hash, and must keep its own focus.
+    if (!typed && !location.hash) formRef.current?.querySelector('input')?.focus({ preventScroll: true })
+  }, [location.key, location.hash, typed])
 
   const [index, setIndex] = useState(/** @type {{ search: ReturnType<typeof buildSearch> } | null} */ (null))
   const [failed, setFailed] = useState(false)
@@ -202,6 +257,30 @@ export default function SearchPage() {
     [index, query],
   )
 
+  // An answer shows only while the box still holds its question.
+  const [answer, setAnswer] = useState(/** @type {any} */ (null))
+  const request = useRef(/** @type {AbortController | null} */ (null))
+  const edit = (next) => {
+    request.current?.abort()
+    setAnswer(null)
+    setValue(next)
+  }
+  const ask = () => {
+    if (answer?.question === query && answer.state !== 'failed') return
+    request.current?.abort()
+    const controller = new AbortController()
+    request.current = controller
+    setAnswer({ question: query, state: 'loading' })
+    askSite(query, controller.signal).then(
+      (reply) => { if (!controller.signal.aborted) setAnswer({ ...reply, question: query, state: 'done' }) },
+      (err) => {
+        if (controller.signal.aborted) return
+        console.error('[SearchPage] answer request failed:', err)
+        setAnswer({ question: query, state: 'failed' })
+      },
+    )
+  }
+
   const settledQuery = useSettled(query, TRACK_DELAY)
   const trackedQuery = useRef('')
   useEffect(() => {
@@ -213,7 +292,16 @@ export default function SearchPage() {
   return (
     <>
       <SeoHead seo={SEARCH_SEO} />
-      <SearchView value={value} onChange={setValue} results={results} failed={failed} formRef={formRef} />
+      <SearchView
+        value={value}
+        onChange={edit}
+        results={results}
+        failed={failed}
+        formRef={formRef}
+        answersOn={ANSWERS_ON}
+        answer={answer?.question === query ? answer : null}
+        onAsk={ask}
+      />
     </>
   )
 }
