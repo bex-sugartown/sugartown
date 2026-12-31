@@ -1,8 +1,8 @@
 ---
 **Epic:** ST-196 — Content-delivery LLM: read-only, cited, published-only answers
 **Issue:** [#196](https://github.com/bex-sugartown/sugartown/issues/196)
-**Status:** Backlog
-**Priority:** ⚪ Later
+**Status:** Todo
+**Priority:** High
 **Merge strategy:** (b) Single close-out — one long-lived branch, one CHANGELOG line at the end
 **Visual:** no
 ---
@@ -25,7 +25,10 @@ Not applicable, no content piece.
 
 ## Scope
 
-- [ ] Retrieval over published content using the method #194 recommends — layer: tooling
+- [ ] Retrieval over published content with a server-side passage index, 8 passages a question, as #194 found — layer: tooling
+- [ ] Every passage carries its page title and type (#194 finding 2) — layer: tooling
+- [ ] A support check: a sentence whose cited passage does not contain the fact is dropped (#194 finding 1) — layer: tooling
+- [ ] A question that asks for a complete list is answered from structured data or returns "not covered" (#194 finding 3) — layer: tooling
 - [ ] Answer assembly with a source link per sentence and "not covered" as the default — layer: tooling
 - [ ] Glossary terms answered with the unaltered Sanity definition text (US-003) — layer: tooling
 - [ ] Test set: 30 questions, 10 out-of-scope, 3 draft-only canaries (US-001, US-002) — layer: tooling
@@ -38,6 +41,7 @@ Single phase. If the test set cannot pass on one method, stop and return to #194
 ## Acceptance Criteria
 
 - [ ] 100% of answer sentences in the test set link to a published document, measured by script, date recorded
+- [ ] Every test-set sentence is fully supported by its cited passage, judged by a separate reader
 - [ ] 0 citations of draft-only documents across the test set
 - [ ] 10 of 10 out-of-scope questions return "not covered"
 - [ ] A glossary question returns the Sanity definition unaltered
@@ -51,7 +55,7 @@ Not applicable — no shared CSS, token, or multi-page component changes.
 
 - **Content Write Gate / Human-Publishes Rule:** the layer is read-only and creates no documents.
 - **Schema changes:** none.
-- **Upstream dependencies:** blocked on #194, #197, and #195 for rendering. Reads edges marked displayed in the ontology map only.
+- **Upstream dependencies:** #194 is done and #197 is shipped; blocked on #195 for rendering. Reads edges marked displayed in the ontology map only.
 - **Activation audits:** re-read `apps/web/src/lib/contentState.js` and confirm production forces `published`.
 - **Carbon cost:** pick the cheapest method that meets the criteria.
 

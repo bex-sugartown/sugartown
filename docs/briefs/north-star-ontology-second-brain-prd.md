@@ -4,7 +4,7 @@
 **Status:** Draft
 **Author:** Bex Head
 **Domain:** Mixed (CMS/Headless, Platform, AI Workflow)
-**Last updated:** 2026-11-06
+**Last updated:** 2026-12-31
 **Related epics:** TBD. Adjacent: SUG-222 (ontology map), SUG-225 (MCP server), SUG-236 (pages as graph nodes), SUG-36 (site search), SUG-73 (graph viz)
 **Source prompt:** Tony Seale, "ontology and the AI second brain", LinkedIn, 2026-11-06. Not yet read: his linked pieces, the Vault-LD spec, Karpathy's LLM wiki gist, NVIDIA Auto Ontology. See Open Decisions.
 
@@ -195,7 +195,7 @@ Quick wins and gap fillers run in any order and need no prototype. North-star it
 | # | Decision | Options | Owner | Target |
 |---|----------|---------|-------|--------|
 | 1 | Read the source material before the FSD | Tony's linked posts, Vault-LD spec, Karpathy gist, NVIDIA Auto Ontology | Bex + session | Before AI PRD |
-| 2 | Is retrieval infrastructure needed at all | Plain-text/context approach, client-side index (SUG-36 option B), Sanity embeddings, hosted search | Bex | Prototype result, run first on the private evaluation project (section 3) |
+| 2 | ~~Is retrieval infrastructure needed at all~~ Answered 2026-12-31 by the #194 prototype: no hosted service. An in-browser index of names and summaries for search (#39); a server-side passage index for answers (#196). Findings: `docs/shipped/ST-194-prototype-grounded-cited-answers-private-corpus.md` | Plain-text/context approach, client-side index (SUG-36 option B), Sanity embeddings, hosted search | Bex | Done |
 | 3 | Where definitions are versioned | Field on `glossaryTerm`, generated spec file, both | Bex | FSD |
 | 4 | Visitor-facing or editor-facing first | Public answer surface, or an editor/MCP tool first | Bex | Before epic split |
 | 5 | ~~Relationship to SUG-36~~ Decided 2026-12-31: one surface for search and answers, built by #39 | Fold into site search, or keep as a separate surface | Bex | Done |

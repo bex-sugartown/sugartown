@@ -1,8 +1,8 @@
 ---
 **Epic:** ST-195 — Answer surface: Phase 0 vspec for asking the content a question
 **Issue:** [#195](https://github.com/bex-sugartown/sugartown/issues/195)
-**Status:** Backlog
-**Priority:** ⚪ Later
+**Status:** In Progress
+**Priority:** High
 **Merge strategy:** (b) Single close-out — one long-lived branch, one CHANGELOG line at the end
 **Visual:** yes
 **Vspec:** `docs/drafts/ST-195/ST-195-answer-surface-phase-0-vspec.vspec.html`
@@ -56,7 +56,7 @@ Not applicable — no shared CSS, token, or multi-page component changes at this
 
 - **Content Write Gate:** does not fire.
 - **Schema changes:** none.
-- **Upstream dependencies:** #194 prototype result informs what the surface can promise. The #39 decision is made. #39 is blocked on this vspec.
+- **Upstream dependencies:** #194 is done (2026-12-31): results can appear as a reader types; an answer costs a model call, so it runs only when asked for. The #39 decision is made. #39 is blocked on this vspec.
 - **Activation audits:** read `.claude/rules/react.md` §Component choice gate and `.claude/rules/css-layout.md` §CSS class pre-implementation reuse audit (both path-scoped and not loaded at Phase 0).
 
 ## Model & Mode [REQUIRED]
