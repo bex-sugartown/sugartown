@@ -27,6 +27,8 @@ SectionLabel is the heading row that names a section of a page and separates it 
 | folio (default) | `variant="folio"` or no `variant` | Number and name on the left, title in the centre, kicker on the right, over a 1px line | The title is the heading. With no title, the name is |
 | index | `variant="index"` | The title as a 28px pink serif heading, with a 2px line filling the rest of the row | The title is the heading |
 
+At 640px and below the folio row wraps: the title takes its own line, aligned left, with the kicker below it. With no title, number, name and kicker share a line when they fit.
+
 The `index` heading stays 28px at every width: pink on the light page passes contrast as large text only.
 
 `level` sets the heading element, not its size. Pick the level that follows the heading above it. `className` is for placing the row in a parent layout.
