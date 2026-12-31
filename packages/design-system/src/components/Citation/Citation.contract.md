@@ -2,7 +2,7 @@
 
 Contract format: `docs/briefs/design-system/ds-backbone-prd.md` §4. Props and Call sites are generated: run `pnpm validate:contracts -- --write Citation`, never edit them by hand.
 
-Last verified: 2026-12-25
+Last verified: 2026-12-31
 
 ## Meaning
 
@@ -73,7 +73,7 @@ The marker and the back arrow are links, with hover, pressed and focus looks. Th
 ## Call sites
 
 <!-- generated:calls -->
-CitationMarker: 12 render sites in 5 files; CitationNote: 15 render sites in 8 files; CitationZone: 12 render sites in 8 files, counted by `pnpm ds:usage CitationMarker`, `pnpm ds:usage CitationNote`, `pnpm ds:usage CitationZone`.
+CitationMarker: 11 render sites in 4 files; CitationNote: 10 render sites in 3 files; CitationZone: 7 render sites in 3 files, counted by `pnpm ds:usage CitationMarker`, `pnpm ds:usage CitationNote`, `pnpm ds:usage CitationZone`.
 <!-- /generated:calls -->
 
 ## Sources

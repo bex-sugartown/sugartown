@@ -29,6 +29,8 @@ export interface ListRow {
   leading?: ReactNode
   /** Row title (narrative serif). */
   title: string
+  /** One or two lines under the title, for rows found by their text, such as search results (#39). */
+  summary?: string
   /** Pre-formatted date string, e.g. "28 Apr 2026". */
   date?: string
   /** Destination. Build via getCanonicalPath() at the call site. */
@@ -51,15 +53,20 @@ export interface ListProps {
   columnHeads?: { tag?: string; title?: string; date?: string }
 }
 
-export function ListItem({ tag, tagTitle, leading, title, date, href }: ListItemProps) {
+export function ListItem({ tag, tagTitle, leading, title, summary, date, href }: ListItemProps) {
   const content = (
     <>
       <span className={styles.rowTag} title={tagTitle ?? tag ?? undefined}>
         {leading}
         {tag != null && <span className={styles.rowTagText}>{tag}</span>}
       </span>
-      <span className={styles.rowTitle}>{title}</span>
+      <span className={styles.rowTitle}>
+        {title}
+        {summary && <span className={styles.rowSummary}>{summary}</span>}
+      </span>
       {date && <time className={styles.rowDate}>{date}</time>}
+      {/* Holds the date column open, so a summary does not run across its rule */}
+      {!date && summary && <span className={styles.rowDate} />}
     </>
   )
 
