@@ -1,7 +1,7 @@
 ---
 **Epic:** ST-196 — Content-delivery LLM: read-only, cited, published-only answers
 **Issue:** [#196](https://github.com/bex-sugartown/sugartown/issues/196)
-**Status:** Todo
+**Status:** In Progress
 **Priority:** High
 **Merge strategy:** (b) Single close-out — one long-lived branch, one CHANGELOG line at the end
 **Visual:** no
