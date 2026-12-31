@@ -63,7 +63,7 @@
 }
 
 /* #649: the three zones cannot shrink below their text, so on phones the row wraps.
-   Number, name and kicker share the first line when they fit; the title takes its own line. */
+   The title takes its own line, in source order, so reading order matches what is shown. */
 @media (max-width: 640px) {
   .root {
     display: flex;
@@ -82,7 +82,6 @@
   }
 
   .title {
-    order: 1;
     flex-basis: 100%;
     text-align: left;
   }
