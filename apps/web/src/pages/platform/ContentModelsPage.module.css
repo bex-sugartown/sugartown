@@ -38,6 +38,13 @@
   color: var(--st-color-text-secondary);
 }
 
+/* The type name stays on one line; a long reference list may wrap (#651). */
+.refList {
+  display: block;
+  min-width: 16ch;
+  white-space: normal;
+}
+
 .reqCell {
   text-align: center;
   font-size: var(--st-font-size-xs);

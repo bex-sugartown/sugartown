@@ -22,8 +22,6 @@ function TypeBadge({ group }) {
 function FieldRow({ field }) {
   const typeLabel = field.isArray ? `array of ${field.type}` : field.type
   const refsLabel = field.refsTo?.length ? ` → ${field.refsTo.join(', ')}` : ''
-  const typeDisplay = `${typeLabel}${refsLabel}`
-
   let valuesDisplay = null
   if (field.enumValues?.length) {
     valuesDisplay = (
@@ -43,7 +41,10 @@ function FieldRow({ field }) {
   return (
     <tr>
       <td className={pageStyles.fieldCell}><code>{field.name}</code></td>
-      <td className={pageStyles.typeCell}>{typeDisplay}</td>
+      <td className={pageStyles.typeCell}>
+        {typeLabel}
+        {field.refsTo?.length > 1 ? <span className={pageStyles.refList}>{refsLabel}</span> : refsLabel}
+      </td>
       <td className={pageStyles.reqCell}>{field.required ? '✓' : '—'}</td>
       <td>
         {field.description && <span>{field.description}</span>}
