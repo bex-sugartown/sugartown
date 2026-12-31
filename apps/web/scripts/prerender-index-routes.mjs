@@ -9,6 +9,7 @@
  *   /            into dist/index.html (in place), with the heading in <noscript> so JavaScript
  *                users see no extra content and no layout shift (#213 watches homepage CLS/LCP)
  *   /<archive>   dist/<slug>.html from the shell dist/app.html, same pattern as #127
+ *   /search      dist/search.html, so noindex is in the served HTML (#39)
  *
  * Title, description, canonical, robots, og:* and JSON-LD come from the app's own resolveSeo() and
  * generateJsonLd(), compiled by build-page-snapshots.mjs into dist-ssr/, so the static HTML and the
@@ -75,7 +76,7 @@ async function run() {
     return
   }
   const m = await import(pathToFileURL(SSR_ENTRY).href)
-  const { client, pageBySlugQuery, siteSettingsQuery, archivePageBySlugQuery, resolveSeo, generateJsonLd, ARCHIVE_PATHS, archiveSlugForPath, SHARE_IMAGE_FIELDS, shareImageTags, urlFor } = m
+  const { client, pageBySlugQuery, siteSettingsQuery, archivePageBySlugQuery, resolveSeo, generateJsonLd, ARCHIVE_PATHS, archiveSlugForPath, SHARE_IMAGE_FIELDS, shareImageTags, urlFor, SEARCH_PATH, SEARCH_SEO } = m
 
   const settings = await client.fetch(siteSettingsQuery)
   const shareSite = await client.fetch(`*[_type == "siteSettings"][0]{ defaultOgImage { ${SHARE_IMAGE_FIELDS} } }`)
@@ -120,7 +121,16 @@ async function run() {
     written++
     console.log(`    ${path}  title: "${seo.title}"`)
   }
-  console.log(`    ${written} archive route(s) + homepage written`)
+
+  // ── Search ──────────────────────────────────────────────────────────────────
+  const searchSeo = { ...SEARCH_SEO, canonicalUrl: `${siteUrl}${SEARCH_PATH}`, openGraph: { ...SEARCH_SEO, type: 'website' } }
+  const searchBody = `<h1>Search</h1><noscript><p>Search needs JavaScript. The <a href="/sitemap">sitemap</a> lists every page.</p></noscript>`
+  writeFileSync(
+    resolve(DIST, `${SEARCH_PATH.slice(1)}.html`),
+    applyHead(shell, searchSeo, null, null).replace('<div id="root"></div>', `<div id="root"><main>${searchBody}</main></div>`),
+    'utf-8',
+  )
+  console.log(`    ${written} archive route(s) + homepage + ${SEARCH_PATH} written`)
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {

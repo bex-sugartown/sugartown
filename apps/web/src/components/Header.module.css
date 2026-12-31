@@ -78,6 +78,11 @@
     display: none;
   }
 
+  /* Search takes this place: the menu has its own theme button, and a narrow header has no room for both (#195) */
+  .cta .headerThemeToggle {
+    display: none;
+  }
+
   /* Show hamburger */
   .hamburger {
     display: flex;

@@ -50,6 +50,12 @@ export const LIBRARY_PATH = '/library'
 export const LIBRARY_CRUMB = { label: 'Library', href: LIBRARY_PATH }
 export const PLATFORM_CRUMB = { label: 'Platform', href: '/platform' }
 
+/** Site search (#39). The query goes in ?q=. */
+export const SEARCH_PATH = '/search'
+
+/** The page that lists every page. */
+export const SITEMAP_PATH = '/sitemap'
+
 /** The archivePage slug behind an archive path: '/platform/releases' → 'releases'. */
 export function archiveSlugForPath(path) {
   const moved = Object.entries(MOVED_ARCHIVE_PATHS).find(([, p]) => p === path)
@@ -134,7 +140,7 @@ export const AI_ETHICS_PATH = '/ai-ethics'
 export const FOOTER_UTILITY_LINKS = [
   { label: 'AI Ethics',            path: AI_ETHICS_PATH },
   { label: 'Privacy & Terms of Use', path: PRIVACY_PATH },
-  { label: 'Sitemap',              path: '/sitemap' },
+  { label: 'Sitemap',              path: SITEMAP_PATH },
   { label: 'Contact',              path: '/contact' },
 ]
 
@@ -172,6 +178,7 @@ export const RESERVED_ROOT_SEGMENTS = [
     ...ARCHIVE_PATHS.map((p) => p.replace(/^\//, '')),
     ...TAXONOMY_BASE_PATHS.map((p) => p.replace(/^\//, '')),
     ...Object.keys(MOVED_ARCHIVE_PATHS), // the old addresses still redirect
+    SEARCH_PATH.slice(1),
   ]),
 // A path under /platform is not a root segment: "platform" itself is a page doc.
 ].filter((segment) => !segment.includes('/'))
@@ -335,8 +342,8 @@ export function validateNavItem(rawUrl) {
   // Known archive paths
   if (isArchivePath(url)) return { valid: true }
 
-  // Code-routed sections: the glossary and series indexes and the platform pages (exact paths only)
-  if (url === GLOSSARY_ROUTES.root || url === SERIES_ROUTES.root) return { valid: true }
+  // Code-routed sections: the glossary and series indexes, search and the platform pages (exact paths only)
+  if ([GLOSSARY_ROUTES.root, SERIES_ROUTES.root, SEARCH_PATH].includes(url)) return { valid: true }
   if (Object.values(PLATFORM_ROUTES).includes(url)) return { valid: true }
 
   // Reserved taxonomy paths
