@@ -85,40 +85,45 @@ test('choosing a dot on the enlarged phone graph opens its details', async ({ pa
   await page.getByRole('button', { name: 'Fullscreen' }).click()
   const canvas = page.getByRole('dialog', { name: 'Knowledge graph fullscreen' }).locator('canvas')
   await expect(canvas).toBeVisible()
-  /** A hub dot's place on the screen; null while the layout moves or if something covers it. */
-  const findDot = () =>
-    canvas.evaluate((el) => {
+  type Dot = { id: string; x: number; y: number }
+  /** Where a project dot is on the screen (the one with `id`, or any); null if something covers it. */
+  const findDot = (id?: string) =>
+    canvas.evaluate((el, wanted): Dot | null => {
       let holder: any = el
       while (holder && !holder.__graphData) holder = holder.parentElement
       const box = el.getBoundingClientRect()
       for (const node of holder?.__graphData.nodes ?? []) {
-        if (node.type !== 'project' || node.x == null) continue
+        if (node.type !== 'project' || node.x == null || (wanted && node.id !== wanted)) continue
         const at = holder.__forceGraph.graph2ScreenCoords(node.x, node.y)
         const x = Math.round(box.left + at.x)
         const y = Math.round(box.top + at.y)
-        if (document.elementFromPoint(x, y) === el) return { x, y }
+        if (document.elementFromPoint(x, y) === el) return { id: node.id, x, y }
       }
       return null
-    })
-  let dot: { x: number; y: number } | null = null
-  await expect
-    .poll(async () => {
-      const before = await findDot()
-      await page.waitForTimeout(600)
-      dot = await findDot()
-      return dot !== null && JSON.stringify(dot) === JSON.stringify(before)
-    }, { timeout: 20_000, message: 'graph layout never settled' })
-    .toBe(true)
+    }, id)
+  /** Click the dot once it is still. The graph re-centres after its layout stops, so look each time. */
+  const clickDot = async (id?: string) => {
+    let dot: Dot | null = null
+    await expect
+      .poll(async () => {
+        const before = await findDot(id)
+        await page.waitForTimeout(600)
+        dot = await findDot(id)
+        return dot !== null && JSON.stringify(dot) === JSON.stringify(before)
+      }, { timeout: 20_000, message: 'graph layout never settled' })
+      .toBe(true)
+    await page.mouse.click(dot!.x, dot!.y)
+    return dot!.id
+  }
+
   const drawer = page.getByRole('dialog', { name: 'Graph details' })
-  await page.mouse.click(dot!.x, dot!.y)
+  const id = await clickDot()
   await expect(drawer).toBeVisible()
 
   // The same dot again brings its details back
   await drawer.getByRole('button', { name: 'Close' }).click()
   await expect(drawer).toBeHidden()
-  // The dimmed layer behind the drawer fades out with it, and takes a click until it has gone
-  await expect.poll(findDot).toEqual(dot)
-  await page.mouse.click(dot!.x, dot!.y)
+  await clickDot(id)
   await expect(drawer.getByRole('link', { name: /^View project/ })).toBeVisible()
 })
 
