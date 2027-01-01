@@ -48,13 +48,14 @@
   composes: monoLabel from '../../styles/type.module.css';
   line-height: 1.3;
   color: var(--st-color-text-default);
-  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 /* Narrow screens: the label column leaves the body too little width, so it
    becomes a strip above it, as banner does (#653). */
 @media (max-width: 640px) {
   .callout { grid-template-columns: 1fr; }
+
   .labelCol {
     flex-direction: row;
     justify-content: flex-start;

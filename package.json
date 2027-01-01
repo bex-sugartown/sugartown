@@ -15,7 +15,7 @@
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
     "generate:schema-manifest": "node scripts/generate-schema-manifest.mjs",
     "lint": "turbo run lint --continue",
-    "lint:css": "stylelint \"**/*.css\" --ignore-path .gitignore",
+    "lint:css": "stylelint \"apps/{web,studio}/**/*.css\" \"apps/storybook/.storybook/**/*.css\" \"packages/**/*.css\" --ignore-path .gitignore",
     "validate:liveness-probes": "node scripts/validate-liveness-probes.js",
     "check:release": "node scripts/check-release-complete.mjs",
     "docs:skills-index": "node scripts/build-skills-index.js",

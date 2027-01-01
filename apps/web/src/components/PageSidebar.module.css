@@ -2,7 +2,6 @@
  * Container (sticky column, border, hidden below 1024px) is owned by Sidebar primitive.
  */
 
-.blocks { }
 .block + .block { margin-top: 1.5rem; }
 
 @media (min-width: 1024px) {
@@ -28,15 +27,18 @@
   margin: 0;
   padding: 0;
 }
+
 .relatedItem {
   display: block;
   padding: 0.5rem 0;
   border-top: 1px solid var(--st-color-border-subtle);
 }
+
 .relatedItem:first-child {
   border-top: 0;
   padding-top: 0;
 }
+
 .relatedType {
   display: block;
   font-family: var(--st-label-font);
@@ -46,6 +48,7 @@
   color: var(--st-color-text-muted);
   margin-bottom: 0.125rem;
 }
+
 .relatedLink {
   color: var(--st-color-text-default);
   text-decoration: none;
@@ -53,6 +56,7 @@
   line-height: 1.4;
   transition: color var(--st-transition-fast);
 }
+
 @media (hover: hover) {
   .relatedLink:hover {
     color: var(--st-color-text-default);
@@ -62,12 +66,14 @@
     text-underline-offset: 3px;
   }
 }
+
 .relatedLink:active {
   color: var(--st-color-text-default);
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
 }
+
 .relatedLink:focus-visible {
   outline: var(--st-focus-ring);
   outline-offset: var(--st-focus-ring-offset);
@@ -79,33 +85,50 @@
   border: 1px solid var(--st-color-border-medium);
   padding: 0.75rem;
 }
+
 .series {
   font-size: 0.8125rem;
   color: var(--st-color-text-muted);
 }
+
 .seriesLink {
   color: var(--st-color-text-default);
   text-decoration: none;
   transition: color var(--st-transition-fast);
 }
+
 .seriesLink strong {
   display: block;
   color: var(--st-color-text-default);
   margin-bottom: 0.125rem;
   font-weight: 500;
 }
+
 @media (hover: hover) {
   .seriesLink:hover,
   .seriesLink:hover strong { color: var(--st-color-text-default); }
 }
+
 @media (hover: hover) {
-  .seriesLink:hover strong { text-decoration: underline; text-decoration-color: var(--st-color-pink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .seriesLink:hover strong {
+    text-decoration: underline;
+    text-decoration-color: var(--st-color-pink);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
 }
-.seriesLink:active strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+.seriesLink:active strong {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
 .seriesLink:focus-visible {
   outline: var(--st-focus-ring);
   outline-offset: var(--st-focus-ring-offset);
 }
+
 .seriesPart {
   display: block;
   font-family: var(--st-label-font);
@@ -122,6 +145,7 @@
   margin: 0 0 0.5rem;
   color: var(--st-color-text-muted);
 }
+
 .ethicsLink {
   composes: monoLabel from '@sugartown/design-system/styles/type.module.css';
   display: block;
@@ -129,6 +153,7 @@
   text-decoration: none;
   transition: color var(--st-transition-fast);
 }
+
 @media (hover: hover) {
   .ethicsLink:hover {
     color: var(--st-color-text-default);
@@ -138,12 +163,14 @@
     text-underline-offset: 3px;
   }
 }
+
 .ethicsLink:active {
   color: var(--st-color-text-default);
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
 }
+
 .ethicsLink:focus-visible {
   outline: var(--st-focus-ring);
   outline-offset: var(--st-focus-ring-offset);

@@ -512,13 +512,16 @@
   .archiveToolbar.archiveToolbarSplit {
     grid-template-columns: minmax(0, 1fr);
   }
+
   .archiveToolbarSplit .archiveToolbarLeft {
     flex-wrap: wrap;
     row-gap: var(--st-space-2);
   }
+
   .archiveToolbarSplit .archiveToolbarKicker {
     justify-self: end;
   }
+
   .archiveSort {
     grid-column: 1 / -1;
     justify-self: stretch;

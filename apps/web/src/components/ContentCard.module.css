@@ -167,7 +167,7 @@
 
 /* Extreme duotone: SVG filter replaces CSS grayscale */
 .cardDuotoneExtreme img {
-  filter: url(#st-duotone-extreme) contrast(1.1);
+  filter: url("#st-duotone-extreme") contrast(1.1);
 }
 
 /* Dark scrim */

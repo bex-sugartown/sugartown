@@ -99,10 +99,12 @@
       outline-offset: -1px;
     }
   }
+
   .iconButton:active:not(:disabled) {
     outline: 3px solid Highlight;
     outline-offset: -3px;
   }
+
   .iconButton:focus-visible {
     outline: var(--st-focus-ring);
     outline-offset: var(--st-focus-ring-offset);
