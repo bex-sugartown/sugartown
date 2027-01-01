@@ -294,7 +294,11 @@ export default function KnowledgeGraph({
     const beside = legend && legend.offsetWidth < dims.width * 0.35
     const insets = { top: 16, right: 56, bottom: 16, left: 16 }
     if (legend && beside) insets.left = legend.offsetLeft + legend.offsetWidth + 16
-    if (legend && !beside) insets.top = legend.offsetTop + legend.offsetHeight + 8
+    if (legend && !beside) {
+      // The zoom buttons are level with the legend, so the graph is clear of both (#673)
+      insets.top = legend.offsetTop + legend.offsetHeight + 8
+      insets.right = 16
+    }
     const view = fitView(fgData.nodes, RADIUS, measureLabel, dims, insets)
     if (!view) return
     fgRef.current?.centerAt(view.x, view.y, 400)

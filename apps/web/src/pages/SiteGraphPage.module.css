@@ -48,28 +48,31 @@
   background: var(--st-color-bg-surface);
   display: flex;
   flex-direction: column;
-  max-height: 520px; /* the graph's height on a phone, where the panel sits under it */
 }
 
+.findPanel {
+  padding: var(--st-space-3);
+}
+
+/* Beside the graph, Selected keeps its height up to a point and the name list scrolls in what is
+   left (#612). On a phone neither scrolls: the page does, or the Drawer (#673). */
 @media (min-width: 768px) {
   .rail {
     height: 520px;
   }
-}
 
-/* Selected keeps its height up to a point; the name list scrolls in what is left (#612) */
-.railSelected {
-  flex: 0 1 auto;
-  max-height: 60%;
-  min-height: 0;
-  overflow-y: auto;
-}
+  .railSelected {
+    flex: 0 1 auto;
+    max-height: 60%;
+    min-height: 0;
+    overflow-y: auto;
+  }
 
-.findPanel {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  padding: var(--st-space-3);
+  .findPanel {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
 }
 
 .findCount {
@@ -220,10 +223,16 @@
 
 .fsBody {
   display: grid;
-  grid-template-columns: 1fr var(--st-space-sidebar);
+  grid-template-columns: 1fr;
   flex: 1;
   min-height: 0;
   overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .fsBody {
+    grid-template-columns: 1fr var(--st-space-sidebar);
+  }
 }
 
 .fsGraph {
