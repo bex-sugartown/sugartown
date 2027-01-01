@@ -2,7 +2,7 @@
 
 **Issue:** [#38](https://github.com/bex-sugartown/sugartown/issues/38) (ST-38). Canonical epic since 2026-12-13.
 **Merged in:** SUG-249 [#80](https://github.com/bex-sugartown/sugartown/issues/80) (rescope stub), SUG-154 [#48](https://github.com/bex-sugartown/sugartown/issues/48) (KPI benchmark report). Both closed as merged into this issue.
-**Status:** Backlog
+**Status:** Canceled 2027-01-01 (Bex). The benchmark report stays as a local draft; the typed-figures fix shipped in PR #646.
 **Priority:** Low. Portfolio polish: nothing on the site is broken without it.
 **Aligned:** 2026-12-13
 **Visual:** yes. Any new card variant or page layout needs a Phase 0 vspec at `docs/drafts/ST-38/ST-38-kpi-dashboards.vspec.html`.
