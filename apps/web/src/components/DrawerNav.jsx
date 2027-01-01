@@ -24,6 +24,12 @@ export default function DrawerNav({
   const { pathname } = useLocation()
   const activeIndex = getActiveNavIndex(items, pathname)
 
+  // The footer columns repeat the main items for the page footer; here both lists are in one panel (#672)
+  const topUrls = new Set((items ?? []).map((item) => resolveNavLink(item).url))
+  const footerItems = (footerColumns ?? [])
+    .flatMap((column) => column.items ?? [])
+    .filter((item) => !topUrls.has(resolveNavLink(item).url))
+
   const toggleAccordion = (index) => {
     setExpandedIndex(prev => prev === index ? -1 : index)
   }
@@ -121,18 +127,16 @@ export default function DrawerNav({
       <div className={styles.drawerFooter}>
         {cta && <div className={styles.footerCta}>{cta}</div>}
         {MENU_LINE}
-        {footerColumns && footerColumns.length > 0 && (
+        {footerItems.length > 0 && (
           <div className={styles.footerLinks}>
-            {footerColumns.flatMap((column, colIndex) =>
-              (column.items ?? []).map((item, itemIndex) => {
-                const { url, openInNewTab } = resolveNavLink(item)
-                return (
-                  <span key={`${colIndex}-${itemIndex}`}>
-                    {renderLink(url, item.label, openInNewTab, styles.footerLink)}
-                  </span>
-                )
-              })
-            )}
+            {footerItems.map((item, index) => {
+              const { url, openInNewTab } = resolveNavLink(item)
+              return (
+                <span key={index}>
+                  {renderLink(url, item.label, openInNewTab, styles.footerLink)}
+                </span>
+              )
+            })}
           </div>
         )}
         {socialLinks && socialLinks.length > 0 && (

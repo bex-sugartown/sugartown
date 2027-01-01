@@ -104,7 +104,7 @@ export default function Header({ siteSettings }) {
             >
               <Search size={18} aria-hidden="true" />
             </IconButton>
-            <ThemeToggle className={styles.headerThemeToggle} />
+            <ThemeToggle />
 
             {/* Hamburger — mobile only */}
             <button

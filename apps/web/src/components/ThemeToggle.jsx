@@ -21,8 +21,7 @@ function isDarkTheme(t) {
   return t === DARK || t === 'dark'
 }
 
-/** @param {{ className?: string }} props */
-export default function ThemeToggle({ className }) {
+export default function ThemeToggle() {
   const [theme, setTheme] = useState(
     () => document.documentElement.getAttribute('data-theme') ?? LIGHT
   )
@@ -50,7 +49,6 @@ export default function ThemeToggle({ className }) {
   return (
     <IconButton
       shape="circle"
-      className={className}
       onClick={toggle}
       aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
       title={dark ? 'Switch to light theme' : 'Switch to dark theme'}
