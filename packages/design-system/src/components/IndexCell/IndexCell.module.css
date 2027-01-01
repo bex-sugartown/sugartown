@@ -79,10 +79,12 @@
       outline-offset: -1px;
     }
   }
+
   .cell:active {
     outline: 3px solid Highlight;
     outline-offset: -3px;
   }
+
   .cell:focus-visible {
     outline: var(--st-focus-ring);
     outline-offset: var(--st-focus-ring-offset);

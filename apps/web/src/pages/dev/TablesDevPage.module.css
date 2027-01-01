@@ -95,6 +95,7 @@
   color: var(--st-color-pink);
   text-decoration: none;
 }
+
 @media (hover: hover) {
   .idCell:hover { text-decoration: underline; }
 }

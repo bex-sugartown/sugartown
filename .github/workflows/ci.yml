@@ -76,6 +76,10 @@ jobs:
       - name: Lint
         run: pnpm lint
 
+      # #675: live stylesheets only. Archived mockups and proofs of concept are out of scope.
+      - name: Lint CSS
+        run: pnpm lint:css
+
       - name: Type check
         run: pnpm typecheck
 

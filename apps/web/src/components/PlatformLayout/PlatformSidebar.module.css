@@ -5,6 +5,7 @@
 .section {
   margin-bottom: 1.5rem;
 }
+
 .section:last-child {
   margin-bottom: 0;
 }
@@ -18,11 +19,13 @@
   padding: 0;
   transition: color var(--st-transition-fast);
 }
+
 @media (hover: hover) {
   .sectionLabel:hover {
     color: var(--st-color-text-default);
   }
 }
+
 .sectionLabelActive {
   color: var(--st-color-text-brand); /* brand-primary is 3.2:1 on the light sidebar (#271) */
 }
@@ -38,16 +41,19 @@
   border-left: 2px solid transparent;
   transition: color var(--st-transition-fast), border-color var(--st-transition-fast);
 }
+
 @media (hover: hover) {
   .navLink:hover {
     color: var(--st-color-text-default);
   }
 }
+
 .navLinkActive {
   color: var(--st-color-text-default);
   border-left-color: var(--st-color-brand-primary);
   font-weight: 500;
 }
+
 .navLink:focus-visible {
   outline: var(--st-focus-ring);
   outline-offset: var(--st-focus-ring-offset);

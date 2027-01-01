@@ -102,18 +102,23 @@
   .track::after {
     background: ButtonText;
   }
+
   .input:checked + .track {
     background: Highlight;
   }
+
   .input:checked + .track::after {
     background: HighlightText;
   }
+
   .input:disabled + .track::after {
     background: GrayText;
   }
+
   .input:checked:disabled + .track {
     background: GrayText;
   }
+
   .input:checked:disabled + .track::after {
     background: Canvas;
   }

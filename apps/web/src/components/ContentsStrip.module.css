@@ -21,6 +21,7 @@
 .bpLg {
   display: flex;
 }
+
 @media (min-width: 1024px) {
   .bpLg {
     display: none;
@@ -30,6 +31,7 @@
 .bpMd {
   display: flex;
 }
+
 @media (min-width: 768px) {
   .bpMd {
     display: none;

@@ -136,7 +136,7 @@ export default function PageSidebar({
   }
 
   const sidebarContent = (
-    <div className={styles.blocks}>
+    <div>
       {hasSeries && (
         <div className={`${styles.block} ${styles.seriesBlock}`}>
           <p className={styles.label}>Series</p>

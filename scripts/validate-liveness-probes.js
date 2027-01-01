@@ -836,6 +836,22 @@ const PROBES = [
   },
 
   {
+    gate: 'lint:css',
+    why: 'a longhand reset by a later shorthand must be rejected (#675)',
+    run: () =>
+      gateProbe({
+        cmd: 'pnpm',
+        args: ['lint:css'],
+        success: 'rejected the overridden text-decoration-color',
+        breakIt: () =>
+          tempFile(
+            'apps/web/src/__liveness_probe__.css',
+            '.probe {\n  text-decoration-color: red;\n  text-decoration: underline;\n}\n'
+          ),
+      }),
+  },
+
+  {
     gate: 'validate:contrast',
     why: 'a chip border token at about 1.7:1 against its surface must be rejected (#160)',
     run: () =>

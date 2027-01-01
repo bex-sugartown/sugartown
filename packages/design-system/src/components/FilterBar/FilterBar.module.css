@@ -260,11 +260,13 @@
       outline-offset: -1px;
     }
   }
+
   .optionLabel:active,
   .clearAllButton:active {
     outline: 3px solid Highlight;
     outline-offset: -3px;
   }
+
   .optionLabel:focus-visible,
   .clearAllButton:focus-visible {
     outline: var(--st-focus-ring);

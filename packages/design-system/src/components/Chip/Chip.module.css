@@ -35,6 +35,7 @@
   color: var(--_chip-color);
 
   user-select: none;
+  /* stylelint-disable-next-line declaration-no-important -- a chip link must beat the global link underline */
   text-decoration: none !important; /* prevent global link underline */
 
   transition:
@@ -197,6 +198,7 @@
     box-shadow: var(--st-state-hover-glow);
   }
 }
+
 @media (hover: hover) {
   .ruleDot.active.interactive:hover {
     background: var(--st-color-text-default);
@@ -263,10 +265,12 @@
       outline-offset: -1px;
     }
   }
+
   .interactive:active {
     outline: 3px solid Highlight;
     outline-offset: -3px;
   }
+
   .interactive:focus-visible {
     outline: var(--st-focus-ring);
     outline-offset: var(--st-focus-ring-offset);

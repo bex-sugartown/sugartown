@@ -376,10 +376,12 @@
       outline-offset: -1px;
     }
   }
+
   .card:has(.titleLink:active) {
     outline: 3px solid Highlight;
     outline-offset: -3px;
   }
+
   .card:has(.titleLink:focus-visible) {
     outline: var(--st-focus-ring);
     outline-offset: var(--st-focus-ring-offset);

@@ -57,6 +57,7 @@
 /* ── SectionLabel flush — removes bottom margin so Grid accent rule sits
    immediately adjacent (StatTileSection pattern: no gap between label + grid) */
 .labelFlush {
+  /* stylelint-disable-next-line declaration-no-important -- overrides SectionLabel's own margin from another stylesheet, where load order is not fixed */
   margin-bottom: 0 !important;
 }
 
@@ -90,6 +91,7 @@
   font-size: var(--st-font-size-sm);
   text-decoration: none;
 }
+
 @media (hover: hover) {
   .releaseVersionLink:hover {
     text-decoration: underline;
