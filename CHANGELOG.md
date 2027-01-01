@@ -12,6 +12,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #674: the schema check no longer fails on 1 January; the retired footer type held the current year. (schema check passes, 58 of 58 types match)
 - #673: on a phone, the enlarged knowledge graph uses the full width with its details in a drawer, and the panel under the graph scrolls with the page. (4 page tests)
 - #672: the phone header has its light and dark switch back beside search, and the menu no longer lists Platform, Work, Library and About twice. (4 page tests)
 - #671: diagrams draw for readers who have reduced motion turned on; they were blank. (same size with the setting on and off, one page test)
