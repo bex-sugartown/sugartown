@@ -12,6 +12,8 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #673: on a phone, the enlarged knowledge graph uses the full width with its details in a drawer, and the panel under the graph scrolls with the page. (4 page tests)
+- #672: the phone header has its light and dark switch back beside search, and the menu no longer lists Platform, Work, Library and About twice. (4 page tests)
 - #671: diagrams draw for readers who have reduced motion turned on; they were blank. (same size with the setting on and off, one page test)
 - SUG-36: the search page can show cited AI answers above its results, hidden until a key is added. (#39 phase 3; 16 design views compared)
 - #196: an answer service that quotes only published pages is built and switched off until a key is added. (right page found for 30 of 30 questions; live answers untested, #667)

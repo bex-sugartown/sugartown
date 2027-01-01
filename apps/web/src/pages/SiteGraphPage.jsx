@@ -329,8 +329,10 @@ export default function SiteGraphPage() {
   }, [])
 
   const handleFullscreenNodeClick = useCallback(node => {
-    handleNodeClick(node)
-    if (node && isPhone) setPanelOpen(true)
+    // The chosen dot, tapped again, arrives as null. On a phone its details are behind a closed
+    // Drawer, so the tap shows them again instead of clearing the choice (#673)
+    if (node || !isPhone) handleNodeClick(node)
+    if (isPhone) setPanelOpen(true)
   }, [handleNodeClick, isPhone])
 
   // Escape closes the Drawer first. Stopped here, it does not reach the listener that closes fullscreen

@@ -109,8 +109,17 @@ test('choosing a dot on the enlarged phone graph opens its details', async ({ pa
       return dot !== null && JSON.stringify(dot) === JSON.stringify(before)
     }, { timeout: 20_000, message: 'graph layout never settled' })
     .toBe(true)
+  const drawer = page.getByRole('dialog', { name: 'Graph details' })
   await page.mouse.click(dot!.x, dot!.y)
-  await expect(page.getByRole('dialog', { name: 'Graph details' })).toBeVisible()
+  await expect(drawer).toBeVisible()
+
+  // The same dot again brings its details back
+  await drawer.getByRole('button', { name: 'Close' }).click()
+  await expect(drawer).toBeHidden()
+  // The dimmed layer behind the drawer fades out with it, and takes a click until it has gone
+  await expect.poll(findDot).toEqual(dot)
+  await page.mouse.click(dot!.x, dot!.y)
+  await expect(drawer.getByRole('link', { name: /^View project/ })).toBeVisible()
 })
 
 test('on a wide screen the enlarged graph keeps its side panel', async ({ page }) => {
