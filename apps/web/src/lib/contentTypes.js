@@ -61,6 +61,9 @@ export const MOVED_ARCHIVE_PATHS = Object.fromEntries(
 /** Types listed on /sitemap and in sitemap.xml, in group order. */
 export const SITEMAP_TYPES = entries.filter(([, t]) => t.sitemap !== false).map(([type]) => type)
 
+/** Types site search covers (#39): the sitemap's, without the archive listings. */
+export const SEARCH_TYPES = SITEMAP_TYPES.filter((type) => type !== 'archivePage')
+
 /**
  * GROQ: the taxonomy docs filed on the current document. Count a taxonomy page's items with
  * `^._id in ${TAXONOMY_REFS}`, never `references(^._id)`: that also counts a link in the text (#244).

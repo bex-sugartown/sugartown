@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useCallback, useId, lazy, Suspense, useSyncExternalStore } from 'react'
+import { useState, useRef, useEffect, useCallback, useId, lazy, Suspense } from 'react'
 import { preload } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { urlFor } from '../lib/sanity'
@@ -24,6 +24,8 @@ import InlineImage from './InlineImage'
 import { LinkAnnotation } from './portableTextComponents'
 import sharedPTComponents, { headingAnchor } from '../lib/portableTextComponents'
 import { useThemeChange } from '../lib/useThemeChange'
+import { PHONE_MIN_SCALE, stackGroups } from '../lib/diagramLayout'
+import { usePhoneWidth } from '../lib/usePhoneWidth'
 import { preprocessPortableText, hasStatsTokens } from '../lib/portableTextStatsVars'
 import styles from './PageSections.module.css'
 
@@ -517,18 +519,10 @@ function loadMermaid() {
   return mermaidPromise
 }
 
-// A phone column is under 200px wide, so a left-to-right diagram shrinks past reading (#615)
-const PHONE_DIAGRAM_MEDIA = '(max-width: 767px)'
-function subscribeToPhoneWidth(onChange) {
-  const query = window.matchMedia(PHONE_DIAGRAM_MEDIA)
-  query.addEventListener('change', onChange)
-  return () => query.removeEventListener('change', onChange)
-}
-const isPhoneWidth = () => window.matchMedia(PHONE_DIAGRAM_MEDIA).matches
-
 /** @param {{ code: any, direction?: string, caption?: any, sectionId?: string, className?: string, _key?: string }} props */
 function MermaidDiagram({ code, direction, caption, sectionId, className, _key }) {
-  const isPhone = useSyncExternalStore(subscribeToPhoneWidth, isPhoneWidth, () => false)
+  // A phone column is under 200px wide, so a left-to-right diagram shrinks past reading (#615)
+  const isPhone = usePhoneWidth()
   // Patch the layout direction into the first flowchart/graph line: top to bottom on a phone,
   // otherwise as the section says
   const layout = isPhone ? 'TD' : direction && (direction === 'horizontal' ? 'LR' : 'TD')
@@ -536,7 +530,7 @@ function MermaidDiagram({ code, direction, caption, sectionId, className, _key }
     ? code.replace(/^(\s*)(flowchart|graph)\s+\w+/m, `$1$2 ${layout}`)
     : code
   // Boxes inside a group sit side by side and set the diagram's width, so they stack too (#623)
-  if (isPhone && resolvedCode) resolvedCode = resolvedCode.replace(/^(\s*)direction\s+LR\b/gm, '$1direction TB')
+  if (isPhone && resolvedCode) resolvedCode = stackGroups(resolvedCode)
 
   const containerRef = useRef(/** @type {HTMLDivElement | null} */ (null))
   const [error, setError] = useState(/** @type {string | null} */ (null))
@@ -639,11 +633,19 @@ function MermaidDiagram({ code, direction, caption, sectionId, className, _key }
       const { svg } = await mermaid.render(renderId, themedCode)
       if (containerRef.current) {
         containerRef.current.innerHTML = svg
+        // A wide diagram keeps its text readable and scrolls sideways on a phone (#637)
+        const drawing = containerRef.current.querySelector('svg')
+        const minWidth = isPhone && drawing ? Math.round(drawing.viewBox.baseVal.width * PHONE_MIN_SCALE) : 0
+        const scrolls = minWidth > containerRef.current.clientWidth
+        if (drawing && scrolls) Object.assign(drawing.style, { width: `${minWidth}px`, maxWidth: 'none', flexShrink: '0' })
+        // A box that scrolls must be reachable by keyboard
+        if (scrolls) containerRef.current.tabIndex = 0
+        else containerRef.current.removeAttribute('tabindex')
       }
     } catch (err) {
       setError(err.message || 'Failed to render diagram')
     }
-  }, [resolvedCode, isNear])
+  }, [resolvedCode, isNear, isPhone])
 
   useEffect(() => {
     renderDiagram()

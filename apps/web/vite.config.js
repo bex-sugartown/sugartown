@@ -186,6 +186,8 @@ export default defineConfig({
   define: {
     __APP_VERSION__: JSON.stringify(parseAppVersion()),
     __BUILD_DATE__: JSON.stringify(parseReleaseDate()),
+    // Yes or no only: the key itself must never reach the browser (lib/askSite.js).
+    'import.meta.env.SITE_ANSWERS_ON': JSON.stringify(Boolean(process.env.SITE_ANSWERS_KEY)),
   },
   // Required for SPA client-side routing: serve index.html for all 404 paths
   // so React Router can handle the route on the client side.

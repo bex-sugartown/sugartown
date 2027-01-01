@@ -74,10 +74,12 @@ code, kbd, samp, pre {
 
 /* ── Reduced motion (ST-150) ──────────────────────────────
    Hover transforms are removed next to the rules that set them (component
-   CSS modules have hashed class names). This block shortens everything else. */
+   CSS modules have hashed class names). This block shortens everything else.
+   Transitions are 0s, not 0.01ms: any length above 0 starts one on every style
+   change, so Mermaid measured boxes before they resized and drew nothing (#671). */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
-    transition-duration: 0.01ms !important;
+    transition-duration: 0s !important;
     animation-duration: 0.01ms !important;
   }
 }

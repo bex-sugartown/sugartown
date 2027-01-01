@@ -12,6 +12,23 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #674: the schema check no longer fails on 1 January; the retired footer type held the current year. (schema check passes, 58 of 58 types match)
+- #673: on a phone, the enlarged knowledge graph uses the full width with its details in a drawer, and the panel under the graph scrolls with the page. (4 page tests)
+- #672: the phone header has its light and dark switch back beside search, and the menu no longer lists Platform, Work, Library and About twice. (4 page tests)
+- #671: diagrams draw for readers who have reduced motion turned on; they were blank. (same size with the setting on and off, one page test)
+- SUG-36: the search page can show cited AI answers above its results, hidden until a key is added. (#39 phase 3; 16 design views compared)
+- #196: an answer service that quotes only published pages is built and switched off until a key is added. (right page found for 30 of 30 questions; live answers untested, #667)
+- SUG-36: Site search. A search button on every page opens `/search`, which finds any published page as you type; two articles missing from the sitemap are back in it. (23 of 25 test searches, #39 phases 1 and 2)
+- #195: the design for the site search page and AI answers is approved. (14 of 14 contrast pairs pass in both themes)
+- #194: site search and cited answers need no hosted search service; a small in-browser index covers search. (23 of 25 test searches, 40 answer questions)
+- #637: wide diagrams are readable on a phone: grouped boxes stack and the diagram scrolls sideways instead of shrinking. (scale 0.33 to 0.75 at 375px)
+- #296: the new-tool prompt has a rule-rollout variant: rule lines with owners, and an audit count, before anything is announced. (prompt only)
+- #644: on phones the Contents button stays below the header on first load. (header and strip both at 225px at 375px)
+- #656: the daily visit count asks Netlify for its pages of results correctly, so a day can be counted again. (7 collector tests; paging format checked against the live API)
+- #653: callouts keep inline code and links in the sentence, and on phones the label sits above the text. (checked at desktop and 375px)
+- #651: field names in the Content Models tables no longer break mid-word. (175 field cells, 0 wrapped, checked locally)
+- #649: section headers on platform pages wrap on phones instead of clipping the right-hand text. (no header overflows on any platform page at 320px or 375px)
+
 ---
 
 ## [0.46.0] — 2026-12-31

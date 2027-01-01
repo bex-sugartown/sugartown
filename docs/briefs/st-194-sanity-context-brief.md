@@ -1,9 +1,9 @@
 # ST-194 + Sanity Context: Prototype Brief
 
-**Status:** Draft
+**Status:** Not run. Bex decided on 2026-12-31 to test Sanity Context only if the cheaper methods failed, and they passed (`docs/shipped/ST-194-prototype-grounded-cited-answers-private-corpus.md`). Reopen if #196 cannot meet its criteria
 **Date:** 2026-11-23
 **Owner:** Bex Head
-**Epic:** [ST-194](../backlog/ST-194-prototype-grounded-cited-answers-private-corpus.md) (issue #194)
+**Epic:** [ST-194](../shipped/ST-194-prototype-grounded-cited-answers-private-corpus.md) (issue #194)
 **Parent PRD:** [north-star-ontology-second-brain-prd.md](north-star-ontology-second-brain-prd.md), Open Decision 2
 **Project ID:** N/A — a prototype input to an existing epic, not a project
 **Source:** https://www.sanity.io/context and https://www.sanity.io/docs/context/introduction, read 2026-11-23. Every claim about Context below is from those pages and is **unverified by test** until the claims table in section 6 says otherwise.
@@ -116,7 +116,7 @@ Each benefit is tied to the ST-194 acceptance criterion it could help meet. A be
 | R6 | A weak model picks the wrong tool or writes bad GROQ | Low | Run with the same model across candidates and record the model. |
 | R7 | Context duplicates `llms.txt` and JSON-LD for agents | Low | Treat as overlap, not conflict. The findings record states whether Context makes either redundant. |
 
-What Context does not cover: writes, drafting, publishing, repo governance (that stays in `packages/mcp-server`), or site visitor search (SUG-36 stays a client-side index decision).
+What Context does not cover: writes, drafting, publishing, repo governance (that stays in `packages/mcp-server`), or a ranked results list for site search, unless the ST-194 run shows it can (since 2026-12-31 SUG-36 uses the method ST-194 recommends).
 
 ## 6. Claims to verify, and how
 
@@ -161,7 +161,7 @@ If it fails grounding or out-of-scope, record why and reject. If it passes, it b
 
 This brief changes no Sanity schema, GROQ query, React component or published content. ST-194 stays a findings epic. The only changes are a test harness (tooling) and a findings document.
 
-This brief does not decide: a public answer surface (ST-195, ST-196), a model provider, whether to expose a public Context endpoint, or the private corpus question. It does not replace the SUG-36 site search decision.
+This brief does not decide: a public answer surface (ST-195, ST-196), a model provider, whether to expose a public Context endpoint, or the private corpus question. Site search (SUG-36) takes its method from the ST-194 findings, not from this brief.
 
 ## 10. Open questions for Bex
 
@@ -176,7 +176,7 @@ This brief does not decide: a public answer surface (ST-195, ST-196), a model pr
 
 | Document | Relationship |
 |---|---|
-| [ST-194](../backlog/ST-194-prototype-grounded-cited-answers-private-corpus.md) | The epic this brief feeds |
+| [ST-194](../shipped/ST-194-prototype-grounded-cited-answers-private-corpus.md) | The epic this brief feeds |
 | [north-star-ontology-second-brain-prd.md](north-star-ontology-second-brain-prd.md) | Open Decision 2 |
 | [SUG-36 site search](../backlog/SUG-36-site-search.md) | Client-side index candidate, human-facing search |
 | [sanity-ai-content-pipeline-ai-prd.md](sanity-ai-content-pipeline-ai-prd.md) | Write-side AI options. Context is read-side and does not overlap |

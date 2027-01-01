@@ -56,6 +56,12 @@ const MIXED_ROWS = [
   { tag: 'Content Architecture', title: 'Linked row, interactive', date: '2 Apr 2026', href: '#' },
 ]
 
+const SUMMARY_ROWS = [
+  { tag: 'Term', title: 'Monorepo', summary: 'A single version-controlled repository containing multiple related packages or applications. Sugartown uses a pnpm workspace monorepo with Turborepo: the web app, Sanity Studio, and design…', href: '#' },
+  { tag: 'Mini-repo', title: 'The Site That Built Itself', summary: 'How a forced career pivot became a full-stack CMS migration.', date: '29 Apr 2026', href: '#' },
+  { tag: 'Tag', title: 'No summary: the title sits alone', href: '#' },
+]
+
 const HEADS = { tag: 'Category', title: 'Title', date: 'Published' }
 
 const meta: Meta<typeof List> = {
@@ -69,6 +75,7 @@ const meta: Meta<typeof List> = {
       'Three rows': ARTICLE_ROWS,
       'With leading dots': NODE_ROWS,
       'Some without links': MIXED_ROWS,
+      'With summaries': SUMMARY_ROWS,
       'Long title and label': LONG_ROWS,
       Empty: [],
     }, 'The rows: a label, a title, a date and a link'),
@@ -94,6 +101,9 @@ export const WithColumnHeads: Story = {
 /** With leading dots: `leading` puts a coloured dot before the label. */
 export const LeadingDots: Story = { name: 'With leading dots', args: { title: 'Knowledge Nodes', items: example('With leading dots') } }
 
+/** With summaries: one or two lines under the title, for rows found by their text, such as search results. */
+export const WithSummaries: Story = { args: { title: 'Glossary', items: example('With summaries') } }
+
 /** Without links: a row with no `href` keeps the layout, takes no hover tint and is skipped by Tab. */
 export const WithoutLinks: Story = { args: { title: 'Mixed', items: example('Some without links') } }
 
@@ -116,7 +126,7 @@ export const NarrowColumn: Story = {
 }
 
 // #353: the file's one Chromatic snapshot, built from the stories above.
-export const Snapshot = snapshotStory(meta, { Default, WithHead, WithColumnHeads, LeadingDots, WithoutLinks, LongContent, Empty, NarrowColumn })
+export const Snapshot = snapshotStory(meta, { Default, WithHead, WithColumnHeads, LeadingDots, WithSummaries, WithoutLinks, LongContent, Empty, NarrowColumn })
 
 export const Contract: Story = {
   name: 'Contract',

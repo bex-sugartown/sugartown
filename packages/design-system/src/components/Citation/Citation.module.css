@@ -27,13 +27,18 @@
   transition: opacity 0.15s ease;
 }
 
+/* Two classes, so a link colour set by the container, such as Callout's, does not win (#39: 3.62:1 in light). */
+.marker .markerLink {
+  color: var(--st-citation-marker-color);
+}
+
 @media (hover: hover) {
   .markerLink:hover {
     opacity: 0.85;
   }
 }
 
-.markerLink:active {
+.marker .markerLink:active {
   opacity: 1;
   background-color: var(--st-color-text-default);
   color: var(--st-color-bg-canvas);
@@ -78,6 +83,11 @@
   color: var(--st-color-link-default);
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+
+/* Two classes, for the reason .marker .markerLink has them: Callout's link colour would win (#39: 3.62:1 in light). */
+.zone .note a:not(:active) {
+  color: var(--st-color-link-default);
 }
 
 @media (hover: hover) {

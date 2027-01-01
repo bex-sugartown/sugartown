@@ -3,8 +3,8 @@ import { resolveNavLink } from '../lib/resolveNavUrl'
 import { getActiveNavIndex } from '../lib/navSection'
 import { Link as RouterLink, useLocation } from 'react-router-dom'
 import { urlFor } from '../lib/sanity'
-import { Button, Container } from '../design-system'
-import { Menu } from 'lucide-react'
+import { Button, Container, IconButton } from '../design-system'
+import { Menu, Search } from 'lucide-react'
 import NavigationItem from './atoms/NavigationItem'
 import Drawer from './Drawer'
 import DrawerNav from './DrawerNav'
@@ -12,6 +12,7 @@ import Preheader from './Preheader'
 import ThemeToggle from './ThemeToggle'
 import styles from './Header.module.css'
 import { mapCtaStyle } from '../lib/ctaVariant'
+import { SEARCH_PATH } from '../lib/routes'
 
 
 export default function Header({ siteSettings }) {
@@ -94,6 +95,15 @@ export default function Header({ siteSettings }) {
 
           <div className={styles.cta}>
             {ctaElement}
+            <IconButton
+              shape="circle"
+              href={SEARCH_PATH}
+              selected={pathname === SEARCH_PATH}
+              aria-label="Search"
+              title="Search"
+            >
+              <Search size={18} aria-hidden="true" />
+            </IconButton>
             <ThemeToggle />
 
             {/* Hamburger — mobile only */}

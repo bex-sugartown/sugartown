@@ -8,7 +8,7 @@
  */
 import { useEffect, useRef, useState, useMemo, useCallback } from 'react'
 import { useSearchParams, Link } from 'react-router-dom'
-import { X } from 'lucide-react'
+import { ListFilter, X } from 'lucide-react'
 import { PortableText } from '@portabletext/react'
 import { allSiteItemsQuery, archivePageBySlugQuery } from '../lib/queries'
 import { useSanityDoc, useSanityList } from '../lib/useSanityDoc'
@@ -19,13 +19,15 @@ import { LIBRARY_CRUMB, LIBRARY_PATH, getArchivePath } from '../lib/routes'
 import SeoHead from '../components/SeoHead'
 import { useBodyScrollLock } from '../lib/useBodyScrollLock'
 import { trapTab } from '../lib/trapTab'
+import { usePhoneWidth } from '../lib/usePhoneWidth'
+import Drawer from '../components/Drawer'
 import KnowledgeGraph from '../components/KnowledgeGraph/KnowledgeGraph'
 import ContentCard from '../components/ContentCard'
 import { fromContentItem } from '../lib/cardModel'
 import FilterStrip from '../components/FilterStrip'
 import portableTextComponents from '../lib/portableTextComponents'
 import statsJson from '../generated/stats.json'
-import { Accordion, Breadcrumb, Button, Field, IconButton, Input, PageHeader } from '../design-system'
+import { Accordion, Breadcrumb, Button, Chip, Field, IconButton, Input, PageHeader } from '../design-system'
 import ViewToggle from '../components/ViewToggle'
 import styles from './SiteGraphPage.module.css'
 import pageStyles from './pages.module.css'
@@ -142,6 +144,60 @@ function FindInGraph({ nodes, selectedId, onSelect, inputId }) {
   )
 }
 
+/** What is chosen, then the list to choose from: beside the graph, under it, or in a Drawer. */
+function GraphPanel({ nodes, selectedNode, selectedItem, railCard, loading, hubConnectedCount, onSelect, selectedRef, inputId }) {
+  return (
+    <>
+      <div className={styles.railSelected} ref={selectedRef} role="region" aria-label="Selected" aria-live="polite" tabIndex={-1}>
+      <div className={styles.railHeader}>
+        <span className={styles.railHeaderLabel}>Selected</span>
+      </div>
+
+      <div className={styles.railBody}>
+        {!selectedNode && (
+          <div className={styles.railEmpty}>
+            <p className={styles.railHint}>Click a dot, or choose a name below</p>
+          </div>
+        )}
+
+        {selectedNode && selectedNode.type === 'item' && (
+          <div className={styles.railCard}>
+            {loading && <p className={styles.railHint}>Loading…</p>}
+            {!loading && !selectedItem && (
+              <p className={styles.railHint}>Item not found in content.</p>
+            )}
+            {!loading && selectedItem && (
+              <ContentCard
+                card={railCard}
+                density="compact"
+              />
+            )}
+          </div>
+        )}
+
+        {selectedNode && selectedNode.type !== 'item' && (
+          <div className={styles.railHub}>
+            <p className={styles.railHubType}>
+              {HUB_TYPE_LABELS[selectedNode.type] ?? selectedNode.type}
+            </p>
+            <p className={styles.railHubLabel}>{selectedNode.label}</p>
+            {hubConnectedCount > 0 && (
+              <p className={styles.railHubCount}>
+                {hubConnectedCount} connected {hubConnectedCount === 1 ? 'item' : 'items'}
+              </p>
+            )}
+            <Link to={selectedNode.href} className={styles.railHubLink}>
+              View {HUB_TYPE_LABELS[selectedNode.type]?.toLowerCase() ?? selectedNode.type} →
+            </Link>
+          </div>
+        )}
+      </div>
+      </div>
+      <FindInGraph nodes={nodes} selectedId={selectedNode?.id} onSelect={onSelect} inputId={inputId} />
+    </>
+  )
+}
+
 function filterGraph(siteGraph, typeFilter) {
   if (!siteGraph?.nodes) return null
 
@@ -219,6 +275,11 @@ export default function SiteGraphPage() {
   }, [graphData, typeFilter])
 
   const [isFullscreen, setIsFullscreen] = useState(false)
+  // Enlarged on a phone, the panel is a Drawer so the graph has the whole width (#673)
+  const isPhone = usePhoneWidth()
+  const [panelOpen, setPanelOpen] = useState(false)
+  const isPanelDrawerOpen = isPhone && panelOpen
+  const closePanel = useCallback(() => setPanelOpen(false), [])
 
   const openerRef = useRef(/** @type {HTMLElement | null} */ (null))
   const closeRef = useRef(/** @type {HTMLButtonElement | null} */ (null))
@@ -228,7 +289,10 @@ export default function SiteGraphPage() {
     openerRef.current = button
     setIsFullscreen(true)
   }, [])
-  const handleClose    = useCallback(() => setIsFullscreen(false), [])
+  const handleClose    = useCallback(() => {
+    setPanelOpen(false)
+    setIsFullscreen(false)
+  }, [])
 
   // Fullscreen is a modal: the page behind does not scroll, focus starts inside and returns on close (#611)
   useBodyScrollLock(isFullscreen)
@@ -264,6 +328,24 @@ export default function SiteGraphPage() {
     }
   }, [])
 
+  const handleFullscreenNodeClick = useCallback(node => {
+    // The chosen dot, tapped again, arrives as null. On a phone its details are behind a closed
+    // Drawer, so the tap shows them again instead of clearing the choice (#673)
+    if (node || !isPhone) handleNodeClick(node)
+    if (isPhone) setPanelOpen(true)
+  }, [handleNodeClick, isPhone])
+
+  // Escape closes the Drawer first. Stopped here, it does not reach the listener that closes fullscreen
+  const handleFullscreenKeyDown = event => {
+    if (event.key === 'Escape' && isPanelDrawerOpen) {
+      event.stopPropagation()
+      closePanel()
+      return
+    }
+    // An open Drawer keeps Tab inside itself
+    if (!isPanelDrawerOpen) trapTab(event)
+  }
+
   const selectedItem = useMemo(() => {
     if (!selectedNode || selectedNode.type !== 'item') return null
     return allItemsById.get(selectedNode._id) ?? null
@@ -272,6 +354,13 @@ export default function SiteGraphPage() {
     { ...selectedItem, excerpt: selectedItem.excerpt?.slice(0, 120) },
     { showHeroImage: false, suppressStatus: true },
   )
+
+  const panelProps = {
+    nodes: graphData?.nodes ?? [],
+    selectedNode, selectedItem, railCard, loading, hubConnectedCount,
+    onSelect: handleNodeClick,
+  }
+  const fullscreenPanel = <GraphPanel {...panelProps} selectedRef={fsRailRef} inputId="graph-find-fullscreen" />
 
   // getArchivePath has no archive for 'all', which is the whole library
   const { gridHref, listHref } = archiveViewHrefs(getArchivePath(typeFilter) ?? LIBRARY_PATH, selectedNode)
@@ -327,63 +416,13 @@ export default function SiteGraphPage() {
         </div>
 
         <div className={styles.rail}>
-          <div className={styles.railSelected} ref={railRef} role="region" aria-label="Selected" aria-live="polite" tabIndex={-1}>
-          <div className={styles.railHeader}>
-            <span className={styles.railHeaderLabel}>Selected</span>
-          </div>
-
-          <div className={styles.railBody}>
-            {!selectedNode && (
-              <div className={styles.railEmpty}>
-                <p className={styles.railHint}>Click a dot, or choose a name below</p>
-              </div>
-            )}
-
-            {selectedNode && selectedNode.type === 'item' && (
-              <div className={styles.railCard}>
-                {loading && <p className={styles.railHint}>Loading…</p>}
-                {!loading && !selectedItem && (
-                  <p className={styles.railHint}>Item not found in content.</p>
-                )}
-                {!loading && selectedItem && (
-                  <ContentCard
-                    card={railCard}
-                    density="compact"
-                  />
-                )}
-              </div>
-            )}
-
-            {selectedNode && selectedNode.type !== 'item' && (
-              <div className={styles.railHub}>
-                <p className={styles.railHubType}>
-                  {HUB_TYPE_LABELS[selectedNode.type] ?? selectedNode.type}
-                </p>
-                <p className={styles.railHubLabel}>{selectedNode.label}</p>
-                {hubConnectedCount > 0 && (
-                  <p className={styles.railHubCount}>
-                    {hubConnectedCount} connected {hubConnectedCount === 1 ? 'item' : 'items'}
-                  </p>
-                )}
-                <Link to={selectedNode.href} className={styles.railHubLink}>
-                  View {HUB_TYPE_LABELS[selectedNode.type]?.toLowerCase() ?? selectedNode.type} →
-                </Link>
-              </div>
-            )}
-          </div>
-          </div>
-          <FindInGraph
-            nodes={graphData?.nodes ?? []}
-            selectedId={selectedNode?.id}
-            onSelect={handleNodeClick}
-            inputId="graph-find"
-          />
+          <GraphPanel {...panelProps} selectedRef={railRef} inputId="graph-find" />
         </div>
       </div>
       </div>{/* /graphSection */}
 
       {isFullscreen && (
-        <div className={styles.fullscreenOverlay} role="dialog" aria-label="Knowledge graph fullscreen" aria-modal="true" tabIndex={-1} onKeyDown={trapTab}>
+        <div className={styles.fullscreenOverlay} role="dialog" aria-label="Knowledge graph fullscreen" aria-modal="true" tabIndex={-1} onKeyDown={handleFullscreenKeyDown}>
           <div className={styles.fsHeader}>
             <FilterStrip
               filters={FILTER_TYPES}
@@ -396,6 +435,19 @@ export default function SiteGraphPage() {
               <X size={16} aria-hidden="true" />
             </IconButton>
           </div>
+          {isPhone && (
+            <div className={styles.fsHeader}>
+              <Chip
+                variant="tag"
+                icon={<ListFilter />}
+                isActive={panelOpen}
+                onClick={() => setPanelOpen(true)}
+                aria-expanded={panelOpen}
+              >
+                Find in graph
+              </Chip>
+            </div>
+          )}
           <div className={styles.fsBody}>
             <div className={styles.fsGraph}>
               <KnowledgeGraph
@@ -404,55 +456,14 @@ export default function SiteGraphPage() {
                 showLegend
                 fillHeight
                 selectedId={selectedNode?.id ?? null}
-                onNodeClick={handleNodeClick}
+                onNodeClick={handleFullscreenNodeClick}
               />
             </div>
-            <div className={styles.fsRail}>
-              <div className={styles.railSelected} ref={fsRailRef} role="region" aria-label="Selected" aria-live="polite" tabIndex={-1}>
-              <div className={styles.railHeader}>
-                <span className={styles.railHeaderLabel}>Selected</span>
-              </div>
-              <div className={styles.railBody}>
-                {!selectedNode && (
-                  <div className={styles.railEmpty}>
-                    <p className={styles.railHint}>Click a dot, or choose a name below</p>
-                  </div>
-                )}
-                {selectedNode && selectedNode.type === 'item' && (
-                  <div className={styles.railCard}>
-                    {loading && <p className={styles.railHint}>Loading…</p>}
-                    {!loading && selectedItem && (
-                      <ContentCard
-                        card={railCard}
-                        density="compact"
-                      />
-                    )}
-                  </div>
-                )}
-                {selectedNode && selectedNode.type !== 'item' && (
-                  <div className={styles.railHub}>
-                    <p className={styles.railHubType}>{HUB_TYPE_LABELS[selectedNode.type] ?? selectedNode.type}</p>
-                    <p className={styles.railHubLabel}>{selectedNode.label}</p>
-                    {hubConnectedCount > 0 && (
-                      <p className={styles.railHubCount}>
-                        {hubConnectedCount} connected {hubConnectedCount === 1 ? 'item' : 'items'}
-                      </p>
-                    )}
-                    <Link to={selectedNode.href} className={styles.railHubLink}>
-                      View {HUB_TYPE_LABELS[selectedNode.type]?.toLowerCase() ?? selectedNode.type} →
-                    </Link>
-                  </div>
-                )}
-              </div>
-              </div>
-              <FindInGraph
-                nodes={graphData?.nodes ?? []}
-                selectedId={selectedNode?.id}
-                onSelect={handleNodeClick}
-                inputId="graph-find-fullscreen"
-              />
-            </div>
+            {!isPhone && <div className={styles.fsRail}>{fullscreenPanel}</div>}
           </div>
+          {isPhone && (
+            <Drawer label="Graph details" open={panelOpen} onClose={closePanel}>{fullscreenPanel}</Drawer>
+          )}
         </div>
       )}
     </main>

@@ -26,11 +26,23 @@
 
 /* ── Table cell variants ─────────────────────────────────────── */
 
+/* Field names never break mid-word; the column sizes to the longest (#651). */
+.fieldCell code {
+  white-space: nowrap;
+}
+
 .typeCell {
   font-family: var(--st-font-family-mono);
   font-size: var(--st-font-size-xs);
   white-space: nowrap;
   color: var(--st-color-text-secondary);
+}
+
+/* The type name stays on one line; a long reference list may wrap (#651). */
+.refList {
+  display: block;
+  min-width: 16ch;
+  white-space: normal;
 }
 
 .reqCell {

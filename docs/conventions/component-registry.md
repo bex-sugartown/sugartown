@@ -95,7 +95,7 @@ from `@sugartown/design-system`, directly or through the re-exports in
 | Surface | ✅ `packages/ds/Surface/` | ✅ Foundations/Layout/Surface | ✅ | — | Elevation container (0–3) mapping to shadow tokens. Composes Box. SUG-149. |
 | Page | ✅ `packages/ds/Page/` | ✅ Foundations/Layout/Page | ✅ (token-inherited) | — | Top-level scaffold: header/main/footer slots. Composes Container for content region — does NOT carry maxWidth prop. SUG-149. |
 | AppShell | ✅ `packages/ds/AppShell/` | ✅ Foundations/Layout/AppShell | ✅ (token-inherited) | — | Full UI shell: header/sidebar/main/footer slots. Sidebar collapses to full-width below 768px. SUG-149. |
-| List / ListItem | ✅ `packages/ds/List/` | ✅ Components/List | ✅ (token-inherited) | — | Ruled rows of label, title and date (`register`, the only variant). Optional head with count, and column names. Contract: `List.contract.md`. SUG-167. |
+| List / ListItem | ✅ `packages/ds/List/` | ✅ Components/List | ✅ (token-inherited) | — | Ruled rows of label, title and date (`register`, the only variant). Optional head with count, column names, and a summary per row. Contract: `List.contract.md`. SUG-167. |
 | IndexGroup | ✅ `packages/ds/IndexGroup/` | no story, see Components/IndexCell (Group) | ✅ (token-inherited) | — | Wraps IndexCells in one labelled `role="group"` strip. Used by AlphaFilter. SUG-125. |
 | IndexCell | ✅ `packages/ds/IndexCell/` | ✅ Components/IndexCell | ✅ | — | One square cell in an index strip: active, selected or inactive. Grouped by IndexGroup. SUG-125. |
 | DescriptionList | ✅ `packages/ds/DescriptionList/` | ✅ Components/DescriptionList | ✅ verified (ruled, SUG-162) | — | `<dl>` key/value grid. 1-col (stacked, border dividers) and 2-col (CSS grid) layouts. SUG-148. `ruled` prop (SUG-162, renamed from `ledger` in #477): 2-col hairline treatment, full-width last row, <768px collapse. `layout`: `stacked` (default), `cells` (label header over each value) and `rows` (label column beside the value), used by Ledger (#477). |
@@ -264,6 +264,7 @@ Storybook category: `Pages/`. Zero-config — created implicitly by `title: 'Pag
 | RootPage | `web/pages/RootPage.jsx` | ⚠️ no story | — | Any CMS page at the top level, such as /about, and the /platform overview. |
 | SiteGraphPage | `web/pages/SiteGraphPage.jsx` | ⚠️ no story | — | /knowledge-graph: KnowledgeGraph with its filters. SUG-81. |
 | Platform pages | `web/pages/platform/` | ⚠️ no story | — | The pages under /platform, this registry included. |
+| SearchPage | `web/pages/SearchPage.jsx` | ✅ Pages/Search | Results, NoQuery, NoResults, Loading, Failed | /search: results as the reader types, grouped by type in Lists. #39. |
 | SitemapPage | `web/pages/SitemapPage.jsx` | ⚠️ no story | — | /sitemap. |
 | NotFoundPage | `web/pages/NotFoundPage.jsx` | ⚠️ no story | — | The 404 page. |
 

@@ -2,7 +2,7 @@
 
 Contract format: `docs/briefs/design-system/ds-backbone-prd.md` §4. Props and Call sites are generated: run `pnpm validate:contracts -- --write Drawer`, never edit them by hand.
 
-Last verified: 2026-12-25
+Last verified: 2027-01-01
 
 ## Meaning
 
@@ -57,7 +57,7 @@ A closing drawer is hidden when its slide ends, after 300ms (#507). Tab skips li
 ## Call sites
 
 <!-- generated:calls -->
-6 render sites in 5 files, counted by `pnpm ds:usage Drawer`.
+6 render sites in 6 files, counted by `pnpm ds:usage Drawer`.
 <!-- /generated:calls -->
 
 ## Sources

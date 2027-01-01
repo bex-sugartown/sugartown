@@ -2,7 +2,7 @@
 
 Contract format: `docs/briefs/design-system/ds-backbone-prd.md` §4. Props and Call sites are generated: run `pnpm validate:contracts -- --write List`, never edit them by hand.
 
-Last verified: 2026-12-28
+Last verified: 2026-12-31
 
 ## Meaning
 
@@ -12,11 +12,12 @@ List is the column of ruled rows that lets a reader scan a collection by title a
 
 - A collection shown as rows, each with a label, a title and a date: pass `items`.
 - A group of rows under its own heading: set `title`. The count at the right is the number of rows unless `count` is set.
+- Search results, where the match may be in the text and not the title: give each row a `summary`.
 - Rows whose date can mean two things, such as published or updated: name the columns with `columnHeads`.
 
 ## Not for
 
-- A collection shown as tiles with images or summaries: use Card in a Grid.
+- A collection shown as tiles, with images: use Card in a Grid.
 - Records with more than three fields, or values to compare: use Table.
 - Facts about one thing, each with a label: use DescriptionList.
 - Links that move around a site or a page: use SidebarNav or Breadcrumb.
@@ -32,6 +33,7 @@ List has one variant. Each row is set by its item:
 | Item field | Result |
 |---|---|
 | `leading` | A slot before the label, for a mark such as a coloured dot. List does not choose its colour |
+| `summary` | One or two lines of plain text under the title. The caller cuts it to length |
 | `tagTitle` | The full label, shown as a tooltip when the label is cut. Defaults to `tag` |
 | `key` | A stable key for the row. Defaults to its position |
 
@@ -76,6 +78,7 @@ List has one variant. Each row is set by its item:
 | `tagTitle` | `string` | no |  | Full label for the title="" tooltip when the tag truncates. |
 | `leading` | `ReactNode` | no |  | Optional node rendered before the tag text — e.g. a status dot. |
 | `title` | `string` | yes |  | Row title (narrative serif). |
+| `summary` | `string` | no |  | One or two lines under the title, for rows found by their text, such as search results (#39). |
 | `date` | `string` | no |  | Pre-formatted date string, e.g. "28 Apr 2026". |
 | `href` | `string` | no |  | Destination. |
 <!-- /generated:props -->
@@ -91,4 +94,5 @@ List: 11 render sites in 10 files; ListItem: 1 render sites in 1 files, counted 
 - The register layout: SUG-167.
 - Rows without a link: SUG-231.
 - Column names: ST-275.
+- Summaries: #39, drawn in the #195 vspec.
 - `apps/web/src/components/ContentList.jsx` maps content items to rows. Pages with other data, such as the governance roadmap (#157), pass `items` themselves.

@@ -87,3 +87,10 @@
     width: 140px;
   }
 }
+
+/* Search, theme and menu buttons are 120px. At 320px the content box is 256px, so a 140px logo touches them (#672) */
+@media (max-width: 359px) {
+  .logoImage {
+    width: 110px;
+  }
+}

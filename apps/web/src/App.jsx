@@ -38,6 +38,7 @@ const DesignSystemRegistryPage = lazy(() => import('./pages/platform/DesignSyste
 const ContentModelsPage = lazy(() => import('./pages/platform/ContentModelsPage'))
 const SectionShowcasePage = lazy(() => import('./pages/platform/SectionShowcasePage'))
 const SitemapPage = lazy(() => import('./pages/SitemapPage'))
+const SearchPage = lazy(() => import('./pages/SearchPage'))
 const TablesDevPage = lazy(() => import('./pages/dev/TablesDevPage'))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 const GlossaryArchivePage = lazy(() => import('./pages/GlossaryArchivePage'))
@@ -193,6 +194,7 @@ function App() {
 
         {/* ── Code-driven pages ────────────────────────────────────── */}
         <Route path="/sitemap" element={<SitemapPage />} />
+        <Route path="/search" element={<SearchPage />} />
         <Route path="/dev/tables" element={<TablesDevPage />} />
 
         {/* ── Root pages (page type) — must come last among /:slug ─── */}

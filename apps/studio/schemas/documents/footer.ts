@@ -77,7 +77,9 @@ export default defineType({
       title: 'Copyright Text',
       type: 'string',
       description: 'E.g., © 2025 Sugartown. All rights reserved.',
-      initialValue: `© ${new Date().getFullYear()} Sugartown. All rights reserved.`,
+      // Fixed text: a computed year changed the schema every 1 January, so it no longer matched the
+      // deployed one (#674). This type is deprecated and gets no new documents.
+      initialValue: '© 2026 Sugartown. All rights reserved.',
     },
     {
       name: 'legalLinks',

@@ -1,0 +1,71 @@
+/* SearchPage — /search (#39). Layout only: the box, rows and buttons are design-system components.
+   Vspec: docs/shipped/ST-195-answer-surface-phase-0-vspec.vspec.html */
+
+.title {
+  composes: headingPage from '@sugartown/design-system/styles/type.module.css';
+  margin: 0 0 var(--st-space-5);
+  color: var(--st-color-brand-primary);
+}
+
+.searchForm {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--st-space-3);
+}
+
+.searchForm > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+/* As tall as the box beside it */
+.searchForm > button {
+  min-height: 2.25rem;
+}
+
+.answerLoading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--st-space-2);
+  margin: var(--st-space-2) 0;
+}
+
+/* The last line under an answer's sources, set like the notes above it (Citation .note) */
+.answerNote {
+  font-family: var(--st-citation-font);
+  font-size: var(--st-citation-size);
+  line-height: var(--st-line-height-normal);
+  color: var(--st-citation-color);
+}
+
+.resultStatus {
+  margin: var(--st-space-4) 0 var(--st-space-6);
+  font-family: var(--st-font-family-mono);
+  font-size: var(--st-font-size-xs);
+  color: var(--st-color-text-muted);
+}
+
+/* The body-copy link look, as in .detailContent a (pages.module.css) */
+.resultStatus a {
+  color: var(--st-color-link-default);
+  text-decoration: underline;
+  text-decoration-color: var(--st-color-brand-primary);
+  text-decoration-thickness: 1px;
+  text-underline-offset: var(--st-link-underline-offset);
+}
+
+@media (hover: hover) {
+  .resultStatus a:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+.resultGroups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--st-space-7);
+}
+
+.resultGroups > * > button {
+  margin-top: var(--st-space-3);
+}

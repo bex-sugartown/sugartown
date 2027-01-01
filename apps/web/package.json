@@ -30,9 +30,11 @@
     "validate:css-names": "node scripts/validate-css-names.js",
     "migrate:seo-fields": "node scripts/migrate-seo-fields.js",
     "migrate:array-keys": "node scripts/migrate-add-array-keys.js",
-    "collect:stats": "node scripts/collect-stats.js"
+    "collect:stats": "node scripts/collect-stats.js",
+    "eval:answers": "node scripts/eval-answers.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "@icons-pack/react-simple-icons": "^13.16.0",
     "@mermaid-js/layout-elk": "^0.2.3",
     "@netlify/blobs": "^10",
@@ -42,6 +44,7 @@
     "@sugartown/design-system": "workspace:*",
     "lucide-react": "^0.577.0",
     "mermaid": "^11.17.2",
+    "minisearch": "^7",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-force-graph-2d": "^1.29.4",

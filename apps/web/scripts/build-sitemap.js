@@ -23,9 +23,9 @@ import { createClient } from '@sanity/client'
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs'
 import { resolve, dirname } from 'path'
 import { fileURLToPath } from 'url'
-import { MIN_INDEXABLE_ITEMS } from '../src/lib/indexability.js'
+import { INDEXABILITY_FIELDS, MIN_INDEXABLE_ITEMS, isIndexable } from '../src/lib/indexability.js'
 import { getCanonicalPath, SERIES_ROUTES } from '../src/lib/routes.js'
-import { SITEMAP_TYPES, TAXONOMY_REFS, SERIES_PARTS } from '../src/lib/contentTypes.js'
+import { SITEMAP_TYPES } from '../src/lib/contentTypes.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
@@ -108,11 +108,7 @@ const sitemapQuery = `
     _type,
     "slug": slug.current,
     _updatedAt,
-    "noIndex": coalesce(seo.noIndex, false),
-    "itemCount": count(*[_type in ["article", "node", "caseStudy"] && defined(slug.current) && !(_id in path("drafts.**")) && ^._id in ${TAXONOMY_REFS}]),
-    "termCount": count(*[_type == "glossaryTerm" && !(_id in path("drafts.**")) && ^._id in ${TAXONOMY_REFS}]),
-    "partCount": count(${SERIES_PARTS}[!(_id in path("drafts.**"))]),
-    "canonicalUrl": seo.canonicalUrl
+    "canonicalUrl": seo.canonicalUrl,${INDEXABILITY_FIELDS}
   }
 `
 
@@ -205,16 +201,8 @@ async function main() {
 
   console.log(`   Found ${docs.length} published document(s) with slugs`)
 
-  // Filter out noIndex documents and build URL entries
-  // #257: a tag, tool or category the site itself serves with noindex (fewer than MIN_INDEXABLE_ITEMS
-  // items) stays out of the sitemap, the same rule as TaxonomyDetailPage and ToolDetailPage.
-  // #396: so does a series with no parts, as in SeriesPage.
-  const isThin = (d) =>
-    (d._type === 'tag' || d._type === 'tool') ? d.itemCount < MIN_INDEXABLE_ITEMS
-    : d._type === 'category' ? d.itemCount + d.termCount < MIN_INDEXABLE_ITEMS
-    : d._type === 'series' ? d.partCount === 0
-    : false
-  const indexable = docs.filter(d => !d.noIndex && !isThin(d))
+  // Pages the site serves with noindex stay out; site search uses the same rule (lib/indexability.js)
+  const indexable = docs.filter(isIndexable)
   const excluded = docs.length - indexable.length
   console.log(`   ${indexable.length} indexable, ${excluded} excluded (noIndex or under ${MIN_INDEXABLE_ITEMS} items)\n`)
 
@@ -240,13 +228,14 @@ async function main() {
   for (const doc of indexable) {
     // Respect canonical URL override
     let path
-    if (doc.canonicalUrl) {
-      // If it's a full URL, use as-is; if relative, prepend site URL
-      if (doc.canonicalUrl.startsWith('http')) {
+    // A full URL on this site is the page's own address (#39: two articles were left out)
+    const canonicalUrl = doc.canonicalUrl?.startsWith(`${SITE_URL}/`) ? doc.canonicalUrl.slice(SITE_URL.length) : doc.canonicalUrl
+    if (canonicalUrl) {
+      if (canonicalUrl.startsWith('http')) {
         // External canonical — skip from our sitemap (it belongs to another site)
         continue
       }
-      path = doc.canonicalUrl
+      path = canonicalUrl
     } else {
       path = doc._type === 'page' && doc.slug === 'home' ? '/' : getCanonicalPath({ docType: doc._type, slug: doc.slug })
     }
