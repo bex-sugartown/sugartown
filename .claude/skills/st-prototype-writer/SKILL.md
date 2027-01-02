@@ -5,13 +5,10 @@ description: >
   risky claim from an AI PRD before the FSD is written. Use when Bex says "prototype",
   "spike", "proof of concept", "test this idea first", or when an AI PRD research plan has a
   claim that only code or a mockup can settle. Produces a prototype brief and, at the end, a
-  findings record. Status: placeholder, untested. Always produces a file, never inline prose.
+  findings record. Always produces a file, never inline prose.
 ---
 
 # Sugartown Prototype Writer
-
-**Status: placeholder.** Written before the first real prototype. Revise it after the first
-one, and record in the findings what the skill got wrong.
 
 A prototype answers one question. It is not a first draft of the build.
 
@@ -24,7 +21,8 @@ or a mockup to settle. Its findings update the AI PRD before the FSD is written.
 ## Visual prototypes use the vspec gate
 
 **A prototype of a rendered surface is a vspec.** Follow CLAUDE.md §Phase 0 visual spec gate:
-`docs/drafts/ST-{n}-{slug}.vspec.html`, its annotation rules, and its interactive-prototype
+`docs/drafts/ST-{n}/ST-{n}-{slug}.vspec.html` (`docs/conventions/vspec-rules.md` §Where a vspec
+lives), its annotation rules, and its interactive-prototype
 triggers. This skill covers the rest: data flows, agent workflows, integrations and queries.
 
 ## Guardrails
@@ -35,7 +33,9 @@ triggers. This skill covers the rest: data flows, agent workflows, integrations 
 | Throwaway | Lives in `docs/drafts/{slug}-prototype/` (local only, gitignored). Never in `apps/`, `packages/` or `apps/studio/schemas/` |
 | Labelled | Every file carries a header: `PROTOTYPE, NOT FOR PRODUCTION` |
 | Time-boxed | The brief states a limit in hours or sessions, and the prototype stops there |
-| Read-only | No Sanity writes, no publish, no production data changes |
+| `production` is read-only | Nothing is written to or published in the `production` dataset |
+| Temporary dataset | Only when the question cannot be settled by reading. Ask Bex first, naming the dataset, what goes in it and the cost. Deleting it is a step in the brief, and the findings record the date it was deleted |
+| Private results | Results that hold unpublished or confidential text go in the private repo Bex names, never in this one, which is public. The findings here give the counts and say which repo holds the rest |
 | Exit decision | Ends as graduate, revise or discard, and the findings record says which |
 | Feeds back | Findings update the AI PRD requirement IDs and research plan, and are committed there |
 
@@ -64,8 +64,13 @@ summarise in one paragraph, then ask with `AskUserQuestion`: "Write it" or "Need
    and what the results describe.
 3. **Pass and fail.** The observable result for each, with the command or observation.
 4. **Method.** What is built, and what is deliberately left out.
-5. **Time limit.** In hours or sessions.
-6. **Risks.** Data touched, and why it is read-only.
+5. **Support check.** Only when the prototype produces text with citations. A separate reader, a
+   person or a subagent that did not write the answers, compares every sentence with its cited
+   passage. A script can only confirm that the citation exists. (#194: the script passed 78 of 78
+   sentences, the reader 73.)
+6. **Time limit.** In hours or sessions.
+7. **Risks.** Data touched, why `production` stays read-only, any temporary dataset and its deletion
+   step, and where private results go.
 
 ### Findings record
 
@@ -76,7 +81,9 @@ Written at the end, in the same folder, then summarised into the AI PRD.
 | Result | Pass, fail or inconclusive, with the evidence |
 | Exit decision | Graduate, revise or discard |
 | Requirement changes | IDs added, changed or cut |
-| What the skill got wrong | Gaps in this skill, to fix after the first run |
+| Support check | Sentences checked, sentences supported, and who read them. N/A if nothing was cited |
+| Temporary dataset | Its name and the date it was deleted. N/A if none |
+| What the skill got wrong | Gaps in this skill, filed as an issue |
 
 ## Checklist before starting
 
@@ -84,4 +91,7 @@ Written at the end, in the same folder, then summarised into the AI PRD.
 - [ ] Every file will carry the prototype header
 - [ ] No path is inside `apps/`, `packages/` or `apps/studio/schemas/`
 - [ ] The time limit is written down
-- [ ] Nothing in the method writes to Sanity or publishes
+- [ ] Nothing in the method writes to or publishes in `production`
+- [ ] A temporary dataset, if any, is approved and has a deletion step
+- [ ] Private results, if any, have a named private repo
+- [ ] Cited text, if any, has a separate reader
