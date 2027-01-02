@@ -764,8 +764,8 @@
 .embedFrame {
   position: relative;
   aspect-ratio: 16 / 9;
-  background: var(--st-color-bg-surface-strong);
-  border: 1px solid var(--st-color-border-default);
+  background: var(--st-card-bg);
+  border: 1px solid var(--st-color-border-wrap);
   overflow: hidden;
 }
 
