@@ -96,6 +96,8 @@ test('everything else is not covered', async () => {
   await notCovered(draft([GOOD], { wants_full_list: true }))
   await notCovered(draft([{ ...GOOD, quote: '' }]), draft([{ ...GOOD, quote: '' }]))
   await notCovered(draft([GOOD]), support(), draft([GOOD]), support()) // the reader does not support it, twice
+  const insider = { ...GOOD, text: 'The passage says the launch took 12 weeks.' }
+  await notCovered(draft([insider]), draft([insider])) // a reader sees no passages
   await notCovered({ stop_reason: 'refusal' })
   await notCovered(draft([GOOD]), { stop_reason: 'refusal' }, { stop_reason: 'refusal' })
   assert.deepEqual(await respond('qqqq zzzz', index, fakeClient()), { covered: false })
@@ -108,6 +110,22 @@ test('an answer that fails every check is written once more, and a plain "no" is
   const no = fakeClient(draft([], { answered: false }))
   await respond(QUESTION, index, no)
   assert.equal(no.requests.length, 1)
+})
+
+test('a second try that fails or hangs leaves "not covered"', async (t) => {
+  const broken = fakeClient(draft([GOOD]), support(), { stop_reason: 'max_tokens' })
+  assert.deepEqual(await respond(QUESTION, index, broken), { covered: false })
+  assert.equal(broken.requests.length, 3)
+
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  const hung = fakeClient(draft([GOOD]), support())
+  const parse = hung.messages.parse
+  hung.messages.parse = (body) => {
+    if (hung.requests.length < 2) return parse(body)
+    queueMicrotask(() => t.mock.timers.tick(30_000))
+    return new Promise(() => {})
+  }
+  assert.deepEqual(await respond(QUESTION, index, hung), { covered: false })
 })
 
 test('a slow first try is not repeated', async (t) => {

@@ -14,12 +14,12 @@ const NOT_COVERED = { covered: false }
 
 const flat = (text) => text.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim().toLowerCase()
 
-/** The sentences whose passage exists and contains the quoted words. */
+/** The sentences whose passage exists and contains the quoted words, and that read on their own. */
 export function quotedClaims(sentences, passages) {
   return sentences.flatMap(({ text, passage: number, quote }) => {
     const passage = passages[number - 1]
     const words = flat(quote ?? '')
-    if (!text?.trim() || !passage || !words) return []
+    if (!text?.trim() || !passage || !words || /\bthe passages?\b/i.test(text)) return []
     return flat(`${passage.title}\n${passage.text}`).includes(words) ? [{ text: text.trim(), passage }] : []
   })
 }
@@ -33,8 +33,21 @@ async function supportedClaims(client, question, passages) {
   return claims.filter((_, i) => supported.has(i + 1))
 }
 
-/** A second try can take 48 seconds at worst, and Netlify stops the function at 60. */
+// Netlify stops the function at 60 seconds. Loading the pages can take 8, so a second try starts only
+// in the first 10 and gets 30.
 const RETRY_BEFORE = 10_000
+const RETRY_LIMIT = 30_000
+
+/** One more try. It never makes things worse: an error or a slow reply leaves "not covered". */
+async function secondTry(...args) {
+  let timer
+  const limit = new Promise((resolve) => { timer = setTimeout(resolve, RETRY_LIMIT, null) })
+  try {
+    return await Promise.race([supportedClaims(...args).catch(() => null), limit])
+  } finally {
+    clearTimeout(timer)
+  }
+}
 
 export async function respond(question, index, client) {
   const direct = definitionAnswer(question, index) ?? listAnswer(question, index)
@@ -46,7 +59,7 @@ export async function respond(question, index, client) {
   // An answer whose every sentence failed a check is written once more: the wording varies (#667).
   const started = Date.now()
   let kept = await supportedClaims(client, question, passages)
-  if (kept?.length === 0 && Date.now() - started < RETRY_BEFORE) kept = await supportedClaims(client, question, passages)
+  if (kept?.length === 0 && Date.now() - started < RETRY_BEFORE) kept = await secondTry(client, question, passages)
   if (!kept?.length) return NOT_COVERED
 
   const pages = [...new Set(kept.map(({ passage }) => passage.docId))]

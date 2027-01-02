@@ -10,7 +10,7 @@ import { jsonSchemaOutputFormat } from '@anthropic-ai/sdk/helpers/json-schema'
 export const MODEL = 'claude-haiku-5-5'
 
 /**
- * Two calls must fit in Netlify's 60 seconds, retries included. The base URL is set here because
+ * Two calls must fit in Netlify's 60 seconds, retries included; respond.js limits a second try. The base URL is set here because
  * Netlify's AI Gateway can put its own ANTHROPIC_BASE_URL in the environment, and bills for it.
  */
 export const createClient = (apiKey) =>
