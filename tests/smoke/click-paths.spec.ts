@@ -21,6 +21,7 @@ async function clickHub(page: Page, type: HubType): Promise<{ slug: string; labe
           page.evaluate(() => {
             let el: any = document.querySelector('canvas')
             while (el && !el.__graphData) el = el.parentElement
+            if (!el?.__graphFitted) return ''
             const nodes = el?.__graphData?.nodes ?? []
             // Screen coordinates, so the zoom-to-fit that runs after the layout stops is settled too.
             return nodes

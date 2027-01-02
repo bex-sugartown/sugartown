@@ -297,6 +297,8 @@ export default function KnowledgeGraph({
   // Fit dots and labels beside the legend; on a narrow frame, under it (#611)
   const handleEngineStop = useCallback(() => {
     setOpened(true)
+    // Test seam, like __forceGraph: the dots are nearly still before this, but not yet fitted to the frame
+    if (containerRef.current) containerRef.current.__graphFitted = true
     const legend = legendRef.current
     const beside = legend && legend.offsetWidth < dims.width * 0.35
     const insets = { top: 16, right: 56, bottom: 16, left: 16 }
