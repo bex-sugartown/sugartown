@@ -1,2 +1,2 @@
-export { Media, parseOverlay, getOverlayStyles, ensureSvgFilter } from './Media';
+export { Media, parseOverlay, getOverlayStyles, ensureSvgFilter, EXTREME_FILTER_MARKUP } from './Media';
 export type { MediaProps, OverlayConfig } from './Media';

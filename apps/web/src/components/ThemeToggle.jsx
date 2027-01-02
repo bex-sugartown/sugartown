@@ -23,7 +23,7 @@ function isDarkTheme(t) {
 
 export default function ThemeToggle() {
   const [theme, setTheme] = useState(
-    () => document.documentElement.getAttribute('data-theme') ?? LIGHT
+    () => (typeof document === 'undefined' ? LIGHT : document.documentElement.getAttribute('data-theme') ?? LIGHT)
   )
 
   // If the inline theme-init script didn't run (e.g. prerendered pages), sync

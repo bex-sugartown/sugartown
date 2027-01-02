@@ -17,7 +17,7 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 import boundariesFor from '@sugartown/eslint-config/boundaries-for.js'
 
 export default defineConfig([
-  globalIgnores(['dist']),
+  globalIgnores(['dist', 'dist-ssr']),
 
   // Browser + React source files. `.ts`/`.tsx` (stories, fixtures) share this
   // block so the boundary rules reach them too; the next block adds the parser.

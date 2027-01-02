@@ -13,8 +13,26 @@ for (const route of ROUTES) {
     expect(html).toMatch(/<title>[^<]{3,}<\/title>/)
     expect(html).toMatch(/<meta name="description" content="[^"]{20,}"/)
     expect(html).toMatch(/<link rel="canonical" href="https:\/\/[^"]+"/)
-    expect(html).toMatch(/<h1>[^<]+<\/h1>/)
+    expect(html).toMatch(/<h1[^>]*>[^<]+<\/h1>/)
     expect((html.match(/<meta name="description"/g) ?? []).length, 'one description tag').toBe(1)
     expect((html.match(/<link rel="canonical"/g) ?? []).length, 'one canonical tag').toBe(1)
+  })
+}
+
+// #679: the homepage paints before its scripts run, so the page itself must be in the HTML.
+test('/ serves the page inside #root', async ({ request }) => {
+  const html = await (await request.get('/')).text()
+  const root = html.slice(html.indexOf('<div id="root">'))
+  expect(root).toMatch(/^<div id="root">[\s\S]*<header[\s\S]*<h1[^>]*>[^<]+<\/h1>[\s\S]*<footer/)
+  expect(html, 'the hero picture is set for both screen sizes').toContain('--st-hero-bg-image:url(')
+})
+
+// #679: a Google Fonts stylesheet outside <noscript> must not hold up the first paint.
+for (const route of ['/', '/about']) {
+  test(`${route} loads its fonts without blocking`, async ({ request }) => {
+    const html = (await (await request.get(route)).text()).replace(/<noscript>[\s\S]*?<\/noscript>|<!--[\s\S]*?-->/g, '')
+    const fonts = (html.match(/<link[^>]+>/g) ?? []).filter((l) => l.includes('fonts.googleapis.com/css2'))
+    expect(fonts).toHaveLength(1)
+    expect(fonts[0]).toContain('media="print"')
   })
 }
