@@ -37,6 +37,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - #651: field names in the Content Models tables no longer break mid-word. (175 field cells, 0 wrapped, checked locally)
 - #649: section headers on platform pages wrap on phones instead of clipping the right-hand text. (no header overflows on any platform page at 320px or 375px)
 - #663: the prototype skill allows an approved temporary dataset, keeps private results out of this public repo, and asks for a separate reader of cited text. (rule file; walkthrough in the commit)
+- #60: A/B testing is on hold: the site has about 105 engaged visits a month, and a small improvement needs about 161,000 visitors to detect. (docs/reports/ab-testing-recommendation.md)
 
 ---
 

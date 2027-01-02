@@ -2,7 +2,7 @@
 **Epic:** SUG-185 — A/B testing — use case exploration and tooling evaluation for sugartown.io
 **Issue:** [#60](https://github.com/bex-sugartown/sugartown/issues/60) (ST-60; GitHub is the tracker, the Linear link below is historical)
 **Linear Issue:** [SUG-185](https://linear.app/sugartown/issue/SUG-185/ab-testing-use-case-exploration-and-tooling-evaluation-for-sugartownio)
-**Status:** Backlog
+**Status:** Done (2027-01-02). Decision: **hold**. Read `docs/reports/ab-testing-recommendation.md`
 **Priority:** 🟣 Soon
 **Merge strategy:** (b) Single close-out — one long-lived branch, one mini-release at the end
 ---
@@ -23,16 +23,16 @@ After this epic, a written recommendation exists at `docs/reports/ab-testing-rec
 
 ## Scope
 
-- [ ] **Traffic baseline audit** — pull current GSC + analytics data: monthly unique sessions, conversion events (contact form submits, Services page visits, outbound LinkedIn clicks), bounce rate on hero and Services. Assess whether traffic volume is sufficient to reach statistical significance within a reasonable test window (4–8 weeks). If not, document the threshold needed and close the epic as "hold". — layer: research / analytics
-- [ ] **Use case inventory** — identify the 5–8 highest-leverage test surfaces on sugartown.io given the consulting conversion goal. Candidates: hero headline + CTA copy, Services page framing (problem-led vs. outcome-led), Contact page headline, article CTA placement, homepage layout order. Score each by expected impact × implementation effort × traffic exposure. — layer: research / product
-- [ ] **Tooling evaluation** — assess 4 options against the Vite SPA + Netlify stack:
+- [x] **Traffic baseline audit** — pull current GSC + analytics data: monthly unique sessions, conversion events (contact form submits, Services page visits, outbound LinkedIn clicks), bounce rate on hero and Services. Assess whether traffic volume is sufficient to reach statistical significance within a reasonable test window (4–8 weeks). If not, document the threshold needed and close the epic as "hold". — layer: research / analytics
+- [x] **Use case inventory** — identify the 5–8 highest-leverage test surfaces on sugartown.io given the consulting conversion goal. Candidates: hero headline + CTA copy, Services page framing (problem-led vs. outcome-led), Contact page headline, article CTA placement, homepage layout order. Score each by expected impact × implementation effort × traffic exposure. — layer: research / product
+- [x] **Tooling evaluation** — assess 4 options against the Vite SPA + Netlify stack:
   - **Netlify Split Testing** (built-in branch deploys; no JS overhead; no feature flags; requires a separate branch per variant)
   - **GrowthBook** (open-source, self-hosted or cloud; feature flags + experiment SDK; works in SPA; free tier generous)
   - **Optimizely Web** (heavyweight; expensive; overkill for current scale — include for completeness)
   - **Custom cookie + variant routing** (zero vendor dependency; manual assignment logic; no analytics integration out of the box)
   - Evaluate on: SPA compatibility, Netlify integration, pricing, implementation effort (hours), statistical engine quality, GDPR/cookie consent implications. — layer: research / tooling
-- [ ] **GDPR + consent implications** — any client-side experiment SDK that sets a persistent cookie or fingerprints users requires a cookie consent banner (ICO guidelines, GDPR Art. 6). sugartown.io has no consent banner today. Assess which tooling options require consent gates and what the implementation cost is. If consent infrastructure is a prerequisite, scope that as a blocker in the recommendation. — layer: research / compliance
-- [ ] **Written recommendation** — produce `docs/reports/ab-testing-recommendation.md` with: executive summary (go / hold / no), traffic baseline findings, use case shortlist (top 3 with hypotheses and success metrics), tooling recommendation with pros/cons table, consent implication summary, and phased implementation plan or hold condition. — layer: documentation
+- [x] **GDPR + consent implications** — any client-side experiment SDK that sets a persistent cookie or fingerprints users requires a cookie consent banner (ICO guidelines, GDPR Art. 6). sugartown.io has no consent banner today. Assess which tooling options require consent gates and what the implementation cost is. If consent infrastructure is a prerequisite, scope that as a blocker in the recommendation. — layer: research / compliance
+- [x] **Written recommendation** — produce `docs/reports/ab-testing-recommendation.md` with: executive summary (go / hold / no), traffic baseline findings, use case shortlist (top 3 with hypotheses and success metrics), tooling recommendation with pros/cons table, consent implication summary, and phased implementation plan or hold condition. — layer: documentation
 
 ## Phases
 
@@ -44,19 +44,21 @@ Single recommendation-first shape — no implementation code until the recommend
 
 ## Acceptance criteria
 
-- [ ] Traffic baseline is documented with real numbers from GSC or analytics — not estimates
-- [ ] Statistical significance threshold is assessed: given current monthly sessions, what sample size and test duration would a 10% lift on contact form conversion require?
-- [ ] At least 4 tooling options are evaluated with an explicit recommendation and rationale
-- [ ] GDPR/consent implications are addressed for the recommended tooling path
-- [ ] `docs/reports/ab-testing-recommendation.md` exists, is self-contained (readable without repo context), and includes a go/hold/no decision
-- [ ] If "go": a phased implementation plan exists with named tooling, integration points, and first 3 test hypotheses
-- [ ] If "hold": the specific numeric threshold (monthly sessions, conversion events) that would trigger activation is stated
+- [x] Traffic baseline is documented with real numbers from GSC or analytics — not estimates
+- [x] Statistical significance threshold is assessed: given current monthly sessions, what sample size and test duration would a 10% lift on contact form conversion require?
+- [x] At least 4 tooling options are evaluated with an explicit recommendation and rationale
+- [x] GDPR/consent implications are addressed for the recommended tooling path
+- [x] `docs/reports/ab-testing-recommendation.md` exists, is self-contained (readable without repo context), and includes a go/hold/no decision
+- [x] (not go; the steps are listed anyway) If "go": a phased implementation plan exists with named tooling, integration points, and first 3 test hypotheses
+- [x] If "hold": the specific numeric threshold (monthly sessions, conversion events) that would trigger activation is stated
 
 ## Human QA Walkthrough — example local pages
 
 Not applicable — research and documentation only. No shared CSS, token, or multi-page component changes in this epic. Any implementation code is out of scope until the recommendation is approved.
 
 ## Technical notes
+
+**Two notes below were wrong by 2027-01-02.** The site has a consent bar, and Netlify Split Testing sets a cookie and is closed to new projects. The report has the current facts.
 
 - **Content Write Gate:** does not fire — no Sanity content writes.
 - **Schema changes:** none.
@@ -88,3 +90,45 @@ Not applicable — research and documentation only. No shared CSS, token, or mul
 - **SUG-131/132/133:** AEO and SEO epics — organic traffic baseline
 - **SUG-184:** GSC indexing fixes — improves organic traffic that feeds test sample sizes
 - **Epic template:** `docs/epic-template.md` — complete Doc Type Coverage, Query Layer Checklist, and Files to Modify at activation time
+
+---
+
+## Close-out review
+
+| **Collaboration** | 11h 36m active across 3 days, 2026-12-29 to 2026-12-31 · 89 messages from Bex · measured 2027-01-02 by `pnpm collab:time 60` |
+|---|---|
+
+The count leaves out 2027-01-02, when this ran as part of a queue.
+
+Docs only, so no code review.
+
+### Acceptance criteria
+
+- Real traffic figures: recorded numbers, each with its own dates and source. No single full month exists, and the report says so. Bex chose the recorded figures over a new export.
+- Sample size for a 10% improvement: 161,363 visitors from a 2% starting rate. Recalculated 2027-01-02 with the two-proportion formula.
+- Four tools compared, with GrowthBook chosen if testing ever starts.
+- Consent is covered for all four tools. It is a reading of public guidance, not legal advice.
+- The report stands alone, and its decision is hold.
+- Threshold: one page with 6,000 engaged sessions and 300 conversions a month, two months running.
+
+### What didn't work
+
+- The epic's facts on consent and on Netlify Split Testing were out of date and had to be checked again.
+- The UK regulator's page could not be opened, so one point in the report is marked as not confirmed.
+
+### Follow-ups
+
+| Follow-up | Kind | Where it went |
+|---|---|---|
+| Count contact form submissions in analytics | implementation | #695 |
+| Run a test | implementation | declined: traffic is far below the threshold |
+
+### Friction line
+
+Vendor facts written into the epic months earlier had expired by the time it ran.
+
+---
+
+## Post-ship checks
+
+none
