@@ -193,6 +193,7 @@ Pieces of the website built from the components above. They own layout and data.
 | Pagination | `web/components/Pagination.jsx` | ✅ Patterns/Pagination | archive page query results | |
 | PageSections | `web/components/PageSections.jsx` | ✅ Patterns/PageSections | All `sections[]` types | Draws a page's sections in order. Each type is listed under Page sections. |
 | MermaidDiagram | `web/components/PageSections.jsx` | ✅ Patterns/MermaidDiagram | `mermaidSection` in `sections[]` | Draws a diagram from Mermaid code, with a caption and zoom. Also used on the platform pages. |
+| EmbedSection | `web/components/EmbedSection.jsx` | no story, see Patterns/PageSections | `embedSection` in `sections[]` | A video or board from YouTube, Vimeo, Figma or Lucid, loaded when the reader presses its button. #44. |
 | KnowledgeGraph | `web/components/KnowledgeGraph/KnowledgeGraph.jsx` | ✅ Patterns/KnowledgeGraph | `stats.json` (CI-generated) | The interactive map of how content links together. SUG-73. |
 | SchemaERD | `web/components/SchemaERD/SchemaERD.jsx` | ⚠️ no story | — | Interactive diagram of the CMS content types, on /platform/cms. Its data comes from a file in the repo. |
 | ViewToggle | `web/components/ViewToggle.jsx` | ⚠️ no story | — | Grid, list and graph view switch on archive pages. A SegmentedControl with three icons. ST-251. |
@@ -218,6 +219,7 @@ row are cases in `PageSections.jsx`.
 | `ctaSection` | `PageSections.jsx` → `ButtonGroup` | ✅ Patterns/PageSections (Cta Section) |
 | `htmlSection` | `PageSections.jsx` | ⚠️ no story |
 | `mermaidSection` | `PageSections.jsx` → `MermaidDiagram` | ✅ Patterns/PageSections (Mermaid Section) |
+| `embedSection` | `EmbedSection.jsx` | ✅ Patterns/PageSections (Embed Section) |
 | `imageGallery` | `PageSections.jsx` | ✅ Patterns/PageSections (Image Gallery Section) |
 | `citedBlock` | `PageSections.jsx` | ✅ Patterns/PageSections (Cited Block Section) |
 | `cardSection` | `StatTileSection.jsx` | ✅ via Patterns/StatTileSection |

@@ -400,6 +400,13 @@ const SECTION_FIELDS = `
     caption,
     width
   },
+  _type == "embedSection" => {
+    url,
+    title,
+    caption,
+    ratio,
+    stillImage { asset->, crop, hotspot }
+  },
   _type == "accordionSection" => {
     heading,
     semantic,

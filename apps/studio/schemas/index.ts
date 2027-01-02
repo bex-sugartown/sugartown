@@ -52,6 +52,7 @@ import htmlSection from './sections/htmlSection'
 import cardBuilderSection from './sections/cardBuilderSection'
 import calloutSection from './sections/calloutSection'
 import mermaidSection from './sections/mermaidSection'
+import embedSection from './sections/embedSection'
 import accordionSection from './sections/accordionSection'
 import trustReportSection from './sections/trustReportSection'
 import cardSection from './sections/cardSection'
@@ -135,6 +136,7 @@ export const schemaTypes = [
   cardBuilderSection,
   calloutSection,
   mermaidSection,
+  embedSection,
   accordionSection,
   trustReportSection,
   cardSection,
