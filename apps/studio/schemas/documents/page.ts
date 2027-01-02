@@ -112,6 +112,7 @@ export default defineType({
         defineArrayMember({type: 'cardBuilderSection'}),
         defineArrayMember({type: 'calloutSection'}),
         defineArrayMember({type: 'mermaidSection'}),
+        defineArrayMember({type: 'embedSection'}),
         defineArrayMember({type: 'accordionSection'}),
         defineArrayMember({type: 'trustReportSection'}),
         defineArrayMember({type: 'cardSection'}),
