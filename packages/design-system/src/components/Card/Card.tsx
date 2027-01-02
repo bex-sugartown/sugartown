@@ -17,7 +17,7 @@ export interface CardProps {
   title: string;
   /**
    * Makes the whole card a link, through the title link's ::after rather than a wrapping <a>.
-   * Links inside a slot need position: relative and z-index: 1 to stay clickable.
+   * Links in the eyebrow, main and footer slots stay clickable; the media slot sits under the link.
    */
   href?: string;
   /** Small label above the title: text, or text with links. */

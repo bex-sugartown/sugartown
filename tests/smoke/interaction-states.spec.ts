@@ -126,8 +126,9 @@ for (const theme of ['light', 'dark'] as Theme[]) {
       const target = el
       await page.keyboard.press('Tab') // keyboard modality, so :focus-visible applies to the focus below
       await target.focus()
-      // Card draws its ring on the title link's ::after, which covers the card.
-      const outline = await target.evaluate((e, pseudo) => getComputedStyle(e, pseudo).outlineStyle, s.name === 'Card' ? '::after' : null)
+      // Card draws its ring on the card itself: its overflow would cut off a ring on the title link.
+      const ring = s.name === 'Card' ? target.locator(`xpath=ancestor::article[1]`) : target
+      const outline = await ring.evaluate((e) => getComputedStyle(e).outlineStyle)
       expect(outline, 'DS focus ring').toBe('solid')
     })
   }
