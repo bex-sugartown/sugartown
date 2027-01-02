@@ -12,6 +12,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #680: returning visitors keep the site's scripts and styles for a year instead of checking each one on every page. (200 of 200 built files have the rule; live headers are checked after the ship)
 - #675: the stylesheet check covers live code only, passes, and runs in CI; list row titles underline in pink on hover again. (1,815 reported errors to 0, compiled CSS compared before and after)
 - #674: the schema check no longer fails on 1 January; the retired footer type held the current year. (schema check passes, 58 of 58 types match)
 - #673: on a phone, the enlarged knowledge graph uses the full width with its details in a drawer, and the panel under the graph scrolls with the page. (4 page tests)

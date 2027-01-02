@@ -153,6 +153,27 @@ function bundleReportPlugin() {
 }
 
 /**
+ * assetCacheHeaders — #680
+ *
+ * Writes dist/_headers so browsers keep built files for a year: each name carries a hash of its
+ * content. One rule per file, not /assets/*: Netlify also applies a wildcard rule to the 404 for a
+ * missing file, and a browser would then remember "missing" for a year, rollback or not.
+ */
+function assetCacheHeaders() {
+  return {
+    name: 'sugartown:asset-cache-headers',
+    apply: (_config, { command, isSsrBuild }) => command === 'build' && !isSsrBuild,
+    generateBundle(_options, bundle) {
+      const source = Object.keys(bundle)
+        .filter((file) => file.startsWith('assets/'))
+        .map((file) => `/${file}\n  Cache-Control: public, max-age=31536000, immutable\n`)
+        .join('')
+      this.emitFile({ type: 'asset', fileName: '_headers', source })
+    },
+  }
+}
+
+/**
  * reactRouterProductionBuild — bundle react-router's production build (#318).
  *
  * react-router's package exports name only dist/development, whatever the mode.
@@ -182,7 +203,7 @@ function reactRouterProductionBuild() {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), contentStateSafety(), statsPlugin(), bundleReportPlugin(), reactRouterProductionBuild()],
+  plugins: [react(), contentStateSafety(), statsPlugin(), bundleReportPlugin(), assetCacheHeaders(), reactRouterProductionBuild()],
   define: {
     __APP_VERSION__: JSON.stringify(parseAppVersion()),
     __BUILD_DATE__: JSON.stringify(parseReleaseDate()),
