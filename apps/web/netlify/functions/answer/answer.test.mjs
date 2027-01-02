@@ -58,6 +58,7 @@ test('a glossary question returns the definition word for word, with no model ca
     const answer = definitionAnswer(q, index)
     assert.equal(answer?.sentences[0].text, 'A snag, but  yours.', q)
     assert.equal(answer.sources[0].href, '/glossary/k-snag')
+    assert.equal(answer.kind, 'definition')
   }
   assert.equal(definitionAnswer('What is a zebra?', index), null)
   const withArticle = buildIndex([doc('glossaryTerm', 'The Zebra Pact', { definition: [block('Stripes.')] })])
@@ -68,9 +69,11 @@ test('a list question is counted from the data, or not covered', () => {
   const all = listAnswer('How many case studies are there?', index)
   assert.equal(all.sentences[0].text, 'This site has 2 case studies: “Zebra Shop” and “Yak Shop”.')
   assert.deepEqual(all.sentences[0].cites, [1, 2])
+  assert.equal(all.kind, 'list')
   assert.match(listAnswer('Which case studies use Contentful?', index).sentences[0].text, /has 1 case study filed under Contentful: “Zebra Shop”/)
   const many = listAnswer('List all nodes tagged Sanity', index)
   assert.equal(many.sentences[0].text, 'This site has 9 nodes filed under Sanity.')
+  assert.equal(many.kind, 'list')
   assert.deepEqual(many.sources, [{ title: 'Sanity', type: 'Tool', href: '/tools/sanity' }])
   for (const q of ['List all the awards', 'Which case studies launched in 2019?', 'How many case studies mention zebras?', 'Which case studies are long?']) {
     assert.deepEqual(listAnswer(q, index), { covered: false }, q)

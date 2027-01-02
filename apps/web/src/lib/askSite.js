@@ -10,9 +10,11 @@ export const ANSWERS_ON = Boolean(import.meta.env?.SITE_ANSWERS_ON)
 export const MAX_QUESTION_LENGTH = 300
 
 /**
+ * `kind` says who wrote the answer: 'definition' and 'list' come from the content, with no model.
  * `cites` are positions in `sources`, counted from 1.
  * @typedef {{ covered: false } | {
  *   covered: true,
+ *   kind: 'definition' | 'list' | 'written',
  *   sentences: { text: string, cites: number[] }[],
  *   sources: { title: string, type: string, href: string }[],
  * }} SiteAnswer
