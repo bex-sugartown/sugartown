@@ -13,6 +13,7 @@ import { mapCtaStyle } from '../lib/ctaVariant'
 import { aiLabelProps, aiMediaProps } from '../lib/provenance'
 import { heroImageUrl } from '../lib/heroImage'
 import StatTileSection from './StatTileSection'
+import EmbedSection from './EmbedSection'
 // #317: stats.json loads on demand (useStats), never in the entry chunk.
 import { formatMeasuredDate, statsMeasuredAt, useStats } from '../lib/stats'
 import { TRUST_LINKS, getCanonicalPath, getSeriesEyebrow, getTypeEyebrow } from '../lib/routes'
@@ -890,6 +891,8 @@ export default function PageSections({ sections, context = 'full', docMeta }) {
         const mermaidWidthClass = section.width === 'full' ? styles.mermaidSectionFull : section.width === 'wide' ? styles.mermaidSectionWide : undefined
         return <MermaidDiagram key={key} _key={key} code={section.code} caption={section.caption} sectionId={sectionId} className={mermaidWidthClass} />
       }
+      case 'embedSection':
+        return <EmbedSection key={key} section={anchored} />
       case 'accordionSection':
         return <AccordionSection key={key} section={anchored} />
       case 'trustReportSection':

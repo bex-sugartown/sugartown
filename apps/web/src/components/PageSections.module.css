@@ -751,6 +751,56 @@
   }
 }
 
+/* Embed Section (#44): a video or board from another site, in a box that keeps its shape */
+.embedSection {
+  max-width: var(--st-width-detail);
+  margin: 0 auto;
+  padding-inline: var(--st-page-gutter);
+}
+
+/* Square corners: a rounded box cuts off a board's own controls */
+.embedFrame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--st-color-bg-surface-strong);
+  border: 1px solid var(--st-color-border-default);
+  overflow: hidden;
+}
+
+.embedFrame[data-ratio="4/3"] {
+  aspect-ratio: 4 / 3;
+}
+
+.embedFrame iframe,
+.embedFrame img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+
+.embedPrompt {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--st-space-3);
+  padding: var(--st-space-4);
+  text-align: center;
+}
+
+.embedPrompt p {
+  margin: 0;
+  font-family: var(--st-font-family-narrative);
+  font-size: var(--st-font-size-lg);
+  color: var(--st-color-text-default);
+}
+
 .mermaidContainer {
   overflow-x: auto;
   max-width: 100%;
