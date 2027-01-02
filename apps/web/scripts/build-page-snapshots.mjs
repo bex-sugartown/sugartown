@@ -111,8 +111,13 @@ async function run() {
     writeFileSync(INDEX, html.replace('</head>', `    ${preloadTags}\n  </head>`), 'utf-8')
   }
 
+  // An announcement bar that starts or ends after this build would be wrong in the prebuilt page,
+  // and the page would jump when the app corrected it.
+  const barChanges = [settings?.preheader?.publishAt, settings?.preheader?.unpublishAt].some((d) => d && new Date(d) > new Date())
+  if (barChanges) console.warn('    ⚠️  homepage HTML: the announcement bar has a date still to come, #root left empty')
+
   // Without site settings the header would be missing and the page would jump when it arrives.
-  if (settings) {
+  if (settings && !barChanges) {
     try {
       // React asks for the logo early; the hero image matters more, and the logo's <img> is in the HTML.
       const body = (await renderHome(page, settings)).replace(/<link rel="preload"[^>]*>/g, '')
