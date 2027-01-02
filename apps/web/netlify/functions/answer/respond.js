@@ -24,6 +24,18 @@ export function quotedClaims(sentences, passages) {
   })
 }
 
+/** The sentences that pass both checks, or null when the model says the passages hold no answer. */
+async function supportedClaims(client, question, passages) {
+  const draft = await writeAnswer(client, question, passages)
+  if (!draft?.answered || draft.wants_full_list) return null
+  const claims = quotedClaims(draft.sentences, passages)
+  const supported = claims.length ? await checkSupport(client, claims) : new Set()
+  return claims.filter((_, i) => supported.has(i + 1))
+}
+
+/** A second try can take 48 seconds at worst, and Netlify stops the function at 60. */
+const RETRY_BEFORE = 10_000
+
 export async function respond(question, index, client) {
   const direct = definitionAnswer(question, index) ?? listAnswer(question, index)
   if (direct) return direct
@@ -31,14 +43,11 @@ export async function respond(question, index, client) {
   const passages = index.retrieve(question)
   if (!passages.length) return NOT_COVERED
 
-  const draft = await writeAnswer(client, question, passages)
-  if (!draft?.answered || draft.wants_full_list) return NOT_COVERED
-
-  const claims = quotedClaims(draft.sentences, passages)
-  if (!claims.length) return NOT_COVERED
-  const supported = await checkSupport(client, claims)
-  const kept = claims.filter((_, i) => supported.has(i + 1))
-  if (!kept.length) return NOT_COVERED
+  // An answer whose every sentence failed a check is written once more: the wording varies (#667).
+  const started = Date.now()
+  let kept = await supportedClaims(client, question, passages)
+  if (kept?.length === 0 && Date.now() - started < RETRY_BEFORE) kept = await supportedClaims(client, question, passages)
+  if (!kept?.length) return NOT_COVERED
 
   const pages = [...new Set(kept.map(({ passage }) => passage.docId))]
   return {
