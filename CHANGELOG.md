@@ -12,10 +12,21 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #678: every page loads about 16 KB less script, code colors load only on pages that show code, and the knowledge graph opens almost settled instead of moving for five seconds. (main script 191 to 175 KB compressed; final graph layout identical; 137 page tests)
+- #678: the two page tests that click knowledge graph dots wait until the graph has fitted itself to the screen. (each test repeated 8 times, no failure)
+- #679: the homepage shows its content before its scripts load, and article, about and other prebuilt pages no longer wait for the web fonts. (phone lab score for the homepage 67 on the live site, 87 on a local build; 137 page tests)
+- #680: returning visitors keep the site's scripts and styles for a year instead of checking each one on every page. (200 of 200 built files have the rule; live headers are checked after the ship)
+- #667: search answers copied from the glossary or counted from the pages now say that no AI wrote them. (answers are still switched off; page tests run with them on and off)
+- #667: AI search answers take their facts from the page, not from how the question is worded, and drop fewer correct sentences. (53 of 56 sentences fully supported, judged by a separate reader, none wrong)
+- #44: videos and boards from YouTube, Vimeo, Figma and Lucid have their own section in Studio, and load only when the reader presses the button. (two case studies saved as drafts; page test checks nothing loads early)
+- #699: clicking a card's image or description opens its page, as the title does. (139 page tests, one new)
+- #44: the video and board box is white with a darker outline, so it stands out from the page. (138 page tests passed)
+- #675: the stylesheet check covers live code only, passes, and runs in CI; list row titles underline in pink on hover again. (1,815 reported errors to 0, compiled CSS compared before and after)
 - #674: the schema check no longer fails on 1 January; the retired footer type held the current year. (schema check passes, 58 of 58 types match)
 - #673: on a phone, the enlarged knowledge graph uses the full width with its details in a drawer, and the panel under the graph scrolls with the page. (4 page tests)
 - #672: the phone header has its light and dark switch back beside search, and the menu no longer lists Platform, Work, Library and About twice. (4 page tests)
 - #671: diagrams draw for readers who have reduced motion turned on; they were blank. (same size with the setting on and off, one page test)
+- #219: Sanity's built-in AI tools are researched and none is adopted; excerpts stay written by people, and 11 leftover AI documents are gone from the dataset. (docs/reports/sanity-ai-options-research.md)
 - SUG-36: the search page can show cited AI answers above its results, hidden until a key is added. (#39 phase 3; 16 design views compared)
 - #196: an answer service that quotes only published pages is built and switched off until a key is added. (right page found for 30 of 30 questions; live answers untested, #667)
 - SUG-36: Site search. A search button on every page opens `/search`, which finds any published page as you type; two articles missing from the sitemap are back in it. (23 of 25 test searches, #39 phases 1 and 2)
@@ -28,6 +39,8 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - #653: callouts keep inline code and links in the sentence, and on phones the label sits above the text. (checked at desktop and 375px)
 - #651: field names in the Content Models tables no longer break mid-word. (175 field cells, 0 wrapped, checked locally)
 - #649: section headers on platform pages wrap on phones instead of clipping the right-hand text. (no header overflows on any platform page at 320px or 375px)
+- #663: the prototype skill allows an approved temporary dataset, keeps private results out of this public repo, and asks for a separate reader of cited text. (rule file; walkthrough in the commit)
+- #60: A/B testing is on hold: the site has about 105 engaged visits a month, and a small improvement needs about 161,000 visitors to detect. (docs/reports/ab-testing-recommendation.md)
 
 ---
 

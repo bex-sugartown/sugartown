@@ -21,6 +21,7 @@
     padding-left: 1rem;
     border-left: 1px solid var(--st-color-rule-accent);
   }
+
   .sideLeft {
     padding-right: 1rem;
     border-right: 1px solid var(--st-color-rule-accent);

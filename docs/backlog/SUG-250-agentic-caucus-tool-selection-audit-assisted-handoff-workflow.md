@@ -2,7 +2,7 @@
 **Epic:** SUG-250 — Agentic Caucus tool-selection audit & assisted handoff workflow
 **Issue:** [#81](https://github.com/bex-sugartown/sugartown/issues/81) (ST-81; GitHub is the tracker, the Linear link below is historical)
 **Linear Issue:** [SUG-250](https://linear.app/sugartown/issue/SUG-250/agentic-caucus-tool-selection-audit-and-assisted-handoff-workflow)
-**Status:** Backlog
+**Status:** Canceled 2027-01-02 (Bex). No longer relevant. See Audit result below
 **Priority:** ⚪ Later — pre-launch, no urgency
 **Merge strategy:** (b) Single close-out — one long-lived branch, one mini-release at the end
 ---
@@ -13,6 +13,25 @@ Audit the published Knowledge Graph node archive to find out which AI agent actu
 which kind of work and how it held up, use that plus outside model-selection research to
 replace "Claude for everything" with an evidence-backed recommendation chart, and scope
 (design only) a Claude→ChatGPT incident-handoff packet so a second agent can author a node.
+
+## Audit result, 2027-01-02
+
+The node audit ran before this epic was canceled. Nothing else in it was built, and no guide was changed.
+
+One reader, Claude, read all 53 published nodes once. No second reader checked the labels.
+
+| Outcome | Nodes |
+|---|---|
+| Worked | 26 |
+| Superseded by later work | 16 |
+| Failed | 2 |
+| No result recorded | 9 |
+
+**The nodes cannot rank one agent against another.** Every node recorded as Gemini or ChatGPT alone dates from before the February 2026 rebuild, and Claude is on every node since. Agent and period cannot be separated.
+
+**An agent-neutral version was considered and not kept.** Its one clear lesson is that agents build a new part beside one that already exists (five incident nodes). The Atomic Reuse Gate and the component choice gate already cover that.
+
+The full table stays in the local drafts folder, `docs/drafts/ST-81/audit.md`.
 
 ## Background
 

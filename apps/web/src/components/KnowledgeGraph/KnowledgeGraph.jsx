@@ -18,6 +18,11 @@ const RADIUS = { project: 18, category: 12, tag: 8, item: 6 }
 // Stable accessor: an inline arrow would be a changed prop, and a repaint, on every render
 const NODE_CANVAS_MODE = () => 'replace'
 
+// Steps the layout takes to settle. Each drawn step repaints the whole canvas, so on opening all but
+// the last second's worth run before the first paint (#678). A later drag settles in full view.
+const SETTLE_TICKS = 300
+const OPENING_TICKS = 60
+
 // Width of a hub label in graph units, measured off screen so the fit and the draw agree.
 let measureContext
 function measureLabel(node) {
@@ -75,6 +80,7 @@ export default function KnowledgeGraph({
   const [FG, setFG]             = useState(/** @type {any} */ (null))
   const [colors, setColors]     = useState(/** @type {Record<string, string> | null} */ (null))
   const [selected, setSelected] = useState(/** @type {any} */ (null))
+  const [opened, setOpened]     = useState(false)
   const [dims, setDims]         = useState({ width: 800, height: 520 })
   const containerRef            = useRef(/** @type {any} */ (null))
   const hoveredRef              = useRef(/** @type {any} */ (null))
@@ -290,6 +296,9 @@ export default function KnowledgeGraph({
 
   // Fit dots and labels beside the legend; on a narrow frame, under it (#611)
   const handleEngineStop = useCallback(() => {
+    setOpened(true)
+    // Test seam, like __forceGraph: the dots are nearly still before this, but not yet fitted to the frame
+    if (containerRef.current) containerRef.current.__graphFitted = true
     const legend = legendRef.current
     const beside = legend && legend.offsetWidth < dims.width * 0.35
     const insets = { top: 16, right: 56, bottom: 16, left: 16 }
@@ -362,7 +371,8 @@ export default function KnowledgeGraph({
             onEngineStop={handleEngineStop}
             onRenderFramePost={handleRenderFramePost}
             onZoom={handleZoom}
-            cooldownTicks={300}
+            warmupTicks={SETTLE_TICKS - OPENING_TICKS}
+            cooldownTicks={opened ? SETTLE_TICKS : OPENING_TICKS}
             d3AlphaDecay={0.028}
             d3VelocityDecay={0.4}
             enableNodeDrag

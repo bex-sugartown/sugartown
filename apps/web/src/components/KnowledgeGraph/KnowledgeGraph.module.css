@@ -74,7 +74,11 @@
 .dotArticle  { background: var(--st-kg-node-article); }
 .dotCase     { background: var(--st-kg-node-case); }
 .dotNode     { background: var(--st-kg-node-node); }
-.dotTag      { background: transparent; border: 1px solid var(--st-kg-legend-dot-outline-border); }
+
+.dotTag {
+  background: transparent;
+  border: 1px solid var(--st-kg-legend-dot-outline-border);
+}
 
 /* ── Zoom controls ───────────────────────────────────────────── */
 

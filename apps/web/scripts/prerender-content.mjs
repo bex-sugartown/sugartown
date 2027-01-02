@@ -40,6 +40,7 @@ import { TAXONOMY_REFS, SERIES_PARTS } from '../src/lib/contentTypes.js'
 import { SHARE_IMAGE_FIELDS, HERO_SHARE_IMAGE_PROJECTION, resolveShareImage, shareImageTags } from '../src/lib/shareImage.js'
 import { MIN_INDEXABLE_ITEMS } from '../src/lib/indexability.js'
 import { withTldr } from '../src/lib/tldr.js'
+import { parseEmbed } from '../src/lib/embed.js'
 import { buildSeoTitle } from '../src/lib/seoTitle.js'
 import { toPlainText, truncateOnWord } from '../src/lib/plainText.js'
 
@@ -221,6 +222,14 @@ function sectionToHtml(section) {
       // Strip all tags — keep only text nodes for crawlers
       return `<p>${(section.html || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()}</p>`
 
+    case 'embedSection': {
+      // #44: with no scripts there is no player, so the page links to the original
+      const embed = parseEmbed(section.url)
+      if (!embed) return ''
+      const caption = section.caption ? `<figcaption>${escHtml(section.caption)}</figcaption>` : ''
+      return `<figure><a href="${escAttr(embed.href)}">${escHtml(section.title || embed.action)}</a>${caption}</figure>`
+    }
+
     case 'richImage':
       return section.alt ? `<figure><figcaption>${escHtml(section.alt)}</figcaption></figure>` : ''
 
@@ -239,8 +248,11 @@ function sectionsToHtml(sections) {
 
 function getViteAssets() {
   try {
+    // Comments are cut out first, so a tag named inside one is never copied.
     const indexHtml = readFileSync(resolve(DIST, 'index.html'), 'utf-8')
-    const links   = [...indexHtml.matchAll(/<link[^>]+>/g)].map(m => m[0]).join('\n    ')
+      .split('<!--').map((part, i) => (i ? part.slice(part.indexOf('-->') + 3) : part)).join('')
+    // #679: a <noscript> is copied whole. Its font <link> on its own would block first paint.
+    const links   = [...indexHtml.matchAll(/<noscript>[\s\S]*?<\/noscript>|<link[^>]+>/g)].map(m => m[0]).join('\n    ')
     const scripts = [...indexHtml.matchAll(/<script[^>]+><\/script>/g)].map(m => m[0]).join('\n    ')
     return { links, scripts }
   } catch {

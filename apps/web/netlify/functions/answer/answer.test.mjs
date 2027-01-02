@@ -58,6 +58,7 @@ test('a glossary question returns the definition word for word, with no model ca
     const answer = definitionAnswer(q, index)
     assert.equal(answer?.sentences[0].text, 'A snag, but  yours.', q)
     assert.equal(answer.sources[0].href, '/glossary/k-snag')
+    assert.equal(answer.kind, 'definition')
   }
   assert.equal(definitionAnswer('What is a zebra?', index), null)
   const withArticle = buildIndex([doc('glossaryTerm', 'The Zebra Pact', { definition: [block('Stripes.')] })])
@@ -68,9 +69,11 @@ test('a list question is counted from the data, or not covered', () => {
   const all = listAnswer('How many case studies are there?', index)
   assert.equal(all.sentences[0].text, 'This site has 2 case studies: “Zebra Shop” and “Yak Shop”.')
   assert.deepEqual(all.sentences[0].cites, [1, 2])
+  assert.equal(all.kind, 'list')
   assert.match(listAnswer('Which case studies use Contentful?', index).sentences[0].text, /has 1 case study filed under Contentful: “Zebra Shop”/)
   const many = listAnswer('List all nodes tagged Sanity', index)
   assert.equal(many.sentences[0].text, 'This site has 9 nodes filed under Sanity.')
+  assert.equal(many.kind, 'list')
   assert.deepEqual(many.sources, [{ title: 'Sanity', type: 'Tool', href: '/tools/sanity' }])
   for (const q of ['List all the awards', 'Which case studies launched in 2019?', 'How many case studies mention zebras?', 'Which case studies are long?']) {
     assert.deepEqual(listAnswer(q, index), { covered: false }, q)
@@ -91,11 +94,47 @@ test('everything else is not covered', async () => {
   const notCovered = async (...replies) => assert.deepEqual(await respond(QUESTION, index, fakeClient(...replies)), { covered: false })
   await notCovered(draft([], { answered: false }))
   await notCovered(draft([GOOD], { wants_full_list: true }))
-  await notCovered(draft([{ ...GOOD, quote: '' }]))
-  await notCovered(draft([GOOD]), support()) // the reader does not support it
+  await notCovered(draft([{ ...GOOD, quote: '' }]), draft([{ ...GOOD, quote: '' }]))
+  await notCovered(draft([GOOD]), support(), draft([GOOD]), support()) // the reader does not support it, twice
+  const insider = { ...GOOD, text: 'The passage says the launch took 12 weeks.' }
+  await notCovered(draft([insider]), draft([insider])) // a reader sees no passages
   await notCovered({ stop_reason: 'refusal' })
-  await notCovered(draft([GOOD]), { stop_reason: 'refusal' })
+  await notCovered(draft([GOOD]), { stop_reason: 'refusal' }, { stop_reason: 'refusal' })
   assert.deepEqual(await respond('qqqq zzzz', index, fakeClient()), { covered: false })
+})
+
+test('an answer that fails every check is written once more, and a plain "no" is not', async () => {
+  const second = fakeClient(draft([GOOD]), support(), draft([GOOD]), support(1))
+  assert.equal((await respond(QUESTION, index, second)).covered, true)
+  assert.equal(second.requests.length, 4)
+  const no = fakeClient(draft([], { answered: false }))
+  await respond(QUESTION, index, no)
+  assert.equal(no.requests.length, 1)
+})
+
+test('a second try that fails or hangs leaves "not covered"', async (t) => {
+  const broken = fakeClient(draft([GOOD]), support(), { stop_reason: 'max_tokens' })
+  assert.deepEqual(await respond(QUESTION, index, broken), { covered: false })
+  assert.equal(broken.requests.length, 3)
+
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  const hung = fakeClient(draft([GOOD]), support())
+  const parse = hung.messages.parse
+  hung.messages.parse = (body) => {
+    if (hung.requests.length < 2) return parse(body)
+    queueMicrotask(() => t.mock.timers.tick(30_000))
+    return new Promise(() => {})
+  }
+  assert.deepEqual(await respond(QUESTION, index, hung), { covered: false })
+})
+
+test('a slow first try is not repeated', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'] })
+  const slow = fakeClient(draft([GOOD]), support())
+  const parse = slow.messages.parse
+  slow.messages.parse = (body) => { t.mock.timers.tick(6000); return parse(body) }
+  assert.deepEqual(await respond(QUESTION, index, slow), { covered: false })
+  assert.equal(slow.requests.length, 2)
 })
 
 test('a reply that was cut off is an error, not an answer', async () => {

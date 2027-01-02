@@ -91,8 +91,9 @@ test('choosing a dot on the enlarged phone graph opens its details', async ({ pa
     canvas.evaluate((el, wanted): Dot | null => {
       let holder: any = el
       while (holder && !holder.__graphData) holder = holder.parentElement
+      if (!holder?.__graphFitted) return null
       const box = el.getBoundingClientRect()
-      for (const node of holder?.__graphData.nodes ?? []) {
+      for (const node of holder.__graphData.nodes) {
         if (node.type !== 'project' || node.x == null || (wanted && node.id !== wanted)) continue
         const at = holder.__forceGraph.graph2ScreenCoords(node.x, node.y)
         const x = Math.round(box.left + at.x)
@@ -101,7 +102,7 @@ test('choosing a dot on the enlarged phone graph opens its details', async ({ pa
       }
       return null
     }, id)
-  /** Click the dot once it is still. The graph re-centres after its layout stops, so look each time. */
+  /** Click the dot once it is still. The graph fits itself to the frame when its layout stops, so look each time. */
   const clickDot = async (id?: string) => {
     let dot: Dot | null = null
     await expect

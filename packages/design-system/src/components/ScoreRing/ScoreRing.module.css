@@ -23,6 +23,7 @@
 /* Respect prefers-reduced-motion — skip count-up and arc-fill animation */
 @media (prefers-reduced-motion: reduce) {
   .svgReady circle {
+    /* stylelint-disable-next-line declaration-no-important -- a visitor's reduced-motion setting beats the arc animation */
     transition: none !important;
   }
 }
@@ -34,7 +35,6 @@
 .poor { stroke: var(--st-cwv-poor-arc); }
 
 /* Track strokes */
-.track { }
 .goodTrack { stroke: var(--st-cwv-good-track); }
 .warnTrack { stroke: var(--st-cwv-warn-track); }
 .poorTrack { stroke: var(--st-cwv-poor-track); }

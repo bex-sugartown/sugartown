@@ -158,10 +158,12 @@
       outline-offset: -1px;
     }
   }
+
   .trigger:active {
     outline: 3px solid Highlight;
     outline-offset: -3px;
   }
+
   .trigger:focus-visible {
     outline: var(--st-focus-ring);
     outline-offset: var(--st-focus-ring-offset);

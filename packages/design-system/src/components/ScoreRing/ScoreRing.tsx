@@ -125,7 +125,7 @@ export const ScoreRing: React.FC<ScoreRingProps> = ({
   const transform = `rotate(${startAngle} ${cx} ${cy})`;
 
   const arcClass = `${styles.arc} ${styles[cat]}`;
-  const trackClass = `${styles.track} ${styles[`${cat}Track`]}`;
+  const trackClass = styles[`${cat}Track`];
   const scoreClass = `${styles.scoreValue} ${styles[`${cat}Fg`]}`;
 
   return (

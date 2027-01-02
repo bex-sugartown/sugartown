@@ -79,8 +79,10 @@ code, kbd, samp, pre {
    change, so Mermaid measured boxes before they resized and drew nothing (#671). */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
+    /* stylelint-disable declaration-no-important -- a visitor's reduced-motion setting beats every component */
     transition-duration: 0s !important;
     animation-duration: 0.01ms !important;
+    /* stylelint-enable declaration-no-important */
   }
 }
 

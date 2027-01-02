@@ -71,6 +71,7 @@
   .radio:checked::after {
     background: Highlight;
   }
+
   .radio:checked:disabled::after {
     background: GrayText;
   }

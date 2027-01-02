@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useCallback, useId, lazy, Suspense } from 'react'
+import { useState, useRef, useEffect, useCallback, useId } from 'react'
 import { preload } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { urlFor } from '../lib/sanity'
@@ -13,11 +13,13 @@ import { mapCtaStyle } from '../lib/ctaVariant'
 import { aiLabelProps, aiMediaProps } from '../lib/provenance'
 import { heroImageUrl } from '../lib/heroImage'
 import StatTileSection from './StatTileSection'
+import EmbedSection from './EmbedSection'
 // #317: stats.json loads on demand (useStats), never in the entry chunk.
 import { formatMeasuredDate, statsMeasuredAt, useStats } from '../lib/stats'
 import { TRUST_LINKS, getCanonicalPath, getSeriesEyebrow, getTypeEyebrow } from '../lib/routes'
 import RichText from './RichText'
 import CardBuilderSection from './CardBuilderSection'
+import TrustReportLoader from './TrustReportLoader'
 import ImageLightbox from './ImageLightbox'
 import ImageExpandButton from './ImageExpandButton'
 import InlineImage from './InlineImage'
@@ -28,9 +30,6 @@ import { PHONE_MIN_SCALE, stackGroups } from '../lib/diagramLayout'
 import { usePhoneWidth } from '../lib/usePhoneWidth'
 import { preprocessPortableText, hasStatsTokens } from '../lib/portableTextStatsVars'
 import styles from './PageSections.module.css'
-
-// #317: TrustReportSection imports stats.json statically, so it loads as its own chunk.
-const TrustReportSection = lazy(() => import('./TrustReportSection'))
 
 // Hero fine print: "November 14, 2025"
 /** @type {Intl.DateTimeFormatOptions} */
@@ -124,13 +123,15 @@ export function HeroSection({ section }) {
     const y = backgroundImage.hotspot?.y ?? 0.5
     // #213: phones get a smaller image (sizes in lib/heroImage.js), preloaded at high priority
     // because a CSS background is invisible to the browser's preload scanner.
-    const heroUrl = heroImageUrl(backgroundImage)
-    preload(heroUrl, { as: 'image', fetchPriority: 'high' })
-    const bgUrl = `url(${heroUrl})`
+    // #679: the build cannot know the screen size, so build-page-snapshots.mjs sets both there.
+    if (typeof window !== 'undefined') {
+      const heroUrl = heroImageUrl(backgroundImage)
+      preload(heroUrl, { as: 'image', fetchPriority: 'high' })
+      // CSS variable consumed by ::after pseudo-element (all hero treatments)
+      backgroundStyles['--st-hero-bg-image'] = `url(${heroUrl})`
+    }
 
     backgroundStyles.backgroundPosition = `${Math.round(x * 100)}% ${Math.round(y * 100)}%`
-    // CSS variable consumed by ::after pseudo-element (all hero treatments)
-    backgroundStyles['--st-hero-bg-image'] = bgUrl
   }
 
   // Apply image treatment overlay styles (duotone, scrim, color)
@@ -890,14 +891,13 @@ export default function PageSections({ sections, context = 'full', docMeta }) {
         const mermaidWidthClass = section.width === 'full' ? styles.mermaidSectionFull : section.width === 'wide' ? styles.mermaidSectionWide : undefined
         return <MermaidDiagram key={key} _key={key} code={section.code} caption={section.caption} sectionId={sectionId} className={mermaidWidthClass} />
       }
+      case 'embedSection':
+        return <EmbedSection key={key} section={anchored} />
       case 'accordionSection':
         return <AccordionSection key={key} section={anchored} />
       case 'trustReportSection':
         return (
-          // The fallback carries the section id so an #anchor resolves before the chunk lands.
-          <Suspense key={key} fallback={<div id={sectionId} />}>
-            <TrustReportSection section={anchored} />
-          </Suspense>
+          <TrustReportLoader key={key} section={anchored} sectionId={sectionId} />
         )
       case 'citedBlock':
         return <CitedBlockSection key={key} section={anchored} />

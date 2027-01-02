@@ -6,8 +6,8 @@
  * /knowledge-graph) shipped the bare SPA shell, so a crawler that skips JavaScript saw no title,
  * description or canonical. This step writes them into the HTML.
  *
- *   /            into dist/index.html (in place), with the heading in <noscript> so JavaScript
- *                users see no extra content and no layout shift (#213 watches homepage CLS/LCP)
+ *   /            into dist/index.html (in place). Its content is already there (#679); if that step
+ *                was skipped, the heading goes in <noscript> so JavaScript users see no layout shift
  *   /<archive>   dist/<slug>.html from the shell dist/app.html, same pattern as #127
  *   /search      dist/search.html, so noindex is in the served HTML (#39)
  *

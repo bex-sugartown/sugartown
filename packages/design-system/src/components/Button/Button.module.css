@@ -48,9 +48,15 @@
 
 /* ── Size variants ───────────────────────────────────── */
 
-.sm { font-size: 0.65rem; padding: 8px 14px; }
+.sm {
+  font-size: 0.65rem;
+  padding: 8px 14px;
+}
 /* .md is default — see base .button spec */
-.lg { font-size: 0.82rem; padding: 14px 28px; }
+.lg {
+  font-size: 0.82rem;
+  padding: 14px 28px;
+}
 
 /* ── Primary — pink fill ─────────────────────────────── */
 
@@ -121,10 +127,12 @@
       outline-offset: -1px;
     }
   }
+
   .button:active:not(:disabled):not([aria-disabled="true"]) {
     outline: 3px solid Highlight;
     outline-offset: -3px;
   }
+
   .button:focus-visible {
     outline: var(--st-focus-ring);
     outline-offset: var(--st-focus-ring-offset);

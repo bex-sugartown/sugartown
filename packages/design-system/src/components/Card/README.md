@@ -34,7 +34,7 @@ Pass one image. Card sizes any `img` in the slot to fill a 16:9 box and crops it
 
 ## Whole-card link
 
-`href` puts an `::after` on the title link that covers the card. Any other link in a slot needs `position: relative; z-index: 1` to sit above it. Never wrap a Card in an `<a>`: a link inside a link is invalid HTML.
+`href` puts an `::after` on the title link that covers the card. Links and buttons in the eyebrow, main and footer slots sit above it, so they keep their own clicks. Anything in the media slot sits under it. Never wrap a Card in an `<a>`: a link inside a link is invalid HTML.
 
 An external `href` opens in a new tab with `rel="noopener noreferrer"`.
 

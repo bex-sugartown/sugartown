@@ -48,7 +48,7 @@ The hit area is the title link's `::after`, not a wrapping `<a>`.
 |---|---|
 | A content prop on Card (`tags`, `status`, `date`, `thumbnailUrl` and the others removed by #472). Put the content in a slot | `tsc: Card.typetest.tsx` |
 | A variant other than `default` and `listing` | `tsc: Card.typetest.tsx` |
-| A link in a slot without `position: relative; z-index: 1`, on a card with `href` | unenforced: the whole-card link covers it, so it cannot be clicked |
+| A link or button in the media slot, on a card with `href` | unenforced: the whole-card link covers it, so it cannot be clicked |
 | A wrapping link around a Card | unenforced: breaks the single whole-card link |
 
 `tsc:` rows reach the components in this package and every render site in `apps/web`, `.jsx` included (`pnpm typecheck`, #503). They do not reach this package's own story files, or a prop passed through an untyped spread.

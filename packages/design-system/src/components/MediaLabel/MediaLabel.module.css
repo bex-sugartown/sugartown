@@ -95,6 +95,7 @@
 /* 320px and up: detail expands, up to 16 characters then an ellipsis */
 @container (min-width: 320px) {
   .detail { display: inline; }
+
   .mediaLabel:focus-visible .detail,
   .mediaLabel[data-open='true'] .detail {
     max-width: 16ch;

@@ -98,6 +98,25 @@ test.describe('answers', () => {
     await expect(page.getByRole('heading', { level: 2, name: 'Glossary' })).toBeVisible()
   })
 
+  test('only an answer a model wrote is called AI', async ({ page }) => {
+    let kind = 'definition'
+    await page.route('**/api/answer', (route) => route.fulfill({ json: { ...REPLY, kind } }))
+    await page.goto('/search?q=monorepo')
+    const panel = page.getByRole('note')
+    for (const [next, line] of [
+      ['definition', "Copied from this site's glossary. No AI wrote it."],
+      ['list', 'Counted from the pages published here. No AI wrote it.'],
+      ['written', 'Written by AI from the pages listed here.'],
+    ]) {
+      kind = next
+      await page.getByRole('button', { name: 'Ask' }).click()
+      await expect(panel).toContainText(line)
+      await expect(panel.getByText('AI answer')).toHaveCount(next === 'written' ? 1 : 0)
+      await page.getByRole('searchbox').fill(`monorepo ${next}`)
+      await expect(panel).toHaveCount(0)
+    }
+  })
+
   test('a failed answer says so, keeps the results, and can be asked again', async ({ page }) => {
     let calls = 0
     await page.route('**/api/answer', (route) => (++calls === 1 ? route.fulfill({ status: 502, json: {} }) : route.fulfill({ json: { covered: false } })))

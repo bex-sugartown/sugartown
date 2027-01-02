@@ -18,6 +18,8 @@
  * ================================================================
  */
 
+/* stylelint-disable declaration-no-important -- Storybook's own generated styles can only be beaten this way */
+
 /* ── Story canvas box ─────────────────────────────────────── */
 
 html[data-theme^='dark'] .sbdocs-preview {
