@@ -30,8 +30,10 @@ test('/ serves the page inside #root', async ({ request }) => {
 // #679: a Google Fonts stylesheet outside <noscript> must not hold up the first paint.
 for (const route of ['/', '/about']) {
   test(`${route} loads its fonts without blocking`, async ({ request }) => {
-    const html = (await (await request.get(route)).text()).replace(/<noscript>[\s\S]*?<\/noscript>|<!--[\s\S]*?-->/g, '')
-    const fonts = (html.match(/<link[^>]+>/g) ?? []).filter((l) => l.includes('fonts.googleapis.com/css2'))
+    const html = await (await request.get(route)).text()
+    // Comments and <noscript> are matched whole, so a <link> inside one is not counted.
+    const tags = html.match(/<noscript>[\s\S]*?<\/noscript>|<!--[\s\S]*?-->|<link[^>]+>/g) ?? []
+    const fonts = tags.filter((t) => t.startsWith('<link') && t.includes('fonts.googleapis.com/css2'))
     expect(fonts).toHaveLength(1)
     expect(fonts[0]).toContain('media="print"')
   })
