@@ -87,6 +87,8 @@ export function renderSection(s) {
       return section(s._type, s._key, `<div class="draftHtml">${s.html || ''}</div>`)
     case 'mermaidSection':
       return section(s._type, s._key, `<pre>${esc(s.code || s.mermaid || '')}</pre>`)
+    case 'embedSection':
+      return section(s._type, s._key, `<p><strong>${esc(s.title)}</strong></p>${s.caption ? `<p>${esc(s.caption)}</p>` : ''}<p class="draftMarker">${esc(s.url)}</p>`)
     case 'calloutSection':
       return section(s._type, s._key, `<aside><strong>${esc(s.title)}</strong>${portableText(s.body)}</aside>`)
     default:
