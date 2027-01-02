@@ -30,7 +30,10 @@ function youtube(url, parts) {
 }
 
 function vimeo(url, parts) {
-  const at = parts.findIndex((part) => /^\d+$/.test(part))
+  // The video's number comes first, after "video" or "videos", or after a channel's name. Any other
+  // number in the path is an event, a showcase or an album.
+  const at = parts.findIndex((part, i) =>
+    /^\d+$/.test(part) && (i === 0 || /^videos?$/.test(parts[i - 1]) || (parts[0] === 'channels' && i === 2)))
   if (at < 0) return null
   const id = parts[at]
   // An unlisted video carries a key: /797158317/274b24852f, or ?h=274b24852f on the player
@@ -63,6 +66,8 @@ function figma(url, parts) {
 }
 
 function lucid(url, parts) {
+  // Only a document's own id can be embedded: a published image (/publicSegments/view/) has another kind
+  if (!['documents', 'lucidchart', 'lucidspark'].includes(parts[0])) return null
   const id = parts.find((part) => /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(part))
   if (!id) return null
   // The embed address is the one a reader with no Lucid account can open, so the plain link uses it too

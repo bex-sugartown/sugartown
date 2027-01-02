@@ -14,7 +14,7 @@ test('share links and embed links of the four sites give the same embed', () => 
       ['https://vimeo.com/797158317/274b24852f', 'https://player.vimeo.com/video/797158317?h=274b24852f&title=0', ' https://vimeo.com/channels/staff/797158317/274b24852f '],
       'https://player.vimeo.com/video/797158317?h=274b24852f&autoplay=1&dnt=1', 'https://vimeo.com/797158317/274b24852f',
     ],
-    [['https://vimeo.com/797158317'], 'https://player.vimeo.com/video/797158317?autoplay=1&dnt=1', 'https://vimeo.com/797158317'],
+    [['https://vimeo.com/797158317', 'https://vimeo.com/showcase/11223344/video/797158317', 'https://vimeo.com/groups/name/videos/797158317'], 'https://player.vimeo.com/video/797158317?autoplay=1&dnt=1', 'https://vimeo.com/797158317'],
     [
       [`https://lucid.app/documents/embedded/${ID}`, `https://lucid.app/lucidchart/${ID}/edit?page=0_0`, `https://www.lucidchart.com/documents/embeddedchart/${ID}`],
       `https://lucid.app/documents/embedded/${ID}`, `https://lucid.app/documents/embedded/${ID}`,
@@ -41,7 +41,7 @@ test('a start time is kept', () => {
 test('anything else is refused', () => {
   for (const link of [
     undefined, null, '', 'not a link', 'https://example.com/video/1', 'https://vimeo.com.evil.test/797158317', 'https://evil.test/?u=https://vimeo.com/1',
-    'javascript:alert(1)//vimeo.com/1', 'https://vimeo.com/about', 'https://www.youtube.com/@sugartown', 'https://www.youtube.com/watch?v=short',
+    'javascript:alert(1)//vimeo.com/1', 'https://vimeo.com/about', 'https://vimeo.com/event/12345', 'https://vimeo.com/showcase/11223344', `https://lucid.app/publicSegments/view/${ID}`, 'https://www.youtube.com/@sugartown', 'https://www.youtube.com/watch?v=short',
     'https://www.figma.com/community/file/1', 'https://www.figma.com/embed?url=https%3A%2F%2Fevil.test%2F', 'https://lucid.app/documents', 'https://constructor/1',
   ]) assert.equal(parseEmbed(link), null, String(link))
 })

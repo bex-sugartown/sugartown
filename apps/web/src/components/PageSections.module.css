@@ -752,7 +752,9 @@
 }
 
 /* Embed Section (#44): a video or board from another site, in a box that keeps its shape */
+/* width: in a flex column the auto margins stop it stretching, and the box has no width of its own */
 .embedSection {
+  width: 100%;
   max-width: var(--st-width-detail);
   margin: 0 auto;
   padding-inline: var(--st-page-gutter);
