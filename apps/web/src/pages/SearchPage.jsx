@@ -65,6 +65,13 @@ function ResultGroup({ label, rows }) {
   )
 }
 
+/** The heading and closing line for each kind of answer. Only 'written' is AI (#667). */
+const ANSWER_LABELS = {
+  definition: { title: 'Answer', note: "Copied from this site's glossary. No AI wrote it." },
+  list: { title: 'Answer', note: 'Counted from the pages published here. No AI wrote it.' },
+  written: { title: 'AI answer', note: 'Written by AI from the pages listed here. Check the source before you rely on it.' },
+}
+
 /** @param {{ answer: { state: 'loading' } | { state: 'failed' } | ({ state: 'done' } & import('../lib/askSite').SiteAnswer) }} props */
 function AnswerPanel({ answer }) {
   if (answer.state === 'loading') {
@@ -84,8 +91,9 @@ function AnswerPanel({ answer }) {
   if (!answer.covered) {
     return <Callout title="AI answer">This site doesn&apos;t cover that. The closest pages are below.</Callout>
   }
+  const { title, note } = ANSWER_LABELS[answer.kind] ?? ANSWER_LABELS.written
   return (
-    <Callout title="AI answer">
+    <Callout title={title}>
       <p>
         {answer.sentences.map(({ text, cites }, i) => (
           <Fragment key={i}>
@@ -101,7 +109,7 @@ function AnswerPanel({ answer }) {
             <Link to={href}>{title}</Link> · {type}
           </CitationNote>
         ))}
-        <p className={styles.answerNote}>Written by AI from the pages listed here. Check the source before you rely on it.</p>
+        <p className={styles.answerNote}>{note}</p>
       </CitationZone>
     </Callout>
   )
