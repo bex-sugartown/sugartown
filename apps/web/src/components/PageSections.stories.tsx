@@ -100,6 +100,26 @@ const MERMAID_SECTION = {
   code: 'flowchart LR\n  A[Token] --> B[Component]\n  B --> C[Page]',
 };
 
+const EMBED_SECTIONS = [
+  {
+    _type: 'embedSection',
+    _key: 'em-1',
+    url: 'https://vimeo.com/797158317/274b24852f',
+    title: 'Website redesign',
+    caption: 'A video with a still image, 16:9',
+    ratio: '16/9',
+    stillImage: { asset: { _id: 'image-hero-platform-mock' } },
+  },
+  {
+    _type: 'embedSection',
+    _key: 'em-2',
+    url: 'https://lucid.app/documents/embedded/e20338a5-bf77-4457-92d7-94ba6a961a43',
+    title: 'Customer journey map',
+    caption: 'A board with no still image, 4:3',
+    ratio: '4/3',
+  },
+];
+
 /** Mirrors Patterns/CardBuilder's "Grid · Full Options" story. */
 const CARD_BUILDER_SECTION = {
   _type: 'cardBuilderSection',
@@ -226,6 +246,7 @@ const meta: Meta<typeof PageSections> = {
       Accordion: [ACCORDION_SECTION],
       'Stat tiles': [STAT_CARD_SECTION],
       Mermaid: [MERMAID_SECTION],
+      'Video and board': EMBED_SECTIONS,
       'Card builder': [CARD_BUILDER_SECTION],
       'Image galleries': IMAGE_GALLERY_SECTIONS,
       'Cited blocks': CITED_BLOCK_SECTIONS,
@@ -310,6 +331,14 @@ export const MermaidSection: Story = {
   },
 };
 
+/** Embed section: a video with a still image, and a board with its title. Nothing loads from the other site until the button is pressed. */
+export const EmbedSection: Story = {
+  args: {
+    sections: example('Video and board'),
+    context: 'detail',
+  },
+};
+
 /** Card Builder section — grid layout, full card options (eyebrow, subtitle, linked title, citation, tags, tools). */
 export const CardBuilderSectionStory: Story = {
   name: 'Card Builder Section',
@@ -349,6 +378,7 @@ export const Snapshot: Story = {
       ACCORDION_SECTION,
       STAT_CARD_SECTION,
       MERMAID_SECTION,
+      ...EMBED_SECTIONS,
       CARD_BUILDER_SECTION,
       ...IMAGE_GALLERY_SECTIONS,
       ...CITED_BLOCK_SECTIONS,

@@ -159,6 +159,18 @@
       ]
     },
     {
+      "name": "embedSection",
+      "title": "Video or Board",
+      "kind": "object",
+      "usedBy": [
+        "article",
+        "caseStudy",
+        "node",
+        "page",
+        "releaseNote"
+      ]
+    },
+    {
       "name": "footer",
       "title": "[DEPRECATED] Site Footer",
       "kind": "document",
