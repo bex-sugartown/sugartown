@@ -29,7 +29,7 @@ export function definitionAnswer(question, { docs }) {
     (doc) => doc._type === 'glossaryTerm' && [doc.title, doc.abbreviation].some((name) => name && names.includes(bare(name))),
   )
   const definition = toPlainText(term?.definition)
-  return definition ? { covered: true, sentences: [{ text: definition, cites: [1] }], sources: [toSource(term)] } : null
+  return definition ? { covered: true, kind: 'definition', sentences: [{ text: definition, cites: [1] }], sources: [toSource(term)] } : null
 }
 
 const NOT_COVERED = { covered: false }
@@ -86,6 +86,7 @@ export function listAnswer(question, { docs }) {
   if (found.length <= LISTED_BY_NAME) {
     return {
       covered: true,
+      kind: 'list',
       sentences: [
         { text: `This site has ${amount}${about}: ${joined(found.map((doc) => `“${doc.title}”`))}.`, cites: found.map((_, i) => i + 1) },
       ],
@@ -100,5 +101,5 @@ export function listAnswer(question, { docs }) {
   const source = page
     ? toSource(page)
     : { title: CONTENT_TYPES[type].plural, type: 'Archive', href: TYPE_ARCHIVE_PATHS[type] ?? GLOSSARY_ROUTES.root }
-  return { covered: true, sentences: [{ text: `This site has ${amount}${about}.`, cites: [1] }], sources: [source] }
+  return { covered: true, kind: 'list', sentences: [{ text: `This site has ${amount}${about}.`, cites: [1] }], sources: [source] }
 }

@@ -1,21 +1,4 @@
 import { useEffect, useRef } from 'react';
-import Prism from 'prismjs';
-
-// Load default languages
-import 'prismjs/components/prism-javascript';
-import 'prismjs/components/prism-typescript';
-import 'prismjs/components/prism-css';
-import 'prismjs/components/prism-scss'; // extends css, so it loads after it
-import 'prismjs/components/prism-markup'; // HTML
-import 'prismjs/components/prism-json';
-import 'prismjs/components/prism-bash';
-import 'prismjs/components/prism-python';
-import 'prismjs/components/prism-jsx';
-import 'prismjs/components/prism-tsx';
-import 'prismjs/components/prism-markdown';
-import 'prismjs/components/prism-yaml';
-import 'prismjs/components/prism-sql';
-
 import styles from './CodeBlock.module.css';
 
 /**
@@ -61,9 +44,17 @@ export function CodeBlock({
   const codeRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    if (codeRef.current && language) {
-      Prism.highlightElement(codeRef.current);
-    }
+    if (!language) return;
+    let cancelled = false;
+    // The code is readable before this arrives, and stays so, uncolored, if it never does.
+    import('./prism')
+      .then(({ default: Prism }) => {
+        if (!cancelled && codeRef.current) Prism.highlightElement(codeRef.current);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
   }, [code, language]);
 
   const langClass = language ? `language-${language}` : '';

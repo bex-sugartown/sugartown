@@ -1,8 +1,9 @@
 // respond.js — question in, cited answer or "not covered" out (#196).
 //
-//   { covered: true, sentences: [{ text, cites: [1] }], sources: [{ title, type, href }] }
+//   { covered: true, kind, sentences: [{ text, cites: [1] }], sources: [{ title, type, href }] }
 //   { covered: false }
 //
+// kind is 'definition' or 'list' when no model wrote the answer, and 'written' when one did (#667).
 // cites are positions in sources, counted from 1. "Not covered" is the default: a sentence reaches
 // the reader only if it names a passage we sent, quotes it, and passes the support check.
 import { toSource } from './content.js'
@@ -42,6 +43,7 @@ export async function respond(question, index, client) {
   const pages = [...new Set(kept.map(({ passage }) => passage.docId))]
   return {
     covered: true,
+    kind: 'written',
     sentences: kept.map(({ text, passage }) => ({ text, cites: [pages.indexOf(passage.docId) + 1] })),
     sources: pages.map((id) => toSource(index.byId.get(id))),
   }
