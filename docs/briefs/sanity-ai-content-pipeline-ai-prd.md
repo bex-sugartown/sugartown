@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Draft |
+| Status | Research done 2027-01-02, no pilot. Results: [sanity-ai-options-research.md](../reports/sanity-ai-options-research.md) |
 | Date | 2026-11-10 |
 | Owner | Bex |
 | Issue | [#219](https://github.com/bex-sugartown/sugartown/issues/219) |
@@ -31,14 +31,15 @@ spending limits, and Workflows (early access). The decision is re-made on curren
 
 | Fact | Value | Command |
 |---|---|---|
-| Articles / case studies / nodes | 17 / 8 / 52 | `count(*[_type==X])` |
+| Articles / case studies / nodes | 17 / 8 / 52 (19 / 8 / 53 on 2027-01-02) | `count(*[_type==X])` |
 | Missing excerpt (article / case study / node) | 0 / 0 / 2 | `count(*[_type==X && (!defined(excerpt) \|\| excerpt=="")])` |
 | Empty alt strings | 0 | `count(*[defined(alt) && alt==""])` |
-| Image assets | 187 | `count(*[_type=="sanity.imageAsset"])` |
+| Image assets | 187 (191 on 2027-01-02) | `count(*[_type=="sanity.imageAsset"])` |
 
 **There is almost no backfill to do.** The POC value is authoring-time speed and quality,
-and the governance pattern it proves for later fields. Alt is already required by schema
-(`richImage.ts`, `galleryImage.ts`), so AI drafts a value the editor must still supply.
+and the governance pattern it proves for later fields. The alt
+rule in the schema (`richImage.ts`, `galleryImage.ts`) ends in `.warning()`, so an empty alt
+shows a warning and probably does not block publishing (untested).
 
 ## 2. Agent context
 
@@ -49,7 +50,7 @@ and the governance pattern it proves for later fields. Alt is already required b
 | `docs/briefs/ai-ethics-and-operations.md` | Principles 6, 7, 8, 13 (judgment, fail softly, governance, labelling) | `ls`, 2026-11-10 |
 | `apps/studio/sanity.config.ts` | Plugin list; no `assist` today | `grep`, 2026-11-10 |
 | `apps/studio/schemas/objects/richImage.ts`, `galleryImage.ts`, `media.ts` | Alt fields: `string`, required, soft max 125 | `ls`, 2026-11-10 |
-| `apps/studio/schemas/documents/article.ts`, `node.ts`, `caseStudy.ts` | `excerpt` (`text`, soft max 300); `aiDisclosure` on article and node | `grep`, 2026-11-10 |
+| `apps/studio/schemas/documents/article.ts`, `node.ts`, `caseStudy.ts` | `excerpt` (`text`, soft max 300); `aiDisclosure` on article, node and caseStudy | `grep`, 2026-11-10 |
 | `.claude/rules/sanity-schema.md` | Schema rules, loads on schema read | `ls`, 2026-11-10 |
 | `docs/brand/brand-voice-guide.md` | Anti-slop checks that excerpt output must pass | `ls`, 2026-11-10 |
 | `docs/conventions/human-gate-conventions.md` | Gate tiers this work hits | `ls`, 2026-11-10 |
@@ -65,11 +66,11 @@ results, until a POC row says otherwise.
 
 | # | Option | Where the editor meets it | Human gate before write | Instruction lives in | Cost | Maturity |
 |---|---|---|---|---|---|---|
-| A | AI Assist plugin (`@sanity/assist`), `imageDescriptionField` | Sparkle on the field in Studio | Editor reads value in the field, then saves | Studio "AI Context" documents (content, per dataset) | Growth plan; Agent Action credits | GA. Backed out once (SUG-95) |
+| A | AI Assist plugin (`@sanity/assist`), `imageDescriptionField` | Sparkle on the field in Studio | Editor reads value in the field, then saves | Studio "AI Context" documents (content, per dataset) | Growth plan; whether instructions use credits is not documented | GA. Backed out once (SUG-95). `imageDescriptionField` fits only the hero image here: the other image types keep `alt` beside the image |
 | B | AI Assist custom field actions calling Agent Actions `transform` / `generate` | Field action menu in Studio | Same as A; Agent Actions write to a draft, not published, unless `forcePublishedWrite` is set | Repo code (`sanity.config.ts`), versioned | 1 AI credit per request | GA plugin; Agent Actions need API `vX` (experimental) |
 | C | Content Agent (Dashboard) | Chat panel, outside the document | Proposed changes sit in a Changes tab until Confirm; Confirm makes drafts or a content release; never publishes, never deletes | Org and user "custom instructions", 5 each, guidance only | 4 credits per message + 2 per tool run | GA |
 | D | Sanity Function on a document event calling Agent Actions | None. Runs in the background | None unless built in. Writes a draft with no one watching | Repo code | 1 credit per request + Function runtime | GA, but ungated by default |
-| E | Workflows (AI content pipeline cookbook) | Stage and approve actions | Explicit "Human verification" stage; automated checks route flagged work to a person | Repo code | Agent Action credits + runtime you host | Early access, pre-1.0. Engine checks are advisory; guards not enforced |
+| E | Workflows (AI content pipeline cookbook) | Stage and approve actions | Only flagged work reaches a person; clean work is published automatically | Repo code | Agent Action credits + runtime you host | Early access, pre-1.0. Engine checks are advisory; stage guards are deprecated |
 | F | Baseline: Claude Code + MCP `patch_documents` | Terminal | Content Write Gate before/after table, then Human-Publishes Rule | CLAUDE.md and skills | Claude usage | In use today |
 
 **Working hypothesis, to be confirmed or killed by the POC:** B is the strongest candidate
@@ -116,7 +117,7 @@ Governance criteria are gates: an option that fails one is out, whatever its UX 
 | SAI-9 | Generated excerpts are 300 characters or fewer and pass the anti-slop list | `brand-voice-guide.md`; `article.ts` excerpt rule | Length by script; anti-slop checklist by a reviewer on N=10 docs; accept-without-edit rate recorded | measured |
 | SAI-10 | The Tier 3 status of `excerpt` is confirmed or changed, with a reason | `ai-assist-conventions.md` §Tier 3 | `ai-assist-conventions.md` diff approved under the Rule File Write Gate | convention |
 | SAI-11 | The shortlist decision names one verdict per option (adopt, hold, reject) with its failed gates | Assumptions, row 4 | Verdict table exists; every reject names a G-number or a U-score | convention |
-| SAI-12 | A no-go leaves no residue | G8 | `grep -c assist apps/studio/package.json` is 0, and `count(*[_type=="assist.instruction.context"])` is 0 | measured |
+| SAI-12 | A no-go leaves no residue | G8 | `grep -c assist apps/studio/package.json` is 0, and `count(*[_type match "sanity.assist*" \|\| _type match "assist*"])`, run with a token, is 0. Met 2027-01-02 | measured |
 | SAI-13 | The POC runs only on named test documents, and its drafts are discarded afterwards | CLAUDE.md §Content Write Gate | Test document IDs listed in the issue; `discard_drafts` result recorded | convention |
 
 No requirement is `enforced-by-code`: no validator is specified, per CLAUDE.md §Building a
@@ -125,6 +126,10 @@ mechanism (no reader named).
 ## 5. Research and verification plan
 
 Rows are settled before the epic that depends on them starts.
+
+**Settled 2027-01-02:** R2, R5, R8 and R9. R4 and R7 are partly answered. R1, R3 and R6 need a
+pilot, which was not run. Verdicts and sources are in the
+[research report](../reports/sanity-ai-options-research.md).
 
 | ID | Claim | Command or source that settles it | Run by | Done before |
 |---|---|---|---|---|
@@ -136,7 +141,7 @@ Rows are settled before the epic that depends on them starts.
 | R6 | `image-description` honours a custom instruction (length, tone) | Prototype on 5 images | Prototype | E2 |
 | R7 | The `vX` API version is stable enough for a pilot | https://www.sanity.io/docs/changelog; note any `vX` breaking entries in the last 90 days | Claude | E1 |
 | R8 | Workflows early access is not a candidate this quarter | https://www.sanity.io/docs/workflows/prerelease: pre-1.0, guards not enforced, you run the runtime | Claude (done, 2026-11-10) | E1 |
-| R9 | A second dataset or a branch can host the POC (Growth allows 2 datasets) | `list_datasets` | Claude | E2 |
+| R9 | A second dataset or a branch can host the POC (Free allows 2 datasets) | `list_datasets` | Claude | E2 |
 
 A prototype (`sugartown-prototype-writer`) settles R1, R3 and R6 together. Its findings
 update this table and the SAI IDs.
@@ -197,8 +202,9 @@ Each epic's Scope cites its IDs (close-out step 5b checks the handoff).
 |---|---|---|---|
 | Which options go into the POC | **Decided 2026-11-10: B + A + C.** D and E stay desk research | Bex | closed |
 | POC environment | **Decided 2026-11-10: named test docs on production, drafts discarded** (SAI-13) | Bex | closed |
-| Provenance marker (SAI-3) | Document history only; `aiDisclosure` on the doc; a per-field marker | Bex | E2 |
-| Monthly AI spend cap (SAI-5) | A dollar figure for Manage > Billing | Bex | E1 |
+| Run the pilot | **Decided 2027-01-02: no.** Research only; both pilot epics declined | Bex | closed |
+| Provenance marker (SAI-3) | Not needed without a pilot. Document history alone would not do: it lasts 3 days on Free | Bex | only if a pilot starts |
+| Monthly AI spend cap (SAI-5) | Not needed on Free: 1,000 credits a month with no overage. Needed before a move to Growth | Bex | only on Growth |
 
 ## 11. Non-goals
 
