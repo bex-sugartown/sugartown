@@ -244,3 +244,22 @@ test('graph name list: a project is found, selected and opened with the keyboard
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/\/projects\//)
 })
+
+// #699: the card link once stopped at the title, so the image looked clickable and did nothing.
+test("a click on a card's image or its label opens the card's page", async ({ page }) => {
+  await page.goto('/case-studies')
+  const card = page.locator('article:has([class*="MediaLabel"])').first()
+  const href = await card.locator('h3 a').getAttribute('href')
+  for (const spot of [card.locator('img').first(), card.locator('[class*="MediaLabel"]').first()]) {
+    // Clicked through the card, so Playwright scrolls it clear of the cookie bar first
+    const [outer, box] = [(await card.boundingBox())!, (await spot.boundingBox())!]
+    await card.click({ position: { x: box.x - outer.x + box.width / 2, y: box.y - outer.y + box.height / 2 } })
+    await expect(page).toHaveURL(new RegExp(`${href}$`))
+    await page.goBack()
+    await expect(spot).toBeVisible()
+  }
+  const chip = card.locator('li a').first()
+  const chipHref = await chip.getAttribute('href')
+  await chip.click()
+  await expect(page).toHaveURL(new RegExp(`${chipHref}$`))
+})

@@ -44,6 +44,7 @@
 
 /* Hover/focus underline on title — affordance for "card is a link" */
 .titleLink:focus-visible {
+  outline: none; /* the ring goes round the card, below */
   text-decoration: underline;
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
@@ -60,6 +61,7 @@
 /* ── Media slot ───────────────────────────────────────────────────────────── */
 .mediaHero {
   position: relative; /* ST-179: anchors the AI label frame */
+  isolation: isolate; /* keeps the label and overlays under the whole-card link (#699) */
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
@@ -173,7 +175,7 @@
 
 /* ── Header ────────────────────────────────────────────────────────────────── */
 .header {
-  position: relative;   /* for the badge slot's absolute positioning */
+  /* No position here: it would stop the title link's ::after at the header (#699) */
   flex-shrink: 0;       /* LOCKED — never compress */
   padding: var(--st-space-5) var(--st-space-5) var(--st-space-3);
   display: flex;
@@ -194,9 +196,9 @@
 
 /* ── Badge slot (no folio) ───────────────────────────────────────────────── */
 .badge {
+  /* No top or right: it stays at the top right of the header's own padding */
   position: absolute;
-  top: var(--st-space-5);
-  right: var(--st-space-5);
+  align-self: flex-end;
 }
 
 /* ── Title ───────────────────────────────────────────────────────────────── */
@@ -211,7 +213,7 @@
 
 /* ── Title link — full-card hit target via ::after ─────────────────────────
    Root is position:relative; this link covers the entire card via ::after.
-   All other interactive children must be position:relative; z-index:1.      */
+   Links and buttons in the slots sit above it, by the rule below.           */
 .titleLink {
   color: inherit;
   text-decoration: none;
@@ -221,11 +223,18 @@
   content: '';
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: 1; /* above the footer, which is positioned and comes later */
   border-radius: var(--st-card-radius);
 }
 
-.titleLink:focus-visible::after {
+/* :where() so a slot component's own position still wins */
+:where(.cardFolio, .eyebrow, .body, .footer) :where(a, button) {
+  position: relative;
+  z-index: 2;
+}
+
+/* On the card, not the ::after: the card's overflow would cut it off */
+.card:has(.titleLink:focus-visible) {
   outline: var(--st-focus-ring);
   outline-offset: var(--st-focus-ring-offset);
 }
@@ -291,6 +300,7 @@
 
 .mediaRail {
   position: relative; /* ST-179: anchors the AI label frame */
+  isolation: isolate; /* as .mediaHero */
   flex: 0 0 25%;
   overflow: hidden;
   align-self: stretch;
