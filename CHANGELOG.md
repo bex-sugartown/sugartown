@@ -13,6 +13,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 ## [Unreleased]
 
 - #678: every page loads about 16 KB less script, code colors load only on pages that show code, and the knowledge graph opens almost settled instead of moving for five seconds. (main script 191 to 175 KB compressed; final graph layout identical; 137 page tests)
+- #678: the two page tests that click knowledge graph dots wait until the graph has fitted itself to the screen. (each test repeated 8 times, no failure)
 - #679: the homepage shows its content before its scripts load, and article, about and other prebuilt pages no longer wait for the web fonts. (phone lab score for the homepage 67 on the live site, 87 on a local build; 137 page tests)
 - #680: returning visitors keep the site's scripts and styles for a year instead of checking each one on every page. (200 of 200 built files have the rule; live headers are checked after the ship)
 - #667: search answers copied from the glossary or counted from the pages now say that no AI wrote them. (answers are still switched off; page tests run with them on and off)
