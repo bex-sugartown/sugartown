@@ -239,8 +239,9 @@ function sectionsToHtml(sections) {
 
 function getViteAssets() {
   try {
-    const indexHtml = readFileSync(resolve(DIST, 'index.html'), 'utf-8')
-    const links   = [...indexHtml.matchAll(/<link[^>]+>/g)].map(m => m[0]).join('\n    ')
+    const indexHtml = readFileSync(resolve(DIST, 'index.html'), 'utf-8').replace(/<!--[\s\S]*?-->/g, '')
+    // #679: a <noscript> is copied whole. Its font <link> on its own would block first paint.
+    const links   = [...indexHtml.matchAll(/<noscript>[\s\S]*?<\/noscript>|<link[^>]+>/g)].map(m => m[0]).join('\n    ')
     const scripts = [...indexHtml.matchAll(/<script[^>]+><\/script>/g)].map(m => m[0]).join('\n    ')
     return { links, scripts }
   } catch {

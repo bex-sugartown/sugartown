@@ -12,6 +12,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- #679: the homepage shows its content before its scripts load, and article, about and other prebuilt pages no longer wait for the web fonts. (phone lab score for the homepage 67 on the live site, 87 on a local build; 137 page tests)
 - #680: returning visitors keep the site's scripts and styles for a year instead of checking each one on every page. (200 of 200 built files have the rule; live headers are checked after the ship)
 - #675: the stylesheet check covers live code only, passes, and runs in CI; list row titles underline in pink on hover again. (1,815 reported errors to 0, compiled CSS compared before and after)
 - #674: the schema check no longer fails on 1 January; the retired footer type held the current year. (schema check passes, 58 of 58 types match)

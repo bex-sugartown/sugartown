@@ -16,6 +16,7 @@ import '@sugartown/design-system/styles.css'
 import './index.css'
 
 import App from './App.jsx'
+import { loadTrustReport } from './lib/trustReport.js'
 import DesignSystemProvider from './components/DesignSystemProvider.jsx'
 import { initAnalytics } from './lib/consent.js'
 import { initVitals } from './lib/vitals.js'
@@ -54,12 +55,25 @@ window.addEventListener('load', () => {
   setTimeout(() => writeFlag(null), 10000)
 })
 
-createRoot(/** @type {HTMLElement} */ (document.getElementById('root'))).render(
-  <StrictMode>
-    <BrowserRouter>
-      <DesignSystemProvider>
-        <App />
-      </DesignSystemProvider>
-    </BrowserRouter>
-  </StrictMode>,
-)
+const root = /** @type {HTMLElement} */ (document.getElementById('root'))
+
+function start() {
+  createRoot(root).render(
+    <StrictMode>
+      <BrowserRouter>
+        <DesignSystemProvider>
+          <App />
+        </DesignSystemProvider>
+      </BrowserRouter>
+    </StrictMode>,
+  )
+}
+
+// #679: the homepage arrives already drawn. Have its stats section ready first, or that section
+// would collapse and refill. If it will not load, the app draws without it, as on other pages.
+// Not a top-level await: that section's chunk imports this file, so each would wait for the other.
+if (window.location.pathname === '/' && root.hasChildNodes()) {
+  loadTrustReport().catch(() => {}).then(start)
+} else {
+  start()
+}

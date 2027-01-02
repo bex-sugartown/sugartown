@@ -110,7 +110,7 @@ export { Accordion } from './components/Accordion';
 export type { AccordionProps, AccordionItem } from './components/Accordion';
 
 // ── Media ────────────────────────────────────────────────────────────────────
-export { Media, parseOverlay, getOverlayStyles, ensureSvgFilter } from './components/Media';
+export { Media, parseOverlay, getOverlayStyles, ensureSvgFilter, EXTREME_FILTER_MARKUP } from './components/Media';
 export type { MediaProps, OverlayConfig } from './components/Media';
 export { MediaLabel } from './components/MediaLabel';
 export type { MediaLabelProps } from './components/MediaLabel';
