@@ -248,12 +248,12 @@ function sectionsToHtml(sections) {
 
 function getViteAssets() {
   try {
+    // Comments are cut out first, so a tag named inside one is never copied.
     const indexHtml = readFileSync(resolve(DIST, 'index.html'), 'utf-8')
-    // A comment is matched whole, then dropped, so a tag named inside one is never copied.
-    const tags    = (pattern) => [...indexHtml.matchAll(pattern)].map(m => m[0]).filter(tag => !tag.startsWith('<!--')).join('\n    ')
+      .split('<!--').map((part, i) => (i ? part.slice(part.indexOf('-->') + 3) : part)).join('')
     // #679: a <noscript> is copied whole. Its font <link> on its own would block first paint.
-    const links   = tags(/<!--[\s\S]*?-->|<noscript>[\s\S]*?<\/noscript>|<link[^>]+>/g)
-    const scripts = tags(/<!--[\s\S]*?-->|<script[^>]+><\/script>/g)
+    const links   = [...indexHtml.matchAll(/<noscript>[\s\S]*?<\/noscript>|<link[^>]+>/g)].map(m => m[0]).join('\n    ')
+    const scripts = [...indexHtml.matchAll(/<script[^>]+><\/script>/g)].map(m => m[0]).join('\n    ')
     return { links, scripts }
   } catch {
     console.warn('[prerender] dist/index.html not found — asset injection skipped')
