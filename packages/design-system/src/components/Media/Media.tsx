@@ -131,6 +131,17 @@ export function getOverlayStyles(overlay: OverlayConfig): React.CSSProperties {
  */
 let svgFilterInjected = false;
 const SVG_FILTER_ID = 'st-duotone-extreme';
+/** The filter's markup, for a page built to HTML before any script runs. */
+export const EXTREME_FILTER_MARKUP = `
+  <filter id="${SVG_FILTER_ID}" color-interpolation-filters="sRGB">
+    <feColorMatrix type="saturate" values="0" />
+    <feComponentTransfer>
+      <feFuncR type="table" tableValues="1.0 0.17" />
+      <feFuncG type="table" tableValues="0.14 0.83" />
+      <feFuncB type="table" tableValues="0.49 0.67" />
+    </feComponentTransfer>
+  </filter>
+`;
 export function ensureSvgFilter(): void {
   if (svgFilterInjected || typeof document === 'undefined') return;
   svgFilterInjected = true;
@@ -139,16 +150,7 @@ export function ensureSvgFilter(): void {
   svg.setAttribute('height', '0');
   svg.setAttribute('aria-hidden', 'true');
   svg.style.position = 'absolute';
-  svg.innerHTML = `
-    <filter id="${SVG_FILTER_ID}" color-interpolation-filters="sRGB">
-      <feColorMatrix type="saturate" values="0" />
-      <feComponentTransfer>
-        <feFuncR type="table" tableValues="1.0 0.17" />
-        <feFuncG type="table" tableValues="0.14 0.83" />
-        <feFuncB type="table" tableValues="0.49 0.67" />
-      </feComponentTransfer>
-    </filter>
-  `;
+  svg.innerHTML = EXTREME_FILTER_MARKUP;
   document.body.appendChild(svg);
 }
 

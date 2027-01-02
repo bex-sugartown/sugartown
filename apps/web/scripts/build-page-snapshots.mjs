@@ -9,6 +9,7 @@
  *      with the page instead of pushing it down when they arrive (#236).
  *   3. Writes the homepage's Sanity document into index.html only, plus <link rel="preload"> tags
  *      for the hero background so the image starts before the JS runs (#235).
+ *   4. Writes the homepage itself into index.html's #root, so it paints before the JS runs (#679).
  * src/lib/buildSnapshot.js reads them; the app still refetches live data.
  *
  * Runs last in `pnpm build`, after prerender-content.mjs, which copies index.html's <link> tags
@@ -21,7 +22,7 @@
  * did before the snapshot existed.
  */
 import { execFileSync } from 'child_process'
-import { copyFileSync, readFileSync, writeFileSync } from 'fs'
+import { copyFileSync, readdirSync, readFileSync, writeFileSync } from 'fs'
 import { resolve, dirname } from 'path'
 import { fileURLToPath, pathToFileURL } from 'url'
 
@@ -54,6 +55,21 @@ async function fetchOrSkip(label, fn) {
   return null
 }
 
+/**
+ * A <style> with the css of any lazy section in `body`, as index.html links only the main stylesheet.
+ * Every css file repeats some shared classes, so a file counts only for a class the main one lacks.
+ */
+function chunkStyles(body, html) {
+  const classesIn = (css) => [...css.matchAll(/\.(_[\w-]+)/g)].map((m) => m[1])
+  const files = readdirSync(resolve(DIST, 'assets'))
+    .filter((file) => file.endsWith('.css'))
+    .map((file) => ({ linked: html.includes(file), css: readFileSync(resolve(DIST, 'assets', file), 'utf-8') }))
+  const missing = new Set([...body.matchAll(/class="([^"]*)"/g)].flatMap((m) => m[1].split(/\s+/)))
+  for (const { css } of files.filter((f) => f.linked)) classesIn(css).forEach((c) => missing.delete(c))
+  const css = files.filter((f) => !f.linked && classesIn(f.css).some((c) => missing.has(c))).map((f) => f.css.trim())
+  return css.length ? `    <style>${css.join('\n')}</style>\n` : ''
+}
+
 async function run() {
   console.log('\n📸  Page snapshots (#235, #236)')
   copyFileSync(INDEX, APP)
@@ -63,7 +79,9 @@ async function run() {
     cwd: WEB,
     stdio: 'inherit',
   })
-  const { client, pageBySlugQuery, siteSettingsQuery, heroImageUrls, HERO_PHONE_MEDIA, SNAPSHOT_ELEMENT_IDS } =
+  // React picks its build from this: the development one writes file paths into the HTML.
+  process.env.NODE_ENV = 'production'
+  const { client, pageBySlugQuery, siteSettingsQuery, heroImageUrls, HERO_PHONE_MEDIA, SNAPSHOT_ELEMENT_IDS, renderHome } =
     await import(pathToFileURL(resolve(SSR_OUT, 'pageSnapshots.entry.js')).href)
 
   const settings = await fetchOrSkip('site settings', () => client.fetch(siteSettingsQuery))
@@ -86,9 +104,30 @@ async function run() {
     const preloadTags = [
       `<link rel="preload" as="image" fetchpriority="high" href="${escAttr(urls.phone)}" media="${HERO_PHONE_MEDIA}">`,
       `<link rel="preload" as="image" fetchpriority="high" href="${escAttr(urls.wide)}" media="not all and ${HERO_PHONE_MEDIA}">`,
+      // #679: the background for the prebuilt hero; HeroSection sets its own once the app runs.
+      `<style>:root{--st-hero-bg-image:url("${urls.wide}")}@media ${HERO_PHONE_MEDIA}{:root{--st-hero-bg-image:url("${urls.phone}")}}</style>`,
     ].join('\n    ')
     const html = readFileSync(INDEX, 'utf-8')
     writeFileSync(INDEX, html.replace('</head>', `    ${preloadTags}\n  </head>`), 'utf-8')
+  }
+
+  // Without site settings the header would be missing and the page would jump when it arrives.
+  if (settings) {
+    try {
+      // React asks for the logo early; the hero image matters more, and the logo's <img> is in the HTML.
+      const body = (await renderHome(page, settings)).replace(/<link rel="preload"[^>]*>/g, '')
+      const html = readFileSync(INDEX, 'utf-8')
+      writeFileSync(
+        INDEX,
+        html
+          .replace('</head>', () => `${chunkStyles(body, html)}  </head>`)
+          .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`),
+        'utf-8',
+      )
+      console.log(`    homepage HTML: ${(body.length / 1024).toFixed(1)} KB into #root`)
+    } catch (err) {
+      console.warn(`    ⚠️  homepage HTML: render failed, #root left empty: ${err.message}`)
+    }
   }
   console.log(`    homepage: ${(tag.length / 1024).toFixed(1)} KB into index.html, hero preload ${hero ? 'yes' : 'none (no hero image)'}`)
 }
